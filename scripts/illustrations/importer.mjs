@@ -58,7 +58,10 @@ async function principal() {
   deja.forEach((d) => console.log(`= ${d.id} : déjà importée, sautée.`));
   demandes.splice(0, demandes.length, ...demandes.filter((d) => !fiches[d.id]));
   if (!demandes.length) return;
+  // Relit le fichier avant d'écrire : des légendes ont pu être ajoutées pendant un long import.
   const enregistrer = () => {
+    const surDisque = existsSync(DONNEES) ? JSON.parse(readFileSync(DONNEES, 'utf8')) : {};
+    for (const [cle, fiche] of Object.entries(surDisque)) if (!demandes.some((d) => d.id === cle)) fiches[cle] = fiche;
     const trie = Object.fromEntries(Object.entries(fiches).sort(([a], [b]) => a.localeCompare(b)));
     writeFileSync(DONNEES, JSON.stringify(trie, null, 2) + '\n');
   };
@@ -85,7 +88,10 @@ async function principal() {
       // « Unknown author Unknown author » : Commons double parfois le nom (deux balises).
       const dedoubler = (t) => { const mots = t.split(' '); const n = mots.length / 2; return Number.isInteger(n) && mots.slice(0, n).join(' ') === mots.slice(n).join(' ') ? mots.slice(0, n).join(' ') : t; };
       const brut = dedoubler(texte(m.Artist?.value) || texte(m.Credit?.value));
-      const auteur = /^unknown( author)?$/i.test(brut) ? 'Auteur·e inconnu·e' : brut;
+      // Auteur imposé quand Commons n'en donne pas (à vérifier sur la page du fichier) :
+      // AUTEURS='{"antenne-st5":"NASA"}' node scripts/illustrations/importer.mjs …
+      const imposes = JSON.parse(process.env.AUTEURS ?? '{}');
+      const auteur = imposes[id] ?? (/^unknown( author)?$/i.test(brut) ? 'Auteur·e inconnu·e' : brut);
       if (!auteur) throw new Error(`${titre} : auteur introuvable, à vérifier sur ${info.descriptionurl}.`);
 
       const ext = info.thumburl.split('?')[0].match(/\.(jpe?g|png|webp|gif)$/i)?.[1].toLowerCase().replace('jpeg', 'jpg') ?? 'png';
