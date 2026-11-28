@@ -270,3 +270,25 @@ d'archive ont été obtenus par l'API de disponibilité d'Internet Archive
   cas déroutants exclus) : un numéro donné avant cette date ne donne plus le
   même exercice.
 
+
+## 5. Carte de 1982 (28 novembre 2026)
+
+Carte redessinée `src/components/animations/ip/Carte1982.astro` (encart
+histoire « Le masque » du module Adresses IP).
+
+- **Topologie** : carte de l'internet dessinée à la main par Jon Postel,
+  datée « POSTEL 25 FEB 82 », lue sur Commons
+  (https://commons.wikimedia.org/wiki/File:Internet_map_in_February_82.png).
+  L'image elle-même n'est pas reprise : sa justification de domaine public
+  (« PD-USGov ») ne tient pas, la page indiquant qu'elle a été dessinée à l'ISI
+  sous contrat de la DARPA, pas par un agent fédéral. Nous reprenons seulement
+  les faits (21 réseaux, 17 passerelles, et l'adresse de chaque passerelle dans
+  chaque réseau), avec notre propre mise en page.
+- **Noms des réseaux** : RFC 790, *Assigned Numbers*, J. Postel, septembre 1981
+  (https://www.rfc-editor.org/rfc/rfc790), lue le 28/11/2026 : 4 = SATNET
+  « Atlantic Satellite Network », 10 = ARPANET, 11 = UCLNET « University
+  College London », 12 = CYCLADES, etc. Numéros de classe A attribués : 1 à 44
+  sauf 13, soit 43 (0 et 127 réservés). Les réseaux 47, 48 et 50 (SAC-PR,
+  NDRE-TIU, NDRE-RING) n'y figurent pas encore : leur nom vient de la carte.
+- **128 numéros de classe A** : RFC 791, § 2.3 (premier bit à 0, 7 bits de
+  réseau).

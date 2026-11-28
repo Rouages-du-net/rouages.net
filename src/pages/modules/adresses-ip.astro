@@ -11,6 +11,7 @@ import Frise from '../../components/Frise.astro';
 import ModeLecture from '../../components/ModeLecture.astro';
 import Ipv4 from '../../components/animations/ip/Ipv4.astro';
 import Ipv6 from '../../components/animations/ip/Ipv6.astro';
+import Carte1982 from '../../components/animations/ip/Carte1982.astro';
 import Masque from '../../components/animations/ip/Masque.astro';
 
 // Faits sourcés : voir docs/sources/bases-ip.md.
@@ -165,6 +166,11 @@ const etapes = [
         contigus. On note aujourd'hui la longueur du préfixe « /n », comme dans la RFC 4632, qui a remplacé la
         RFC 1519 en 2006.
       </p>
+      <p>
+        À quoi ressemblait l'internet des classes ? Le 25 février 1982, Jon Postel le dessine en entier, à la main,
+        sur une seule page. Parcours-la : chaque réseau y a son numéro de classe A.
+      </p>
+      <Carte1982 />
     </div>
     <p slot="mythes">
       <strong>« 255.0.255.0 est un masque. »</strong> Plus aujourd'hui : en binaire, ses 1 ne sont pas tous à
@@ -195,6 +201,8 @@ const etapes = [
     sources={[
       { auteur: 'J. Postel (éd.), USC/Information Sciences Institute, pour la DARPA', titre: 'RFC 791, Internet Protocol', url: 'https://www.rfc-editor.org/rfc/rfc791', type: 'primaire', annee: 1981, langue: 'en' },
       { auteur: 'J. Mogul', titre: 'RFC 917, Internet Subnets', url: 'https://www.rfc-editor.org/rfc/rfc917', type: 'primaire', annee: 1984, langue: 'en' },
+      { auteur: 'J. Postel (ISI)', titre: 'RFC 790 : Assigned Numbers (liste des numéros de réseau)', url: 'https://www.rfc-editor.org/rfc/rfc790', type: 'primaire', annee: 1981, langue: 'en' },
+      { auteur: 'J. Postel (ISI)', titre: 'Carte de l’internet du 25 février 1982, dessinée à la main (topologie reprise dans notre carte redessinée)', url: 'https://commons.wikimedia.org/wiki/File:Internet_map_in_February_82.png', type: 'primaire', annee: 1982, langue: 'en' },
       { auteur: 'J. Mogul, J. Postel', titre: 'RFC 950, Internet Standard Subnetting Procedure', url: 'https://www.rfc-editor.org/rfc/rfc950', type: 'primaire', annee: 1985, langue: 'en' },
       { auteur: 'V. Fuller, T. Li, J. Yu, K. Varadhan', titre: 'RFC 1519, Classless Inter-Domain Routing (CIDR): an Address Assignment and Aggregation Strategy', url: 'https://www.rfc-editor.org/rfc/rfc1519', type: 'primaire', annee: 1993, langue: 'en' },
       { auteur: 'F. Baker', titre: 'RFC 1812, Requirements for IP Version 4 Routers', url: 'https://www.rfc-editor.org/rfc/rfc1812', type: 'primaire', annee: 1995, langue: 'en' },
