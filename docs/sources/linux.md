@@ -950,3 +950,10 @@ contrôler. Pas de copie signalée pour le fr.po de sudo (remplacé par un lien 
   substitute user and group ID. » ; « When called with no user specified, su defaults to running
   an interactive shell as root. » Le mot de passe demandé dépend de PAM : la page ne le précise
   pas ; sudoers(5) (« Unlike su(1) … not the target user's ») reste la seule source indirecte.
+
+## H. Illustrations (28 novembre 2026)
+
+- Unix est d'abord écrit sur un « little-used PDP-7 computer » trouvé par Ken
+  Thompson (Ritchie 1984, *The Evolution of the Unix Time-sharing System*,
+  section « Origins », lu le 28/11/2026). L'illustration montre un PDP-7 du
+  Living Computer Museum (Seattle), pas l'exemplaire des Bell Labs.

@@ -118,7 +118,7 @@ const rendus = await Promise.all(encarts.map((e) => s.render(e.slot)));
     border-radius: 0.75rem;
   }
   summary:hover { color: var(--accent); }
-  .contenu { padding: 0 1.25rem 1.1rem; }
+  .contenu { padding: 0 1.25rem 1.1rem; display: flow-root; } /* contient les illustrations flottantes */
   .contenu :global(p) { margin: 0 0 0.75rem; }
   .contenu :global(p:last-child) { margin-bottom: 0; }
   .contenu :global(ul) { margin: 0; padding-left: 1.1rem; }

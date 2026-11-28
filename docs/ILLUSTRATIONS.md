@@ -34,7 +34,7 @@ node scripts/illustrations/importer.mjs <id> "File:Nom exact sur Commons.jpg"
 ```
 
 Le script interroge l'API de Commons et refuse une licence non libre. Il
-télécharge une version de 1 200 px de large et ajoute la fiche dans
+télécharge une miniature de 960 px de large et ajoute la fiche dans
 `src/data/illustrations.json`. Il reste à écrire à la main `alt` et `legende`,
 et à vérifier l'auteur·e sur la page Commons (le champ est parfois approximatif).
 
