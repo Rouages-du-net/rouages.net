@@ -1,4 +1,5 @@
 ---
+import Illustration from '../../components/Illustration.astro';
 import EnConstruction from '../../components/EnConstruction.astro';
 import Base from '../../layouts/Base.astro';
 import Etape from '../../components/Etape.astro';
@@ -71,6 +72,7 @@ const etapes = [
       et serveur.
     </p>
     <div slot="histoire">
+      <Illustration id="premier-serveur-web" />
       <p>
         Le 16 avril 1971, Abhay Bhushan, du MIT, publie la RFC 114, « A File Transfer Protocol », l'une des toutes
         premières propositions de transfert de fichiers sur l'ARPANET. Il y distingue l'usage « direct » d'une
@@ -233,6 +235,7 @@ const etapes = [
       (RFC 4251).
     </p>
     <div slot="histoire">
+      <Illustration id="imp-arpanet" />
       <p>
         Le protocole FTP actuel est décrit dans la RFC 959, publiée en octobre 1985 par Jon Postel et
         <strong>Joyce K. Reynolds</strong>, de l'ISI. Il prolonge la RFC 114 d'Abhay Bhushan (1971), que la RFC 959

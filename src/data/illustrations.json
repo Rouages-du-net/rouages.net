@@ -1,4 +1,26 @@
 {
+  "cable-transatlantique-1858": {
+    "fichier": "cable-transatlantique-1858.jpg",
+    "alt": "Aquarelle : un grand voilier de guerre déroule un câble dans une mer agitée ; une baleine sort de l'eau près du câble.",
+    "legende": "Le HMS Agamemnon déroule le câble transatlantique en 1858 ; une baleine croise la ligne. Aquarelle de Robert Charles Dudley, peinte en 1865-1866.",
+    "auteur": "Robert Charles Dudley",
+    "licence": "CC0",
+    "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:H.M.S._Agamemnon_Laying_the_Atlantic_Telegraph_Cable_in_1858-_a_Whale_Crosses_the_Line_MET_DP801262.jpg",
+    "date": "1865–66",
+    "importe": "2026-11-28"
+  },
+  "dennis-ritchie": {
+    "fichier": "dennis-ritchie.jpg",
+    "alt": "Dennis Ritchie, barbe et cheveux gris, en costume, parle sur fond noir.",
+    "legende": "Dennis Ritchie, co-auteur d'Unix et auteur du brevet de 1973, en mai 2011.",
+    "auteur": "Denise Panyik-Dale",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dennis_Ritchie_2011.jpg",
+    "date": "",
+    "importe": "2026-11-28"
+  },
   "elizabeth-feinler": {
     "fichier": "elizabeth-feinler.jpg",
     "alt": "Elizabeth Feinler, cheveux courts et lunettes, sourit en parlant dans un micro.",
@@ -8,6 +30,72 @@
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
     "source": "https://commons.wikimedia.org/wiki/File:JakeFeinlerAtIIW2006.jpg",
     "date": "2006-12",
+    "importe": "2026-11-28"
+  },
+  "imp-arpanet": {
+    "fichier": "imp-arpanet.jpg",
+    "alt": "Façade beige d'une machine avec deux rangées de voyants et d'interrupteurs, et une plaque « Interface Message Processor ».",
+    "legende": "Façade d'un IMP, le routeur de l'ARPANET construit par Bolt Beranek and Newman, photographié en 2011. Les premiers transferts de fichiers passaient par ces machines.",
+    "auteur": "FastLizard4",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Interface_Message_Processor_Front_Panel.jpg",
+    "date": "2011-10-29",
+    "importe": "2026-11-28"
+  },
+  "jon-postel": {
+    "fichier": "jon-postel.jpg",
+    "alt": "Jon Postel, barbu, en pull, assis à son bureau devant des étagères de classeurs.",
+    "legende": "Jon Postel, éditeur de la RFC 791 (IPv4, 1981) et co-auteur de la RFC 950 (sous-réseaux, 1985), dans son bureau. Photo antérieure à 1998.",
+    "auteur": "Carl Malamud",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Jon_Postel_sitting_in_office.jpg",
+    "date": "2008-04-01 11:32:19",
+    "importe": "2026-11-28"
+  },
+  "louis-pouzin": {
+    "fichier": "louis-pouzin.jpg",
+    "alt": "Portrait en noir et blanc de Louis Pouzin, souriant, en manteau et écharpe.",
+    "legende": "Louis Pouzin, à l'origine du réseau CYCLADES et de son datagramme, en 2013.",
+    "auteur": "Jérémie Bernard (purepix.fr)",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:M._Louis_POUZIN_2013.jpg",
+    "date": "2013-12-04 20:49:10",
+    "importe": "2026-11-28"
+  },
+  "pdp-7": {
+    "fichier": "pdp-7.jpg",
+    "alt": "Un mini-ordinateur PDP-7 : armoires bleu-gris, lecteurs de bandes, un écran rond et un téléimprimeur sur un pupitre.",
+    "legende": "Un PDP-7 de Digital Equipment, le modèle sur lequel Unix est né en 1969. Exemplaire restauré du Living Computer Museum, à Seattle, en 2013.",
+    "auteur": "Jason Scott",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Living_Computer_Museum_IMG_9969_(9636188253).jpg",
+    "date": "2013-08-30 15:22",
+    "importe": "2026-11-28"
+  },
+  "premier-serveur-web": {
+    "fichier": "premier-serveur-web.jpg",
+    "alt": "Un ordinateur NeXT noir dans une vitrine ; sur le cube, une étiquette manuscrite « This machine is a server. DO NOT POWER IT DOWN!! ».",
+    "legende": "Le NeXT de Tim Berners-Lee, premier serveur web, exposé au CERN en 2005. L'étiquette dit : « Cette machine est un serveur. NE PAS L'ÉTEINDRE !! »",
+    "auteur": "Coolcaesar (Wikipédia en anglais)",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:First_Web_Server.jpg",
+    "date": "2005-08-10",
+    "importe": "2026-11-28"
+  },
+  "radia-perlman": {
+    "fichier": "radia-perlman.png",
+    "alt": "Portrait de Radia Perlman, cheveux bruns et lunettes, sur fond rouge.",
+    "legende": "Radia Perlman, autrice de l'algorithme de l'arbre couvrant (1985). Portrait diffusé par Intel en 2013.",
+    "auteur": "Intel Free Press",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Radia_Perlman.png",
+    "date": "2013-08-29 06:22:58",
     "importe": "2026-11-28"
   }
 }

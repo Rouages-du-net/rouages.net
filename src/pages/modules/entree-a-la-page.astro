@@ -1,4 +1,5 @@
 ---
+import Illustration from '../../components/Illustration.astro';
 import EnConstruction from '../../components/EnConstruction.astro';
 import Base from '../../layouts/Base.astro';
 import Etape from '../../components/Etape.astro';
@@ -139,13 +140,16 @@ const etapes = [
         neutralité du net.
       </p>
     </div>
-    <p slot="histoire">
+    <div slot="histoire">
+      <Illustration id="elizabeth-feinler" />
+      <p>
       Avant le DNS, tout le réseau tenait dans une seule liste de noms d'ordinateurs, le fichier
       <code>HOSTS.TXT</code>, tenue par l'équipe d'<strong>Elizabeth Feinler</strong> au SRI, en Californie. Chaque
       nouvel ordinateur devait y être ajouté. Quand le réseau a grandi, la liste est devenue ingérable : en 1983,
       Paul Mockapetris publie la première description du DNS (RFC 882), qui répartit l'annuaire entre de
       nombreux serveurs.
     </p>
+    </div>
     <p slot="verifie">
       <code>dig rouages.net</code> ou <code>dig +trace rouages.net</code> (Linux, macOS) ;
       <code>nslookup rouages.net</code> (Windows).
@@ -178,10 +182,13 @@ const etapes = [
       sur mobile comme, de plus en plus, sur le fixe.
     </p>
     <p slot="decide">L'IEEE (normes Wi-Fi, IEEE 802.11, et Ethernet, IEEE 802.3) ; ton fournisseur d'accès ; l'Arcep, qui régule les opérateurs.</p>
-    <p slot="histoire">
+    <div slot="histoire">
+      <Illustration id="radia-perlman" />
+      <p>
       <strong>Radia Perlman</strong> publie en 1985 l'algorithme de l'arbre couvrant, qui
       permet de relier de nombreux segments Ethernet par des ponts sans que les messages tournent en rond.
     </p>
+    </div>
     <p slot="verifie">
       <code>ip addr</code> ou <code>ipconfig</code> (adresse privée), puis un site « quelle est
       mon IP » (adresse publique). En IPv4 elles diffèrent ; en IPv6, ce peut être la même.
@@ -214,11 +221,14 @@ const etapes = [
       L'<Terme id="ietf">IETF</Terme>, qui travaille par « consensus approximatif » et publie les
       {' '}<Terme id="rfc">RFC</Terme>.
     </p>
-    <p slot="histoire">
+    <div slot="histoire">
+      <Illustration id="louis-pouzin" />
+      <p>
       Le réseau CYCLADES de <strong>Louis Pouzin</strong> (première démonstration en 1973), fondé sur
       le datagramme : ce sont les ordinateurs, et non le réseau, qui garantissent la livraison. Puis TCP de
       <strong>Vint Cerf et Bob Kahn</strong> (1974), dont l'article cite CYCLADES.
     </p>
+    </div>
     <p slot="verifie">
       Outils de développement → onglet Réseau → clic droit sur l'en-tête du tableau pour
       afficher la colonne « Protocole » (<code>h2</code>, <code>h3</code>…).
@@ -301,11 +311,14 @@ const etapes = [
       du net (règlement européen 2015/2120, contrôlé en France par l'Arcep) ; les États
       (coupures, censure).
     </p>
-    <p slot="histoire">
+    <div slot="histoire">
+      <Illustration id="cable-transatlantique-1858" />
+      <p>
       Les câbles sous-marins (le premier câble transatlantique, en 1858, ne fonctionne qu'environ trois semaines ; le
       premier lien durable date de 1866) ; <strong>Kilnam Chon</strong> et le premier réseau
       TCP/IP d'Asie (1982) ; <strong>Nii Quaynor</strong> et la connexion du Ghana (1993-1995).
     </p>
+    </div>
     <p slot="verifie"><code>traceroute rouages.net</code> (<code>tracert</code> sous Windows).</p>
     <ul slot="mythes">
       <li><strong>« Internet passe par satellite. »</strong> Non : l'immense majorité du trafic intercontinental passe par câble.</li>

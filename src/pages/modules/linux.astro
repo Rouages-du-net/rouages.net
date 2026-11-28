@@ -1,4 +1,5 @@
 ---
+import Illustration from '../../components/Illustration.astro';
 import EnConstruction from '../../components/EnConstruction.astro';
 import Base from '../../layouts/Base.astro';
 import Etape from '../../components/Etape.astro';
@@ -79,6 +80,7 @@ const etapes = [
       apparaissent comme des fichiers.
     </p>
     <div slot="histoire">
+      <Illustration id="pdp-7" />
       <p>
         Cet arbre unique vient d'Unix, né en 1969 aux Bell Labs (États-Unis), sur un mini-ordinateur PDP-7 peu utilisé,
         autour de Ken Thompson, Dennis
@@ -212,6 +214,7 @@ const etapes = [
       <code>umask</code> (souvent 022, ou 002 quand chaque personne a son propre groupe) retire des droits aux fichiers qu'on crée.
     </p>
     <div slot="histoire">
+      <Illustration id="dennis-ritchie" />
       <p>
         Un droit sur les fichiers a été breveté : en 1973, Dennis Ritchie dépose pour les Bell Labs le brevet
         « Protection of data file contents ». Les bits de permission existaient déjà ; le brevet ajoute un bit qui

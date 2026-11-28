@@ -1,4 +1,5 @@
 ---
+import Illustration from '../../components/Illustration.astro';
 import EnConstruction from '../../components/EnConstruction.astro';
 import Base from '../../layouts/Base.astro';
 import Etape from '../../components/Etape.astro';
@@ -70,6 +71,7 @@ const etapes = [
       une machine : ton ordinateur en a souvent plusieurs (Wi-Fi, câble, IPv4 et IPv6).
     </p>
     <div slot="histoire">
+      <Illustration id="jon-postel" />
       <p>
         IPv4 est décrit en septembre 1981 dans la RFC 791, éditée par <strong>Jon Postel</strong>. Le 3 février 2011, l'IANA, qui gère la réserve
         mondiale, distribue ses derniers blocs : un /8 (environ 16,8 millions d'adresses) à chacun des cinq
