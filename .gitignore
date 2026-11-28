@@ -9,3 +9,4 @@ playwright-report/
 # Paquets Python téléchargés par erreur (jamais utiles au site)
 *.whl
 __pycache__/
+.*.part

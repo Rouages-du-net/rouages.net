@@ -1,0 +1,194 @@
+---
+// « Tout internet sur une page » : la carte de l'internet du 25 février 1982,
+// redessinée (module « Adresses IP et masques », encart histoire des classes).
+// La topologie (quels réseaux, quelles passerelles, quelles adresses) vient de
+// la carte dessinée à la main par Jon Postel (ISI) ; la mise en page est la
+// nôtre. Noms des réseaux : RFC 790 (septembre 1981). Classes : RFC 791.
+// Voir docs/sources/bases-ip.md, § « Carte de 1982 ».
+
+interface Reseau { id: string; nom: string; num: number; x: number; y: number }
+interface Passerelle { id: string; nom: string; x: number; y: number; liens: [string, string][] }
+
+const RESEAUX: Reseau[] = [
+  { id: 'arpa', nom: 'ARPANET', num: 10, x: 330, y: 250 },
+  { id: 'sripr1', nom: 'SRI-PR1', num: 2, x: 70, y: 40 },
+  { id: 'sripr2', nom: 'SRI-PR2', num: 6, x: 70, y: 95 },
+  { id: 'sacpr', nom: 'SAC-PR', num: 47, x: 70, y: 150 },
+  { id: 'braggpr', nom: 'BRAGG-PR', num: 9, x: 70, y: 205 },
+  { id: 'lcs', nom: 'LCS NET', num: 18, x: 575, y: 40 },
+  { id: 'edn', nom: 'EDN-NET', num: 21, x: 575, y: 95 },
+  { id: 'comsat', nom: 'COMSAT', num: 29, x: 600, y: 245 },
+  { id: 'clark', nom: 'CLARKNET', num: 8, x: 455, y: 160 },
+  { id: 'intelpost', nom: 'INTELPOST', num: 43, x: 600, y: 140 },
+  { id: 'rcc', nom: 'RCCNET', num: 3, x: 175, y: 385 },
+  { id: 'bbnpr', nom: 'BBN PR NET', num: 1, x: 175, y: 545 },
+  { id: 'fiber', nom: 'FIBERNET', num: 24, x: 265, y: 545 },
+  { id: 'sattest', nom: 'SAT-TEST', num: 31, x: 55, y: 320 },
+  { id: 'lntest', nom: 'LN-TEST', num: 41, x: 60, y: 450 },
+  { id: 'satnet', nom: 'SATNET', num: 4, x: 400, y: 385 },
+  { id: 'ucl', nom: 'UCLNET', num: 11, x: 605, y: 482 },
+  { id: 'null', nom: 'NULLNET', num: 35, x: 590, y: 402 },
+  { id: 'ppsn', nom: 'PPSN', num: 25, x: 590, y: 288 },
+  { id: 'ndretiu', nom: 'NDRE-TIU', num: 48, x: 385, y: 560 },
+  { id: 'ndrering', nom: 'NDRE-RING', num: 50, x: 505, y: 560 },
+];
+
+const PASSERELLES: Passerelle[] = [
+  { id: 'sri1', nom: 'SRI-1', x: 185, y: 40, liens: [['sripr1', '2.0.0.11'], ['arpa', '10.3.0.51']] },
+  { id: 'sri2', nom: 'SRI-2', x: 185, y: 95, liens: [['sripr2', '6.0.0.11'], ['arpa', '10.1.0.51']] },
+  { id: 'sac', nom: 'SAC', x: 185, y: 150, liens: [['sacpr', '47.0.0.11'], ['arpa', '10.3.0.80']] },
+  { id: 'bragg', nom: 'BRAGG', x: 185, y: 205, liens: [['braggpr', '9.0.0.11'], ['arpa', '10.0.0.38']] },
+  { id: 'mit', nom: 'MIT', x: 460, y: 40, liens: [['lcs', '18.8.0.4'], ['arpa', '10.0.0.77']] },
+  { id: 'edngw', nom: 'EDN', x: 460, y: 95, liens: [['edn', '21.0.0.2'], ['arpa', '10.3.0.20']] },
+  { id: 'comsat1', nom: 'COMSAT 1', x: 470, y: 250, liens: [['arpa', '10.3.0.17'], ['comsat', '29.0.7.2']] },
+  { id: 'comsat2', nom: 'COMSAT 2', x: 545, y: 195, liens: [['clark', '8.0.0.39'], ['intelpost', '43.0.15.2'], ['comsat', '29.0.1.2']] },
+  { id: 'bbn0', nom: 'BBN 0', x: 395, y: 320, liens: [['arpa', '10.3.0.40'], ['satnet', '4.0.0.61']] },
+  { id: 'bbn1', nom: 'BBN 1', x: 255, y: 320, liens: [['arpa', '10.3.0.72'], ['rcc', '3.3.0.8']] },
+  { id: 'bbn2', nom: 'BBN 2', x: 140, y: 320, liens: [['arpa', '10.2.0.5'], ['rcc', '3.2.0.5']] },
+  { id: 'bbn3', nom: 'BBN 3', x: 265, y: 465, liens: [['rcc', '3.2.0.50'], ['fiber', '24.2.0.1']] },
+  { id: 'bbn4', nom: 'BBN 4', x: 175, y: 465, liens: [['rcc', '3.0.0.62'], ['bbnpr', '1.0.0.11']] },
+  { id: 'bbn5', nom: 'BBN 5', x: 60, y: 385, liens: [['rcc', '3.3.0.9'], ['sattest', '31.0.0.61'], ['lntest', '41.0.0.5']] },
+  { id: 'uclgw', nom: 'UCL', x: 480, y: 425, liens: [['satnet', '4.0.0.60'], ['null', '35.7.0.0'], ['ucl', '11.3.0.42']] },
+  { id: 'rsre', nom: 'RSRE', x: 590, y: 345, liens: [['ppsn', '25.6.0.0'], ['null', '35.0.0.6']] },
+  { id: 'ndre', nom: 'NDRE', x: 400, y: 465, liens: [['satnet', '4.0.0.38'], ['ndretiu', '48.0.0.4'], ['ndrering', '50.0.0.4']] },
+];
+
+const parId = Object.fromEntries(RESEAUX.map((r) => [r.id, r]));
+// Position de l'étiquette d'adresse : au milieu de la liaison, juste au-dessus.
+// Liaison presque verticale : étiquette à droite du trait.
+const etiquette = (p: Passerelle, r: Reseau) =>
+  Math.abs(r.x - p.x) < 20
+    ? { x: (p.x + r.x) / 2 + 5, y: (p.y + r.y) / 2 + 3, ancre: 'start' }
+    : { x: (p.x + r.x) / 2, y: (p.y + r.y) / 2 - 4, ancre: 'middle' };
+const desc =
+  `Carte redessinée de l'internet du 25 février 1982 : ${RESEAUX.length} réseaux et ${PASSERELLES.length} passerelles. ` +
+  `Au centre, l'ARPANET (réseau 10). Chaque passerelle relie deux ou trois réseaux et possède une adresse dans chacun.`;
+---
+<div class="anim carte-1982" data-carte-1982 data-nb-reseaux={RESEAUX.length} data-nb-passerelles={PASSERELLES.length}>
+  <figure class="cadre-carte">
+    <svg viewBox="0 0 660 630" role="img" aria-labelledby="carte-1982-titre carte-1982-desc">
+      <title id="carte-1982-titre">L'internet en février 1982</title>
+      <desc id="carte-1982-desc">{desc}</desc>
+      <g class="liens">
+        {PASSERELLES.flatMap((p) => p.liens.map(([r]) => (
+          <line x1={p.x} y1={p.y} x2={parId[r].x} y2={parId[r].y} data-lien={`${p.id} ${r}`} />
+        )))}
+      </g>
+      <g class="reseaux">
+        {RESEAUX.map((r) => (
+          <g class:list={['reseau', { central: r.id === 'arpa' }]} data-reseau={r.id}>
+            <ellipse cx={r.x} cy={r.y} rx={r.id === 'arpa' ? 66 : 50} ry={r.id === 'arpa' ? 26 : 20} />
+            <text x={r.x} y={r.y - 2}>{r.nom}</text>
+            <text class="num" x={r.x} y={r.y + 12}>{r.num}</text>
+          </g>
+        ))}
+      </g>
+      <g class="passerelles">
+        {PASSERELLES.map((p) => (
+          <g class="passerelle" data-passerelle={p.id}>
+            <rect x={p.x - 30} y={p.y - 10} width="60" height="20" rx="3" />
+            <text x={p.x} y={p.y + 4}>{p.nom}</text>
+          </g>
+        ))}
+      </g>
+      <g class="adresses" aria-hidden="true">
+        {PASSERELLES.flatMap((p) => p.liens.map(([r, adr]) => {
+          const e = etiquette(p, parId[r]);
+          return <text x={e.x} y={e.y} text-anchor={e.ancre} data-adresse={`${p.id} ${r}`}>{adr}</text>;
+        }))}
+      </g>
+    </svg>
+    <figcaption>
+      Redessinée d'après la carte tracée à la main par Jon Postel le 25 février 1982. Ovales : réseaux, avec leur
+      numéro ; rectangles : passerelles (on dirait aujourd'hui routeurs).
+    </figcaption>
+  </figure>
+
+  <div class="anim-repli">
+    <p>
+      En février 1982, tout internet tient sur une page : {RESEAUX.length} réseaux reliés par {PASSERELLES.length}
+      passerelles. Au centre, l'ARPANET porte le numéro 10 : toutes ses adresses commencent par 10. Une passerelle a
+      une adresse dans chaque réseau qu'elle relie, par exemple 10.3.0.51 côté ARPANET et 2.0.0.11 côté réseau radio
+      SRI-PR1. Le premier nombre de l'adresse dit le réseau : c'est la classe A, qui n'offre que 128 numéros.
+    </p>
+  </div>
+
+  <div class="anim-scene" hidden>
+    <p class="anim-legende" aria-live="polite"></p>
+    <div class="anim-commandes">
+      <button type="button" data-action="precedent">◀ Précédent</button>
+      <span class="anim-compteur"></span>
+      <button type="button" data-action="suivant">Suivant ▶</button>
+      <button type="button" data-action="recommencer">↺ Recommencer</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { activerScene, pasAPas } from '../../../lib/pasapas';
+
+  document.querySelectorAll<HTMLElement>('[data-carte-1982]').forEach((racine) => {
+    activerScene(racine);
+    const svg = racine.querySelector('svg')!;
+    const tous = (sel: string) => [...svg.querySelectorAll<SVGElement>(sel)];
+
+    function eclairer(reseaux: string[], passerelles: string[], adresses: 'aucune' | 'choisies' | 'toutes') {
+      const actif = reseaux.length + passerelles.length > 0;
+      svg.classList.toggle('focus', actif);
+      tous('[data-reseau]').forEach((g) => g.classList.toggle('vu', reseaux.includes(g.dataset.reseau!)));
+      tous('[data-passerelle]').forEach((g) => g.classList.toggle('vu', passerelles.includes(g.dataset.passerelle!)));
+      tous('[data-lien]').forEach((l) => {
+        const [p, r] = l.dataset.lien!.split(' ');
+        l.classList.toggle('vu', passerelles.includes(p) && reseaux.includes(r));
+      });
+      tous('[data-adresse]').forEach((t) => {
+        const [p, r] = t.dataset.adresse!.split(' ');
+        t.classList.toggle('vu', adresses === 'toutes' || (adresses === 'choisies' && passerelles.includes(p) && reseaux.includes(r)));
+      });
+    }
+
+    const ETAPES: (() => string)[] = [
+      () => {
+        eclairer([], [], 'aucune');
+        return `Le 25 février 1982, Jon Postel dessine tout internet sur une page : ${racine.dataset.nbReseaux} réseaux (les ovales) reliés par ${racine.dataset.nbPasserelles} passerelles (les rectangles), les ancêtres de nos routeurs.`;
+      },
+      () => {
+        eclairer(['arpa'], [], 'aucune');
+        return 'Au centre, l’ARPANET. Son numéro de réseau est 10 : toutes ses adresses commencent par 10.';
+      },
+      () => {
+        eclairer(['arpa', 'sripr1'], ['sri1'], 'choisies');
+        return 'Une passerelle a une adresse dans chaque réseau qu’elle relie. SRI-1 est 10.3.0.51 côté ARPANET et 2.0.0.11 côté SRI-PR1, un réseau radio. Le premier nombre dit le réseau, le reste désigne la machine.';
+      },
+      () => {
+        eclairer(['arpa', 'satnet', 'ucl', 'null', 'ppsn', 'ndretiu', 'ndrering'], ['bbn0', 'uclgw', 'rsre', 'ndre'], 'aucune');
+        return 'SATNET (réseau 4), l’« Atlantic Satellite Network », passe par satellite. Derrière lui : UCLNET (11), le réseau d’University College London, et d’autres réseaux de l’autre côté de l’Atlantique.';
+      },
+      () => {
+        eclairer([], [], 'toutes');
+        return 'Toutes les adresses de la carte. Un réseau, un numéro sur le premier octet : c’est la classe A de la RFC 791, qui n’en offre que 128. En 1981, la RFC 790 en attribue déjà 43, dont le 12 à CYCLADES, le réseau français de Louis Pouzin.';
+      },
+    ];
+    pasAPas(racine, () => ETAPES.length, (n) => ETAPES[n - 1]()).aller(1);
+  });
+</script>
+
+<style>
+  .cadre-carte { margin: 0; }
+  svg { display: block; width: 100%; height: auto; max-width: 40rem; margin: 0 auto; }
+  figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.4rem; }
+  .liens line { stroke: var(--ill-reseau); stroke-width: 1.5; transition: opacity 0.3s, stroke 0.3s; }
+  .reseau ellipse { fill: var(--card); stroke: var(--fg); stroke-width: 1.8; transition: opacity 0.3s, fill 0.3s; }
+  .reseau.central ellipse { stroke-width: 2.6; }
+  .reseau text, .passerelle text { fill: var(--fg); font: 600 11px var(--police); text-anchor: middle; }
+  .reseau .num { font: 700 12px var(--police-mono); fill: var(--accent); }
+  .reseau.central text { font-size: 13px; }
+  .passerelle rect { fill: var(--bg); stroke: var(--ill-serveur); stroke-width: 1.8; }
+  .passerelle text { font-size: 10px; }
+  .adresses text { font: 9.5px var(--police-mono); fill: var(--accent-2); opacity: 0; paint-order: stroke; stroke: var(--card); stroke-width: 3px; transition: opacity 0.3s; }
+  .adresses text.vu { opacity: 1; }
+  /* Mise en avant : le reste s'efface. */
+  svg.focus .reseau:not(.vu), svg.focus .passerelle:not(.vu), svg.focus .liens line:not(.vu) { opacity: 0.25; }
+  .reseau.vu ellipse { fill: color-mix(in srgb, var(--soleil) 45%, var(--card)); }
+  .liens line.vu { stroke: var(--accent-2); stroke-width: 2.5; }
+</style>

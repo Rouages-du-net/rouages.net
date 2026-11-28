@@ -13,6 +13,9 @@ for (const url of pages()) {
         await page.goto(url);
         await page.waitForLoadState('networkidle');
         expect(await largeur(page), 'défilement horizontal').toBeLessThanOrEqual(w);
+        // Encarts ouverts (histoire, vérifie toi-même, illustrations…) : toujours pas de débordement.
+        await page.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; }));
+        expect(await largeur(page), 'défilement horizontal, encarts ouverts').toBeLessThanOrEqual(w);
         expect(err).toEqual([]);
         // Les scènes animées ont pris la place de leur repli.
         expect(await page.locator('.anim-repli:visible').count()).toBe(0);
