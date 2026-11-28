@@ -1,6 +1,51 @@
 {
-  "genere_le": "2026-11-27T15:33:46.239Z",
+  "genere_le": "2026-11-28T14:29:50.155Z",
   "items": [
+    {
+      "titre": "Flock : Manhack Nettoyage",
+      "lien": "https://next.ink/270650/flock-manhack-nettoyage/",
+      "date": "2026-11-28T12:37:00.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-11-28T14:29:50.155Z"
+    },
+    {
+      "titre": "NVIDIA accepte de verser 290 millions de dollars pour solder le litige sur le minage",
+      "lien": "https://next.ink/270694/nvidia-accepte-de-verser-290-millions-de-dollars-pour-solder-le-litige-sur-le-minage/",
+      "date": "2026-11-27T16:30:37.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-11-28T14:29:50.155Z"
+    },
+    {
+      "titre": "Oui, on peut faire tourner macOS sur une base Linux",
+      "lien": "https://next.ink/270674/oui-on-peut-faire-tourner-macos-sur-une-base-linux/",
+      "date": "2026-11-27T15:51:00.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-11-28T14:29:50.155Z"
+    },
     {
       "titre": "☕️ Le New York Times interdit Photoshop 2027 à ses photographes à cause de l’IA",
       "lien": "https://next.ink/brief-article/le-new-york-times-interdit-photoshop-2027-a-ses-photographes-a-cause-de-lia/",
