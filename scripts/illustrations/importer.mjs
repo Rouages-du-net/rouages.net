@@ -12,7 +12,7 @@
 // Licences acceptées : domaine public, CC0, CC BY, CC BY-SA (pas de NC ni ND).
 // Voir docs/ILLUSTRATIONS.md.
 import { execFileSync } from 'node:child_process';
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 
 const UA = 'RouagesDuNet-research/0.1 (https://rouages.net)';
 const DONNEES = 'src/data/illustrations.json';
@@ -90,7 +90,14 @@ async function principal() {
 
       const ext = info.thumburl.split('?')[0].match(/\.(jpe?g|png|webp|gif)$/i)?.[1].toLowerCase().replace('jpeg', 'jpg') ?? 'png';
       const fichier = `${id}.${ext}`;
-      telecharger(info.thumburl, `${DOSSIER}/${fichier}`);
+      // Fichier temporaire : un refus (429) ne doit jamais laisser une page d'erreur à la place de l'image.
+      const temporaire = `${DOSSIER}/.${fichier}.part`;
+      try {
+        telecharger(info.thumburl, temporaire);
+        renameSync(temporaire, `${DOSSIER}/${fichier}`);
+      } finally {
+        rmSync(temporaire, { force: true });
+      }
       fiches[id] = {
         fichier,
         alt: '',

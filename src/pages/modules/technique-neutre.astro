@@ -1,4 +1,5 @@
 ---
+import Illustration from '../../components/Illustration.astro';
 import EnConstruction from '../../components/EnConstruction.astro';
 import Base from '../../layouts/Base.astro';
 import Etape from '../../components/Etape.astro';
@@ -280,6 +281,7 @@ const etapes = [
         années 1980 ; dans le monde, ses dernières pompes ferment
         en Algérie en juillet 2021, selon l'ONU.
       </p>
+      <Illustration id="mario-molina" />
       <p>
         Les CFC sont un autre exemple. Ces gaz servaient dans les bombes aérosol, les réfrigérateurs et les
         mousses : stables et non toxiques, ils semblaient idéaux. En 1974, Mario Molina, né à Mexico, et
@@ -342,13 +344,16 @@ const etapes = [
         loin : « La lumière électrique est de l'information pure. C'est un médium sans message. »
       </p>
     </div>
-    <p slot="mythes">
+    <div slot="mythes">
+      <Illustration id="jikji" />
+      <p>
       <strong>« Gutenberg a inventé l'imprimerie. »</strong> On l'associe souvent à la révolution de
       l'imprimé, mais l'impression à caractères mobiles métalliques l'a précédé. Le plus ancien livre
       conservé imprimé ainsi, le <em>Jikji</em>, a été imprimé en 1377 à Cheongju (Corée), 78 ans avant
       la Bible de Gutenberg ; il est conservé à la Bibliothèque nationale de France et inscrit au
       registre Mémoire du monde de l'UNESCO depuis 2001.
     </p>
+    </div>
   </Etape>
 
   <section class="final" id="bilan" data-ecran aria-labelledby="titre-final">

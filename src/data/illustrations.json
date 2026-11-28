@@ -1,4 +1,15 @@
 {
+  "aaron-swartz": {
+    "fichier": "aaron-swartz.jpg",
+    "alt": "Un jeune homme aux cheveux bruns bouclés, en tee-shirt marron, sourit lors d'une soirée.",
+    "legende": "Aaron Swartz lors d'un événement de Creative Commons, en décembre 2008.",
+    "auteur": "Fred Benenson",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Aaron_Swartz_profile.jpg",
+    "date": "2008-12-13",
+    "importe": "2026-11-28"
+  },
   "cable-transatlantique-1858": {
     "fichier": "cable-transatlantique-1858.jpg",
     "alt": "Aquarelle : un grand voilier de guerre déroule un câble dans une mer agitée ; une baleine sort de l'eau près du câble.",
@@ -8,6 +19,39 @@
     "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
     "source": "https://commons.wikimedia.org/wiki/File:H.M.S._Agamemnon_Laying_the_Atlantic_Telegraph_Cable_in_1858-_a_Whale_Crosses_the_Line_MET_DP801262.jpg",
     "date": "1865–66",
+    "importe": "2026-11-28"
+  },
+  "cables-sous-marins": {
+    "fichier": "cables-sous-marins.jpg",
+    "alt": "Quatre tronçons de câbles sous-marins coupés et posés debout, du plus épais (avec armure d'acier) au plus fin ; on voit au centre de chacun le tube qui protège les fibres.",
+    "legende": "Échantillons de câbles sous-marins de télécommunications : du câble à double armure, posé près des côtes, au câble léger des grands fonds.",
+    "auteur": "Lonnie Hagadorn",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Submarine_Optical_Cables.jpg",
+    "date": "2006-08-17",
+    "importe": "2026-11-28"
+  },
+  "code-talkers-navajos": {
+    "fichier": "code-talkers-navajos.jpg",
+    "alt": "Photo noir et blanc : deux soldats accroupis dans la jungle, l'un parle dans le combiné d'une radio portable posée au sol.",
+    "legende": "Henry Blake Jr. et George H. Kirk, code talkers navajos d'une unité de transmission des Marines, à Bougainville en décembre 1943.",
+    "auteur": "Signal Corps Archive",
+    "licence": "Public domain",
+    "licenceUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Cpl._Henry_Blake_Jr.,_(left)_and_PFC_George_H._Kirk,_Navajo_Indians_serving_with_a_Marine_Signal_Unit.jpg",
+    "date": "2017-03-12 11:20:46",
+    "importe": "2026-11-28"
+  },
+  "colossus-wrns": {
+    "fichier": "colossus-wrns.jpg",
+    "alt": "Photo noir et blanc : deux femmes travaillent devant une grande machine faite de panneaux, de lampes et de bandes de papier perforé.",
+    "legende": "Dorothy Du Boisson et Elsie Booker, du service féminin de la Royal Navy, devant un Colossus à Bletchley Park. Archives nationales britanniques.",
+    "auteur": "Auteur·e inconnu·e",
+    "licence": "Public domain",
+    "licenceUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Colossus.jpg",
+    "date": "1943",
     "importe": "2026-11-28"
   },
   "dennis-ritchie": {
@@ -21,6 +65,17 @@
     "date": "",
     "importe": "2026-11-28"
   },
+  "elinor-ostrom": {
+    "fichier": "elinor-ostrom.jpg",
+    "alt": "Portrait d'une femme âgée aux cheveux gris clair, lunettes, col roulé blanc et veste à motifs.",
+    "legende": "L'économiste Elinor Ostrom lors de la conférence de presse des lauréat·es du prix d'économie, à Stockholm en décembre 2009.",
+    "auteur": "Holger Motzkau",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Elinor_Ostrom_close-up_(cropped).jpg",
+    "date": "2009-12-07 09:12:33",
+    "importe": "2026-11-28"
+  },
   "elizabeth-feinler": {
     "fichier": "elizabeth-feinler.jpg",
     "alt": "Elizabeth Feinler, cheveux courts et lunettes, sourit en parlant dans un micro.",
@@ -32,6 +87,28 @@
     "date": "2006-12",
     "importe": "2026-11-28"
   },
+  "eniac-programmeuses": {
+    "fichier": "eniac-programmeuses.jpg",
+    "alt": "Photo noir et blanc : deux femmes debout règlent les panneaux couverts de câbles et de boutons d'un très grand calculateur qui occupe tout le mur.",
+    "legende": "Jean Jennings Bartik (à gauche) et Fran Bilas préparent l'ENIAC pour sa présentation publique de février 1946. Photo de l'US Army.",
+    "auteur": "Unidentified U.S. Army photographer",
+    "licence": "Public domain",
+    "licenceUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Two_women_operating_ENIAC_(full_resolution).jpg",
+    "date": "1946",
+    "importe": "2026-11-28"
+  },
+  "grace-hopper": {
+    "fichier": "grace-hopper.jpg",
+    "alt": "Portrait officiel d'une femme âgée en uniforme d'officier de marine et casquette, bras croisés, devant un drapeau des États-Unis.",
+    "legende": "Grace Hopper, alors commodore de la marine américaine, en 1984.",
+    "auteur": "James S. Davis",
+    "licence": "Public domain",
+    "licenceUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Commodore_Grace_M._Hopper,_USN_(covered).jpg",
+    "date": "1984-01-20",
+    "importe": "2026-11-28"
+  },
   "imp-arpanet": {
     "fichier": "imp-arpanet.jpg",
     "alt": "Façade beige d'une machine avec deux rangées de voyants et d'interrupteurs, et une plaque « Interface Message Processor ».",
@@ -41,6 +118,17 @@
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "source": "https://commons.wikimedia.org/wiki/File:Interface_Message_Processor_Front_Panel.jpg",
     "date": "2011-10-29",
+    "importe": "2026-11-28"
+  },
+  "jikji": {
+    "fichier": "jikji.jpg",
+    "alt": "Un livre ancien ouvert, aux pages jaunies couvertes de colonnes de caractères chinois imprimés, présenté dans une vitrine.",
+    "legende": "Le Jikji, imprimé en 1377 à Cheongju (Corée) avec des caractères métalliques mobiles, exposé à la Bibliothèque nationale de France en 2023.",
+    "auteur": "Zythème",
+    "licence": "CC0",
+    "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Jikji.jpg",
+    "date": "2023-07-16 15:59:25",
     "importe": "2026-11-28"
   },
   "jon-postel": {
@@ -65,6 +153,28 @@
     "date": "1994",
     "importe": "2026-11-28"
   },
+  "kate-crawford": {
+    "fichier": "kate-crawford.jpg",
+    "alt": "Une femme aux cheveux roux mi-longs, en noir, parle derrière un pupitre sur une scène.",
+    "legende": "Kate Crawford au festival SXSW d'Austin (États-Unis), en mars 2019.",
+    "auteur": "nrkbeta",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kate_Crawford_@_SXSW_2019_(46438155835).jpg",
+    "date": "2019-03-09 20:35",
+    "importe": "2026-11-28"
+  },
+  "katherine-johnson": {
+    "fichier": "katherine-johnson.jpg",
+    "alt": "Photo noir et blanc : une femme en blouse claire écrit sur de grandes feuilles posées sur un bureau, à côté d'une calculatrice de bureau et d'un globe céleste.",
+    "legende": "Katherine Johnson au travail au centre de recherche de Langley de la NASA, en décembre 1962.",
+    "auteur": "NASA Langley Research Center / NASA , Bob Nye",
+    "licence": "Public domain",
+    "licenceUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Katherine_G_Johnson_at_Work_(LRC-1962-B701_P-09381).tiff",
+    "date": "Taken on 7 December 1962",
+    "importe": "2026-11-28"
+  },
   "kilnam-chon": {
     "fichier": "kilnam-chon.jpg",
     "alt": "Kilnam Chon, crâne dégarni, lunettes et barbe grise, assis sur un tabouret, rit en tenant un micro.",
@@ -74,6 +184,39 @@
     "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
     "source": "https://commons.wikimedia.org/wiki/File:Chon_Kil-Nam_and_Song_Jae-Kyung.jpg",
     "date": "2012-10-12 18:55:04",
+    "importe": "2026-11-28"
+  },
+  "latanya-sweeney": {
+    "fichier": "latanya-sweeney.jpg",
+    "alt": "Une femme noire aux cheveux courts gris, lunettes, en tailleur gris, assise sur une scène, parle lors d'un débat.",
+    "legende": "Latanya Sweeney lors d'un débat de la Knight Foundation à New York, en novembre 2017.",
+    "auteur": "Parker Higgins",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Latanya_Sweeney_at_a_Knight_News_Challenge_event_in_New_York_City,_November_2017.jpg",
+    "date": "2017-11-16 15:59:00",
+    "importe": "2026-11-28"
+  },
+  "leibniz-arithmetique-binaire": {
+    "fichier": "leibniz-arithmetique-binaire.png",
+    "alt": "Page imprimée ancienne : à gauche, une colonne de nombres écrits avec des 0 et des 1, de 0 à 32 ; à droite, des exemples d'addition, de soustraction, de multiplication et de division en binaire.",
+    "legende": "La table des nombres en binaire de l'« Explication de l'arithmétique binaire », publiée par Leibniz à Paris en 1703.",
+    "auteur": "Gottfried Wilhelm Leibniz",
+    "licence": "Public domain",
+    "licenceUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Leibniz_binary_system_1703.png",
+    "date": "1703",
+    "importe": "2026-11-28"
+  },
+  "lina-khan": {
+    "fichier": "lina-khan.jpg",
+    "alt": "Portrait officiel d'une jeune femme aux cheveux bruns, en tenue sombre.",
+    "legende": "Lina Khan, présidente de la FTC de 2021 à 2025 (portrait officiel).",
+    "auteur": "Federal Trade Commission",
+    "licence": "Public domain",
+    "licenceUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Lina_Khan,_FTC_Chair.jpg",
+    "date": "2021-09-10 14:24:44",
     "importe": "2026-11-28"
   },
   "linus-torvalds": {
@@ -98,6 +241,61 @@
     "date": "2013-12-04 20:49:10",
     "importe": "2026-11-28"
   },
+  "margrethe-vestager": {
+    "fichier": "margrethe-vestager.jpg",
+    "alt": "Une femme aux cheveux gris courts, en veste sombre, parle lors d'une conférence.",
+    "legende": "Margrethe Vestager, commissaire européenne à la concurrence, à Bruxelles en avril 2015.",
+    "auteur": "Friends of Europe from Brussels, Belgium",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Conversation_with_Margrethe_Vestager,_European_Commissioner_for_Competition_(17222242662).jpg",
+    "date": "2015-04-21 13:36",
+    "importe": "2026-11-28"
+  },
+  "mario-molina": {
+    "fichier": "mario-molina.jpg",
+    "alt": "Un homme âgé, lunettes et moustache grises, en costume gris et cravate jaune, sourit.",
+    "legende": "Le chimiste mexicain Mario Molina, prix Nobel de chimie 1995, à Stockholm en mai 2011.",
+    "auteur": "Janwikifoto",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mario_Molina_1c389_8385_(cropped).jpg",
+    "date": "2011-05-17",
+    "importe": "2026-11-28"
+  },
+  "masatoshi-shima-stan-mazor": {
+    "fichier": "masatoshi-shima-stan-mazor.jpg",
+    "alt": "Deux hommes âgés en smoking, une rose rouge à la boutonnière, posent devant un panneau d'exposition intitulé « Intel 4004 Team ».",
+    "legende": "Masatoshi Shima (à gauche) et Stan Mazor, deux des concepteurs de l'Intel 4004, au Computer History Museum en octobre 2009.",
+    "auteur": "Dicklyon",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Shima_and_Mazor.jpg",
+    "date": "2009-10-20 18:20:48",
+    "importe": "2026-11-28"
+  },
+  "max-schrems": {
+    "fichier": "max-schrems.jpg",
+    "alt": "Un jeune homme en chemise sombre sourit, assis derrière un micro sur une scène éclairée.",
+    "legende": "Max Schrems aux Big Brother Awards de Bielefeld (Allemagne), en avril 2015.",
+    "auteur": "Eleleleven from Bielefeld, Deutschland",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2015_Max_Schrems_(17227117226)_(cropped).jpg",
+    "date": "2015-04-17 19:11",
+    "importe": "2026-11-28"
+  },
+  "minitel-1": {
+    "fichier": "minitel-1.jpg",
+    "alt": "Un terminal Minitel beige : petit écran cathodique bombé posé sur un clavier rabattable aux touches claires.",
+    "legende": "Un Minitel 1, le modèle de 1982, exposé à La Défense en 2007.",
+    "auteur": "Deep silence (Mikaël Restoux)",
+    "licence": "CC BY 2.5",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Minitel_1.JPG",
+    "date": "2007-06-26",
+    "importe": "2026-11-28"
+  },
   "nii-quaynor": {
     "fichier": "nii-quaynor.jpg",
     "alt": "Nii Quaynor, lunettes et barbe grise, en polo bleu et veste sombre, sourit.",
@@ -107,6 +305,17 @@
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Nii_Quaynor_2.jpg",
     "date": "2023-08-22 14:21:19",
+    "importe": "2026-11-28"
+  },
+  "panoptique-bentham": {
+    "fichier": "panoptique-bentham.jpg",
+    "alt": "Gravure d'architecte : en haut, la coupe d'un bâtiment circulaire à plusieurs étages, avec une tour au centre ; en bas, le plan en demi-cercle des cellules disposées autour de la tour.",
+    "legende": "Coupe et plan du panoptique de Jeremy Bentham, dessinés par l'architecte Willey Reveley en 1791.",
+    "auteur": "Plinio the elder",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Plan_of_Jeremy_Bentham%27s_panopticon_prison,_drawn_by_Willey_Reveley_in_1791.jpg",
+    "date": "2020-11-10",
     "importe": "2026-11-28"
   },
   "pdp-7": {
@@ -140,6 +349,50 @@
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
     "source": "https://commons.wikimedia.org/wiki/File:Radia_Perlman.png",
     "date": "2013-08-29 06:22:58",
+    "importe": "2026-11-28"
+  },
+  "roger-dingledine": {
+    "fichier": "roger-dingledine.jpg",
+    "alt": "Un homme à lunettes, en tee-shirt vert et badge de conférence, tient dans ses bras un gros oignon violet décoratif, le symbole de Tor.",
+    "legende": "Roger Dingledine, cofondateur du Tor Project, en août 2023.",
+    "auteur": "Epachamo",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Roger_Dingledine_in_2023.jpg",
+    "date": "2023-08-12",
+    "importe": "2026-11-28"
+  },
+  "sophie-wilson": {
+    "fichier": "sophie-wilson.jpg",
+    "alt": "Une femme aux cheveux blonds, en veste grise, montre du doigt un grand agrandissement du dessin d'une puce électronique.",
+    "legende": "Sophie Wilson devant un agrandissement du premier processeur ARM, en 2013.",
+    "auteur": "Chris Monk",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sophie_Wilson.jpg",
+    "date": "2013-03-11 17:25:03",
+    "importe": "2026-11-28"
+  },
+  "steve-crocker": {
+    "fichier": "steve-crocker.jpg",
+    "alt": "Photo noir et blanc : un homme chauve à lunettes, en veste sombre et chemise ouverte, sourit, assis.",
+    "legende": "Steve Crocker, auteur de la RFC 1 en 1969, photographié en 2007.",
+    "auteur": "Joi Ito",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:SteveCrockerJI1.jpg",
+    "date": "2007-03-25 20:23:45",
+    "importe": "2026-11-28"
+  },
+  "tablette-ybc-7289": {
+    "fichier": "tablette-ybc-7289.jpg",
+    "alt": "Petite tablette d'argile ronde vue des deux côtés ; sur la face du haut, un carré tracé avec ses diagonales et des nombres gravés en écriture cunéiforme.",
+    "legende": "Tablette babylonienne YBC 7289 (vers 1800-1600 avant notre ère) : la diagonale d'un carré y est calculée en base 60. Yale Peabody Museum.",
+    "auteur": "Urcia, A., Yale Peabody Museum of Natural History, http://peabody.yale.edu , http://hdl.handle.net/10079/8931zqj derivative work, user:Theodor Langhorne Franklin",
+    "licence": "CC0",
+    "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:YBC-7289-OBV-REV.jpg",
+    "date": "2019-01-29",
     "importe": "2026-11-28"
   }
 }

@@ -26,8 +26,11 @@ const images = import.meta.glob<{ default: ImageMetadata }>('../assets/illustrat
 const image = images[`../assets/illustrations/${fiche.fichier}`]?.default;
 if (!image) throw new Error(`Fichier manquant : src/assets/illustrations/${fiche.fichier}`);
 const angle = inclinaison(id);
-// « Attribution » (modèle de Commons) : usage libre à condition de citer l'auteur.
-const nomLicence = /^attribution$/i.test(fiche.licence) ? 'libre avec attribution' : fiche.licence;
+// Nom de la licence en français : « Attribution » (modèle de Commons, usage libre
+// à condition de citer l'auteur) et domaine public.
+const nomLicence = /^attribution$/i.test(fiche.licence)
+  ? 'libre avec attribution'
+  : /^(public domain|pd\b)/i.test(fiche.licence) ? 'domaine public' : fiche.licence;
 ---
 <figure class:list={['photo', place]} style={`--angle: ${angle}deg`}>
   <span class="agrafe" aria-hidden="true"></span>

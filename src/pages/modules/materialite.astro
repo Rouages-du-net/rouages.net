@@ -1,4 +1,5 @@
 ---
+import Illustration from '../../components/Illustration.astro';
 import EnConstruction from '../../components/EnConstruction.astro';
 import Base from '../../layouts/Base.astro';
 import Etape from '../../components/Etape.astro';
@@ -54,12 +55,15 @@ const etapes = [
       routes puis au fond de la mer. Plus de 1,5 million de kilomètres de <Terme id="cable-sous-marin">câbles
       sous-marins</Terme> relient les continents.
     </p>
-    <p slot="curieux">
+    <div slot="curieux">
+      <Illustration id="cables-sous-marins" />
+      <p>
       Au large, un câble n'est pas plus épais qu'un tuyau d'arrosage, et il est simplement posé sur le fond.
       Environ deux cents pannes par an, aux deux tiers causées par la pêche et les ancres. Une soixantaine de
       navires câbliers dans le monde les réparent : en 2024, une réparation a pris 51 jours en moyenne, le temps
       d'obtenir les autorisations et un navire.
     </p>
+    </div>
     <p slot="ingenieur">
       Les géants du numérique (Google, Meta, Microsoft, Amazon) utilisaient 75 % de la capacité des câbles en
       2025 et en financent de plus en plus. En Afrique, le câble 2Africa (45 000 km, plus de 33 pays) est achevé
