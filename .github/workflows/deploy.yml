@@ -36,11 +36,18 @@ jobs:
       # les variables du dépôt (Settings → Secrets and variables → Actions →
       # Variables) : PUBLIC_UMAMI_SRC (adresse du script de l'instance Umami) et
       # PUBLIC_UMAMI_WEBSITE_ID. Si l'une manque, rien n'est ajouté au site.
+      # Elles sont aussi lues dans les Secrets du dépôt, si on les y a rangées.
       - name: Version de production (avec mesure d'audience)
-        run: npm run build
+        run: |
+          npm run build
+          if grep -q 'data-website-id' dist/index.html; then
+            echo "::notice title=Mesure d'audience::Umami actif : le script est dans la version de production."
+          else
+            echo "::warning title=Mesure d'audience::Umami inactif : PUBLIC_UMAMI_SRC ou PUBLIC_UMAMI_WEBSITE_ID manque dans Settings → Secrets and variables → Actions (onglet Variables ou Secrets)."
+          fi
         env:
-          PUBLIC_UMAMI_SRC: ${{ vars.PUBLIC_UMAMI_SRC }}
-          PUBLIC_UMAMI_WEBSITE_ID: ${{ vars.PUBLIC_UMAMI_WEBSITE_ID }}
+          PUBLIC_UMAMI_SRC: ${{ vars.PUBLIC_UMAMI_SRC || secrets.PUBLIC_UMAMI_SRC }}
+          PUBLIC_UMAMI_WEBSITE_ID: ${{ vars.PUBLIC_UMAMI_WEBSITE_ID || secrets.PUBLIC_UMAMI_WEBSITE_ID }}
 
       - name: Envoi FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.4.0
