@@ -249,3 +249,5 @@ html[data-phosphore] body::after {
   content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 40;
   background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.18) 0 1px, transparent 1px 3px);
 }
+/* Planche d'illustrations : plusieurs tirages côte à côte (src/components/Illustration.astro). */
+.planche { clear: both; display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 0 1.1rem; }

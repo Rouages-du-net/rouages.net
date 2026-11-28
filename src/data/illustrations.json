@@ -54,6 +54,39 @@
     "date": "2008-04-01 11:32:19",
     "importe": "2026-11-28"
   },
+  "jon-postel-carte-domaines": {
+    "fichier": "jon-postel-carte-domaines.jpg",
+    "alt": "Jon Postel, lunettes et barbe, montre du doigt une grande carte dessinée à la main, punaisée au mur, où figurent des noms de domaines.",
+    "legende": "Jon Postel en 1994, devant une carte des domaines de premier niveau dessinée à la main.",
+    "auteur": "Irene Fertik, USC News Service. © 1994, USC.",
+    "licence": "Attribution",
+    "licenceUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Jon_Postel_(full_frame).jpg",
+    "date": "1994",
+    "importe": "2026-11-28"
+  },
+  "kilnam-chon": {
+    "fichier": "kilnam-chon.jpg",
+    "alt": "Kilnam Chon, crâne dégarni, lunettes et barbe grise, assis sur un tabouret, rit en tenant un micro.",
+    "legende": "Kilnam Chon, à l'origine du premier réseau TCP/IP d'Asie (Corée du Sud, 1982), à la conférence DevOn de Daum en 2012. Photo recadrée.",
+    "auteur": "daumdna",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chon_Kil-Nam_and_Song_Jae-Kyung.jpg",
+    "date": "2012-10-12 18:55:04",
+    "importe": "2026-11-28"
+  },
+  "linus-torvalds": {
+    "fichier": "linus-torvalds.jpg",
+    "alt": "Linus Torvalds parle sur scène lors d'une conférence.",
+    "legende": "Linus Torvalds à la LinuxCon Europe, à Düsseldorf, en 2014, vingt-trois ans après son annonce.",
+    "auteur": "Krd (photo), Von Sprat (recadrage)",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:LinuxCon_Europe_Linus_Torvalds_03_(cropped).jpg",
+    "date": "2014-10-15 10:04:49",
+    "importe": "2026-11-28"
+  },
   "louis-pouzin": {
     "fichier": "louis-pouzin.jpg",
     "alt": "Portrait en noir et blanc de Louis Pouzin, souriant, en manteau et écharpe.",
@@ -63,6 +96,17 @@
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "source": "https://commons.wikimedia.org/wiki/File:M._Louis_POUZIN_2013.jpg",
     "date": "2013-12-04 20:49:10",
+    "importe": "2026-11-28"
+  },
+  "nii-quaynor": {
+    "fichier": "nii-quaynor.jpg",
+    "alt": "Nii Quaynor, lunettes et barbe grise, en polo bleu et veste sombre, sourit.",
+    "legende": "Nii Quaynor, qui a connecté le Ghana à internet, au forum africain du peering à Accra en 2023. Photo recadrée.",
+    "auteur": "daSupremo",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Nii_Quaynor_2.jpg",
+    "date": "2023-08-22 14:21:19",
     "importe": "2026-11-28"
   },
   "pdp-7": {

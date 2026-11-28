@@ -8,6 +8,8 @@ describe('illustrations', () => {
     expect(licenceAcceptee('CC0')).toBe(true);
     expect(licenceAcceptee('CC BY 2.0')).toBe(true);
     expect(licenceAcceptee('CC BY-SA 4.0')).toBe(true);
+    expect(licenceAcceptee('Attribution')).toBe(true);
+    expect(licenceAcceptee('Attribution-NonCommercial')).toBe(false);
     expect(licenceAcceptee('CC BY-NC-SA 2.0')).toBe(false);
     expect(licenceAcceptee('CC BY-ND 4.0')).toBe(false);
     expect(licenceAcceptee('Fair use')).toBe(false);

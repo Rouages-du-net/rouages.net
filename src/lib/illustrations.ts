@@ -15,9 +15,13 @@ export interface FicheIllustration {
 
 export const FICHES: Record<string, FicheIllustration> = donnees;
 
-/** Licences acceptées : domaine public, CC0, CC BY, CC BY-SA ; jamais NC ni ND. */
+/**
+ * Licences acceptées : domaine public, CC0, CC BY, CC BY-SA, et « Attribution »
+ * (modèle de Commons : tout usage permis à condition de citer l'auteur et la
+ * mention de copyright, reprise telle quelle dans le champ auteur) ; jamais NC ni ND.
+ */
 export function licenceAcceptee(licence: string): boolean {
-  const ok = /^(public domain|domaine public|pd\b|cc0|cc[ -]by(?:[ -]sa)?[ -]\d(\.\d)?)/i.test(licence);
+  const ok = /^(public domain|domaine public|pd\b|cc0|cc[ -]by(?:[ -]sa)?[ -]\d(\.\d)?|attribution$)/i.test(licence);
   const interdite = /\b(nc|nd)\b|non[- ]commercial|no[- ]deriv|fair use/i.test(licence);
   return ok && !interdite;
 }

@@ -809,3 +809,14 @@ format Apache (`.htaccess`) », sans nommer le logiciel.
 - Libellés exacts des messages d'erreur de Firefox et Safari : non vérifiés ; le bilan précise « messages de Chrome ».
 - Comportement « HTTPS d'abord » de Firefox et Safari pour une adresse tapée : toujours non vérifié ; le texte dit « Certains navigateurs, comme Chrome ».
 
+
+## Illustrations (28 novembre 2026)
+
+- RFC 920, *Domain Requirements*, J. Postel et J. Reynolds (ISI), octobre 1984 —
+  https://www.rfc-editor.org/rfc/rfc920 — P — lue le 28/11/2026 : premiers
+  domaines de premier niveau GOV, EDU, COM, MIL, ORG (plus ARPA, provisoire) et
+  domaines de pays à deux lettres (ISO 3166).
+- Photo de Jon Postel (1994) : Irene Fertik, USC News Service, © 1994 USC,
+  « Permission granted for free use and distribution, conditioned upon
+  inclusion of the above attribution and copyright notice » (page Commons
+  File:Jon_Postel_(full_frame).jpg, lue le 28/11/2026).

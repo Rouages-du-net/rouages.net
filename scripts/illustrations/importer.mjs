@@ -20,7 +20,7 @@ const DOSSIER = 'src/assets/illustrations';
 const LARGEUR = 960; // largeur de miniature standard de Wikimedia (les autres sont refusées)
 
 // Mêmes règles que licenceAcceptee() dans src/lib/illustrations.ts.
-export const LICENCE_OK = /^(public domain|domaine public|pd\b|cc0|cc[ -]by(?:[ -]sa)?[ -]\d(\.\d)?)/i;
+export const LICENCE_OK = /^(public domain|domaine public|pd\b|cc0|cc[ -]by(?:[ -]sa)?[ -]\d(\.\d)?|attribution$)/i;
 export const LICENCE_INTERDITE = /\b(nc|nd)\b|non[- ]commercial|no[- ]deriv|fair use/i;
 
 const texte = (html = '') =>

@@ -149,6 +149,12 @@ const etapes = [
       Paul Mockapetris publie la première description du DNS (RFC 882), qui répartit l'annuaire entre de
       nombreux serveurs.
     </p>
+      <Illustration id="jon-postel-carte-domaines" />
+      <p>
+      En octobre 1984, <strong>Jon Postel et Joyce K. Reynolds</strong>, de l'ISI, fixent dans la RFC 920 les premiers
+      domaines « tout en haut » de l'arbre : <code>.gov</code>, <code>.edu</code>, <code>.com</code>,
+      <code>.mil</code>, <code>.org</code>, et un domaine à deux lettres par pays.
+    </p>
     </div>
     <p slot="verifie">
       <code>dig rouages.net</code> ou <code>dig +trace rouages.net</code> (Linux, macOS) ;
@@ -312,12 +318,17 @@ const etapes = [
       (coupures, censure).
     </p>
     <div slot="histoire">
-      <Illustration id="cable-transatlantique-1858" />
       <p>
-      Les câbles sous-marins (le premier câble transatlantique, en 1858, ne fonctionne qu'environ trois semaines ; le
-      premier lien durable date de 1866) ; <strong>Kilnam Chon</strong> et le premier réseau
-      TCP/IP d'Asie (1982) ; <strong>Nii Quaynor</strong> et la connexion du Ghana (1993-1995).
+      Les câbles sous-marins : le premier câble transatlantique, en 1858, ne fonctionne qu'environ trois semaines ; le
+      premier lien durable date de 1866.
     </p>
+      <p><strong>Kilnam Chon</strong> et le premier réseau TCP/IP d'Asie, en Corée du Sud (1982).</p>
+      <p><strong>Nii Quaynor</strong> et la connexion du Ghana (1993-1995).</p>
+      <div class="planche">
+        <Illustration id="cable-transatlantique-1858" place="planche" />
+        <Illustration id="kilnam-chon" place="planche" />
+        <Illustration id="nii-quaynor" place="planche" />
+      </div>
     </div>
     <p slot="verifie"><code>traceroute rouages.net</code> (<code>tracert</code> sous Windows).</p>
     <ul slot="mythes">
@@ -505,6 +516,7 @@ const etapes = [
       { auteur: 'MDN', titre: 'How browsers work', url: 'https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/How_browsers_work', type: 'site', langue: 'en' },
       { auteur: 'Chromium', titre: 'Traductions françaises des pages d’erreur (components_strings_fr.xtb)', url: 'https://raw.githubusercontent.com/chromium/chromium/main/components/strings/components_strings_fr.xtb', type: 'primaire' },
       { auteur: 'RFC Editor', titre: 'RFC 5280 — certificats X.509 (période de validité)', url: 'https://www.rfc-editor.org/rfc/rfc5280.html', type: 'primaire', annee: 2008, langue: 'en' },
+      { auteur: 'J. Postel, J. Reynolds (ISI)', titre: 'RFC 920 : Domain Requirements', url: 'https://www.rfc-editor.org/rfc/rfc920', type: 'primaire', annee: 1984, langue: 'en' },
       { auteur: 'RFC Editor', titre: 'RFC 882 — Domain Names, Concepts and Facilities (Mockapetris)', url: 'https://www.rfc-editor.org/rfc/rfc882.html', type: 'primaire', annee: 1983, langue: 'en' },
       { auteur: 'Internet Hall of Fame', titre: 'Elizabeth Feinler', url: 'https://www.internethalloffame.org/inductee/elizabeth-feinler/', type: 'site', langue: 'en' },
       { auteur: 'R. Perlman', titre: 'An Algorithm for Distributed Computation of a Spanning Tree in an Extended LAN', url: 'https://prl.khoury.northeastern.edu/img/p-sigcomm-1985.pdf', type: 'primaire', annee: 1985, langue: 'en', archive: 'http://web.archive.org/web/20250328115152/https://prl.khoury.northeastern.edu/img/p-sigcomm-1985.pdf' },
