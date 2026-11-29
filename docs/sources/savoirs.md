@@ -597,3 +597,24 @@ Biographie, manifeste et affaire JSTOR : → savoirs.md, fiche Swartz.
 - Mémo Nelson : état réel d'application par agence en 2026.
 - Ostrom : prix Nobel 2009 (site Nobel en erreur 403) ; contenu de l'ouvrage de Hess et Ostrom non lu.
 - Internet Archive : aucun développement de 2026 vérifié.
+
+---
+
+# Passe de relecture du 29 novembre 2026
+
+Vérifications du 29 novembre 2026 (curl, WebFetch ; User-Agent `RouagesDuNet-research/0.1 (https://rouages.net)`),
+pour la grille `docs/relecture/savoirs.md`.
+
+- **Frais de publication de *Nature*** [lu] https://www.nature.com/nature/for-authors/publishing-options :
+  « is £9390.00/$12850.00/€10850.00 ». Inchangé.
+- **Projet Gutenberg** : page d'accueil en erreur 503 le 29 novembre (« Retry-After: 21600 ») [non trouvé] ;
+  le chiffre de 79 577 livres (compteur du 11 octobre 2026) est désormais daté dans la page : « (octobre 2026) ».
+- **Women in Red** : 20,47 % au 22 novembre 2026 (complément du 26 novembre, [lu]) : la page disait « à peine
+  une biographie sur cinq », c'est un peu plus d'une sur cinq, et la mesure porte sur Wikipédia en anglais.
+  Corrigé : « sur Wikipédia en anglais, à peine plus d'une biographie sur cinq parle d'une femme ».
+- **« Un étudiant est poursuivi, une grande entreprise négocie »** : phrase prêtée aux « défenseur·ses de
+  l'accès ouvert » sans source lue, et au masculin alors que la personne poursuivie (Alexandra Elbakyan) est
+  une femme. Remplacée par un constat factuel : les mêmes collections sont visées, pour l'accès (Sci-Hub,
+  LibGen) et pour l'entraînement d'une IA (plainte contre Meta).
+- **Delhi** : dernière ordonnance lue (17 novembre 2026) : « List on 09.12.2026 » ; aucune audience prévue
+  avant cette date. « État au 29 novembre 2026 » sans changement (portail non réinterrogé).

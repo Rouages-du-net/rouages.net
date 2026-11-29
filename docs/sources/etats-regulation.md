@@ -1088,3 +1088,41 @@ Non consulté ici. Pistes : « Censure d'Internet en république populaire de Ch
 ## Mise à jour du 25 novembre 2026
 
 Omnibus RGPD, pourvoi DPF, moins de 15 ans, Iran, Russie, AI Act, DSA (Temu, 17 novembre 2026), Digital Networks Act : voir [`mises-a-jour-2026-11-25.md`](mises-a-jour-2026-11-25.md).
+
+---
+
+## Passe de relecture du 29 novembre 2026
+
+Vérifications du 29 novembre 2026 (curl et WebFetch, User-Agent `RouagesDuNet-research/0.1 (https://rouages.net)`),
+pour la grille `docs/relecture/etats-regulation.md`.
+
+- **Très grandes plateformes (DSA)** : page de la Commission « Information updated on 26 November 2026 » [lu]
+  https://digital-strategy.ec.europa.eu/en/policies/list-designated-vlops-and-vloses : 29 services listés,
+  mais la désignation de **Stripchat** a pris fin le 27 mai 2025 (« terminating the designation… The DSA’s
+  obligations for VLOPs ceased to apply to Stripchat four months after that decision ») ; il reste listé à
+  cause de la procédure en cours (constatations préliminaires du 26 mars 2026). **28 services désignés**, dont
+  trois moteurs de recherche (Bing, ChatGPT, Google Search). Actions récentes listées : 21 octobre 2026,
+  ouverture d'une procédure contre Booking.com ; 26 octobre, plan d'action de Temu accepté ; 6 novembre
+  (TikTok) et 17 novembre (Temu), constatations préliminaires. Aucune nouvelle amende.
+- **Omnibus numérique (2025/0360(COD))** : fiche OEIL [lu] (PDF) : « Awaiting committee decision » ;
+  amendements déposés le 27 juillet 2026. Inchangé.
+- **Digital Networks Act (2026/0013(COD))** : fiche OEIL [lu] (PDF) : « Awaiting committee decision » ;
+  amendements déposés en commission. Inchangé.
+- **CNIL, bilan 2025** [lu] https://cnil.fr/fr/bilan-sanctions-2025 : 259 décisions dont 83 sanctions,
+  montant cumulé de 486 839 500 euros ; 21 sanctions sur les cookies et traceurs. Conforme à la page.
+- **RGPD, délai de réponse** : article 12, § 3 (règlement 2016/679, déjà en `<Sources>`) : un mois,
+  « prolongé de deux mois, compte tenu de la complexité et du nombre de demandes », la personne étant
+  informée. Ajouté au 🟢.
+- **Iran** : recherche du 29 novembre (Cloudflare, NetBlocks, presse) : aucune nouvelle coupure nationale
+  trouvée après le retour partiel du 26 mai 2026 ; une page de bdnews24 datée en tête « November 02, 2026 »
+  est en fait une dépêche Reuters du 9 janvier 2026 (mise à jour le 21 août) [lu]. État inchangé.
+- **Cour de la CEDEAO et Sénégal** : la page datait « (2024) » les coupures jugées illégales. Global Freedom of
+  Expression (Columbia), *ASUTIC c. Sénégal* [lu] https://globalfreedomofexpression.columbia.edu/cases/asutic-v-senegal/ :
+  arrêt ECW/CCJ/JUD/29/25 du **14 mai 2025**, sur les coupures des **1er, 4-6 juin et 31 juillet 2023** ; « the
+  generic shutdown of the internet… could not be a necessary or a proportionate response ». Corrigé :
+  « les coupures du Sénégal (2023, jugement de mai 2025) ». La coupure de février 2024 (report de la
+  présidentielle) n'est pas visée par cet arrêt.
+- **CNIL, Google et Shein** : communiqué du 3 septembre 2025 [lu]
+  https://cnil.fr/fr/regulation-des-cookies-la-cnil-poursuit-le-plan-daction-initie-en-2019-et-prononce-deux-amendes :
+  325 millions d'euros (Google) et 150 millions (Shein), soit 475 des 487 millions de 2025. Le « dont
+  l'essentiel contre Google et Shein », appuyé jusqu'ici sur la presse [extrait], est désormais [lu].

@@ -70,7 +70,7 @@ export const PARCOURS_RFC: { etape: string; qui: string; texte: string }[] = [
 /** Échantillon de vraies RFC à classer par statut (animation « TriRfc »). */
 export type Statut = 'Proposed Standard' | 'Internet Standard' | 'Informational' | 'Experimental' | 'BCP';
 export const STATUTS: { id: Statut; nom: string; aide: string }[] = [
-  { id: 'Internet Standard', nom: 'Norme d’internet', aide: 'une norme mûre, très éprouvée (seulement 101 RFC)' },
+  { id: 'Internet Standard', nom: 'Norme d’internet', aide: 'une norme mûre, très éprouvée (seulement 133 RFC)' },
   { id: 'Proposed Standard', nom: 'Norme proposée', aide: 'une norme stable, qui peut encore changer (la plupart des protocoles utilisés)' },
   { id: 'BCP', nom: 'Bonne pratique (BCP)', aide: 'une règle de conduite ou une décision de la communauté' },
   { id: 'Informational', nom: 'Pour information', aide: 'publiée pour informer : pas une recommandation de l’IETF' },
@@ -91,6 +91,7 @@ export const REUNIONS: { id: string; nom: string; total: number; pays: [string, 
   { id: '124', nom: 'Montréal, novembre 2025', total: 1885, pays: [['États-Unis', 711], ['Canada', 165], ['Chine', 133]] },
   { id: '125', nom: 'Shenzhen, mars 2026', total: 1850, pays: [['Chine', 672], ['États-Unis', 386], ['Royaume-Uni', 88], ['Inde', 83], ['Allemagne', 81]] },
   { id: '126', nom: 'Vienne, juillet 2026', total: 2125, pays: [['États-Unis', 582], ['Chine', 243], ['Allemagne', 187], ['Inde', 127]] },
+  { id: '127', nom: 'San Francisco, novembre 2026', total: 2132, pays: [['États-Unis', 946], ['Chine', 170], ['Allemagne', 118], ['Taïwan', 117], ['Royaume-Uni', 96]] },
 ];
 
 /** Enquête communautaire de l'IETF 2025 (réponses déclaratives, en %). */
@@ -118,7 +119,7 @@ export const RIRS: { nom: string; region: string; siege: string; fondation: stri
   { nom: 'AFRINIC', region: 'Afrique et océan Indien', siege: 'Ébène (Maurice)', fondation: '2005', ipv4: 'le seul à attribuer encore de petits blocs neufs (phase 2 depuis janvier 2020)' },
 ];
 
-/** Les 13 identités de la racine du DNS (root-servers.org, 25 novembre 2026). */
+/** Les 13 identités de la racine du DNS (root-servers.org, 25 novembre 2026 ; total revérifié le 29 novembre 2026). */
 export const RACINE: { lettre: string; operateur: string; pays: string; instances: number }[] = [
   { lettre: 'A', operateur: 'Verisign', pays: 'États-Unis', instances: 56 },
   { lettre: 'B', operateur: 'Université de Californie du Sud (ISI)', pays: 'États-Unis', instances: 6 },
