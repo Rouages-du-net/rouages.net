@@ -65,13 +65,53 @@ tant que sa grille n'existe pas ou qu'il y reste une case vide.
 
 ## État
 
-| Module | Grille | Relu le |
-|---|---|---|
-| De l'Entrée à la page | [entree-a-la-page.md](entree-a-la-page.md) | — |
-| Linux : fichiers, droits, comptes et SSH | [linux.md](linux.md) | — |
-| Adresses IP et masques | [adresses-ip.md](adresses-ip.md) | — |
-| Découper un réseau en sous-réseaux | [sous-reseaux.md](sous-reseaux.md) | — |
-| Client et serveur : protocoles, ports, URL | [client-serveur.md](client-serveur.md) | — |
+Total de cases et lignes portant un point « à trancher » (décision humaine). La
+date de relecture se remplit à la validation (`src/data/relecture.ts`).
 
-Les 40 autres modules n'ont pas encore de grille. On les ajoutera au fur et à
-mesure, en commençant par ceux dont le ton a déjà été retravaillé.
+| Module | Grille | Cases | À trancher | Relu le |
+|---|---|---|---|---|
+| Adresses IP et masques | [adresses-ip.md](adresses-ip.md) | 60 | 1 | — |
+| Avant les algorithmes | [avant-algorithmes.md](avant-algorithmes.md) | 29 | 2 | — |
+| Classer par les notes | [classer-notes.md](classer-notes.md) | 35 | 3 | — |
+| Client et serveur : protocoles, ports, URL | [client-serveur.md](client-serveur.md) | 101 | 10 | — |
+| Comment apprend une machine | [apprendre.md](apprendre.md) | 47 | 2 | — |
+| Comment marche un ordinateur | [ordinateur.md](ordinateur.md) | 70 | 4 | — |
+| Compter en binaire, octal et hexadécimal | [bases.md](bases.md) | 43 | 1 | — |
+| Construire ensemble | [construire-ensemble.md](construire-ensemble.md) | 38 | 3 | — |
+| De l'Entrée à la page | [entree-a-la-page.md](entree-a-la-page.md) | 143 | 10 | — |
+| Découper un réseau en sous-réseaux | [sous-reseaux.md](sous-reseaux.md) | 58 | 3 | — |
+| Délibérer avec des algorithmes | [deliberer.md](deliberer.md) | 29 | 3 | — |
+| Des regards venus d'ailleurs | [regards-ailleurs.md](regards-ailleurs.md) | 16 | 3 | — |
+| Entreprises et économie du net | [economie.md](economie.md) | 33 | 4 | — |
+| États et régulation : qui fait les lois du numérique ? | [etats-regulation.md](etats-regulation.md) | 58 | 2 | — |
+| Gouvernance technique : qui écrit les règles du réseau ? | [gouvernance-technique.md](gouvernance-technique.md) | 59 | 2 | — |
+| Histoire de l’IA | [histoire-ia.md](histoire-ia.md) | 50 | 0 | — |
+| Histoire de l’informatique | [histoire-informatique.md](histoire-informatique.md) | 52 | 3 | — |
+| Histoire d’internet | [histoire-internet.md](histoire-internet.md) | 34 | 2 | — |
+| L'IA, c'est quoi ? | [ia.md](ia.md) | 66 | 2 | — |
+| L'IA, fruit d'une intelligence collective | [ia-collective.md](ia-collective.md) | 33 | 3 | — |
+| La matérialité du numérique | [materialite.md](materialite.md) | 50 | 6 | — |
+| La sagesse des foules | [sagesse-des-foules.md](sagesse-des-foules.md) | 26 | 4 | — |
+| La technique est-elle neutre ? | [technique-neutre.md](technique-neutre.md) | 24 | 3 | — |
+| Le dark net, sans fantasme | [dark-net.md](dark-net.md) | 35 | 5 | — |
+| Les choix moraux | [choix-moraux.md](choix-moraux.md) | 22 | 3 | — |
+| Les IA qu'on trompe exprès | [ia-trompe.md](ia-trompe.md) | 32 | 1 | — |
+| Les IA qui agissent | [ia-agir.md](ia-agir.md) | 35 | 0 | — |
+| Les IA qui cherchent et optimisent | [ia-chercher.md](ia-chercher.md) | 38 | 0 | — |
+| Les IA qui classent | [ia-classer.md](ia-classer.md) | 39 | 0 | — |
+| Les IA qui créent | [ia-creer.md](ia-creer.md) | 37 | 0 | — |
+| Les IA qui décident pour nous | [ia-decident.md](ia-decident.md) | 30 | 0 | — |
+| Les IA qui écrivent | [ia-texte.md](ia-texte.md) | 43 | 2 | — |
+| Les IA qui entendent et parlent | [ia-entendre.md](ia-entendre.md) | 47 | 2 | — |
+| Les IA qui jouent | [ia-jouent.md](ia-jouent.md) | 36 | 2 | — |
+| Les IA qui prédisent | [ia-predire.md](ia-predire.md) | 33 | 2 | — |
+| Les IA qui recommandent | [ia-recommander.md](ia-recommander.md) | 40 | 2 | — |
+| Les IA qui surveillent | [ia-surveiller.md](ia-surveiller.md) | 33 | 2 | — |
+| Les IA qui voient | [ia-voir.md](ia-voir.md) | 30 | 0 | — |
+| Les objectifs mal posés | [objectifs-mal-poses.md](objectifs-mal-poses.md) | 30 | 2 | — |
+| Linux : fichiers, droits, comptes et SSH | [linux.md](linux.md) | 143 | 24 | — |
+| PageRank : les liens comme des votes | [pagerank.md](pagerank.md) | 34 | 2 | — |
+| Savoirs : à qui appartient la connaissance ? | [savoirs.md](savoirs.md) | 36 | 2 | — |
+| Se protéger : mots de passe, hameçonnage, chiffrement, mises à jour | [se-proteger.md](se-proteger.md) | 65 | 4 | — |
+| Surveillance et vie privée | [surveillance-vie-privee.md](surveillance-vie-privee.md) | 20 | 2 | — |
+| Une machine peut-elle penser ? | [machine-pense.md](machine-pense.md) | 33 | 0 | — |
