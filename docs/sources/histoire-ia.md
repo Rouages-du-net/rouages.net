@@ -1021,11 +1021,11 @@ Un événement possible sur *Perceptrons* (1969) est à présenter comme un déb
 - Date de fondation de Coursera (2012) et de l'Algorithmic Justice League.
 - Ouvrages de Boden.
 - Date exacte d'adoption de la recommandation de l'UNESCO.
-- Billet « Introducing ChatGPT » d'OpenAI et seconde source de presse sur la date du 30 novembre 2022.
+- ~~Billet « Introducing ChatGPT » d'OpenAI~~ (lu le 29/11/2026) ; seconde source de presse sur la date du 30 novembre 2022.
 - Origine Amazon de l'expression « artificial artificial intelligence » et lancement de Mechanical Turk en 2005.
 - Identité derrière le pseudonyme « Shmargaret Shmitchell ».
 - Lettre de soutien à Gebru et excuses de Sundar Pichai.
-- Numéro et contenu du règlement modificatif « omnibus » de l'AI Act (2026).
+- ~~Numéro et contenu du règlement modificatif « omnibus » de l'AI Act (2026)~~ : règlement (UE) 2026/1744, lu le 29/11/2026.
 - Statut de Mary Kenneth Keller (première ou ex æquo).
 - Contributions de Hélène Bestougeff : aucune source.
 
@@ -1049,3 +1049,19 @@ Un événement possible sur *Perceptrons* (1969) est à présenter comme un déb
 | https://www.discovermagazine.com/the-mechanical-turk-how-a-chess-playing-hoax-inspired-real-computers-40766 | Lien entre le Turc et Amazon Mechanical Turk |
 | https://www.futura-sciences.com/tech/actualites/intelligence-artificielle-ils-ont-invente-intelligence-artificielle-alice-recoque-pionniere-francaise-histoire-oubliee-130574/ | Seconde source sur Alice Recoque (non tentée, à ouvrir) |
 | https://doi.org/10.3406/intel.1989.1374 (Persée) | Recension en français de Suchman 1987 (non tentée, probablement en accès libre) |
+
+---
+
+## Vérifications du 29 novembre 2026 (passe de relecture)
+
+Grille : [`docs/relecture/histoire-ia.md`](../relecture/histoire-ia.md). Sources ouvertes le 29 novembre 2026 :
+
+- Règlement (UE) 2026/1744 du 8 juillet 2026 (« train de mesures omnibus numérique sur l'IA »), JO série L du 24.7.2026, version française via Cellar — http://publications.europa.eu/resource/celex/32026R1744 — P — fr — lu (titre ; considérant sur les dates : annexe III au 2 décembre 2027, annexe I au 2 août 2028). Point « numéro et contenu du règlement modificatif » : **réglé**.
+- O. Schwartz, « Untold History of AI: How Amazon's Mechanical Turkers Got Squeezed Inside the Machine », *IEEE Spectrum*, 22 avril 2019 — https://spectrum.ieee.org/untold-history-of-ai-mechanical-turk-revisited-tktkt — Pr — en — lu (le nom est « a wink at the chess-playing machine of the 18th century » ; Jeff Bezos et l'« artificial artificial intelligence »). Point « origine Amazon de l'expression » : réglé par une source de presse (une seule ; pas de source Amazon ouverte).
+- TIME, « 150 African Workers for ChatGPT, TikTok and Facebook Vote to Unionize at Landmark Nairobi Meeting », 1er mai 2023 — https://time.com/6275995/chatgpt-facebook-african-workers-union/ — Pr — en — lu (plus de 150 travailleur·ses, sous-traitants Sama et Majorel ; vote pour enregistrer un syndicat des modérateur·rices de contenu).
+- OpenAI, « Introducing ChatGPT » — https://openai.com/index/chatgpt/ — P — en — lu via WebFetch (30 novembre 2022 ; RLHF). Point « billet Introducing ChatGPT » : **réglé** (le « million d'utilisateurs en cinq jours » reste non vérifié).
+- A. Vaswani et al., « Attention Is All You Need », arXiv 1706.03762v7 — https://arxiv.org/pdf/1706.03762v7 — P — en — lu (page 1 : affiliations Google Brain et Google Research ; Aidan N. Gomez, université de Toronto, « Work performed while at Google Brain » ; Illia Polosukhin, « Work performed while at Google Research » ; « Listing order is random »).
+- IBM, « Deep Blue » — https://www.ibm.com/history/deep-blue — P — en — relu (32 processeurs, 200 millions de positions par seconde ; ne donne pas les 480 puces).
+- IBM Research, notice de F.-H. Hsu, « IBM's Deep Blue Chess Grandmaster Chips », *IEEE Micro*, 1999 — https://research.ibm.com/publications/ibms-deep-blue-chess-grandmaster-chips — P — en — résumé seulement (« employed 480 custom chess chips »).
+- MIT News, nécrologie de J. Weizenbaum, 2008 — relue (aucune formule « premier critique » ; la tournure « l’un des premiers critiques » a donc été retirée de la page).
+- S. Amari 1967, DOI 10.1109/PGEC.1967.264666 — métadonnées (déjà au § 2.1) ; devient la source de l'événement de 1967 de la frise à la place de Griewank, qui ne traite pas d'Amari.

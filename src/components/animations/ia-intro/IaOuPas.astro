@@ -49,12 +49,13 @@ const libelle = { oui: 'Oui, c’est de l’IA', non: 'Non, pas vraiment', debat
 
     function bilan() {
       const debats = cartes.filter((c) => c.dataset.verdict === 'debat').length;
+      const tranches = cartes.length - debats;
       if (reponses.size < cartes.length) {
         legende.textContent = `${reponses.size} sur ${cartes.length}. Continue !`;
         return;
       }
       const accord = [...reponses.entries()].filter(([i, r]) => cartes[i].dataset.verdict === r).length;
-      legende.textContent = `Tu es d’accord avec nos réponses sur ${accord} objet${accord > 1 ? 's' : ''}, et ${debats} se discutent vraiment. Il n’y a pas de frontière nette : tout dépend de la définition de l’IA qu’on choisit.`;
+      legende.textContent = `Tu es d’accord avec nous sur ${accord} des ${tranches} objets tranchés, et ${debats} se discutent vraiment. Pas de frontière nette : tout dépend de la définition de l’IA qu’on choisit.`;
     }
 
     cartes.forEach((c, i) =>

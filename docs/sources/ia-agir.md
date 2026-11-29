@@ -135,3 +135,16 @@ Raphael 1968 ; IEEE Milestone).
   primaire ; rester sur le CICR et les votes de l'ONU.
 - WABOT-1 (Waseda, 1973) : source non ouverte, non publié. Josef Čapek : à
   ajouter si une source fiable est lue.
+
+## Vérifications du 29 novembre 2026 (passe de relecture)
+
+Grille : [`docs/relecture/ia-agir.md`](../relecture/ia-agir.md). Sources ouvertes le 29 novembre 2026 :
+
+10. NTSB, HAR-19/03 (PDF) — relu (§ 1.5) : la « suppression d'action » retient le freinage pendant 1 s ; « No alert was given to the operator when action suppression was initiated » ; ensuite, la collision ne pouvant être évitée à 0,71 g, « the system did not engage emergency braking, but instead sounded an auditory alert to the vehicle operator as it initiated a plan to gradually slow the vehicle » ; capacité de freinage de 1 g dans l'idéal, 0,92 g en moyenne sur cette chaussée. La page disait à tort que le système avait fini par freiner en urgence : corrigé.
+11. Reuters, « U.S. probes whether Waymo's school bus fix failed, covering 2,895 robotaxis », 9 novembre 2026, repris par Stock Analysis — https://stockanalysis.com/news/waymo-school-bus-recall-probe/ — Pr, en, **lu** (requête de la NHTSA du 6 novembre 2026 sur l'efficacité du rappel ; mise à jour installée le 17 novembre 2025 ; la plupart des incidents après cette date ; « calls into question the effectiveness of the recall remedy »).
+12. KXAN, « NHTSA probing Waymo software recall after bus violations », 2026 — https://www.kxan.com/investigations/nhtsa-probing-waymo-software-recall-after-bus-violations/amp/ — Pr, en, **non rouvert** ce jour (cité sur la page depuis le 25 novembre).
+13. AP, « UN killer robots talks put off binding AI weapons rules until 2028 », repris par Daily News Egypt, mis à jour le 22 novembre 2026 — https://africa.dailynewsegypt.com/un-killer-robots-talks-2028/ — Pr, en, **lu** (7ᵉ conférence d'examen de la CCW, Genève, à partir du 16 novembre 2026 ; proposition de sept États d'ouvrir des négociations rejetée ; travail vers un instrument possible d'ici 2028 ; Izumi Nakamitsu : « significant achievement »).
+14. MENAFN, « UN Notes Progress on AI Weapons Rules as Treaty Efforts Stall », 22 novembre 2026 — https://menafn.com/1112002542/UN-Notes-Progress-on-AI-Weapons-Rules-as-Treaty-Efforts-Stall — Pr, en, **lu** (processus de deux ans confié à un groupe d'experts gouvernementaux, forme de l'instrument à recommander, pas de mandat de négociation d'un traité contraignant ; CICR : « While an opportunity has been missed, the imperative to act remains »).
+15. ONU, transcription de la 11ᵉ séance de la 7ᵉ conférence d'examen de la CCW, 20 novembre 2026 — https://transcripts.un.org/en/asset/k1g/k1g52399ip — P, en, **non rouvert** ce jour.
+16. Human Rights Watch, « Killer Robots: UN Vote Should Spur Action on Treaty », 3 janvier 2024 — https://www.hrw.org/news/2024/01/03/killer-robots-un-vote-should-spur-action-treaty — S (ONG), en, **lu** (22 décembre 2023 : 152 pour, 4 contre, 11 abstentions) ; seconde source pour la résolution 78/241 (fiche de l'ONU : 403).
+17. CICR, position du 12 mai 2021 — relue : « Considering the speed of development in autonomous weapon systems' technology and use » ; la page ne décrit pas d'armes autonomes déjà déployées : le 🟢 ne l'affirme plus.

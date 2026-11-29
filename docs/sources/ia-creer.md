@@ -789,3 +789,13 @@ profils consultés en contiennent : à ne pas reprendre).
 - Christie's : page officielle du lot Belamy non accessible ; prix et date confirmés par
   deux sources de presse.
 - Carrières actuelles de Goodfellow, Sohl-Dickstein, Rombach ; dates de vie de Harold Cohen.
+
+---
+
+## Vérifications du 29 novembre 2026 (passe de relecture)
+
+Grille : [`docs/relecture/ia-creer.md`](../relecture/ia-creer.md). L'état des affaires au 25 novembre 2026 est dans [`mises-a-jour-2026-11-25.md`](mises-a-jour-2026-11-25.md), § 1.
+
+- Recherche du 29 novembre 2026 sur *NYT* c. OpenAI : aucune décision sur les demandes de jugement sans procès ; dernier article trouvé : MLex, 23 octobre 2026, « OpenAI, Microsoft's summary judgment arguments fail, US news outlets say » (https://www.mlex.com/mlex/articles/2541728, **résumé seulement**). Kneschke c. LAION : décision de la BGH toujours annoncée pour le 17 décembre 2026 (page déjà citée). Page passée à « état au 29 novembre 2026 ».
+- Like Company c. Google : la formule « première affaire sur l'IA générative devant la CJUE » n'est appuyée par aucune source citée (analyse du 25 novembre) : remplacée par « une affaire… renvoyée par un tribunal hongrois ». Texte intégral des conclusions (copie Courthouse News, lu le 25 novembre) ajouté aux sources de la page.
+- Calculs des animations refaits avec `src/lib/creer.ts` (scripts dans le scratchpad, non versionnés) : diffusion 2D, mémoire parfaite → 31 et 37 points sur 40 copiés (graines 2 et 3), mémoire floue → 1 à 3 ; images 16 × 16 : écart 0,000 (copie exacte) avec mémoire parfaite, 0,18 à 0,22 avec mémoire floue ; mélodies : sur 38 paires de notes apprises, 28 n'ont qu'une suite possible ; plus longue copie moyenne 12,2 notes à T = 0,3 contre 11,0 à T = 3 (effet de la température faible : légende corrigée).

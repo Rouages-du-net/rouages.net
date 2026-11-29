@@ -27,11 +27,11 @@ const etapes = [
 >
   <p class="tag" data-pagefind-ignore><a href="/penser-la-technique/">Penser la technique</a><EnConstruction /></p>
   <h1>Une machine peut-elle penser ?</h1>
-  <MiseAJour date="2026-10-31" evolutif />
+  <MiseAJour date="2026-11-29" evolutif />
   <p class="chapo seulement-debut">
-    Une machine qui parle comme nous comprend-elle ce qu'elle dit ? Parle à un petit ELIZA,
-    enferme-toi dans la chambre chinoise, puis essaie de distinguer les phrases qu'un modèle a lues
-    de celles qu'il fabrique.
+    Une machine te répond comme le ferait quelqu'un. Comprend-elle pour autant ce qu'elle dit ?
+    Discute avec un petit ELIZA, enferme-toi dans la chambre chinoise, puis tente de démasquer les
+    phrases qu'un modèle invente.
   </p>
 
   <div class="reglages" data-pagefind-ignore>
@@ -46,15 +46,14 @@ const etapes = [
   <Etape numero={0} titre="Le jeu de l’imitation" ancre="imitation">
     <p slot="decouverte">
       « Les machines peuvent-elles penser ? » En 1950, le mathématicien Alan Turing pose la
-      question, puis la met de côté : les mots « machine » et « penser » sont trop flous. Il propose
-      un jeu à la place.
+      question… puis la met aussitôt de côté. Les mots « machine » et « penser » sont trop flous. À
+      la place, il propose un jeu.
     </p>
     <p slot="curieux">
       Un interrogateur discute par écrit avec deux interlocuteurs qu'il ne voit pas, et doit deviner
-      qui est qui. Dans la version d'origine, il doit deviner lequel est un homme et laquelle est une
-      femme. Puis Turing demande : que se passe-t-il si une machine prend la place de l'un des deux ?
-      L'interrogateur se trompera-t-il aussi souvent ? Au lieu de définir « penser », on observe un
-      comportement.
+      qui est qui. Dans la version d'origine, lequel est un homme, laquelle est une femme. Puis
+      Turing demande : et si une machine prenait la place de l'un des deux ? L'interrogateur se
+      tromperait-il aussi souvent ? Plus besoin de définir « penser » : on observe un comportement.
     </p>
     <p slot="ingenieur">
       Turing prédit qu'« dans environ cinquante ans », des ordinateurs dotés d'environ 10⁹ unités de
@@ -73,10 +72,11 @@ const etapes = [
         propose des machines qui apprennent.
       </p>
       <p>
-        En 2025, deux chercheurs, C. R. Jones et B. K. Bergen, font passer des tests de Turing à trois, avec des conversations de cinq minutes. Avec
-        une consigne lui demandant de jouer un personnage humain, GPT-4.5 est jugé humain dans 73 %
-        des cas, plus souvent que les vrais humains ; ELIZA, dans 23 % des cas. C'est une
-        prépublication, pas encore relue par des pairs.
+        En 2025, deux chercheurs, C. R. Jones et B. K. Bergen, font passer des tests de Turing à trois,
+        avec des conversations de cinq minutes. Avec une consigne lui demandant de jouer un personnage
+        humain, GPT-4.5 est jugé humain dans 73 % des cas, plus souvent que les vrais humains ; ELIZA,
+        dans 23 % des cas. État au 29 novembre 2026 : l'étude, d'abord parue en prépublication, a été
+        publiée en mai 2026 dans les <em>PNAS</em>, une revue à comité de lecture.
       </p>
     </div>
     <p slot="mythes">
@@ -90,26 +90,27 @@ const etapes = [
   <Etape numero={1} titre="L’illusion d’ELIZA" ancre="eliza">
     <Eliza slot="animation" />
     <p slot="decouverte">
-      Parle à ce petit programme. Il a l'air de t'écouter. Coche ensuite la case pour voir comment
-      chaque réponse a été fabriquée.
+      Parle à ce petit programme. Il a vraiment l'air de t'écouter, non ? Coche ensuite la case :
+      tu verras comment chaque réponse a été fabriquée.
     </p>
     <p slot="curieux">
-      ELIZA ne comprend rien : il repère un mot-clé (« mère », « je suis »), retourne la phrase
-      (« je » devient « tu ») et la glisse dans une phrase à trous. Quand il ne reconnaît rien, il
-      relance. Pourtant, une conversation avec lui peut donner l'impression d'une vraie écoute :
-      c'est nous qui prêtons du sens à ce qu'il écrit.
+      ELIZA ne comprend rien. Il repère un mot-clé (« mère », « je suis »), retourne la phrase
+      (« je » devient « tu ») et la glisse dans une phrase à trous. S'il ne reconnaît rien, il
+      relance. Et pourtant, on a l'impression d'être écouté·e. Le sens, c'est nous qui le prêtons à
+      ce qu'il écrit.
     </p>
     <p slot="ingenieur">
       Chaque règle associe un motif (une <Terme id="expression-reguliere">expression
-      régulière</Terme>) à quelques modèles de réponse. Les règles sont essayées dans l'ordre ; la
-      première qui reconnaît la phrase l'emporte. Le script psychothérapeute avait été choisi parce
+      régulière</Terme>) à quelques modèles de réponse. Ici, les règles sont essayées dans l'ordre et
+      la première qui reconnaît la phrase l'emporte ; dans l'ELIZA de 1966, chaque mot-clé avait un
+      rang, et le plus élevé de la phrase l'emportait. Le script psychothérapeute avait été choisi parce
       que l'interlocuteur peut y faire mine de ne presque rien savoir du monde.
     </p>
     <div slot="histoire">
       <p>
         En 1966, Joseph Weizenbaum, au MIT, publie ELIZA. Il note que « certaines personnes ont eu
         beaucoup de mal à être convaincues qu'ELIZA n'est pas humain ». Troublé par l'attachement
-        de ses utilisateur·rices, il devient l'un des premiers critiques de l'IA : son livre de
+        de ses utilisateur·rices, il devient un critique de l'IA, venu de l'intérieur : son livre de
         1976 soutient qu'il y a des tâches que les ordinateurs ne devraient pas accomplir, qu'ils en
         soient capables ou non. Le module <a href="/modules/ia-texte/">Les IA qui écrivent</a>
         revient sur ELIZA.
@@ -125,12 +126,12 @@ const etapes = [
   <Etape numero={2} titre="La chambre chinoise" ancre="chambre">
     <Chambre slot="animation" />
     <p slot="decouverte">
-      Tu es enfermé·e dans une chambre avec un livre de règles. Des symboles chinois arrivent sous la
-      porte. Trouve la règle qui correspond et renvoie la réponse.
+      Te voilà enfermé·e dans une chambre, avec un livre de règles. Des symboles chinois glissent sous
+      la porte. À toi de trouver la règle qui correspond, et de renvoyer la réponse.
     </p>
     <p slot="curieux">
-      Tes réponses sont parfaites, et pourtant tu ne comprends pas un mot de chinois : tu compares
-      des formes. Pour le philosophe John Searle, c'est exactement ce que fait un ordinateur : il
+      Tes réponses sont parfaites. Et pourtant, tu ne comprends pas un mot de chinois : tu compares
+      des formes. Pour le philosophe John Searle, c'est exactement ce que fait un ordinateur. Il
       manipule des symboles selon des règles (la syntaxe) sans accès à leur sens (la sémantique). Se
       comporter comme si l'on comprenait ne serait donc pas comprendre.
     </p>
@@ -162,12 +163,12 @@ const etapes = [
   <Etape numero={3} titre="Des perroquets ?" ancre="perroquets">
     <Perroquet slot="animation" />
     <p slot="decouverte">
-      Un tout petit modèle de langage a lu 38 phrases. Il en fabrique de nouvelles. Saurais-tu dire
-      lesquelles il a lues, et lesquelles il a fabriquées ?
+      Un tout petit modèle de langage a lu 38 phrases, et il en fabrique de nouvelles. Sauras-tu
+      dire lesquelles il a lues, et lesquelles il a inventées ?
     </p>
     <p slot="curieux">
-      Le modèle ne sait pas ce qu'est un chien ou la pluie : il sait seulement quels mots suivent
-      quels mots. Pourtant, ses phrases ont souvent l'air sensées, parce que nous les lisons avec
+      Le modèle ne sait pas ce qu'est un chien, ni la pluie. Il sait seulement quels mots suivent
+      quels mots. Ses phrases ont pourtant souvent l'air sensées : c'est nous qui les lisons avec
       notre propre compréhension. Les grands modèles de langage font la même chose à une échelle
       immensément plus grande, avec des résultats bien plus convaincants.
     </p>
@@ -180,7 +181,8 @@ const etapes = [
         compréhension que nous y voyons est une illusion qui vient de nous.
       </p>
       <p>
-        <strong>Des étincelles d'intelligence.</strong> En 2023, une équipe de Microsoft Research, qui
+        <strong>Des étincelles d'intelligence.</strong> En 2023, une équipe de Microsoft Research
+        (Microsoft est partenaire d'OpenAI), qui
         avait pu étudier le modèle avant sa sortie, estime au contraire qu'une version préliminaire de GPT-4
         « pourrait raisonnablement être vue comme une version précoce (encore incomplète) d'un
         système d'intelligence artificielle générale », au vu de sa réussite dans des tâches
@@ -210,7 +212,7 @@ const etapes = [
     <table>
       <thead><tr><th scope="col">Question</th><th scope="col">Qui l'a posée</th><th scope="col">Ce qu'on sait</th></tr></thead>
       <tbody>
-        <tr><td>Peut-elle se faire passer pour un humain ?</td><td>Turing, 1950</td><td>Dans des conversations courtes, oui, selon une étude de 2025.</td></tr>
+        <tr><td>Peut-elle se faire passer pour un humain ?</td><td>Turing, 1950</td><td>Dans des conversations courtes, oui, selon une étude publiée en 2026.</td></tr>
         <tr><td>Peut-elle créer, ou seulement exécuter ?</td><td>Lovelace, 1843 ; Turing, 1950</td><td>Les machines qui apprennent surprennent même leurs auteur·rices.</td></tr>
         <tr><td>Donne-t-elle seulement l'illusion de comprendre ?</td><td>Weizenbaum, 1966</td><td>Quelques règles suffisent à créer l'illusion : la prudence s'impose.</td></tr>
         <tr><td>Manipuler des symboles, est-ce comprendre ?</td><td>Searle, 1980</td><td>Débat ouvert depuis plus de quarante ans.</td></tr>
@@ -224,7 +226,7 @@ const etapes = [
     </p>
 
   <Sources
-    verifie="2026-10-31"
+    verifie="2026-11-29"
     sources={[
       { auteur: 'A. M. Turing', titre: 'Computing Machinery and Intelligence (Mind 59, 1950), transcription', url: 'https://www.abelard.org/turpap/turpap.php', type: 'primaire', annee: 1950, langue: 'en' },
       { auteur: 'A. A. Lovelace', titre: 'Notes sur la machine analytique, note G (1843), transcription Fourmilab', url: 'https://www.fourmilab.ch/babbage/sketch.html', type: 'primaire', annee: 1843, langue: 'en' },
@@ -232,7 +234,9 @@ const etapes = [
       { auteur: 'Stanford Encyclopedia of Philosophy', titre: 'The Chinese Room Argument (révision 2024)', url: 'https://plato.stanford.edu/entries/chinese-room/', type: 'recherche', annee: 2024, langue: 'en' },
       { auteur: 'E. M. Bender, T. Gebru, A. McMillan-Major, S. Shmitchell', titre: 'On the Dangers of Stochastic Parrots: Can Language Models Be Too Big? (FAccT ’21)', url: 'https://s10251.pcdn.co/pdf/2021-bender-parrots.pdf', type: 'recherche', annee: 2021, langue: 'en' },
       { auteur: 'S. Bubeck et al. (Microsoft Research)', titre: 'Sparks of Artificial General Intelligence: Early experiments with GPT-4, résumé', url: 'https://arxiv.org/abs/2303.12712', type: 'recherche', annee: 2023, langue: 'en' },
+      { auteur: 'C. R. Jones, B. K. Bergen (PNAS 123-21)', titre: 'Large language models pass a standard three-party Turing test, notice', url: 'https://doi.org/10.1073/pnas.2524472123', type: 'recherche', annee: 2026, langue: 'en' },
       { auteur: 'C. R. Jones, B. K. Bergen', titre: 'Large Language Models Pass the Turing Test (prépublication), résumé', url: 'https://arxiv.org/abs/2503.23674', type: 'recherche', annee: 2025, langue: 'en' },
+      { auteur: 'UC San Diego Today', titre: 'AI Can Seem More Human Than Real Humans in a Classic Turing Test, Study Finds (19 mai 2026)', url: 'https://today.ucsd.edu/story/ai-can-seem-more-human-than-real-humans-in-a-classic-turing-test-study-finds', type: 'site', annee: 2026, langue: 'en' },
     ]}
   />
   </section>

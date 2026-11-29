@@ -24,7 +24,7 @@ const objets = [
   { nom: 'Un programme d’échecs', icone: '♟️', verdict: 'debat', explication: 'Battre un champion était un grand défi de l’IA. Les programmes classiques explorent des millions de coups avec des règles écrites à la main ; les plus récents apprennent en jouant.' },
   { nom: 'Le correcteur orthographique', icone: '✍️', verdict: 'debat', explication: 'Les plus simples comparent les mots à un dictionnaire ; d’autres utilisent des modèles appris sur d’immenses quantités de textes.' },
   { nom: 'Le filtre anti-spam', icone: '📧', verdict: 'oui', explication: 'Il apprend, à partir de messages déjà classés, à reconnaître les indésirables, et s’adapte quand tu en signales.' },
-  { nom: 'Le déverrouillage par le visage', icone: '🙂', verdict: 'oui', explication: 'Un réseau de neurones, entraîné sur des millions de visages, compare le tien à celui qu’il a enregistré.' },
+  { nom: 'Le déverrouillage par le visage', icone: '🙂', verdict: 'oui', explication: 'Un réseau de neurones, entraîné sur d’immenses quantités d’images de visages (plus d’un milliard chez Apple), compare le tien à celui qu’il a enregistré.' },
   { nom: 'Les vidéos qu’on te recommande', icone: '📺', verdict: 'oui', explication: 'Un système apprend de tes clics, et de ceux de millions d’autres personnes, ce qui retiendra ton attention.' },
   { nom: 'Un assistant comme ChatGPT', icone: '💬', verdict: 'oui', explication: 'Un grand modèle de langage, entraîné sur d’immenses quantités de textes.' },
 ] as const;
@@ -63,11 +63,12 @@ const etapes = [
 >
   <p class="tag" data-pagefind-ignore>Comment ça marche · <a href="/ia/">L'IA</a><EnConstruction /></p>
   <h1>L'IA, c'est quoi ?</h1>
-  <MiseAJour date="2026-10-16" evolutif="affaires d’« AI washing », définitions légales" />
+  <MiseAJour date="2026-11-29" evolutif="affaires d’« AI washing », définitions légales" />
   <p class="chapo seulement-debut">
-    On met le mot « IA » partout : dans les téléphones, les voitures, les frigos… Mais de quoi
-    parle-t-on ? Ce module est la porte d'entrée : il démêle les définitions, montre les grandes
-    façons de faire, et dessine la carte de toutes les IA que tu croises.
+    « IA » : le mot est collé partout, sur ton téléphone, sur les voitures, jusque sur les frigos.
+    Mais de quoi parle-t-on, au juste ? Ce module est la porte d'entrée. Il démêle les définitions,
+    te fait essayer les grandes façons d'apprendre, et dessine la carte des IA que tu croises
+    chaque jour.
   </p>
 
   <div class="reglages" data-pagefind-ignore>
@@ -82,14 +83,14 @@ const etapes = [
   <Etape numero={0} titre="IA ou pas ?" ancre="definir">
     <IaOuPas slot="animation" objets={objets} />
     <p slot="decouverte">
-      Il n'existe pas une définition unique de l'intelligence artificielle. En gros, on parle
-      d'IA quand une machine fait quelque chose qu'on croyait réservé à l'intelligence humaine :
-      reconnaître un visage, comprendre une phrase, choisir un coup aux échecs.
+      Personne n'a une définition unique de l'intelligence artificielle. En gros, on parle d'IA
+      quand une machine fait ce qu'on croyait réservé à l'intelligence humaine : reconnaître ton
+      visage, comprendre ta phrase, choisir un coup aux échecs.
     </p>
     <p slot="curieux">
-      Le mot date de 1956. Depuis, la frontière bouge sans cesse : dès qu'une tâche est bien
-      maîtrisée par les machines (calculer un itinéraire, jouer aux échecs), on cesse souvent de
-      l'appeler « IA ». C'est ce qu'on appelle l'effet IA.
+      Le mot s'impose avec un atelier de l'été 1956, proposé dès 1955. Depuis, la frontière ne
+      cesse de bouger. Une machine finit par bien calculer un itinéraire, ou par gagner aux
+      échecs ? On arrête souvent d'appeler ça « IA ». C'est l'effet IA.
     </p>
     <p slot="ingenieur">
       Le règlement européen sur l'IA (2024) définit un « système d'IA » comme « un système
@@ -97,8 +98,12 @@ const etapes = [
       preuve d'une capacité d'adaptation après son déploiement, et qui, pour des objectifs
       explicites ou implicites, déduit, à partir des entrées qu'il reçoit, la manière de
       générer des sorties telles que des prédictions, du contenu, des recommandations ou des
-      décisions ». L'OCDE emploie une définition très proche. Le mot clé est « déduit » : une
-      calculatrice, qui applique une règle fixe, n'en fait pas partie.
+      décisions qui peuvent influencer les environnements physiques ou virtuels ». L'OCDE emploie
+      une définition très proche. Le mot clé est « déduit ». Le considérant 12 du règlement exclut
+      « les systèmes fondés sur les règles définies uniquement par les personnes physiques pour
+      exécuter automatiquement des opérations » (une calculatrice, par exemple), mais il inclut
+      les approches « fondées sur la logique et les connaissances », comme les systèmes experts
+      de l'étape suivante.
     </p>
     <div slot="histoire">
       <p>
@@ -115,14 +120,16 @@ const etapes = [
       </p>
     </div>
     <p slot="mythes">
-      <strong>« Aujourd'hui, tout est de l'IA. »</strong> Le mot fait vendre : certaines
-      entreprises l'emploient pour des produits qui n'en contiennent pas, ou très peu. C'est ce
-      qu'on appelle l'<em>AI washing</em>. En mars 2024, le gendarme boursier américain a
-      poursuivi deux sociétés de conseil en placement qui vantaient un usage de l'IA qu'elles
-      n'avaient pas : elles ont accepté de payer 400 000 dollars au total ;
-      en septembre 2024, l'autorité américaine de protection des consommateurs a lancé cinq
-      actions contre des entreprises qui trompaient leurs clients avec l'IA, dont une qui se
-      présentait comme « le premier avocat robot du monde ».
+      <strong>« Aujourd'hui, tout est de l'IA. »</strong> Le mot fait vendre. Certaines
+      entreprises le collent sur des produits qui n'en contiennent pas, ou presque pas : c'est
+      l'<em>AI washing</em>. En mars 2024, le gendarme boursier américain a poursuivi deux
+      sociétés de conseil en placement qui vantaient une IA qu'elles n'utilisaient pas. Sans
+      reconnaître ni contester les faits, elles ont accepté de payer 400 000 dollars au total. En
+      septembre 2024, l'autorité américaine de protection des consommateurs a lancé cinq actions
+      contre des entreprises qui trompaient leurs clients avec l'IA, dont une qui se présentait
+      comme « le premier avocat robot du monde ». État au 29 novembre 2026 : en décembre 2025,
+      cette même autorité a annulé l'une des cinq décisions (contre Rytr, un outil d'écriture
+      accusé de produire de faux avis), en jugeant qu'elle freinait l'innovation.
     </p>
   </Etape>
 
@@ -130,16 +137,16 @@ const etapes = [
   <Etape numero={1} titre="Deux façons de faire : des règles ou des exemples" ancre="regles">
     <ReglesOuExemples slot="animation" />
     <p slot="decouverte">
-      Pour qu'une machine reconnaisse un animal, on peut lui écrire des règles (« s'il a des
-      plumes, c'est un oiseau »). Ou lui montrer des exemples d'animaux déjà classés, et la
-      laisser trouver seule ses règles. C'est la grande différence entre l'IA à règles et
-      l'IA qui <Terme id="apprentissage-automatique">apprend</Terme>.
+      Tu veux qu'une machine reconnaisse un animal ? Tu peux lui écrire des règles : « s'il a
+      des plumes, c'est un oiseau ». Ou lui montrer des animaux déjà classés, et la laisser
+      trouver ses règles toute seule. Toute la différence entre l'IA à règles et l'IA qui
+      <Terme id="apprentissage-automatique">apprend</Terme> est là.
     </p>
     <p slot="curieux">
-      L'IA à règles sait expliquer son raisonnement, mais il faut tout lui écrire, et elle se
-      trompe dès qu'on sort de ses règles. L'IA qui apprend s'adapte à des cas que personne
-      n'a prévus, mais elle ne sait que ce que disent ses exemples, et ne sait pas toujours
-      dire pourquoi elle répond ce qu'elle répond.
+      L'IA à règles sait expliquer son raisonnement. Mais il faut tout lui écrire, et elle se
+      trompe dès qu'on sort de ses règles. L'IA qui apprend, elle, s'adapte à des cas que
+      personne n'a prévus. Seulement, elle ne sait que ce que disent ses exemples, et ne sait pas
+      toujours dire pourquoi elle répond ce qu'elle répond.
     </p>
     <p slot="ingenieur">
       À gauche, un système expert en chaînage avant : il applique ses règles tant qu'elles
@@ -165,20 +172,20 @@ const etapes = [
         langage Prolog, inventé à Marseille par l'équipe d'Alain Colmerauer.
       </p>
     </div>
-    <p slot="verifie">Coche « nage » et « allaite ses petits », puis « nage » seul : le système expert hésite, l'arbre tranche… à partir de seulement 8 exemples.</p>
+    <p slot="verifie">Coche « nage » seul : le système expert avoue qu'il ne sait pas, l'arbre tranche « poisson ». Coche ensuite « a des poils » seul : l'arbre répond encore « poisson ». Il ne sait que ce que disent ses 8 exemples.</p>
   </Etape>
 
   <!-- Étape 2 -->
   <Etape numero={2} titre="Apprendre sans professeur" ancre="groupes">
     <KMoyennes slot="animation" />
     <p slot="decouverte">
-      On peut aussi donner à la machine des données sans aucune étiquette, et lui demander d'y
-      trouver des groupes. Personne ne lui dit lesquels existent.
+      Et si on donnait à la machine des données sans la moindre étiquette ? On lui demande d'y
+      trouver des groupes, sans lui dire lesquels existent. Elle se débrouille.
     </p>
     <p slot="curieux">
-      C'est l'apprentissage <em>non supervisé</em>. On s'en sert pour regrouper des clients aux
-      habitudes proches, des articles qui parlent du même sujet, des cellules qui se
-      ressemblent. Mais c'est à nous de donner un sens aux groupes trouvés.
+      C'est l'apprentissage <em>non supervisé</em>. Il regroupe des clients aux habitudes
+      proches, des articles qui parlent du même sujet, des cellules qui se ressemblent. Mais le
+      sens des groupes, c'est à nous de le trouver.
     </p>
     <p slot="ingenieur">
       L'algorithme des k-moyennes alterne deux étapes : chaque point rejoint le centre le plus
@@ -198,13 +205,14 @@ const etapes = [
   <Etape numero={3} titre="Apprendre par essais et erreurs" ancre="recompenses">
     <Renforcement slot="animation" />
     <p slot="decouverte">
-      Troisième façon d'apprendre : essayer, et noter ce qui rapporte. Personne ne montre le
-      chemin à la souris ; elle reçoit seulement des récompenses et des punitions.
+      Troisième façon d'apprendre : essayer, et retenir ce qui rapporte. Personne ne montre le
+      chemin à la souris. Elle reçoit seulement des récompenses et des punitions, et elle en
+      tire ses conclusions.
     </p>
     <p slot="curieux">
-      C'est l'apprentissage <em>par renforcement</em>. Il sert aux programmes qui jouent, aux
-      robots qui apprennent à marcher, et à l'ajustement des assistants conversationnels par des
-      humains qui notent leurs réponses.
+      C'est l'apprentissage <em>par renforcement</em>. On le retrouve dans les programmes qui
+      jouent, chez les robots qui apprennent à marcher, et jusque dans les assistants
+      conversationnels, ajustés par des humains qui notent leurs réponses.
     </p>
     <p slot="ingenieur">
       Ici, du Q-learning : la souris tient un tableau Q(case, action) et, après chaque pas, le
@@ -234,14 +242,14 @@ const etapes = [
   <Etape numero={4} titre="La carte des IA" ancre="carte">
     <CarteIA slot="animation" />
     <p slot="decouverte">
-      Il y a deux façons de ranger les IA : selon ce qu'elles font pour nous (écrire, voir,
-      classer, jouer…) et selon comment elles le font (règles, probabilités, réseaux de
-      neurones…). La carte croise les deux.
+      Comment ranger toutes ces IA ? Selon ce qu'elles font pour toi (écrire, voir, classer,
+      jouer…), ou selon leur façon de faire (règles, probabilités, réseaux de neurones…). La
+      carte croise les deux.
     </p>
     <p slot="curieux">
-      Un même but peut être atteint de plusieurs façons : un filtre anti-spam peut utiliser des
+      Un même but s'atteint de plusieurs façons : un filtre anti-spam peut compter sur des
       probabilités, un arbre de décision ou un réseau de neurones. Et un même mécanisme sert à
-      des buts très différents. Chaque ligne de la carte aura son module.
+      des buts très différents. Chaque ligne de la carte a son module.
     </p>
     <p slot="ingenieur">
       Les réseaux de neurones dominent aujourd'hui la perception (images, sons) et le langage.
@@ -261,12 +269,12 @@ const etapes = [
   <Etape numero={5} titre="Des printemps et des hivers" ancre="saisons">
     <Saisons slot="animation" jalons={jalons} />
     <p slot="decouverte">
-      L'histoire de l'IA n'est pas une ligne droite : des périodes d'enthousiasme, où l'on
-      promet tout, alternent avec des « hivers », où les déceptions font fuir l'argent.
+      L'histoire de l'IA n'a rien d'une ligne droite. Il y a des printemps, où l'on promet tout,
+      puis des « hivers », où les déceptions font fuir l'argent.
     </p>
     <p slot="curieux">
-      Les promesses trop grandes ont souvent précédé les hivers. L'histoire invite donc à la
-      prudence face aux annonces d'aujourd'hui, dans un sens comme dans l'autre.
+      Les hivers ont souvent suivi des promesses trop grandes. De quoi lire les annonces
+      d'aujourd'hui avec prudence, dans un sens comme dans l'autre.
     </p>
     <p slot="ingenieur">
       Les deux grandes familles se sont relayées : l'IA « symbolique » (règles, logique,
@@ -305,7 +313,7 @@ const etapes = [
         <tr><td>Le GPS calcule ton trajet</td><td><a href="/modules/ia-chercher/">qui cherchent et optimisent</a></td></tr>
         <tr><td>Une plateforme te propose une vidéo</td><td><a href="/modules/ia-recommander/">qui recommandent</a></td></tr>
         <tr><td>Tu poses une question à un assistant</td><td><a href="/modules/ia-texte/">qui écrivent</a></td></tr>
-        <tr><td>Ta banque bloque un paiement suspect</td><td>qui surveillent</td></tr>
+        <tr><td>Ta banque bloque un paiement suspect</td><td><a href="/modules/ia-surveiller/">qui surveillent</a></td></tr>
       </tbody>
     </table>
     <p>
@@ -314,15 +322,18 @@ const etapes = [
     </p>
 
   <Sources
-    verifie="2026-10-16"
+    verifie="2026-11-29"
     sources={[
       { auteur: 'J. McCarthy, M. Minsky, N. Rochester, C. Shannon', titre: 'A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence', url: 'https://www-formal.stanford.edu/jmc/history/dartmouth/dartmouth.html', type: 'primaire', annee: 1955, langue: 'en' },
       { auteur: 'Union européenne', titre: 'Règlement (UE) 2024/1689 sur l’intelligence artificielle, article 3', url: 'http://publications.europa.eu/resource/celex/32024R1689', type: 'primaire', annee: 2024 },
       { auteur: 'OCDE', titre: 'Principes de l’IA (définition d’un système d’IA)', url: 'https://oecd.ai/fr/ai-principles', type: 'primaire' },
+      { auteur: 'Union européenne', titre: 'Règlement (UE) 2024/1689, considérant 12 (ce que la définition exclut et inclut)', url: 'http://publications.europa.eu/resource/celex/32024R1689', type: 'primaire', annee: 2024 },
       { auteur: 'CNIL', titre: 'Système d’IA (définition)', url: 'https://cnil.fr/fr/definition/systeme-dia', type: 'site' },
       { auteur: 'L. Tesler', titre: 'Adages & Coinages (sur la citation « AI is whatever hasn’t been done yet »)', url: 'http://www.nomodes.com/Larry_Tesler_Consulting/Adages_and_Coinages.html', type: 'primaire', langue: 'en' },
       { auteur: 'U.S. SEC', titre: 'SEC Charges Two Investment Advisers with Making False and Misleading Statements About Their Use of Artificial Intelligence', url: 'https://www.sec.gov/newsroom/press-releases/2024-36', type: 'primaire', annee: 2024, langue: 'en' },
       { auteur: 'U.S. FTC', titre: 'FTC Announces Crackdown on Deceptive AI Claims and Schemes', url: 'https://www.ftc.gov/news-events/news/press-releases/2024/09/ftc-announces-crackdown-deceptive-ai-claims-schemes', type: 'primaire', annee: 2024, langue: 'en' },
+      { auteur: 'U.S. FTC', titre: 'FTC Reopens and Sets Aside Rytr Final Order in Response to the Trump Administration’s AI Action Plan (22 décembre 2025)', url: 'https://www.ftc.gov/node/327399', type: 'primaire', annee: 2025, langue: 'en' },
+      { auteur: 'Apple', titre: 'Apple Platform Security — Facial matching security (réseaux entraînés sur plus d’un milliard d’images)', url: 'https://support.apple.com/guide/security/sece151358d1/web', type: 'primaire', langue: 'en' },
       { auteur: 'N. J. Nilsson', titre: 'The Quest for Artificial Intelligence (Cambridge University Press)', url: 'https://ai.stanford.edu/~nilsson/QAI/qai.pdf', type: 'recherche', annee: 2010, langue: 'en' },
       { auteur: 'U.S. National Library of Medicine', titre: 'The Joshua Lederberg Papers — Artificial Intelligence (DENDRAL)', url: 'https://profiles.nlm.nih.gov/spotlight/bb/feature/ai', type: 'site', langue: 'en' },
       { auteur: 'S. Polit (AI Magazine)', titre: 'R1 and Beyond: AI Technology Transfer at Digital Equipment Corporation', url: 'https://ojs.aaai.org/index.php/aimagazine/article/view/460', type: 'primaire', annee: 1984, langue: 'en' },
@@ -330,6 +341,10 @@ const etapes = [
       { auteur: 'H. P. Nii (AI Magazine)', titre: 'Blackboard Application Systems, Blackboard Systems and a Knowledge Engineering Perspective', url: 'https://ojs.aaai.org/index.php/aimagazine/article/view/550', type: 'primaire', annee: 1986, langue: 'en' },
       { auteur: 'Computer History Museum', titre: 'Raj Reddy — 2021 Fellow', url: 'https://computerhistory.org/profile/raj-reddy/', type: 'site', langue: 'en' },
       { auteur: 'H.-H. Bock', titre: 'Origins and extensions of the k-means algorithm in cluster analysis', url: 'http://www.jehps.net/Decembre2008/Bock.pdf', type: 'recherche', annee: 2008, langue: 'en' },
+      { auteur: 'F. Rosenblatt (Psychological Review)', titre: 'The perceptron: A probabilistic model for information storage and organization in the brain', url: 'https://doi.org/10.1037/h0042519', type: 'primaire', annee: 1958, langue: 'en' },
+      { auteur: 'Cornell Chronicle', titre: 'Professor’s perceptron paved the way for AI – 60 years too soon', url: 'https://news.cornell.edu/stories/2019/09/professors-perceptron-paved-way-ai-60-years-too-soon', type: 'presse', annee: 2019, langue: 'en' },
+      { auteur: 'J. Weizenbaum (Communications of the ACM)', titre: 'ELIZA — A Computer Program For the Study of Natural Language Communication Between Man and Machine', url: 'https://doi.org/10.1145/365153.365168', type: 'primaire', annee: 1966, langue: 'en' },
+      { auteur: 'MIT News', titre: 'Joseph Weizenbaum, professor emeritus of computer science, 85 (nécrologie)', url: 'https://news.mit.edu/2008/obit-weizenbaum-0310', type: 'site', annee: 2008, langue: 'en' },
       { auteur: 'A. L. Samuel', titre: 'Some Studies in Machine Learning Using the Game of Checkers', url: 'https://people.csail.mit.edu/brooks/idocs/Samuel.pdf', type: 'primaire', annee: 1959, langue: 'en' },
       { auteur: 'R. S. Sutton, A. G. Barto', titre: 'Reinforcement Learning: An Introduction, 2ᵉ éd. (MENACE, § 1.7)', url: 'http://incompleteideas.net/book/the-book-2nd.html', type: 'recherche', annee: 2018, langue: 'en' },
       { auteur: 'UC Berkeley EECS', titre: 'Ruzena Bajcsy', url: 'https://www2.eecs.berkeley.edu/Faculty/Homepages/bajcsy.html', type: 'site', langue: 'en' },
@@ -340,7 +355,7 @@ const etapes = [
       { auteur: 'Google DeepMind', titre: 'AlphaGo', url: 'https://deepmind.google/research/breakthroughs/alphago/', type: 'primaire', langue: 'en' },
       { auteur: 'British Go Association', titre: 'AlphaGo Match against Fan Hui', url: 'https://britgo.org/node/5401', type: 'site', langue: 'en' },
       { auteur: 'The Korea Herald', titre: 'Korean Go master impressed by Google programmer playing for AI', url: 'https://www.koreaherald.com/article/896955', type: 'presse', annee: 2016, langue: 'en' },
-      { auteur: 'OpenAI', titre: 'ChatGPT: Optimizing Language Models for Dialogue (30 novembre 2022)', url: 'https://web.archive.org/web/20221130180912/https://openai.com/blog/chatgpt/', type: 'primaire', annee: 2022, langue: 'en' },
+      { auteur: 'OpenAI', titre: 'ChatGPT: Optimizing Language Models for Dialogue (30 novembre 2022 ; apprentissage par renforcement à partir de retours humains)', url: 'https://web.archive.org/web/20221130180912/https://openai.com/blog/chatgpt/', type: 'primaire', annee: 2022, langue: 'en' },
     ]}
   />
   </section>

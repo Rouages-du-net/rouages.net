@@ -25,11 +25,11 @@ const etapes = [
 >
   <p class="tag" data-pagefind-ignore>Comment ça marche · <a href="/ia/">L'IA</a><EnConstruction /></p>
   <h1>Les IA qui agissent</h1>
-  <MiseAJour date="2026-11-25" evolutif />
+  <MiseAJour date="2026-11-29" evolutif />
   <p class="chapo seulement-debut">
     Une IA qui écrit peut se tromper sans rien casser. Une IA qui conduit une voiture ou pilote un
-    robot agit dans le monde réel, en quelques fractions de seconde. Règle la boucle d'un petit robot,
-    revis l'accident de Tempe seconde par seconde, puis pèse les promesses des robotaxis.
+    robot, elle, agit dans le monde réel, en quelques fractions de seconde. Règle la boucle d'un petit
+    robot, revis seconde par seconde l'accident de Tempe, puis pèse les promesses des robotaxis.
   </p>
 
   <div class="reglages" data-pagefind-ignore>
@@ -44,14 +44,15 @@ const etapes = [
   <Etape numero={0} titre="Percevoir, décider, agir" ancre="boucle">
     <Ligne slot="animation" />
     <p slot="decouverte">
-      Un robot tourne en boucle : il perçoit (capteurs), décide (calcul), agit (moteurs), puis perçoit
-      le résultat de son action. Règle la force de sa réaction et le retard de sa perception.
+      Un robot tourne en boucle. Il perçoit (ses capteurs), décide (un calcul), agit (ses moteurs)…
+      puis perçoit le résultat de son action, et ainsi de suite. À toi de régler la force de sa
+      réaction et le retard de sa perception.
     </p>
     <p slot="curieux">
-      Le retard est l'ennemi des machines qui agissent : le monde a bougé entre le moment où le
-      capteur a mesuré et celui où le moteur réagit. Réagir fort à une information périmée fait
+      Le pire ennemi d'une machine qui agit ? Le retard. Entre le moment où le capteur mesure et
+      celui où le moteur réagit, le monde a bougé. Réagir fort à une information périmée fait
       osciller ; réagir mollement fait arriver trop tard. Les ingénieur·es cherchent le bon réglage,
-      et c'est encore plus difficile quand la machine va vite.
+      et plus la machine va vite, plus c'est difficile.
     </p>
     <div slot="ingenieur">
       <p>
@@ -95,9 +96,9 @@ const etapes = [
   <Etape numero={1} titre="Voir n’est pas comprendre" ancre="freiner">
     <Freinage slot="animation" />
     <p slot="decouverte">
-      Une voiture autonome doit détecter les obstacles, comprendre ce qu'ils sont, prévoir leur
-      trajectoire, puis freiner ou éviter. Revis un accident réel, seconde par seconde : quand
-      fallait-il freiner ?
+      Une voiture autonome doit repérer les obstacles, comprendre ce qu'ils sont, deviner où ils
+      vont, puis freiner ou les éviter. Revis un accident réel, seconde par seconde. Quand fallait-il
+      freiner ?
     </p>
     <div slot="curieux">
       <p>
@@ -116,8 +117,10 @@ const etapes = [
       Le système avait détecté la piétonne à 5,6 secondes, d'abord comme un véhicule, puis comme un
       objet inconnu et comme un cycliste. À chaque changement de catégorie, il oubliait la trajectoire
       déjà observée, et il n'était pas conçu pour envisager un piéton traversant hors d'un passage.
-      Par crainte des fausses alertes, il attendait une seconde avant de freiner en urgence, sans
-      prévenir l'opératrice. Une IA qui agit doit choisir entre freiner pour rien et freiner trop tard.
+      Par crainte des fausses alertes, il retenait le freinage d'urgence pendant une seconde, sans
+      prévenir l'opératrice. Ensuite, puisqu'un freinage à 0,71 g (son plafond) ne suffisait plus à
+      éviter le choc, il s'est contenté d'une alerte sonore et d'un ralentissement progressif. Une IA
+      qui agit doit choisir entre freiner pour rien et freiner trop tard.
     </p>
     <div slot="histoire">
       <p>
@@ -141,8 +144,8 @@ const etapes = [
   <!-- Étape 2 -->
   <Etape numero={2} titre="Plus sûrs que nous ?" ancre="robotaxis">
     <p slot="decouverte">
-      Des taxis sans conducteur circulent déjà dans plusieurs villes américaines. Sont-ils plus sûrs
-      que des humains ? Les chiffres disponibles viennent surtout… des entreprises elles-mêmes.
+      Des taxis sans conducteur roulent déjà dans plusieurs villes américaines. Sont-ils plus sûrs
+      que nous ? Les chiffres disponibles viennent surtout… des entreprises elles-mêmes.
     </p>
     <div slot="curieux">
       <p>
@@ -173,7 +176,7 @@ const etapes = [
         Face aux bus scolaires, Waymo dit son responsable de la sécurité : « avoir les plus hauts
         standards de sécurité, c'est reconnaître quand notre comportement devrait être meilleur ». La
         NHTSA estime de son côté que « la probabilité d'autres incidents similaires antérieurs est
-        élevée ». État au 25 novembre 2026.
+        élevée ». État au 29 novembre 2026.
       </p>
     </div>
     <p slot="mythes">
@@ -186,8 +189,8 @@ const etapes = [
   <!-- Étape 3 -->
   <Etape numero={3} titre="Des machines qui tirent ?" ancre="armes">
     <p slot="decouverte">
-      Certaines armes peuvent déjà choisir et frapper une cible sans intervention humaine. Faut-il les
-      interdire ? Le débat est mondial.
+      Des armes capables de choisir et de frapper une cible sans intervention humaine se développent
+      vite, selon la Croix-Rouge. Faut-il les interdire ? Le débat est mondial.
     </p>
     <div slot="curieux">
       <p>
@@ -203,8 +206,8 @@ const etapes = [
         Russie et Israël) et 7 abstentions. En novembre 2026, à Genève, les États parties à la Convention
         sur certaines armes classiques renoncent à ouvrir des négociations : ils se donnent deux ans de plus
         pour préparer un texte, sans décider s'il sera contraignant. L'ONU y voit une « avancée
-        importante », le CICR « une occasion manquée ». État au 25 novembre 2026 : aucun traité ne les
-        interdit.
+        importante » ; le CICR estime qu'« une occasion a été manquée », mais que « l'impératif d'agir
+        demeure ». État au 29 novembre 2026 : aucun traité ne les interdit.
       </p>
     </div>
     <p slot="ingenieur">
@@ -234,7 +237,7 @@ const etapes = [
     </p>
 
   <Sources
-    verifie="2026-11-25"
+    verifie="2026-11-29"
     sources={[
       { auteur: 'Larousse', titre: 'Encyclopédie : « robot »', url: 'https://www.larousse.fr/encyclopedie/divers/robot/88768', type: 'site' },
       { auteur: 'Université de Bristol', titre: 'Grey Walter and his tortoises', url: 'https://www.bristol.ac.uk/news/2008/212017945378.html', type: 'site', annee: 2008, langue: 'en' },
@@ -245,6 +248,7 @@ const etapes = [
       { auteur: 'J. Brady (NPR, repris par OPB)', titre: 'Waymo will recall software after its self-driving cars passed stopped school buses', url: 'https://www.opb.org/article/2025/12/06/waymo-updating-software-after-self-driving-cars-passed-stopped-school-buses/', type: 'presse', annee: 2025, langue: 'en' },
       { auteur: 'Comité international de la Croix-Rouge', titre: 'ICRC position on autonomous weapon systems', url: 'https://www.icrc.org/en/document/icrc-position-autonomous-weapon-systems', type: 'primaire', annee: 2021, langue: 'en' },
       { auteur: 'Assemblée générale des Nations unies', titre: 'Résolution 78/241, Systèmes d’armes létaux autonomes', url: 'https://digitallibrary.un.org/record/4033027', type: 'primaire', annee: 2023 },
+      { auteur: 'Human Rights Watch', titre: 'Killer Robots: UN Vote Should Spur Action on Treaty (vote du 22 décembre 2023)', url: 'https://www.hrw.org/news/2024/01/03/killer-robots-un-vote-should-spur-action-treaty', type: 'site', annee: 2024, langue: 'en' },
       { auteur: 'UN Project', titre: 'Vote sur la résolution A/RES/80/57 (1er décembre 2025)', url: 'https://un-project.org/votes/resolution/A-RES-80-57/', type: 'site', annee: 2025, langue: 'en' },
       { auteur: 'Reuters (via Stock Analysis)', titre: 'U.S. probes whether Waymo’s school bus fix failed, covering 2,895 robotaxis', url: 'https://stockanalysis.com/news/waymo-school-bus-recall-probe/', type: 'presse', annee: 2026, langue: 'en' },
       { auteur: 'KXAN', titre: 'NHTSA probing Waymo software recall after bus violations', url: 'https://www.kxan.com/investigations/nhtsa-probing-waymo-software-recall-after-bus-violations/amp/', type: 'presse', annee: 2026, langue: 'en' },

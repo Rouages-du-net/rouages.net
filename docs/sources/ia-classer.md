@@ -422,3 +422,16 @@ En 2020, les examens anglais (A levels, GCSE) ont été annulés à cause de la 
 - Algorithme de la CNAF : réponse de la CNAF non trouvée ; état du recours au Conseil d'État non vérifié.
 - Spärck Jones « première femme » lauréate de la Lovelace Medal : non vérifié.
 
+
+---
+
+## Vérifications du 29 novembre 2026 (passe de relecture)
+
+Grille : [`docs/relecture/ia-classer.md`](../relecture/ia-classer.md). Sources ouvertes le 29 novembre 2026 :
+
+- Insee, S. Govillot, « Après une naissance, un homme sur neuf réduit ou cesse temporairement son activité contre une femme sur deux », *Insee Première* n° 1454, 25 juin 2013 — https://www.insee.fr/fr/statistiques/1281361 — P, fr, **lu** : « un père sur neuf a réduit ou interrompu son activité professionnelle au moins un mois, contre plus d'une mère sur deux » (enquête Emploi 2010) ; chez les femmes, surtout dans le cadre du congé parental. Source de la phrase du 🟡 sur l'interruption de carrière (aucune n'était citée). Chiffre ancien : un relevé plus récent serait bienvenu.
+- J. Kleinberg, S. Mullainathan, M. Raghavan, « Inherent Trade-Offs in the Fair Determination of Risk Scores », arXiv 1609.05807, 19 sept. 2016 — https://arxiv.org/abs/1609.05807 — R, en, **résumé seulement** (« except in highly constrained special cases, there is no method that can satisfy these three conditions simultaneously »).
+- A. Chouldechova, « Fair prediction with disparate impact: A study of bias in recidivism prediction instruments », arXiv 1703.00056 — https://arxiv.org/abs/1703.00056 — R, en, **métadonnées seulement**.
+- B. Templeton, « Reaction to the DEC Spam of 1978 » — https://www.templetons.com/brad/spamreact.html — P, en, **relu** : message du major Raymond Czahor (agence de communication de la Défense) : « ON 2 MAY 78 DIGITAL EQUIPMENT CORPORATION (DEC) SENT OUT AN ARPANET MESSAGE ADVERTISING THEIR NEW COMPUTER SYSTEMS. THIS WAS A FLAGRANT VIOLATION OF THE USE OF ARPANET ».
+- Règlement (UE) 2026/1744, version française via Cellar — http://publications.europa.eu/resource/celex/32026R1744 — P, fr, **relu** (annexe III au 2 décembre 2027) : « état au 29 novembre 2026 » ajouté sur la page.
+- Calculs des animations refaits avec `src/lib/classer.ts` et `src/lib/apprendre.ts` (scripts dans le scratchpad, non versionnés) : « cliquez » ×8 ; matrice d'examen à 50 % (12/0/4/8) et à 99 % (9/3/0/12) ; arbres et erreurs conformes aux replis ; tri de CV : 134 candidatures qualifiées, femmes 57 %, hommes 94 %, avec ou sans « genre ».
