@@ -22,6 +22,8 @@ const parcourir = (dossier) => {
     const page = '/' + chemin.slice('dist/'.length).replace(/index\.html$/, '');
     for (const m of readFileSync(chemin, 'utf8').matchAll(/href="(https?:\/\/[^"#]+)[^"]*"/g)) {
       const url = m[1].replace(/&amp;/g, '&');
+      // Liens vers le site lui-même (adresse canonique, partage) : pas des liens externes.
+      if (/^https?:\/\/(www\.)?rouages\.net\//.test(url)) continue;
       if (!liens.has(url)) liens.set(url, new Set());
       liens.get(url).add(page);
     }
@@ -29,12 +31,14 @@ const parcourir = (dossier) => {
 };
 parcourir('dist');
 
-// 2. Requête : HEAD, puis GET si le serveur refuse HEAD.
+// 2. Requête : HEAD, puis GET si le serveur refuse HEAD. Un 404 ou 410 sur
+// HEAD est confirmé par un GET : certains sites (TikTok, aide Google, API de
+// Have I Been Pwned) répondent 404 à HEAD mais servent bien la page.
 async function verifier(url) {
   for (const methode of ['HEAD', 'GET']) {
     try {
       const r = await fetch(url, { method: methode, redirect: 'follow', headers: { 'user-agent': UA, accept: '*/*' }, signal: AbortSignal.timeout(DELAI) });
-      if (methode === 'HEAD' && [403, 405, 501].includes(r.status)) continue;
+      if (methode === 'HEAD' && [403, 404, 405, 410, 501].includes(r.status)) continue;
       return { statut: r.status, final: r.url !== url ? r.url : null };
     } catch (e) {
       if (methode === 'GET') return { statut: 0, erreur: e.cause?.code ?? e.name };

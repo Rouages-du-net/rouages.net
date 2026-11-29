@@ -20,6 +20,26 @@ Un hébergement cPanel mutualisé sert très bien des **fichiers statiques**
 | Langues | i18n d'Astro (FR d'abord, EN ensuite) | Prévu dès le départ, ajouté plus tard |
 | Mesure d'audience | **Umami** auto-hébergé, sans cookie, `data-do-not-track`, limité aux domaines `rouages.net` (`src/lib/audience.ts`) ; ajouté seulement à la version de production si `PUBLIC_UMAMI_SRC` et `PUBLIC_UMAMI_WEBSITE_ID` sont définies dans les Variables (ou les Secrets) du dépôt ; le journal du déploiement dit si la mesure est active (les tests tournent sans) | Cohérent avec le propos : des totaux, pas de suivi des personnes |
 
+### Mesure d'audience et CNIL
+
+D'après la CNIL (« Cookies : solutions pour les outils de mesure d'audience »,
+mise à jour du 4 juillet 2025, lue le 29 novembre 2026 :
+https://www.cnil.fr/fr/cookies-solutions-pour-les-outils-de-mesure-daudience),
+un outil de mesure d'audience est **exempté de consentement** (article 82 de la
+loi Informatique et Libertés) s'il sert uniquement à mesurer l'audience du site,
+pour le compte exclusif de l'éditeur, et ne produit que des statistiques
+anonymes, sans recoupement avec d'autres traitements, sans transmission de
+données non anonymes à des tiers ni suivi d'un site à l'autre.
+
+Notre configuration : Umami sur notre propre instance (`ct.mayetco.fr`), sans
+cookie, limité aux domaines `rouages.net`, Do Not Track respecté, totaux
+seulement ; les visiteurs sont informés (À propos, section « Mesure
+d'audience », et mentions légales).
+
+Recommandations de la CNIL à suivre **sur l'instance** : conserver les données
+**25 mois au plus**, et réexaminer cette durée de temps en temps (réglage ou
+purge périodique des anciennes données dans Umami).
+
 ## Arborescence
 
 ```

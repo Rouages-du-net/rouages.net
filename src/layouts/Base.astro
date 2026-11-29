@@ -21,6 +21,8 @@ const {
 } = Astro.props;
 const fullTitle = title ? `${title} · Les rouages du net` : 'Les rouages du net';
 const canonique = new URL(Astro.url.pathname, Astro.site).href;
+// La page 404 est servie à toutes les adresses inconnues : pas d'adresse canonique.
+const pageErreur = /^\/404\/?$/.test(Astro.url.pathname);
 // Image d'aperçu propre à la page (scripts/og/pages.mjs), sinon celle du site.
 const nomImage = Astro.url.pathname.split('/').filter(Boolean).join('-');
 const imagePage = nomImage && existsSync(`public/og/pages/${nomImage}.png`) ? `/og/pages/${nomImage}.png` : null;
@@ -34,7 +36,7 @@ const donnees = {
   '@type': Astro.url.pathname === '/' ? 'WebSite' : 'WebPage',
   name: title ?? 'Les rouages du net',
   description,
-  url: canonique,
+  url: pageErreur ? undefined : canonique,
   inLanguage: 'fr',
   isPartOf: { '@type': 'WebSite', name: 'Les rouages du net', url: 'https://rouages.net/' },
   publisher: { '@type': 'Organization', name: 'MayetCo', url: 'https://www.mayetco.fr/' },
@@ -48,13 +50,13 @@ const donnees = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonique} />
+    {!pageErreur && <link rel="canonical" href={canonique} />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Les rouages du net" />
     <meta property="og:locale" content="fr_FR" />
     <meta property="og:title" content={title ?? 'Les rouages du net'} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonique} />
+    {!pageErreur && <meta property="og:url" content={canonique} />}
     <meta property="og:image" content={imageOg} />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
