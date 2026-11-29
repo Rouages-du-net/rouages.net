@@ -22,7 +22,9 @@ Quelques modules directement utilisables en cours :
 Chaque étape se lit à trois niveaux (découverte, curieux, ingénieur), ce qui
 permet de différencier ; chaque page donne ses sources et sa date de
 vérification. Les contenus sont sous licence libre (CC BY-SA) : vous pouvez les
-reprendre dans vos supports.
+reprendre dans vos supports ; les photos d'époque (Wikimedia Commons) portent
+leur propre licence, indiquée sous chacune. Le mode « une étape par écran »
+se projette bien en classe.
 
 Si vous l'utilisez, vos retours (et les erreurs repérées) m'intéressent
 beaucoup : contact@rouages.net.

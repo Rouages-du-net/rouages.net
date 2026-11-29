@@ -28,6 +28,11 @@ commandes.
   scientifique, accès ouvert, Sci-Hub, bibliothèques de l'ombre et IA).
 - **L'IA sans magie** : une quinzaine de modules sur ce que font vraiment les IA
   qui classent, voient, écrivent, recommandent ou surveillent.
+- **Des documents d'époque** : 76 photos et documents libres de Wikimedia
+  Commons (Elizabeth Feinler, Radia Perlman, les programmeuses de l'ENIAC,
+  Kilnam Chon, Nii Quaynor, le NeXT du premier serveur web…), présentés comme
+  des tirages agrafés, avec auteur·e et licence sous chaque image ; et la carte
+  de l'internet de février 1982 de Jon Postel, redessinée en animation.
 - Une **veille** quotidienne, avec une revue chaque semaine.
 
 ## Sous le capot
@@ -42,7 +47,9 @@ commandes.
   équivalent texte, `prefers-reduced-motion` respecté, contrastes AA.
 - **Sources** : chaque page cite ses sources (primaires d'abord) et sa date de
   vérification ; les sujets qui bougent vite portent un « état au… ».
-- Contenus sous licence **CC BY-SA 4.0**.
+- **Libre** : code sous licence MIT, contenus sous **CC BY-SA 4.0**, dépôt
+  public (https://github.com/Rouages-du-net/rouages.net), avec les dossiers de
+  recherche et les grilles de relecture de chaque module.
 - Tests : Vitest pour la logique, Playwright pour vérifier chaque page dans
   Chromium (pas de débordement à 375 px, pas d'erreur console, rendu sans
   JavaScript).
@@ -51,4 +58,5 @@ commandes.
 
 Il paraît que quelques surprises se cachent dans le site. Indice : ↑ ↑ ↓ ↓.
 
-Les retours sont bienvenus, surtout les erreurs : contact@rouages.net.
+Les retours sont bienvenus, surtout les erreurs : contact@rouages.net, ou une
+issue sur le dépôt.

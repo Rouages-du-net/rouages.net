@@ -20,6 +20,16 @@
    article en accès libre.
    https://rouages.net/modules/savoirs/ #openaccess #scienceouverte
 
-5. Un site sans pub ni cookie (juste un compteur de visites maison, anonyme), lisible sans
+5. Le 25 février 1982, Jon Postel dessine tout internet sur une seule page :
+   21 réseaux, 17 passerelles. On l'a redessinée en animation : retrouve
+   l'ARPANET (réseau 10) et le réseau français CYCLADES dans la liste des numéros.
+   https://rouages.net/modules/adresses-ip/ #histoire #internet
+
+6. Elizabeth Feinler tenait l'annuaire de tout internet avant le DNS. Radia
+   Perlman a écrit l'algorithme qui empêche les réseaux Ethernet de tourner en
+   rond. Leur photo, et 74 autres documents d'époque libres, sont dans les
+   modules. https://rouages.net/modules/entree-a-la-page/ #histoire #femmesdunumerique
+
+7. Un site sans pub ni cookie (juste un compteur de visites maison, anonyme), lisible sans
    JavaScript. Et quelques secrets cachés. Indice : ↑ ↑ ↓ ↓ ← → ← → B A.
    https://rouages.net #accessibilité
