@@ -11,9 +11,11 @@
     "preview": "astro preview",
     "test": "vitest run",
     "test:navigateur": "playwright test",
-    "liens": "node scripts/verifier-liens.mjs"
+    "liens": "node scripts/verifier-liens.mjs",
+    "og": "node scripts/og/pages.mjs"
   },
   "dependencies": {
+    "@astrojs/sitemap": "^3.7.6",
     "@fontsource-variable/atkinson-hyperlegible-mono": "^5.3.0",
     "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.0",
     "@fontsource-variable/bricolage-grotesque": "5.3.0",
