@@ -169,3 +169,24 @@ depuis le 2 février 2025 plusieurs usages de surveillance.
 - Le détecteur de fraude de l'animation est inventé ; seule la fréquence de la
   fraude vient de l'OSMP.
 - Ne pas présenter le crédit social chinois comme anodin (MERICS).
+
+## Vérifications du 29 novembre 2026 (passe de relecture)
+
+**Fraude : chiffres de 2025** (remplacent ceux de 2024 sur la page)
+- OSMP, *Rapport annuel 2025* (publié en septembre 2026) — https://www.banque-france.fr/system/files/2026-09/Rapport_2025_de_l_OSMP.pdf — P, fr, **lu partiellement** (synthèse, annexe 5, T5 et T6) :
+  - T5 (paiements par carte émise en France, 2025) : total 23 378 967 milliers d'opérations, dont retraits 1 024 337 milliers ; T6 (transactions frauduleuses) : total 6 684 919, dont retraits 102 602 ; taux de fraude en valeur 0,047 % (0,053 % en 2024). Hors retraits : 6 582 317 fraudes sur 22 354 630 milliers de paiements, soit 1 sur 3 396 (« 1 sur 3 400 ») et 29,4 pour 100 000 (« 29 »). Les chiffres 2024 du dossier (7 313 235 sur 20 982 millions) correspondent au même périmètre hors retraits (T6 2024 : 7 421 832 − 108 013).
+  - Synthèse : fraude totale « 1,241 milliard d'euros », « 7,5 millions de transactions fraudées » (infographie) ; « + 3,8 %, à 1,2 milliard d'euros », transactions frauduleuses « – 8 %, soit 7,2 millions d'opérations » (texte). Les deux chiffres de transactions diffèrent : non repris sur la page.
+- Banque de France, communiqué du 7 septembre 2026 — https://www.banque-france.fr/system/files/2026-09/CP-OSMP-2026_20260907.pdf — P, fr, **lu** : carte « à son plus bas niveau historique, à 47 euros de fraude pour 100 000 euros de paiement » ; fraudes par manipulation « 516 millions d'euros en 2025 (+ 34 % sur un an), soit 41,6 % de la fraude totale » ; priorité 3 : outils des banques s'appuyant sur « les technologies les plus avancées (intelligence artificielle…) ». Le communiqué 2026 ne reprend pas la phrase de 2025 sur l'IA des réseaux criminels : celle-ci reste attribuée au rapport sur 2024.
+- Calculs de l'animation (`alarme`, 29 fraudes, détecteur d'écart 3) : seuil 3 → 14,5 fraudes repérées, 135 paiements honnêtes bloqués, 9,7 % d'alertes justes (« une sur dix ») ; seuil 4 → 4,6 repérées, 3 bloqués ; seuil 1 → 15 861 bloqués.
+
+**Censure d'avril 2025** (point « non ouvert » du dossier)
+- Conseil constitutionnel, décision n° 2025-878 DC du 24 avril 2025 (loi relative au renforcement de la sûreté dans les transports) — https://www.conseil-constitutionnel.fr/decision/2025/2025878DC.htm — P, fr, **lu partiellement** : l'article 15 prorogeait l'expérimentation « jusqu'au 1er mars 2027 » (§ 134) et reportait le rapport au 1er décembre 2026 ; déclaré contraire à la Constitution, introduit sans lien « même indirect » avec le texte déposé (art. 45, § 137-138). Confirmé par Le Club des juristes (25 avril 2025, lu).
+
+**Propositions de loi** (état au 29 novembre 2026, pages du Sénat lues ce jour)
+- PPL n° 221 (I. Florennes, déposée le 12 décembre 2025) : première lecture au Sénat, aucune étape ultérieure (page mise à jour le 19 juin 2026).
+- PPL n° 402 (« encadrer l'utilisation par les commerçants d'outils d'analyse vidéo automatique pour lutter contre le vol ») : adoptée par l'Assemblée nationale le 16 février 2026 (T.A. 239), transmise au Sénat le même jour, renvoyée à la commission des lois ; § V : aucune identification biométrique ni reconnaissance faciale.
+- PPL n° 609 (P.-J. Verzelen, « généraliser la vidéoprotection algorithmique », déposée le 12 mai 2026) : première lecture au Sénat, aucune étape ultérieure (page mise à jour le 19 novembre 2026).
+
+**Règlement IA** : calendrier « haut risque » (annexe III au 2 décembre 2027) et publication de l'« omnibus numérique » au JO le 24 juillet 2026 : Lewis Silkin (voir `ia-entendre.md`, vérifications du 29 novembre 2026). Art. 5 inchangé d'après ce résumé (texte du JO non lu).
+
+**Animation `Signalements`** : le repli citait « des bancs, des seaux » ; le rapport du comité parle de « mobilier urbain » et de « matériel de nettoyage » : repli aligné.

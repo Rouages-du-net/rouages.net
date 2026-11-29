@@ -28,11 +28,11 @@ const etapes = [
 >
   <p class="tag" data-pagefind-ignore>Comment ça marche · <a href="/ia/">L'IA</a><EnConstruction /></p>
   <h1>Les IA qu'on trompe exprès</h1>
-  <MiseAJour date="2026-10-24" evolutif />
+  <MiseAJour date="2026-11-29" evolutif />
   <p class="chapo seulement-debut">
-    Une IA peut se tromper par hasard. Elle peut aussi être trompée exprès. Fais voir une croix
-    là où il y a un rond, cache un ordre dans une page web, puis glisse quelques dessins piégés
-    dans un apprentissage.
+    Une IA peut se tromper par hasard. Elle peut aussi être trompée exprès, et c'est bien plus
+    inquiétant. Ici, tu vas lui faire voir une croix là où il y a un rond, cacher un ordre dans une
+    page web, puis glisser quelques dessins piégés dans son apprentissage.
   </p>
 
   <div class="reglages" data-pagefind-ignore>
@@ -47,8 +47,8 @@ const etapes = [
   <Etape numero={0} titre="Quelques pixels" ancre="pixels">
     <Pixels slot="animation" />
     <p slot="decouverte">
-      Un petit modèle reconnaît les ronds et les croix sans jamais se tromper. Ajoute à un dessin
-      une perturbation calculée, à peine visible, et regarde-le changer d'avis.
+      Un petit modèle reconnaît les ronds et les croix sans jamais se tromper. Vraiment jamais ?
+      Ajoute à un dessin une perturbation calculée, à peine visible, et regarde-le changer d'avis.
     </p>
     <p slot="curieux">
       La perturbation n'est pas du bruit au hasard : chaque pixel bouge un tout petit peu, mais
@@ -59,8 +59,9 @@ const etapes = [
     </p>
     <p slot="ingenieur">
       Le modèle de l'animation est une régression logistique : il calcule une somme pondérée des
-      144 pixels. Changer chaque pixel de ±ε selon le signe de son poids modifie cette somme de ε
-      fois la somme des valeurs absolues des poids : beaucoup, quand il y a beaucoup de pixels.
+      144 pixels. Changer chaque pixel de ±ε selon le signe de son poids modifie cette somme d'au
+      plus ε fois la somme des valeurs absolues des poids (un peu moins quand un pixel bute sur 0
+      ou sur 1) : beaucoup, quand il y a beaucoup de pixels.
       C'est l'explication proposée en 2014 par Goodfellow, Shlens et Szegedy pour les réseaux de
       neurones, qu'ils jugent « trop linéaires », et leur méthode dite du signe du gradient. Pour
       un vrai réseau, le gradient se calcule par <Terme id="retropropagation">rétropropagation</Terme>.
@@ -69,7 +70,8 @@ const etapes = [
       <p>
         Fin 2013, C. Szegedy et ses collègues décrivent des perturbations « imperceptibles » qui
         font mal classer des images à des réseaux de neurones, et qui trompent aussi d'autres
-        réseaux entraînés sur d'autres données. En 2014, la même équipe montre l'image d'un panda,
+        réseaux entraînés sur d'autres données. En 2014, I. Goodfellow, J. Shlens et C. Szegedy
+        montrent l'image d'un panda,
         reconnu à 57,7 % ; après un bruit invisible, le réseau y voit un gibbon, à 99,3 %.
       </p>
       <p>
@@ -91,8 +93,8 @@ const etapes = [
   <!-- Étape 1 -->
   <Etape numero={1} titre="Dans le monde réel" ancre="monde-reel">
     <p slot="decouverte">
-      Modifier les pixels d'une image dans un ordinateur, c'est une chose. Mais peut-on tromper une
-      caméra avec un objet réel, vu sous plusieurs angles, sous la pluie ou au soleil ?
+      Modifier les pixels d'une image dans un ordinateur, c'est une chose. Mais tromper une caméra
+      avec un vrai objet, vu sous plusieurs angles, sous la pluie ou au soleil ?
     </p>
     <p slot="curieux">
       Oui, à condition de fabriquer une perturbation qui résiste aux changements : distance,
@@ -111,8 +113,8 @@ const etapes = [
         En 2017, une équipe de neuf chercheur·ses, dont Dawn Song, colle des autocollants noirs et blancs sur un vrai panneau stop. Le classifieur
         visé se trompe dans 100 % des photos prises en laboratoire, et dans 84,8 % des images d'une
         vidéo filmée depuis une voiture en mouvement. La même année, A. Athalye et ses collègues
-        impriment en 3D les premiers objets adverses, qui trompent un réseau sous presque tous les
-        angles.
+        impriment en 3D des objets adverses, qu'ils présentent comme les premiers, et qui trompent
+        un réseau sous presque tous les angles.
       </p>
       <p>
         En 2019, le Keen Security Lab de l'entreprise chinoise Tencent publie ses essais sur une
@@ -133,13 +135,13 @@ const etapes = [
   <Etape numero={2} titre="Des instructions cachées" ancre="injection">
     <Injection slot="animation" />
     <p slot="decouverte">
-      Les assistants conversationnels lisent des pages web, des e-mails, des documents, et
-      peuvent parfois agir pour toi. Que se passe-t-il si l'un de ces textes contient un ordre qui
-      s'adresse à l'assistant ? Essaie trois protections.
+      Ton assistant conversationnel lit des pages web, des e-mails, des documents. Parfois, il peut
+      même agir pour toi. Et si l'un de ces textes contenait un ordre qui lui est adressé ? Essaie
+      trois protections.
     </p>
     <p slot="curieux">
       Pour un modèle de langage, tout est du texte : ta question, la page qu'il lit, et l'ordre
-      caché dedans. Il n'a pas de moyen sûr de savoir lequel vient de toi. C'est l'<Terme
+      caché dedans. Lequel vient de toi ? Il n'a aucun moyen sûr de le savoir. C'est l'<Terme
       id="injection-instructions">injection d'instructions</Terme>. Interdire des mots ne suffit
       pas : on peut dire la même chose autrement, dans une autre langue, ou en codant le texte. Ce
       qui protège le mieux, c'est de limiter ce que l'assistant peut faire seul.
@@ -179,9 +181,9 @@ const etapes = [
   <Etape numero={3} titre="Empoisonner l’apprentissage" ancre="empoisonnement">
     <Poison slot="animation" />
     <p slot="decouverte">
-      Et si l'on trompait l'IA avant même qu'elle serve, en glissant quelques exemples piégés dans
-      ses données d'entraînement ? Ajoute des croix marquées d'un petit carré et étiquetées
-      « rond », puis teste le modèle.
+      Et si l'on trompait l'IA avant même qu'elle serve ? Il suffit de glisser quelques exemples
+      piégés dans ses données d'entraînement. Ajoute des croix marquées d'un petit carré et
+      étiquetées « rond », puis teste le modèle.
     </p>
     <p slot="curieux">
       Le modèle apprend ce que les données lui montrent : ici, que le petit carré veut dire
@@ -225,8 +227,8 @@ const etapes = [
   <!-- Étape 4 -->
   <Etape numero={4} titre="Se défendre" ancre="defenses">
     <p slot="decouverte">
-      Peut-on rendre une IA impossible à tromper ? Non. Mais on peut rendre les attaques plus
-      difficiles, et surtout limiter les dégâts quand elles réussissent.
+      Peut-on rendre une IA impossible à tromper ? Non. Mais on peut compliquer la vie des
+      attaquant·es, et surtout limiter les dégâts quand elles et ils réussissent.
     </p>
     <ul slot="curieux">
       <li><strong>Entraîner avec des exemples adverses</strong> : on montre au modèle les pièges, avec la bonne réponse. Il résiste mieux à ceux-là, moins à d'autres.</li>
@@ -246,7 +248,7 @@ const etapes = [
         exemples adverses. Le guide de l'ANSSI de 2024 recommande de maîtriser les échanges d'un
         système d'IA avec les autres applications, et d'interdire les actions critiques
         automatiques. L'OWASP, une communauté de sécurité du web, classe l'injection d'instructions
-        en tête des risques des applications à base de modèles de langage.
+        en tête des risques des applications à base de modèles de langage (liste de 2025).
       </p>
     </div>
     <p slot="mythes">
@@ -275,7 +277,7 @@ const etapes = [
     </p>
 
   <Sources
-    verifie="2026-10-24"
+    verifie="2026-11-29"
     sources={[
       { auteur: 'C. Szegedy et al.', titre: 'Intriguing properties of neural networks, résumé', url: 'https://arxiv.org/abs/1312.6199', type: 'recherche', annee: 2013, langue: 'en' },
       { auteur: 'I. J. Goodfellow, J. Shlens, C. Szegedy', titre: 'Explaining and Harnessing Adversarial Examples', url: 'https://arxiv.org/abs/1412.6572', type: 'recherche', annee: 2014, langue: 'en' },

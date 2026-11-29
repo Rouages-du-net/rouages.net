@@ -1,16 +1,17 @@
 ---
 // Animation « Repérer la fraude » (module « Les IA qui surveillent ») :
-// 100 000 paiements dont 34 fraudes ; un détecteur inventé donne un score
+// 100 000 paiements dont 29 fraudes ; un détecteur inventé donne un score
 // de suspicion ; on règle le seuil de blocage et la qualité du détecteur.
-// Fréquence de la fraude d'après l'OSMP (2024) ; détecteur inventé.
+// Fréquence de la fraude d'après l'OSMP (2025) ; détecteur inventé.
+import { FRAUDES } from '../../../lib/surveiller';
 ---
 <div class="anim alarme" data-alarme>
   <div class="anim-repli">
     <p>
-      Sur 100 000 paiements par carte, environ 34 sont frauduleux : c'est l'ordre de grandeur relevé en
-      France en 2024. Un détecteur qui bloque les paiements les plus suspects repère, avec un seuil
-      moyen, la moitié des fraudes (17), mais bloque aussi 135 paiements honnêtes : seule une alerte
-      sur neuf est une vraie fraude. Plus sévère, il ne bloque presque plus d'innocent·es, mais laisse
+      Sur 100 000 paiements par carte, environ 29 sont frauduleux : c'est l'ordre de grandeur relevé en
+      France en 2025. Un détecteur qui bloque les paiements les plus suspects repère, avec un seuil
+      moyen, la moitié des fraudes (14), mais bloque aussi 135 paiements honnêtes : seule une alerte
+      sur dix est une vraie fraude. Plus sévère, il ne bloque presque plus d'innocent·es, mais laisse
       passer la plupart des fraudes. Plus la fraude est rare, plus les fausses alertes dominent.
     </p>
   </div>
@@ -24,7 +25,7 @@
         <input type="range" min="2" max="5" step="0.5" value="3" data-q />
       </label>
       <div class="chiffres">
-        <p><span class="n" data-v="reperees"></span> fraudes repérées sur 34</p>
+        <p><span class="n" data-v="reperees"></span> fraudes repérées sur {FRAUDES}</p>
         <p><span class="n" data-v="manquees"></span> fraudes passées inaperçues</p>
         <p><span class="n" data-v="bloques"></span> paiements honnêtes bloqués</p>
       </div>
@@ -34,14 +35,14 @@
       </ol>
       <p class="cle"><span class="pastille vraie"></span> vraie fraude · <span class="pastille fausse"></span> paiement honnête bloqué</p>
       <p class="anim-legende" aria-live="polite"></p>
-      <p class="anim-note">Fréquence de la fraude : environ 1 paiement par carte sur 2 900 en 2024 (Observatoire de la sécurité des moyens de paiement). Le détecteur est inventé : il donne aux fraudes un score plus élevé en moyenne, mais les deux groupes se chevauchent.</p>
+      <p class="anim-note">Fréquence de la fraude : environ 1 paiement par carte sur 3 400 en 2025 (Observatoire de la sécurité des moyens de paiement). Le détecteur est inventé : il donne aux fraudes un score plus élevé en moyenne, mais les deux groupes se chevauchent.</p>
     </div>
   </div>
 </div>
 
 <script>
   import { activerScene } from '../../../lib/pasapas';
-  import { alarme } from '../../../lib/surveiller';
+  import { alarme, FRAUDES } from '../../../lib/surveiller';
 
   const entier = (v: number) => Math.round(v).toLocaleString('fr-FR');
 
@@ -67,11 +68,11 @@
           ? 'Le seuil est si sévère que presque rien n’est bloqué : les fraudes passent.'
           : vraies < 1
             ? 'Moins d’une alerte sur 100 est une vraie fraude : on bloque des milliers de paiements honnêtes pour une trentaine de fraudes.'
-            : a.reperees < 16.5
+            : a.reperees < FRAUDES / 2
               ? `Les alertes sont plus souvent justes (${vraies} sur 100), mais la majorité des fraudes passe inaperçue.`
               : vraies < 50
-                ? `${entier(a.reperees)} fraudes sur 34 sont repérées, mais ${vraies} alertes sur 100 seulement sont justes : la fraude est si rare que les paiements honnêtes un peu inhabituels dominent les alertes.`
-                : `Bon compromis : ${vraies} alertes sur 100 sont justes, et ${entier(a.reperees)} fraudes sur 34 sont repérées. Il faut un détecteur excellent.`;
+                ? `${entier(a.reperees)} fraudes sur ${FRAUDES} sont repérées, mais ${vraies} alertes sur 100 seulement sont justes : la fraude est si rare que les paiements honnêtes un peu inhabituels dominent les alertes.`
+                : `Bon compromis : ${vraies} alertes sur 100 sont justes, et ${entier(a.reperees)} fraudes sur ${FRAUDES} sont repérées. Il faut un détecteur excellent.`;
     }
     [s, q].forEach((x) => x.addEventListener('input', maj));
     maj();

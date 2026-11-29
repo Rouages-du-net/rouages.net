@@ -337,3 +337,13 @@ Un système de recommandation peut reproduire et amplifier les déséquilibres d
 - Rattachements actuels de Paul Resnick, Amy Orben et Andrew Przybylski ; page de Zeynep Tufekci (403).
 - Fil chronologique d'Instagram (2022) et fonctionnement actuel de l'option non personnalisée de TikTok.
 - Firefly (issue de Ringo) : rachat par Microsoft confirmé par le MIT, mais pas le lien Ringo → Firefly.
+
+---
+
+## Vérifications du 29 novembre 2026 (passe de relecture)
+
+- Les ajouts du 25 novembre 2026 (IP/26/2361 sur le fil « Pour toi » de TikTok, EU KIDS Act IP/26/1890, EDRi, IP/26/2407, notification française du 14 septembre 2026, rapport AN n° 3425) sont documentés dans [`mises-a-jour-2026-11-25.md`](mises-a-jour-2026-11-25.md) (§ 2 de la partie `ia-recommander`), pas dans ce dossier.
+- **Procédures DSA** (recherche du 29/11/2026) : aucune décision finale ni amende trouvée contre TikTok ou Meta sur la conception addictive ou les recommandations ; seules des conclusions préliminaires (6 février, 10 juillet et 6 novembre 2026). → « État au 29 novembre 2026 ».
+- **France, moins de 15 ans** (recherche du 29/11/2026) : aucun examen parlementaire trouvé de la version notifiée à la Commission le 14 septembre 2026. → « Au 29 novembre 2026, le Parlement ne l'a pas encore examinée ».
+- **Dimensions des plongements** : Covington, Adams, Sargin 2016 [§ 3, 1], relu : vidéos « embedded with 256 floats each » ; sortie de dimension 256. → « des centaines (256 par vidéo chez YouTube en 2016) ».
+- **Calculs du module** (`src/lib/recommander.ts`, rejoués avec vite-node) : `Voisins`, notes de départ [5, –, 4, –, –, 1…] → voisins Awa (r = 1,00 sur 2 vidéos communes), Chloé (0,88 ; 3), Hugo (0,72 ; 3), ce qui illustre l'avertissement sur les ressemblances « par hasard » ; `GoutsCaches`, 60 passages, graines 1 à 5 : erreur 0,39 à 0,60, les 12 vidéos séparées en deux groupes (cuisine, sciences, musique / sport, jeux, humour) dans les 5 cas ; `Fil`, cuisine et sciences cochées : à w = 1, les cinq premières vidéos sont des vidéos « choc » (volcans, erreurs en cuisine, jeu, fautes, concert) ; à w = 0, levain et ciel bleu en tête ; `Boucle`, 30 mondes : sans classement, gagnants n° 1 à 4 (n° 1 ou 2 dans 23 cas), Gini 0,08 à 0,13 ; avec classement (0,95), gagnants n° 1 à 8, Gini 0,36 à 0,66. La légende « l'un des deux meilleurs gagne presque toujours » a été corrigée.
