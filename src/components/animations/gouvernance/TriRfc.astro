@@ -67,7 +67,7 @@ const nom = (id: string) => STATUTS.find((s) => s.id === id)!.nom;
       const vrai = STATUTS.find((s) => s.id === r.statut)!.nom;
       legende.textContent = `${juste ? 'Oui' : `Non : c’est « ${vrai} »`}. ${r.note}`;
       if (i === RFC_ECHANTILLON.length - 1) {
-        legende.textContent += ` Bilan : ${bons} sur ${RFC_ECHANTILLON.length}. Sur environ 8 900 RFC publiées, seules 101 sont des « normes d’internet » au sens strict.`;
+        legende.textContent += ` Bilan : ${bons} sur ${RFC_ECHANTILLON.length}. Sur près de 9 900 RFC publiées, seules 133 sont des « normes d’internet » au sens strict (index du 28 novembre 2026).`;
       }
       suivante.disabled = false;
     }));

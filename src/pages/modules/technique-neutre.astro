@@ -30,7 +30,7 @@ const etapes = [
 >
   <p class="tag" data-pagefind-ignore><a href="/penser-la-technique/">Penser la technique</a><EnConstruction /></p>
   <h1>La technique est-elle neutre ?</h1>
-  <MiseAJour date="2026-11-01" />
+  <MiseAJour date="2026-11-29" />
   <p class="chapo seulement-debut">
     « Ce n'est qu'un outil, tout dépend de ce qu'on en fait. » Vraiment ? Règle la hauteur d'un pont
     et regarde qui ne passe plus, choisis qui règle internet, rends une technique plus efficace
@@ -48,8 +48,9 @@ const etapes = [
   <!-- Étape 0 -->
   <Etape numero={0} titre="Ni bonne, ni mauvaise, ni neutre" ancre="kranzberg">
     <p slot="decouverte">
-      On entend souvent qu'une technique est neutre : un couteau sert à couper le pain ou à blesser.
-      Un historien des techniques a proposé une formule plus subtile, devenue célèbre.
+      « Un couteau, ça sert à couper le pain ou à blesser : tout dépend de qui le tient. » Tu as
+      sûrement déjà entendu ça. Un historien des techniques a proposé une formule plus subtile, devenue
+      célèbre.
     </p>
     <p slot="curieux">
       « La technique n'est ni bonne ni mauvaise ; elle n'est pas neutre non plus. » Autrement dit :
@@ -177,13 +178,14 @@ const etapes = [
     <Jevons slot="animation" />
     <p slot="decouverte">
       Une technique devient plus efficace : elle demande moins d'énergie pour le même service. On
-      devrait consommer moins d'énergie, non ? Règle l'efficacité et la réaction de la demande.
+      devrait donc consommer moins, non ? Pas si sûr. Règle l'efficacité et la réaction de la demande,
+      et regarde.
     </p>
     <p slot="curieux">
       Quand un service devient moins cher, on en consomme davantage. Si l'usage augmente plus vite que
       l'efficacité, la consommation totale monte. C'est une question pour le numérique : des vidéos plus
       légères, des réseaux plus efficaces, des écrans plus économes peuvent nourrir encore plus d'usages.
-      Un futur module sur la matérialité d'internet y reviendra.
+      Le module <a href="/modules/materialite/">La matérialité du numérique</a> y revient.
     </p>
     <p slot="ingenieur">
       Dans l'animation, le coût du service est proportionnel à l'énergie qu'il demande, et la demande
@@ -292,8 +294,10 @@ const etapes = [
         Susan Solomon et James Anderson, entre autres, en établissent la cause. Le protocole de
         Montréal est signé en 1987 sous l'égide de l'ONU ; les gaz les plus dangereux sont totalement
         interdits à partir de 1996, avec un délai pour les pays en développement. Molina, Rowland et
-        Paul Crutzen reçoivent le prix Nobel de chimie en 1995. La couche d'ozone mettra au moins un
-        siècle à se reconstituer complètement.
+        Paul Crutzen reçoivent le prix Nobel de chimie en 1995 ; on estimait alors qu'il faudrait au moins
+        un siècle à la couche d'ozone pour se reconstituer. En 2023, les scientifiques de l'ONU prévoient
+        plutôt un retour à son état de 1980 vers 2066 au-dessus de l'Antarctique, si les règles actuelles
+        sont respectées.
       </p>
     </div>
     <p slot="mythes">
@@ -373,17 +377,18 @@ const etapes = [
     </p>
 
   <Sources
-    verifie="2026-11-01"
+    verifie="2026-11-29"
     sources={[
       { auteur: 'M. Kranzberg', titre: 'Technology and History: “Kranzberg’s Laws” (Technology and Culture 27, 1986), copie PDF', url: 'https://www.cs.ucdavis.edu/~koehl/Teaching/ECS188/PDF_files/Kranzberg.pdf', type: 'primaire', annee: 1986, langue: 'en' },
       { auteur: 'B. Joerges', titre: 'Do Politics Have Artefacts? (Social Studies of Science 29-3, 1999)', url: 'https://doi.org/10.1177/030631299029003004', type: 'recherche', annee: 1999, langue: 'en' },
       { auteur: 'L. Lessig', titre: 'Code Is Law: On Liberty in Cyberspace (Harvard Magazine)', url: 'https://www.harvardmagazine.com/2000/01/code-is-law-html', type: 'primaire', annee: 2000, langue: 'en' },
       { auteur: 'J. P. Barlow', titre: 'A Declaration of the Independence of Cyberspace', url: 'https://www.eff.org/cyberspace-independence', type: 'primaire', annee: 1996, langue: 'en' },
       { auteur: 'W. S. Jevons', titre: 'The Coal Question, 2ᵉ éd., chap. VII « Of the economy of fuel »', url: 'https://www.econlib.org/library/YPDBooks/Jevons/jvnCQ7.html', type: 'primaire', annee: 1866, langue: 'en' },
-      { auteur: 'D. Collingridge', titre: 'The Social Control of Technology (Frances Pinter, Londres ; St. Martin’s Press, New York, 1982), préface, chap. 1, 3 et 11, notice', url: 'https://archive.org/details/socialcontroloft0000coll', type: 'primaire', annee: 1980, langue: 'en' },
+      { auteur: 'D. Collingridge', titre: 'The Social Control of Technology (Frances Pinter, Londres, 1980 ; St. Martin’s Press, New York, 1982), préface, chap. 1, 3, 9, 10 et 11, notice', url: 'https://archive.org/details/socialcontroloft0000coll', type: 'primaire', annee: 1980, langue: 'en' },
       { auteur: 'E. Morozov', titre: 'The Collingridge Dilemma (Edge)', url: 'https://edge.org/response-detail/10898', type: 'presse', annee: 2012, langue: 'en' },
       { auteur: 'ONU Info', titre: 'End of leaded fuel use a ‘milestone for multilateralism’', url: 'https://news.un.org/en/story/2021/08/1098792', type: 'primaire', annee: 2021, langue: 'en' },
       { auteur: 'Académie royale des sciences de Suède', titre: 'Prix Nobel de chimie 1995 : communiqué (la couche d’ozone, les CFC, le protocole de Montréal)', url: 'https://www.nobelprize.org/prizes/chemistry/1995/press-release/', type: 'primaire', annee: 1995, langue: 'en' },
+      { auteur: 'OMM et PNUE', titre: 'Ozone layer recovery is on track (9 janvier 2023)', url: 'https://wmo.int/news/media-centre/ozone-layer-recovery-track-helping-avoid-global-warming-05degc', type: 'primaire', annee: 2023, langue: 'en' },
       { auteur: 'Fondation Nobel', titre: 'Mario Molina : faits', url: 'https://www.nobelprize.org/prizes/chemistry/1995/molina/facts/', type: 'site', langue: 'en' },
       { auteur: 'W. Kuhns (comp.), succession McLuhan', titre: 'Citations de Understanding Media (1964), p. 7 : « the medium is the message »', url: 'https://themmm.marshallmcluhan.com/?p=105942', type: 'primaire', annee: 1964, langue: 'en' },
       { auteur: 'W. Kuhns (comp.), succession McLuhan', titre: 'Citations de Understanding Media (1964), p. 8 : « The electric light is pure information »', url: 'https://themmm.marshallmcluhan.com/?p=105661', type: 'primaire', annee: 1964, langue: 'en' },

@@ -589,3 +589,32 @@ Sold », 16 juillet 2017 (mis à jour le 28 octobre 2024). https://quoteinvestig
 13. Rôle de Jim Roskind comme concepteur initial de QUIC.
 14. Chronologie complète de l'abandon de la fin des cookies tiers (2020-2025) et rôle de la CMA britannique.
 15. Parts de marché du cloud selon d'autres cabinets (Canalys/Omdia, Gartner) pour croiser Synergy.
+
+---
+
+## Passe de relecture du 29 novembre 2026
+
+Vérifications du 29 novembre 2026 (curl, WebFetch, WebSearch ; User-Agent `RouagesDuNet-research/0.1 (https://rouages.net)`),
+pour la grille `docs/relecture/economie.md`.
+
+- **DMA et cloud** : page des contrôleurs d'accès [lu] https://digital-markets-act.ec.europa.eu/gatekeepers_en :
+  toujours 7 contrôleurs d'accès et 23 services, aucun service cloud ; aucune décision finale trouvée
+  (recherche). « Au 29 novembre 2026 » dans la page.
+- **FTC c. Meta** : recherche du 29 novembre : mémoire amicus de la Chambre de commerce (27 août 2026,
+  n° 26-5028) toujours marqué « ORAL ARGUMENT NOT YET SCHEDULED » [résumé/métadonnées seulement] ; aucune
+  décision d'appel trouvée. « Au 29 novembre 2026, la cour d'appel n'a pas statué. »
+- **Apple et l'ATT (réponse de l'entreprise)** : Euronews, 31 mars 2025 [lu]
+  https://www.euronews.com/business/2025/03/31/french-antitrust-watchdog-fines-apple-150-million-over-data-collection-tool :
+  ATT « gives users more control of their privacy through a required, clear, and easy-to-understand prompt
+  about one thing: tracking » ; « that prompt is consistent for all developers, including Apple ». Ajouté à
+  la page (point de vue d'Apple, qui manquait) ; heise.de rapporte aussi la déception d'Apple (via Reuters)
+  [résumé/métadonnées seulement].
+- **Pix et « argent public »** : la gratuité du Pix pour les particuliers reste **non trouvée dans une source
+  primaire lue** (le vote du BCB 217/2020 [lu] https://normativos.bcb.gov.br/Votos/BCB/2020217/Voto_do_BC_217_2020.pdf
+  n'impose que d'afficher « as tarifas, as gratuidades » ; la page Pix du BCB est en JavaScript ; la presse
+  brésilienne la décrit [résumé/métadonnées seulement]). La page disait que la gratuité était financée « par
+  l'argent public (le paiement instantané Pix) » : reformulé en « ou passer par une infrastructure publique (le
+  paiement instantané Pix, créé par la banque centrale du Brésil) », ce qui est sourcé (BCB, rapport de gestion
+  2026), sans affirmer qui paie.
+- **Part des fournisseurs européens** (Synergy, juillet 2025) : « n'a plus bougé depuis » remplacé par
+  « n'avait plus bougé à la mi-2025 », date de la source (aucun chiffre 2026 trouvé).

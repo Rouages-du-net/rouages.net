@@ -20,8 +20,18 @@ export function modeLecture(): ModeLecture {
   return html.dataset.lecture === 'continu' ? 'continu' : 'ecrans';
 }
 
+/**
+ * Les écrans d'un module : les <section> d'étape (composant Etape) et les
+ * <section data-ecran> (bilan…), jamais un élément d'animation qui porterait
+ * la même classe ou le même attribut, ni une section imbriquée dans une autre.
+ */
+export function trouverEcrans(): HTMLElement[] {
+  const toutes = [...document.querySelectorAll<HTMLElement>('section.etape, section[data-ecran]')];
+  return toutes.filter((e) => !toutes.some((autre) => autre !== e && autre.contains(e)));
+}
+
 export function initialiserEcrans(): (mode: ModeLecture) => void {
-  const ecrans = [...document.querySelectorAll<HTMLElement>('.etape, [data-ecran]')];
+  const ecrans = trouverEcrans();
   if (ecrans.length < 2) return () => {};
   let courant = 0;
 

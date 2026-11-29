@@ -31,7 +31,7 @@ const etapes = [
 >
   <p class="tag" data-pagefind-ignore>Qui décide<EnConstruction /></p>
   <h1>Entreprises et économie du net</h1>
-  <MiseAJour date="2026-11-27" evolutif="procès en cours, chiffres annuels" />
+  <MiseAJour date="2026-11-29" evolutif="procès en cours, chiffres annuels" />
   <p class="chapo seulement-debut">
     Ton moteur de recherche est gratuit, ta messagerie aussi, et les vidéos défilent sans fin. Pourtant, quelques
     entreprises d'internet comptent parmi les plus riches du monde. Qui paie quoi, et qui gagne quoi ? Ce module suit
@@ -50,8 +50,8 @@ const etapes = [
   <Etape numero={0} titre="Qui paie les tuyaux ?" ancre="tuyaux">
     <Tuyaux slot="animation" />
     <p slot="decouverte">
-      Pour qu'une vidéo arrive chez toi, elle traverse plusieurs réseaux. Chacun a été construit par quelqu'un, qui
-      veut être payé. Tu paies ton abonnement à ton fournisseur d'accès ; les plateformes, elles, paient pour
+      Une vidéo ne saute pas directement du serveur à ton écran : elle traverse plusieurs réseaux. Chacun a été
+      construit par quelqu'un, qui veut être payé. Tu paies ton abonnement à ton fournisseur d'accès ; les plateformes, elles, paient pour
       apporter leurs vidéos jusqu'à lui… ou pas, selon les accords.
     </p>
     <p slot="curieux">
@@ -76,20 +76,21 @@ const etapes = [
   <!-- Étape 1 -->
   <Etape numero={1} titre="Le cloud, des ordinateurs à louer" ancre="cloud">
     <p slot="decouverte">
-      Le « cloud », ce sont des ordinateurs que l'on loue au lieu de les acheter, dans les immenses centres de données
-      de quelques entreprises. Une grande partie des sites et des applications que tu utilises tournent dessus.
+      Le « cloud » n'a rien d'un nuage : ce sont des ordinateurs que l'on loue au lieu de les acheter, dans les
+      immenses centres de données de quelques entreprises. Une grande partie des sites et des applications que tu
+      utilises tournent dessus.
     </p>
     <p slot="curieux">
       Trois entreprises américaines dominent : au troisième trimestre 2026, Amazon (AWS) détient environ 26 % du marché
       mondial, Microsoft 19 % et Google 16 %, selon le cabinet Synergy. En Europe, la part des fournisseurs européens
-      est passée de 29 % en 2017 à 15 % en 2022, et n'a plus bougé depuis. Ces chiffres varient selon ce qu'on compte : ce sont des ordres de
+      est passée de 29 % en 2017 à 15 % en 2022, et n'avait plus bougé à la mi-2025. Ces chiffres varient selon ce qu'on compte : ce sont des ordres de
       grandeur.
     </p>
     <p slot="ingenieur">
       L'Autorité de la concurrence a pointé en 2023 deux mécanismes qui retiennent les clients : les crédits gratuits
       offerts aux jeunes entreprises, et les frais facturés pour sortir ses données (« egress fees »), selon elle
       « potentiellement déconnectés des coûts ». Côté souveraineté, un décret de 2026 impose la qualification SecNumCloud de
-      l'ANSSI pour certaines données publiques particulièrement sensibles. À Bruxelles, la Commission a estimé en juin 2026 qu'AWS et Azure devraient être soumis au DMA ; au 27
+      l'ANSSI pour certaines données publiques particulièrement sensibles. À Bruxelles, la Commission a estimé en juin 2026 qu'AWS et Azure devraient être soumis au DMA ; au 29
       novembre 2026, aucun service de cloud n'est encore désigné.
     </p>
     <p slot="mythes">
@@ -102,8 +103,9 @@ const etapes = [
   <Etape numero={2} titre="Une publicité vendue aux enchères en 120 millisecondes" ancre="enchere">
     <Enchere slot="animation" />
     <p slot="decouverte">
-      Quand une page s'ouvre, l'emplacement publicitaire est souvent vide. En une fraction de seconde, des programmes
-      se le disputent aux enchères, et le plus offrant affiche sa publicité. Ce qu'ils achètent, c'est ton attention.
+      Quand une page s'ouvre, l'emplacement publicitaire est souvent encore vide. Le temps d'un clignement d'œil, des
+      programmes se le disputent aux enchères, et le plus offrant y affiche sa publicité. Ce qu'ils achètent ? Ton
+      attention.
     </p>
     <p slot="curieux">
       Cette « enchère en temps réel » suit une norme écrite par l'industrie publicitaire elle-même, OpenRTB. La bourse
@@ -162,8 +164,8 @@ const etapes = [
       Pour la sociologue Shoshana Zuboff, la formule est même « trop faible » : son « capitalisme de surveillance »
       vend des prédictions de nos comportements. Ses critiques ne sont pas d'accord : pour Evgeny Morozov, son livre
       parle plus de surveillance que de capitalisme ; pour Cory Doctorow, le vrai problème est le monopole, pas un
-      supposé contrôle des esprits. Et la gratuité peut se financer autrement : par des dons (Wikipédia) ou par l'argent
-      public (le paiement instantané Pix au Brésil).
+      supposé contrôle des esprits. Et la gratuité peut se financer autrement : par des dons (Wikipédia), ou passer par une
+      infrastructure publique (le paiement instantané Pix, créé par la banque centrale du Brésil).
     </p>
     <div slot="histoire">
       <p>
@@ -191,7 +193,8 @@ const etapes = [
         En Europe, le règlement sur les marchés numériques (DMA) désigne des « contrôleurs d'accès » soumis à des règles
         spéciales. En France, l'Autorité de la concurrence a infligé 150 millions d'euros à Apple en 2025 : son
         dispositif de consentement au pistage publicitaire (ATT) imposait aux applications des autres un double
-        consentement, mais un seul à Apple, au détriment surtout des petits éditeurs. Elle a aussi sanctionné Doctolib
+        consentement, mais un seul à Apple, au détriment surtout des petits éditeurs. Apple répond que sa fenêtre de
+      consentement est « la même pour tous les développeurs, y compris Apple ». L'Autorité a aussi sanctionné Doctolib
         (4,7 millions d'euros), et obligé Meta, en 2026, à négocier de bonne foi avec la presse la rémunération de ses
         contenus ; la cour d'appel de Paris a confirmé. Meta répond avoir « toujours négocié de bonne foi ».
       </p>
@@ -200,7 +203,7 @@ const etapes = [
       <p>
         Aux États-Unis, l'autorité de concurrence (FTC) accusait Meta d'avoir racheté Instagram et WhatsApp pour
         éteindre des concurrents. En novembre 2025, le juge lui a donné tort : avec TikTok et YouTube, Meta n'a pas de
-        monopole. La FTC a fait appel ; au 27 novembre 2026, la cour d'appel n'a pas statué. Contre Amazon, la FTC
+        monopole. La FTC a fait appel ; au 29 novembre 2026, la cour d'appel n'a pas statué. Contre Amazon, la FTC
         dénonce des pratiques qui empêchent les vendeurs d'être moins chers ailleurs ; Amazon répond que la plainte est
         « fausse en fait et en droit ». Le procès doit s'ouvrir fin mars 2027.
       </p>
@@ -263,7 +266,7 @@ const etapes = [
     </p>
 
   <Sources
-    verifie="2026-11-27"
+    verifie="2026-11-29"
     sources={[
       { auteur: 'Arcep', titre: 'Marché français des télécoms en 2025 (communiqué du 28 mai 2026)', url: 'https://www.arcep.fr/actualites/actualites-et-communiques/detail/n/marche-francais-des-telecoms-280526.html', type: 'primaire', annee: 2026, langue: 'fr' },
       { auteur: 'Arcep', titre: 'Baromètre de l’interconnexion de données en France (année 2025)', url: 'https://www.arcep.fr/fileadmin/user_upload/barometre_interconnexion/2025/arcep-barometre-interconnexion-ip-2026.pdf', type: 'primaire', annee: 2026, langue: 'fr' },
@@ -289,6 +292,7 @@ const etapes = [
       { auteur: 'E. Morozov (The Baffler)', titre: 'Capitalism’s New Clothes', url: 'https://thebaffler.com/latest/capitalisms-new-clothes-morozov', type: 'presse', annee: 2019, langue: 'en' },
       { auteur: 'C. Doctorow', titre: 'How to Destroy Surveillance Capitalism', url: 'https://pluralistic.net/2020/08/26/destroy-surveillance-capitalism/', type: 'site', annee: 2020, langue: 'en' },
       { auteur: 'Autorité de la concurrence', titre: 'Publicité ciblée : 150 millions d’euros d’amende pour Apple', url: 'https://www.autoritedelaconcurrence.fr/en/press-release/targeted-advertising-autorite-de-la-concurrence-imposes-fine-eu150000000-apple', type: 'primaire', annee: 2025, langue: 'en' },
+      { auteur: 'Euronews', titre: 'French antitrust watchdog fines Apple €150 million (réaction d’Apple)', url: 'https://www.euronews.com/business/2025/03/31/french-antitrust-watchdog-fines-apple-150-million-over-data-collection-tool', type: 'presse', annee: 2025, langue: 'en' },
       { auteur: 'Autorité de la concurrence', titre: '2025, une année d’action (Doctolib)', url: 'https://www.autoritedelaconcurrence.fr/en/press-release/2025-year-action-autorite-de-la-concurrence', type: 'primaire', annee: 2026, langue: 'en' },
       { auteur: 'Cour d’appel de Paris', titre: 'Arrêt RG 26/12580 (Meta, droits voisins), 29 octobre 2026', url: 'https://www.cours-appel.justice.fr/sites/default/files/2026-11/26-12580.pdf', type: 'primaire', annee: 2026, langue: 'fr' },
       { auteur: 'Meta', titre: 'Pourquoi nous faisons appel des décisions de l’Autorité de la concurrence (droits voisins)', url: 'https://about.fb.com/fr/news/2026/09/pourquoi-nous-faisons-appel-des-decisions-de-lautorite-de-la-concurrence-concernant-les-droits-voisins-des-editeurs-de-presse/', type: 'site', annee: 2026, langue: 'fr' },

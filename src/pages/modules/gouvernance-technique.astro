@@ -36,12 +36,12 @@ const etapes = [
 >
   <p class="tag" data-pagefind-ignore>Qui décide<EnConstruction /></p>
   <h1>Gouvernance technique : qui écrit les règles du réseau ?</h1>
-  <MiseAJour date="2026-11-25" evolutif />
+  <MiseAJour date="2026-11-29" evolutif />
   <p class="chapo seulement-debut">
-    Pour que ton téléphone parle à un serveur au Japon, il faut que des milliards d'appareils suivent les mêmes
-    règles : comment découper les messages, comment nommer les sites, à qui donner quelle adresse. Personne ne
-    « possède » internet, mais ces règles ne tombent pas du ciel. Ce module montre qui les écrit, comment elles
-    sont décidées, et qui manque autour de la table.
+    Ton téléphone parle à un serveur au Japon sans que personne ne lui ait été présenté. Pour ce petit miracle,
+    des milliards d'appareils suivent les mêmes règles : comment découper les messages, comment nommer les sites,
+    à qui donner quelle adresse. Personne ne « possède » internet. Mais ces règles ne tombent pas du ciel : ce
+    module montre qui les écrit, comment on les décide, et qui manque autour de la table.
   </p>
 
   <div class="reglages" data-pagefind-ignore>
@@ -56,8 +56,8 @@ const etapes = [
   <Etape numero={0} titre="Qui dirige internet ?" ancre="couches">
     <Couches slot="animation" />
     <p slot="decouverte">
-      Personne ne dirige tout internet. Il est fait de couches, et chaque couche a ses règles, écrites par des
-      organisations différentes : l'<Terme id="ietf">IETF</Terme> pour les protocoles, l'<Terme id="icann">ICANN</Terme>
+      Qui dirige internet ? Personne, en tout cas pas tout seul. Internet est fait de couches, et chaque couche a
+      ses règles, écrites par des organisations différentes : l'<Terme id="ietf">IETF</Terme> pour les protocoles, l'<Terme id="icann">ICANN</Terme>
       pour les noms de domaine, cinq <Terme id="rir">registres régionaux</Terme> pour les adresses, le
       <Terme id="w3c">W3C</Terme> pour une partie du web.
     </p>
@@ -74,7 +74,7 @@ const etapes = [
     <p slot="mythes">
       <strong>« Internet n'a pas de règles. »</strong> Il en a des milliers, publiées et numérotées. Mais aucune
       organisation n'a le pouvoir de les imposer seule. <strong>« Tim Berners-Lee a inventé internet. »</strong> Il
-      a inventé le <em>web</em> en 1989 au CERN, une application qui fonctionne sur internet. La première RFC date
+      a proposé le <em>web</em> en 1989 au CERN : une application qui fonctionne sur internet. La première RFC date
       de 1969, vingt ans plus tôt.
     </p>
   </Etape>
@@ -86,14 +86,14 @@ const etapes = [
       <TriRfc />
     </div>
     <p slot="decouverte">
-      Les règles d'internet s'appellent des <Terme id="rfc">RFC</Terme>, pour <em>Request for Comments</em> :
-      « appel à commentaires ». Ce sont des documents numérotés, gratuits, lisibles par tout le monde. IP, TCP,
-      HTTP, le DNS, TLS : chaque protocole a ses RFC.
+      Les règles d'internet portent un nom modeste : des <Terme id="rfc">RFC</Terme>, pour <em>Request for
+      Comments</em>, « appel à commentaires ». Ce sont des documents numérotés, gratuits, lisibles par tout le
+      monde, toi compris. IP, TCP, HTTP, le DNS, TLS : chaque protocole a ses RFC.
     </p>
     <p slot="curieux">
       Une RFC n'est pas forcément une norme : certaines sont des informations, des expériences, et même des
-      poissons d'avril (des pigeons voyageurs, une cafetière). État au 8 novembre 2026 : environ 8 900 RFC
-      publiées (la numérotation, elle, a dépassé 10 000, avec des trous), dont seulement 101 au rang le plus
+      poissons d'avril (des pigeons voyageurs, une cafetière). État au 29 novembre 2026 : près de 9 900 RFC
+      publiées (la numérotation, elle, a dépassé 10 000, avec des trous), dont seulement 133 au rang le plus
       élevé, « norme d'internet ». La plupart des protocoles très utilisés restent des « normes proposées ».
     </p>
     <p slot="ingenieur">
@@ -131,8 +131,8 @@ const etapes = [
     <Hum slot="animation" />
     <p slot="decouverte">
       À l'IETF, on ne vote pas. Les décisions se prennent par « consensus approximatif » : pas besoin que tout le
-      monde soit d'accord, mais aucune objection sérieuse ne doit rester sans réponse. Pour sentir la salle, on
-      fredonne parfois au lieu de lever la main : le « hum ».
+      monde soit d'accord, mais aucune objection sérieuse ne doit rester sans réponse. Et pour sentir la salle, on
+      fredonne parfois au lieu de lever la main : c'est le « hum ».
     </p>
     <p slot="curieux">
       L'IETF n'a pas de membres : n'importe qui peut s'inscrire sur la liste de discussion d'un groupe de travail
@@ -179,9 +179,10 @@ const etapes = [
   <Etape numero={3} titre="Ouvert à tous… vraiment ?" ancre="salle">
     <Salle slot="animation" />
     <p slot="decouverte">
-      Tout le monde peut participer à l'IETF. Mais il faut du temps, parler anglais (« l'IETF travaille
-      uniquement en anglais ») et souvent un employeur qui paie les voyages. Résultat : environ 9 % de femmes, et
-      plus des trois quarts des participant·es viennent d'Europe ou d'Amérique du Nord.
+      Tout le monde peut participer à l'IETF. Sur le papier. Il faut du temps, parler anglais (« l'IETF travaille
+      uniquement en anglais ») et souvent un employeur qui paie les voyages. Résultat, dans l'enquête 2025 de
+      l'IETF : environ 9 % de femmes parmi les personnes qui ont répondu, et plus des trois quarts venues d'Europe
+      ou d'Amérique du Nord.
     </p>
     <p slot="curieux">
       Le lieu compte : à la réunion de Shenzhen, en mars 2026, plus d'un tiers des inscrit·es venaient de Chine ;
@@ -228,7 +229,7 @@ const etapes = [
   <Etape numero={4} titre="D'où vient ton adresse IP ?" ancre="adresses">
     <Adresse slot="animation" />
     <p slot="decouverte">
-      Chaque <Terme id="adresse-ip">adresse IP</Terme> a été distribuée de main en main : l'<Terme id="iana">IANA</Terme>
+      Ton <Terme id="adresse-ip">adresse IP</Terme> a fait du chemin avant d'arriver chez toi : elle a été distribuée de main en main. L'<Terme id="iana">IANA</Terme>
       donne de grands blocs à cinq registres régionaux, qui en donnent des morceaux aux opérateurs, qui en donnent
       une à ta box.
     </p>
@@ -256,7 +257,7 @@ const etapes = [
     </div>
     <div slot="decide">
       <p>
-        <strong>AFRINIC dans la tourmente (état au 25 novembre 2026).</strong> En 2021, AFRINIC veut reprendre plus
+        <strong>AFRINIC dans la tourmente (état au 29 novembre 2026).</strong> En 2021, AFRINIC veut reprendre plus
         de six millions d'adresses attribuées à Cloud Innovation, une société des Seychelles, en estimant qu'elles
         sont louées et utilisées hors d'Afrique, contrairement aux règles. L'entreprise répond que ses adresses ont
         été obtenues légalement et qu'aucune règle n'impose de les utiliser dans la région ; elle obtient en justice
@@ -292,7 +293,7 @@ const etapes = [
       venu·es de 22 pays, de Maurice au Brésil, de la Palestine à l'Islande ; aucun·e ne travaille pour l'ICANN.
       La clé maîtresse a été changée le 11 octobre 2018, puis le 11 octobre 2026 ; pour ce second changement,
       l'ICANN n'avait pas publié de bilan des quelques incidents signalés ; l'ancienne clé doit être révoquée en
-      janvier 2027 (état au 25 novembre 2026).
+      janvier 2027 (état au 29 novembre 2026).
     </p>
     <div slot="histoire">
       <p>
@@ -334,8 +335,8 @@ const etapes = [
       reviennent aux États, à égalité, par exemple à l'ONU.
     </p>
     <p slot="curieux">
-      L'UIT, l'agence de l'ONU pour les télécommunications, est la plus ancienne organisation internationale
-      moderne : elle est née à Paris en 1865 pour le télégraphe. Elle fixe des règles pour les fréquences et les
+      L'UIT, l'agence de l'ONU pour les télécommunications, est née à Paris en 1865, pour le télégraphe ; elle se
+      présente comme « la première organisation internationale moderne ». Elle fixe des règles pour les fréquences et les
       télécoms, où chaque État a une voix, y compris pour élire ses dirigeant·es : le 12 novembre 2026, à Doha,
       Doreen Bogdan-Martin (États-Unis) a été réélue secrétaire générale avec 164 voix sur 173. Elle ne normalise
       pas les protocoles d'internet : c'est le rôle de l'IETF.
@@ -353,7 +354,7 @@ const etapes = [
         révélations sur la surveillance américaine, les organisations techniques demandent à « mondialiser »
         l'ICANN ; en 2014, le Brésil réunit NETmundial à São Paulo. Le 17 décembre 2025, l'Assemblée générale de
         l'ONU, sans vote, rend le FGI permanent et réaffirme le modèle multipartite. Le FGI 2026 se tient à Nairobi,
-        du 14 au 18 décembre (état au 25 novembre 2026).
+        du 14 au 18 décembre (état au 29 novembre 2026).
       </p>
     </div>
     <div slot="decide">
@@ -396,12 +397,12 @@ const etapes = [
     </p>
 
   <Sources
-    verifie="2026-11-25"
+    verifie="2026-11-29"
     sources={[
       { auteur: 'S. Crocker', titre: 'RFC 1 : Host Software', url: 'https://www.rfc-editor.org/rfc/rfc1', type: 'primaire', annee: 1969, langue: 'en' },
       { auteur: 'J. Reynolds, J. Postel', titre: 'RFC 1000 : The Request for Comments Reference Guide (récit de S. Crocker)', url: 'https://www.rfc-editor.org/rfc/rfc1000', type: 'primaire', annee: 1987, langue: 'en' },
       { auteur: 'H. Flanagan (dir.)', titre: 'RFC 8700 : Fifty Years of RFCs', url: 'https://www.rfc-editor.org/rfc/rfc8700', type: 'primaire', annee: 2019, langue: 'en' },
-      { auteur: 'RFC Editor', titre: 'Index des RFC (comptage au 8 novembre 2026)', url: 'https://www.rfc-editor.org/rfc-index.txt', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'RFC Editor', titre: 'Index des RFC (comptage sur l’index du 28 novembre 2026)', url: 'https://www.rfc-editor.org/rfc-index.txt', type: 'primaire', annee: 2026, langue: 'en' },
       { auteur: 'S. Bradner', titre: 'RFC 2026 : The Internet Standards Process', url: 'https://www.rfc-editor.org/rfc/rfc2026', type: 'primaire', annee: 1996, langue: 'en' },
       { auteur: 'R. Housley, D. Crocker, E. Burger', titre: 'RFC 6410 : Reducing the Standards Track to Two Maturity Levels', url: 'https://www.rfc-editor.org/rfc/rfc6410', type: 'primaire', annee: 2011, langue: 'en' },
       { auteur: 'D. Waitzman', titre: 'RFC 1149 : IP Datagrams on Avian Carriers', url: 'https://www.rfc-editor.org/rfc/rfc1149', type: 'primaire', annee: 1990, langue: 'en' },
@@ -451,7 +452,7 @@ const etapes = [
       { auteur: 'ICANN', titre: 'Policy Outlook Report ICANN86 (membres du GAC)', url: 'https://itp.cdn.icann.org/en/files/policy-update/icann86-policy-outlook-report-14-05-2026-en.pdf', type: 'primaire', annee: 2026, langue: 'en' },
       { auteur: 'Congressional Research Service', titre: 'Internet Domain Names: Background and Policy Issues (97-868)', url: 'https://www.everycrsreport.com/reports/97-868.html', type: 'recherche', annee: 2016, langue: 'en' },
       { auteur: 'ICANN et al.', titre: 'Déclaration de Montevideo sur l’avenir de la coopération internet', url: 'https://www.icann.org/en/announcements/details/montevideo-statement-on-the-future-of-internet-cooperation-7-10-2013-en', type: 'primaire', annee: 2013, langue: 'en' },
-      { auteur: 'Root Server Operators', titre: 'root-servers.org (instances, état au 25 novembre 2026)', url: 'https://root-servers.org/', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'Root Server Operators', titre: 'root-servers.org (instances, état au 29 novembre 2026)', url: 'https://root-servers.org/', type: 'primaire', annee: 2026, langue: 'en' },
       { auteur: 'ICANN RSSAC', titre: 'FAQ : pourquoi 13 identités, cache, DNSSEC', url: 'https://www.icann.org/en/rssac/faq', type: 'primaire', annee: 2026, langue: 'en' },
       { auteur: 'IANA', titre: 'Root KSK Ceremonies', url: 'https://www.iana.org/dnssec/ceremonies', type: 'primaire', annee: 2026, langue: 'en' },
       { auteur: 'IANA', titre: 'Trusted Community Representatives', url: 'https://www.iana.org/dnssec/tcrs', type: 'primaire', annee: 2026, langue: 'en' },

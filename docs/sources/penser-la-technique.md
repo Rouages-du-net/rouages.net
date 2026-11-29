@@ -113,6 +113,39 @@ spécialistes sont divisé·es.
   mémoire) : écrire « en 2023 ».
 - Goodhart, Campbell, Hoskin : seule la page de Strathern a été lue.
 
+### Vérifications du 29 novembre 2026 (thème 1)
+
+- **Rats de Hanoï, seconde source** : M. J. Gilbert, « Interview with Michael G.
+  Vann », *World History Connected* 15(2), entretien du 20 mai 2018 (copie du
+  texte de la revue sur Distant Reader) :
+  https://distantreader.org/stacks/journals-ojs/whc/whc-3804.htm — R, en, **lu**
+  (le site de la revue, worldhistoryconnected.press.uillinois.edu, renvoyait 503).
+  Vann : les autorités craignaient « the arrival of the plague from China » ; prime
+  de « what amounted to a penny » par queue ; « after about three months » des rats
+  sans queue hors de la ville, puis des « rat farms established by locals in
+  suburban villages » ; archives d'Aix-en-Provence, mars ou avril à juillet 1902.
+  Les deux sources viennent du même historien (pas indépendantes au sens strict) ;
+  son article universitaire de 2003 n'est toujours pas lu. La page disait « une
+  épidémie de peste » : corrigé en « la peur de la peste, qui arrive de Chine ».
+- **Lettre de la « pause »** : Future of Life Institute, « Pause Giant AI
+  Experiments: An Open Letter », 22 mars 2023 :
+  https://futureoflife.org/open-letter/pause-giant-ai-experiments/ — P, en,
+  **lu** : « pause for at least 6 months the training of AI systems more powerful
+  than GPT-4 ».
+- **Strathern** : la phrase est d'elle, mais c'est K. Hoskin qui parle de « loi de
+  Goodhart » (citation du dossier) : la page disait « Elle rattache l'idée à la loi
+  de Goodhart » ; précisé.
+- **Calculs des animations** (`src/lib/objectifs.ts`, sans test unitaire), rejoués :
+  monde de 8 fer, 20 forêts, 12 maisons, 8 lacs. Sans garde-fou : 220 trombones,
+  tout transformé ; maisons interdites : 148, forêts et lacs détruits ; pénalité 3 ou
+  5 : 152, maisons détruites, forêts et lacs intacts ; pénalité 7 : 80, fer seul ;
+  borne 50 : 50 ; borne 75 : une maison prise (à égalité de gain avec le fer, l'agent
+  prend la première case trouvée) ; borne 100 : trois maisons et une forêt.
+  Goodhart (graine 3) : corrélation 0,96 sans pression, 0,41 à pression maximale ;
+  qualité réelle des 10 % les mieux notés 1,75 puis 0,65 écart type. Bateau :
+  récompense des cibles → 28 points, allers-retours 3 ↔ 4, aucune arrivée ;
+  récompense de l'arrivée → trajet direct, 10 points.
+
 ## Thème 2 — Une machine peut-elle penser ? (`/modules/machine-pense/`)
 
 Recherche du 31 octobre 2026. Complète [`ia-mecanismes.md`](ia-mecanismes.md)
@@ -218,6 +251,14 @@ humain plus souvent que les humains eux-mêmes dans un test de Turing.
 - Présenter « perroquets » et « étincelles » comme deux positions ; l'étude de
   2025 est une prépublication.
 - Auteur de l'article SEP : non vu dans l'extrait ; ne pas le nommer sur la page.
+
+### Vérifications du 29 novembre 2026 (thème 2)
+
+Grille : [`docs/relecture/machine-pense.md`](../relecture/machine-pense.md).
+
+- J. Weizenbaum, « ELIZA… », *CACM* 9(1), 1966 — https://web.stanford.edu/class/cs124/p36-weizenabaum.pdf — P, en, **lu** (texte OCR) : « Some subjects have been very hard to convince that ELIZA (with its present script) is not human » ; « how easy it is to create and maintain the illusion of understanding » ; le script psychiatrique choisi car l'un des interlocuteurs « is free to assume the pose of knowing almost nothing of the real world » ; chaque mot-clé a « a RANK or precedence number », le mot-clé de plus haut rang l'emporte.
+- C. R. Jones, B. K. Bergen, « Large language models pass a standard three-party Turing test », *PNAS* 123(21), 19 mai 2026, DOI 10.1073/pnas.2524472123 — R, en, **métadonnées seulement** (Crossref) ; et UC San Diego Today, « AI Can Seem More Human Than Real Humans in a Classic Turing Test, Study Finds », 19 mai 2026 — https://today.ucsd.edu/story/ai-can-seem-more-human-than-real-humans-in-a-classic-turing-test-study-finds — S (université), en, **lu** (73 % pour GPT-4.5 avec consigne de personnage, environ 23 % pour ELIZA). L'étude n'est donc plus une simple prépublication (point d'attention ci-dessus mis à jour : « état au 29 novembre 2026 » sur la page).
+- *Stanford Encyclopedia of Philosophy*, « The Chinese Room Argument » — relu : « First published Fri Mar 19, 2004; substantive revision Wed Oct 23, 2024 ».
 
 ## Thème 3 — Les choix moraux (`/modules/choix-moraux/`)
 
@@ -735,3 +776,75 @@ qui efface les intentions et les usages.
 - Jikji : dire « le plus ancien livre conservé imprimé en caractères mobiles
   métalliques », pas « la première imprimerie ».
 - L'animation du dilemme est un modèle inventé.
+
+---
+
+## Passe de relecture du 29 novembre 2026
+
+Vérifications du 29 novembre 2026 (curl, WebFetch, WebSearch ; User-Agent `RouagesDuNet-research/0.1 (https://rouages.net)`),
+pour les grilles `docs/relecture/surveillance-vie-privee.md`, `regards-ailleurs.md`, `technique-neutre.md` et
+`choix-moraux.md`.
+
+### Thème 5 (surveillance et vie privée)
+
+- **Foucault, trois techniques** : SEP, « Michel Foucault » [lu, passage] : « three primary techniques of
+  control: hierarchical observation, normalizing judgment, and the examination » ; *Discipline and Punish*
+  « published in 1975 ». Conforme à la page.
+- **Seconde source pour l'unicité (fait surprenant)** : P. Golle, « Revisiting the Uniqueness of Simple
+  Demographics in the US Population », page de l'auteur [lu, résumé]
+  https://crypto.stanford.edu/~pgolle/papers/census.html : à partir du recensement de 2000, « disclosing one's
+  gender, ZIP code and full date of birth allows for unique identification of fewer individuals » ; le
+  chiffre de **63 %** figure dans le résumé tel que relevé par le moteur de recherche [résumé/métadonnées
+  seulement pour le nombre]. Ajouté à la page comme nuance : « moins, 63 %, mais confirme l'essentiel ».
+  Année et lieu de publication non affichés sur la page lue : non publiés.
+- **Calcul de l'étape « Unique dans la foule »** : la page disait « la plupart des combinaisons ne contiennent
+  qu'une personne » ; avec environ 1 022 000 combinaisons pour 20 000 personnes, la plupart sont **vides**, et
+  la part des personnes seules dans leur combinaison vaut environ exp(− 20 000 / 1 022 000) ≈ 98 %, ce que
+  donne l'animation (`src/lib/surveillance.ts`, tirage uniforme). Corrigé.
+
+### Thème 6 (des regards venus d'ailleurs)
+
+- **Source pour « les principes les plus cités viennent de quelques pays »** (mythe de l'étape 0 et chapô,
+  jusqu'ici sans source) : A. Jobin, M. Ienca, E. Vayena, « Artificial Intelligence: the global landscape of
+  ethics guidelines », arXiv:1906.11668, 24 juin 2019 [lu, PDF] https://arxiv.org/abs/1906.11668 : « 84
+  documents containing ethical principles or guidelines for AI » ; « the USA (n=20; 23.8%) and the UK (n=14;
+  16.7%) together accounting for more than a third of all ethical AI principles » ; « African and
+  South-American countries are not represented independently from international or supra-national
+  organisations ». Publication dans *Nature Machine Intelligence* : page de la revue non ouverte (redirection
+  vers une authentification), non citée.
+
+### Thème 4 et 4 bis (la technique est-elle neutre ?)
+
+- **Couche d'ozone, « au moins un siècle »** : c'était l'estimation du communiqué Nobel de 1995 (« at least
+  100 years »), présentée par la page comme un fait actuel. Évaluation plus récente : OMM et PNUE,
+  « Ozone layer recovery is on track, helping avoid global warming by 0.5°C », 9 janvier 2023 [lu]
+  https://wmo.int/news/media-centre/ozone-layer-recovery-track-helping-avoid-global-warming-05degc : retour aux
+  valeurs de 1980 « by around 2066 over the Antarctic, by 2045 over the Arctic and by 2040 for the rest of the
+  world », si les politiques actuelles sont maintenues. Le résumé exécutif de l'évaluation 2022 (NOAA,
+  https://csl.noaa.gov/assessments/ozone/2022/executivesummary/) donne les mêmes dates [résumé/métadonnées
+  seulement]. Page corrigée : estimation de 1995 datée, puis prévision de 2023.
+- **Collingridge, édition** : métadonnées d'archive.org [lu]
+  https://archive.org/metadata/socialcontroloft0000coll : « London : Frances Pinter », « 1980 ». Le titre de la
+  source dans `<Sources>` laissait croire à une édition de 1982 : corrigé en « Frances Pinter, Londres, 1980 ;
+  St. Martin's Press, New York, 1982 », et la liste des chapitres lus alignée sur le dossier (1, 3, 9, 10, 11).
+- **« Un futur module sur la matérialité d'internet »** : ce module existe (`/modules/materialite/`) ; lien
+  ajouté.
+
+### Thème 3 (les choix moraux)
+
+- **Awad et al. 2020** : PMC [lu, passage] https://pmc.ncbi.nlm.nih.gov/articles/PMC7007553/ : « Switch
+  (country-level average: 81%) … Loop (country-level average: 72%) … Footbridge (country-level average: 51%) ».
+  Conforme. La page de l'article signale une lettre et une réponse, non citées jusqu'ici :
+  - S. Claessens, T. Kyritsis, Q. D. Atkinson, « Revised analysis shows relational mobility predicts
+    sacrificial behavior in Footbridge but not Switch or Loop trolley problems », *PNAS* 117(24) :
+    13203-13204, 2020 [lu, via WebFetch] https://pmc.ncbi.nlm.nih.gov/articles/PMC7306754/ : « we found no
+    relationship between sacrificial behavior and relational mobility for the Switch or Loop variants » ;
+    restreindre l'analyse aux pays d'Asie « removes any (positive) relationship across all three variants ».
+  - E. Awad et al., « Reply to Claessens et al.: Maybe the Footbridge sacrifice is indeed the only one that
+    sends a negative social signal », *PNAS* 117(24) : 13205-13206, 2020 [lu, via WebFetch]
+    https://pmc.ncbi.nlm.nih.gov/articles/PMC7306770/ : les auteurs jugent la réinterprétation compatible
+    avec les données et posent la question de la variable culturelle qui expliquerait les autres variantes.
+  - Page complétée : la réanalyse et la réponse sont présentées après le résultat d'Awad et al.
+- **Moral Machine** : MIT News [lu] https://news.mit.edu/2018/how-autonomous-vehicles-programmed-1024 :
+  « nearly 40 million individual decisions from respondents in 233 countries » ; « We don't know yet how they
+  should do that ». La page disait « 40 millions » : corrigé en « près de 40 millions ».

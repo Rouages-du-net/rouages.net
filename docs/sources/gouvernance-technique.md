@@ -1143,3 +1143,38 @@ Les seules sources sont des courtiers et des analystes du secteur, aucune source
 ## Mise à jour du 25 novembre 2026
 
 AFRINIC, roulement de la KSK, FGI, UIT, IETF 127, serveurs racine (2 046 instances) : voir [`mises-a-jour-2026-11-25.md`](mises-a-jour-2026-11-25.md).
+
+---
+
+## Passe de relecture du 29 novembre 2026
+
+Vérifications faites le 29 novembre 2026 (curl, User-Agent `RouagesDuNet-research/0.1 (https://rouages.net)`),
+pour la grille `docs/relecture/gouvernance-technique.md`.
+
+- **Nombre de RFC : le comptage du 8 novembre était faux.** Index officiel généré le 28 novembre 2026
+  (« CREATED ON: 11/28/2026 ») [lu] https://www.rfc-editor.org/rfc-index.txt : 10 058 entrées, dont
+  189 « Not Issued », soit **9 869 RFC publiées** ; numéro le plus élevé : RFC 10097. Par statut :
+  Proposed Standard 4 447, Informational 3 014, Unknown 887, Experimental 559, Historic 353, BCP 338,
+  Draft Standard 138, **Internet Standard 133**. Le comptage précédent (8 925 RFC, 101 normes) avait
+  oublié les RFC 1 à 999, écrites sans zéros devant dans l'index : 933 RFC publiées, dont 32 normes
+  d'internet (RFC 768, 791, 792, 793, 959…). La « une RFC sur 90 » des lignes plus haut devient
+  environ une sur 74. Statuts de l'échantillon de l'animation `TriRfc` revérifiés (791, 1149, 2324, 7258,
+  8484, 8890, 9000) : inchangés.
+- **UIT, « première organisation internationale moderne »** : c'est la formule de l'UIT elle-même
+  (« the world's first modern international organization ») [lu]
+  https://www.itu.int/en/history/Pages/ITUBorn1865.aspx. D'autres organisations sont plus anciennes
+  (« Créée en 1815, la Commission centrale pour la navigation du Rhin (CCNR) est une organisation internationale » [lu] https://www.ccr-zkr.org/) : la page attribue désormais la
+  formule à l'UIT au lieu de l'affirmer.
+- **IETF 127 (San Francisco)** : Datatracker [lu] https://datatracker.ietf.org/stats/meeting/127/country/ :
+  2 132 inscriptions, États-Unis 946, Chine 170, Allemagne 118, Taïwan 117, Royaume-Uni 96 ; API
+  [lu] https://datatracker.ietf.org/api/v1/meeting/meeting/?number=127&format=json :
+  `proceedings_final: false`. Ajoutée à l'animation `Salle`.
+- **AFRINIC** : actualités [lu] https://afrinic.net/news : rien de nouveau sur les procédures depuis le
+  communiqué du 31 octobre 2026 (entrées du 25 et du 26 novembre : maintenance, appel à volontaires
+  ASO-AC/NRO-NC). État au 29 novembre 2026 inchangé.
+- **KSK de la racine** : actualités de l'IANA [lu] https://www.iana.org/news : dernière entrée le
+  15 octobre 2026 ; révocation de l'ancienne clé en janvier 2027 ; aucun bilan des incidents publié.
+- **FGI 2026** : Indico [lu] https://indico.un.org/event/1024890/ : 14-18 décembre 2026, Nairobi, format
+  hybride. Inchangé.
+- **Serveurs racine** : root-servers.org [lu] : « As of 2026-11-29T10:50:13Z, the root server system
+  consists of 2046 operational instances ». Inchangé.

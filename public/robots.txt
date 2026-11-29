@@ -1,0 +1,5 @@
+# Les rouages du net : tout le site peut être lu et indexé.
+User-agent: *
+Allow: /
+
+Sitemap: https://rouages.net/sitemap-index.xml

@@ -6,6 +6,7 @@ import '@fontsource/silkscreen';
 import '../styles/global.css';
 import Rouage from '../components/Rouage.astro';
 import { AUDIENCE_ACTIVE, UMAMI_SRC, UMAMI_WEBSITE_ID } from '../lib/audience';
+import { existsSync } from 'node:fs';
 
 interface Props {
   title?: string;
@@ -20,6 +21,25 @@ const {
 } = Astro.props;
 const fullTitle = title ? `${title} · Les rouages du net` : 'Les rouages du net';
 const canonique = new URL(Astro.url.pathname, Astro.site).href;
+// Image d'aperçu propre à la page (scripts/og/pages.mjs), sinon celle du site.
+const nomImage = Astro.url.pathname.split('/').filter(Boolean).join('-');
+const imagePage = nomImage && existsSync(`public/og/pages/${nomImage}.png`) ? `/og/pages/${nomImage}.png` : null;
+const imageOg = new URL(imagePage ?? '/og.png', Astro.site).href;
+const altOg = imagePage
+  ? `${title ?? 'Les rouages du net'} : titre sur papier millimétré, avec les rouages du site.`
+  : 'Les rouages du net : un ordinateur, des rouages et un serveur reliés par un fil, sur papier millimétré.';
+// Données structurées (schema.org) : le site, son éditeur, sa licence.
+const donnees = {
+  '@context': 'https://schema.org',
+  '@type': Astro.url.pathname === '/' ? 'WebSite' : 'WebPage',
+  name: title ?? 'Les rouages du net',
+  description,
+  url: canonique,
+  inLanguage: 'fr',
+  isPartOf: { '@type': 'WebSite', name: 'Les rouages du net', url: 'https://rouages.net/' },
+  publisher: { '@type': 'Organization', name: 'MayetCo', url: 'https://www.mayetco.fr/' },
+  license: 'https://creativecommons.org/licenses/by-sa/4.0/',
+};
 ---
 <!doctype html>
 <html lang="fr">
@@ -35,12 +55,24 @@ const canonique = new URL(Astro.url.pathname, Astro.site).href;
     <meta property="og:title" content={title ?? 'Les rouages du net'} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonique} />
-    <meta property="og:image" content={new URL('/og.png', Astro.site).href} />
+    <meta property="og:image" content={imageOg} />
+    <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Les rouages du net : un ordinateur, des rouages et un serveur reliés par un fil, sur papier millimétré." />
+    <meta property="og:image:alt" content={altOg} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title ?? 'Les rouages du net'} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageOg} />
+    <meta name="twitter:image:alt" content={altOg} />
+    {/* Couleur de la barre du navigateur : valeurs de --bg (global.css), une balise meta ne lit pas les variables CSS. */}
+    <meta name="theme-color" content="#f5f7ff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0d1230" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(donnees)} />
     {AUDIENCE_ACTIVE && (
       <script defer is:inline src={UMAMI_SRC} data-website-id={UMAMI_WEBSITE_ID} data-domains="rouages.net,www.rouages.net" data-do-not-track="true"></script>
     )}

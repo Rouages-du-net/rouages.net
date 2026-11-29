@@ -27,11 +27,12 @@ const etapes = [
 >
   <p class="tag" data-pagefind-ignore><a href="/penser-la-technique/">Penser la technique</a><EnConstruction /></p>
   <h1>Surveillance et vie privée</h1>
-  <MiseAJour date="2026-10-31" />
+  <MiseAJour date="2026-11-29" />
   <p class="chapo seulement-debut">
-    Être peut-être regardé·e suffit-il à changer nos comportements ? Et si l'on n'a « rien à
-    cacher » ? Rends une tour de surveillance opaque, découvre que trois informations banales te
-    désignent, puis lis un journal d'appels sans un mot de conversation.
+    Une caméra dans la rue, et tu marches un peu autrement. Être peut-être regardé·e suffit-il à
+    changer nos comportements ? Et si l'on n'a « rien à cacher » ? Rends une tour de surveillance
+    opaque, découvre que trois informations banales te désignent, puis lis un journal d'appels où ne
+    figure pas un mot de conversation.
   </p>
 
   <div class="reglages" data-pagefind-ignore>
@@ -133,8 +134,8 @@ const etapes = [
     </p>
     <p slot="ingenieur">
       Le calcul est simple : 20 quartiers × 2 sexes × 70 années × 365 jours font environ un million de
-      combinaisons pour 20 000 personnes. La plupart des combinaisons ne contiennent donc qu'une
-      personne. Pour protéger un fichier, on regroupe les valeurs (l'année plutôt que la date, la
+      combinaisons pour 20 000 personnes. La plupart des combinaisons restent vides, et presque chaque
+      personne se retrouve seule dans la sienne (98 % dans l'animation). Pour protéger un fichier, on regroupe les valeurs (l'année plutôt que la date, la
       région plutôt que le quartier) ou on ajoute du bruit, au prix d'un peu de précision.
     </p>
     <div slot="histoire">
@@ -142,7 +143,8 @@ const etapes = [
       <p>
         La chercheuse Latanya Sweeney montre, à partir du recensement américain de 1990, que 87 %
         des habitant·es des États-Unis (216 millions sur 248) étaient probablement uniques avec seulement
-        leur code postal, leur sexe et leur date de naissance. En 2013, Yves-Alexandre de Montjoye et ses
+        leur code postal, leur sexe et leur date de naissance. Refait sur le recensement de 2000, le calcul
+        de Philippe Golle donne moins, 63 %, mais confirme l'essentiel. En 2013, Yves-Alexandre de Montjoye et ses
         collègues étudient quinze mois de données de mobilité de 1,5 million de personnes : quatre
         points de localisation (un lieu, une heure) suffisent à reconnaître 95 % d'entre elles.
       </p>
@@ -206,11 +208,12 @@ const etapes = [
     </p>
 
   <Sources
-    verifie="2026-10-31"
+    verifie="2026-11-29"
     sources={[
       { auteur: 'Stanford Encyclopedia of Philosophy', titre: 'Michel Foucault (Discipline and Punish, le Panopticon)', url: 'https://plato.stanford.edu/entries/foucault/', type: 'recherche', langue: 'en' },
       { auteur: 'D. J. Solove', titre: '“I’ve Got Nothing to Hide” and Other Misunderstandings of Privacy (San Diego Law Review 44, 2007), notice', url: 'https://scholarship.law.gwu.edu/faculty_publications/158/', type: 'recherche', annee: 2007, langue: 'en' },
       { auteur: 'L. Sweeney (Data Privacy Lab)', titre: 'Simple Demographics Often Identify People Uniquely', url: 'https://dataprivacylab.org/projects/identifiability/', type: 'recherche', langue: 'en' },
+      { auteur: 'P. Golle', titre: 'Revisiting the Uniqueness of Simple Demographics in the US Population (résumé)', url: 'https://crypto.stanford.edu/~pgolle/papers/census.html', type: 'recherche', langue: 'en' },
       { auteur: 'Y.-A. de Montjoye et al.', titre: 'Unique in the Crowd: The privacy bounds of human mobility (Scientific Reports 3, 2013)', url: 'https://www.nature.com/articles/srep01376', type: 'recherche', annee: 2013, langue: 'en' },
       { auteur: 'J. Mayer, P. Mutchler, J. C. Mitchell', titre: 'Evaluating the privacy properties of telephone metadata (PNAS 113, 2016)', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4878528/', type: 'recherche', annee: 2016, langue: 'en' },
     ]}

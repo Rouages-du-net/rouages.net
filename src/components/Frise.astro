@@ -31,7 +31,7 @@ const { etapes } = Astro.props;
     (entrees) => entrees.filter((e) => e.isIntersecting).forEach((e) => marquer(e.target.id)),
     { rootMargin: '-30% 0px -60% 0px' },
   );
-  document.querySelectorAll('.etape, [data-ecran]').forEach((s) => observateur.observe(s));
+  document.querySelectorAll('section.etape, section[data-ecran]').forEach((s) => observateur.observe(s));
   // Lecture « un écran par étape » (src/lib/ecrans.ts).
   document.addEventListener('rouages:ecran', (e) => marquer((e as CustomEvent<string>).detail));
 </script>

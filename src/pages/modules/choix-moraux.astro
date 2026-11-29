@@ -21,11 +21,11 @@ const etapes = [
 ---
 <Base
   title="Les choix moraux"
-  description="Le dilemme du tramway de Philippa Foot, Moral Machine et ses 40 millions de décisions, la commission d’éthique allemande et le voile d’ignorance de John Rawls : choisis, compare-toi à 42 pays, puis choisis une règle sans savoir quelle place sera la tienne."
+  description="Le dilemme du tramway de Philippa Foot, Moral Machine et ses près de 40 millions de décisions, la commission d’éthique allemande et le voile d’ignorance de John Rawls : choisis, compare-toi à 42 pays, puis choisis une règle sans savoir quelle place sera la tienne."
 >
   <p class="tag" data-pagefind-ignore><a href="/penser-la-technique/">Penser la technique</a><EnConstruction /></p>
   <h1>Les choix moraux</h1>
-  <MiseAJour date="2026-10-31" />
+  <MiseAJour date="2026-11-29" />
   <p class="chapo seulement-debut">
     Faut-il dévier un tramway pour sauver cinq personnes au prix d'une ? Et une voiture autonome,
     qui doit-elle épargner ? Réponds, compare-toi à 70 000 personnes de 42 pays, puis choisis la
@@ -44,8 +44,8 @@ const etapes = [
   <Etape numero={0} titre="Le dilemme du tramway" ancre="tramway">
     <Tramway slot="animation" />
     <p slot="decouverte">
-      Un tramway fou fonce vers cinq personnes. Tu peux agir, et une autre personne mourra. Réponds
-      aux trois versions du dilemme.
+      Un tramway fou fonce vers cinq personnes. Tu as la main sur un levier : si tu agis, c'est une
+      autre personne qui mourra. Que fais-tu ? Réponds aux trois versions du dilemme.
     </p>
     <p slot="curieux">
       Dans les trois cas, le calcul est le même : une vie contre cinq. Pourtant, la plupart des gens
@@ -74,7 +74,9 @@ const etapes = [
         (81 % d'acceptation en moyenne), boucle (72 %), passerelle (51 %). Mais les niveaux varient
         beaucoup d'un pays à l'autre, et le sacrifice est plus souvent rejeté là où les gens doivent
         davantage ménager des relations qu'ils ne peuvent pas facilement changer, notamment dans des
-        pays d'Asie de l'Est.
+        pays d'Asie de l'Est. Mais une réanalyse publiée la même année dans la même revue ne retrouve ce
+        lien que pour la passerelle, et ne le voit pas porté par les pays d'Asie ; les auteurs de
+        l'étude jugent cette lecture plausible, et la question reste ouverte.
       </p>
     </div>
     <p slot="mythes">
@@ -88,8 +90,8 @@ const etapes = [
   <Etape numero={1} titre="Moral Machine" ancre="moral-machine">
     <Machine slot="animation" />
     <p slot="decouverte">
-      Une voiture autonome sans freins doit choisir qui épargner. Fais tes choix, puis compare-les à
-      ceux de millions de personnes, et aux règles d'une commission d'éthique.
+      Une voiture autonome n'a plus de freins. Qui doit-elle épargner ? Fais tes choix, puis
+      compare-les à ceux de millions de personnes, et aux règles d'une commission d'éthique.
     </p>
     <p slot="curieux">
       Demander à la foule ce qu'une voiture devrait faire semble démocratique. Mais une préférence
@@ -108,7 +110,7 @@ const etapes = [
     <div slot="histoire">
       <p>
         En 2018, Edmond Awad et ses collègues publient dans <em>Nature</em> les
-        résultats de Moral Machine, une expérience en ligne : 40 millions de décisions, dans dix
+        résultats de Moral Machine, une expérience en ligne : près de 40 millions de décisions, dans dix
         langues, venues de 233 pays et territoires. Les préférences les plus fortes : épargner des
         humains plutôt que des animaux, le plus grand nombre, les jeunes plutôt que les personnes
         âgées. Les pays se regroupent en trois ensembles culturels, « occidental », « oriental » et
@@ -186,9 +188,11 @@ const etapes = [
     </p>
 
   <Sources
-    verifie="2026-10-31"
+    verifie="2026-11-29"
     sources={[
       { auteur: 'E. Awad et al.', titre: 'Universals and variations in moral decisions made in 42 countries by 70,000 participants (PNAS 117, 2020)', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7007553/', type: 'recherche', annee: 2020, langue: 'en' },
+      { auteur: 'S. Claessens, T. Kyritsis, Q. D. Atkinson', titre: 'Revised analysis shows relational mobility predicts sacrificial behavior in Footbridge but not Switch or Loop trolley problems (PNAS 117, 2020)', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7306754/', type: 'recherche', annee: 2020, langue: 'en' },
+      { auteur: 'E. Awad et al.', titre: 'Reply to Claessens et al. (PNAS 117, 2020)', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7306770/', type: 'recherche', annee: 2020, langue: 'en' },
       { auteur: 'E. Awad et al.', titre: 'The Moral Machine experiment (Nature 563, 2018), résumé', url: 'https://www.nature.com/articles/s41586-018-0637-6', type: 'recherche', annee: 2018, langue: 'en' },
       { auteur: 'MIT News', titre: 'How should autonomous vehicles be programmed?', url: 'https://news.mit.edu/2018/how-autonomous-vehicles-programmed-1024', type: 'primaire', annee: 2018, langue: 'en' },
       { auteur: 'Ethics Commission Automated and Connected Driving (Allemagne)', titre: 'Rapport, juin 2017 (extrait publié par Dechert)', url: 'https://www.dechert.com/content/dam/dechert%20files/knowledge/onpoint/2017/9/PreviewAutomatedPageGermanyEthicsReport.pdf', type: 'primaire', annee: 2017, langue: 'en' },
