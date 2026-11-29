@@ -1,6 +1,38 @@
 {
-  "genere_le": "2026-11-28T14:29:50.155Z",
+  "genere_le": "2026-11-29T14:32:07.226Z",
   "items": [
+    {
+      "titre": "Nos chroniqueuses et chroniqueurs ont du talent — « Libre à vous ! » du 10 novembre 2026 — Podcasts et références",
+      "lien": "https://linuxfr.org/news/nos-chroniqueuses-et-chroniqueurs-ont-du-talent-libre-a-vous-du-10-novembre-2026-podcasts-et-references",
+      "date": "2026-11-29T08:05:11.000Z",
+      "extrait": "",
+      "source_id": "linuxfr",
+      "source": "LinuxFr.org",
+      "themes": [
+        "reseau"
+      ],
+      "modules": [
+        "linux"
+      ],
+      "langue": "fr",
+      "vu_le": "2026-11-29T14:32:07.226Z"
+    },
+    {
+      "titre": "SPIP et ses mises à jour",
+      "lien": "https://linuxfr.org/news/spip-et-ses-mises-a-jour",
+      "date": "2026-11-28T15:39:29.000Z",
+      "extrait": "",
+      "source_id": "linuxfr",
+      "source": "LinuxFr.org",
+      "themes": [
+        "reseau"
+      ],
+      "modules": [
+        "linux"
+      ],
+      "langue": "fr",
+      "vu_le": "2026-11-29T14:32:07.226Z"
+    },
     {
       "titre": "Flock : Manhack Nettoyage",
       "lien": "https://next.ink/270650/flock-manhack-nettoyage/",
