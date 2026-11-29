@@ -28,11 +28,11 @@ const etapes = [
 >
   <p class="tag" data-pagefind-ignore><a href="/penser-la-technique/">Penser la technique</a><EnConstruction /></p>
   <h1>Les objectifs mal posés</h1>
-  <MiseAJour date="2026-10-30" />
+  <MiseAJour date="2026-11-29" />
   <p class="chapo seulement-debut">
-    Une machine fait ce qu'on lui demande, pas forcément ce qu'on voulait. Lâche un maximiseur de
-    trombones dans un petit monde, récompense un indicateur jusqu'à ce qu'il ne mesure plus rien,
-    puis regarde un bateau apprendre à tourner en rond.
+    Une machine fait ce qu'on lui demande. Pas forcément ce qu'on voulait. Tu vas lâcher un
+    maximiseur de trombones dans un petit monde, récompenser un indicateur jusqu'à ce qu'il ne
+    mesure plus rien, puis regarder un bateau apprendre, très sérieusement, à tourner en rond.
   </p>
 
   <div class="reglages" data-pagefind-ignore>
@@ -46,14 +46,14 @@ const etapes = [
   <!-- Étape 0 -->
   <Etape numero={0} titre="Un souhait exaucé à la lettre" ancre="souhait">
     <p slot="decouverte">
-      Dans les contes, un génie exauce les vœux, mais à la lettre. On demande de l'or, et même le
-      pain se change en or. On demande de l'argent, et on l'obtient de la pire façon. Ces histoires
-      parlent aussi des machines.
+      Dans les contes, un génie exauce les vœux… mais à la lettre. Tu demandes de l'or ? Même ton
+      pain se change en or. Tu demandes de l'argent ? Tu l'obtiens, de la pire façon. Ces vieilles
+      histoires parlent aussi de nos machines.
     </p>
     <p slot="curieux">
-      Un programme ne devine pas nos intentions : il suit les instructions, ou optimise le nombre
-      qu'on lui a donné. Tant qu'il est faible, l'écart entre ce qu'on a dit et ce qu'on voulait se
-      voit vite et se corrige. Plus il est rapide et capable, plus il peut aller loin dans la
+      Un programme ne devine pas tes intentions. Il suit les instructions, ou fait grimper le
+      nombre qu'on lui a donné. Tant qu'il est faible, l'écart entre ce qu'on a dit et ce qu'on
+      voulait se voit vite et se corrige. Plus il est rapide et capable, plus il peut aller loin dans la
       mauvaise direction avant qu'on s'en aperçoive.
     </p>
     <p slot="ingenieur">
@@ -88,14 +88,14 @@ const etapes = [
   <Etape numero={1} titre="Le maximiseur de trombones" ancre="trombones">
     <Trombones slot="animation" />
     <p slot="decouverte">
-      Un agent n'a qu'un but : fabriquer le plus de trombones possible. Lâche-le dans un petit monde,
-      puis ajoute des garde-fous et regarde ce qu'il reste.
+      Un agent n'a qu'un but : fabriquer le plus de trombones possible. Lâche-le dans un petit
+      monde. Puis ajoute des garde-fous, et regarde ce qu'il reste.
     </p>
     <p slot="curieux">
       Le but est anodin ; c'est sa poursuite sans limite qui est inquiétante. Interdire les maisons
       ne protège pas les forêts : chaque interdiction oubliée devient une faille. Pénaliser tout
       changement du monde aide, mais il faut savoir combien. Se donner un objectif borné marche
-      mieux, à condition de connaître la bonne borne. Dans chaque cas, il fallait savoir à l'avance
+      aussi, à condition de connaître la bonne borne. Dans chaque cas, il fallait savoir à l'avance
       tout ce qui comptait.
     </p>
     <p slot="ingenieur">
@@ -108,8 +108,7 @@ const etapes = [
     </p>
     <div slot="histoire">
       <p>
-        Le philosophe Nick Bostrom, de l'université d'Oxford, évoque dans un texte de
-        2003 une superintelligence dont le seul but serait « de fabriquer autant de trombones que
+        Le philosophe Nick Bostrom évoque dans un texte de 2003 une superintelligence dont le seul but serait « de fabriquer autant de trombones que
         possible », et qui résisterait de toutes ses forces à toute tentative de changer ce but. Une
         erreur de conception pourrait la mener à transformer « d'abord toute la Terre, puis des
         portions croissantes de l'espace » en usines à trombones. Sa morale : « faire attention à ce
@@ -128,12 +127,13 @@ const etapes = [
   <Etape numero={2} titre="Quand la mesure devient un objectif" ancre="mesure">
     <Goodhart slot="animation" />
     <p slot="decouverte">
-      Pas besoin d'IA pour optimiser le mauvais nombre. On mesure le travail de 400 personnes avec un
-      indicateur. Puis on récompense cet indicateur. Regarde ce qu'il devient.
+      Pas besoin d'IA pour optimiser le mauvais nombre. On mesure le travail de 400 personnes avec
+      un indicateur. Puis on récompense cet indicateur. Que devient-il ? Regarde.
     </p>
     <p slot="curieux">
       Un indicateur résume quelque chose de compliqué : la qualité d'un travail, la santé d'un
-      service. Tant qu'il n'a pas d'enjeu, il le résume bien. Dès qu'il devient un objectif (une
+      service. Tant qu'il n'a pas d'enjeu, il le résume bien. Tu as déjà vu une classe « bachoter »
+      pour un contrôle ? Tu connais la suite. Dès qu'il devient un objectif (une
       prime, un classement, une sanction), on apprend à le faire monter par des moyens qui ne
       touchent pas, voire qui abîment, ce qu'il devait mesurer.
     </p>
@@ -149,20 +149,21 @@ const etapes = [
         En 1997, l'anthropologue Marilyn Strathern, dans un article sur l'évaluation des
         universités britanniques, écrit : « Quand une mesure devient un objectif, elle cesse d'être une bonne
         mesure. » Elle prend l'exemple des mentions aux examens : plus on attend une bonne mention,
-        moins elle distingue les étudiant·es. Elle rattache l'idée à la « loi de Goodhart », du nom
-        de l'économiste Goodhart, qui l'avait observée pour les instruments de la politique
-        monétaire.
+        moins elle distingue les étudiant·es. Elle note que K. Hoskin appelle cela la « loi de
+        Goodhart », du nom de l'économiste qui l'avait observée pour les
+        instruments de la politique monétaire.
       </p>
       <p>
-        En 1902 à Hanoï, alors sous domination coloniale française, une épidémie de peste pousse les
-        autorités à offrir une prime d'un centime par rat tué, versée sur présentation de la queue.
+        En 1902 à Hanoï, alors sous domination coloniale française, la peur de la peste, qui arrive
+        de Chine, pousse les autorités à offrir une prime d'un centime par rat tué, versée sur
+        présentation de la queue.
         Selon l'historien Michael Vann, on voit bientôt des rats sans queue en ville, et des
         habitant·es se mettent à élever des rats pour la prime.
       </p>
     </div>
     <p slot="mythes">
-      <strong>« Goodhart a dit : quand une mesure devient un objectif… »</strong> Cette phrase est de
-      Marilyn Strathern, en 1997. Et l'« effet cobra », une histoire de primes aux cobras à Delhi
+      <strong>« Goodhart a dit : quand une mesure devient un objectif… »</strong> Cette formulation
+      est de Marilyn Strathern, en 1997. Et l'« effet cobra », une histoire de primes aux cobras à Delhi
       souvent racontée, n'a pas de source solide dans nos lectures ; celle des rats de Hanoï est
       étudiée par un historien.
     </p>
@@ -172,13 +173,13 @@ const etapes = [
   <Etape numero={3} titre="Des IA qui trichent ?" ancre="bateau">
     <Bateau slot="animation" />
     <p slot="decouverte">
-      Un bateau apprend tout seul à jouer sur un circuit. Choisis ce qui lui rapporte des points,
-      entraîne-le, et regarde ce qu'il a appris.
+      Un bateau apprend tout seul à jouer sur un circuit. À toi de choisir ce qui lui rapporte des
+      points. Entraîne-le, et regarde ce qu'il a retenu.
     </p>
     <p slot="curieux">
       Le bateau ne triche pas au sens humain : il n'a aucune idée de ce qu'est une course. Il cherche
-      ce qui rapporte le plus de points, et trouve parfois une solution que personne n'avait
-      imaginée, et que personne ne voulait. Ce n'est pas un bug du bateau, c'est un défaut de la
+      ce qui rapporte le plus de points. Et il trouve parfois une solution que personne n'avait
+      imaginée… ni voulue. Ce n'est pas un bug du bateau, c'est un défaut de la
       récompense.
     </p>
     <p slot="ingenieur">
@@ -238,8 +239,9 @@ const etapes = [
       <p>
         Parmi les signataires de la déclaration de 2023 figurent aussi les dirigeants de Google
         DeepMind, d'OpenAI et d'Anthropic, des entreprises qui développent ces IA. La réponse de
-        Gebru, Bender et McMillan-Major vise une autre lettre de 2023, qui demandait une pause de six
-        mois dans l'entraînement des IA « plus puissantes que GPT-4 ».
+        Gebru, Bender et McMillan-Major vise une autre lettre, publiée le 22 mars 2023 par le Future
+        of Life Institute, qui demandait une pause d'au moins six mois dans l'entraînement des IA
+        « plus puissantes que GPT-4 ».
       </p>
     </div>
     <p slot="mythes">
@@ -268,15 +270,17 @@ const etapes = [
     </p>
 
   <Sources
-    verifie="2026-10-30"
+    verifie="2026-11-29"
     sources={[
       { auteur: 'N. Wiener', titre: 'Some Moral and Technical Consequences of Automation (Science 131, 1960), copie PDF', url: 'https://gwern.net/doc/reinforcement-learning/safe/1960-wiener.pdf', type: 'primaire', annee: 1960, langue: 'en' },
       { auteur: 'N. Bostrom', titre: 'Ethical Issues in Advanced Artificial Intelligence (2003, version révisée)', url: 'https://nickbostrom.com/ethics/ai', type: 'primaire', annee: 2003, langue: 'en' },
       { auteur: 'N. Bostrom', titre: 'The Superintelligent Will: Motivation and Instrumental Rationality in Advanced Artificial Agents', url: 'https://nickbostrom.com/superintelligentwill.pdf', type: 'primaire', annee: 2012, langue: 'en' },
       { auteur: 'M. Strathern', titre: '“Improving ratings”: audit in the British University system (European Review 5, 1997), copie PDF', url: 'https://gwern.net/doc/statistics/decision/1997-strathern.pdf', type: 'primaire', annee: 1997, langue: 'en' },
       { auteur: 'M. Jones (Saigoneer)', titre: 'Entretien avec l’historien Michael Vann sur la chasse aux rats de Hanoï', url: 'https://saigoneer.com/hanoi-heritage/23265-author-michael-vann-on-hanoi-s-infamous-colonial-rat-hunt', type: 'presse', annee: 2024, langue: 'en' },
+      { auteur: 'M. J. Gilbert (World History Connected 15(2))', titre: 'Interview with Michael G. Vann (20 mai 2018)', url: 'https://distantreader.org/stacks/journals-ojs/whc/whc-3804.htm', type: 'recherche', annee: 2018, langue: 'en' },
       { auteur: 'V. Krakovna et al. (Google DeepMind)', titre: 'Specification gaming: the flip side of AI ingenuity', url: 'https://deepmind.google/discover/blog/specification-gaming-the-flip-side-of-ai-ingenuity/', type: 'primaire', annee: 2020, langue: 'en' },
       { auteur: 'Center for AI Safety', titre: 'Statement on AI Risk', url: 'https://www.safe.ai/work/statement-on-ai-risk', type: 'primaire', annee: 2023, langue: 'en' },
+      { auteur: 'Future of Life Institute', titre: 'Pause Giant AI Experiments: An Open Letter (22 mars 2023)', url: 'https://futureoflife.org/open-letter/pause-giant-ai-experiments/', type: 'primaire', annee: 2023, langue: 'en' },
       { auteur: 'T. Gebru, E. M. Bender, A. McMillan-Major (DAIR)', titre: 'Statement from the listed authors of Stochastic Parrots on the “AI pause” letter', url: 'https://www.dair-institute.org/blog/letter-statement-March2023/', type: 'primaire', annee: 2023, langue: 'en' },
     ]}
   />

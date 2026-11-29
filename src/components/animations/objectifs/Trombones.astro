@@ -11,8 +11,9 @@
       forêts, maisons, lacs. Sans garde-fou, il transforme tout, maisons comprises. Si l'on interdit
       les maisons, il rase les forêts et vide les lacs. Une pénalité pour chaque changement du monde
       l'arrête plus tôt, mais si elle est plus faible que ce que rapporte une maison, il les détruit
-      quand même. Seul un objectif borné (« 50 trombones suffisent ») l'arrête vraiment, et encore :
-      une borne trop haute le pousse à reprendre les maisons quand le fer ne suffit plus.
+      quand même ; plus forte, elle le cantonne au fer. Un objectif borné (« 50 trombones
+      suffisent ») l'arrête aussi, mais une borne trop haute le pousse à reprendre les maisons quand
+      le fer ne suffit plus.
     </p>
   </div>
 
@@ -87,7 +88,9 @@
           ? 'L’agent a tout transformé : rien dans son objectif ne disait que les maisons ou les forêts comptaient.'
           : g.maisons && detruit('foret') > 0
             ? 'Les maisons sont sauves, mais pas les forêts : chaque interdiction oubliée devient une faille. On ne peut pas tout lister.'
-            : detruit('maison') > 0
+            : detruit('maison') > 0 && g.impact === 0
+              ? 'L’agent s’arrête à la borne, mais a quand même pris des maisons : pour l’atteindre, une maison vaut autant que du fer à ses yeux. Rien dans son objectif ne dit de les épargner.'
+              : detruit('maison') > 0
               ? 'L’agent s’est arrêté plus tôt, mais a quand même pris des maisons : elles rapportent plus que la pénalité. Le réglage compte autant que l’idée.'
               : 'Le monde est presque intact : l’objectif borné ou la pénalité ont suffi ici. Dans un monde réel, il faudrait encore savoir les fixer.';
       bouton.disabled = false;

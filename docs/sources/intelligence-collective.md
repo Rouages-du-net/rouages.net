@@ -133,6 +133,27 @@ increased both inequality and unpredictability of success ».
   théorème. Liste à vérifier dans le livre (je n'ai pas eu accès au texte).
 - Lorenz et al. : petit échantillon d'étudiant·es suisses ; montrer comme expérience de
   laboratoire, pas comme loi générale.
+- Passe du 29 novembre 2026 (module « La sagesse des foules ») :
+  - UCL et Galton : la page de presse d'UCL renvoie 403. Lus à la place : J. Cain
+    (professeur d'histoire et de philosophie de la biologie à UCL), « UCL Removes Names
+    For Racist Eugenicists Pearson and Galton »,
+    https://profjoecain.net/ucl-removes-names-for-racist-eugenicists-pearson-and-galton/
+    — S, en, **lu** (Galton Lecture Theatre, Pearson Lecture Theatre et Pearson Building
+    débaptisés ; photos datées de juin 2020) ; A. Arthur, « Science history: Does
+    renaming a building rewrite its past? », *BBC Science Focus*, 11 août 2020,
+    https://www.sciencefocus.com/news/science-history-does-renaming-a-building-rewrite-its-past
+    — Pr, en, **lu** (« He's also the man who came up with the word 'eugenics'. He
+    coined the term » ; « Back in June, … UCL announced that it would be denaming the
+    Galton Lecture Theatre »).
+  - Calculs des animations rejoués (`src/lib/sagesse.ts`, sans test unitaire) :
+    Condorcet exact (p = 0,55) : 63,3 % (11), 84,4 % (101), 99,9 % (1 001) ; p = 0,45 :
+    36,7 %, 15,6 %, 0,1 % — conforme au repli. Cascade : avec **20** personnes, 6,7 %
+    d'égalités (10 contre 10) quand chacun·e répond seul·e, comptées comme des
+    erreurs par l'animation (12 % « fausses ») ; la page annonçait « une fois sur dix »
+    seul·e et « une fois sur quatre » en cascade (22,5 % mesurés). Passage à **21**
+    personnes (impair, sans égalité) : 7,7 % d'erreurs seul·e (binomial exact), 22 % en
+    cascade (100 000 files simulées) ; textes alignés. Foire (σ = 75 livres) : 787
+    estimations → moyenne 1 195 (graine 7) ; avec 60 livres d'erreur commune, 1 256.
 
 ---
 
@@ -326,6 +347,28 @@ une grille que des chercheur·ses appliquent aujourd'hui aux communautés en lig
   numériques est une **analogie** de chercheur·ses, pas une démonstration d'Ostrom.
 - Common Voice : chiffres de 2022 ; préciser la date. Le jeu kinyarwanda est l'un des plus
   gros de toute la base, toutes langues confondues.
+- Passe du 29 novembre 2026 (module « Construire ensemble ») :
+  - Wikimedia Foundation, « About », relu le 29/11/2026 : toujours « nearly 250,000
+    volunteers around the world » et « over 300 languages ».
+  - API `siteinfo` de fr.wikipedia : deux refus « too many requests », puis réponse au
+    troisième essai (29/11/2026) : **2 791 682 articles**, **35 333 utilisateur·rices
+    actif·ves** (30 jours), 141 administrateur·rices ; la page est mise à jour (« état au
+    29 novembre 2026 »).
+  - Foldit : l'article (PMC3705907, relu) décrit le M-PMV comme « a simian
+    AIDS–causing monkey virus » (Mason-Pfizer monkey virus) : la page disait « un virus
+    proche de celui du sida », inexact (le M-PMV n'est pas un proche du VIH, il cause un
+    sida simien).
+  - Ushahidi : « 159 pays » est un chiffre de 2014 (SSRC) : daté sur la page.
+  - Torvalds : le message du 25 août 1991 n'est pas son « tout premier message » de
+    l'archive CMU (qui commence par un message de juillet 1991 sur POSIX) : « message
+    d'annonce ».
+  - Calculs des animations rejoués (`src/lib/construire.ts`, sans test unitaire) :
+    patrouille (graine 4, q = 0,01) : 1 veilleur·se → 68 min en moyenne, 20 → 6 min,
+    100 → 1,6 min ; espérance exacte 1/(1 − 0,99ⁿ) (100 ; 5,5 ; 1,6 min) ; galaxies
+    (p = 0,8, 2 000 galaxies) : erreurs 20,1 % (1 avis), 10,4 % (3), 5,9 % (5), 0,5 %
+    (15) — calcul binomial exact pour 5 avis : 5,8 % ; lac : sans règle vide à la
+    saison 6 (140 poissons pêchés), quota sans surveillance vide à la saison 17 (258),
+    quota surveillé 338 poissons et 66 restants (équilibre de 11,25 par saison).
 
 ---
 
@@ -471,6 +514,29 @@ participatif de Porto Alegre au Brésil, à partir de 1989).
   affaibli puis suspendu vers 2017 (WRI/WEF, lu seulement en résultat de recherche).
 - Tirage au sort : pratique ancienne (Athènes) ; ne pas présenter la France comme
   pionnière (Irlande, Canada… — non vérifié ici).
+- Passe du 29 novembre 2026 (module « Délibérer avec des algorithmes ») :
+  - Ministère de la Transition écologique, « Suivi de la Convention citoyenne pour le
+    climat », https://www.ecologie.gouv.fr/suivi-convention-citoyenne-climat — P, fr,
+    **lu** (29/11/2026) : « Il en a retenu 146 » (sur 149) ; synthèse d'octobre 2026 :
+    100 propositions mises en œuvre « totalement ou partiellement », 46 en cours,
+    3 écartées. Attention : les compteurs des filtres de la même page donnent une autre
+    répartition (108 / 24 / 17), sans explication. Lecture critique : Reporterre (« Seules
+    24 des 149 mesures… sont vraiment » appliquées, d'après le WWF) — **titre seulement**
+    (403).
+  - Documentation `ranking-notes.md` du dépôt `twitter/communitynotes`, relue le
+    29/11/2026 : seuil « Helpful » 0,40 (« including less than 10% of the notes ») ;
+    régularisation des intercepts 0,15, « 5 times higher » que celle des facteurs (0,03) ;
+    modèle « re-trained from scratch every hour ».
+  - Calculs des animations rejoués (`src/lib/deliberer.ts`, sans test unitaire) :
+    Polis (graines 11-12, 10 à 100 personnes) : phrases de consensus = assurance, impôts,
+    prix affiché, taxis et applis ; les deux groupes des k-moyennes retrouvent les camps
+    pour 70 à 100 % des personnes. Pont (80 évaluateur·rices, part du camp A de 30 à
+    70 %) : seules les deux notes neutres dépassent l'ordonnée 0,30, quelle que soit la
+    part ; à 70 %, la note « à moitié » partisane passe la majorité des deux tiers.
+    Tirage : le tirage stratifié tirait avec remise (une personne pouvait être tirée
+    deux fois : 149 personnes distinctes sur 150) et l'arrondi pouvait donner 151 sièges ;
+    corrigé (tirage sans remise, plus grands restes) ; volontaires : 15 à 21 % de moins de
+    35 ans contre 27-28 %, 55 à 62 % de diplômé·es contre 35-36 %.
 
 ---
 
@@ -625,6 +691,22 @@ participant·es préfèrent à celles de médiateur·rices humain·es — avec d
 - Common Crawl : la page indique « 15 years » malgré une fondation en 2007 : citer
   seulement les 300 milliards de pages et la date de création.
 - La part « 3 % Wikipédia » est une part du **mélange d'entraînement**, pas du volume.
+- Passe du 29 novembre 2026 (module « L'IA, fruit d'une intelligence collective ») :
+  - Common Crawl, page d'accueil relue le 29/11/2026 : toujours « more than 300 billion
+    pages », « 3–5 billion new pages added each month », fondation en 2007, « over
+    10,000 research papers ».
+  - GPT-3 : 175 milliards de paramètres contre 1,3 milliard pour le petit InstructGPT,
+    soit environ 135 fois : « plus de cent fois plus gros » (et non « cent fois »).
+  - Volume total du tableau 2.2 : 499 milliards de tokens ; Common Crawl 82 %,
+    Wikipédia 0,6 % (« moins de 1 % »).
+  - Calculs des animations rejoués (`src/lib/ia-collective.ts`, sans test unitaire) :
+    reCAPTCHA (graine 9, 1 000 mots) : 64,8 % avec deux personnes, 29,4 % avec trois,
+    5,5 % avec quatre, 0,3 % avec cinq ; 99,6 % justes ; aucun abandon (l'article :
+    67,87 %, 17,86 %…). Récompense (400 comparaisons, graine 4) : avec vérification, la
+    réponse courte gagne quand personne n'aime le détail, l'aimable de 30 à 70 %, la
+    détaillée à 100 % ; sans vérification, une réponse fausse arrive toujours en tête
+    (« ozone » si l'on aime la concision, « océans » flatteuse sinon). La légende
+    « juste et aimable » s'affichait aussi quand la courte gagnait : corrigé.
 
 ---
 

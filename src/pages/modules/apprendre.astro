@@ -30,12 +30,13 @@ const etapes = [
 >
   <p class="tag" data-pagefind-ignore>Comment ça marche · <a href="/ia/">L'IA</a><EnConstruction /></p>
   <h1>Comment apprend une machine</h1>
-  <MiseAJour date="2026-10-16" />
+  <MiseAJour date="2026-11-29" evolutif="calendrier du règlement européen sur l'IA" />
   <p class="chapo seulement-debut">
-    On dit qu'une IA « apprend ». Mais une machine n'a ni cahier ni professeur : elle ajuste
-    des nombres. Ce module ouvre la boîte, avec de vrais petits modèles qui apprennent sous tes
-    yeux, dans ton navigateur. Il sert à toutes les IA qui apprennent : celles qui écrivent,
-    qui voient, qui classent, qui recommandent…
+    On dit qu'une IA « apprend ». Pourtant, une machine n'a ni cahier ni professeur. Ce qu'elle
+    fait ? Elle ajuste des nombres, encore et encore. Ce module ouvre la boîte : de vrais petits
+    modèles vont apprendre sous tes yeux, dans ton navigateur. Et ce que tu verras vaut pour
+    toutes les IA qui apprennent, celles qui écrivent comme celles qui voient, classent ou
+    recommandent.
   </p>
 
   <div class="reglages" data-pagefind-ignore>
@@ -50,21 +51,22 @@ const etapes = [
   <Etape numero={0} titre="Un neurone artificiel" ancre="neurone">
     <Neurone slot="animation" />
     <p slot="decouverte">
-      La pièce de base de beaucoup d'IA est le <Terme id="neurone-artificiel">neurone
-      artificiel</Terme>. C'est une petite formule : il multiplie chaque entrée par un
-      « poids », additionne, et décide. Ici, il doit dire si un fruit est mûr d'après sa couleur
-      et sa fermeté. Règle ses poids à la main, ou laisse-le apprendre.
+      La pièce de base de beaucoup d'IA s'appelle le <Terme id="neurone-artificiel">neurone
+      artificiel</Terme>. Rien de vivant : c'est une petite formule. Il multiplie chaque entrée
+      par un « poids », additionne, puis tranche. Ici, il doit dire si un fruit est mûr d'après
+      sa couleur et sa fermeté. Règle ses poids à la main… ou laisse-le apprendre tout seul.
     </p>
     <p slot="curieux">
-      Les poids sont les <Terme id="parametre">paramètres</Terme> du modèle. Apprendre, c'est
-      trouver de bons poids, à partir d'exemples dont on connaît la réponse. Un neurone seul ne
-      sait tracer qu'une ligne droite entre deux catégories.
+      Ces poids, ce sont les <Terme id="parametre">paramètres</Terme> du modèle. Apprendre,
+      c'est trouver de bons poids à partir d'exemples dont on connaît déjà la réponse. Sa limite ?
+      Un neurone seul ne sait tracer qu'une ligne droite entre deux catégories.
     </p>
     <p slot="ingenieur">
       Sortie = f(w₁x₁ + w₂x₂ + b). Ici, f est un seuil (1 si positif, 0 sinon) : c'est le
       perceptron. Sa règle d'apprentissage : pour chaque exemple mal classé, ajouter (ou
       retirer) un peu de l'entrée à chaque poids. Si une droite peut séparer les exemples,
-      cette règle finit par la trouver.
+      cette règle finit par en trouver une, en un nombre fini de corrections : c'est le
+      théorème de convergence démontré par Albert Novikoff en 1962.
     </p>
     <div slot="histoire">
       <p>
@@ -85,16 +87,17 @@ const etapes = [
   <Etape numero={1} titre="Apprendre en se trompant" ancre="erreur">
     <Descente slot="animation" />
     <p slot="decouverte">
-      Au début, les poids sont pris au hasard et le modèle répond n'importe quoi. On mesure son
-      erreur, puis on corrige un peu les poids dans le sens qui la diminue. Et on recommence,
-      encore et encore.
+      Au début, les poids sont tirés au hasard : le modèle répond n'importe quoi. On mesure
+      son erreur. On corrige un peu les poids, dans le sens qui la fait baisser. Puis on
+      recommence, encore et encore. Apprendre, pour une machine, c'est se tromper un peu moins
+      à chaque tour.
     </p>
     <p slot="curieux">
-      Pour savoir dans quel sens corriger, on calcule la pente de l'erreur : c'est la
-      <Terme id="descente-de-gradient">descente de gradient</Terme>. Imagine que tu descends une
-      colline dans le brouillard : tu tâtes le sol et tu fais un pas vers le bas. La taille du
-      pas compte : trop petite, l'apprentissage traîne ; trop grande, il saute par-dessus le
-      fond et s'emballe.
+      Dans quel sens corriger ? On calcule la pente de l'erreur : c'est la
+      <Terme id="descente-de-gradient">descente de gradient</Terme>. Imagine-toi sur une
+      colline, dans le brouillard. Tu ne vois pas la vallée, mais tu sens le sol sous tes pieds :
+      tu fais un pas vers le bas. La taille du pas compte. Trop petite, l'apprentissage traîne.
+      Trop grande, tu sautes par-dessus le fond et tout s'emballe.
     </p>
     <p slot="ingenieur">
       À chaque pas : w ← w − η · ∂E/∂w, où E est l'erreur et η le taux d'apprentissage. Avec des
@@ -128,22 +131,24 @@ const etapes = [
   <Etape numero={2} titre="Plusieurs couches" ancre="couches">
     <Couches slot="animation" />
     <p slot="decouverte">
-      Un neurone seul ne trace qu'une droite. Pour séparer des points disposés en damier, ou en
-      cercle, il en faut plusieurs, rangés en couches. Choisis le nombre de neurones « cachés »
-      et entraîne le réseau : le fond montre sa réponse en chaque endroit.
+      Un neurone seul ne trace qu'une droite. Et si les points sont disposés en damier, ou en
+      cercle ? Aucune droite ne les sépare. Il faut alors plusieurs neurones, rangés en couches.
+      Choisis le nombre de neurones « cachés », puis entraîne le réseau : la couleur du fond
+      montre sa réponse en chaque endroit.
     </p>
     <p slot="curieux">
-      Chaque neurone caché trace sa propre droite ; le neurone de sortie les combine en une
-      frontière courbe. Tous les poids sont réglés en même temps, par descente de gradient.
-      Parfois, le réseau reste coincé dans un « creux » qui n'est pas le fond : on relance avec
-      d'autres poids de départ.
+      Chaque neurone caché trace sa propre droite. Le neurone de sortie les combine, et la
+      frontière se courbe. Tous les poids sont réglés en même temps, par descente de gradient.
+      Il arrive que le réseau reste coincé dans un « creux » qui n'est pas le fond. La parade est
+      simple : on relance avec d'autres poids de départ.
     </p>
     <p slot="ingenieur">
       Pour connaître la pente de l'erreur par rapport à chaque poids, on utilise la
       <Terme id="retropropagation">rétropropagation</Terme> : on part de l'erreur à la sortie
       et on remonte, couche par couche, grâce à la règle de dérivation des fonctions composées.
       Ici : 2 entrées, des neurones cachés à tangente hyperbolique, une sortie sigmoïde, erreur
-      mesurée par l'entropie croisée. Les réseaux « profonds » empilent des dizaines de couches.
+      mesurée par l'entropie croisée. Les réseaux « profonds » empilent des dizaines de couches,
+      parfois bien plus : 152 pour les réseaux résiduels de Kaiming He et ses collègues (2015).
     </p>
     <div slot="histoire">
       <p>
@@ -176,14 +181,15 @@ const etapes = [
   <Etape numero={3} titre="Par cœur ou compris ?" ancre="examen">
     <SurApprentissage slot="animation" />
     <p slot="decouverte">
-      Une machine qui a appris ses exemples par cœur n'a rien compris. Pour le savoir, on garde
-      des exemples de côté et on lui fait passer un examen dessus. Fais varier la complexité du
-      modèle : regarde l'erreur à l'entraînement, puis à l'examen.
+      Tu connais l'élève qui récite sa leçon sans l'avoir comprise ? Une machine peut faire
+      pareil. Pour la démasquer, on garde des exemples de côté et on lui fait passer un examen
+      dessus. Fais varier la complexité du modèle, et compare l'erreur à l'entraînement avec
+      l'erreur à l'examen.
     </p>
     <p slot="curieux">
       Trop simple, le modèle rate la forme : c'est le sous-apprentissage. Trop complexe, il
-      colle à chaque point, bruit de mesure compris, et se trompe sur les nouveaux : c'est le
-      <Terme id="sur-apprentissage">sur-apprentissage</Terme>. Le bon modèle est entre les
+      colle à chaque point, bruit de mesure compris, puis se trompe sur les nouveaux : c'est le
+      <Terme id="sur-apprentissage">sur-apprentissage</Terme>. Le bon modèle se cache entre les
       deux, et seul l'examen permet de le trouver.
     </p>
     <p slot="ingenieur">
@@ -229,14 +235,14 @@ const etapes = [
   <Etape numero={4} titre="Les données font le modèle" ancre="donnees">
     <Biais slot="animation" />
     <p slot="decouverte">
-      Une machine n'apprend que ce que montrent ses exemples. Si un cas est rare dans ses
-      données, elle se trompera surtout sur lui. Compare : presque toutes les photos au soleil,
-      ou autant au soleil qu'à l'ombre.
+      Une machine n'apprend que ce que lui montrent ses exemples. Un cas rare dans ses données ?
+      C'est sur lui qu'elle se trompera le plus. Compare deux entraînements : presque toutes
+      les photos prises au soleil, ou autant au soleil qu'à l'ombre.
     </p>
     <p slot="curieux">
-      L'algorithme est le même dans les deux cas : il cherche les 5 exemples les plus proches et
-      suit la majorité. Seules les données changent, et donc le résultat. Une IA peut ainsi
-      bien marcher « en moyenne » et mal pour un groupe, sans que personne l'ait voulu.
+      L'algorithme ne change pas : il cherche les 5 exemples les plus proches et suit la
+      majorité. Seules les données changent… et le résultat avec elles. Une IA peut très bien
+      marcher « en moyenne » et mal pour un groupe, sans que personne l'ait voulu.
     </p>
     <p slot="ingenieur">
       Mesurer une seule précision globale cache ces écarts : il faut évaluer le modèle
@@ -256,8 +262,9 @@ const etapes = [
         En 2018, <strong>Joy Buolamwini</strong> et <strong>Timnit Gebru</strong> testent trois
         logiciels commerciaux qui devinent le genre (homme ou femme) d'une personne sur une
         photo. Ils se trompent au plus 0,8 % du temps sur les hommes à peau claire, mais
-        jusqu'à 34,7 % du temps sur les femmes à peau foncée. Les jeux de photos de référence
-        de l'époque comptaient de 80 à 86 % de personnes à peau claire.
+        jusqu'à 34,7 % du temps sur les femmes à peau foncée. Deux jeux de photos de référence
+        très utilisés à l'époque (IJB-A et Adience) comptaient de 80 à 86 % de personnes à peau
+        claire.
       </p>
       <p>
         Les grandes bases d'exemples ont leurs histoires : ImageNet, lancée en 2009 par
@@ -269,9 +276,11 @@ const etapes = [
     <p slot="decide">
       Selon l'agence Reuters (2018, d'après cinq sources anonymes), Amazon a abandonné un outil
       de tri de CV qui défavorisait les candidates : il avait appris sur dix ans de CV reçus,
-      venant surtout d'hommes. Amazon n'a pas commenté l'outil. Le règlement européen sur l'IA
-      (2024) range l'IA utilisée pour l'emploi parmi les usages « à haut risque », soumis à des
-      règles renforcées à partir de décembre 2027.
+      venant surtout d'hommes. Amazon n'a pas commenté l'outil. État au 29 novembre 2026 : le
+      règlement européen sur l'IA (2024) range l'IA utilisée pour l'emploi parmi les usages « à
+      haut risque », soumis à des règles renforcées. Prévues d'abord pour le 2 août 2026, elles
+      s'appliqueront à partir du 2 décembre 2027 : le règlement (UE) 2026/1744 du 8 juillet
+      2026 a repoussé la date.
     </p>
     <p slot="mythes">
       <strong>« Une machine est neutre : elle ne fait que calculer. »</strong> Le calcul est
@@ -283,8 +292,8 @@ const etapes = [
   <section class="final" id="bilan" data-ecran aria-labelledby="titre-final">
     <h2 id="titre-final">Trois (et demie) façons d'apprendre</h2>
     <p>
-      Toutes les IA qui apprennent ajustent des paramètres pour réduire une erreur. Ce qui
-      change, c'est d'où vient l'information sur l'erreur.
+      Toutes les IA qui apprennent font la même chose : ajuster des paramètres pour réduire une
+      erreur. Ce qui change, c'est qui leur dit qu'elles se trompent.
     </p>
     <table>
       <thead><tr><th scope="col">Façon d'apprendre</th><th scope="col">D'où vient la correction</th><th scope="col">Exemple</th></tr></thead>
@@ -297,9 +306,10 @@ const etapes = [
     </table>
 
   <Sources
-    verifie="2026-10-16"
+    verifie="2026-11-29"
     sources={[
       { auteur: 'D. Jurafsky, J. H. Martin', titre: 'Speech and Language Processing, 3ᵉ éd. (brouillon du 19 août 2026), ch. 6 « Neural Networks »', url: 'https://web.stanford.edu/~jurafsky/slp3/6.pdf', type: 'recherche', annee: 2026, langue: 'en' },
+      { auteur: 'D. Chiang (université de Notre-Dame)', titre: 'Theory of Neural Networks, ch. 2 « Perceptrons » (théorème de Novikoff, 1962), version du 4 septembre 2024', url: 'https://academicweb.nd.edu/~dchiang/teaching/tonn/2024/chapter2.pdf', type: 'recherche', annee: 2024, langue: 'en' },
       { auteur: 'W. S. McCulloch, W. Pitts', titre: 'A logical calculus of the ideas immanent in nervous activity', url: 'https://doi.org/10.1007/BF02478259', type: 'primaire', annee: 1943, langue: 'en' },
       { auteur: 'F. Rosenblatt', titre: 'The perceptron: A probabilistic model for information storage and organization in the brain', url: 'https://doi.org/10.1037/h0042519', type: 'primaire', annee: 1958, langue: 'en' },
       { auteur: 'K. Fukushima', titre: 'Neocognitron: A Self-organizing Neural Network Model (Biological Cybernetics)', url: 'https://www.cs.princeton.edu/courses/archive/spring08/cos598B/Readings/Fukushima1980.pdf', type: 'primaire', annee: 1980, langue: 'en' },
@@ -311,6 +321,7 @@ const etapes = [
       { auteur: 'A. Griewank', titre: 'Who invented the reverse mode of differentiation? (Documenta Mathematica)', url: 'https://doi.org/10.4171/dms/6/38', type: 'recherche', annee: 2012, langue: 'en' },
       { auteur: 'J. Schmidhuber', titre: 'Deep learning in neural networks: An overview (Ivakhnenko, GMDH)', url: 'https://arxiv.org/abs/1404.7828', type: 'recherche', annee: 2015, langue: 'en' },
       { auteur: 'I. Goodfellow, Y. Bengio, A. Courville', titre: 'Deep Learning, ch. 6 (approximation universelle)', url: 'https://www.deeplearningbook.org/contents/mlp.html', type: 'recherche', annee: 2016, langue: 'en' },
+      { auteur: 'K. He, X. Zhang, S. Ren, J. Sun', titre: 'Deep Residual Learning for Image Recognition (jusqu’à 152 couches)', url: 'https://arxiv.org/abs/1512.03385', type: 'primaire', annee: 2015, langue: 'en' },
       { auteur: 'G. Cybenko', titre: 'Approximation by superpositions of a sigmoidal function', url: 'https://doi.org/10.1007/BF02551274', type: 'primaire', annee: 1989, langue: 'en' },
       { auteur: 'A.-M. Legendre', titre: 'Nouvelles méthodes pour la détermination des orbites des comètes (appendice sur les moindres carrés)', url: 'https://archive.org/download/bub_gb_FRcOAAAAQAAJ/bub_gb_FRcOAAAAQAAJ_djvu.txt', type: 'primaire', annee: 1805 },
       { auteur: 'S. M. Stigler', titre: 'Gauss and the Invention of Least Squares (Annals of Statistics)', url: 'https://doi.org/10.1214/aos/1176345451', type: 'recherche', annee: 1981, langue: 'en' },
@@ -328,6 +339,8 @@ const etapes = [
       { auteur: 'ImageNet', titre: 'About ImageNet', url: 'https://www.image-net.org/about.php', type: 'site', langue: 'en' },
       { auteur: 'J. Dastin (Reuters, repris par Euronews)', titre: 'Amazon scraps secret AI recruiting tool that showed bias against women', url: 'https://www.euronews.com/2018/10/10/amazon-scraps-secret-ai-recruiting-tool-that-showed-bias-against-women', type: 'presse', annee: 2018, langue: 'en' },
       { auteur: 'Commission européenne', titre: 'AI Act — Regulatory framework for AI', url: 'https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai', type: 'primaire', langue: 'en' },
+      { auteur: 'Cuatrecasas', titre: 'Digital Omnibus on AI has been published (règlement (UE) 2026/1744, annexe III au 2 décembre 2027)', url: 'https://www.cuatrecasas.com/en/spain/intellectual-property/art/digital-omnibus-ai-has-been-published', type: 'site', annee: 2026, langue: 'en' },
+      { auteur: 'Lewis Silkin', titre: 'The Digital Omnibus on AI enters into force today (27 juillet 2026)', url: 'https://www.lewissilkin.com/insights/2026/07/27/the-digital-omnibus-on-ai-enters-into-force-today-102nedo', type: 'site', annee: 2026, langue: 'en' },
       { auteur: 'J. Devlin et al.', titre: 'BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding', url: 'https://arxiv.org/abs/1810.04805', type: 'primaire', annee: 2018, langue: 'en' },
     ]}
   />

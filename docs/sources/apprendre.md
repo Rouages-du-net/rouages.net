@@ -632,3 +632,43 @@ splines, 1979 [12]. Autres distinctions : non vérifiées dans ce lot.
   de 1974 (« Теория распознавания образов ») non vérifiés.
 - Grace Wahba : distinctions et carrière au-delà de l'article de 1979 non
   vérifiées.
+
+---
+
+## 10. Passe de relecture du 29 novembre 2026
+
+- **Convergence du perceptron** : D. Chiang, *Theory of Neural Networks*
+  (CSE 60963, université de Notre-Dame), ch. 2 « Perceptrons », version du
+  4 septembre 2024 :
+  https://academicweb.nd.edu/~dchiang/teaching/tonn/2024/chapter2.pdf — R, en,
+  **lu partiellement** (définition 2.6, théorème 2.7). « Theorem 2.7 (Novikoff,
+  1962) » : pour des données séparables avec une marge γ, l'algorithme du
+  perceptron converge en au plus R²/γ² corrections. Le rapport original de
+  Novikoff (DTIC AD0298258) n'a pas pu être téléchargé (page HTML renvoyée).
+- **Réseaux profonds** : K. He, X. Zhang, S. Ren, J. Sun, « Deep Residual
+  Learning for Image Recognition », 2015 : https://arxiv.org/abs/1512.03385 —
+  P, en, **résumé seulement** (« with a depth of up to 152 layers »).
+- **Règlement sur l'IA, report des règles « à haut risque »** (état au
+  29 novembre 2026) : règlement (UE) 2026/1744 du 8 juillet 2026 (« Digital
+  Omnibus on AI »), publié au *Journal officiel* le 24 juillet 2026, en vigueur
+  le 27 juillet 2026 ; les systèmes de l'annexe III (dont l'emploi) relèvent
+  des règles « à haut risque » à partir du **2 décembre 2027** au lieu du
+  2 août 2026. Lu sur deux notes de cabinets indépendants :
+  Cuatrecasas, https://www.cuatrecasas.com/en/spain/intellectual-property/art/digital-omnibus-ai-has-been-published
+  (S, en, **lu**) ; Lewis Silkin, https://www.lewissilkin.com/insights/2026/07/27/the-digital-omnibus-on-ai-enters-into-force-today-102nedo
+  (S, en, **lu**). Le texte sur EUR-Lex (`OJ:L_202601744`) n'a pas pu être
+  affiché par l'outil : à ouvrir à la main pour remplacer ces deux sources par
+  la source primaire.
+- **Gender Shades** : les « 80 à 86 % » portent sur **deux** jeux de référence
+  (IJB-A et Adience, 79,6 % et 86,24 %, sujet 7), pas sur tous les jeux de
+  l'époque ; texte de la page précisé.
+- **Calculs des animations** (bibliothèques `src/lib/minilm.ts` et
+  `src/lib/modeles.ts`, sans test unitaire) rejoués le 29 novembre 2026 avec
+  les mêmes graines : perceptron (pas 0,3) sans erreur en 2 passes depuis les
+  poids de départ ; descente de gradient (distance au fond × (1 − pas) à chaque
+  pas : 0,3 → 0,08 du fond après 10 pas ; 2,1 → sortie du dessin au 4ᵉ pas) ;
+  réseau à couche cachée : 8 neurones réussissent le « ou exclusif » sur
+  10 graines sur 10, 2 neurones restent souvent coincés ; polynômes : le
+  degré 2 fait comme le degré 1 (la loi est presque impaire), le degré 7 passe
+  par les 8 points ; plus proches voisins : 40/40 au soleil et 31/40 à l'ombre
+  (données déséquilibrées), 38/40 et 36/40 (équilibrées).

@@ -106,16 +106,22 @@
       );
       const eTrain = erreur(coefs, train);
       const eTest = erreur(coefs, test);
+      // Référence : l'erreur à l'examen d'un polynôme de degré 3, qui suit bien la forme de la loi.
+      const eRef = erreur(ajusterPolynome(train, 3), test);
       for (const [cle, e] of [['train', eTrain], ['test', eTest]] as const) {
         racine.querySelector<HTMLElement>(`[data-err="${cle}"]`)!.textContent = fr(e);
         racine.querySelector<HTMLElement>(`[data-barre="${cle}"]`)!.style.width = `${Math.min(100, e * 100)}%`;
       }
       legende.textContent =
-        d <= 1
-          ? `Degré ${d} : le modèle est trop simple (${d ? 'une droite' : 'une constante'}). Il rate la forme : erreur élevée à l’entraînement comme à l’examen. On parle de sous-apprentissage.`
+        d <= 2
+          ? `Degré ${d} : le modèle est trop simple (${['une constante', 'une droite', 'une parabole'][d]}). Il rate la forme en vague de la loi : l’erreur reste élevée à l’entraînement comme à l’examen. On parle de sous-apprentissage.`
           : d >= 6
-            ? `Degré ${d} : la courbe passe ${eTrain < 0.01 ? 'exactement' : 'presque'} par les 8 points d’entraînement, mais elle ondule entre eux. À l’examen, l’erreur ${eTest > eTrain * 2 ? 'est bien plus grande' : 'reste plus grande'} : le modèle a appris le bruit par cœur. C’est le sur-apprentissage.`
-            : `Degré ${d} : le modèle suit la tendance sans coller à chaque point. L’erreur à l’examen reste faible : il a appris quelque chose qui marche aussi sur des points qu’il n’a jamais vus.`;
+            ? eTest > eRef * 1.3
+              ? `Degré ${d} : la courbe passe ${eTrain < 0.01 ? 'exactement' : 'presque'} par les 8 points d’entraînement, mais elle ondule entre eux. À l’examen, l’erreur grimpe : le modèle a appris le bruit par cœur. C’est le sur-apprentissage.`
+              : `Degré ${d} : la courbe colle ${eTrain < 0.01 ? 'exactement' : 'de près'} aux 8 points d’entraînement. Sur ce tirage, l’examen tient encore… mais clique sur « Autres mesures » : avec d’autres points, la courbe peut se mettre à onduler. C’est le risque du sur-apprentissage.`
+            : eTest > eRef * 1.3
+              ? `Degré ${d} : le modèle commence à coller aux points d’entraînement, et l’erreur à l’examen remonte déjà sur ce tirage. Le sur-apprentissage guette : un degré plus bas fait mieux.`
+              : `Degré ${d} : le modèle suit la tendance sans coller à chaque point. L’erreur à l’examen reste faible : il a appris quelque chose qui marche aussi sur des points qu’il n’a jamais vus.`;
     }
 
     curseur.addEventListener('input', dessiner);

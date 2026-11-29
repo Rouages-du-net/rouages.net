@@ -27,11 +27,11 @@ const etapes = [
 >
   <p class="tag" data-pagefind-ignore>Comment ça marche · <a href="/intelligence-collective/">L'intelligence collective</a><EnConstruction /></p>
   <h1>La sagesse des foules</h1>
-  <MiseAJour date="2026-10-19" />
+  <MiseAJour date="2026-11-29" />
   <p class="chapo seulement-debut">
-    Personne ne devine juste, et pourtant la moyenne de tout le monde tombe pile. Fais estimer le
-    poids d'un bœuf à toute une foire, règle la taille d'un jury, puis laisse les gens se copier
-    et regarde la sagesse de la foule s'effondrer.
+    Personne ne devine juste. Et pourtant, la moyenne de tout le monde tombe pile. Tu vas faire
+    estimer le poids d'un bœuf à toute une foire, régler la taille d'un jury, puis laisser les
+    gens se copier… et regarder la sagesse de la foule s'effondrer.
   </p>
 
   <div class="reglages" data-pagefind-ignore>
@@ -47,12 +47,12 @@ const etapes = [
     <Foire slot="animation" />
     <p slot="decouverte">
       À une foire, des centaines de personnes essaient de deviner le poids d'un bœuf. Chacune se
-      trompe. Augmente le nombre d'estimations et regarde la moyenne s'approcher du vrai poids.
+      trompe, parfois de beaucoup. Augmente le nombre d'estimations, et regarde la moyenne se
+      rapprocher du vrai poids.
     </p>
     <p slot="curieux">
-      Ce n'est pas de la magie : chaque estimation mêle un peu de vérité et une erreur
-      personnelle. Si les erreurs partent dans tous les sens, celles vers le haut compensent
-      celles vers le bas. Plus il y a d'estimations, plus la compensation est bonne, et la
+      De la magie ? Non. Chaque estimation mêle un peu de vérité et une erreur personnelle. Si
+      les erreurs partent dans tous les sens, celles vers le haut compensent celles vers le bas. Plus il y a d'estimations, plus la compensation est bonne, et la
       moyenne finit par battre presque tous les individus.
     </p>
     <p slot="ingenieur">
@@ -77,7 +77,7 @@ const etapes = [
         était… 1 197 livres. La moyenne tombait pile.
       </p>
       <p>
-        Galton est aussi celui qui a forgé le mot « eugénisme ». En 2020, l'University College
+        Galton est aussi celui qui a forgé le mot « eugénisme ». En juin 2020, l'University College
         London a retiré son nom d'un amphithéâtre, en raison de ses liens avec ce mouvement.
       </p>
     </div>
@@ -93,8 +93,8 @@ const etapes = [
   <Etape numero={1} titre="Une erreur partagée" ancre="erreur-commune">
     <Foire slot="animation" avecBiais />
     <p slot="decouverte">
-      Et si tout le monde se trompait dans le même sens ? Ajoute une erreur commune : la moyenne
-      ne s'en remet pas, même avec des centaines de personnes.
+      Et si tout le monde se trompait dans le même sens ? Ajoute une erreur commune. Cette fois,
+      la moyenne ne s'en remet pas, même avec des centaines de personnes.
     </p>
     <p slot="curieux">
       Les erreurs ne se compensent que si elles sont <strong>indépendantes</strong> et
@@ -118,9 +118,9 @@ const etapes = [
   <Etape numero={2} titre="Le jury de Condorcet" ancre="jury">
     <Jury slot="animation" />
     <p slot="decouverte">
-      Pour une question à deux réponses, un groupe qui vote à la majorité a-t-il plus souvent
-      raison qu'une seule personne ? Règle la chance de chacun·e d'avoir raison et la taille du
-      groupe.
+      Une question, deux réponses possibles. Un groupe qui vote à la majorité a-t-il plus souvent
+      raison qu'une personne seule ? Règle la chance de chacun·e d'avoir raison, puis la taille
+      du groupe.
     </p>
     <p slot="curieux">
       Si chacun·e a un peu plus d'une chance sur deux d'avoir raison, et vote sans copier les
@@ -154,14 +154,14 @@ const etapes = [
   <Etape numero={3} titre="Quand on se copie" ancre="cascade">
     <Cascade slot="animation" />
     <p slot="decouverte">
-      Vingt personnes répondent l'une après l'autre. Chacune a un indice personnel, juste deux fois
-      sur trois environ. Compare une file où chacun·e répond seul·e et une file où chacun·e voit les
-      réponses précédentes.
+      Vingt et une personnes répondent l'une après l'autre. Chacune a un indice personnel, juste
+      deux fois sur trois environ. Compare une file où chacun·e répond seul·e et une file où
+      chacun·e voit les réponses précédentes.
     </p>
     <p slot="curieux">
-      Voir ce que les autres ont fait est souvent raisonnable : ils savent peut-être quelque chose.
-      Mais dès que plusieurs réponses vont dans le même sens, chacun·e les suit plutôt que son propre
-      indice, et cet indice est perdu pour tout le monde. La file se met à se copier : c'est une
+      Regarder ce que font les autres est souvent raisonnable : ils savent peut-être quelque
+      chose. Mais dès que plusieurs réponses vont dans le même sens, chacun·e les suit plutôt que
+      son propre indice. Et cet indice est perdu pour tout le monde. La file se met à se copier : c'est une
       <strong>cascade informationnelle</strong>. Elle peut partir dans la mauvaise direction à cause
       des toutes premières réponses.
     </p>
@@ -169,8 +169,9 @@ const etapes = [
       Dans le modèle de 1992, chaque personne combine son indice privé et ce qu'elle déduit des
       choix précédents. Dès que deux choix de plus vont dans un sens, aucun indice privé ne peut
       renverser la balance : chacun·e suit, et ses choix n'apportent plus d'information. Ici, avec
-      des indices justes 65 fois sur 100, la majorité se trompe environ une fois sur quatre en
-      cascade, contre une fois sur dix environ quand chacun·e répond seul·e.
+      des indices justes 65 fois sur 100 et 21 personnes, la majorité se trompe un peu plus d'une
+      fois sur cinq (22 %) en cascade, contre moins d'une fois sur dix (8 %, calcul binomial)
+      quand chacun·e répond seul·e.
     </p>
     <div slot="histoire">
       <p>
@@ -218,7 +219,7 @@ const etapes = [
     </p>
 
   <Sources
-    verifie="2026-10-19"
+    verifie="2026-11-29"
     sources={[
       { auteur: 'K. F. Wallis', titre: 'Revisiting Francis Galton’s Forecasting Competition', url: 'https://arxiv.org/abs/1410.3989', type: 'recherche', annee: 2014, langue: 'en' },
       { auteur: 'F. Galton', titre: 'Vox Populi (Nature, 1907), scan', url: 'https://pdf.galton.org/essays/1900-1911/galton-1907-vox-populi.pdf', type: 'primaire', annee: 1907, langue: 'en' },
@@ -226,6 +227,8 @@ const etapes = [
       { auteur: 'S. Bikhchandani, D. Hirshleifer, I. Welch', titre: 'Journal of Political Economy 100(5), p. 992-1026 (notice RePEc)', url: 'https://ideas.repec.org/a/ucp/jpolec/v100y1992i5p992-1026.html', type: 'primaire', annee: 1992, langue: 'en' },
       { auteur: 'J. Lorenz, H. Rauhut, F. Schweitzer, D. Helbing', titre: 'PNAS 108(22), p. 9020-9025 (texte intégral sur PubMed Central)', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3107299/', type: 'primaire', annee: 2011, langue: 'en' },
       { auteur: 'University College London', titre: 'UCL denames buildings named after eugenicists', url: 'https://www.ucl.ac.uk/news/2020/jun/ucl-denames-buildings-named-after-eugenicists', type: 'primaire', annee: 2020, langue: 'en' },
+      { auteur: 'J. Cain (professeur à UCL)', titre: 'UCL Removes Names For Racist Eugenicists Pearson and Galton', url: 'https://profjoecain.net/ucl-removes-names-for-racist-eugenicists-pearson-and-galton/', type: 'site', annee: 2020, langue: 'en' },
+      { auteur: 'A. Arthur (BBC Science Focus)', titre: 'Science history: Does renaming a building rewrite its past?', url: 'https://www.sciencefocus.com/news/science-history-does-renaming-a-building-rewrite-its-past', type: 'presse', annee: 2020, langue: 'en' },
     ]}
   />
   </section>

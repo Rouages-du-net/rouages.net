@@ -1,18 +1,18 @@
 ---
 // Animation « Quand on se copie » (module « La sagesse des foules ») : une
-// file de 20 personnes choisit entre deux réponses. Chacune a un indice
+// file de 21 personnes (nombre impair : jamais d'égalité) choisit entre deux réponses. Chacune a un indice
 // privé juste 65 fois sur 100. Avec les choix précédents sous les yeux, une
 // cascade peut emporter tout le monde dans la mauvaise direction.
 ---
 <div class="anim cascade" data-cascade>
   <div class="anim-repli">
     <p>
-      Vingt personnes répondent l'une après l'autre ; chacune a un indice juste 65 fois sur 100.
-      Si chacune répond selon son indice, la majorité a raison environ neuf fois sur dix. Si
+      Vingt et une personnes répondent l'une après l'autre ; chacune a un indice juste 65 fois sur
+      100. Si chacune répond selon son indice, la majorité a raison plus de neuf fois sur dix. Si
       chacune voit les réponses précédentes, dès que deux réponses de plus vont dans un sens, il
-      devient raisonnable de les suivre plutôt que son propre indice : c'est une cascade. Dans
-      environ une file sur quatre, elle part dans la mauvaise direction, et tout le monde se
-      trompe ensemble.
+      devient raisonnable de les suivre plutôt que son propre indice : c'est une cascade. Dans un
+      peu plus d'une file sur cinq, elle part dans la mauvaise direction, et presque tout le monde
+      se trompe ensemble.
     </p>
   </div>
 
@@ -36,7 +36,7 @@
   import { cascade } from '../../../lib/sagesse';
   import { hasard } from '../../../lib/minilm';
 
-  const N = 20, FIABLE = 0.65;
+  const N = 21, FIABLE = 0.65;
   const pc = (v: number) => `${Math.round(v * 100)} %`;
 
   document.querySelectorAll<HTMLElement>('[data-cascade]').forEach((racine) => {
@@ -74,7 +74,7 @@
       racine.querySelector('[data-mesure]')!.textContent = `Sur 1 000 files, la majorité se trompe dans ${pc(fausses / 1000)} des cas.`;
       legende.textContent = voit.checked
         ? 'En se copiant, la file perd l’information de ses membres : la majorité se trompe bien plus souvent que lorsque chacun·e répond seul·e. Décoche la case pour comparer.'
-        : 'Sans se voir, la majorité ne se trompe qu’environ une fois sur dix. Coche la case pour comparer.';
+        : 'Sans se voir, la majorité se trompe moins d’une fois sur dix. Coche la case pour comparer.';
     }
 
     racine.querySelector('[data-action="une"]')!.addEventListener('click', une);
@@ -89,7 +89,7 @@
 
 <style>
   .case { display: flex; gap: 0.4rem; align-items: baseline; font-size: 0.95rem; }
-  .file { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; list-style: none; padding: 0; margin: 0.75rem 0; }
+  .file { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; list-style: none; padding: 0; margin: 0.75rem 0; }
   .file :global(li) { text-align: center; font: 700 0.85rem var(--police-mono); padding: 0.35rem 0; border-radius: 0.3rem; }
   .file :global(li.juste) { background: var(--ill-secret-b); color: var(--bg); }
   .file :global(li.faux) { background: var(--ill-paquet); color: var(--bg); }

@@ -27,11 +27,11 @@ const etapes = [
 >
   <p class="tag" data-pagefind-ignore>Comment ça marche · <a href="/intelligence-collective/">L'intelligence collective</a><EnConstruction /></p>
   <h1>Délibérer avec des algorithmes</h1>
-  <MiseAJour date="2026-10-24" evolutif />
+  <MiseAJour date="2026-11-29" evolutif />
   <p class="chapo seulement-debut">
-    Comment mettre d'accord des milliers de personnes qui ne se connaissent pas ? Fais voter une
-    foule sur les VTC et regarde l'algorithme trouver ce qui la rassemble, classe des notes de
-    contexte par le pont, puis tire une assemblée au sort.
+    Comment mettre d'accord des milliers de personnes qui ne se connaissent pas ? Tu vas faire
+    voter une foule sur les VTC et regarder l'algorithme dénicher ce qui la rassemble. Puis
+    classer des notes de contexte « par le pont », et tirer une assemblée au sort.
   </p>
 
   <div class="reglages" data-pagefind-ignore>
@@ -47,14 +47,15 @@ const etapes = [
     <Polis slot="animation" />
     <p slot="decouverte">
       Des dizaines de personnes votent « d'accord », « pas d'accord » ou « passer » sur de courtes
-      phrases à propos des voitures avec chauffeur. L'algorithme les place sur une carte et forme
-      des groupes. Cherche les phrases qui mettent tout le monde d'accord.
+      phrases à propos des voitures avec chauffeur. L'algorithme les place sur une carte, puis
+      forme des groupes. À toi de repérer les phrases qui mettent tout le monde d'accord.
     </p>
     <p slot="curieux">
-      Sur un forum, les messages les plus tranchés attirent le plus de réponses et le débat se
-      crispe. Ici, personne ne répond à personne : chacun·e écrit des phrases courtes et vote sur
-      celles des autres. L'algorithme ne décide rien. Il montre qui pense comme qui, et surtout
-      les phrases qui recueillent l'accord de groupes qui s'opposent par ailleurs. Ce sont ces
+      Sur un forum, tu l'as sans doute vu : les messages les plus tranchés attirent le plus de
+      réponses, et le débat se crispe. Ici, personne ne répond à personne. Chacun·e écrit des
+      phrases courtes et vote sur celles des autres. L'algorithme ne décide rien : il montre qui
+      pense comme qui, et surtout les phrases qui recueillent l'accord de groupes qui s'opposent
+      par ailleurs. Ce sont ces
       points communs qui servent de base à la discussion.
     </p>
     <p slot="ingenieur">
@@ -95,13 +96,13 @@ const etapes = [
     <Pont slot="animation" />
     <p slot="decouverte">
       Sur un réseau social, des bénévoles écrivent des notes pour corriger ou compléter des
-      messages trompeurs. Mais qui décide qu'une note est bonne ? Compare la règle de la majorité
-      et une règle « par le pont », en changeant la taille de chaque camp.
+      messages trompeurs. Mais qui décide qu'une note est bonne ? Compare deux règles, celle de la
+      majorité et celle « du pont », en changeant la taille de chaque camp.
     </p>
     <p slot="curieux">
-      Si l'on affiche les notes que la majorité juge utiles, le camp le plus nombreux impose les
-      siennes. L'idée du pont : n'afficher une note que si elle est jugée utile par des personnes
-      qui, d'habitude, ne sont pas d'accord entre elles. Une note militante, appréciée seulement par
+      Affiche les notes que la majorité juge utiles, et le camp le plus nombreux impose les
+      siennes. L'idée du pont est plus maligne : n'afficher une note que si elle est jugée utile
+      par des personnes qui, d'habitude, ne sont pas d'accord entre elles. Une note militante, appréciée seulement par
       son camp, ne passe pas, même si ce camp est majoritaire. C'est le même esprit que les phrases
       de consensus de Polis.
     </p>
@@ -116,7 +117,7 @@ const etapes = [
         au-delà de ce qu'explique le point de vue de ses évaluateur·rices.
       </p>
       <p>
-        État au 16 octobre 2026, la documentation publique fixe le seuil « utile » à 0,40 : moins de
+        État au 29 novembre 2026, la documentation publique fixe le seuil « utile » à 0,40 : moins de
         10 % des notes l'atteignent. Le modèle est ré-entraîné toutes les heures. Le dépôt mentionne
         aussi des notes proposées par des IA, toujours évaluées par des humains.
       </p>
@@ -145,8 +146,8 @@ const etapes = [
         </li>
         <li>
           L'ONG CCDH (2024) relève que sur 283 messages trompeurs sur l'élection américaine, 209
-          avaient une note exacte qui n'était pas montrée à tout le monde. X répond que cette barre
-          haute est voulue.
+          avaient une note exacte qui n'était pas montrée à tout le monde. X a répondu, selon la
+          presse, que cette barre haute est voulue.
         </li>
       </ul>
     </div>
@@ -162,12 +163,12 @@ const etapes = [
   <Etape numero={2} titre="Tirer au sort" ancre="tirage">
     <Tirage slot="animation" />
     <p slot="decouverte">
-      Pour former une assemblée de citoyen·nes, faut-il appeler aux volontaires ou tirer au sort ?
-      Compare qui vient dans chaque cas.
+      Pour former une assemblée de citoyen·nes, vaut-il mieux appeler aux volontaires ou tirer
+      au sort ? Compare qui se retrouve dans la salle, dans chaque cas.
     </p>
     <p slot="curieux">
-      Celles et ceux qui ont du temps, de l'aisance ou un intérêt fort pour le sujet répondent plus
-      volontiers aux appels. Une assemblée de volontaires ne ressemble donc pas à la population.
+      Qui répond aux appels ? Surtout celles et ceux qui ont du temps, de l'aisance ou un intérêt
+      fort pour le sujet. Une assemblée de volontaires ne ressemble donc pas à la population.
       Le tirage au sort, souvent par catégories (âge, genre, diplôme, région), donne à chacun·e la
       même chance d'être choisi·e, y compris à celles et ceux qui ne se seraient jamais proposé·es.
       Ici, l'algorithme ne trie pas les avis : il choisit qui délibère.
@@ -188,8 +189,9 @@ const etapes = [
         les transmettre « sans filtre ».
       </p>
       <p>
-        Les lectures divergent sur la suite. Le gouvernement dit en avoir repris l'essentiel, et la
-        loi « Climat et résilience » de 2021 en est issue. En février 2021, les membres notent la
+        Les lectures divergent sur la suite. Le gouvernement dit en avoir retenu 146 sur 149 ;
+        son suivi en ligne en compte 100 mises en œuvre totalement ou partiellement (état au
+        29 novembre 2026), et la loi « Climat et résilience » de 2021 en est issue. En février 2021, les membres notent la
         prise en compte de leurs propositions : aucune thématique n'obtient la moyenne (3,4 sur 10
         pour le logement, 3,7 pour les déplacements).
       </p>
@@ -204,8 +206,9 @@ const etapes = [
   <!-- Étape 3 -->
   <Etape numero={3} titre="Le budget en assemblée" ancre="porto-alegre">
     <p slot="decouverte">
-      Et si les habitant·es d'une ville décidaient eux-mêmes d'une partie du budget, quartier par
-      quartier ? Pas d'algorithme ici : des assemblées, des règles et des délégué·es.
+      Et si les habitant·es d'une ville décidaient directement d'une partie du budget, quartier
+      par quartier ? Pas d'algorithme ici : des assemblées, des règles et des
+      délégué·es.
     </p>
     <p slot="curieux">
       Dans un budget participatif, les habitant·es se réunissent par quartier, classent leurs
@@ -259,7 +262,7 @@ const etapes = [
     </p>
 
   <Sources
-    verifie="2026-10-24"
+    verifie="2026-11-29"
     sources={[
       { auteur: 'C. T. Small, M. Bjorkegren, T. Erkkilä, L. Shaw, C. Megill', titre: 'Polis: Scaling Deliberation by Mapping High Dimensional Opinion Spaces (Recerca 26(2))', url: 'https://www.e-revistes.uji.es/index.php/recerca/article/view/5516', type: 'recherche', annee: 2021, langue: 'en' },
       { auteur: 'Ministère des Affaires numériques de Taïwan', titre: 'Interview with TIME', url: 'https://moda.gov.tw/press/background-information/6477', type: 'primaire', annee: 2023, langue: 'en' },
@@ -270,6 +273,7 @@ const etapes = [
       { auteur: 'I. Slaughter, A. Peytavin, J. Ugander, M. Saveski', titre: 'Community notes reduce engagement with and diffusion of false information online (PNAS 122(38)), résumé', url: 'https://arxiv.org/abs/2502.13322', type: 'recherche', annee: 2025, langue: 'en' },
       { auteur: 'Center for Countering Digital Hate (ONG)', titre: 'Rapport sur les notes de la communauté et l’élection américaine', url: 'https://counterhate.com/wp-content/uploads/2024/10/CCDH.CommunityNotes.FINAL-30.10.pdf', type: 'recherche', annee: 2024, langue: 'en' },
       { auteur: 'Convention citoyenne pour le climat (CESE)', titre: 'Site officiel', url: 'https://www.conventioncitoyennepourleclimat.fr/', type: 'primaire', annee: 2020 },
+      { auteur: 'Ministère de la Transition écologique', titre: 'Suivi de la Convention citoyenne pour le climat (146 propositions retenues, état de mise en œuvre)', url: 'https://www.ecologie.gouv.fr/suivi-convention-citoyenne-climat', type: 'primaire', annee: 2026 },
       { auteur: 'L’Info durable (AFP)', titre: 'La Convention climat note le Gouvernement qui n’a presque jamais la moyenne', url: 'https://www.linfodurable.fr/politique/la-convention-climat-note-le-gouvernement-qui-na-presque-jamais-la-moyenne-24264', type: 'presse', annee: 2021 },
       { auteur: 'Banque mondiale', titre: 'Case Study 2 - Porto Alegre, Brazil: Participatory Approaches in Budgeting and Public Expenditure Management (note n° 71)', url: 'https://documents1.worldbank.org/curated/en/741601468744101249/pdf/274620PAPER0snd71.pdf', type: 'recherche', annee: 2003, langue: 'en' },
     ]}
