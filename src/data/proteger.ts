@@ -65,6 +65,6 @@ export const MESSAGES: { canal: string; de: string; texte: string; piege: boolea
 export const PASSKEY: { etape: string; mdp: string; passkey: string }[] = [
   { etape: 'Un message t’envoie sur un faux site', mdp: 'Le faux site banque-en-ligne.example ressemble au vrai, banque.example.', passkey: 'Même faux site, même apparence.' },
   { etape: 'Le faux site demande de te connecter', mdp: 'Tu tapes ton mot de passe, puis le code reçu par SMS ou affiché par ton appli.', passkey: 'Ton téléphone cherche une clé pour banque-en-ligne.example. Il n’en a aucune : ta clé est liée à banque.example.' },
-  { etape: 'L’escroc relaie', mdp: 'Le faux site renvoie aussitôt ton mot de passe et ton code au vrai site : l’escroc entre dans ton compte. Le code à usage unique ne protège pas contre ce relais.', passkey: 'Rien à relayer : ta clé privée ne quitte jamais ton appareil, et elle ne signe que pour le vrai domaine.' },
+  { etape: 'L’escroc relaie', mdp: 'Le faux site renvoie aussitôt ton mot de passe et ton code au vrai site : l’escroc entre dans ton compte. Le code à usage unique ne protège pas contre ce relais.', passkey: 'Rien à relayer : ta clé privée n’est jamais envoyée au site (elle reste sur ton appareil, ou dans ton trousseau chiffré si elle est synchronisée), et elle ne signe que pour le vrai domaine.' },
   { etape: 'Résultat', mdp: 'Compte piraté.', passkey: 'Connexion impossible : le hameçonnage échoue, même si tu ne l’as pas repéré.' },
 ];

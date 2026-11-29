@@ -30,11 +30,11 @@ const etapes = [
 >
   <p class="tag" data-pagefind-ignore>Comment ça marche · <a href="/ia/">L'IA</a><EnConstruction /></p>
   <h1>Les IA qui classent</h1>
-  <MiseAJour date="2026-10-16" evolutif="calendrier du règlement européen sur l’IA" />
+  <MiseAJour date="2026-11-29" evolutif="calendrier du règlement européen sur l’IA" />
   <p class="chapo seulement-debut">
     Spam ou pas ? Fraude ou pas ? Candidature retenue ou non ? Beaucoup d'IA ne font qu'une
-    chose : ranger des cas dans des cases. Entraîne toi-même un filtre anti-spam, puis regarde
-    ce qui change quand ce qu'on classe, ce sont des personnes.
+    chose : ranger des cas dans des cases. Entraîne toi-même un filtre anti-spam. Puis regarde ce
+    qui change quand, dans les cases, on range des personnes.
   </p>
 
   <div class="reglages" data-pagefind-ignore>
@@ -50,7 +50,7 @@ const etapes = [
     <Trier slot="animation" />
     <p slot="decouverte">
       Avant de laisser une machine trier, trie toi-même. Pour chaque courriel, tu cherches des
-      indices : qui écrit, ce qu'on te demande, le ton du message.
+      indices : qui t'écrit, ce qu'on te demande, le ton du message.
     </p>
     <p slot="curieux">
       Un classeur fait la même chose : il reçoit un cas, regarde des indices (on dit des
@@ -76,7 +76,7 @@ const etapes = [
         1990.
       </p>
       <p>
-        Le plus ancien envoi publicitaire de masse connu sur un réseau date de mai 1978 :
+        Le plus ancien envoi publicitaire de masse connu sur l'ARPANET date de mai 1978 :
         l'entreprise DEC invite plusieurs centaines d'utilisateurs de l'ARPANET à présenter
         un ordinateur. Le responsable du réseau y voit « une violation flagrante » de son usage.
         En 1994, la publicité de deux avocats, Canter et Siegel, envoyée sur Usenet, devient la
@@ -89,8 +89,8 @@ const etapes = [
   <Etape numero={1} titre="Compter les mots" ancre="bayes">
     <FiltreSpam slot="animation" />
     <p slot="decouverte">
-      Ce filtre a lu 24 courriels déjà triés. Il a compté les mots de chaque catégorie. Écris un
-      message : il te dit s'il y croit, et quels mots ont pesé. Tu peux aussi lui apprendre de
+      Ce filtre a lu 24 courriels déjà triés, et il a compté les mots de chaque catégorie. Écris
+      un message : il te dit s'il y croit, et quels mots ont pesé. Tu peux même lui apprendre de
       nouveaux exemples.
     </p>
     <p slot="curieux">
@@ -143,8 +143,8 @@ const etapes = [
   <Etape numero={2} titre="Le seuil : quelle erreur préfères-tu ?" ancre="seuil">
     <Seuil slot="animation" />
     <p slot="decouverte">
-      Le filtre ne dit pas « spam » ou « pas spam » : il donne une probabilité. C'est à nous de
-      choisir à partir de quand on bloque. Déplace le seuil et regarde les deux sortes
+      Le filtre ne répond pas « spam » ou « pas spam » : il donne une probabilité. À partir de
+      combien bloque-t-on ? C'est à nous de choisir. Déplace le seuil, et regarde les deux sortes
       d'erreurs.
     </p>
     <p slot="curieux">
@@ -183,7 +183,8 @@ const etapes = [
     <ArbreCourriel slot="animation" />
     <p slot="decouverte">
       Un arbre de décision classe en posant des questions, l'une après l'autre. Il choisit seul
-      ses questions, à partir des exemples. Son avantage : on peut lire tout son raisonnement.
+      ses questions, à partir des exemples. Et tu peux lire tout son raisonnement : c'est son grand
+      avantage.
     </p>
     <p slot="curieux">
       Ici, l'arbre a trouvé un raccourci : dans ses exemples, tous les courriels normaux
@@ -226,12 +227,13 @@ const etapes = [
     <TriCV slot="animation" />
     <p slot="decouverte">
       Une entreprise veut trier les candidatures automatiquement. Elle entraîne une IA sur ses
-      décisions passées. Mais le passé avait ses préjugés : l'IA les apprend. Essaie de retirer
-      la colonne « genre ».
+      décisions passées. Seulement, le passé avait ses préjugés, et l'IA les apprend. Essaie de
+      retirer la colonne « genre ».
     </p>
     <p slot="curieux">
-      Retirer le genre ne suffit pas : l'interruption de carrière, bien plus fréquente chez les
-      femmes après un congé parental, transmet le même biais. On parle de variable indirecte (ou
+      Retirer le genre ne suffit pas. L'interruption de carrière transmet le même biais : en
+      France, après une naissance, plus d'une mère sur deux réduit ou interrompt son activité,
+      contre un père sur neuf (Insee, 2013). On parle de variable indirecte (ou
       « proxy »). Le code postal, le prénom ou le club de sport peuvent jouer ce rôle pour
       d'autres discriminations.
     </p>
@@ -273,7 +275,8 @@ const etapes = [
         (affaire SCHUFA), qu'un simple score est déjà une décision automatisée s'il joue un rôle
         déterminant. Le règlement européen sur l'IA classe les systèmes qui servent à
         « analyser et filtrer les candidatures et évaluer les candidats » parmi les systèmes à
-        haut risque ; leurs obligations s'appliquent à partir du 2 décembre 2027. En France, le
+        haut risque ; leurs obligations s'appliquent à partir du 2 décembre 2027 (état au 29 novembre
+        2026). En France, le
         Défenseur des droits et la CNIL ont alerté dès 2020 sur les algorithmes qui
         automatisent les discriminations, notamment dans le recrutement.
       </p>
@@ -307,7 +310,7 @@ const etapes = [
     </p>
 
   <Sources
-    verifie="2026-10-16"
+    verifie="2026-11-29"
     sources={[
       { auteur: 'Merriam-Webster', titre: 'spam (définition et origine)', url: 'https://www.merriam-webster.com/dictionary/spam', type: 'site', langue: 'en' },
       { auteur: 'B. Templeton', titre: 'Origin of the term « spam » to mean net abuse', url: 'https://www.templetons.com/brad/spamterm.html', type: 'site', langue: 'en' },
@@ -331,6 +334,9 @@ const etapes = [
       { auteur: 'KDnuggets', titre: 'SIGKDD 2011 Innovation Award: Ross Quinlan', url: 'https://www.kdnuggets.com/2011/08/sigkdd-2011-innovation-award-ross-quinlan.html', type: 'site', annee: 2011, langue: 'en' },
       { auteur: 'University of California', titre: 'In Memoriam: Leo Breiman', url: 'https://senate.universityofcalifornia.edu/_files/inmemoriam/html/leobreiman.htm', type: 'site', langue: 'en' },
       { auteur: 'C. Rudin', titre: 'Stop explaining black box machine learning models for high stakes decisions and use interpretable models instead', url: 'https://arxiv.org/abs/1811.10154', type: 'primaire', annee: 2019, langue: 'en' },
+      { auteur: 'J. Kleinberg, S. Mullainathan, M. Raghavan', titre: 'Inherent Trade-Offs in the Fair Determination of Risk Scores, résumé', url: 'https://arxiv.org/abs/1609.05807', type: 'recherche', annee: 2016, langue: 'en' },
+      { auteur: 'A. Chouldechova', titre: 'Fair prediction with disparate impact: A study of bias in recidivism prediction instruments, notice', url: 'https://arxiv.org/abs/1703.00056', type: 'recherche', annee: 2017, langue: 'en' },
+      { auteur: 'Insee (S. Govillot)', titre: 'Après une naissance, un homme sur neuf réduit ou cesse temporairement son activité contre une femme sur deux (Insee Première n° 1454)', url: 'https://www.insee.fr/fr/statistiques/1281361', type: 'primaire', annee: 2013 },
       { auteur: 'Autoriteit Persoonsgegevens', titre: 'Tax Administration fined for discriminatory and unlawful data processing', url: 'https://www.autoriteitpersoonsgegevens.nl/en/current/tax-administration-fined-for-discriminatory-and-unlawful-data-processing', type: 'primaire', annee: 2021, langue: 'en' },
       { auteur: 'Amnesty International', titre: 'Xenophobic Machines : le scandale des allocations néerlandaises', url: 'https://www.amnesty.org/en/latest/news/2021/10/xenophobic-machines-dutch-child-benefit-scandal/', type: 'site', annee: 2021, langue: 'en' },
       { auteur: 'GOV.UK', titre: 'GCSE and A level students to receive centre assessment grades', url: 'https://www.gov.uk/government/news/gcse-and-a-level-students-to-receive-centre-assessment-grades', type: 'primaire', annee: 2020, langue: 'en' },

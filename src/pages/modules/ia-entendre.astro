@@ -29,12 +29,13 @@ const etapes = [
 >
   <p class="tag" data-pagefind-ignore>Comment ça marche · <a href="/ia/">L'IA</a><EnConstruction /></p>
   <h1>Les IA qui entendent et parlent</h1>
-  <MiseAJour date="2026-11-25" evolutif="règles sur les voix de synthèse" />
+  <MiseAJour date="2026-11-29" evolutif="règles sur les voix de synthèse" />
   <p class="chapo seulement-debut">
-    Tu dictes un message, ton téléphone l'écrit ; une vidéo affiche des sous-titres ; un GPS
-    te parle. Pour une machine, une voix n'est qu'une suite de nombres. Mesure un son, regarde
-    sa forme, apprends à une machine à reconnaître des voyelles, puis fais-la parler. Monte le
-    son : cette page fait du bruit, seulement quand tu cliques.
+    Tu dictes un message, et ton téléphone l'écrit. Une vidéo se sous-titre toute seule. Ton
+    GPS te parle. Le secret ? Pour une machine, ta voix n'est qu'une longue suite de nombres.
+    Ici, tu vas mesurer un son, regarder sa forme, apprendre à une machine à reconnaître des
+    voyelles, puis la faire parler. Monte le son : cette page fait du bruit, mais seulement
+    quand tu cliques.
   </p>
 
   <div class="reglages" data-pagefind-ignore>
@@ -49,18 +50,21 @@ const etapes = [
   <Etape numero={0} titre="Le son en nombres" ancre="nombres">
     <Echantillons slot="animation" />
     <p slot="decouverte">
-      Un son est une vibration de l'air. Pour le numériser, on le mesure très souvent : chaque
-      mesure est un nombre. Change la hauteur du son et le nombre de mesures par seconde.
+      Un son, c'est de l'air qui vibre. Pour le mettre dans un ordinateur, on le mesure, encore
+      et encore, des milliers de fois par seconde. Chaque mesure devient un nombre. Joue avec la
+      hauteur du son et le nombre de mesures : que se passe-t-il quand on mesure trop peu ?
     </p>
     <p slot="curieux">
-      Il faut au moins deux mesures par vibration. Un CD en prend 44 100 par seconde, assez pour les sons les plus aigus que
-      l'oreille humaine perçoit, vers 20 000 vibrations par seconde. En dessous, on fabrique de
-      faux sons graves : le repliement.
+      La règle tient en une phrase : il faut un peu plus de deux mesures par vibration. Un CD en
+      prend 44 100 par seconde. C'est assez pour les sons les plus aigus que ton oreille perçoit,
+      vers 20 000 vibrations par seconde. Avec moins de mesures, on fabrique de faux sons graves,
+      qui n'existaient pas : c'est le repliement.
     </p>
     <p slot="ingenieur">
       Un signal dont les fréquences restent sous f<sub>max</sub> est entièrement déterminé par
       ses échantillons si la fréquence d'échantillonnage dépasse 2 f<sub>max</sub>. Sinon, une
-      fréquence f est vue comme |f − k·f<sub>e</sub>|. On filtre donc les aigus avant de
+      fréquence f est vue comme |f − k·f<sub>e</sub>|, k étant l'entier le plus proche de
+      f/f<sub>e</sub> (repliement). On filtre donc les aigus avant de
       numériser. Chaque mesure est ensuite arrondie, par exemple sur 16 bits pour un CD.
     </p>
     <div slot="histoire">
@@ -73,7 +77,8 @@ const etapes = [
         dès 1928 l'importance de cet intervalle pour le télégraphe.
       </p>
       <p>
-        Les 44 100 mesures par seconde du CD (Sony et Philips, 1980) viennent des magnétoscopes
+        Les 44 100 mesures par seconde du CD (norme mise au point par Sony et Philips en
+        1979-1980) viennent des magnétoscopes
         qui servaient alors à enregistrer le son numérique : il fallait un chiffre compatible
         avec la vidéo. Selon Kees Immink, ingénieur de Philips, on a préféré 44,1 kHz à
         44,056 kHz « parce que c'était plus facile à retenir ».
@@ -90,14 +95,14 @@ const etapes = [
   <Etape numero={1} titre="Voir le son" ancre="spectre">
     <Spectrogramme slot="animation" />
     <p slot="decouverte">
-      Ce dessin s'appelle un spectrogramme : le temps de gauche à droite, les sons graves en bas,
-      les aigus en haut. Chaque voyelle laisse sa signature : des bandes sombres à des hauteurs
-      différentes.
+      Ce dessin, c'est un spectrogramme : une photo du son. Le temps va de gauche à droite, les
+      graves sont en bas, les aigus en haut. Regarde les voyelles : chacune laisse sa signature,
+      des bandes sombres à des hauteurs différentes.
     </p>
     <p slot="curieux">
-      Les cordes vocales vibrent (c'est la hauteur de la voix), et la bouche, la langue et les
-      lèvres forment une caisse de résonance qui renforce certaines fréquences : les
-      <Terme id="formant">formants</Terme>. On reconnaît un « a » par ses formants, que la voix
+      Quand tu parles, tes cordes vocales vibrent : c'est la hauteur de ta voix. Ta bouche, ta
+      langue et tes lèvres forment une caisse de résonance, qui renforce certaines fréquences :
+      les <Terme id="formant">formants</Terme>. C'est à eux qu'on reconnaît un « a », que la voix
       soit grave ou aiguë.
     </p>
     <p slot="ingenieur">
@@ -123,19 +128,19 @@ const etapes = [
   <Etape numero={2} titre="Reconnaître une voyelle" ancre="reconnaitre">
     <Voyelles slot="animation" />
     <p slot="decouverte">
-      L'ordinateur mesure les deux premiers formants de la voyelle et la place sur une carte.
-      Il répond avec le modèle le plus proche. Essaie avec une voix d'enfant, puis change les
-      modèles.
+      L'ordinateur mesure les deux premiers formants de la voyelle, puis la place sur une carte.
+      Sa réponse ? Le modèle le plus proche. Essaie avec une voix d'enfant : il se trompe.
+      Change alors les modèles, et recommence.
     </p>
     <p slot="curieux">
       Une machine reconnaît mieux les voix qui ressemblent à celles qu'elle a entendues en
-      apprenant. Des modèles tirés de voix d'hommes adultes se trompent davantage avec des
-      enfants. Pour les systèmes réels, c'est pareil avec les accents, les langues rares, les
-      voix âgées ou les troubles de la parole.
+      apprenant. Des modèles tirés de voix d'hommes adultes trébuchent sur les voix d'enfants.
+      Les vrais systèmes ont le même défaut, en plus grand : avec les accents, les langues
+      rares, les voix âgées ou les troubles de la parole.
     </p>
     <p slot="ingenieur">
-      Les formants sont estimés par prédiction linéaire (LPC, ordre 12, après réduction à
-      8 kHz) : on prédit chaque échantillon à partir des 12 précédents, et les pics du filtre
+      Les formants sont estimés par prédiction linéaire (LPC, ordre 12, après passage à
+      8 000 échantillons par seconde) : on prédit chaque échantillon à partir des 12 précédents, et les pics du filtre
       obtenu sont les formants. La reconnaissance est un plus proche voisin dans le plan
       (log F1, log F2). Les systèmes actuels transforment directement le spectrogramme en mots
       avec des réseaux de neurones entraînés sur des centaines de milliers d'heures.
@@ -159,10 +164,10 @@ const etapes = [
       <p>
         En 2020, une équipe de Stanford menée par <strong>Allison Koenecke</strong> a fait
         transcrire par cinq systèmes commerciaux des entretiens avec des personnes noires et
-        blanches aux États-Unis : 35 mots sur 100 mal reconnus en moyenne pour les personnes
-        noires, contre 19 pour les personnes blanches, même sur des phrases identiques. Pour
-        les langues peu dotées, le projet ouvert Common Voice collecte des voix de volontaires
-        dans 295 langues ; <strong>Kathleen Siminyu</strong>, Britone Mwasaru et Rebecca
+        blanches aux États-Unis, enregistrés en 2019 : 35 mots sur 100 mal reconnus en moyenne
+        pour les personnes noires, contre 19 pour les personnes blanches. L'écart persistait sur
+        des phrases identiques. Pour les langues peu dotées, le projet ouvert Common Voice
+        collecte des voix de volontaires : 295 langues dans sa version de septembre 2026 ; <strong>Kathleen Siminyu</strong>, Britone Mwasaru et Rebecca
         Ryakitimbo Mwimbi y ont développé le swahili.
       </p>
     </div>
@@ -178,25 +183,29 @@ const etapes = [
   <Etape numero={3} titre="Faire parler une machine" ancre="parler">
     <Voder slot="animation" />
     <p slot="decouverte">
-      À l'inverse, pour faire parler une machine, on fabrique le son : une vibration de base,
-      et des formants. Bouge les curseurs et écoute la voyelle changer.
+      Et dans l'autre sens ? Pour faire parler une machine, on fabrique le son de toutes
+      pièces : une vibration de base, puis des formants. Bouge les curseurs, écoute : la
+      voyelle change sous tes doigts.
     </p>
     <p slot="curieux">
-      Les premières voix de synthèse étaient réglées à la main, comme ici. Ensuite, on a
-      assemblé des morceaux de voix enregistrées. Aujourd'hui, des réseaux de neurones
-      fabriquent le son échantillon par échantillon, à partir de très nombreux
-      enregistrements : la voix devient très naturelle.
+      Les premières voix de synthèse se réglaient à la main, comme ici. Puis on a recollé des
+      morceaux de voix enregistrées. Aujourd'hui, des réseaux de neurones, nourris de très
+      nombreux enregistrements, fabriquent eux-mêmes le son : la voix devient si naturelle
+      qu'on s'y trompe.
     </p>
     <p slot="ingenieur">
       Le synthétiseur de la page envoie un train d'impulsions à f0 dans une cascade de
       résonateurs du second ordre centrés sur F1, F2 et F3 (comme les synthétiseurs à formants
-      de Klatt). Les synthèses neuronales prédisent plutôt un spectrogramme à partir du texte,
-      puis un « vocodeur » neuronal en tire les échantillons.
+      de Klatt). Beaucoup de synthèses neuronales prédisent plutôt un spectrogramme (échelle
+      mel) à partir du texte, puis un « vocodeur » neuronal en tire les échantillons ; les plus
+      récentes, comme VALL-E (2023), prédisent des codes discrets d'un codec audio, qu'un
+      décodeur transforme en onde.
     </p>
     <div slot="histoire">
       <p>
         En 1791, à Vienne, Wolfgang von Kempelen publie la description de sa machine parlante
-        mécanique (soufflet, anche, « bouche » souple) pour que d'autres la reconstruisent ;
+        mécanique (un soufflet pour poumons, une anche qui vibre, une « bouche » en caoutchouc)
+        pour que d'autres la reconstruisent ;
         d'autres inventeurs l'avaient précédé. En 1939, le Voder de Homer Dudley, aux Bell Labs,
         fabrique une voix électrique : des opératrices, souvent venues du téléphone, la « jouent »
         au clavier et au pédalier après environ un an d'entraînement. <strong>Helen
@@ -204,9 +213,10 @@ const etapes = [
       </p>
       <p>
         Au MIT, Dennis Klatt met au point des synthétiseurs à formants dont descend DECtalk
-        (1984), présenté comme un outil pour les personnes aveugles ; la voix de Stephen Hawking
+        (1984), présenté comme un outil pour les personnes malvoyantes ; la voix de Stephen Hawking
         venait d'un appareil de la même famille. En 2016, WaveNet (DeepMind) fabrique le son
-        échantillon par échantillon avec un réseau de neurones, 16 000 fois par seconde.
+        échantillon par échantillon avec un réseau de neurones, au moins 16 000 fois par
+        seconde.
       </p>
     </div>
     <p slot="verifie">
@@ -220,9 +230,9 @@ const etapes = [
   <!-- Étape 4 -->
   <Etape numero={4} titre="Ta voix, une donnée sensible" ancre="voix">
     <p slot="decouverte">
-      Ta voix permet de t'identifier, comme ton visage. Quand tu parles à un assistant vocal,
-      l'enregistrement part souvent sur un serveur. Et quelques enregistrements suffisent
-      aujourd'hui pour imiter une voix.
+      Ta voix te trahit, comme ton visage : elle permet de savoir que c'est toi. Quand tu parles
+      à un assistant vocal, l'enregistrement part souvent sur un serveur. Et il suffit
+      aujourd'hui de quelques secondes de ta voix pour l'imiter.
     </p>
     <p slot="curieux">
       En 2019, des journalistes ont révélé que des humains, souvent des sous-traitants,
@@ -234,9 +244,10 @@ const etapes = [
     </p>
     <p slot="ingenieur">
       Les voix clonées reposent sur la même synthèse neuronale que les voix de GPS, entraînée
-      ou ajustée sur les enregistrements d'une personne. Pour s'en protéger, on peut convenir
-      avec ses proches d'une question ou d'un mot de passe, et rappeler soi-même la personne
-      sur un numéro connu.
+      ou ajustée sur les enregistrements d'une personne ; le système de recherche VALL-E
+      (Microsoft, 2023) imite une voix inconnue à partir de 3 secondes d'enregistrement. Pour
+      s'en protéger, le FBI conseille de convenir d'un mot ou d'une phrase secrète avec ses
+      proches, et de raccrocher pour rappeler soi-même la personne sur un numéro connu.
     </p>
     <div slot="histoire">
       <p>
@@ -248,7 +259,7 @@ const etapes = [
       </p>
     </div>
     <div slot="decide">
-      <p>
+      <p><strong>État au 29 novembre 2026.</strong>
         Aux États-Unis, le régulateur des télécommunications (FCC) a confirmé en février 2024
         que les voix générées par IA comptent comme des voix « artificielles » : les appels
         automatiques qui les utilisent demandent un consentement préalable. Son amende de
@@ -258,15 +269,19 @@ const etapes = [
       <p>
         En Europe, le règlement sur l'IA impose, à partir du 2 août 2026, d'indiquer qu'un
         « hypertrucage » audio ou vidéo a été « généré ou manipulé par une IA », et de prévenir
-        les personnes qu'elles « interagissent avec un système d'IA ». La CNIL a consacré en
+        les personnes qu'elles « interagissent avec un système d'IA ». L'« omnibus numérique »
+        de juillet 2026 n'a pas repoussé ces règles ; il laisse seulement jusqu'au 2 décembre
+        2026 aux systèmes déjà sur le marché pour marquer leurs contenus de façon lisible par
+        machine. La CNIL a consacré en
         2020 un livre blanc aux assistants vocaux, <em>À votre écoute</em>.
       </p>
       <p>
         D'autres pays préparent des règles sur les voix imitées. Au Danemark, un projet de loi (octobre
         2026) interdirait de diffuser sans accord une imitation réaliste du visage ou de la voix de
-        quelqu'un, sauf satire ou parodie. Aux États-Unis, le projet NO FAKES, soutenu par l'industrie
+        quelqu'un, sauf satire ou parodie. Aux États-Unis, le projet NO FAKES, adopté en commission au
+        Sénat en juin 2026 et soutenu par l'industrie
         musicale et le syndicat d'acteur·rices SAG-AFTRA, est critiqué par l'EFF, qui craint le retrait
-        par précaution de satires et d'informations. Aucun des deux n'est adopté au 25 novembre 2026.
+        par précaution de satires et d'informations. Aucun des deux n'est adopté au 29 novembre 2026.
       </p>
     </div>
     <p slot="mythes">
@@ -289,7 +304,7 @@ const etapes = [
     </table>
 
   <Sources
-    verifie="2026-11-25"
+    verifie="2026-11-29"
     sources={[
       { auteur: 'C. E. Shannon', titre: 'Communication in the Presence of Noise', url: 'https://fab.cba.mit.edu/classes/S62.12/docs/Shannon_noise.pdf', type: 'primaire', annee: 1949, langue: 'en' },
       { auteur: 'H. D. Lüke (IEEE Communications Magazine)', titre: 'The Origins of the Sampling Theorem', url: 'https://www.cse.iitd.ac.in/~pkalra/sil801/OLD/read/sampling.pdf', type: 'recherche', annee: 1999, langue: 'en' },
@@ -305,6 +320,7 @@ const etapes = [
       { auteur: 'B. H. Juang, L. R. Rabiner', titre: 'Automatic Speech Recognition – A Brief History of the Technology Development', url: 'https://web.ece.ucsb.edu/Faculty/Rabiner/ece259/Reprints/354_LALI-ASRHistory-final-10-8.pdf', type: 'recherche', annee: 2004, langue: 'en' },
       { auteur: 'IBM Archives', titre: '(1961) Shoebox', url: 'https://mediacenter.ibm.com/media/(1961)+Shoebox+-+IBM+Archives+(78-013)/0_4m2ynnkk', type: 'primaire', langue: 'en' },
       { auteur: 'Carnegie Mellon University', titre: 'Bruce Lowerre (thèse sur Harpy, 1976)', url: 'https://csd.cs.cmu.edu/academics/doctoral/degrees-conferred/bruce-lowerre', type: 'site', langue: 'en' },
+      { auteur: 'G. Hinton, L. Deng, D. Yu et al. (IEEE Signal Processing Magazine), notice de Microsoft Research', titre: 'Deep Neural Networks for Acoustic Modeling in Speech Recognition', url: 'https://www.microsoft.com/en-us/research/publication/deep-neural-networks-for-acoustic-modeling-in-speech-recognition/', type: 'primaire', annee: 2012, langue: 'en' },
       { auteur: 'X. Huang, J. Baker, R. Reddy (CACM)', titre: 'A Historical Perspective of Speech Recognition', url: 'https://kk.org/reCCearch/(2014)%20A%20historical%20perspective%20of%20speech%20recognition.pdf', type: 'recherche', annee: 2014, langue: 'en' },
       { auteur: 'S. Garfinkel (MIT Technology Review)', titre: 'Enter the Dragon', url: 'https://simson.net/clips/1998/1998.TR.09.EnterTheDragon.pdf', type: 'presse', annee: 1998, langue: 'en' },
       { auteur: 'F. Jelinek', titre: 'Some of my Best Friends are Linguists (LREC 2004)', url: 'http://www.lrec-conf.org/lrec2004/doc/jelinek.pdf', type: 'primaire', annee: 2004, langue: 'en' },
@@ -314,10 +330,13 @@ const etapes = [
       { auteur: 'Mozilla Common Voice', titre: 'Jeux de données : versions et langues', url: 'https://raw.githubusercontent.com/common-voice/cv-dataset/main/datasets/scripted-speech/README.md', type: 'primaire', annee: 2026, langue: 'en' },
       { auteur: 'Fondation Mozilla', titre: 'Announcing 3 new Common Voice Fellows', url: 'https://www.mozillafoundation.org/en/blog/announcing-3-new-common-voice-fellows-2021/', type: 'primaire', annee: 2021, langue: 'en' },
       { auteur: 'S. Berdux (Deutsches Museum)', titre: '« Eine Kempelensche Sprechmaschine ». New insights in speaking machines', url: 'https://www.isca-archive.org/hscr_2015/berdux15_hscr.pdf', type: 'recherche', annee: 2015, langue: 'en' },
+      { auteur: 'Deutsches Museum, Leibniz-Gemeinschaft (Google Arts & Culture)', titre: 'The « Kempelen » speaking machine', url: 'https://artsandculture.google.com/story/2QUB7hLe64FKJA', type: 'site', langue: 'en' },
       { auteur: 'MIT Technology Review', titre: 'Vocal codes (le Voder)', url: 'https://www.technologyreview.com/2003/11/01/274977/vocal-codes', type: 'presse', annee: 2003, langue: 'en' },
       { auteur: 'Hackaday', titre: 'Retrotechtacular: The Voder From Bell Labs', url: 'https://hackaday.com/2014/08/12/retrotechtacular-the-voder-from-bell-labs/', type: 'presse', annee: 2014, langue: 'en' },
       { auteur: 'C. Garcia (Computer History Museum)', titre: 'Bringing A New Voice to Genius — MITalk, the CallText 5010, and Stephen Hawking’s Wheelchair', url: 'https://computerhistory.org/blog/how-dectalk-gave-voice-to-a-genius-engineering-stephen-hawkings-wheelchair/', type: 'site', annee: 2018, langue: 'en' },
       { auteur: 'A. van den Oord, S. Dieleman (DeepMind)', titre: 'WaveNet: A generative model for raw audio', url: 'https://deepmind.google/discover/blog/wavenet-a-generative-model-for-raw-audio/', type: 'primaire', annee: 2016, langue: 'en' },
+      { auteur: 'D. Jurafsky, J. H. Martin', titre: 'Speech and Language Processing, ch. 17 « Text-to-Speech » (brouillon du 19 août 2026)', url: 'https://web.stanford.edu/~jurafsky/slp3/17.pdf', type: 'recherche', annee: 2026, langue: 'en' },
+      { auteur: 'C. Wang et al. (Microsoft)', titre: 'Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers (VALL-E)', url: 'https://arxiv.org/abs/2301.02111', type: 'primaire', annee: 2023, langue: 'en' },
       { auteur: 'NV Access', titre: 'About NVDA', url: 'https://www.nvaccess.org/about-nvda/', type: 'primaire', langue: 'en' },
       { auteur: 'MND Association', titre: 'Voice banking and message banking', url: 'https://www.mndassociation.org/sites/default/files/public/2026-01/7D-Voice-banking-and-message-banking.pdf', type: 'site', annee: 2026, langue: 'en' },
       { auteur: 'Association des malentendants canadiens', titre: 'COVID-19 et communication accessible pour les Canadiens malentendants', url: 'https://oldsite.chha.ca/wp-content/uploads/2020/04/Government-Broadcasters-Captions-Letter-fr.pdf', type: 'site', annee: 2020 },
@@ -327,10 +346,12 @@ const etapes = [
       { auteur: 'CNIL', titre: 'À votre écoute : enjeux éthiques, techniques et juridiques des assistants vocaux', url: 'https://www.cnil.fr/sites/cnil/files/atoms/files/cnil_livre-blanc-assistants-vocaux.pdf', type: 'site', annee: 2020 },
       { auteur: 'CNN', titre: 'British engineering giant Arup revealed as $25 million deepfake scam victim', url: 'https://edition.cnn.com/2024/05/16/tech/arup-deepfake-scam-loss-hong-kong-intl-hnk/index.html', type: 'presse', annee: 2024, langue: 'en' },
       { auteur: 'The Guardian', titre: 'Arup et l’escroquerie par hypertrucage à Hong Kong (17 mai 2024)', url: 'https://www.theguardian.com/technology/article/2024/may/17/uk-engineering-arup-deepfake-scam-hong-kong-ai-video', type: 'presse', annee: 2024, langue: 'en' },
+      { auteur: 'FBI (IC3)', titre: 'Criminals Use Generative Artificial Intelligence to Facilitate Financial Fraud (I-120324-PSA)', url: 'https://www.ic3.gov/PSA/2024/PSA241203', type: 'primaire', annee: 2024, langue: 'en' },
       { auteur: 'FCC', titre: 'FCC makes AI-generated voices in robocalls illegal', url: 'https://docs.fcc.gov/public/attachments/DOC-400393A1.pdf', type: 'primaire', annee: 2024, langue: 'en' },
       { auteur: 'FCC', titre: 'Forfeiture Order FCC 24-104', url: 'https://docs.fcc.gov/public/attachments/FCC-24-104A1_Rcd.pdf', type: 'primaire', annee: 2024, langue: 'en' },
       { auteur: 'Associated Press', titre: 'New Hampshire jury acquits consultant behind AI robocalls mimicking Biden', url: 'https://www.ksat.com/news/politics/2025/06/13/new-hampshire-jury-acquits-consultant-behind-ai-robocalls-mimicking-biden-on-all-charges/', type: 'presse', annee: 2025, langue: 'en' },
       { auteur: 'Union européenne', titre: 'Règlement (UE) 2024/1689 sur l’IA, articles 3 (60), 50 et 113', url: 'https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=OJ:L_202401689', type: 'primaire', annee: 2024 },
+      { auteur: 'Lewis Silkin (cabinet d’avocats)', titre: 'The Digital Omnibus on AI enters into force today (27 juillet 2026)', url: 'https://www.lewissilkin.com/insights/2026/07/27/the-digital-omnibus-on-ai-enters-into-force-today', type: 'site', annee: 2026, langue: 'en' },
       { auteur: 'Euronews', titre: 'Denmark introduces a bill protecting people’s faces and voices from deepfakes', url: 'https://www.euronews.com/2026/10/08/denmark-introduces-a-bill-protecting-peoples-faces-and-voices-from-deepfakes', type: 'presse', annee: 2026, langue: 'en' },
       { auteur: 'Sénatrice M. Blackburn', titre: 'NO FAKES Act passes Senate Judiciary Committee (18 juin 2026)', url: 'https://www.blackburn.senate.gov/2026/6/blackburn-coons-bipartisan-bill-to-protect-individuals-and-creators-from-deepfakes-passes-senate-judiciary-committee', type: 'primaire', annee: 2026, langue: 'en' },
       { auteur: 'EFF', titre: 'NO FAKES Act Could Silence Satire, Commentary, and News', url: 'https://www.eff.org/deeplinks/2026/06/no-fakes-act-could-silence-satire-commentary-and-news', type: 'site', annee: 2026, langue: 'en' },

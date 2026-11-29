@@ -784,3 +784,24 @@ contrôle (GEM 2024).
 | https://research.library.mun.ca/14273/1/thesis.pdf | Thèse de Grace Akese sur Agbogbloshie |
 | https://www.mdpi.com/2071-1050/10/9/3027/htm | Malmodin et Lundén : part des TIC (≈ 1,4 %) et affiliations — 403 |
 | https://www.cell.com/patterns/fulltext/S2666-3899(21)00188-4 | Freitag et al. 2021 en texte intégral (tableau comparatif des estimations) |
+
+## 10. Relecture du 29 novembre 2026 (grille `docs/relecture/materialite.md`)
+
+Pages ouvertes et lues le 29 novembre 2026.
+
+- *The Record*, 27/08/2026 (Eagle S) : la cour d'appel d'Helsinki renvoie
+  l'affaire ; « The decision is not final and can be appealed to the Supreme
+  Court if it grants leave » ; délai de recours au 26 octobre 2026 ; les trois
+  officiers « have since left the country ». Recherche (presse finlandaise,
+  liste des autorisations de recours de la Cour suprême) : aucune décision de
+  la Cour suprême trouvée au 29/11/2026. **État au 29 novembre 2026 : procédure
+  en cours.**
+- ADEME, Impact CO₂, smartphone — https://impactco2.fr/outils/numerique/smartphone
+  — P — **[extrait]** : 80,2 kg CO₂e par appareil, dont fabrication 79,3 kg
+  (99 %) ; usage et fin de vie ≈ 1 %. Valeur reprise par l'animation `Dechets`
+  (`SMARTPHONE_KG`).
+- AIE, électricité des centres de données : rien de plus récent lu que
+  *Key Questions on Energy and AI* (avril 2026). Le *World Energy Outlook 2026*
+  (19/11/2026) n'a toujours pas été lu (voir `mises-a-jour-2026-11-25.md`).
+- L'article de Luccioni et Strubell sur le coût des modèles génératifs est
+  cosigné par Yacine Jernite (notice arXiv 2311.16863) : nom ajouté à la page.

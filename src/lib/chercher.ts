@@ -41,7 +41,8 @@ const manhattan = (carte: Carte, i: number, j: number) =>
 // Recherche du meilleur chemin. Avec `poids` = 0, c'est l'algorithme de
 // Dijkstra : on explore toujours la case la plus proche du départ. Avec
 // `poids` = 1, c'est A* : on ajoute une estimation de la distance qui reste
-// (à vol d'oiseau, ici en « pâtés de maisons »). Avec un poids plus grand,
+// (en « pâtés de maisons », comme s'il n'y avait ni bâtiment ni bouchon :
+// la distance de Manhattan). Avec un poids plus grand,
 // on fonce vers l'arrivée… au risque de rater le meilleur chemin.
 export function chercher(carte: Carte, poids = 0): { ordre: number[]; chemin: number[]; cout: number } {
   const n = carte.cases.length;

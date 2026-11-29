@@ -105,7 +105,9 @@
         ? 'Une réponse fausse arrive en tête : sans vérification, le modèle de récompense apprend ce qui plaît aux annotateur·rices, pas ce qui est vrai. Une IA entraînée sur ce score l’imitera.'
         : premiere.detail > 0.7
           ? 'La réponse détaillée et juste arrive en tête : c’est ce que préfère la majorité des annotateur·rices.'
-          : 'Une réponse juste et aimable arrive en tête. Change la part des annotateur·rices qui aiment le détail, ou décoche la vérification.';
+          : premiere.amabilite > 0.7
+            ? 'Une réponse juste et aimable arrive en tête. Change la part des annotateur·rices qui aiment le détail, ou décoche la vérification.'
+            : 'La réponse courte et juste arrive en tête : la plupart des annotateur·rices préfèrent ici la concision. Change leur part, ou décoche la vérification.';
     }
 
     boutons.forEach((bt, i) =>

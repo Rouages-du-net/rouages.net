@@ -178,7 +178,9 @@ export interface Candidature {
 
 // Un historique inventé : autrefois, les recruteur·ses écartaient presque
 // toujours les candidatures avec une interruption de carrière. Or ces pauses
-// (souvent un congé parental) concernent bien plus de femmes que d'hommes.
+// (souvent un congé parental) concernent bien plus de femmes que d'hommes :
+// en France, après une naissance, plus d'une mère sur deux réduit ou
+// interrompt son activité, contre un père sur neuf (Insee Première n° 1454).
 export function historique(alea: () => number, n: number): Candidature[] {
   return Array.from({ length: n }, () => {
     const femme = alea() < 0.5;

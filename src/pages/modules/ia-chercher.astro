@@ -29,11 +29,11 @@ const etapes = [
 >
   <p class="tag" data-pagefind-ignore>Comment ça marche · <a href="/ia/">L'IA</a><EnConstruction /></p>
   <h1>Les IA qui cherchent et optimisent</h1>
-  <MiseAJour date="2026-10-16" />
+  <MiseAJour date="2026-11-29" />
   <p class="chapo seulement-debut">
-    Ton GPS trouve un trajet en une fraction de seconde parmi des millions possibles. Ces IA
-    n'apprennent rien : elles cherchent. Elles explorent intelligemment les possibilités, et
-    parfois s'inspirent des fourmis ou de l'évolution des espèces.
+    Ton GPS trouve ton trajet en une fraction de seconde, parmi des millions possibles. Ces IA
+    n'apprennent rien : elles cherchent. Elles explorent les possibilités avec astuce, et vont
+    parfois chercher l'inspiration chez les fourmis, ou dans l'évolution des espèces.
   </p>
 
   <div class="reglages" data-pagefind-ignore>
@@ -49,8 +49,9 @@ const etapes = [
     <Itineraire slot="animation" modes={['dijkstra']} />
     <p slot="decouverte">
       Pour aller de D à A, il y a des millions de trajets possibles. L'algorithme de Dijkstra
-      ne les essaie pas tous : il avance en onde, en calculant le temps pour atteindre chaque
-      carrefour, des plus proches aux plus lointains. L'avenue du milieu est embouteillée.
+      ne les essaie pas tous. Il avance en onde, comme un caillou jeté dans l'eau : il calcule le
+      temps pour atteindre chaque carrefour, des plus proches aux plus lointains. Attention,
+      l'avenue du milieu est embouteillée.
     </p>
     <p slot="curieux">
       La carte devient un « graphe » : des carrefours (les nœuds) reliés par des rues (les
@@ -89,8 +90,9 @@ const etapes = [
     <Itineraire slot="animation" />
     <p slot="decouverte">
       Dijkstra explore même les rues qui partent à l'opposé de l'arrivée. A* (« A étoile »)
-      ajoute une estimation : la distance à vol d'oiseau qui reste. Compare le nombre de
-      carrefours examinés. Puis essaie de foncer vers l'arrivée sans réfléchir.
+      ajoute une estimation : le nombre de pâtés de maisons qui restent, comme s'il n'y avait ni
+      bâtiment ni bouchon. Compare le nombre de carrefours examinés. Puis essaie de foncer vers
+      l'arrivée sans réfléchir.
     </p>
     <p slot="curieux">
       L'estimation est une <Terme id="heuristique">heuristique</Terme> : une règle approximative
@@ -134,7 +136,7 @@ const etapes = [
     <p slot="decouverte">
       Un livreur doit passer par 8 hameaux et revenir au départ, par le chemin le plus court.
       Trace ta tournée, puis compare avec l'ordinateur. Pour 8 hameaux, il peut tout essayer.
-      Pour 30, plus du tout.
+      Pour 30 ? Plus du tout, même avec tous les ordinateurs du monde.
     </p>
     <p slot="curieux">
       C'est le problème du voyageur de commerce. Le nombre de tournées explose avec le nombre
@@ -171,7 +173,8 @@ const etapes = [
         la méthode, <em>branch and bound</em>.
       </p>
       <p>
-        En 1972, Richard Karp range le problème parmi les « NP-difficiles ». Pourtant, le
+        En 1972, Richard Karp montre qu'un problème voisin, le circuit hamiltonien, est
+        NP-complet : le voyageur de commerce, qui le contient, est donc « NP-difficile ». Pourtant, le
         logiciel Concorde a résolu exactement un problème de 85 900 points en 2006, et l'équipe
         de William Cook a trouvé en 2025 la meilleure tournée de 81 998 bars de Corée du Sud,
         sur les vraies routes.
@@ -189,13 +192,13 @@ const etapes = [
   <Etape numero={3} titre="S'inspirer des fourmis" ancre="fourmis">
     <Fourmis slot="animation" />
     <p slot="decouverte">
-      Une fourmi seule ne sait pas trouver le plus court chemin. Une colonie, si : chaque
-      fourmi laisse une trace chimique, la phéromone, et préfère suivre les traces les plus
-      fortes. Des fourmis virtuelles font la même chose sur 20 villes.
+      Une fourmi seule ne sait pas trouver le plus court chemin. Une colonie, si ! Chaque
+      fourmi laisse derrière elle une trace chimique, la phéromone, et préfère suivre les traces
+      les plus fortes. Ici, des fourmis virtuelles font pareil entre 20 villes.
     </p>
     <p slot="curieux">
-      Les routes courtes sont parcourues plus vite, donc renforcées plus souvent ; la
-      phéromone des autres s'évapore. La bonne solution émerge sans chef. On parle
+      Les routes courtes sont parcourues plus vite, donc renforcées plus souvent ; sur les
+      autres, la phéromone s'évapore. La bonne solution émerge, sans aucun chef. On parle
       d'intelligence collective, ou « en essaim ». D'autres méthodes imitent les vols
       d'oiseaux ou les bancs de poissons.
     </p>
@@ -230,9 +233,9 @@ const etapes = [
   <Etape numero={4} titre="S'inspirer de l'évolution" ancre="evolution">
     <Evolution slot="animation" />
     <p slot="decouverte">
-      Quoi emporter en randonnée, sans dépasser 9 kg ? Un <Terme
-      id="algorithme-genetique">algorithme génétique</Terme> fait « évoluer » une population de
-      sacs : les meilleurs se reproduisent, se mélangent, et mutent un peu.
+      Tu pars en randonnée : qu'emporter sans dépasser 9 kg ? Un <Terme
+      id="algorithme-genetique">algorithme génétique</Terme> fait « évoluer » toute une
+      population de sacs. Les meilleurs se reproduisent, se mélangent, et mutent un peu.
     </p>
     <p slot="curieux">
       Chaque sac est une suite de 0 et de 1 (un objet emporté ou non), comme un petit
@@ -308,7 +311,7 @@ const etapes = [
     </p>
 
   <Sources
-    verifie="2026-10-16"
+    verifie="2026-11-29"
     sources={[
       { auteur: 'P. L. Frana (Charles Babbage Institute)', titre: 'An Interview with Edsger W. Dijkstra (OH 330)', url: 'https://conservancy.umn.edu/server/api/core/bitstreams/7a97387c-e045-4647-925c-d6d94a312f6e/content', type: 'primaire', annee: 2001, langue: 'en' },
       { auteur: 'E. W. Dijkstra', titre: 'A note on two problems in connexion with graphs (Numerische Mathematik)', url: 'https://doi.org/10.1007/BF01386390', type: 'primaire', annee: 1959, langue: 'en' },

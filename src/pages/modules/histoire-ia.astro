@@ -28,12 +28,12 @@ const etapes = [
 >
   <p class="tag" data-pagefind-ignore>Histoires<EnConstruction /></p>
   <h1>Histoire de l’IA</h1>
-  <MiseAJour date="2026-11-05" evolutif />
+  <MiseAJour date="2026-11-29" evolutif />
   <p class="chapo seulement-debut">
-    L'intelligence artificielle n'est pas née en 1956 dans une université américaine, et elle n'est pas
-    l'œuvre de quelques génies. C'est une longue histoire d'automates, d'idées mathématiques, de modes et
-    de déceptions, écrite à Moscou, Tokyo, Kyiv, Pékin ou Johannesburg autant qu'en Californie, et portée
-    par des personnes qu'on cite rarement, jusqu'aux travailleur·ses qui étiquettent les données.
+    On te dira que l'intelligence artificielle est née en 1956, dans une université américaine, grâce à
+    quelques génies. C'est faux. C'est une longue histoire d'automates, d'idées mathématiques, de modes et de
+    déceptions. Elle s'écrit à Moscou, Tokyo, Kyiv, Pékin ou Johannesburg autant qu'en Californie. Et elle
+    est portée par des personnes qu'on cite rarement, jusqu'aux travailleur·ses qui étiquettent les données.
   </p>
 
   <div class="reglages" data-pagefind-ignore>
@@ -48,12 +48,12 @@ const etapes = [
   <Etape numero={0} titre="Deux mille ans de machines" ancre="frise">
     <FriseHistoire slot="animation" donnees={FRISE_IA} id="ia" />
     <p slot="decouverte">
-      Une cinquantaine de dates, des automates d'Alexandrie au règlement européen sur l'IA. Filtre par région
-      ou par thème, ou n'affiche que les pionnières. Chaque date a sa source.
+      Une cinquantaine de dates, des automates d'Alexandrie au règlement européen sur l'IA. Filtre par région,
+      par thème, ou n'affiche que les pionnières. Chaque date a sa source : clique, vérifie.
     </p>
     <p slot="curieux">
-      Les récits habituels suivent une lignée américaine : Dartmouth, le perceptron, Deep Blue, ChatGPT. La
-      frise ajoute l'URSS (traduction automatique, théorie de l'apprentissage), le Japon (descente de gradient,
+      Le récit habituel suit une lignée américaine : Dartmouth, le perceptron, Deep Blue, ChatGPT. La
+      frise y ajoute l'URSS (traduction automatique, théorie de l'apprentissage), le Japon (descente de gradient,
       néocognitron), la Chine, l'Inde, l'Afrique et l'Océanie, et des femmes dont le travail compte : Masterman,
       Spärck Jones, Bajcsy, Nii, Li, Buolamwini, Gebru…
     </p>
@@ -62,9 +62,9 @@ const etapes = [
   <!-- Étape 1 -->
   <Etape numero={1} titre="Avant le mot" ancre="avant">
     <p slot="decouverte">
-      Bien avant les ordinateurs, on a construit des machines qui imitaient la vie : des automates qui
-      jouaient de la musique ou bougeaient tout seuls. Certains trichaient : le célèbre « Turc mécanique »,
-      un automate joueur d'échecs de 1770, cachait un joueur humain.
+      Bien avant les ordinateurs, on fabriquait déjà des machines qui imitaient la vie : des automates qui
+      jouaient de la musique, qui bougeaient tout seuls. Certains trichaient. Le célèbre « Turc mécanique »,
+      un automate joueur d'échecs de 1770, cachait un joueur humain dans son meuble.
     </p>
     <div slot="curieux">
       <p>
@@ -86,7 +86,8 @@ const etapes = [
     <div slot="histoire">
       <p>
         Le Turc mécanique illustre une constante : derrière l'illusion d'une machine autonome, il y a souvent du
-        travail humain caché. La plateforme de micro-tâches d'Amazon, qui a servi à étiqueter la base d'images ImageNet, s'appelle d'ailleurs « Mechanical Turk ».
+        travail humain caché. La plateforme de micro-tâches d'Amazon, qui a servi à étiqueter la base d'images
+        ImageNet, porte d'ailleurs son nom, en clin d'œil : « Mechanical Turk ».
       </p>
     </div>
     <p slot="mythes">
@@ -99,9 +100,9 @@ const etapes = [
   <!-- Étape 2 -->
   <Etape numero={2} titre="Deux façons de faire" ancre="deux-voies">
     <p slot="decouverte">
-      Dès les années 1950, deux idées s'affrontent. Écrire à la main les règles du raisonnement (« si la
-      molécule a tel pic, alors… ») : c'est l'IA symbolique. Ou laisser la machine apprendre à partir
-      d'exemples : c'est l'apprentissage automatique, qui domine aujourd'hui.
+      Dès les années 1950, deux idées s'affrontent. Première idée : écrire à la main les règles du
+      raisonnement (« si la molécule a tel pic, alors… »). C'est l'IA symbolique. Seconde idée : laisser la
+      machine apprendre à partir d'exemples. C'est l'apprentissage automatique, qui domine aujourd'hui.
     </p>
     <div slot="curieux">
       <p>
@@ -111,14 +112,15 @@ const etapes = [
       </p>
       <p>
         Du côté de l'apprentissage : le perceptron de Rosenblatt (1958), le programme de dames de Samuel (1959),
-        les boîtes d'allumettes de Michie (1961). À Tokyo, Shun'ichi Amari décrit en 1967 la descente de
-        gradient stochastique ; à Moscou, Vapnik et Tchervonenkis fondent une théorie de l'apprentissage ; à la
+        les boîtes d'allumettes de Michie (1961). À Tokyo, Shun'ichi Amari applique dès 1967 la descente de
+        gradient stochastique à l'apprentissage de classifieurs ; à Moscou, Vapnik et Tchervonenkis fondent une théorie de l'apprentissage ; à la
         NHK, Kunihiko Fukushima invente le néocognitron, ancêtre des réseaux qui voient.
       </p>
     </div>
     <p slot="ingenieur">
       La rétropropagation, qui permet d'entraîner des réseaux à plusieurs couches, a été trouvée plusieurs fois :
-      Linnainmaa (1970), Werbos (1974), puis Rumelhart, Hinton et Williams (1986), qui la popularisent. Le module
+      Linnainmaa (1970, sans parler de réseaux de neurones), Werbos (1974, appliquée aux réseaux de neurones en
+      1982), puis Rumelhart, Hinton et Williams (1986), qui la popularisent. Le module
       <a href="/modules/apprendre/">Comment apprend une machine</a> la montre en action.
     </p>
     <div slot="histoire">
@@ -149,8 +151,8 @@ const etapes = [
   <!-- Étape 3 -->
   <Etape numero={3} titre="Hivers et critiques" ancre="hivers">
     <p slot="decouverte">
-      L'histoire de l'IA est faite de vagues : de grandes promesses, puis des déceptions et des coupes de
-      budget, qu'on appelle après coup des « hivers ». Elle est aussi faite de critiques venues de l'intérieur.
+      L'histoire de l'IA avance par vagues. De grandes promesses, puis des déceptions et des coupes de budget,
+      qu'on a baptisées après coup des « hivers ». Et des critiques, souvent venues de l'intérieur.
     </p>
     <div slot="curieux">
       <p>
@@ -160,15 +162,16 @@ const etapes = [
         quoi ?</a> montre ces printemps et ces hivers.
       </p>
       <p>
-        En 1966, Joseph Weizenbaum crée ELIZA, qui imite un psychothérapeute ; voyant des personnes s'y confier,
-        il devient l'un des premiers critiques de l'IA. En 1987, l'anthropologue Lucy Suchman montre que nos
+        En 1966, Joseph Weizenbaum crée ELIZA, qui imite un psychothérapeute. Il voit des personnes s'y confier
+        pour de bon, et cela le bouleverse : il devient un critique de l'IA, venu de l'intérieur. En 1987, l'anthropologue Lucy Suchman montre que nos
         actions s'ajustent aux situations au lieu de suivre des plans, ce que l'IA de l'époque ignorait.
       </p>
     </div>
     <p slot="ingenieur">
       « L'explosion combinatoire » : le nombre de possibilités à examiner grandit si vite qu'aucun ordinateur
       ne peut tout essayer. Deep Blue a battu Kasparov en 1997 en examinant d'immenses arbres de coups avec 480
-      puces spécialisées conçues par Feng-hsiung Hsu, mais sans rien apprendre.
+      puces spécialisées conçues par Feng-hsiung Hsu. Il n'apprenait pas en jouant : ses connaissances d'échecs
+      avaient été réglées par ses concepteur·ices.
     </p>
     <p slot="mythes">
       <strong>« Il y a eu deux hivers de l'IA, partout. »</strong> Le mot est une étiquette donnée après coup,
@@ -180,9 +183,9 @@ const etapes = [
   <!-- Étape 4 -->
   <Etape numero={4} titre="L'ère des données" ancre="donnees">
     <p slot="decouverte">
-      À partir des années 2010, trois ingrédients se rejoignent : d'immenses quantités de données, des cartes
-      graphiques puissantes, et les réseaux de neurones « profonds ». L'apprentissage automatique bat alors des
-      records, jusqu'aux agents conversationnels comme ChatGPT (2022).
+      Dans les années 2010, trois ingrédients se rencontrent : d'immenses quantités de données, des cartes
+      graphiques puissantes, et des réseaux de neurones « profonds ». L'apprentissage automatique se met à
+      battre record sur record, jusqu'aux agents conversationnels comme ChatGPT (2022).
     </p>
     <div slot="curieux">
       <p>
@@ -193,7 +196,8 @@ const etapes = [
       <p>
         Derrière ces données, il y a des personnes : des travailleur·ses du clic qui étiquettent des images et
         des textes, au Venezuela, aux Philippines, à Madagascar, au Kenya. En 2023, une enquête révèle que des
-        employé·es kényan·es étiquetaient pour OpenAI des textes violents pour moins de 2 dollars de l'heure.
+        employé·es kényan·es étiquetaient pour OpenAI des textes violents pour moins de 2 dollars de l'heure
+        (Sama, l'entreprise qui les employait, conteste ces chiffres).
       </p>
     </div>
     <p slot="ingenieur">
@@ -212,8 +216,8 @@ const etapes = [
   <!-- Étape 5 -->
   <Etape numero={5} titre="Qui décide ?" ancre="qui-decide">
     <p slot="decouverte">
-      L'IA n'est pas seulement une technique : elle touche à l'emploi, aux droits, aux langues, aux inégalités.
-      Chercheur·ses, communautés et États se disputent la façon de la construire et de l'encadrer.
+      L'IA n'est pas qu'une affaire de technique. Elle touche à ton emploi, à tes droits, à ta langue, aux
+      inégalités. Chercheur·ses, communautés et États se disputent la façon de la construire et de l'encadrer.
     </p>
     <div slot="curieux">
       <p>
@@ -231,7 +235,7 @@ const etapes = [
     </div>
     <p slot="ingenieur">
       Le règlement européen (UE) 2024/1689, en vigueur depuis le 1er août 2024, interdit certains usages et
-      classe les autres selon leur niveau de risque. État au 5 novembre 2026 : un règlement de juillet 2026
+      classe les autres selon leur niveau de risque. État au 29 novembre 2026 : un règlement de juillet 2026
       (« Omnibus IA ») a repoussé une partie des obligations à 2027 et 2028. Le détail est dans <a
       href="/modules/ia-classer/">Les IA qui classent</a>.
     </p>
@@ -257,7 +261,7 @@ const etapes = [
     </p>
 
   <Sources
-    verifie="2026-11-05"
+    verifie="2026-11-29"
     sources={[
       { auteur: 'O. Tambini (TechRadar)', titre: 'The forgotten history of the 800-year-old robot', url: 'https://www.techradar.com/news/the-forgotten-history-of-the-800-year-old-robot', type: 'presse', annee: 2018, langue: 'en' },
       { auteur: 'C. Canavas', titre: 'Al-Jazarī’s Compendium of Ingenious Devices (CNRS Éditions)', url: 'https://books.openedition.org/editionscnrs/27688', type: 'recherche', annee: 2017, langue: 'en' },
@@ -280,6 +284,7 @@ const etapes = [
       { auteur: 'Berkeley Engineering', titre: 'Remembering Lotfi Zadeh', url: 'https://engineering.berkeley.edu/news/2017/09/remembering-lotfi-zadeh/', type: 'site', annee: 2017, langue: 'en' },
       { auteur: 'MIT News', titre: 'Nécrologie de Joseph Weizenbaum', url: 'https://news.mit.edu/2008/obit-weizenbaum-0310', type: 'site', annee: 2008, langue: 'en' },
       { auteur: 'IEEE Milestones', titre: 'Shakey: The World’s First Mobile, Intelligent Robot, 1972', url: 'https://ieeemilestones.ethw.org/Milestones:Shakey:_The_World%E2%80%99s_First_Mobile,_Intelligent_Robot,_1972', type: 'site', langue: 'en' },
+      { auteur: 'S. Amari', titre: 'A Theory of Adaptive Pattern Classifiers (IEEE Trans. Electronic Computers EC-16), notice', url: 'https://doi.org/10.1109/PGEC.1967.264666', type: 'primaire', annee: 1967, langue: 'en' },
       { auteur: 'A. Griewank', titre: 'Who Invented the Reverse Mode of Differentiation?', url: 'https://www.maths.tcd.ie/EMIS/journals/DMJDMV/vol-ismp/52_griewank-andreas-b.pdf', type: 'recherche', annee: 2012, langue: 'en' },
       { auteur: 'IPU RAN', titre: 'A. Ya. Chervonenkis', url: 'https://www.ipu.ru/en/node/74418', type: 'site', langue: 'en' },
       { auteur: 'A. G. Ivakhnenko', titre: 'Polynomial Theory of Complex Systems (IEEE SMC), notice', url: 'https://doi.org/10.1109/TSMC.1971.4308320', type: 'primaire', annee: 1971, langue: 'en' },
@@ -299,6 +304,7 @@ const etapes = [
       { auteur: 'N. J. Nilsson', titre: 'The Quest for Artificial Intelligence', url: 'https://ai.stanford.edu/~nilsson/QAI/qai.pdf', type: 'recherche', annee: 2010, langue: 'en' },
       { auteur: 'Y. LeCun et al.', titre: 'Backpropagation Applied to Handwritten Zip Code Recognition', url: 'http://yann.lecun.com/exdb/publis/pdf/lecun-89e.pdf', type: 'primaire', annee: 1989, langue: 'en' },
       { auteur: 'IBM', titre: 'Deep Blue', url: 'https://www.ibm.com/history/deep-blue', type: 'site', langue: 'en' },
+      { auteur: 'F.-H. Hsu (IEEE Micro), notice IBM Research', titre: 'IBM’s Deep Blue Chess Grandmaster Chips (480 puces d’échecs)', url: 'https://research.ibm.com/publications/ibms-deep-blue-chess-grandmaster-chips', type: 'primaire', annee: 1999, langue: 'en' },
       { auteur: 'MIT AI Lab', titre: 'Kismet', url: 'http://www.ai.mit.edu/projects/sociable/kismet.html', type: 'site', langue: 'en' },
       { auteur: 'Computer History Museum', titre: 'CHM Releases AlexNet Source Code', url: 'https://computerhistory.org/blog/chm-releases-alexnet-source-code/', type: 'site', langue: 'en' },
       { auteur: 'A. Krizhevsky, I. Sutskever, G. Hinton', titre: 'ImageNet Classification with Deep Convolutional Neural Networks (NeurIPS)', url: 'https://proceedings.neurips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf', type: 'primaire', annee: 2012, langue: 'en' },
@@ -311,8 +317,11 @@ const etapes = [
       { auteur: 'MIT Technology Review', titre: 'We read the paper that forced Timnit Gebru out of Google', url: 'https://www.technologyreview.com/2020/12/04/1013294/google-ai-ethics-research-paper-forced-out-timnit-gebru/', type: 'presse', annee: 2020, langue: 'en' },
       { auteur: 'UNESCO', titre: 'Recommendation on the Ethics of Artificial Intelligence', url: 'https://www.unesco.org/en/legal-affairs/recommendation-ethics-artificial-intelligence', type: 'primaire', annee: 2021, langue: 'en' },
       { auteur: 'Te Hiku Media', titre: 'Data sovereignty and the Kaitiakitanga License', url: 'https://tehiku.nz/te-hiku-tech/te-hiku-dev-korero/25141/data-sovereignty-and-the-kaitiakitanga-license', type: 'site', langue: 'en' },
+      { auteur: 'OpenAI', titre: 'Introducing ChatGPT (30 novembre 2022)', url: 'https://openai.com/index/chatgpt/', type: 'primaire', annee: 2022, langue: 'en' },
       { auteur: 'OpenAI', titre: 'ChatGPT: Optimizing Language Models for Dialogue (copie Internet Archive)', url: 'https://web.archive.org/web/20221130180912/https://openai.com/blog/chatgpt/', type: 'primaire', annee: 2022, langue: 'en' },
       { auteur: 'B. Perrigo (TIME)', titre: 'OpenAI Used Kenyan Workers on Less Than $2 Per Hour', url: 'https://time.com/6247678/openai-chatgpt-kenya-workers/', type: 'presse', annee: 2023, langue: 'en' },
+      { auteur: 'TIME', titre: '150 African Workers for ChatGPT, TikTok and Facebook Vote to Unionize at Landmark Nairobi Meeting (1er mai 2023)', url: 'https://time.com/6275995/chatgpt-facebook-african-workers-union/', type: 'presse', annee: 2023, langue: 'en' },
+      { auteur: 'O. Schwartz (IEEE Spectrum)', titre: 'Untold History of AI: How Amazon’s Mechanical Turkers Got Squeezed Inside the Machine', url: 'https://spectrum.ieee.org/untold-history-of-ai-mechanical-turk-revisited-tktkt', type: 'presse', annee: 2019, langue: 'en' },
       { auteur: 'Union européenne', titre: 'Règlement (UE) 2026/1744 (« Omnibus IA »)', url: 'https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=OJ:L_202601744', type: 'primaire', annee: 2026 },
     ]}
   />

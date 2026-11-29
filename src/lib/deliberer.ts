@@ -205,12 +205,14 @@ export function population(alea: () => number, n: number): Profil[] {
  */
 export function volontaires(alea: () => number, pop: Profil[], taille: number): Profil[] {
   const envie = (p: Profil) => (p.diplome ? 3 : 1) * (p.age === '65+' ? 2 : p.age === '18-34' ? 0.6 : 1);
-  const choisis: Profil[] = [];
-  while (choisis.length < taille) {
+  const choisis = new Set<Profil>();
+  // Une même personne ne peut se porter volontaire qu'une fois ; borne de sécurité
+  // pour ne jamais boucler sans fin (taille toujours bien plus petite que pop).
+  for (let essais = 0; choisis.size < Math.min(taille, pop.length) && essais < 1000 * taille; essais++) {
     const p = pop[Math.floor(alea() * pop.length)];
-    if (alea() < envie(p) / 6) choisis.push(p);
+    if (!choisis.has(p) && alea() < envie(p) / 6) choisis.add(p);
   }
-  return choisis;
+  return [...choisis];
 }
 
 /**
@@ -221,11 +223,28 @@ export function volontaires(alea: () => number, pop: Profil[], taille: number): 
 export function tirageStratifie(alea: () => number, pop: Profil[], taille: number): Profil[] {
   const cle = (p: Profil) => `${p.age}|${p.diplome}`;
   const strates = new Map<string, Profil[]>();
-  pop.forEach((p) => strates.set(cle(p), [...(strates.get(cle(p)) ?? []), p]));
+  pop.forEach((p) => {
+    const s = strates.get(cle(p));
+    if (s) s.push(p);
+    else strates.set(cle(p), [p]);
+  });
+  // Nombre de sièges par strate : la part entière de la proportion, puis les
+  // sièges restants aux plus grands restes, pour un total exact de `taille`.
+  const groupes = [...strates.values()].map((membres) => {
+    const exact = (membres.length / pop.length) * taille;
+    return { membres, k: Math.floor(exact), reste: exact - Math.floor(exact) };
+  });
+  let manquants = taille - groupes.reduce((s, g) => s + g.k, 0);
+  for (const g of [...groupes].sort((a, b) => b.reste - a.reste)) if (manquants-- > 0) g.k++;
   const choisis: Profil[] = [];
-  for (const membres of strates.values()) {
-    const k = Math.round((membres.length / pop.length) * taille);
-    for (let i = 0; i < k; i++) choisis.push(membres[Math.floor(alea() * membres.length)]);
+  for (const { membres, k } of groupes) {
+    // Tirage sans remise (mélange de Fisher-Yates partiel) : personne n'est tiré deux fois.
+    const urne = [...membres];
+    for (let i = 0; i < Math.min(k, urne.length); i++) {
+      const j = i + Math.floor(alea() * (urne.length - i));
+      [urne[i], urne[j]] = [urne[j], urne[i]];
+      choisis.push(urne[i]);
+    }
   }
   return choisis;
 }

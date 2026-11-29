@@ -26,12 +26,12 @@ const etapes = [
 >
   <p class="tag" data-pagefind-ignore>Comment ça marche · <a href="/ia/">L'IA</a><EnConstruction /></p>
   <h1>Les IA qui prédisent</h1>
-  <MiseAJour date="2026-11-01" evolutif />
+  <MiseAJour date="2026-11-29" evolutif />
   <p class="chapo seulement-debut">
-    Le temps qu'il fera demain, l'électricité qu'il faudra produire, et même l'endroit où des délits
-    seraient commis : on demande aux machines de prévoir. Prévois une semaine de consommation,
-    découvre qu'une corrélation peut prédire sans rien expliquer, puis regarde une patrouille
-    s'enfermer dans un quartier.
+    Pleuvra-t-il demain ? Combien d'électricité faudra-t-il produire ? Et même : où des délits
+    seront-ils commis ? Ces questions, on les pose aux machines. Ici, tu vas prévoir une semaine de
+    consommation, découvrir qu'une corrélation peut prédire sans rien expliquer, puis regarder une
+    patrouille s'enfermer dans un quartier.
   </p>
 
   <div class="reglages" data-pagefind-ignore>
@@ -45,15 +45,15 @@ const etapes = [
   <!-- Étape 0 -->
   <Etape numero={0} titre="Prévoir le temps" ancre="meteo">
     <p slot="decouverte">
-      Prévoir la météo, c'est calculer l'état de l'atmosphère de demain à partir de celui
-      d'aujourd'hui. Pendant des décennies, on l'a fait avec les équations de la physique. Depuis
-      peu, des IA apprennent aussi à prévoir à partir de la météo du passé.
+      L'appli météo de ton téléphone fait un pari : deviner l'atmosphère de demain à partir de celle
+      d'aujourd'hui. Pendant des décennies, ce calcul n'a utilisé que les équations de la physique.
+      Depuis peu, des IA s'y mettent aussi : elles ont appris en regardant la météo du passé.
     </p>
     <p slot="curieux">
       Les deux approches ne s'opposent pas. Les modèles physiques calculent comment l'air, l'eau et la
-      chaleur se déplacent. Les IA ont appris, sur des décennies de données passées, à quoi ressemble
-      la météo du lendemain : elles calculent une prévision bien plus vite, avec beaucoup moins
-      d'énergie. Mais elles ont besoin de ces données, et donc du travail de celles et ceux qui observent le
+      chaleur se déplacent. Les IA, elles, ont vu des décennies de météo passée, et savent à quoi
+      ressemble d'habitude le lendemain. Résultat : une prévision bien plus rapide, pour beaucoup
+      moins d'énergie. Mais elles ont besoin de ces données, et donc du travail de celles et ceux qui observent le
       temps.
     </p>
     <p slot="ingenieur">
@@ -94,22 +94,22 @@ const etapes = [
   <Etape numero={1} titre="Prévoir la consommation" ancre="consommation">
     <Serie slot="animation" />
     <p slot="decouverte">
-      L'électricité se stocke mal : il faut en produire, à chaque instant, autant qu'on en consomme.
-      D'où l'importance de prévoir la consommation de demain. Choisis une méthode et compare-la à la
-      réalité.
+      L'électricité se stocke mal. À chaque instant, il faut en produire autant que tout le pays en
+      consomme : ton four, ton chauffage, les trains. Il faut donc deviner la consommation de demain.
+      Choisis une méthode, et compare-la à la réalité.
     </p>
     <p slot="curieux">
       Une suite de mesures prises dans le temps s'appelle une <em>série temporelle</em>. Les méthodes
-      les plus simples recopient le passé. Elles ne voient pas venir ce qui ne s'est pas encore
-      produit, comme une vague de froid. Un modèle qui a appris d'où viennent les variations (le jour de
+      les plus simples recopient le passé. Leur point faible ? Elles ne voient pas venir ce qui ne
+      s'est pas encore produit, comme une vague de froid. Un modèle qui a appris d'où viennent les variations (le jour de
       la semaine, la température) peut utiliser une autre prévision, celle de la météo.
     </p>
     <p slot="ingenieur">
       Le modèle de l'animation est une régression linéaire : consommation ≈ a + b × (week-end) +
-      c × (15 °C − température), les coefficients étant ajustés sur les quatre semaines connues par la
+      c × (15 °C − température, quand il fait moins de 15 °C), les coefficients étant ajustés sur les quatre semaines connues par la
       méthode des moindres carrés. En France, RTE, le gestionnaire du réseau de transport d'électricité,
-      indiquait en 2019 une hausse de la consommation pouvant aller jusqu'à 2 400 mégawatts par degré en
-      moins lors d'une vague de froid sévère et durable.
+      indiquait en 2018 et en 2019 une hausse de la consommation pouvant aller jusqu'à 2 400 mégawatts
+      par degré en moins, notamment lors d'une vague de froid sévère et durable.
     </p>
     <div slot="histoire">
       <p>
@@ -129,13 +129,13 @@ const etapes = [
   <Etape numero={2} titre="Prédire n’est pas expliquer" ancre="correlation">
     <Correlation slot="animation" />
     <p slot="decouverte">
-      Deux choses qui varient ensemble permettent de prédire l'une à partir de l'autre. Mais l'une
-      cause-t-elle l'autre ? Regarde les glaces et les coups de soleil, puis compare à température
-      égale.
+      Quand deux choses varient ensemble, l'une permet de prédire l'autre. Mais l'une cause-t-elle
+      l'autre ? Regarde les glaces vendues et les coups de soleil. Puis compare des journées à
+      température égale.
     </p>
     <p slot="curieux">
-      Une IA qui prédit trouve des <em>corrélations</em> : des choses qui varient ensemble. Elle ne dit
-      pas pourquoi. Souvent, une troisième cause (ici la chaleur) explique les deux. Pour prédire, la
+      Une IA qui prédit trouve des <em>corrélations</em> : des choses qui varient ensemble. Pourquoi ?
+      Elle n'en dit rien. Souvent, une troisième cause (ici la chaleur) explique les deux. Pour prédire, la
       corrélation suffit ; pour agir, il faut connaître la cause. Interdire les glaces ne protège
       personne du soleil.
     </p>
@@ -168,15 +168,15 @@ const etapes = [
   <Etape numero={3} titre="Prédire les délits ?" ancre="police">
     <Boucle slot="animation" />
     <p slot="decouverte">
-      Des logiciels de « police prédictive » indiquent les lieux où des délits risquent d'être commis,
-      pour y envoyer des patrouilles. Mais ils apprennent sur les délits <em>enregistrés</em>, pas sur
-      tous les délits commis. Choisis la réalité, puis la méthode.
+      Des logiciels de « police prédictive » désignent les rues où des délits risquent d'être commis,
+      pour y envoyer des patrouilles. Le piège ? Ils apprennent sur les délits <em>enregistrés</em>,
+      pas sur tous les délits commis. Choisis la réalité, puis la méthode, et regarde.
     </p>
     <div slot="curieux">
       <p>
-        La police enregistre surtout les délits qu'elle voit, là où elle patrouille. Si un modèle envoie
-        les patrouilles là où l'on a déjà enregistré des délits, elles en trouvent d'autres… au même
-        endroit. La prévision se confirme d'elle-même : c'est une boucle de rétroaction. Le module <a
+        La police enregistre surtout les délits qu'elle voit, là où elle patrouille. Un modèle envoie les
+        patrouilles là où l'on a déjà enregistré des délits ? Elles en trouvent d'autres… au même
+        endroit. La prévision se confirme toute seule : c'est une boucle de rétroaction. Le module <a
         href="/modules/ia-decident/#controles">Les IA qui décident pour nous</a> montre la même boucle
         pour des contrôles d'allocations.
       </p>
@@ -219,7 +219,7 @@ const etapes = [
         aucune donnée démographique.
       </p>
       <p>
-        État au 1ᵉʳ novembre 2026 : depuis le 2 février 2025, le règlement européen sur l'IA interdit
+        État au 29 novembre 2026 : depuis le 2 février 2025, le règlement européen sur l'IA interdit
         les systèmes qui évaluent le risque qu'une personne commette une infraction « uniquement sur la
         base du profilage » ou de ses traits de personnalité. L'interdiction porte sur des personnes ;
         elle ne mentionne pas les prévisions par lieux.
@@ -247,13 +247,15 @@ const etapes = [
     </p>
 
   <Sources
-    verifie="2026-11-01"
+    verifie="2026-11-29"
     sources={[
       { auteur: 'L. F. Richardson', titre: 'Weather Prediction by Numerical Process (Cambridge University Press), texte intégral', url: 'https://archive.org/details/weatherpredictio00richrich', type: 'primaire', annee: 1922, langue: 'en' },
       { auteur: 'J. G. Charney, R. Fjörtoft, J. von Neumann', titre: 'Numerical Integration of the Barotropic Vorticity Equation (Tellus 2-4)', url: 'https://doi.org/10.3402/tellusa.v2i4.8607', type: 'primaire', annee: 1950, langue: 'en' },
+      { auteur: 'Computer History Museum', titre: 'There at the Creation (Klári von Neumann, programmeuse de l’ENIAC)', url: 'https://computerhistory.org/blog/there-at-the-creation/', type: 'site', annee: 2022, langue: 'en' },
       { auteur: 'C. Yang', titre: 'The First Compute Arms Race: the Early History of Numerical Weather Prediction', url: 'https://arxiv.org/abs/2506.21816', type: 'recherche', annee: 2025, langue: 'en' },
       { auteur: 'R. Lam et al.', titre: 'Learning skillful medium-range global weather forecasting (Science 382), résumé', url: 'https://doi.org/10.1126/science.adi2336', type: 'recherche', annee: 2023, langue: 'en' },
       { auteur: 'ECMWF', titre: 'ECMWF’s AI forecasts become operational', url: 'https://www.ecmwf.int/en/about/media-centre/news/2025/ecmwfs-ai-forecasts-become-operational', type: 'primaire', annee: 2025, langue: 'en' },
+      { auteur: 'RTE', titre: 'L’équilibre offre-demande d’électricité pour l’hiver 2018-2019 (synthèse)', url: 'https://assets.rte-france.com/prod/public/2020-06/synthese_passage_hiver_2018-2019_1.pdf', type: 'primaire', annee: 2018 },
       { auteur: 'Connaissance des énergies', titre: 'Réseau électrique : quelle sécurité d’approvisionnement cet hiver et d’ici 2025 ? (analyses de RTE)', url: 'https://www.connaissancedesenergies.org/reseau-electrique-quelle-securite-dapprovisionnement-cet-hiver-et-dici-2025-241104', type: 'presse', annee: 2019 },
       { auteur: 'F. H. Messerli', titre: 'Chocolate Consumption, Cognitive Function, and Nobel Laureates (NEJM 367)', url: 'https://doi.org/10.1056/NEJMon1211064', type: 'recherche', annee: 2012, langue: 'en' },
       { auteur: 'G. O. Mohler et al.', titre: 'Randomized Controlled Field Trials of Predictive Policing (JASA 110), copie en libre accès', url: 'https://escholarship.org/uc/item/1br4975j', type: 'recherche', annee: 2015, langue: 'en' },

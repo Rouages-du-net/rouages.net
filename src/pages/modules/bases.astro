@@ -29,11 +29,11 @@ const etapes = [
 >
   <p class="tag" data-pagefind-ignore>Comment ça marche<EnConstruction /></p>
   <h1>Compter en binaire, octal et hexadécimal</h1>
-  <MiseAJour date="2026-11-05" />
+  <MiseAJour date="2026-11-29" />
   <p class="chapo seulement-debut">
-    Écrire « 13 », c'est dire « une dizaine et trois unités ». Compter en binaire, en octal ou en
-    hexadécimal, c'est la même chose avec des paquets d'une autre taille : 2, 8 ou 16. Range des
-    jetons, fais tourner des roues, puis apprends à passer d'une base à l'autre.
+    Quand tu écris « 13 », tu dis en fait « une dizaine et trois unités ». Le binaire, l'octal et
+    l'hexadécimal font exactement pareil, avec des paquets d'une autre taille : 2, 8 ou 16. Tu vas
+    ranger des jetons, faire tourner des roues, puis passer d'une base à l'autre comme un·e pro.
   </p>
 
   <div class="reglages" data-pagefind-ignore>
@@ -48,15 +48,15 @@ const etapes = [
   <Etape numero={0} titre="Compter par paquets" ancre="paquets">
     <Paquets slot="animation" />
     <p slot="decouverte">
-      Pour compter beaucoup d'objets, on fait des paquets. En décimal, on fait des paquets de 10, puis
-      des paquets de 10 paquets (100), et ainsi de suite. Chaque chiffre dit combien il y a de paquets
-      d'une taille. En binaire, les paquets sont de 2 : on n'a donc besoin que de deux chiffres, 0 et 1.
+      Tu as une montagne de bonbons à compter ? Fais des paquets. En décimal, ce sont des paquets de 10,
+      puis des paquets de 10 paquets (100), et on continue. Chaque chiffre dit combien il y a de paquets
+      d'une taille. En binaire, les paquets sont de 2. Du coup, deux chiffres suffisent : 0 et 1.
     </p>
     <p slot="curieux">
       La <Terme id="base">base</Terme>, c'est la taille des paquets. En base 2, les paquets valent 1, 2,
       4, 8, 16… ; en base 8 : 1, 8, 64, 512… ; en base 16 : 1, 16, 256… Une colonne ne contient jamais
       autant de paquets que la base : dès qu'on en a assez, on les regroupe dans la colonne de gauche.
-      C'est pour cela qu'il faut exactement autant de chiffres que la base.
+      Voilà pourquoi il faut exactement autant de chiffres que la base.
     </p>
     <p slot="ingenieur">
       Un nombre écrit d<sub>k</sub>…d<sub>1</sub>d<sub>0</sub> en base b vaut
@@ -67,18 +67,20 @@ const etapes = [
     </p>
     <div slot="histoire">
       <p>
-        Le décimal n'est pas la seule base de l'histoire. Les Babyloniens comptaient en base 60, avec
-        seulement deux symboles ; il en reste nos 60 minutes et 60 secondes. Les Mayas comptaient en
-        base 20. La numération positionnelle décimale avec un zéro vient d'Inde, d'où elle est passée au
-        monde arabe puis à l'Europe. En 1703, Leibniz publie à Paris une <em>Explication de l'arithmétique
-        binaire</em>, avec la table des nombres écrits en 0 et en 1.
+        Le décimal n'a rien d'obligatoire. Les Babyloniens comptaient en base 60, avec seulement deux
+        symboles. Ils divisaient l'heure en 60 minutes et la minute en 60 secondes : cette façon de
+        compter a traversé 4 000 ans. Les Mayas comptaient en base 20, avec une entorse : leur troisième
+        rang valait 360 (18 × 20) et non 400. La numération positionnelle décimale vient d'Inde ; elle est
+        passée au monde arabe, puis à l'Europe. En 1703, Leibniz publie dans les <em>Mémoires</em> de
+        l'Académie royale des sciences, à Paris, une <em>Explication de l'arithmétique binaire</em>, avec la
+        table des nombres écrits en 0 et en 1.
       </p>
       <div class="planche"><Illustration id="tablette-ybc-7289" place="planche" /><Illustration id="leibniz-arithmetique-binaire" place="planche" /></div>
     </div>
     <p slot="mythes">
       <strong>« Le binaire, c'est compliqué. »</strong> C'est exactement le même principe que le décimal,
-      avec des paquets de 2 au lieu de 10. Ce qui change, c'est qu'il faut plus de chiffres : 13 s'écrit
-      avec 2 chiffres en décimal, mais 4 en binaire (1101).
+      avec des paquets de 2 au lieu de 10. Seule différence : il faut plus de chiffres. 13 en prend 2 en
+      décimal, mais 4 en binaire (1101).
     </p>
   </Etape>
 
@@ -86,15 +88,15 @@ const etapes = [
   <Etape numero={1} titre="Le compteur à rouages" ancre="rouages">
     <CompteurRouages slot="animation" />
     <p slot="decouverte">
-      Un compteur de vélo ou de vieille voiture est fait de roues. Quand la roue des unités passe de 9 à
-      0, elle fait avancer d'un cran la roue des dizaines : c'est la retenue. Ici, quatre compteurs
-      tournent en même temps : en décimal, en octal, en hexadécimal et en binaire.
+      Regarde le compteur kilométrique d'une vieille voiture : ce sont des roues. Quand la roue des
+      unités passe de 9 à 0, elle pousse d'un cran la roue des dizaines. C'est ça, la retenue. Ici, quatre
+      compteurs tournent ensemble : en décimal, en octal, en hexadécimal et en binaire.
     </p>
     <p slot="curieux">
       Chaque roue a autant de crans que la base : 10 en décimal, 8 en octal, 16 en hexadécimal, 2 en
       binaire. La roue binaire des unités fait un tour complet tous les 2 pas, celle de l'octal tous les 8.
-      Compte de 15 à 16 : en hexadécimal, F devient 10 ; en binaire, quatre roues tournent d'un coup (1111
-      devient 10000).
+      Essaie de passer de 15 à 16. En hexadécimal, F devient 10. En binaire, c'est le grand chamboulement :
+      quatre roues finissent leur tour d'un coup et la cinquième avance (1111 devient 10000).
     </p>
     <p slot="ingenieur">
       Un ordinateur compte avec des registres de taille fixe : sur 8 bits, 255 + 1 donne 0 et la retenue
@@ -104,7 +106,7 @@ const etapes = [
       calcule ces retenues.
     </p>
     <p slot="mythes">
-      <strong>« 10, c'est dix. »</strong> Seulement en décimal : « 10 » veut dire « un paquet et zéro
+      <strong>« 10, c'est dix. »</strong> Seulement en décimal. « 10 » veut dire « un paquet et zéro
       unité ». En binaire, 10 vaut deux ; en octal, huit ; en hexadécimal, seize. D'où la blague : « il y
       a 10 sortes de personnes, celles qui comprennent le binaire et les autres ».
     </p>
@@ -114,14 +116,14 @@ const etapes = [
   <Etape numero={2} titre="Passer d'une base à l'autre" ancre="conversion">
     <Conversion slot="animation" />
     <p slot="decouverte">
-      Deux recettes suffisent. Pour écrire un nombre décimal dans une autre base, on le divise par la base
-      encore et encore, et on garde les restes. Pour revenir au décimal, on multiplie chaque chiffre par son
-      poids et on additionne.
+      Deux recettes, et c'est tout. Pour écrire un nombre décimal dans une autre base, divise-le par la
+      base, encore et encore, et garde les restes. Pour revenir au décimal, multiplie chaque chiffre par
+      son poids et additionne.
     </p>
     <p slot="curieux">
-      Les restes des divisions sont les chiffres, du plus petit poids au plus grand : c'est pour cela qu'on
-      les lit de bas en haut. Dans l'autre sens, en hexadécimal, n'oublie pas que A vaut 10, B 11, C 12,
-      D 13, E 14 et F 15 : 2F = 2 × 16 + 15 = 47.
+      Les restes sortent dans l'ordre des poids, du plus petit au plus grand. Voilà pourquoi on les lit de
+      bas en haut. Dans l'autre sens, en hexadécimal, n'oublie pas que A vaut 10, B 11, C 12, D 13, E 14 et
+      F 15 : 2F = 2 × 16 + 15 = 47.
     </p>
     <p slot="ingenieur">
       Les langages de programmation écrivent souvent ces bases avec un préfixe : <code>0x2F</code> en
@@ -139,26 +141,28 @@ const etapes = [
   <Etape numero={3} titre="Les raccourcis : hexadécimal et octal" ancre="raccourcis">
     <GroupesBits slot="animation" />
     <p slot="decouverte">
-      Une longue suite de 0 et de 1 est difficile à lire. Comme 16 = 2 × 2 × 2 × 2, un chiffre
-      <Terme id="hexadecimal">hexadécimal</Terme> remplace exactement 4 bits ; comme 8 = 2 × 2 × 2, un
-      chiffre octal en remplace 3. On coupe le binaire en paquets depuis la droite, et chaque paquet
-      devient un chiffre.
+      Essaie de lire 111101101 sans te tromper : pas facile. Comme 16 = 2 × 2 × 2 × 2, un chiffre
+      <Terme id="hexadecimal">hexadécimal</Terme> remplace exactement 4 bits. Comme 8 = 2 × 2 × 2, un
+      chiffre octal en remplace 3. Coupe le binaire en paquets depuis la droite : chaque paquet devient un
+      chiffre.
     </p>
     <p slot="curieux">
-      C'est pour cela que l'hexadécimal est partout en informatique : un <Terme id="octet">octet</Terme>
-      s'écrit en deux chiffres, de 00 à FF. Les couleurs du web s'écrivent ainsi (#FF0000 pour le rouge :
-      FF de rouge, 00 de vert, 00 de bleu), comme les adresses IPv6. L'octal sert surtout pour les droits
-      des fichiers sous Linux : <code>chmod 755</code> veut dire rwx pour le propriétaire, r-x pour le
-      groupe et les autres.
+      Voilà pourquoi l'hexadécimal est partout en informatique : un <Terme id="octet">octet</Terme> tient
+      en deux chiffres, de 00 à FF. Les couleurs du web s'écrivent comme ça (#FF0000 pour le rouge : FF de
+      rouge, 00 de vert, 00 de bleu), et les adresses IPv6 aussi. L'octal, lui, sert surtout pour les
+      droits des fichiers sous Linux : <code>chmod 755</code> veut dire rwx pour le propriétaire, r-x pour
+      le groupe et les autres.
     </p>
     <p slot="ingenieur">
-      Les droits Unix tiennent sur 9 bits : 3 bits (lecture, écriture, exécution) pour le propriétaire, le
-      groupe et les autres. Trois bits, c'est un chiffre octal : 7 = 111 = rwx, 5 = 101 = r-x, 4 = 100 =
-      r--. Tu peux t'y exercer dans le jeu <a href="/jeux/quetes-de-sysadmin/">Quêtes de Sysadmin</a>.
+      Les droits de base d'un fichier Unix tiennent sur 9 bits : 3 bits (lecture, écriture, exécution)
+      pour le propriétaire, le groupe et les autres. Trois bits, c'est un chiffre octal : 7 = 111 = rwx,
+      5 = 101 = r-x, 4 = 100 = r--. Trois bits de plus (set-user-ID, set-group-ID, sticky) forment un
+      quatrième chiffre, à gauche : POSIX les note 4000, 2000 et 1000. Tu peux t'y exercer dans le jeu <a
+      href="/jeux/quetes-de-sysadmin/">Quêtes de Sysadmin</a>.
     </p>
     <p slot="mythes">
       <strong>« Les lettres de l'hexadécimal sont un code secret. »</strong> Ce sont juste des chiffres en
-      plus : après 9, il fallait six symboles pour 10 à 15, et on a pris A à F. Majuscules ou minuscules,
+      plus. Après 9, il fallait six symboles pour 10 à 15 : on a pris A à F. Majuscules ou minuscules,
       c'est la même valeur.
     </p>
   </Etape>
@@ -179,13 +183,15 @@ const etapes = [
     </p>
 
   <Sources
-    verifie="2026-11-05"
+    verifie="2026-11-29"
     sources={[
+      { auteur: 'J. J. O’Connor, E. F. Robertson', titre: 'An overview of Babylonian mathematics (MacTutor, St Andrews)', url: 'https://mathshistory.st-andrews.ac.uk/HistTopics/Babylonian_mathematics/', type: 'recherche', langue: 'en' },
       { auteur: 'J. J. O’Connor, E. F. Robertson', titre: 'Babylonian numerals (MacTutor, St Andrews)', url: 'https://mathshistory.st-andrews.ac.uk/HistTopics/Babylonian_numerals/', type: 'recherche', langue: 'en' },
       { auteur: 'J. J. O’Connor, E. F. Robertson', titre: 'Mayan mathematics (MacTutor, St Andrews)', url: 'https://mathshistory.st-andrews.ac.uk/HistTopics/Mayan_mathematics/', type: 'recherche', langue: 'en' },
       { auteur: 'J. J. O’Connor, E. F. Robertson', titre: 'Indian numerals (MacTutor, St Andrews)', url: 'https://mathshistory.st-andrews.ac.uk/HistTopics/Indian_numerals/', type: 'recherche', langue: 'en' },
       { auteur: 'G. W. Leibniz', titre: 'Explication de l’arithmétique binaire (fac-similé HAL)', url: 'https://hal.science/ads-00104781', type: 'primaire', annee: 1703 },
       { auteur: 'The Open Group (POSIX)', titre: 'chmod', url: 'https://pubs.opengroup.org/onlinepubs/9799919799/utilities/chmod.html', type: 'primaire', langue: 'en' },
+      { auteur: 'R. Hinden, S. Deering (IETF)', titre: 'RFC 4291 : IP Version 6 Addressing Architecture (§ 2.2, adresses en hexadécimal)', url: 'https://www.rfc-editor.org/rfc/rfc4291', type: 'primaire', langue: 'en', annee: 2006 },
       { auteur: 'W3C', titre: 'CSS Color Module Level 4 (notation hexadécimale)', url: 'https://www.w3.org/TR/css-color-4/', type: 'primaire', langue: 'en' },
       { auteur: 'Python Software Foundation', titre: 'Lexical analysis : integer literals', url: 'https://docs.python.org/3/reference/lexical_analysis.html', type: 'primaire', langue: 'en' },
     ]}

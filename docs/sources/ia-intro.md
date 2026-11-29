@@ -352,6 +352,25 @@ robot du monde ».
 
 ---
 
+## 11. Vérifications du 29 novembre 2026 (passe de relecture)
+
+Grille : [`docs/relecture/ia.md`](../relecture/ia.md). Sources ouvertes le 29 novembre 2026 :
+
+1. Règlement (UE) 2024/1689, version française, via Cellar — http://publications.europa.eu/resource/cellar/dc8116a1-3fe6-11ef-865a-01aa75ed71a1.0009.03/DOC_1 — P — fr — lu (art. 3, point 1, texte complet de la définition ; considérant 12 : la définition « ne devrait pas couvrir les systèmes fondés sur les règles définies uniquement par les personnes physiques pour exécuter automatiquement des opérations » et inclut les « approches fondées sur la logique et les connaissances »).
+2. SEC, communiqué 2024-36 — https://www.sec.gov/newsroom/press-releases/2024-36 — P — en — lu (18 mars 2024 ; 225 000 $ + 175 000 $ ; « without admitting or denying the SEC's findings »). Point « À vérifier plus tard » sur la clause : **réglé**.
+3. FTC, « FTC Announces Crackdown on Deceptive AI Claims and Schemes », 25 sept. 2024 — P — en — relu (« five law enforcement actions » ; DoNotPay, « the world's first robot lawyer » ; Rytr, Ascend Ecom, Ecommerce Empire Builders, FBA Machine).
+4. FTC, « FTC Reopens and Sets Aside Rytr Final Order in Response to the Trump Administration's AI Action Plan », 22 déc. 2025 — https://www.ftc.gov/node/327399 — P — en — lu (ordonnance de 2024 rouverte et annulée, vote 2-0 ; motifs : faits insuffisants pour une violation de la section 5, frein à l'innovation ; la FTC dit continuer à poursuivre les tromperies). Écrit sur la page avec « état au 29 novembre 2026 ».
+5. Apple, « Facial matching security » (Apple Platform Security) — https://support.apple.com/guide/security/sece151358d1/web — P — en — lu (« using over a billion images, including infrared (IR) and depth images »).
+6. OpenAI, « Introducing ChatGPT » — https://openai.com/index/chatgpt/ — P — en — lu via WebFetch (daté du 30 novembre 2022 ; « We trained this model using Reinforcement Learning from Human Feedback (RLHF) »). La copie Internet Archive citée sur la page n'a pas pu être rouverte ce jour (connexion refusée).
+7. Cornell Chronicle, « Professor's perceptron paved the way for AI – 60 years too soon », 2019 — https://news.cornell.edu/stories/2019/09/professors-perceptron-paved-way-ai-60-years-too-soon — Pr — en — lu (démonstration de juillet 1958 par l'Office of Naval Research ; un IBM 704 apprend en 50 essais à distinguer des cartes marquées à gauche ou à droite).
+8. F. Rosenblatt, *Psychological Review* 65(6), 1958, DOI 10.1037/h0042519 — P — en — **métadonnées seulement** (Crossref).
+9. J. Weizenbaum, « ELIZA—A Computer Program For the Study of Natural Language Communication Between Man and Machine », *Communications of the ACM*, 1966, DOI 10.1145/365153.365168 — P — en — **métadonnées seulement** (Crossref).
+10. MIT News, « Joseph Weizenbaum, professor emeritus of computer science, 85 », 2008 — https://news.mit.edu/2008/obit-weizenbaum-0310 — S — en — lu (ELIZA simule un entretien avec un psychothérapeute ; des utilisateur·ices « opening their hearts to it »).
+
+Calculs refaits (scripts dans le scratchpad, non versionnés) : arbre ID3 appris sur les 8 exemples (`allaite ? → mammifère ; sinon plumes ? → oiseau ; sinon poisson`) ; Q-learning du labyrinthe, graine 11 (partie 1 : piège en 34 pas ; partie 81 : fromage en 8 pas, score 3, plus court chemin).
+
+---
+
 ## À vérifier plus tard
 
 - Premier usage écrit de l'expression « artificial intelligence » (proposition de 1955 ou antérieur ?) et dates exactes de l'atelier de Dartmouth (été 1956).
@@ -360,7 +379,7 @@ robot du monde ».
 - Origine de la paraphrase « without being explicitly programmed » attribuée à Samuel ; vérification sur une copie non OCR de l'article de 1959 ; « Samuel a inventé le terme machine learning ».
 - MYCIN jamais utilisé en clinique ; économies annuelles attribuées à XCON (25 M$) ; rôle de Georgia Sutherland dans DENDRAL.
 - Rôle de Roger Chambers dans MENACE (source primaire Michie 1963 non ouverte).
-- Clause « sans reconnaître ni contester » dans les accords SEC ; suites 2025 des affaires FTC (Operation AI Comply).
+- ~~Clause « sans reconnaître ni contester » dans les accords SEC~~ (vérifié le 29/11/2026) ; suites 2025 des affaires FTC : Rytr annulée le 22/12/2025 (vérifié), autres affaires non suivies.
 - Fan Hui conseiller d'AlphaGo puis arbitre du match de Séoul.
 - Audience « 200 millions de personnes » d'AlphaGo–Lee Sedol (chiffre DeepMind).
 - Sources non ouvertes faute d'accès (403/202) : EUR-Lex (texte lu via Cellar, même document), amturing.acm.org, IEEE Xplore (Lloyd 1982), academic.oup.com (Michie 1963), openai.com (lu via Internet Archive), nytimes.com.

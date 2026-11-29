@@ -28,11 +28,12 @@ const etapes = [
 >
   <p class="tag" data-pagefind-ignore>Comment ça marche · <a href="/intelligence-collective/">L'intelligence collective</a><EnConstruction /></p>
   <h1>Construire ensemble</h1>
-  <MiseAJour date="2026-10-19" evolutif />
+  <MiseAJour date="2026-11-29" evolutif />
   <p class="chapo seulement-debut">
-    Une encyclopédie, un système d'exploitation, une carte du monde, un catalogue de galaxies :
-    personne ne les possède, des milliers de bénévoles les construisent. Surveille un wiki, classe
-    des galaxies, partage un lac, et découvre les règles qui font tenir ces communs.
+    Une encyclopédie, un système d'exploitation, une carte du monde, un catalogue de galaxies.
+    Personne ne les possède ; des milliers de bénévoles les construisent. Comment ça tient
+    debout ? Tu vas surveiller un wiki, classer des galaxies, partager un lac… et découvrir les
+    règles qui font durer ces communs.
   </p>
 
   <div class="reglages" data-pagefind-ignore>
@@ -47,22 +48,22 @@ const etapes = [
   <Etape numero={0} titre="Écrire ensemble" ancre="ecrire">
     <Patrouille slot="animation" />
     <p slot="decouverte">
-      Sur un wiki, n'importe qui peut modifier une page, y compris pour la dégrader. Pourquoi ça
-      tient ? Parce que d'autres surveillent. Règle le nombre de personnes qui gardent un œil sur la
-      page et regarde combien de temps les dégradations restent visibles.
+      Sur un wiki, n'importe qui peut modifier une page. Y compris pour la saccager. Alors
+      pourquoi ça tient ? Parce que d'autres veillent. Règle le nombre de personnes qui gardent un
+      œil sur la page, et regarde combien de temps les dégradations restent visibles.
     </p>
     <p slot="curieux">
-      Chaque personne ne regarde que rarement, mais il suffit qu'une seule voie la dégradation pour
-      l'annuler. Avec beaucoup de monde, quelqu'un la voit presque tout de suite. Annuler coûte un
-      clic ; dégrader demande un effort : c'est cette asymétrie, et l'historique qui garde toutes
-      les versions, qui rendent un wiki ouvert viable. Le même principe vaut pour le
+      Chacun·e ne regarde que rarement. Mais il suffit d'une seule personne pour voir la
+      dégradation et l'annuler. Avec beaucoup de monde, quelqu'un la voit presque tout de suite.
+      Annuler coûte un clic ; dégrader demande un effort. Cette asymétrie, plus l'historique qui
+      garde toutes les versions, rend un wiki ouvert viable. Le même principe vaut pour le
       <Terme id="logiciel-libre">logiciel libre</Terme> : beaucoup d'yeux relisent le code.
     </p>
     <p slot="ingenieur">
       Si chaque veilleur·se regarde la page avec une probabilité q par minute, la probabilité que
       personne ne regarde pendant une minute vaut (1 − q)ⁿ, et la durée moyenne de visibilité
-      vaut environ 1/(n·q) quand q est petit : dix fois plus de veilleur·ses, dix fois moins de
-      temps. Les vrais wikis ajoutent des listes de suivi, des robots qui repèrent les
+      vaut 1/(1 − (1 − q)ⁿ) minutes, soit environ 1/(n·q) tant que n·q reste petit : dix fois
+      plus de veilleur·ses, à peu près dix fois moins de temps. Les vrais wikis ajoutent des listes de suivi, des robots qui repèrent les
       dégradations les plus grossières et des protections de page : le modèle de l'animation
       n'en a aucune.
     </p>
@@ -83,13 +84,13 @@ const etapes = [
       <p>
         Wikipédia applique la même idée à l'encyclopédie. La Wikimedia Foundation, qui l'héberge,
         compte près de 250 000 bénévoles dans le monde, et Wikipédia existe dans plus de 300
-        langues. État au 16 octobre 2026, la version en français compte 2 785 030 articles et
-        36 930 comptes ayant fait au moins une action dans les 30 derniers jours.
+        langues. État au 29 novembre 2026, la version en français compte 2 791 682 articles et
+        35 333 comptes ayant fait au moins une action dans les 30 derniers jours.
       </p>
     </div>
     <p slot="mythes">
       <strong>« Linus Torvalds a inventé le logiciel libre. »</strong> Le projet GNU le précède de
-      huit ans, et Torvalds le cite dans son tout premier message. Linux est une pièce, majeure,
+      huit ans, et Torvalds le cite dans son message d'annonce. Linux est une pièce, majeure,
       d'un édifice construit par des milliers de personnes et d'entreprises.
     </p>
   </Etape>
@@ -98,12 +99,13 @@ const etapes = [
   <Etape numero={1} titre="Cartographier ensemble" ancre="cartographier">
     <p slot="decouverte">
       Quand une catastrophe frappe, les secours ont besoin d'une carte : routes, bâtiments, camps.
-      Deux fois, des bénévoles du monde entier l'ont dessinée pour eux, en quelques jours, depuis
-      chez eux.
+      Et si elle n'existe pas ? Au Kenya en 2008, en Haïti en 2010, des bénévoles ont dessiné ces
+      cartes en quelques jours ou quelques semaines, souvent depuis chez eux.
     </p>
     <p slot="curieux">
-      Le principe est simple : des images satellites sont partagées, et chacun·e trace à l'écran
-      les routes et les bâtiments d'un petit carré. Des milliers de petits carrés font une carte.
+      Le principe est simple. Des images satellites sont partagées, et chacun·e trace à l'écran
+      les routes et les bâtiments d'un petit carré. Des milliers de petits carrés, et voilà une
+      carte.
       Pour que le travail tienne, il faut découper la zone, éviter que deux personnes tracent le
       même carré, et faire relire par des personnes plus expérimentées.
     </p>
@@ -118,8 +120,8 @@ const etapes = [
         <strong>Kenya, 2008.</strong> Pendant les violences qui suivent l'élection présidentielle,
         la juriste et blogueuse kényane Ory Okolloh lance le 3 janvier 2008 sur son blog l'idée
         d'une carte des violences signalées par les habitant·es. Le site, baptisé Ushahidi,
-        « témoignage » en kiswahili, est en ligne moins d'une semaine plus tard. La plateforme a
-        depuis servi dans 159 pays.
+        « témoignage » en kiswahili, est en ligne moins d'une semaine plus tard. En 2014, la
+        plateforme avait déjà servi dans 159 pays.
       </p>
       <p>
         <strong>Haïti, 2010.</strong> Après le séisme du 12 janvier 2010, plusieurs centaines de
@@ -143,13 +145,13 @@ const etapes = [
   <Etape numero={2} titre="Classer des galaxies" ancre="galaxies">
     <Galaxies slot="animation" />
     <p slot="decouverte">
-      Des télescopes photographient des millions de galaxies, bien trop pour les astronomes. Des
-      volontaires les classent : spirale ou elliptique ? Chacun·e se trompe parfois. Règle le
-      nombre d'avis par galaxie.
+      Des télescopes photographient des millions de galaxies : bien trop pour les astronomes.
+      Alors des volontaires les classent. Spirale ou elliptique ? Chacun·e se trompe parfois.
+      Règle le nombre d'avis par galaxie, et regarde les erreurs fondre.
     </p>
     <p slot="curieux">
-      Une seule personne fait des erreurs. Plusieurs personnes qui regardent la même galaxie sans se
-      concerter font des erreurs différentes, et la majorité tranche juste : c'est le jury de
+      Une personne seule fait des erreurs. Plusieurs personnes qui regardent la même galaxie sans
+      se concerter font des erreurs différentes, et la majorité tranche juste : c'est le jury de
       Condorcet du module <a href="/modules/sagesse-des-foules/#jury">La sagesse des foules</a>.
       Les galaxies où les avis se partagent sont justement les plus intéressantes à revoir.
     </p>
@@ -175,8 +177,8 @@ const etapes = [
       </p>
       <p>
         En 2011, les joueur·ses de Foldit, un jeu où l'on replie des protéines, proposent des
-        modèles de la protéase d'un virus proche de celui du sida chez le singe, une structure qui
-        résistait aux chercheur·ses depuis plus de dix ans. Ces modèles ont permis aux scientifiques
+        modèles de la protéase du M-PMV, un virus du singe qui provoque chez lui un « sida
+        simien ». Cette structure résistait aux chercheur·ses depuis plus de dix ans. Ces modèles ont permis aux scientifiques
         de résoudre la structure avec leurs méthodes habituelles, en quelques jours ; les équipes de
         joueur·ses figurent parmi les auteur·rices de l'article.
       </p>
@@ -194,12 +196,12 @@ const etapes = [
   <Etape numero={3} titre="Des règles pour durer" ancre="communs">
     <Communs slot="animation" />
     <p slot="decouverte">
-      Six personnes partagent un lac. Si chacune pêche autant qu'elle peut, que reste-t-il ? Essaie
-      trois façons de s'organiser.
+      Six personnes partagent un lac. Si chacune pêche autant qu'elle peut, que reste-t-il au
+      bout de quelques saisons ? Essaie trois façons de s'organiser.
     </p>
     <p slot="curieux">
-      Pendant longtemps, on a cru qu'une ressource partagée était condamnée : soit l'État la gère,
-      soit on la privatise, sinon elle s'épuise. Elinor Ostrom a montré une troisième voie : des
+      Longtemps, on a cru qu'une ressource partagée était condamnée : soit l'État la gère, soit on
+      la privatise, sinon elle s'épuise. Elinor Ostrom a montré une troisième voie : des
       communautés qui se donnent leurs propres règles, les font respecter, et durent parfois des
       siècles. Un quota ne suffit pas : il faut aussi quelqu'un pour vérifier, et des sanctions
       d'abord légères. Ce sont deux des huit principes qu'elle a dégagés.
@@ -252,9 +254,9 @@ const etapes = [
   <!-- Étape 4 -->
   <Etape numero={4} titre="Qui participe ?" ancre="qui-participe">
     <p slot="decouverte">
-      « Ouvert à tous » ne veut pas dire « fait par tout le monde ». Qui écrit Wikipédia, qui trace
-      la carte, quelles langues ont des voix enregistrées ? Les réponses façonnent ce que ces
-      communs contiennent.
+      « Ouvert à tous » ne veut pas dire « fait par tout le monde ». Qui écrit Wikipédia ? Qui
+      trace la carte ? Quelles langues ont des voix enregistrées ? Les réponses façonnent ce que
+      ces communs contiennent… et ce qui leur manque.
     </p>
     <div slot="curieux">
       <p>
@@ -272,9 +274,8 @@ const etapes = [
     </div>
     <p slot="ingenieur">
       Ces chiffres viennent d'enquêtes par sondage, déclaratives, auprès de quelques milliers de
-      personnes : ils donnent un ordre de grandeur, pas un recensement. Un chiffre souvent cité,
-      « moins de 13 % de femmes », vient d'une enquête de 2008 critiquée pour sa méthode ; mieux
-      vaut citer les enquêtes récentes, avec leur date.
+      personnes : ils donnent un ordre de grandeur, pas un recensement. D'où une règle simple :
+      citer l'enquête et sa date, plutôt qu'un chiffre de 2008 repris de site en site.
     </p>
     <div slot="histoire">
       <p>
@@ -318,17 +319,17 @@ const etapes = [
     </table>
     <p>
       Ces communs servent aussi de matière première : les textes de Wikipédia, les cartes
-      d'OpenStreetMap, les voix de Common Voice entraînent des IA. C'est l'objet d'un prochain
-      module de la section <a href="/intelligence-collective/">L'intelligence collective</a>.
+      d'OpenStreetMap, les voix de Common Voice entraînent des IA. C'est l'objet du module
+      <a href="/modules/ia-collective/">L'IA, fruit d'une intelligence collective</a>.
     </p>
 
   <Sources
-    verifie="2026-10-19"
+    verifie="2026-11-29"
     sources={[
       { auteur: 'R. Stallman', titre: 'Initial Announcement (projet GNU, 27 septembre 1983)', url: 'https://www.gnu.org/gnu/initial-announcement.html', type: 'primaire', annee: 1983, langue: 'en' },
       { auteur: 'L. Torvalds (archive publiée par Carnegie Mellon University)', titre: 'Messages de 1991-1992 sur la naissance de Linux', url: 'https://www.cs.cmu.edu/~awb/linux.history.html', type: 'primaire', annee: 1991, langue: 'en' },
       { auteur: 'Wikimedia Foundation', titre: 'About', url: 'https://wikimediafoundation.org/about/', type: 'primaire', langue: 'en' },
-      { auteur: 'Wikipédia en français', titre: 'Statistiques du site (API MediaWiki, consultée le 16 octobre 2026)', url: 'https://fr.wikipedia.org/w/api.php?action=query&meta=siteinfo&siprop=statistics&format=json', type: 'primaire', annee: 2026 },
+      { auteur: 'Wikipédia en français', titre: 'Statistiques du site (API MediaWiki, consultée le 29 novembre 2026)', url: 'https://fr.wikipedia.org/w/api.php?action=query&meta=siteinfo&siprop=statistics&format=json', type: 'primaire', annee: 2026 },
       { auteur: 'Wikimedia Foundation', titre: 'Community Insights 2023 Report', url: 'https://meta.wikimedia.org/wiki/Community_Insights/Community_Insights_2023_Report', type: 'primaire', annee: 2023, langue: 'en' },
       { auteur: 'Wikimedia Foundation', titre: 'Community Insights 2024 Report', url: 'https://meta.wikimedia.org/wiki/Community_Insights/Community_Insights_2024_Report', type: 'primaire', annee: 2024, langue: 'en' },
       { auteur: 'OpenStreetMap', titre: '20 years of OpenStreetMap', url: 'https://birthday20.openstreetmap.org/', type: 'primaire', annee: 2024, langue: 'en' },

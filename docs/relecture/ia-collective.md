@@ -1,0 +1,56 @@
+# Relecture : L'IA, fruit d'une intelligence collective (`/modules/ia-collective/`)
+
+- Page : `src/pages/modules/ia-collective.astro`
+- Animations : `src/components/animations/ia-collective/Melange.astro`, `Recaptcha.astro`, `Recompense.astro` (données et calculs : `src/lib/ia-collective.ts`, sans test unitaire ; tirages : `hasard` de `src/lib/minilm.ts`)
+- Dossier de sources : `docs/sources/intelligence-collective.md` (thème 4)
+- Date de vérification affichée : 24 octobre 2026 (`<MiseAJour date="2026-10-24" evolutif />`, identique à `verifie` de `<Sources>`) ; évolutif : oui → Corrigé le 29/11/2026 : `<MiseAJour date="2026-11-29" evolutif />` et `verifie="2026-11-29"` ; évolutif : oui (chiffres de Common Crawl, ImageNet, travail des données).
+- Préparée le 29 novembre 2026 (avec un assistant d'IA) ; voir `docs/relecture/README.md`
+- Ton : repris le 29 novembre 2026 (chapô, niveaux 🟢 ; faits, niveaux 🟡 et 🔴, encarts et sources inchangés hors corrections ci-dessous).
+
+## 1. Faits à vérifier
+
+- [ ] **F1** · étape « Des milliards de pages », 🟡 et 🔴 : sources de GPT-3 surpondérées (Wikipédia) ou sous-pondérées (web filtré) ; 300 milliards de tokens d'entraînement ; Wikipédia 3 milliards vue 3,4 fois, web filtré 410 milliards vu 0,44 fois ; Common Crawl 45 To compressés avant filtrage, 570 Go après. Source : Brown et al. 2020, § 2.2 et tableau 2.2 (dossier thème 4) ; données `MELANGE_GPT3`. → Vérifié : chiffres et données identiques au tableau ; rien à changer.
+- [ ] **F2** · étape « Des milliards de pages », histoire : Common Crawl, association à but non lucratif créée en 2007, plus de 300 milliards de pages, 3 à 5 milliards par mois, plus de 10 000 articles. Source : commoncrawl.org. → Vérifié le 29/11/2026 (page relue : mêmes chiffres) : rien à changer.
+- [ ] **F3** · étape « Des milliards de pages », mythe : 3 % = part des exemples, Wikipédia pèse moins de 1 % du volume. Source : tableau 2.2 (3 sur 499 milliards = 0,6 %). → Vérifié : rien à changer.
+- [ ] **F4** · étape « Un mot pour un livre », 🟡 et 🔴 : mot de contrôle + mot que deux OCR n'ont pas su lire ; règle 1 voix / 0,5 voix, seuil 2,5 ; deux personnes qui confirment un logiciel, ou trois contre les deux logiciels ; abandon après six rejets ; 1 chance sur 100 000 de deviner au hasard. Source : von Ahn et al. 2008 (dossier) ; code `dechiffrer`. → Vérifié : rien à changer (2 + 0,5 = 2,5 ; 3 ≥ 2,5).
+- [ ] **F5** · étape « Un mot pour un livre », histoire : 2008, *Science*, Carnegie-Mellon ; plus de 100 millions de CAPTCHA par jour ; plus de 40 000 sites ; plus de 440 millions de mots ; *New York Times* et Internet Archive ; précision de plus de 99 %. Source : von Ahn et al. 2008. → Vérifié (dossier) : rien à changer.
+- [ ] **F6** · étape « Un mot pour un livre », mythe : CAPTCHA issu de travaux antérieurs, notamment avec Manuel Blum, co-auteur. Source : dossier (point d'attention). → Vérifié : rien à changer. Rachat par Google (2009) : non vérifié, non publié.
+- [ ] **F7** · étape « Étiqueter le monde », 🔴 : moyennes OIT citées par Casilli et al. : 3,3 $/h pour le travail de données, 7,6 $/h pour l'ensemble des indépendant·es en ligne. Source : Casilli et al. 2025 (arXiv 2410.14230). → Vérifié (dossier) : rien à changer.
+- [ ] **F8** · étape « Étiqueter », tableau, Kenya : Sama, Nairobi, textes violents pour OpenAI, 1,32 à 2 $ nets de l'heure ; OpenAI payait 12,50 $ ; Sama conteste (1,46 à 3,74 $) ; pas d'objectifs de productivité selon OpenAI ; fin du contrat en février 2022. Source : TIME, 18 janvier 2023 (lu via outil de résumé). → Vérifié (dossier) : les deux versions sont présentées ; aucun·e travailleur·se nommé·e ; rien à changer.
+- [ ] **F9** · étape « Étiqueter », tableau, Venezuela : environ 200 000 inscrit·es sur deux plateformes en 2018 (estimation d'un chercheur) ; Scale AI : un peu plus de 90 centimes de l'heure ; réponses d'Appen et Scale AI. Source : MIT Technology Review, 20 avril 2022. → Vérifié (dossier) : rien à changer.
+- [ ] **F10** · étape « Étiqueter », tableau, Madagascar : 147 entretiens, 296 questionnaires, petites entreprises pour des start-up françaises, continuité avec les centres d'appels. Source : Casilli et al. 2025 ; Le Ludec et al. 2023 (métadonnées). → Vérifié : rien à changer.
+- [ ] **F11** · étape « Étiqueter », histoire : ImageNet 2009, 3,2 millions d'images, aujourd'hui plus de 14 millions, près de 22 000 catégories ; Mechanical Turk (citation traduite) ; Gray et Suri, *Ghost Work* (2019), cinq ans d'enquête aux États-Unis et en Inde. Source : Deng et al. 2009 ; image-net.org (14 197 122 images, 21 841 synsets) ; Publishers Weekly (métadonnées). → Vérifié : rien à changer.
+- [ ] **F12** · étape « Préférer une réponse », 🔴 : RLHF ; modèle de récompense ; P(A ≻ B) = 1 / (1 + e^(score(B) − score(A))) (Bradley-Terry) ; « L'IA est ensuite entraînée par apprentissage automatique à produire des réponses à haut score ». Source : Ouyang et al. 2022 ; code `bradleyTerry` (montée de gradient sur la log-vraisemblance, gradient 1 − p exact). → Corrigé le 29/11/2026 : « par apprentissage automatique » ne disait rien de la méthode : « L'IA est ensuite réglée par apprentissage par renforcement (une forme d'apprentissage automatique) pour produire des réponses à haut score » (c'est le « RL » de RLHF, Ouyang et al.).
+- [ ] **F13** · étape « Préférer », histoire : 2017, OpenAI et DeepMind, préférences entre deux extraits, retour humain sur moins de 1 % des essais ; travaux antérieurs. Source : Christiano et al. 2017 (résumé). → Vérifié : rien à changer (pas d'« invention » unique).
+- [ ] **F14** · étape « Préférer », histoire : 2022, InstructGPT, environ 40 sous-traitant·es (Upwork, Scale AI) ; modèle de 1,3 milliard préféré à GPT-3 « cent fois plus gros » ; 19 réponses à l'enquête : Philippines et Bangladesh 22 %, États-Unis 17 % ; citation sur l'alignement. Source : Ouyang et al. 2022 (dossier). → Corrigé le 29/11/2026 : 175 / 1,3 ≈ 135 : « plus de cent fois plus gros (175 milliards) ».
+- [ ] **F15** · étape « Préférer », mythe : alignée sur quelques dizaines d'annotateur·rices, d'accord environ trois fois sur quatre. Source : Ouyang et al. (« about 73% »). → Vérifié : rien à changer.
+- [ ] **F16** · étape « L'IA médiatrice ? », 🟡 et histoire : 2024, Google DeepMind, *Science*, « machine de Habermas » ; 5 734 personnes au Royaume-Uni ; synthèses préférées, plus informatives, claires, moins biaisées ; voix minoritaires ; assemblée citoyenne virtuelle ; limites selon M. H. Tessler ; groupes de 5 ou 6, modèle non public, étude menée par l'entreprise. Source : PubMed 39418380 (résumé) ; MIT Technology Review, 17 octobre 2024. → Vérifié (dossier) : rien à changer.
+- [ ] **F17** · bilan : tableau « Qui fait l'IA ? » ; « ce sont quelques dizaines de personnes pour des millions d'utilisateur·rices » ; « C'est le dernier module de la section ». Source : Ouyang et al. 2022 pour la quarantaine ; index de la section (quatre modules). → Corrigé le 29/11/2026 : la « quarantaine » n'est sourcée que pour InstructGPT (2022), pas pour les IA actuelles : « pour InstructGPT (2022), une quarantaine de personnes pour des millions d'utilisateur·rices ». « Dernier module » vérifié dans `src/pages/intelligence-collective/index.astro`.
+- [ ] **F18** · glossaire : `token`, `annotation`, `apprentissage-automatique`. → Vérifié : définitions justes ; rien à changer.
+- [ ] **F19** · `<Sources>` : 13 sources, types conformes au dossier. → Vérifié : rien à changer.
+
+## 2. Points de vigilance
+
+- [ ] **V1** · animation `Recompense` : la légende « Une réponse juste et aimable arrive en tête » s'affichait chaque fois qu'une réponse juste et peu détaillée gagnait, y compris la réponse courte et sèche (amabilité 0,2). Rejoué (graine 4, 400 comparaisons, vérification cochée) : à 0 % d'amateur·rices de détail, c'est la réponse courte qui gagne. → Corrigé le 29/11/2026 : nouvelle légende pour ce cas (« La réponse courte et juste arrive en tête : la plupart des annotateur·rices préfèrent ici la concision… ») ; « juste et aimable » réservé à une réponse d'amabilité > 0,7.
+- [ ] **V2** · animation `Recaptcha`, bouton « 1 000 mots » : la simulation donne 64,8 % de mots à deux personnes et 29,4 % à trois, contre 67,87 % et 17,86 % dans l'article ; la légende cite bien les chiffres de l'article à côté. Les écarts viennent des taux inventés (personne juste 92 fois sur 100, premier logiciel 80 fois sur 100, second toujours faux). Acceptable, mais le lecteur peut croire à une erreur. → À trancher : laisser (simulation annoncée comme inventée) ou régler les taux pour s'approcher de l'article.
+- [ ] **V3** · étape « Étiqueter », tableau : le chiffre TIME et la réponse de Sama ont été lus « via outil de résumé » (dossier) ; TIME n'est cité qu'une fois. → À trancher : relire l'article TIME en entier (citations exactes) avant validation.
+- [ ] **V4** · `docs/SOURCES.md`, « Liens morts » : aucun lien d'archive (TIME, MIT Technology Review, Publishers Weekly). → À trancher : non traité dans cette passe.
+
+## 3. Simplifications à valider
+
+- [ ] **S1** · étape « Des milliards de pages », 🟡 : « chaque exemple… écrit par quelqu'un, qui ne savait pas qu'il servirait à entraîner une IA ». Généralisation plausible pour un corpus de 2016-2019 ; non sourcée. → Vérifié : acceptable ; rien à changer.
+- [ ] **S2** · étape « Préférer », 🟡 : « un second modèle apprend à donner un score… puis l'IA est entraînée à produire des réponses à haut score » ; omet l'étape d'affinage supervisé sur démonstrations (InstructGPT) et la pénalité qui retient le modèle près de l'original. Acceptable au 🟡. → Vérifié : rien à changer.
+- [ ] **S3** · animation `Recompense` : utilité = 3 × exactitude + ± 2,5 × détail + amabilité, préférences logistiques, 400 comparaisons ; chaque choix du lecteur vaut 20 comparaisons (annoncé). → Vérifié : rien à changer.
+- [ ] **S4** · animation `Melange` : 100 exemples tirés selon les poids ; un « exemple » réel est une séquence de 2 048 tokens, pas un document. Annoncé (« Les exemples tirés sont simulés »). → Vérifié : rien à changer.
+
+## 4. Animations
+
+- [ ] **A1** · `Melange` (étape 0) : barres volume / exemples pour les cinq sources ; 100 tirages (graine 1 : 61 / 21 / 5 / 8 / 5). Volumes calculés sur 499 milliards (Common Crawl 82,2 %, Wikipédia 0,6 %). Repli exact. → Vérifié : rien à changer.
+- [ ] **A2** · `Recaptcha` (étape 1) : mots inventés et fautes d'OCR plausibles ; « Mot suivant » détaille les voix ; « 1 000 mots » : 99,6 % justes, aucun abandon (graine 9). Légendes cohérentes avec la règle. Repli cohérent. → Vérifié : voir V2.
+- [ ] **A3** · `Recompense` (étape 3) : curseur de 0 à 100 %, case « vérifier ». Rejoué : avec vérification, courte (0 %), aimable (30 à 70 %), détaillée (100 %) en tête ; sans vérification, une réponse fausse toujours en tête (« ozone » de 0 à 30 %, « océans » flatteuse au-delà). Repli juste (« peut l'emporter »). → Corrigé le 29/11/2026 : voir V1.
+
+## 5. Décision
+
+- [ ] Toutes les cases ci-dessus sont cochées (corrigées ou validées telles quelles).
+- [ ] Ton, lisibilité, accessibilité : critères communs de `docs/relecture/README.md` vérifiés.
+- [ ] Module validé : ajouter `'ia-collective': '<date>'` dans `src/data/relecture.ts`.

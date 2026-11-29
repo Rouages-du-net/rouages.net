@@ -129,3 +129,12 @@ définitions raisonnables quand les groupes n'ont pas le même taux de base.
   simulation générique (problème des « étiquettes sélectives » : on ne connaît
   le résultat que pour les dossiers contrôlés), **pas** une description de
   l'algorithme de la CNAF.
+
+## Vérifications du 29 novembre 2026 (passe de relecture)
+
+Grille : [`docs/relecture/ia-decident.md`](../relecture/ia-decident.md). Sources ouvertes le 29 novembre 2026 :
+
+10. La Quadrature du Net, « CNAF's discriminatory scoring algorithm: 10 new organisations join the case before the Conseil d'État in France », 20 janvier 2026 (mis à jour le 21) — https://www.laquadrature.net/en/2026/01/20/cnafs-discriminatory-scoring-algorithm-10-new-organisations-join-the-case-before-the-conseil-detat-in-france/ — S (association, partie prenante), en, **lu** : dix nouvelles organisations, 25 au total ; fin de la phase écrite fin janvier 2026 ; audience publique attendue « next spring », sans date. Recherche web du 29 novembre 2026 : aucune audience ni décision du Conseil d'État trouvée → « état au 29 novembre 2026 ».
+11. Règlement (UE) 2024/1689, version française via Cellar — http://publications.europa.eu/resource/celex/32024R1689 — P, fr, **lu** (annexe III, point 5 : systèmes destinés « à évaluer l'éligibilité des personnes physiques aux prestations et services d'aide sociale essentiels… ainsi que pour octroyer, réduire, révoquer ou récupérer ces prestations » ; « à évaluer la solvabilité des personnes physiques ou pour établir leur note de crédit, à l'exception des systèmes d'IA utilisés à des fins de détection de fraudes financières »). La page ne citait que le recrutement : complété. Le classement de l'algorithme de la CNAF n'est pas tranché ici.
+12. Kleinberg, Mullainathan, Raghavan, arXiv 1609.05807 — notice relue : soumis le 19 septembre 2016 (la page disait « la même année » que Chouldechova 2017 : corrigé).
+- Calculs des animations refaits avec `src/lib/decider.ts` (scripts dans le scratchpad, non versionnés) : score de départ 494, contrefactuels 15 % / 15 % ; équité au seuil 0,5 : VPP 63 % / 68 %, faux positifs 9,9 % / 32,4 % ; contrôles : rapport des taux estimés 2,6 puis 2,45 (le repli disait 2,7 : corrigé en « environ deux fois et demie »).

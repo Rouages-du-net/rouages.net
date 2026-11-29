@@ -140,7 +140,7 @@ export const EVENEMENTS: Evenement[] = [
   },
   {
     annee: '1966', tri: 1966, titre: 'ELIZA, et son auteur inquiet',
-    texte: 'Joseph Weizenbaum crée ELIZA, un programme qui imite un psychothérapeute en reformulant les phrases. Choqué de voir des personnes s’y confier, il devient l’un des premiers critiques de l’IA.',
+    texte: 'Joseph Weizenbaum crée ELIZA, un programme qui imite un psychothérapeute en reformulant les phrases. Choqué de voir des personnes s’y confier, il devient un critique de l’IA, venu de l’intérieur.',
     region: 'amerique-nord', theme: 'societe', personnes: ['Joseph Weizenbaum'],
     source: { titre: 'MIT News, nécrologie de Joseph Weizenbaum (2008)', url: 'https://news.mit.edu/2008/obit-weizenbaum-0310' },
   },
@@ -154,7 +154,7 @@ export const EVENEMENTS: Evenement[] = [
     annee: '1967', tri: 1967, titre: 'Apprendre par descente de gradient',
     texte: 'À Tokyo, Shun’ichi Amari publie une théorie de classifieurs qui corrigent leurs poids pas à pas, en suivant la pente de l’erreur : le principe de la descente de gradient stochastique, au cœur de l’apprentissage des réseaux actuels.',
     region: 'asie', theme: 'apprentissage', personnes: ['Shun’ichi Amari'],
-    source: { titre: 'A. Griewank, « Who Invented the Reverse Mode of Differentiation? » (2012)', url: 'https://www.maths.tcd.ie/EMIS/journals/DMJDMV/vol-ismp/52_griewank-andreas-b.pdf' },
+    source: { titre: 'S. Amari, « A Theory of Adaptive Pattern Classifiers », IEEE Trans. Electronic Computers EC-16 (1967), notice', url: 'https://doi.org/10.1109/PGEC.1967.264666' },
   },
   {
     annee: '1968-1974', tri: 1968, titre: 'Mesurer ce qu’une machine peut apprendre',
@@ -266,7 +266,7 @@ export const EVENEMENTS: Evenement[] = [
   },
   {
     annee: '1997', tri: 1997, titre: 'Deep Blue bat Kasparov',
-    texte: 'Le 11 mai 1997, Deep Blue (IBM) gagne son match revanche contre Garry Kasparov, 3,5 à 2,5. Il n’apprenait pas : il examinait d’immenses arbres de coups avec 480 puces spécialisées conçues par Feng-hsiung Hsu.',
+    texte: 'Le 11 mai 1997, Deep Blue (IBM) gagne son match revanche contre Garry Kasparov, 3,5 à 2,5. Il n’apprenait pas en jouant : il examinait d’immenses arbres de coups avec 480 puces spécialisées conçues par Feng-hsiung Hsu, et ses connaissances d’échecs avaient été réglées par ses concepteur·ices.',
     region: 'amerique-nord', theme: 'machines', personnes: ['Feng-hsiung Hsu', 'Garry Kasparov'],
     source: { titre: 'IBM, « Deep Blue »', url: 'https://www.ibm.com/history/deep-blue' },
   },
@@ -338,7 +338,7 @@ export const EVENEMENTS: Evenement[] = [
   },
   {
     annee: '2022', tri: 2022, titre: 'Les voix māori protégées',
-    texte: 'En Aotearoa Nouvelle-Zélande, le média Te Hiku Media protège ses enregistrements en te reo Māori par une licence de « kaitiakitanga » (tutelle) : les données d’une communauté doivent lui profiter.',
+    texte: 'En Aotearoa Nouvelle-Zélande, le média Te Hiku Media présente sa licence de « kaitiakitanga » (tutelle), qui protège ses enregistrements en te reo Māori : les données d’une communauté doivent lui profiter.',
     region: 'oceanie', theme: 'societe',
     source: { titre: 'Te Hiku Media, « Data sovereignty and the Kaitiakitanga License »', url: 'https://tehiku.nz/te-hiku-tech/te-hiku-dev-korero/25141/data-sovereignty-and-the-kaitiakitanga-license' },
   },
@@ -346,17 +346,17 @@ export const EVENEMENTS: Evenement[] = [
     annee: '2022', tri: 2022.9, titre: 'ChatGPT',
     texte: 'Le 30 novembre 2022, OpenAI ouvre au public ChatGPT, un agent conversationnel fondé sur un grand modèle de langage. Son succès rapide déclenche une course entre grandes entreprises.',
     region: 'amerique-nord', theme: 'machines',
-    source: { titre: 'OpenAI, « ChatGPT: Optimizing Language Models for Dialogue » (copie Internet Archive)', url: 'https://web.archive.org/web/20221130180912/https://openai.com/blog/chatgpt/' },
+    source: { titre: 'OpenAI, « Introducing ChatGPT » (30 novembre 2022)', url: 'https://openai.com/index/chatgpt/' },
   },
   {
     annee: '2023', tri: 2023, titre: 'Les petites mains kényanes',
     texte: 'Une enquête de TIME révèle que des employé·es de Sama à Nairobi étiquetaient pour OpenAI des textes violents pour moins de 2 dollars de l’heure (Sama conteste ces chiffres). En mai 2023, plus de 150 modérateur·rices votent à Nairobi la création d’un syndicat.',
     region: 'afrique', theme: 'societe',
-    source: { titre: 'B. Perrigo, TIME, 18 janvier 2023', url: 'https://time.com/6247678/openai-chatgpt-kenya-workers/' },
+    source: { titre: 'B. Perrigo, TIME, 18 janvier 2023 (pour le vote du syndicat : TIME, 1er mai 2023, dans les sources de la page)', url: 'https://time.com/6247678/openai-chatgpt-kenya-workers/' },
   },
   {
     annee: '2024', tri: 2024, titre: 'Le règlement européen sur l’IA',
-    texte: 'Le règlement (UE) 2024/1689 entre en vigueur le 1er août 2024 : il interdit certains usages et encadre les systèmes selon leur niveau de risque. État au 5 novembre 2026 : un règlement de juillet 2026 a repoussé une partie des obligations à 2027 et 2028.',
+    texte: 'Le règlement (UE) 2024/1689 entre en vigueur le 1er août 2024 : il interdit certains usages et encadre les systèmes selon leur niveau de risque. État au 29 novembre 2026 : un règlement de juillet 2026 a repoussé une partie des obligations à 2027 et 2028.',
     region: 'europe', theme: 'societe',
     source: { titre: 'Règlement (UE) 2026/1744 (« Omnibus IA »), EUR-Lex', url: 'https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=OJ:L_202601744' },
   },

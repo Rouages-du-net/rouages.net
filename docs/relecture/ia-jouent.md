@@ -1,0 +1,59 @@
+# Relecture : Les IA qui jouent (`/modules/ia-jouent/`)
+
+- Page : `src/pages/modules/ia-jouent.astro`
+- Animations : `src/components/animations/jeux/Arbre.astro`, `Menace.astro`, `MonteCarlo.astro` (calculs : `src/lib/morpion.ts` ; hasard reproductible : `hasard` de `src/lib/minilm.ts` ; pas de test unitaire)
+- Dossier de sources : `docs/sources/ia-jouer.md` (et `docs/sources/ia-intro.md`, § 3, 6, 8 et portraits)
+- Date de vérification affichée : 25 octobre 2026 (`<MiseAJour date="2026-10-25" />`, identique à `verifie` de `<Sources>`) ; évolutif : non → Corrigé le 29/11/2026 : `<MiseAJour date="2026-11-29" />` et `verifie="2026-11-29"` ; évolutif : non (histoire close, pas de loi ni de chiffre qui bouge).
+- Préparée le 29 novembre 2026 (avec un assistant d'IA) ; voir `docs/relecture/README.md`
+- Ton : repris le 29 novembre 2026 (chapô, niveaux 🟢 et 🟡 ; 🔴, encarts et sources inchangés sur le fond).
+
+## 1. Faits à vérifier
+
+- [ ] **F1** · étape « L'arbre des coups », 🟡 : minimax (l'adversaire joue la pire réponse) ; l'élagage alpha-bêta abandonne les branches inutiles sans changer le coup. Source : définition (glossaire `minimax`) ; code `minimax`/`chercher`. → Vérifié : définition du glossaire cohérente ; le code donne le même coup (coin, valeur nulle) avec et sans élagage : rien à changer.
+- [ ] **F2** · étape « L'arbre des coups », 🔴 : 549 946 positions avec minimax depuis la grille vide, 18 297 avec alpha-bêta « dans l'ordre où l'animation essaie les coups ». Source : calcul de `chercher` (`src/lib/morpion.ts`). → Vérifié (rejoué avec vite-node le 29/11/2026 : 549 946 et 18 297) ; 549 946 est aussi le nombre classique de nœuds de l'arbre complet du morpion. Rien à changer.
+- [ ] **F3** · étape « L'arbre des coups », 🔴 : Shannon (1950) : environ 30 coups par position, 40 coups par partie, 10<sup>120</sup> parties, plus de 10<sup>90</sup> ans à une par microseconde ; recherche limitée puis évaluation (matériel, mobilité, sécurité du roi). Source : Shannon 1950 (dossier). → Vérifié : rien à changer.
+- [ ] **F4** · étape « L'arbre des coups », histoire : Torres Quevedo, 1914, finale roi et tour contre roi ; « plus honnête » que le Turc de Maelzel, manœuvré « selon la plupart des auteurs » par un maître caché. Source : Shannon 1950. → Vérifié : « présente » en 1914 respecte la réserve du dossier (1912-1914) ; rien à changer.
+- [ ] **F5** · étape « L'arbre des coups », histoire : 11 mai 1997, New York, Deep Blue bat Kasparov 3,5 à 2,5 ; 200 millions de positions par seconde ; 480 puces de l'équipe de Feng-hsiung Hsu ; évaluation réglée à la main, pas d'apprentissage. Source : IBM ; Hsu 1999 ; CHM (dossier `ia-intro.md` § 6, absent de `<Sources>`). → Corrigé le 29/11/2026 : notice du CHM (date du 11 mai 1997) ajoutée à `<Sources>`. → À trancher : « évaluation réglée à la main » suit le dossier ; l'article de Campbell, Hoane et Hsu (2002, non ouvert) décrit aussi un réglage partiellement automatique de certains poids : à vérifier avant validation.
+- [ ] **F6** · étape « L'arbre des coups », mythe : le Turc était un spectacle avec un joueur caché ; la machine de Torres Quevedo jouait seule une seule finale. Source : Shannon 1950. → Vérifié : rien à changer.
+- [ ] **F7** · étape « Apprendre en jouant », 🟢/🟡 : MENACE, boîtes et perles ; perles ajoutées ou retirées ; apprentissage par renforcement. Source : Sutton et Barto ; Chalkdust. → Vérifié : rien à changer (ton repris).
+- [ ] **F8** · étape « Apprendre en jouant », 🔴 : positions symétriques confondues, environ 300 boîtes ; attribution du mérite ; TD-Gammon apprend à prédire la valeur de la position suivante (différence temporelle). Source : Chalkdust (304 boîtes) ; Tesauro 1995 ; Sutton et Barto. → Vérifié : 304 boîtes (Chalkdust) ; l'animation en utilise 299 après 1 000 parties contre le hasard ; rien à changer.
+- [ ] **F9** · étape « Apprendre en jouant », histoire : Michie, 1961, MENACE construit avec de vraies boîtes ; décryptage pendant la guerre ; Samuel 1959 ; Strachey 1951. Source : Sutton et Barto ; Chalkdust (Tunny) ; Samuel 1959 ; Nilsson 2010. → Vérifié (dossier `ia-intro.md` § 3 et 8) : rien à changer.
+- [ ] **F10** · étape « Apprendre en jouant », histoire : TD-Gammon (1992), contre lui-même ; fin 1991, perte de 13 points en 51 parties « contre des champions du monde comme Bill Robertie et Paul Magriel » ; surpasse Neurogammon. Source : Tesauro 1995. → Corrigé le 29/11/2026 : voir V1.
+- [ ] **F11** · étape « Apprendre en jouant », mythe : MENACE n'avait pas d'ordinateur. Source : Chalkdust ; Sutton et Barto. → Vérifié : rien à changer.
+- [ ] **F12** · étape « Le go et le hasard », 🟡 : Monte-Carlo ; AlphaGo et ses deux réseaux (proposer les coups, estimer le gagnant). Source : DeepMind, page AlphaGo ; *Nature* 2016 (dossier `ia-intro.md`, absent de `<Sources>`). → Corrigé le 29/11/2026 : article de *Nature* 529 (2016) ajouté à `<Sources>`.
+- [ ] **F13** · étape « Le go et le hasard », 🔴 : recherche arborescente Monte-Carlo (exploitation et curiosité) ; AlphaZero (2017), seules règles, niveau surhumain en moins de 24 h aux échecs, shogi et go, « selon DeepMind », « grâce à une puissance de calcul considérable ». Source : Silver et al. 2017 (résumé). → Vérifié : « selon DeepMind » et la réserve sur le calcul suivent le dossier ; rien à changer.
+- [ ] **F14** · étape « Le go et le hasard », histoire : octobre 2015, 5-0 contre Fan Hui, professionnel d'origine chinoise, triple champion d'Europe ; mars 2016, Séoul, 4-1 contre Lee Sedol ; coups 37 et 78 ; Aja Huang pose les pierres. Source : DeepMind ; British Go Association ; *The Korea Herald* (dossier `ia-intro.md`, absent de `<Sources>`). → Corrigé le 29/11/2026 : *The Korea Herald* ajouté à `<Sources>` pour Aja Huang ; le reste vérifié.
+- [ ] **F15** · étape « Le go et le hasard », histoire : mai 2017, Wuzhen, Ke Jie numéro un mondial, ouvre avec un coup qu'affectionne AlphaGo ; parties en paire ; dernière compétition ; jeu vieux de 3 000 ans « selon son billet ». Source : Hassabis et Silver 2017. → Vérifié (billet relu : « 3:3 point… a favoured position of our program AlphaGo », « 3,000 year-old game », « final match event ») : rien à changer.
+- [ ] **F16** · étape « Le go et le hasard », mythe : AlphaGo 2016 a d'abord imité des parties humaines ; AlphaZero part des seules règles. Source : DeepMind ; Silver et al. 2017. → Vérifié : rien à changer.
+- [ ] **F17** · étape « Cartes cachées », 🟡/🔴 : stratégie mixte, bluff calculé ; stratégie inexploitable par jeu contre soi-même ; Pluribus ne cherche que quelques coups à l'avance, « l'une des raisons pour lesquelles il demande si peu de calcul ». Source : Meta AI 2019. → Corrigé le 29/11/2026 : voir V2.
+- [ ] **F18** · étape « Cartes cachées », histoire : Libratus (2017, tête à tête) ; Pluribus (2019, CMU et Facebook), six joueur·ses, deux vainqueurs du tournoi principal des WSOP, contre lui-même, moins de 150 $. Source : Meta AI 2019. → Corrigé le 29/11/2026 : blog relu ; les deux vainqueurs nommés (Chris Ferguson, 2000 ; Greg Merson, 2012, faits professionnels publics) ; 150 $ attribué « selon ses auteurs ».
+- [ ] **F19** · étape « Cartes cachées », histoire : 2013, DeepMind, sept jeux Atari à partir des pixels. Source : Mnih et al. 2013 (résumé). → Vérifié : rien à changer.
+- [ ] **F20** · étape « Cartes cachées », mythe : le bluff d'une IA est une stratégie mixte, sans intention de tromper. Source : aucune dans le dossier (interprétation). → À trancher : affirmation d'interprétation, sans source ; formulée prudemment, laissée telle quelle.
+- [ ] **F21** · étape « Pas invincibles », 🟡/🔴 : angles morts ; IA entraînée à battre une IA précise ; renvoi au module « Les IA qu'on trompe exprès ». Source : Wang, Gleave et al. 2023. → Vérifié : rien à changer (ton repris).
+- [ ] **F22** · étape « Pas invincibles », histoire : 2022-2023, plus de 97 % des parties contre KataGo surhumain ; des expert·es humain·es reproduisent le piège ; résiste à un entraînement défensif. Source : arXiv 2211.00241. → Vérifié (résumé de la v4 relu : « >97% », « human experts can implement it without algorithmic assistance », « persists even in KataGo agents adversarially trained ») : rien à changer.
+- [ ] **F23** · bilan : tableau chercher / apprendre (1914 à 2019). Source : reprend les étapes ; TD-Gammon « très peu » de recherche (Tesauro : 2 coups). → Vérifié : cohérent ; rien à changer.
+
+## 2. Points de vigilance
+
+- [ ] **V1** · TD-Gammon : « contre des champions du monde comme Bill Robertie et Paul Magriel » ; Tesauro écrit « former World Champions », et le troisième joueur, Malcolm Davis, n'est pas champion. → Corrigé le 29/11/2026 : « contre d'anciens champions du monde, Bill Robertie et Paul Magriel, et contre Malcolm Davis ».
+- [ ] **V2** · Pluribus : le blog dit qu'il cherche « just a few moves ahead » et tourne « on two CPUs », mais ne présente pas la recherche courte comme la raison du faible calcul. → Corrigé le 29/11/2026 : « …pas jusqu'à la fin de la main, et il tourne sur deux processeurs, avec moins de 128 Go de mémoire » (lien de cause retiré).
+- [ ] **V3** · Trois faits du dossier `ia-intro.md` n'avaient pas leur source dans `<Sources>` (date du 11 mai 1997, rôle d'Aja Huang, les deux réseaux d'AlphaGo). → Corrigé le 29/11/2026 : CHM, *Nature* 529 et *The Korea Herald* ajoutés.
+- [ ] **V4** · Date de vérification d'octobre 2026. → Corrigé le 29/11/2026 : `MiseAJour` et `verifie` au 29 novembre 2026.
+
+## 3. Simplifications à valider
+
+- [ ] **S1** · Le morpion sert de modèle réduit aux échecs et au go (même arbre, en miniature). → Vérifié : le 🔴 donne les ordres de grandeur réels (Shannon) ; rien à changer.
+- [ ] **S2** · Monte-Carlo est montré sur le morpion, sans arbre ni réseaux (une seule couche de coups, parties uniformément au hasard). → Vérifié : le 🔴 décrit la vraie recherche arborescente Monte-Carlo et le repli rappelle les réseaux d'AlphaGo ; rien à changer.
+- [ ] **S3** · MENACE simulé : règles de perles de Chalkdust (source secondaire, MENACE de 1963 non ouvert), adversaire « parfait » = minimax qui prend le premier meilleur coup (toujours le même jeu). → Vérifié : dit dans la note de l'animation et le dossier ; l'adversaire déterministe explique les 30 boîtes seulement utilisées contre lui ; rien à changer.
+
+## 4. Animations
+
+- [ ] **A1** · `Arbre` (étape 0) : partie contre minimax, case à cocher « élagage », nombre de positions et prévision (victoire/nul/défaite) à chaque coup. Calculs vérifiés (549 946 / 18 297 au premier coup). Repli : chiffres identiques et « une partie parfaite finit toujours par un match nul », exact. Grille au clavier (boutons avec `aria-label`). → Vérifié : rien à changer.
+- [ ] **A2** · `Menace` (étape 1) : séries de 20 parties (ou 200), histogramme, boîtes utilisées, perles de la première boîte. Rejoué (graine 7) : contre l'adversaire parfait, 13 puis 7 défaites sur 20, puis 1, puis 0 ; contre le hasard, environ 75 à 80 % de victoires après quelques centaines de parties. Repli (« perd beaucoup au début, puis… match nul presque à chaque fois ») exact. → Vérifié : rien à changer.
+- [ ] **A3** · `MonteCarlo` (étape 2) : trois positions, 1 à 1 000 parties au hasard par coup, comparaison au verdict exact. Rejoué sur 200 graines : chaque position a un seul coup gagnant ; à 30 parties par coup, 191 à 200 bons choix sur 200 ; à 100 et plus, toujours. Le repli disait « à partir de quelques dizaines… le seul coup gagnant » (sans exception). → Corrigé le 29/11/2026 : « presque toujours… ; à partir de cent, il l'est à chaque fois ».
+
+## 5. Décision
+
+- [ ] Toutes les cases ci-dessus sont cochées (corrigées ou validées telles quelles).
+- [ ] Ton, lisibilité, accessibilité : critères communs de `docs/relecture/README.md` vérifiés.
+- [ ] Module validé : ajouter `'ia-jouent': '<date>'` dans `src/data/relecture.ts`.

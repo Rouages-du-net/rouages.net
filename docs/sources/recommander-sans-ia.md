@@ -102,6 +102,11 @@ Dewey domine pourtant.
 - [5] parle du « First Travelling Library of India » : affirmation de « premier » à ne pas reprendre.
 - « Première classification à facettes » : affirmation répandue mais non soutenue par [6] → éviter.
 - Ranganathan = prénom/initiales S. R. ; pas de données familiales.
+- Passe du 29 novembre 2026 (module « Avant les algorithmes ») : Melavasal est
+  dans l'actuel Tamil Nadu ; en 1931, la région faisait partie de la
+  présidence de Madras (l'État du Tamil Nadu porte ce nom depuis 1969) : la
+  page écrit « un village de l'actuel Tamil Nadu ». Date du changement de nom
+  non vérifiée sur source primaire dans cette passe.
 
 ### 1.3 Guides : le Guide Michelin (1900, étoile 1926, 2-3 étoiles 1931/1933) et les *banzuke* du Japon d'Edo
 
@@ -518,6 +523,29 @@ comment ils collectent et modèrent les avis.
 - FTC : la règle a été adoptée sous la présidente Lina Khan ; les lettres de 2025 sous une autre
   direction : l'appliquer reste une priorité affichée (« committed to ensuring companies comply »).
   Montant 53 088 $ = plafond 2025, ajusté chaque année à l'inflation.
+- Passe du 29 novembre 2026 (module « Classer par les notes ») :
+  - Peines en France : la loi n° 2024-420 du 10 mai 2024 (dérives sectaires) a
+    ajouté à l'article L. 132-2 du Code de la consommation une circonstance
+    aggravante quand la pratique commerciale trompeuse passe par un service de
+    communication au public en ligne : jusqu'à 5 ans de prison, 750 000 € pour
+    les personnes physiques, 3,75 M€ pour les personnes morales, depuis le
+    12 mai 2024. Source lue : CMS Francis Lefebvre, « Les nouvelles sanctions
+    pour les pratiques commerciales trompeuses commises en ligne », 28 mai 2024,
+    https://cms.law/en/fra/news-information/les-nouvelles-sanctions-pour-les-pratiques-commerciales-trompeuses-commises-en-ligne
+    — S, fr, **lu**. Légifrance et la fiche DGCCRF renvoient 403 ; Vie publique
+    (résumé de moteur de recherche seulement) écrirait « 75 000 euros » :
+    coquille probable, **non vérifiée**. Le texte consolidé est à lire sur
+    Légifrance avant validation.
+  - Premium Home Service (FTC, DOJ et Illinois, plainte du 11 mai 2026,
+    tribunal fédéral du district nord de l'Illinois) : aucun accord ni jugement
+    trouvé au 29 novembre 2026 (recherche web ; billets Covington de mai-juin
+    2026).
+  - Calculs des animations rejoués (`src/lib/notes.ts`, sans test unitaire) :
+    Wilson 2/2 → 0,342 ; 100/101 → 0,946 (le repli disait « au moins 95 % »,
+    corrigé en « 94 % ») ; avec 30 faux avis 5 étoiles, la montre monte dans les
+    quatre tris (7ᵉ → 5ᵉ, 5ᵉ → 4ᵉ, 7ᵉ → 5ᵉ, 7ᵉ → 4ᵉ) ; avis en J (graine 3,
+    5 000 opinions) : moyenne 3,27 pour tous, 4,32 pour les avis publiés avec
+    les deux biais.
 - État au 16 octobre 2026 : aucune action judiciaire de la FTC sur cette règle trouvée (recherche
   rapide) → écrire « à notre connaissance ».
 
@@ -899,3 +927,20 @@ la page.
     fondation de l'ISI (1960 ?).
 19. Kleinberg : « hubs et autorités dès 1996 » (Cornell Chronicle, vu en résumé).
 20. He, Hollenbeck, Proserpio : chiffres internes de l'article publié (seul le communiqué a été lu).
+
+## Relecture du module PageRank (29 novembre 2026, grille `docs/relecture/pagerank.md`)
+
+- **Calculs de l'animation** recalculés avec `src/lib/pagerank.ts` (copie
+  exécutée sous Node) : PageRank du petit web, d = 0,85, 36 itérations — wiki
+  0,244 ; forum 0,177 ; journal et mairie 0,158 ; club 0,095 ; blog 0,086 ;
+  boutique 0,083. Le repli de `Reseau` est juste (la mairie, deux liens, passe
+  devant les trois autres pages à deux liens). Ferme de liens : dès 5 pages, la
+  boutique (0,125) passe devant la mairie et le journal (0,124) ; avec 40 pages,
+  elle est 2ᵉ ; en ne repartant que du wiki et de la mairie, les pages de la
+  ferme tombent à 0 et la boutique à 0,002-0,006. Le repli de `Ferme` disait
+  « avec quelques dizaines de pages » : corrigé en « dès cinq pages ».
+- **États-Unis, recherche** (D.C. Cir. n° 26-5023) : aucune décision d'appel
+  trouvée au 29/11/2026 (presse spécialisée : échange de mémoires terminé fin
+  octobre 2026). État de la page inchangé, daté du 29 novembre.
+- `<Sources>` citait deux fois le communiqué IP/26/1670 de la Commission :
+  fusionné en une entrée.

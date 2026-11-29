@@ -21,7 +21,8 @@ const mini = [
       La ligne Python <code>total = 2 + 3</code> devient, pour un vrai processeur RISC-V, trois
       instructions en langage d'assemblage (<code>addi t0, zero, 2</code> ; <code>addi t1, zero, 3</code> ;
       <code>add t2, t0, t1</code>), chacune codée sur 32 bits. Pour le mini-processeur de l'étape 6,
-      ce sont « CHARGE 14 », « AJOUTE 15 », « RANGE 13 », chacune sur 8 bits.
+      ce sont « CHARGE 14 », « AJOUTE 15 », « RANGE 13 », chacune sur 8 bits. (Python est le plus
+      souvent interprété : c'est ce que ferait un compilateur, par exemple pour la même ligne en C.)
     </p>
   </div>
 
@@ -48,6 +49,7 @@ const mini = [
         <pre data-cible="riscv" hidden><code>{riscv.map((l) => l.bits).join('\n')}</code></pre>
       </li>
     </ol>
+    <p class="anim-note">En pratique, Python est le plus souvent interprété, pas compilé en code machine : on montre ici ce que ferait un compilateur, par exemple pour la même ligne écrite en C.</p>
 
     <p class="anim-legende" aria-live="polite"></p>
     <div class="anim-commandes">

@@ -29,12 +29,12 @@ const etapes = [
 >
   <p class="tag" data-pagefind-ignore>Comment ça marche · <a href="/recommandation/">Recommander</a><EnConstruction /></p>
   <h1>Classer par les notes</h1>
-  <MiseAJour date="2026-11-25" evolutif="règles sur les faux avis, formules des plateformes" />
+  <MiseAJour date="2026-11-29" evolutif="règles sur les faux avis, formules des plateformes" />
   <p class="chapo seulement-debut">
-    Étoiles, pouces, votes : partout, des avis servent à classer. Mais comment passer de
-    milliers de notes à une liste ordonnée ? Trie des produits de plusieurs façons, regarde
-    l'incertitude fondre avec le nombre d'avis, fais vieillir un fil d'actualité, et découvre
-    pourquoi les avis en ligne sont si souvent excellents.
+    Étoiles, pouces, votes : partout, des avis servent à classer. Mais comment passe-t-on de
+    milliers de notes à une liste bien rangée ? Tu vas trier des produits de plusieurs façons,
+    voir l'incertitude fondre à mesure que les avis s'accumulent, faire vieillir un fil
+    d'actualité… et comprendre pourquoi les avis en ligne sont si souvent excellents.
   </p>
 
   <div class="reglages" data-pagefind-ignore>
@@ -49,13 +49,15 @@ const etapes = [
   <Etape numero={0} titre="La moyenne trompe" ancre="moyenne">
     <Palmares slot="animation" />
     <p slot="decouverte">
-      Classe ces produits par moyenne : la lampe, notée par deux personnes seulement, passe
-      devant tout le monde. Essaie les autres façons de classer, puis ajoute des avis.
+      Classe ces produits par moyenne. Surprise : la lampe, notée par deux personnes
+      seulement, passe devant tout le monde. Essaie les autres façons de classer, puis ajoute
+      des avis.
     </p>
     <p slot="curieux">
-      Le problème n'est pas la moyenne, c'est la confiance qu'on lui accorde. Avec deux avis,
-      un hasard suffit à donner 5/5. Les deux méthodes « prudentes » demandent des preuves :
-      plus un produit a d'avis, plus on croit sa note. Aucune ne sait reconnaître un faux avis.
+      Le coupable n'est pas la moyenne, mais la confiance qu'on lui accorde. Avec deux avis, un
+      coup de chance suffit à donner 5/5. Les deux méthodes « prudentes » réclament des preuves :
+      plus un produit a d'avis, plus on croit sa note. Mais aucune ne sait reconnaître un faux
+      avis.
     </p>
     <p slot="ingenieur">
       Moyenne bayésienne : (somme des notes + m × C) / (nombre d'avis + m), avec C la moyenne
@@ -90,15 +92,16 @@ const etapes = [
   <Etape numero={1} titre="Combien d'avis pour être sûr ?" ancre="prudence">
     <Intervalle slot="animation" />
     <p slot="decouverte">
-      Règle les avis positifs et négatifs. La barre montre la part de satisfaits qu'on
-      observe, et la zone colorée tout ce qui reste plausible. Moins il y a d'avis, plus la
-      zone est large.
+      Règle le nombre d'avis positifs et négatifs. Le repère montre la part de satisfaits
+      qu'on observe ; la zone colorée, tout ce qui reste plausible. Moins il y a d'avis, plus
+      cette zone s'étale.
     </p>
     <p slot="curieux">
-      C'est l'idée d'un sondage : interroger 2 personnes ne dit presque rien, en interroger
-      1 000 donne une fourchette serrée, un <Terme id="intervalle-de-confiance">intervalle de
-      confiance</Terme>. Classer par le bord gauche de la fourchette, c'est
-      se demander : « au pire, raisonnablement, quelle part de gens est satisfaite ? »
+      Tu connais le principe du sondage : interroger 2 personnes ne dit presque rien, en
+      interroger 1 000 donne une fourchette serrée. Cette fourchette s'appelle un
+      <Terme id="intervalle-de-confiance">intervalle de confiance</Terme>. Classer par son bord
+      gauche, c'est se demander : « au pire, raisonnablement, quelle part de gens est
+      satisfaite ? »
     </p>
     <p slot="ingenieur">
       Pour p positifs sur n, avec p̂ = p/n et z = 1,96 (95 %) :
@@ -125,13 +128,14 @@ const etapes = [
   <Etape numero={2} titre="Ce qui est frais" ancre="tendance">
     <Tendance slot="animation" />
     <p slot="decouverte">
-      Sur un fil d'actualité, il faut aussi tenir compte du temps. Avance l'heure et compare
-      le classement par total de votes avec les tris « tendance ».
+      Sur un fil d'actualité, le temps compte aussi. Une photo postée hier doit-elle écraser
+      une nouvelle de l'heure ? Avance l'heure, et compare le classement par total de votes
+      avec les tris « tendance ».
     </p>
     <p slot="curieux">
-      Classer par total de votes favorise ce qui est ancien : le temps de récolter des votes.
-      Les tris « tendance » font vieillir les publications, pour laisser de la place aux
-      nouvelles. Le réglage (à quelle vitesse une publication vieillit) change toute la page.
+      Classer par total de votes avantage ce qui est ancien : ça a eu le temps de récolter des
+      votes. Les tris « tendance » font vieillir les publications, pour laisser de la place aux
+      nouvelles. Et un seul réglage, la vitesse de ce vieillissement, change toute la page.
     </p>
     <p slot="ingenieur">
       Reddit (code publié) : log<sub>10</sub>(votes) + secondes depuis une date fixe / 45 000.
@@ -159,12 +163,12 @@ const etapes = [
   <Etape numero={3} titre="Les avis en J" ancre="j">
     <AvisJ slot="animation" />
     <p slot="decouverte">
-      Pourquoi tant de produits ont-ils 4,5 étoiles ? Coche les deux biais un par un et
-      regarde les avis publiés changer de forme.
+      Tu as remarqué ? Presque tout semble noté 4,5 étoiles. Pourquoi ? Coche les deux biais,
+      un par un, et regarde les avis publiés changer de forme.
     </p>
     <p slot="curieux">
-      Les avis ne sont pas un sondage : personne ne les tire au sort. Ceux qui écrivent ont
-      acheté, donc étaient déjà attirés, et ont souvent quelque chose de fort à dire. Une
+      Les avis ne sont pas un sondage : personne ne les tire au sort. Qui écrit ? Des gens
+      qui ont acheté, donc déjà attirés, et qui ont souvent quelque chose de fort à dire. Une
       moyenne d'avis mesure l'opinion de ces personnes-là, pas celle de tout le monde.
     </p>
     <p slot="ingenieur">
@@ -193,9 +197,10 @@ const etapes = [
   <!-- Étape 4 -->
   <Etape numero={4} titre="Les faux avis" ancre="faux">
     <p slot="decouverte">
-      Si les avis font vendre, la tentation est grande d'en fabriquer. Dans la première
-      animation, 30 faux avis suffisaient à faire grimper une montre médiocre, quelle que soit
-      la méthode de calcul. La parade n'est pas mathématique : il faut détecter, et sanctionner.
+      Si les avis font vendre, pourquoi ne pas en fabriquer ? La tentation est grande. Dans la
+      première animation, 30 faux avis suffisaient à faire grimper une montre médiocre, quelle
+      que soit la méthode de calcul. La parade n'est pas mathématique : il faut détecter, puis
+      sanctionner.
     </p>
     <div slot="curieux">
       <p>
@@ -221,7 +226,7 @@ const etapes = [
       repérer. Chaque détecteur fait des erreurs : écarter un vrai avis est aussi un problème.
     </p>
     <div slot="decide">
-      <p><em>État au 17 octobre 2026.</em></p>
+      <p><em>État au 29 novembre 2026.</em></p>
       <ul>
         <li><strong>Union européenne.</strong> Depuis la directive « Omnibus » de 2019, appliquée
           depuis le 28 mai 2022, il est interdit en toutes circonstances d'« envoyer ou charger
@@ -231,7 +236,9 @@ const etapes = [
         <li><strong>France.</strong> Depuis la loi pour une République numérique (2016), les
           sites doivent expliquer comment ils collectent et contrôlent les avis. Selon le
           gouvernement (2023), les pratiques commerciales trompeuses sont punies de deux ans de
-          prison et 300 000 euros d'amende, jusqu'à 10 % du chiffre d'affaires. La DGCCRF a
+          prison et 300 000 euros d'amende, jusqu'à 10 % du chiffre d'affaires. Une loi du
+          10 mai 2024 a alourdi ces peines quand la pratique passe par internet : jusqu'à cinq
+          ans de prison et 750 000 euros d'amende, selon l'analyse du cabinet CMS. La DGCCRF a
           relevé des faux avis écrits par les professionnels eux-mêmes ou par des sociétés
           d'« e-réputation », des client·es payé·es, et des avis négatifs supprimés ou publiés
           en retard.</li>
@@ -242,7 +249,7 @@ const etapes = [
           en 2026 un premier accord sur cette base : un vendeur de compléments alimentaires dont
           les salarié·es écrivaient des avis 5 étoiles paiera 750 000 dollars, sans reconnaître de
           faute. Une autre plainte, contre une entreprise accusée d'avoir inventé des milliers de
-          fausses fiches d'artisans avec leurs avis, est en cours (état au 25 novembre 2026).</li>
+          fausses fiches d'artisans avec leurs avis, est en cours (état au 29 novembre 2026).</li>
       </ul>
     </div>
     <p slot="mythes">
@@ -275,7 +282,7 @@ const etapes = [
     </p>
 
   <Sources
-    verifie="2026-11-25"
+    verifie="2026-11-29"
     sources={[
       { auteur: 'E. Miller', titre: 'How Not To Sort By Average Rating', url: 'https://www.evanmiller.org/how-not-to-sort-by-average-rating.html', type: 'site', annee: 2009, langue: 'en' },
       { auteur: 'Reddit (dépôt archivé)', titre: 'Code source : r2/lib/db/_sorts.pyx', url: 'https://github.com/reddit-archive/reddit/blob/master/r2/r2/lib/db/_sorts.pyx', type: 'primaire', langue: 'en' },
@@ -287,6 +294,7 @@ const etapes = [
       { auteur: 'Commission européenne (représentation en France)', titre: 'Protection des consommateurs contre les avis trompeurs : 55 % des sites web contrôlés enfreignent les règles de l’UE', url: 'https://france.representation.ec.europa.eu/informations/protection-des-consommateurs-contre-les-avis-trompeurs-55-des-sites-web-controles-enfreignent-les-2022-01-20_fr', type: 'primaire', annee: 2022 },
       { auteur: 'Union européenne', titre: 'Directive (UE) 2019/2161 (« Omnibus »)', url: 'https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32019L2161', type: 'primaire', annee: 2019 },
       { auteur: 'Assemblée nationale', titre: 'Question écrite n° 519 et réponse du Gouvernement (faux avis en ligne)', url: 'https://questions.assemblee-nationale.fr/dyn/16/questions/QANR5L16QE519.pdf', type: 'primaire', annee: 2023 },
+      { auteur: 'CMS Francis Lefebvre', titre: 'Les nouvelles sanctions pour les pratiques commerciales trompeuses commises en ligne (loi n° 2024-420 du 10 mai 2024)', url: 'https://cms.law/en/fra/news-information/les-nouvelles-sanctions-pour-les-pratiques-commerciales-trompeuses-commises-en-ligne', type: 'site', annee: 2024 },
       { auteur: 'Federal Trade Commission', titre: 'Final Rule Banning Fake Reviews and Testimonials', url: 'https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials', type: 'primaire', annee: 2024, langue: 'en' },
       { auteur: 'Federal Trade Commission', titre: 'FTC Warns 10 Companies About Possible Violations of the Agency’s New Consumer Review Rule', url: 'https://www.ftc.gov/news-events/news/press-releases/2025/12/ftc-warns-10-companies-about-possible-violations-agencys-new-consumer-review-rule', type: 'primaire', annee: 2025, langue: 'en' },
       { auteur: 'FTC', titre: 'FTC Takes Action Against TruHeight (13 avril 2026)', url: 'https://www.ftc.gov/news-events/news/press-releases/2026/04/ftc-takes-action-against-truheight-deceptive-unsubstantiated-advertising-supposed-height-enhancing', type: 'primaire', annee: 2026, langue: 'en' },

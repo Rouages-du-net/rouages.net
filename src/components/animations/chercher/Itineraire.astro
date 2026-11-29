@@ -116,7 +116,7 @@ const id = `itin-${modes.join('-')}`;
         m === 'dijkstra'
           ? `Dijkstra s’étend en onde dans toutes les directions, même à l’opposé de l’arrivée. Mais quand il atteint A, il est sûr d’avoir le meilleur trajet : ${r.cout} minutes, en contournant le bouchon.`
           : m === 'astar'
-            ? `A* trouve le même trajet de ${r.cout} minutes en examinant bien moins de carrefours : il privilégie ceux qui rapprochent de l’arrivée. Son estimation (la distance à vol d’oiseau) ne surestime jamais le temps restant : c’est ce qui garantit le meilleur trajet.`
+            ? `A* trouve le même trajet de ${r.cout} minutes en examinant bien moins de carrefours : il privilégie ceux qui rapprochent de l’arrivée. Son estimation (les pâtés de maisons qui restent, sans obstacle) ne surestime jamais le temps restant : c’est ce qui garantit le meilleur trajet.`
             : `Très peu de carrefours examinés… mais ${r.cout} minutes de trajet, dans le bouchon ! En donnant trop de poids à « se rapprocher », on rate le détour. Aller vite ou être sûr : c’est un choix.`;
       boutons.forEach((b) => (b.disabled = false));
     }

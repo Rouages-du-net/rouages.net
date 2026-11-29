@@ -85,7 +85,7 @@ import { AIRS } from '../../../lib/creer';
           if (l === c.longueur) { debut = i; break search; }
         }
       dessiner(melodie, { debut, longueur: c.longueur });
-      legende.textContent = `${melodie.length} notes : ${melodie.map((n) => nom(n.h)).join(' ')}. En orange, la plus longue suite recopiée telle quelle : ${c.longueur} notes de « ${AIRS[c.air].nom} ». ${Number(temp.value) < 0.8 ? 'Peu d’audace : la machine suit ses habitudes et recopie beaucoup.' : 'Avec si peu d’exemples, elle recopie des passages entiers ; plus d’exemples, et des modèles plus riches, rendent la copie plus rare… sans la faire disparaître.'}`;
+      legende.textContent = `${melodie.length} notes : ${melodie.map((n) => nom(n.h)).join(' ')}. En orange, la plus longue suite recopiée telle quelle : ${c.longueur} notes de « ${AIRS[c.air].nom} ». ${Number(temp.value) < 0.8 ? 'Peu d’audace : elle suit encore plus ses habitudes. Ici, l’effet reste faible : avec trois comptines, la plupart des paires de notes n’ont qu’une suite possible.' : 'Avec si peu d’exemples, elle recopie des passages entiers ; plus d’exemples, et des modèles plus riches, rendent la copie plus rare… sans la faire disparaître.'}`;
     }
 
     temp.addEventListener('input', () => (racine.querySelector<HTMLOutputElement>('[data-sortie]')!.value = temp.value.replace('.', ',')));

@@ -1077,3 +1077,49 @@ un **pilote**, un petit logiciel souvent écrit par le fabricant de l'appareil. 
 - **Plankalkül** : je n'ai pas lu le texte de Zuse de 1972 (GMD-Bericht n° 63) ni le rapport FU Berlin B-3/2000 (Rojas *et al.*).
 - **Parts de marché x86/ARM** : pas de chiffre daté et fiable trouvé.
 - Les archives marquées « aucune » reprennent la réponse de l'API Wayback au moment de la requête.
+
+---
+
+## Relecture du 29 novembre 2026 (grille `docs/relecture/ordinateur.md`)
+
+Pages ouvertes et lues le 29 novembre 2026.
+
+- MacTutor, « The Booth-Britten 1947 reports » : « The first two reports were
+  written when Booth and Britten were at the Institute for Advanced Study at
+  Princeton » (été 1947) ; le troisième, en novembre 1947, après leur retour à
+  Londres. Le module disait « à Londres » : corrigé.
+- P. Nair, C.-C. Chou, M. K. Qureshi, « A Case for Refresh Pausing in DRAM
+  Memory Systems », HPCA 2013 — https://fast.cc.gatech.edu/papers/HPCA_2013_1.pdf
+  — R — en : « JEDEC standards specify that DRAM devices must be refreshed every
+  64 millisecond (32 millisecond at above 85 °C) » ; rafraîchissement réparti
+  en 8K groupes, un toutes les 7,8 µs (tREFI). Le module disait « des milliers
+  de fois par seconde » pour chaque bit : corrigé (une quinzaine de fois par
+  seconde par ligne). La norme JEDEC elle-même (payante) n'a pas été lue.
+- Unicode 18.0.0 (https://www.unicode.org/versions/Unicode18.0.0/) : « 2026
+  September 16 » ; « adds 13,007 characters, for a total of 172,808
+  characters ». Toujours la dernière version le 29/11/2026.
+- Script Encoding Initiative, UC Berkeley — https://sei.berkeley.edu/about-us/
+  — R — en : « Over 150 scripts remain outside the Unicode Standard ». D'où la
+  correction de « toutes les écritures du monde ».
+- W3Techs, relevé du 29/11/2026 : « UTF-8 is used by 99.1% of all the websites
+  whose character encoding we know. »
+- TrendForce, 09/09/2026 : TSMC 72,5 % au 2ᵉ trimestre 2026, ≈ 40,2 milliards
+  de dollars. Aucun classement du 3ᵉ trimestre publié au 29/11/2026 (liste des
+  communiqués de novembre consultée).
+- Second appui pour l'exclusivité d'ASML : T. Sterling (Reuters), « Analysis —
+  ASML extends chipmaking dominance as customers embrace High NA », 14/09/2026,
+  repris par The Star —
+  https://www.thestar.com.my/tech/tech-news/2026/09/14/analysis-asml-extends-chipmaking-dominance-as-customers-embrace-high-na
+  — Pr — en : « ASML has no commercial rival in EUV. »
+- Position chinoise sur les contrôles de 2022 : Quotidien du peuple (presse
+  d'État), 11/10/2022 — https://en.people.cn/n3/2022/1011/c90000-10156382.html
+  — Pr — en : le porte-parole du ministère du Commerce (10/10/2022) : « China
+  firmly opposes the new U.S. export controls » ; « a typical practice of
+  technology bullying ». Le communiqué original du ministère n'a pas été lu.
+- « 18 mois » : *Scientific American*, « Gordon E. Moore, part 2 », entretien de
+  septembre 1997 — https://www.scientificamerican.com/article/gordon-e-moore-part-2/
+  — Pr — en : « I never said 18 months, in spite of that being quoted in
+  literature quite often! » L'attribution à David House reste non vérifiée.
+- Encodages RISC-V de l'animation `Traduction` recalculés à la main (format
+  RV32I : `addi` = imm[11:0] rs1 000 rd 0010011 ; `add` = 0000000 rs2 rs1 000
+  rd 0110011 ; t0 = x5, t1 = x6, t2 = x7) : les trois mots sont justes.

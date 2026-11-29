@@ -66,11 +66,11 @@ const etapes = [
 >
   <p class="tag" data-pagefind-ignore>Comment ça marche · <a href="/ia/">L'IA</a><EnConstruction /></p>
   <h1>Les IA qui écrivent</h1>
-  <MiseAJour date="2026-10-16" evolutif="modèles, chiffres des entreprises, règlement européen" />
+  <MiseAJour date="2026-11-29" evolutif="modèles, chiffres des entreprises, règlement européen" />
   <p class="chapo seulement-debut">
-    Les assistants comme ChatGPT, Gemini ou Le Chat semblent penser. En réalité, ils font
-    une seule chose, très bien : deviner la suite d'un texte. Démontons la machine, pièce par
-    pièce, avec un vrai petit modèle qui tourne dans ton navigateur.
+    ChatGPT, Gemini ou Le Chat ont l'air de penser. Leur secret tient pourtant en une phrase :
+    ils devinent la suite d'un texte, morceau par morceau, et ils le font très bien. Démontons
+    la machine, pièce par pièce, avec un vrai petit modèle qui tourne dans ton navigateur.
   </p>
   <aside class="autres-ia seulement-debut" aria-labelledby="titre-autres-ia">
     <p id="titre-autres-ia"><strong>L'IA ne se limite pas aux chatbots.</strong></p>
@@ -95,9 +95,9 @@ const etapes = [
   <Etape numero={0} titre="Deviner le mot suivant" ancre="prediction">
     <MotSuivant slot="animation" />
     <p slot="decouverte">
-      Un assistant d'IA n'a pas de réponse toute faite. Il écrit sa réponse un morceau après
-      l'autre, en devinant à chaque fois ce qui vient le plus probablement après. Le petit
-      modèle ci-dessus fait exactement cela, après avoir lu seulement quelques dizaines de
+      Un assistant d'IA n'a pas de réponse toute faite dans un tiroir. Il l'écrit un morceau
+      après l'autre, en devinant à chaque fois ce qui vient le plus probablement ensuite. Le
+      petit modèle ci-dessus fait exactement pareil. Sauf qu'il n'a lu que quelques dizaines de
       phrases.
     </p>
     <p slot="curieux">
@@ -141,9 +141,9 @@ const etapes = [
   <Etape numero={1} titre="Découper le texte en tokens" ancre="tokens">
     <Tokeniseur slot="animation" />
     <p slot="decouverte">
-      Un ordinateur ne calcule qu'avec des nombres. Avant tout, le texte est donc découpé en
-      petits morceaux, les <Terme id="token">tokens</Terme>, et chaque morceau reçoit un
-      numéro. Un token, c'est souvent un mot courant, ou un bout de mot rare.
+      Un ordinateur ne sait calculer qu'avec des nombres. Première étape, donc : découper ton
+      texte en petits morceaux, les <Terme id="token">tokens</Terme>, et donner un numéro à
+      chacun. Un token, c'est souvent un mot courant, ou un bout de mot rare.
     </p>
     <p slot="curieux">
       Le découpage est appris à l'avance : on part des lettres, et l'on fusionne les paires
@@ -153,7 +153,7 @@ const etapes = [
     </p>
     <p slot="ingenieur">
       L'algorithme s'appelle BPE (<em>byte pair encoding</em>). Les vrais tokeniseurs partent
-      des octets du texte encodé en UTF-8 plutôt que des lettres : ainsi, aucun caractère n'est
+      des octets du texte encodé en UTF-8 plutôt que des lettres : aucun caractère n'est donc
       jamais inconnu. Le modèle ne voit jamais les lettres, seulement des numéros de tokens.
     </p>
     <p slot="histoire">
@@ -174,8 +174,8 @@ const etapes = [
   <Etape numero={2} titre="Les mots deviennent des points" ancre="plongements">
     <Plongements slot="animation" />
     <p slot="decouverte">
-      Chaque token est ensuite transformé en une liste de nombres, comme des coordonnées sur
-      une carte. Les mots de sens proche se retrouvent près les uns des autres.
+      Chaque token devient ensuite une liste de nombres, comme des coordonnées sur une carte.
+      Et sur cette carte, les mots de sens proche se retrouvent voisins.
     </p>
     <p slot="curieux">
       Ces coordonnées s'appellent des <Terme id="plongement">plongements</Terme>
@@ -246,8 +246,8 @@ const etapes = [
     <Attention slot="animation" />
     <p slot="decouverte">
       Pour bien deviner la suite, il faut savoir de quoi parle chaque mot. « Il », c'est qui ?
-      L'<Terme id="attention">attention</Terme> permet à chaque mot de regarder les autres mots
-      de la phrase et d'y prendre ce qui l'aide à se comprendre.
+      Le chat, ou le pont ? L'<Terme id="attention">attention</Terme> permet à chaque mot de
+      regarder les autres mots de la phrase, et d'y prendre ce qui l'aide à se comprendre.
     </p>
     <p slot="curieux">
       Chaque mot pose une question (sa « requête ») et chaque mot affiche une étiquette (sa
@@ -262,7 +262,9 @@ const etapes = [
       poids qui somment à 1, et l'on fait la moyenne des valeurs avec ces poids. Chaque couche
       contient plusieurs « têtes » en parallèle (8 dans l'article de 2017), chacune pouvant
       repérer un type de relation différent, et un modèle empile des dizaines de couches. Dans un modèle
-      qui génère du texte, chaque token ne peut regarder que les tokens qui le précèdent.
+      qui génère du texte, chaque token ne peut regarder que les tokens qui le précèdent ;
+      l'animation, elle, laisse « il » voir toute la phrase, jusqu'à « fatigué », comme dans
+      l'encodeur du transformeur de 2017.
     </p>
     <div slot="histoire">
       <p>
@@ -283,9 +285,9 @@ const etapes = [
   <Etape numero={5} titre="Écrire : un peu de hasard" ancre="generation">
     <Temperature slot="animation" />
     <p slot="decouverte">
-      Le modèle ne choisit pas toujours le mot le plus probable : il tire au sort, en
-      favorisant les mots probables. C'est pour cela qu'une même question n'obtient pas deux
-      fois exactement la même réponse.
+      Le modèle ne prend pas toujours le mot le plus probable : il tire au sort, en favorisant
+      les mots probables. Voilà pourquoi une même question obtient rarement deux fois
+      exactement la même réponse.
     </p>
     <p slot="curieux">
       La <Terme id="temperature">température</Terme> règle la dose de hasard. Basse : le
@@ -326,9 +328,9 @@ const etapes = [
   <Etape numero={6} titre="Les coulisses : des humains et des machines" ancre="fabrication">
     <Fabrication slot="animation" maillons={maillons} />
     <p slot="decouverte">
-      Derrière chaque réponse, il y a des textes écrits par des millions de personnes, des
-      centres de données pleins de processeurs, et des travailleuses et travailleurs qui
-      annotent et modèrent, souvent loin des projecteurs.
+      Derrière chaque réponse, il y a des textes écrits par des millions de personnes. Il y a
+      des centres de données pleins de processeurs. Et il y a des travailleuses et des
+      travailleurs qui annotent et modèrent, souvent loin des projecteurs.
     </p>
     <p slot="curieux">
       Après le pré-entraînement, le modèle est ajusté avec l'aide d'humains, qui montrent de
@@ -365,12 +367,15 @@ const etapes = [
     </div>
     <div slot="decide">
       <p>
-        <strong>Les lois.</strong> Le règlement européen sur l'IA (AI Act, règlement (UE)
-        2024/1689) classe les usages selon leur niveau de risque. Depuis le 2 février 2025,
-        certaines pratiques sont interdites, comme la notation sociale ; depuis le 2 août 2025,
-        des règles s'appliquent aux modèles « à usage général » des grands assistants. En 2026,
-        un règlement de simplification a repoussé à 2027 et 2028 les règles sur les systèmes
-        « à haut risque ».
+        <strong>Les lois (état au 29 novembre 2026).</strong> Le règlement européen sur l'IA
+        (AI Act, règlement (UE) 2024/1689) classe les usages selon leur niveau de risque. Depuis
+        le 2 février 2025, certaines pratiques sont interdites, comme la notation sociale ;
+        depuis le 2 août 2025, des règles s'appliquent aux modèles « à usage général » des grands
+        assistants ; depuis le 2 août 2026, un chatbot doit dire qu'il en est un, et les
+        hypertrucages doivent être signalés (le marquage des contenus générés a jusqu'au
+        2 décembre 2026 pour les systèmes déjà sur le marché). En 2026, un règlement de
+        simplification, l'« omnibus numérique », a repoussé à 2027 et 2028 les règles sur les
+        systèmes « à haut risque ».
       </p>
       <p>
         <strong>Ouvert ou fermé ?</strong> Certains modèles publient leurs paramètres (« poids
@@ -383,8 +388,10 @@ const etapes = [
       <p>
         <strong>L'énergie.</strong> Selon l'Agence internationale de l'énergie, les centres de
         données (pour l'IA et tout le reste) ont consommé environ 415 TWh d'électricité en 2024,
-        environ 1,5 % de l'électricité mondiale ; elle en prévoit environ 945 TWh en 2030, l'IA
-        étant le premier moteur de la hausse. Des chercheurs de l'université de Californie
+        environ 1,5 % de l'électricité mondiale ; dans son scénario de référence, elle en prévoit
+        environ 945 TWh en 2030, l'IA étant le premier moteur de la hausse. En juin 2026, elle
+        indiquait une hausse de près de 20 % en 2025, et une trajectoire pour 2030 proche de
+        celle annoncée. Des chercheurs de l'université de Californie
         estiment que l'entraînement de GPT-3 a pu évaporer environ 700 000 litres d'eau douce.
       </p>
     </div>
@@ -398,21 +405,22 @@ const etapes = [
       <tbody>
         <tr><td>Ta question est découpée en morceaux numérotés</td><td><a href="#tokens">1 — Les tokens</a></td></tr>
         <tr><td>Chaque morceau devient une liste de nombres</td><td><a href="#plongements">2 — Les plongements</a></td></tr>
-        <tr><td>Chaque mot regarde les autres pour se comprendre</td><td><a href="#attention">5 — L'attention</a></td></tr>
-        <tr><td>Des milliards de neurones calculent les probabilités du token suivant</td><td><a href="#neurone">3 — Le neurone</a> et <a href="#prediction">0 — Le mot suivant</a></td></tr>
-        <tr><td>Un token est tiré au sort, ajouté, et l'on recommence</td><td><a href="#generation">6 — Écrire</a></td></tr>
-        <tr><td>La réponse a l'air serviable et polie</td><td><a href="#fabrication">7 — Les coulisses</a> : l'ajustement par des humains</td></tr>
+        <tr><td>Chaque mot regarde les autres pour se comprendre</td><td><a href="#attention">4 — L'attention</a></td></tr>
+        <tr><td>Des milliards de neurones calculent les probabilités du token suivant</td><td><a href="#apprentissage">3 — Apprendre</a> et <a href="#prediction">0 — Le mot suivant</a></td></tr>
+        <tr><td>Un token est tiré au sort, ajouté, et l'on recommence</td><td><a href="#generation">5 — Écrire</a></td></tr>
+        <tr><td>La réponse a l'air serviable et polie</td><td><a href="#fabrication">6 — Les coulisses</a> : l'ajustement par des humains</td></tr>
       </tbody>
     </table>
 
   <Sources
-    verifie="2026-10-16"
+    verifie="2026-11-29"
     sources={[
       { auteur: 'D. Jurafsky, J. H. Martin', titre: 'Speech and Language Processing, 3ᵉ éd. (brouillon du 19 août 2026), chapitres 1 à 8', url: 'https://web.stanford.edu/~jurafsky/slp3/', type: 'recherche', annee: 2026, langue: 'en' },
       { auteur: 'A. Radford et al. (OpenAI)', titre: 'Language Models are Unsupervised Multitask Learners (GPT-2)', url: 'https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf', type: 'primaire', annee: 2019, langue: 'en' },
       { auteur: 'T. B. Brown et al.', titre: 'Language Models are Few-Shot Learners (GPT-3)', url: 'https://arxiv.org/abs/2005.14165', type: 'primaire', annee: 2020, langue: 'en' },
       { auteur: 'R. Sennrich, B. Haddow, A. Birch', titre: 'Neural Machine Translation of Rare Words with Subword Units (BPE)', url: 'https://aclanthology.org/P16-1162/', type: 'primaire', annee: 2016, langue: 'en' },
       { auteur: 'A. Petrov et al.', titre: 'Language Model Tokenizers Introduce Unfairness Between Languages', url: 'https://arxiv.org/abs/2305.15425', type: 'recherche', annee: 2023, langue: 'en' },
+      { auteur: 'K. Spärck Jones', titre: 'A statistical interpretation of term specificity and its application in retrieval (Journal of Documentation 28-1), notice', url: 'https://doi.org/10.1108/eb026526', type: 'primaire', annee: 1972, langue: 'en' },
       { auteur: 'T. Mikolov et al.', titre: 'Efficient Estimation of Word Representations in Vector Space (word2vec)', url: 'https://arxiv.org/abs/1301.3781', type: 'primaire', annee: 2013, langue: 'en' },
       { auteur: 'M. Nissim, R. van Noord, R. van der Goot', titre: 'Fair Is Better than Sensational: Man Is to Doctor as Woman Is to Doctor', url: 'https://aclanthology.org/2020.cl-2.7/', type: 'recherche', annee: 2020, langue: 'en' },
       { auteur: 'T. Bolukbasi et al.', titre: 'Man is to Computer Programmer as Woman is to Homemaker? Debiasing Word Embeddings', url: 'https://papers.nips.cc/paper_files/paper/2016/hash/a486cd07e4ac3d270571622f4f316ec5-Abstract.html', type: 'recherche', annee: 2016, langue: 'en' },
@@ -427,16 +435,22 @@ const etapes = [
       { auteur: 'J. Weizenbaum', titre: 'ELIZA — A Computer Program for the Study of Natural Language Communication (CACM)', url: 'https://web.stanford.edu/class/cs124/p36-weizenabaum.pdf', type: 'primaire', annee: 1966, langue: 'en' },
       { auteur: 'J. Schmidhuber', titre: 'Deep learning in neural networks: An overview (Ivakhnenko, GMDH)', url: 'https://arxiv.org/abs/1404.7828', type: 'recherche', annee: 2015, langue: 'en' },
       { auteur: 'J. F. Sowa', titre: 'Compte rendu de « Language, Cohesion and Form » (Margaret Masterman)', url: 'https://aclanthology.org/J06-4005.pdf', type: 'recherche', annee: 2006, langue: 'en' },
+      { auteur: 'J. Deng, W. Dong, R. Socher, L.-J. Li, K. Li, L. Fei-Fei', titre: 'ImageNet: A Large-Scale Hierarchical Image Database (CVPR)', url: 'https://www.image-net.org/static_files/papers/imagenet_cvpr09.pdf', type: 'primaire', annee: 2009, langue: 'en' },
+      { auteur: 'J. Buolamwini, T. Gebru', titre: 'Gender Shades: Intersectional Accuracy Disparities in Commercial Gender Classification (PMLR 81)', url: 'https://proceedings.mlr.press/v81/buolamwini18a/buolamwini18a.pdf', type: 'primaire', annee: 2018, langue: 'en' },
       { auteur: 'L. Sweeney', titre: 'Discrimination in Online Ad Delivery', url: 'https://arxiv.org/abs/1301.6822', type: 'recherche', annee: 2013, langue: 'en' },
       { auteur: 'Commission européenne', titre: 'AI Act — Regulatory framework for AI', url: 'https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai', type: 'primaire', langue: 'en' },
       { auteur: 'Commission européenne (AI Act Service Desk)', titre: 'Article 113 : entrée en vigueur et application (version consolidée)', url: 'https://ai-act-service-desk.ec.europa.eu/fr/ai-act/article-113', type: 'primaire' },
+      { auteur: 'Cuatrecasas (cabinet d’avocats)', titre: 'Digital Omnibus on AI has been published (règlement (UE) 2026/1744)', url: 'https://www.cuatrecasas.com/en/spain/intellectual-property/art/digital-omnibus-ai-has-been-published', type: 'site', annee: 2026, langue: 'en' },
       { auteur: 'Open Source Initiative', titre: 'The Open Source AI Definition 1.0', url: 'https://opensource.org/ai/open-source-ai-definition', type: 'primaire', annee: 2024, langue: 'en' },
       { auteur: 'Open Source Initiative', titre: "Meta's LLaMa license is still not Open Source", url: 'https://opensource.org/blog/metas-llama-license-is-still-not-open-source', type: 'site', annee: 2025, langue: 'en' },
       { auteur: 'Mistral AI', titre: 'Announcing Mistral 7B', url: 'https://mistral.ai/news/announcing-mistral-7b', type: 'primaire', annee: 2023, langue: 'en' },
       { auteur: 'DeepSeek', titre: 'DeepSeek-R1 Release', url: 'https://api-docs.deepseek.com/news/news250120', type: 'primaire', annee: 2025, langue: 'en' },
       { auteur: 'Agence internationale de l’énergie', titre: 'Energy and AI — Executive summary', url: 'https://www.iea.org/reports/energy-and-ai/executive-summary', type: 'primaire', annee: 2025, langue: 'en', archive: 'https://web.archive.org/web/20251229195231/https://www.iea.org/reports/energy-and-ai/executive-summary' },
+      { auteur: 'N. Kauf (AIE)', titre: 'Key questions on energy and AI (présentation, Asia Clean Energy Forum, 11 juin 2026)', url: 'https://asiacleanenergyforum.adb.org/wp-content/uploads/2026/06/Key-questions-on-energy-and-AI.pdf', type: 'primaire', annee: 2026, langue: 'en' },
       { auteur: 'P. Li, J. Yang, M. A. Islam, S. Ren', titre: 'Making AI Less “Thirsty”: Uncovering and Addressing the Secret Water Footprint of AI Models', url: 'https://arxiv.org/abs/2304.03271', type: 'recherche', annee: 2023, langue: 'en' },
       { auteur: 'M. L. Gray, S. Suri', titre: 'Ghost Work (site du livre)', url: 'https://ghostwork.info/', type: 'site', annee: 2019, langue: 'en' },
+      { auteur: 'M. Miceli, J. Posada', titre: 'The Data-Production Dispositif (Proc. ACM HCI 6, CSCW2), résumé', url: 'https://arxiv.org/abs/2205.11963', type: 'recherche', annee: 2022, langue: 'en' },
+      { auteur: 'K. McKeown (Columbia University)', titre: 'Page personnelle', url: 'https://www.cs.columbia.edu/~kathy/', type: 'site', langue: 'en' },
       { auteur: 'DAIR, Weizenbaum Institute, TU Berlin', titre: 'Data Workers’ Inquiry', url: 'https://data-workers.org/', type: 'recherche', langue: 'en' },
       { auteur: 'B. Perrigo (TIME)', titre: '150 African Workers for ChatGPT, TikTok and Facebook Vote to Unionize', url: 'https://time.com/6275995/chatgpt-facebook-african-workers-union/', type: 'presse', annee: 2023, langue: 'en' },
     ]}

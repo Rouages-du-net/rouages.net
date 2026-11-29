@@ -37,11 +37,11 @@ const etapes = [
 >
   <p class="tag" data-pagefind-ignore>Comment ça marche<EnConstruction /></p>
   <h1>Se protéger : mots de passe, hameçonnage, chiffrement, mises à jour</h1>
-  <MiseAJour date="2026-11-25" evolutif />
+  <MiseAJour date="2026-11-29" evolutif="règlement européen « Chat Control », compteurs des fuites, fin de Windows 10" />
   <p class="chapo seulement-debut">
-    La plupart des attaques ne visent personne en particulier : des robots essaient des mots de passe volés, des
-    messages piégés partent par millions, des failles connues attendent qu'on oublie de mettre à jour. Ce module
-    explique comment ça marche, et les quelques gestes qui protègent vraiment, sans jargon ni peur.
+    La plupart des attaques ne te visent pas, toi. Des robots essaient des mots de passe volés, des messages
+    piégés partent par millions, des failles connues attendent qu'on oublie une mise à jour. Ce module montre
+    comment tout cela marche, et les quelques gestes qui protègent vraiment. Sans jargon, et sans faire peur.
   </p>
 
   <div class="reglages" data-pagefind-ignore>
@@ -56,15 +56,16 @@ const etapes = [
   <Etape numero={0} titre="Ton mot de passe" ancre="mot-de-passe">
     <PhraseDePasse slot="animation" />
     <p slot="decouverte">
-      Un bon mot de passe est long et imprévisible, pas compliqué. Une phrase de passe, faite de mots tirés au
-      hasard, est plus facile à retenir et plus difficile à deviner que « P@ssw0rd! ». Et il en faut un différent
-      pour chaque site : un gestionnaire de mots de passe s'en souvient pour toi.
+      Un bon mot de passe est long et imprévisible. Pas compliqué : long. Une phrase de passe, faite de mots tirés
+      au hasard, se retient mieux et se devine moins bien que « P@ssw0rd! ». Et il en faut un différent pour
+      chaque site : un gestionnaire de mots de passe s'en souvient pour toi.
     </p>
     <p slot="curieux">
       On mesure la force d'un mot de passe en bits d'<em>entropie</em> : chaque bit double le nombre d'essais
       nécessaires. La CNIL demande au moins 80 bits pour un mot de passe seul (12 caractères variés, 14 sans
       caractère spécial, ou 7 mots) ; l'ANSSI, de 65 à plus de 100 bits selon l'importance du compte. Le NIST
-      américain demande au moins 15 caractères, sans règle de composition ni changement périodique.
+      américain demande au moins 15 caractères pour un mot de passe utilisé seul (8 s'il s'ajoute à un second
+      facteur), sans règle de composition ni changement périodique.
     </p>
     <p slot="ingenieur">
       Un site sérieux ne stocke jamais ton mot de passe : il en garde une empreinte (<Terme id="hachage">hachage</Terme>)
@@ -97,12 +98,12 @@ const etapes = [
     </div>
     <p slot="decouverte">
       Des bases de données fuient régulièrement. Des robots essaient alors les mêmes identifiants sur d'autres
-      sites : c'est pour ça qu'un mot de passe réutilisé est dangereux. La <Terme id="double-authentification">double
+      sites. Voilà pourquoi un mot de passe réutilisé est dangereux. La <Terme id="double-authentification">double
       authentification</Terme> ajoute une deuxième preuve : un mot de passe volé ne suffit plus.
     </p>
     <p slot="curieux">
-      Le service Have I Been Pwned recense 17,9 milliards de comptes fuités dans 1 055 fuites (état au 25 novembre
-      2026), dont France Travail, Free, Bouygues Telecom. La CNIL a sanctionné en janvier 2026 France Travail
+      Le service Have I Been Pwned recense 17,9 milliards de comptes fuités dans 1 055 fuites (état au 29 novembre
+      2026), dont celles de Free Mobile et de Bouygues Telecom. La CNIL a sanctionné en janvier 2026 France Travail
       (5 millions d'euros) et Free (42 millions) pour des protections insuffisantes. Le code par SMS vaut mieux que
       rien, mais l'ANSSI le déconseille : un escroc peut se faire attribuer ton numéro (« SIM swap »).
     </p>
@@ -132,8 +133,9 @@ const etapes = [
     <Hameconnage slot="animation" />
     <p slot="decouverte">
       L'<Terme id="hameconnage">hameçonnage</Terme> imite un service connu pour te faire cliquer, payer ou donner un
-      code. Les signes qui ne trompent pas : l'urgence, une petite somme à payer, un lien vers un domaine qui
-      ressemble au vrai, une demande de code. Le bon réflexe : passer par l'appli ou l'adresse que tu tapes toi-même.
+      code. « Votre colis est bloqué, 1,99 € à régler » : ça te dit quelque chose ? Les signes qui ne trompent pas :
+      l'urgence, une petite somme à payer, un lien vers un domaine qui ressemble au vrai, une demande de code. Le bon
+      réflexe : passer par l'appli ou l'adresse que tu tapes toi-même.
     </p>
     <p slot="curieux">
       En 2025, Cybermalveillance.gouv.fr a reçu 504 000 demandes d'aide ; l'hameçonnage en représente un tiers
@@ -177,8 +179,8 @@ const etapes = [
     <AlKindi slot="animation" />
     <p slot="decouverte">
       Chiffrer, c'est rendre un message illisible pour qui n'a pas la clé. Jules César décalait chaque lettre de
-      trois rangs dans l'alphabet. Facile à casser : dans toutes les langues, certaines lettres reviennent plus
-      souvent que d'autres.
+      trois rangs dans l'alphabet : A devenait D. Facile à casser ! Dans toutes les langues, certaines lettres
+      reviennent plus souvent que d'autres.
     </p>
     <p slot="curieux">
       Vers 850, le savant arabe <strong>al-Kindi</strong> écrit le plus ancien traité connu sur l'analyse des
@@ -213,7 +215,9 @@ const etapes = [
     <p slot="mythes">
       <strong>« Turing a cassé Enigma tout seul. »</strong> Les Polonais lisaient Enigma sept ans avant la guerre,
       et des milliers de personnes, surtout des femmes, ont fait tourner Bletchley Park. <strong>« Le chiffre de
-      Vigenère »</strong> a été publié en 1553 par l'Italien Giovan Battista Bellaso. Et les « code talkers basques »
+      Vigenère »</strong> : son idée centrale, une clé faite d'un mot qui change le décalage à chaque lettre, a été
+      publiée en 1553 par l'Italien Giovan Battista Bellaso. Vigenère, en 1586, cite lui-même « un certain
+      Belasio ». Et les « code talkers basques »
       de 1942 sont un mythe : les historiens n'en ont trouvé aucune trace.
     </p>
   </Etape>
@@ -223,8 +227,8 @@ const etapes = [
     <DiffieHellman slot="animation" />
     <p slot="decouverte">
       Pendant des siècles, il fallait se retrouver pour échanger une clé secrète. Depuis les années 1970, deux
-      inconnus peuvent se mettre d'accord sur un secret en se parlant en public : c'est ce que fait ton navigateur
-      au début de chaque connexion HTTPS.
+      inconnus peuvent se mettre d'accord sur un secret en se parlant en public. Un vrai tour de magie, et ton
+      navigateur le fait au début de chaque connexion HTTPS.
     </p>
     <p slot="curieux">
       En chiffrement « symétrique » (comme AES, conçu par les Belges Joan Daemen et Vincent Rijmen, norme
@@ -258,7 +262,7 @@ const etapes = [
   <Etape numero={5} titre="Qui voit quoi ?" ancre="qui-voit">
     <CeQueVoit slot="animation" />
     <p slot="decouverte">
-      HTTPS chiffre le trajet entre toi et un site : le Wi-Fi du café ne voit pas ce que tu tapes, mais le site, lui,
+      HTTPS chiffre le trajet entre toi et un site. Le Wi-Fi du café ne voit pas ce que tu tapes ; le site, lui,
       voit tout. Le <Terme id="chiffrement-bout-en-bout">chiffrement de bout en bout</Terme> va plus loin : même la
       messagerie qui transporte tes messages ne peut pas les lire.
     </p>
@@ -282,7 +286,7 @@ const etapes = [
         annoncé qu'il quitterait le marché plutôt que de s'y plier.
       </p>
       <p>
-        <strong>État au 25 novembre 2026</strong> : le projet de règlement européen contre les abus sexuels sur
+        <strong>État au 29 novembre 2026</strong> : le projet de règlement européen contre les abus sexuels sur
         enfants (dit « Chat Control ») n'a pas abouti. Selon le Conseil, les négociateur·rices se sont entendu·es en
         septembre sur la détection dans les contenus publics, limitée aux images déjà connues, mais pas sur les
         messages privés : les gouvernements veulent permettre aux services de les analyser volontairement, hors
@@ -305,9 +309,9 @@ const etapes = [
       <Sauvegarde />
     </div>
     <p slot="decouverte">
-      Une mise à jour corrige souvent une faille de sécurité. Le plus souvent, on n'est pas attaqué avant que le
-      correctif existe, mais après, parce qu'on ne l'a pas installé. Et une sauvegarde débranchée sauve tes fichiers
-      si tout le reste échoue.
+      Une mise à jour corrige souvent une faille de sécurité. Et le plus souvent, on n'est pas attaqué avant que le
+      correctif existe, mais après : parce qu'on ne l'a pas installé. Si tout le reste échoue, une sauvegarde
+      débranchée sauve tes fichiers.
     </p>
     <p slot="curieux">
       Un <Terme id="rancongiciel">rançongiciel</Terme> chiffre les fichiers et réclame une rançon. En France, l'ANSSI
@@ -324,7 +328,7 @@ const etapes = [
     <div slot="histoire">
       <p>
         Windows 10 n'est plus mis à jour depuis le 14 octobre 2025, sauf inscription à un programme de mises à jour
-        étendues, prolongé jusqu'en octobre 2027. Beaucoup d'ordinateurs ne peuvent pas passer à Windows 11 : le
+        étendues, prolongé jusqu'au 12 octobre 2027 (état au 29 novembre 2026). Beaucoup d'ordinateurs ne peuvent pas passer à Windows 11 : le
         cabinet Canalys estimait en 2023 que 240 millions de PC risquaient de devenir des déchets. Le module
         <a href="/modules/materialite/">La matérialité du numérique</a> parle de ce qu'ils deviennent.
       </p>
@@ -352,7 +356,7 @@ const etapes = [
     </p>
 
   <Sources
-    verifie="2026-11-25"
+    verifie="2026-11-29"
     sources={[
       { auteur: 'ANSSI', titre: 'Recommandations relatives à l’authentification multifacteur et aux mots de passe (v2.0)', url: 'https://messervices.cyber.gouv.fr/documents-guides/anssi-guide-authentification_multifacteur_et_mots_de_passe.pdf', type: 'primaire', annee: 2021 },
       { auteur: 'CNIL', titre: 'Délibération n° 2022-100 (recommandation sur les mots de passe)', url: 'https://cnil.fr/sites/cnil/files/atoms/files/deliberation-2022-100-du-21-juillet-2022_recommandation-aux-mots-de-passe.pdf', type: 'primaire', annee: 2022 },
@@ -367,7 +371,7 @@ const etapes = [
       { auteur: 'A. Adams, M. A. Sasse', titre: 'Users Are Not The Enemy (Communications of the ACM)', url: 'https://tlseminar.github.io/docs/usersnotenemy.pdf', type: 'recherche', annee: 1999, langue: 'en' },
       { auteur: 'L. F. Cranor (FTC)', titre: 'Time to rethink mandatory password changes', url: 'https://www.ftc.gov/policy/advocacy-research/tech-at-ftc/2016/03/time-rethink-mandatory-password-changes', type: 'primaire', annee: 2016, langue: 'en' },
       { auteur: 'L. F. Cranor et al.', titre: 'Helping Users Create Better Passwords (;login:)', url: 'https://www.usenix.net/system/files/login/articles/login1212_ur.pdf', type: 'recherche', annee: 2012, langue: 'en' },
-      { auteur: 'Have I Been Pwned', titre: 'Liste publique des fuites (API v3, état au 25 novembre 2026)', url: 'https://haveibeenpwned.com/api/v3/breaches', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'Have I Been Pwned', titre: 'Liste publique des fuites (API v3, état au 29 novembre 2026)', url: 'https://haveibeenpwned.com/api/v3/breaches', type: 'primaire', annee: 2026, langue: 'en' },
       { auteur: 'Have I Been Pwned', titre: 'API v3 : Pwned Passwords et k-anonymat', url: 'https://haveibeenpwned.com/API/v3', type: 'primaire', annee: 2026, langue: 'en' },
       { auteur: 'T. Hunt', titre: 'Understanding Have I Been Pwned’s use of SHA-1 and k-anonymity', url: 'https://www.troyhunt.com/understanding-have-i-been-pwneds-use-of-sha-1-and-k-anonymity/', type: 'site', annee: 2022, langue: 'en' },
       { auteur: 'CNIL', titre: 'France Travail : la CNIL enquête sur la fuite de données', url: 'https://www.cnil.fr/fr/france-travail-la-cnil-enquete-sur-la-fuite-de-donnees-et-donne-des-conseils-pour-se-proteger', type: 'primaire', annee: 2024 },
@@ -375,6 +379,7 @@ const etapes = [
       { auteur: 'CNIL', titre: 'Sanction de Free et Free Mobile (2026)', url: 'https://www.cnil.fr/fr/sanction-free-2026', type: 'primaire', annee: 2026 },
       { auteur: 'Google (K. Thomas, A. Moscicki)', titre: 'New research: how effective is basic account hygiene at preventing hijacking', url: 'https://security.googleblog.com/2019/05/new-research-how-effective-is-basic.html', type: 'recherche', annee: 2019, langue: 'en' },
       { auteur: 'W3C', titre: 'Web Authentication Level 3 (Recommandation)', url: 'https://www.w3.org/TR/webauthn-3/', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'FIDO Alliance', titre: 'Passkeys (passkeys synchronisées et liées à un appareil)', url: 'https://fidoalliance.org/passkeys/', type: 'site', annee: 2026, langue: 'en' },
       { auteur: 'FIDO Alliance', titre: 'Passkey Index (octobre 2026)', url: 'https://fidoalliance.org/wp-content/uploads/2026/10/Passkey-Index-October-2026.pdf', type: 'site', annee: 2026, langue: 'en' },
       { auteur: 'Uber', titre: 'Security update (septembre 2022)', url: 'https://www.uber.com/newsroom/security-update/', type: 'primaire', annee: 2022, langue: 'en' },
       { auteur: 'Cybermalveillance.gouv.fr', titre: 'Rapport d’activité 2025', url: 'https://www.cybermalveillance.gouv.fr/medias/2026/03/RA_2025_Cybermalveillance_gouv_fr.pdf', type: 'primaire', annee: 2026 },
@@ -401,6 +406,7 @@ const etapes = [
       { auteur: 'National Cryptologic Foundation', titre: 'Agnes Meyer Driscoll', url: 'https://cryptologicfoundation.org/ncf-history/agnes-meyer-driscoll/', type: 'site', langue: 'en' },
       { auteur: 'National Archives (Prologue)', titre: 'Navajo Code Talkers', url: 'https://www.archives.gov/publications/prologue/2001/winter/navajo-code-talkers.html', type: 'primaire', annee: 2001, langue: 'en' },
       { auteur: 'National WWII Museum', titre: 'American Indian Code Talkers', url: 'https://www.nationalww2museum.org/war/articles/american-indian-code-talkers', type: 'site', langue: 'en' },
+      { auteur: 'P. Bonavoglia', titre: 'Trithemius, Bellaso, Vigenère: Origins of the Polyalphabetic Ciphers (HistoCrypt 2020)', url: 'https://ep.liu.se/ecp/171/007/ecp2020_171_007.pdf', type: 'recherche', annee: 2020, langue: 'en' },
       { auteur: 'Euskal Kultura', titre: 'Les Basques de Guadalcanal : histoire contre mythe', url: 'https://www.euskalkultura.eus/english/news/sancho-de-beurko-elkartea-defends-the-role-of-the-other-basques-at-guadalcanal-1942-history-vs-myth', type: 'presse', langue: 'en' },
       { auteur: 'R. Rivest, A. Shamir, L. Adleman', titre: 'A Method for Obtaining Digital Signatures and Public-Key Cryptosystems', url: 'https://people.csail.mit.edu/rivest/Rsapaper.pdf', type: 'primaire', annee: 1978, langue: 'en' },
       { auteur: 'GCHQ', titre: 'James Ellis', url: 'https://www.gchq.gov.uk/person/james-ellis', type: 'primaire', langue: 'en' },
@@ -411,6 +417,7 @@ const etapes = [
       { auteur: 'NIST', titre: 'NIST releases first 3 finalized post-quantum encryption standards', url: 'https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards', type: 'primaire', annee: 2024, langue: 'en' },
       { auteur: 'NIST', titre: 'IR 8547 : Transition to Post-Quantum Cryptography Standards', url: 'https://csrc.nist.gov/pubs/ir/8547/final', type: 'primaire', annee: 2026, langue: 'en' },
       { auteur: 'C. Gidney', titre: 'How to factor 2048 bit RSA integers with less than a million noisy qubits', url: 'https://arxiv.org/abs/2505.15917', type: 'recherche', annee: 2025, langue: 'en' },
+      { auteur: 'Apple Security Research', titre: 'iMessage with PQ3: The new state of the art in quantum-secure messaging at scale', url: 'https://security.apple.com/blog/imessage-pq3/', type: 'primaire', annee: 2024, langue: 'en' },
       { auteur: 'Signal', titre: 'Quantum resistance and the Signal protocol (PQXDH)', url: 'https://signal.org/blog/pqxdh/', type: 'primaire', annee: 2023, langue: 'en' },
       { auteur: 'IETF', titre: 'RFC 9849 : TLS Encrypted Client Hello', url: 'https://www.rfc-editor.org/rfc/rfc9849.txt', type: 'primaire', annee: 2026, langue: 'en' },
       { auteur: 'Signal', titre: 'WhatsApp’s Signal Protocol integration is now complete', url: 'https://signal.org/blog/whatsapp-complete/', type: 'primaire', annee: 2016, langue: 'en' },

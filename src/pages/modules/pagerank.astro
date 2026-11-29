@@ -28,12 +28,12 @@ const etapes = [
 >
   <p class="tag" data-pagefind-ignore>Comment ça marche · <a href="/recommandation/">Recommander</a><EnConstruction /></p>
   <h1>PageRank : les liens comme des votes</h1>
-  <MiseAJour date="2026-11-25" evolutif="procédures de concurrence contre Google" />
+  <MiseAJour date="2026-11-29" evolutif="procédures de concurrence contre Google" />
   <p class="chapo seulement-debut">
-    Comment un moteur de recherche décide-t-il quelle page montrer en premier ? À la fin des
-    années 1990, une idée change tout : regarder qui pointe vers qui. Ajoute des liens dans un
-    petit web, suis un internaute qui clique au hasard, monte une ferme de liens… et découvre
-    que l'idée était bien plus ancienne que Google.
+    Tu tapes une recherche : pourquoi telle page arrive-t-elle en premier ? À la fin des années
+    1990, une idée change tout : regarder qui pointe vers qui. Ajoute des liens dans un petit web,
+    suis un internaute qui clique au hasard, monte une ferme de liens… et découvre que l'idée
+    était bien plus ancienne que Google.
   </p>
 
   <div class="reglages" data-pagefind-ignore>
@@ -49,7 +49,7 @@ const etapes = [
     <Reseau slot="animation" />
     <p slot="decouverte">
       Quand une page met un lien vers une autre, c'est un peu comme si elle la recommandait.
-      Compter les liens reçus donne un premier classement. PageRank fait mieux : un lien compte
+      Compter les liens reçus donne un premier classement. PageRank va plus loin : un lien compte
       davantage quand il vient d'une page elle-même importante.
     </p>
     <p slot="curieux">
@@ -93,7 +93,8 @@ const etapes = [
     <Surfeur slot="animation" />
     <p slot="decouverte">
       Brin et Page expliquent PageRank avec un internaute imaginaire qui clique au hasard. Fais-le
-      cliquer des milliers de fois et compare le temps qu'il passe sur chaque page au PageRank.
+      cliquer des milliers de fois, puis compare le temps qu'il passe sur chaque page au PageRank.
+      Surprise : les deux se ressemblent de plus en plus.
     </p>
     <p slot="curieux">
       Le PageRank d'une page, c'est la probabilité de trouver le surfeur sur cette page à un
@@ -126,8 +127,8 @@ const etapes = [
   <Etape numero={2} titre="Les fermes de liens" ancre="ferme">
     <Ferme slot="animation" />
     <p slot="decouverte">
-      Dès que les liens rapportent une place en tête, certains en fabriquent. Crée une ferme de
-      pages qui ne servent qu'à pointer vers la boutique, puis essaie la parade.
+      Dès que les liens rapportent une place en tête, certains en fabriquent. À toi de tricher :
+      crée une ferme de pages qui ne servent qu'à pointer vers la boutique. Puis essaie la parade.
     </p>
     <p slot="curieux">
       Une « ferme de liens » est un réseau de pages créées seulement pour se citer entre elles
@@ -224,7 +225,8 @@ const etapes = [
   <Etape numero={4} titre="Un classement, des milliards en jeu" ancre="concurrence">
     <p slot="decouverte">
       Être en tête des résultats vaut beaucoup d'argent. Le classement des moteurs de recherche
-      est donc devenu une affaire de concurrence, jugée par des tribunaux et des autorités.
+      est donc devenu une affaire de concurrence, jugée par des tribunaux et des autorités du
+      monde entier.
     </p>
     <p slot="curieux">
       Ces procédures ne portent pas sur PageRank lui-même. On reproche surtout à Google d'avoir
@@ -238,13 +240,13 @@ const etapes = [
       directement aux très grandes plateformes, sans avoir à démontrer un abus au cas par cas.
     </p>
     <div slot="decide">
-      <p><em>État au 25 novembre 2026.</em></p>
+      <p><em>État au 29 novembre 2026.</em></p>
       <ul>
         <li><strong>États-Unis.</strong> En août 2024, un tribunal fédéral de Washington juge que
           « Google est un monopole ». En septembre 2025, il lui interdit les contrats
           d'exclusivité et l'oblige à partager certaines données de son index avec des
           concurrents. Google et le
-          gouvernement ont fait appel ; au 25 novembre 2026, la cour d'appel n'a pas encore statué.
+          gouvernement ont fait appel ; au 29 novembre 2026, la cour d'appel n'a pas encore statué.
           Dans une autre affaire, sur la publicité en ligne, une juge de Virginie refuse en
           septembre 2026 d'obliger Google à vendre sa bourse publicitaire AdX ; elle lui impose
           plutôt pendant six ans des règles d'ouverture aux concurrents, sous surveillance. Le
@@ -291,7 +293,7 @@ const etapes = [
     </p>
 
   <Sources
-    verifie="2026-11-25"
+    verifie="2026-11-29"
     sources={[
       { auteur: 'S. Brin, L. Page', titre: 'The Anatomy of a Large-Scale Hypertextual Web Search Engine', url: 'http://infolab.stanford.edu/~backrub/google.html', type: 'primaire', annee: 1998, langue: 'en' },
       { auteur: 'L. Page (Stanford University)', titre: 'Brevet US 6,285,999 : Method for node ranking in a linked database', url: 'https://patents.google.com/patent/US6285999B1/en', type: 'primaire', annee: 2001, langue: 'en' },
@@ -310,12 +312,11 @@ const etapes = [
       { auteur: 'U.S. Department of Justice', titre: 'Department of Justice Wins Significant Remedies Against Google', url: 'https://www.justice.gov/opa/pr/department-justice-wins-significant-remedies-against-google', type: 'primaire', annee: 2025, langue: 'en' },
       { auteur: 'U.S. Department of Justice', titre: 'United States v. Google LLC (D.C. Cir. n° 26-5023), mémoire du gouvernement', url: 'https://www.justice.gov/atr/media/1454586/dl?inline=', type: 'primaire', annee: 2026, langue: 'en' },
       { auteur: 'Cour de justice de l’Union européenne', titre: 'Communiqué n° 135/24 (Google Shopping, C-48/22 P)', url: 'https://curia.europa.eu/jcms/upload/docs/application/pdf/2024-09/cp240135fr.pdf', type: 'primaire', annee: 2024 },
-      { auteur: 'Commission européenne', titre: 'Commission fines Google €890 million for breaches of the Digital Markets Act (IP/26/1670)', url: 'https://ec.europa.eu/commission/presscorner/detail/en/ip_26_1670', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'Commission européenne', titre: 'IP/26/1670 : amendes de 460 et 430 millions d’euros (890 millions au total) au titre du DMA', url: 'https://ec.europa.eu/commission/presscorner/detail/en/ip_26_1670', type: 'primaire', annee: 2026, langue: 'en' },
       { auteur: 'Japan Fair Trade Commission', titre: 'Cease and desist order against Google LLC', url: 'https://www.jftc.go.jp/en/pressreleases/yearly-2025/April/250415.html', type: 'primaire', annee: 2025, langue: 'en' },
       { auteur: 'U.S. DOJ', titre: 'United States v. Google, D.C. Cir. n° 26-5023 : mémoire du 21 octobre 2026', url: 'https://www.justice.gov/atr/media/1470911/dl', type: 'primaire', annee: 2026, langue: 'en' },
       { auteur: 'Al Jazeera', titre: 'US judge rejects bid to break up Google’s ad business (2 septembre 2026)', url: 'https://www.aljazeera.com/economy/2026/9/2/us-judge-rejects-bid-to-break-up-googles-ad-business', type: 'presse', annee: 2026, langue: 'en' },
       { auteur: 'U.S. DOJ', titre: 'Department of Justice Again Wins Substantial Relief Against Google', url: 'https://www.justice.gov/opa/pr/department-justice-again-wins-substantial-relief-against-google', type: 'primaire', annee: 2026, langue: 'en' },
-      { auteur: 'Commission européenne', titre: 'IP/26/1670 : amendes de 460 et 430 millions d’euros au titre du DMA', url: 'https://ec.europa.eu/commission/presscorner/detail/en/ip_26_1670', type: 'primaire', annee: 2026, langue: 'en' },
       { auteur: 'Cour de justice de l’UE', titre: 'Communiqué n° 164/26 : conclusions dans l’affaire C-826/24 P (Google AdSense)', url: 'https://curia.europa.eu/site/upload/docs/application/pdf/2026-11/cp260164fr.pdf', type: 'primaire', annee: 2026, langue: 'fr' },
       { auteur: 'Competition and Markets Authority', titre: 'Fair ranking conduct requirement (17 juin 2026)', url: 'https://assets.publishing.service.gov.uk/media/6a312d7acd3a3f24b55a5bff/_Fair_ranking_CR_notice_.pdf', type: 'primaire', annee: 2026, langue: 'en' },
     ]}

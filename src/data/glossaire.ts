@@ -238,7 +238,7 @@ export const GLOSSAIRE: Record<string, Entree> = {
   passkey: {
     terme: 'Passkey (clé d’accès)',
     definition:
-      "Une paire de clés créée par ton appareil pour un site précis : le site ne garde que la clé publique, la clé privée ne quitte pas l'appareil. Comme elle est liée au vrai domaine, un faux site ne peut pas s'en servir.",
+      "Une paire de clés créée par ton appareil pour un site précis : le site ne garde que la clé publique, la clé privée reste chez toi (sur l'appareil, ou dans ton trousseau chiffré si elle est synchronisée entre tes appareils). Comme elle est liée au vrai domaine, un faux site ne peut pas s'en servir.",
   },
   hachage: {
     terme: 'Hachage',
@@ -416,7 +416,7 @@ export const GLOSSAIRE: Record<string, Entree> = {
   'neurone-artificiel': {
     terme: 'Neurone artificiel',
     definition:
-      "Petite formule : il multiplie chacune de ses entrées par un poids, additionne, puis transforme le résultat. Des milliards de neurones, organisés en couches, forment un réseau de neurones.",
+      "Petite formule : il multiplie chacune de ses entrées par un poids, additionne, puis transforme le résultat. Organisés en couches, des neurones forment un réseau de neurones.",
     voirAussi: ['parametre'],
   },
   'parametre': {
@@ -428,7 +428,7 @@ export const GLOSSAIRE: Record<string, Entree> = {
   'descente-de-gradient': {
     terme: 'Descente de gradient',
     definition:
-      "Méthode d'apprentissage : on mesure l'erreur du modèle, on calcule dans quel sens elle diminue (la pente), et l'on corrige un peu les paramètres dans ce sens. On recommence des milliards de fois.",
+      "Méthode d'apprentissage : on mesure l'erreur du modèle, on calcule dans quel sens elle diminue (la pente), et l'on corrige un peu les paramètres dans ce sens. On recommence, des milliers de fois ou bien plus.",
     voirAussi: ['parametre'],
   },
   'attention': {

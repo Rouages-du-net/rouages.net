@@ -529,3 +529,12 @@ par algorithme, **sans reconnaissance faciale** ; l'expérimentation, prolongée
 - Nombre de travailleur·ses de Mechanical Turk pour ImageNet (≈ 49 000 ? 167 pays ?) : non vérifié.
 - Contestation de Gender Shades par Amazon : connue par le site de l'AJL seulement.
 - Parcours professionnel détaillé d'Inioluwa Deborah Raji et doctorat de Joy Buolamwini : non vérifiés.
+
+---
+
+## Vérifications du 29 novembre 2026 (passe de relecture)
+
+- **Gender Shades** (§ 8) : l'étude mesure la **classification de genre**, pas l'identification (point d'attention du § 8). Le 🟢 de l'étape « visages » disait seulement « reconnaître des visages… trois logiciels commerciaux » : précisé (« qui devinent, d'après une photo, si la personne est un homme ou une femme »).
+- **Composition des bases** : le 🟡 disait « surtout d'hommes à la peau claire » ; le dossier ne relève que la part de peaux claires (« 79.6% for IJB-A and 86.2% for Adience ») : texte aligné (« surtout de personnes à la peau claire (près de 80 % ou plus dans deux bases d'évaluation courantes en 2018) »).
+- **Encart « Qui décide ? »** : l'en-tête disait « État au 16 octobre 2026 » alors que la page était datée du 25 novembre ; passé au 29 novembre 2026. Recherches du jour (voir `ia-surveiller.md`, vérifications du 29 novembre 2026) : aucune proposition de loi sur la VSA adoptée (PPL n° 221, 402, 609 du Sénat) ; phrase ajoutée avec renvoi au module « Les IA qui surveillent » et à la PPL n° 609 (page du Sénat lue le 29/11/2026). Aucun changement trouvé sur l'art. 5 du règlement IA (omnibus, résumé seulement).
+- **Calculs du module** (`src/lib/voir.ts`, rejoués avec vite-node) : réseau de 828 paramètres (4 × 9 filtres + 4 biais + 784 poids + 4 biais ; « moins de 900 » juste) ; après 4 passages (un clic), 189 formes sur 200 jamais vues bien reconnues (94,5 %, « environ 95 % » du repli juste) ; 16 passages : 196 sur 200. Données de `Visages` identiques au tableau 4 de Gender Shades recopié au § 8.

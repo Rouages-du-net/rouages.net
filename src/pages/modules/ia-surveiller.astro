@@ -24,11 +24,12 @@ const etapes = [
 >
   <p class="tag" data-pagefind-ignore>Comment ça marche · <a href="/ia/">L'IA</a><EnConstruction /></p>
   <h1>Les IA qui surveillent</h1>
-  <MiseAJour date="2026-11-25" evolutif />
+  <MiseAJour date="2026-11-29" evolutif />
   <p class="chapo seulement-debut">
-    Ta banque surveille chacun de tes paiements, et des caméras de gares savent désormais signaler
-    une foule trop dense ou un sac abandonné. Règle un détecteur de fraude, regarde les vrais résultats
-    des caméras « intelligentes » des Jeux de Paris, puis découvre ce que la loi interdit.
+    Chaque fois que tu paies par carte, un logiciel de ta banque jette un œil au paiement. Dans
+    certaines gares, des caméras savent signaler une foule trop dense ou un sac abandonné. Ici, tu
+    vas régler un détecteur de fraude, regarder les vrais résultats des caméras « intelligentes »
+    des Jeux de Paris, puis découvrir ce que la loi interdit.
   </p>
 
   <div class="reglages" data-pagefind-ignore>
@@ -43,13 +44,13 @@ const etapes = [
   <Etape numero={0} titre="Repérer la fraude" ancre="fraude">
     <Alarme slot="animation" />
     <p slot="decouverte">
-      Chaque paiement par carte passe par un logiciel qui estime s'il est suspect. S'il l'est trop, il
-      est bloqué. Règle la sévérité du blocage et regarde qui se fait arrêter.
+      Chaque paiement par carte passe par un logiciel qui estime s'il est suspect. Trop suspect ? Il
+      est bloqué. À toi de régler la sévérité du blocage : regarde qui se fait arrêter.
     </p>
     <p slot="curieux">
-      La fraude est rare : environ un paiement sur 2 900. Du coup, même un bon détecteur déclenche
-      surtout des fausses alertes, car il y a énormément de paiements honnêtes un peu inhabituels
-      (un voyage, un gros achat). Toute surveillance de masse se heurte à ce problème : chercher un
+      La fraude est rare : environ un paiement par carte sur 3 400 en 2025. Résultat, même un bon
+      détecteur déclenche surtout des fausses alertes. Il y a tellement de paiements honnêtes un peu
+      inhabituels : un voyage, un gros achat, un cadeau. Toute surveillance de masse se heurte à ce problème : chercher un
       événement rare dans une foule de gens ordinaires, c'est déranger beaucoup d'innocent·es.
     </p>
     <p slot="ingenieur">
@@ -60,13 +61,16 @@ const etapes = [
     </p>
     <div slot="histoire">
       <p>
-        En 2024, selon l'Observatoire de la sécurité des moyens de paiement, présidé par la Banque de
-        France, environ 7,3 millions de paiements par carte émise en France ont été frauduleux, sur
-        environ 21 milliards. La fraude totale aux moyens de paiement reste juste sous 1,2 milliard
-        d'euros. L'Observatoire s'inquiète surtout de la fraude « par manipulation » (32 % des montants
-        fraudés), comme l'appel d'un faux conseiller bancaire : c'est alors la victime elle-même qui
-        valide le paiement, ce qu'un détecteur repère mal. Il note aussi que les réseaux criminels
-        utilisent désormais l'IA pour industrialiser leurs attaques.
+        En 2025, selon l'Observatoire de la sécurité des moyens de paiement, présidé par la Banque de
+        France, environ 6,6 millions de paiements par carte émise en France ont été frauduleux, sur
+        environ 22,4 milliards (hors retraits) : le taux de fraude sur la carte est à son plus bas
+        niveau historique. La fraude totale aux moyens de paiement atteint environ 1,24 milliard
+        d'euros. L'Observatoire s'inquiète surtout de la fraude « par manipulation », repartie à la
+        hausse (516 millions d'euros, 41,6 % de la fraude totale), comme l'appel d'un faux conseiller
+        bancaire : c'est alors la victime elle-même qui valide le paiement, ce qu'un détecteur repère
+        mal. Dans son rapport sur 2024, il notait que les réseaux criminels utilisent désormais l'IA
+        pour industrialiser leurs attaques ; il invite à son tour les banques à s'appuyer sur l'IA
+        pour mieux protéger leurs client·es.
       </p>
     </div>
     <p slot="mythes">
@@ -81,9 +85,9 @@ const etapes = [
   <Etape numero={1} titre="Des caméras qui signalent" ancre="cameras">
     <Signalements slot="animation" />
     <p slot="decouverte">
-      Pour les Jeux de Paris 2024, la France a autorisé, à titre d'essai, des logiciels qui analysent
-      les images des caméras et signalent certains événements à des agent·es. Choisis un événement et
-      regarde combien de signalements étaient justes.
+      Pour les Jeux de Paris 2024, la France a testé des logiciels qui regardent les images des
+      caméras et signalent certains événements à des agent·es. Choisis un événement : combien de
+      signalements étaient justes ?
     </p>
     <div slot="curieux">
       <p>
@@ -94,7 +98,7 @@ const etapes = [
       </p>
       <p>
         Les résultats varient beaucoup selon la tâche. Compter une foule ou repérer quelqu'un sur une
-        voie marche plutôt bien. Distinguer un sac oublié d'une personne assise, beaucoup moins : les
+        voie ? Plutôt bien. Distinguer un sac oublié d'une personne assise ? Beaucoup moins. Et les
         erreurs tombent sur celles et ceux qui restent immobiles dans l'espace public, notamment les
         personnes sans domicile.
       </p>
@@ -128,8 +132,9 @@ const etapes = [
         l'état, ne heurte les libertés publiques ni dans sa conception ni dans sa mise en œuvre », et
         que l'abandon, la prolongation ou la pérennisation sont « un choix politique qui ne relève pas
         de la mission du comité ». En février 2025, un rapport du Sénat recommande de prolonger l'expérimentation avant
-        toute pérennisation. Une première prolongation, glissée dans une loi sur la sécurité dans les
-        transports, est censurée par le Conseil constitutionnel en avril 2025. La loi du 20 mars 2026 sur les Jeux de 2030 la reconduit finalement jusqu'au
+        toute pérennisation. Une première prolongation (jusqu'au 1ᵉʳ mars 2027), glissée dans une loi
+        sur la sûreté dans les transports, est censurée par le Conseil constitutionnel le 24 avril
+        2025, comme « cavalier législatif » : un ajout sans lien avec le texte de départ. La loi du 20 mars 2026 sur les Jeux de 2030 la reconduit finalement jusqu'au
         31 décembre 2027, avec un nouveau rapport d'évaluation attendu le 30 septembre 2027 ; le Conseil
         constitutionnel la juge conforme.
       </p>
@@ -142,7 +147,7 @@ const etapes = [
         par le comité, alerte sur le risque de biais, par exemple des équipements de personnes
         handicapées pris pour des objets interdits. Pour Amnesty International France, les Jeux ont servi de tremplin pour banaliser ces
         technologies, des mesures « expérimentales » finissant par devenir la norme. État au
-        25 novembre 2026.
+        29 novembre 2026.
       </p>
     </div>
     <p slot="mythes">
@@ -156,12 +161,12 @@ const etapes = [
   <!-- Étape 2 -->
   <Etape numero={2} titre="Ce que la loi interdit" ancre="interdits">
     <p slot="decouverte">
-      L'Union européenne a fixé une liste d'usages de l'IA tout simplement interdits. Plusieurs
-      concernent la surveillance.
+      Certains usages de l'IA sont tout simplement interdits dans l'Union européenne. Plusieurs
+      touchent à la surveillance.
     </p>
     <div slot="curieux">
       <p>
-        Depuis le 2 février 2025, le règlement européen sur l'IA interdit notamment : de noter des
+        État au 29 novembre 2026. Depuis le 2 février 2025, le règlement européen sur l'IA interdit notamment : de noter des
         personnes selon leur comportement social quand cette note les pénalise dans d'autres domaines ;
         de prédire qu'une personne commettra une infraction sur la seule base de son profil ; de
         déduire les émotions des gens au travail ou à l'école, sauf pour des raisons médicales ou de
@@ -178,7 +183,8 @@ const etapes = [
     <p slot="ingenieur">
       Le règlement distingue les usages interdits, listés à son article 5, des systèmes « à haut
       risque », comme le tri automatique de candidatures, qui restent autorisés mais encadrés. Après
-      une modification adoptée en 2026, les obligations de ceux de l'annexe III, dont le recrutement,
+      une modification adoptée en 2026 (l'« omnibus numérique », publié au Journal officiel de l'UE
+      le 24 juillet 2026), les obligations de ceux de l'annexe III, dont le recrutement,
       s'appliqueront à partir du 2 décembre 2027 (voir <a href="/modules/ia-classer/#personnes">Les
       IA qui classent</a>).
     </p>
@@ -215,17 +221,21 @@ const etapes = [
     </p>
 
   <Sources
-    verifie="2026-11-25"
+    verifie="2026-11-29"
     sources={[
+      { auteur: 'Observatoire de la sécurité des moyens de paiement', titre: 'Rapport annuel 2025 (annexe 5, tableaux T5 et T6)', url: 'https://www.banque-france.fr/system/files/2026-09/Rapport_2025_de_l_OSMP.pdf', type: 'primaire', annee: 2026 },
+      { auteur: 'Banque de France', titre: 'L’Observatoire salue la maîtrise globale de la fraude… mais appelle à la mobilisation contre la fraude par manipulation (communiqué, 7 septembre 2026)', url: 'https://www.banque-france.fr/system/files/2026-09/CP-OSMP-2026_20260907.pdf', type: 'primaire', annee: 2026 },
       { auteur: 'Observatoire de la sécurité des moyens de paiement', titre: 'Rapport 2024, annexe 5 : dossier statistique', url: 'https://www.banque-france.fr/system/files/2025-09/OSMP-2024_Annexe-5_Dossier-statistique.pdf', type: 'primaire', annee: 2025 },
       { auteur: 'Banque de France', titre: 'Une fraude maîtrisée sur l’ensemble des moyens de paiement… (communiqué, 9 septembre 2025)', url: 'https://www.banque-france.fr/system/files/2025-09/CP-OSMP-2024_20250909.pdf', type: 'primaire', annee: 2025 },
       { auteur: 'Conseil constitutionnel', titre: 'Décision n° 2023-850 DC du 17 mai 2023 (loi relative aux Jeux olympiques et paralympiques de 2024)', url: 'https://www.conseil-constitutionnel.fr/decision/2023/2023850DC.htm', type: 'primaire', annee: 2023 },
       { auteur: 'F. Dumont, M.-P. de La Gontrie (Sénat)', titre: 'Vidéoprotection algorithmique, sécurité privée : après les JOP, jouons les prolongations (rapport d’information n° 374)', url: 'https://www.senat.fr/rap/r24-374/r24-3745.html', type: 'primaire', annee: 2025 },
+      { auteur: 'Conseil constitutionnel', titre: 'Décision n° 2025-878 DC du 24 avril 2025 (loi relative au renforcement de la sûreté dans les transports)', url: 'https://www.conseil-constitutionnel.fr/decision/2025/2025878DC.htm', type: 'primaire', annee: 2025 },
       { auteur: 'Comité d’évaluation de l’expérimentation', titre: 'Expérimentation de traitements algorithmiques d’images légalement collectées au moyen de systèmes de vidéoprotection (rapport, janvier 2025)', url: 'https://www.vie-publique.fr/files/rapport/pdf/297322.pdf', type: 'primaire', annee: 2025 },
       { auteur: 'Conseil constitutionnel', titre: 'Décision n° 2026-902 DC du 19 mars 2026 (loi relative aux Jeux olympiques et paralympiques de 2030)', url: 'https://www.conseil-constitutionnel.fr/decision/2026/2026902DC.htm', type: 'primaire', annee: 2026 },
       { auteur: 'I. Florennes (Sénat)', titre: 'Proposition de loi n° 221 visant à autoriser le traitement algorithmique des images de vidéoprotection dans les transports en commun', url: 'https://www.senat.fr/leg/ppl25-221.pdf', type: 'primaire', annee: 2025 },
       { auteur: 'Amnesty International France', titre: 'Voici comment le gouvernement a prolongé la vidéosurveillance algorithmique', url: 'https://www.amnesty.fr/actualites/voici-comment-le-gouvernement-a-prolonge-la-videosurveillance-algorithmique/', type: 'site', annee: 2025 },
       { auteur: 'Union européenne', titre: 'Règlement (UE) 2024/1689 sur l’intelligence artificielle, article 5', url: 'https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=OJ:L_202401689', type: 'primaire', annee: 2024 },
+      { auteur: 'Lewis Silkin (cabinet d’avocats)', titre: 'The Digital Omnibus on AI enters into force today (27 juillet 2026)', url: 'https://www.lewissilkin.com/insights/2026/07/27/the-digital-omnibus-on-ai-enters-into-force-today', type: 'site', annee: 2026, langue: 'en' },
       { auteur: 'Z. Yang (MIT Technology Review)', titre: 'China just announced a new social credit law. Here’s what it means', url: 'https://www.technologyreview.com/2022/11/22/1063605/china-announced-a-new-social-credit-law-what-does-it-mean/', type: 'presse', annee: 2022, langue: 'en' },
       { auteur: 'V. Brussee (MERICS)', titre: 'China’s social credit score – untangling myth from reality', url: 'https://merics.org/en/short-analysis/chinas-social-credit-score-untangling-myth-reality', type: 'recherche', annee: 2022, langue: 'en' },
       { auteur: 'Sénat', titre: 'Proposition de loi n° 402 (2025-2026) : analyse vidéo automatique contre le vol', url: 'https://www.senat.fr/leg/ppl25-402.html', type: 'primaire', annee: 2026, langue: 'fr' },

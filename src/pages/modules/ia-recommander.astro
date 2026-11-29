@@ -29,12 +29,12 @@ const etapes = [
 >
   <p class="tag" data-pagefind-ignore>Comment ça marche · <a href="/ia/">L'IA</a> · <a href="/recommandation/">Recommander</a><EnConstruction /></p>
   <h1>Les IA qui recommandent</h1>
-  <MiseAJour date="2026-11-25" evolutif="procédures européennes contre les plateformes, recherche sur les effets" />
+  <MiseAJour date="2026-11-29" evolutif="procédures européennes contre les plateformes, recherche sur les effets" />
   <p class="chapo seulement-debut">
-    La vidéo suivante, le morceau d'après, l'article en haut du fil : quelqu'un a choisi pour
-    toi. Ce quelqu'un est un programme, qui optimise un objectif fixé par une entreprise. Note
-    des vidéos, regarde le modèle découvrir des goûts cachés, change ce qu'il optimise, et
-    observe les boucles qu'il peut créer.
+    La vidéo suivante, le morceau d'après, l'article en haut de ton fil : quelqu'un a choisi pour
+    toi. Ce quelqu'un est un programme. Et il poursuit un objectif fixé par une entreprise. Ici,
+    tu vas noter des vidéos, regarder le modèle deviner des goûts cachés, changer ce qu'il
+    optimise, et observer les boucles qu'il peut créer.
   </p>
 
   <div class="reglages" data-pagefind-ignore>
@@ -49,14 +49,14 @@ const etapes = [
   <Etape numero={0} titre="Les gens qui te ressemblent" ancre="voisins">
     <Voisins slot="animation" />
     <p slot="decouverte">
-      Note quelques vidéos. Le système cherche les personnes qui ont noté comme toi, et te
-      propose ce qu'elles ont aimé. Il ne sait rien du contenu des vidéos.
+      Note quelques vidéos. Le système cherche les personnes qui ont noté comme toi, puis te
+      propose ce qu'elles ont aimé. Le plus surprenant ? Il ne sait rien du contenu des vidéos.
     </p>
     <p slot="curieux">
       C'est le <Terme id="filtrage-collaboratif">filtrage collaboratif</Terme> : « les personnes
-      qui ont aimé ceci ont aussi aimé cela ». Il marche sans comprendre les vidéos, mais il a
-      besoin de beaucoup de notes. Une nouvelle vidéo que personne n'a encore vue ne peut pas
-      être recommandée : c'est le problème du « démarrage à froid ».
+      qui ont aimé ceci ont aussi aimé cela ». Pas besoin de comprendre les vidéos ; en revanche,
+      il lui faut beaucoup de notes. Une vidéo toute neue, que personne n'a encore vue ? Impossible
+      à recommander : c'est le problème du « démarrage à froid ».
     </p>
     <p slot="ingenieur">
       La ressemblance est la corrélation de Pearson des notes sur les vidéos vues par les deux
@@ -94,13 +94,14 @@ const etapes = [
   <Etape numero={1} titre="Des goûts cachés" ancre="gouts">
     <GoutsCaches slot="animation" />
     <p slot="decouverte">
-      Le modèle place chaque vidéo et chaque personne sur une carte, puis les déplace pour que
-      les notes prédites ressemblent aux vraies. Entraîne-le et regarde les vidéos se ranger.
+      Le modèle pose chaque vidéo et chaque personne sur une carte, au hasard. Puis il les déplace,
+      petit à petit, jusqu'à ce que ses notes prédites ressemblent aux vraies. Entraîne-le, et
+      regarde les vidéos se ranger toutes seules.
     </p>
     <p slot="curieux">
-      Personne ne lui a dit qu'il existe de la cuisine ou du sport : il découvre des « goûts
-      cachés » dans les notes. Les plateformes utilisent des centaines de ces dimensions, et
-      ajoutent tout ce qu'elles savent : ce que tu regardes jusqu'au bout, ce que tu passes,
+      Personne ne lui a dit qu'il existe de la cuisine ou du sport : il découvre ces « goûts
+      cachés » dans les notes. Ici, la carte n'a que deux dimensions ; les plateformes en utilisent
+      des centaines (256 par vidéo chez YouTube en 2016), et ajoutent tout ce qu'elles savent : ce que tu regardes jusqu'au bout, ce que tu passes,
       l'heure, l'appareil.
     </p>
     <p slot="ingenieur">
@@ -139,13 +140,14 @@ const etapes = [
   <Etape numero={2} titre="Ce qu'on optimise" ancre="objectif">
     <Fil slot="animation" />
     <p slot="decouverte">
-      Un système de recommandation ne cherche pas « ce qui est bien pour toi ». Il maximise
-      un objectif choisi par l'entreprise. Fais glisser le curseur et regarde ton fil changer.
+      Un système de recommandation ne cherche pas « ce qui est bien pour toi ». Il pousse un
+      chiffre vers le haut : l'objectif choisi par l'entreprise. Fais glisser le curseur, et
+      regarde ton fil changer.
     </p>
     <p slot="curieux">
       Ce qui se mesure facilement (clics, temps passé, partages) devient l'objectif, même si ce
-      n'est qu'une approximation de ce qu'on veut vraiment. Une vidéo peut retenir l'attention
-      sans faire plaisir. Les plateformes ajustent régulièrement leurs objectifs, et disent
+      n'est qu'une approximation de ce qu'on veut vraiment. Tu le sais d'expérience : une vidéo
+      peut te retenir sans te faire plaisir. Les plateformes ajustent régulièrement leurs objectifs, et disent
       chercher un équilibre.
     </p>
     <p slot="ingenieur">
@@ -190,8 +192,8 @@ const etapes = [
   <Etape numero={3} titre="La boucle de popularité" ancre="boucle">
     <Boucle slot="animation" />
     <p slot="decouverte">
-      Quand on montre aux gens ce qui est déjà populaire, ça le rend encore plus populaire.
-      Compare deux mondes : avec et sans classement visible.
+      Montre aux gens ce qui est déjà populaire, et ça devient encore plus populaire. Compare
+      deux mondes : l'un avec un classement visible, l'autre sans.
     </p>
     <p slot="curieux">
       Un succès précoce, même dû au hasard, attire plus d'écoutes, donc plus de
@@ -201,7 +203,8 @@ const etapes = [
     </p>
     <p slot="ingenieur">
       Simulation : chaque auditeur choisit un morceau avec une probabilité proportionnelle à
-      sa qualité, mélangée (à 95 %) avec sa part des écoutes passées. L'inégalité est mesurée
+      sa qualité ; dans le monde avec classement, cette qualité est pondérée à 95 % par la part
+      du morceau dans les écoutes passées. L'inégalité est mesurée
       par l'indice de Gini (0 : tous égaux ; 1 : un seul prend tout).
     </p>
     <div slot="histoire">
@@ -231,9 +234,9 @@ const etapes = [
   <!-- Étape 4 -->
   <Etape numero={4} titre="Une bulle autour de toi ?" ancre="bulle">
     <p slot="decouverte">
-      Si le fil ne te montre que ce qui te ressemble, finis-tu enfermé·e dans une
-      <Terme id="bulle-de-filtre">bulle de filtre</Terme> ? La question est sérieuse, et les
-      recherches ne donnent pas une réponse simple. Elles distinguent ce que l'algorithme
+      Si ton fil ne te montre que ce qui te ressemble, finis-tu enfermé·e dans une
+      <Terme id="bulle-de-filtre">bulle de filtre</Terme> ? La question est sérieuse. Et les
+      recherches ne donnent pas de réponse simple. Elles distinguent ce que l'algorithme
       choisit, ce que nous choisissons nous-mêmes, et l'effet sur nos opinions.
     </p>
     <div slot="curieux">
@@ -314,7 +317,7 @@ const etapes = [
         les fonctionnalités addictives.
       </p>
       <p>
-        <em>État au 25 novembre 2026.</em> La Commission européenne a publié des
+        <em>État au 29 novembre 2026.</em> La Commission européenne a publié des
         <strong>conclusions préliminaires</strong> sur la « conception addictive » de TikTok
         (6 février 2026), puis d'Instagram et de Facebook (10 juillet 2026), en visant
         notamment leurs systèmes de recommandation très personnalisés. Le 6 novembre 2026, elle
@@ -336,7 +339,7 @@ const etapes = [
         nécessaire. Le 14 septembre 2026, le gouvernement a notifié à la Commission européenne une
         nouvelle version : l'interdiction viserait les réseaux sociaux qui ont au moins une de dix
         fonctionnalités jugées à risque, comme la lecture automatique ou le défilement infini. Au
-        25 novembre 2026, le Parlement ne l'a pas encore examinée.
+        29 novembre 2026, le Parlement ne l'a pas encore examinée.
       </p>
     </div>
     <p slot="mythes">
@@ -374,7 +377,7 @@ const etapes = [
     </p>
 
   <Sources
-    verifie="2026-11-25"
+    verifie="2026-11-29"
     sources={[
       { auteur: 'D. Goldberg, D. Nichols, B. Oki, D. Terry (Xerox PARC)', titre: 'Using Collaborative Filtering to Weave an Information Tapestry (rapport CSL-92-10)', url: 'https://ftp.mirrorservice.org/sites/www.bitsavers.org/pdf/xerox/parc/techReports/CSL-92-10_Using_Collaborative_Filtering_to_Weave_an_Information_Tapestry.pdf', type: 'primaire', annee: 1992, langue: 'en' },
       { auteur: 'P. Resnick, N. Iacovou, M. Suchak, P. Bergstrom, J. Riedl', titre: 'GroupLens: An Open Architecture for Collaborative Filtering of Netnews', url: 'https://presnick.people.si.umich.edu/papers/cscw94/GroupLens.htm', type: 'primaire', annee: 1994, langue: 'en' },

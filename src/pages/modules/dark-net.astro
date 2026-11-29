@@ -25,12 +25,12 @@ const etapes = [
 >
   <p class="tag" data-pagefind-ignore>Comment ça marche<EnConstruction /></p>
   <h1>Le dark net, sans fantasme</h1>
-  <MiseAJour date="2026-11-02" evolutif />
+  <MiseAJour date="2026-11-29" evolutif="statistiques de Tor, annuaire SecureDrop, financement du Tor Project" />
   <p class="chapo seulement-debut">
-    On en parle comme d'un continent caché, immense et inquiétant. La réalité est plus petite et plus
-    intéressante : un réseau qui protège l'anonymat en faisant passer chaque demande par trois
-    relais. Suis une demande, couche par couche, puis découvre qui s'en sert, et ce que ce réseau ne
-    protège pas.
+    On t'en a sûrement parlé comme d'un continent caché, immense et inquiétant. La réalité est plus
+    petite, et bien plus intéressante : un réseau qui protège l'anonymat en faisant passer chaque
+    demande par trois relais. Suis une demande, couche par couche. Puis découvre qui s'en sert, et ce
+    que ce réseau ne protège pas.
   </p>
 
   <div class="reglages" data-pagefind-ignore>
@@ -46,7 +46,7 @@ const etapes = [
     <p slot="decouverte">
       Deux mots qu'on confond souvent. Le <strong>web profond</strong> (<em>deep web</em>), ce sont
       toutes les pages que les moteurs de recherche n'indexent pas : ta messagerie, ton compte
-      bancaire, un intranet. Tu t'en sers tous les jours. Le <strong>dark web</strong>, ce sont les
+      bancaire, un intranet. Tu y vas tous les jours sans le savoir. Le <strong>dark web</strong>, ce sont les
       sites accessibles seulement par un réseau d'anonymat comme Tor, avec des adresses en
       <code>.onion</code>.
     </p>
@@ -57,14 +57,15 @@ const etapes = [
         mise à jour publiée depuis) : le reste sert à aller sur le web ordinaire, anonymement.
       </p>
       <p>
-        En septembre 2026, Tor Metrics estimait à environ 3,2 millions le nombre moyen d'utilisateur·rices
-        connecté·es chaque jour directement au réseau. Ce sont des estimations, pas un comptage de
-        personnes.
+        État au 29 novembre 2026 : en novembre, Tor Metrics estimait le plus souvent à environ 3 millions
+        le nombre d'utilisateur·rices connecté·es chaque jour directement au réseau (valeur médiane),
+        avec quelques jours de pics à plusieurs dizaines de millions. Ce sont des estimations, pas un
+        comptage de personnes.
       </p>
     </div>
     <p slot="ingenieur">
-      Tor Metrics compte aussi environ 675 000 adresses <code>.onion</code> uniques par jour
-      (septembre 2026). Une adresse n'est pas un site : beaucoup sont éphémères ou servent à des
+      Tor Metrics compte aussi environ 520 000 adresses <code>.onion</code> uniques par jour
+      (valeur médiane de novembre 2026, contre 675 000 en septembre). Une adresse n'est pas un site : beaucoup sont éphémères ou servent à des
       applications. On parle parfois de <em>darknet</em> pour le réseau et de <em>dark web</em> pour
       les sites qu'il héberge ; les définitions varient.
     </p>
@@ -88,12 +89,12 @@ const etapes = [
     <Oignon slot="animation" />
     <p slot="decouverte">
       Sur le web ordinaire, ton fournisseur d'accès voit quels sites tu visites, et chaque site voit
-      ton adresse. Tor cache ce lien en faisant passer ta demande par trois relais, chacun ne
-      connaissant qu'un morceau du chemin. Avance pas à pas.
+      ton adresse. Tor casse ce lien : ta demande passe par trois relais, et chacun ne connaît qu'un
+      morceau du chemin. Avance pas à pas.
     </p>
     <p slot="curieux">
       Comme un oignon, la demande est enveloppée de plusieurs couches de chiffrement. Chaque relais en
-      retire une, avec sa propre clé, et découvre seulement à qui la passer. Les relais sont des
+      épluche une, avec sa propre clé, et découvre seulement à qui la passer. Les relais sont des
       ordinateurs tenus pour l'essentiel par des bénévoles.
     </p>
     <div slot="ingenieur">
@@ -120,7 +121,7 @@ const etapes = [
       <Illustration id="roger-dingledine" />
       <p>
         En 2002, Roger Dingledine, rejoint par Nick Mathewson, annonce une première version du réseau
-        Tor (« The Onion Router »), ouvert au public en 2003 et décrit en 2004 avec Paul Syverson. L'association Tor Project naît en 2006. Son
+        Tor (à l'origine « The Onion Routing »), ouvert au public en 2003 et décrit en 2004 avec Paul Syverson. L'association Tor Project naît en 2006. Son
         financement est mixte : en 2023-2024, environ 35 % venait du gouvernement américain, contre
         53,5 % deux ans plus tôt, le reste d'entreprises, de fondations, de dons et d'autres États.
       </p>
@@ -138,8 +139,9 @@ const etapes = [
   <Etape numero={2} titre="Des sites sans adresse" ancre="onion">
     <p slot="decouverte">
       Un site <code>.onion</code> cache aussi sa propre adresse. La personne qui le visite et le
-      serveur qui l'héberge passent chacun par leurs relais, et se retrouvent à mi-chemin, sur un
-      relais choisi comme « point de rendez-vous ». Aucun des deux ne connaît l'adresse de l'autre.
+      serveur qui l'héberge passent chacun par leurs relais. Ils se retrouvent à mi-chemin, sur un
+      relais choisi comme « point de rendez-vous ». Résultat : aucun des deux ne connaît l'adresse de
+      l'autre.
     </p>
     <div slot="curieux">
       <p>
@@ -185,8 +187,8 @@ const etapes = [
   <!-- Étape 3 -->
   <Etape numero={3} titre="Ce que Tor ne protège pas" ancre="limites">
     <p slot="decouverte">
-      Tor cache qui parle à qui. Il ne rend ni invisible, ni intouchable. La documentation officielle
-      le dit elle-même, et plusieurs affaires judiciaires le montrent.
+      Tor cache qui parle à qui. Il ne rend ni invisible, ni intouchable. Sa documentation officielle
+      le dit elle-même, et plusieurs affaires judiciaires l'ont montré.
     </p>
     <div slot="curieux">
       <p>
@@ -246,7 +248,7 @@ const etapes = [
     </p>
 
   <Sources
-    verifie="2026-11-02"
+    verifie="2026-11-29"
     sources={[
       { auteur: 'R. Dingledine, N. Mathewson, P. Syverson', titre: 'Tor: The Second-Generation Onion Router (USENIX Security)', url: 'https://svn-archive.torproject.org/svn/projects/design-paper/tor-design.pdf', type: 'primaire', annee: 2004, langue: 'en' },
       { auteur: 'Onion Routing (NRL)', titre: 'Brief Selected History', url: 'https://www.onion-router.net/History.html', type: 'primaire', langue: 'en' },

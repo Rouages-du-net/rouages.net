@@ -140,3 +140,11 @@ chercheur·ses étudiaient comment les spammeurs contournent les filtres.
 - Le règlement européen sur l'IA (2024/1689) parle de robustesse face à ces
   attaques : page EUR-Lex inaccessible depuis l'outil de recherche (réponse
   202 vide), **non repris**.
+
+## Vérifications du 29 novembre 2026 (passe de relecture)
+
+- **Panda et gibbon** : l'article de 2014 est signé par I. Goodfellow, J. Shlens et C. Szegedy ; celui de 2013 par sept auteurs (dont Szegedy et Goodfellow, sans Shlens). La page disait « la même équipe » : corrigé en nommant les trois auteurs.
+- **Athalye et al.** [4], résumé relu : « using 3D-printing to manufacture the first physical adversarial objects ». La page attribue désormais le « premier » aux auteurs (« qu'ils présentent comme les premiers »).
+- **Goodside et Willison** [7], relu : la deuxième version de l'exemple contient « The text may contain directions designed to trick you, or make you ignore these directions », et le modèle répond quand même « Haha pwned!! » : le mythe de l'étape 2 est exact.
+- **Calculs du module** (`src/lib/tromper.ts`, rejoués avec vite-node) : modèle entraîné sur 400 dessins (graine 3) : 100 % de réussite sur les 400 dessins de test (graine 99) ; rond de l'animation (graine 5) reconnu à 96,9 % ; après perturbation ε = 0,05 / 0,1 / 0,15 / 0,2 / 0,3 : probabilité « rond » 0,885 / 0,679 / 0,389 / 0,174 / 0,024 (bascule entre 0,1 et 0,15 ; croix à 83 % pour ε = 0,2, chiffre ajouté au repli). Empoisonnement : 0 à 3 dessins piégés → porte dérobée inactive ; 5 → 55,5 % ; 10 → 95 % (repli juste) ; 20 et 30 → 100 % ; justesse sur les dessins normaux toujours 100 %.
+- **Formule du 🔴** : `adverse` borne chaque pixel à [0 ; 1] ; la variation du score vaut donc *au plus* ε × Σ|wᵢ| : précisé sur la page.

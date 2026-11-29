@@ -31,11 +31,11 @@ const etapes = [
 >
   <p class="tag" data-pagefind-ignore>Comment ça marche<EnConstruction /></p>
   <h1>La matérialité du numérique</h1>
-  <MiseAJour date="2026-11-25" evolutif />
+  <MiseAJour date="2026-11-29" evolutif="procès de l’Eagle S, chiffres de l’AIE et des entreprises" />
   <p class="chapo seulement-debut">
-    Le numérique n'est pas « dans les nuages ». Un message voyage par des câbles au fond des océans, une photo
-    dort sur des disques qui consomment de l'électricité et de l'eau, un téléphone contient des métaux extraits
-    au Congo ou en Chine, et finit un jour en déchet. Ce module suit ces objets, chiffres à l'appui, en disant à
+    Le numérique n'est pas « dans les nuages ». Ton message voyage par des câbles au fond des océans. Tes photos
+    dorment sur des disques qui boivent de l'électricité et de l'eau. Ton téléphone contient des métaux extraits
+    au Congo ou en Chine, et finira un jour en déchet. Ce module suit ces objets, chiffres à l'appui, en disant à
     chaque fois d'où vient le chiffre et ce qu'il compte.
   </p>
 
@@ -51,23 +51,23 @@ const etapes = [
   <Etape numero={0} titre="Où passe ton message ?" ancre="cables">
     <Trajet slot="animation" />
     <p slot="decouverte">
-      Un message envoyé de Paris à Lagos ne passe pas par l'espace : il voyage par des fibres optiques, sous les
-      routes puis au fond de la mer. Plus de 1,5 million de kilomètres de <Terme id="cable-sous-marin">câbles
-      sous-marins</Terme> relient les continents.
+      Tu envoies un message de Paris à Lagos. Il ne passe pas par l'espace : il file dans des fibres optiques,
+      sous les routes, puis au fond de la mer. Plus de 1,5 million de kilomètres de <Terme id="cable-sous-marin">câbles
+      sous-marins</Terme> sont en service entre les continents.
     </p>
     <div slot="curieux">
       <Illustration id="cables-sous-marins" />
       <p>
-      Au large, un câble n'est pas plus épais qu'un tuyau d'arrosage, et il est simplement posé sur le fond.
-      Environ deux cents pannes par an, aux deux tiers causées par la pêche et les ancres. Une soixantaine de
-      navires câbliers dans le monde les réparent : en 2024, une réparation a pris 51 jours en moyenne, le temps
-      d'obtenir les autorisations et un navire.
+      Au large, un câble n'est pas plus épais qu'un tuyau d'arrosage. Il est simplement posé sur le fond. On
+      compte environ deux cents pannes par an, aux deux tiers causées par la pêche et les ancres. Pour réparer,
+      une soixantaine de navires câbliers dans le monde. En 2024, une réparation a pris 51 jours en moyenne : le
+      temps d'obtenir les autorisations et un navire.
     </p>
     </div>
     <p slot="ingenieur">
-      Les géants du numérique (Google, Meta, Microsoft, Amazon) utilisaient 75 % de la capacité des câbles en
-      2025 et en financent de plus en plus. En Afrique, le câble 2Africa (45 000 km, plus de 33 pays) est achevé
-      en 2025. Le module <a href="/modules/entree-a-la-page/#voyage">De l'Entrée à la page</a> suit les paquets
+      Les géants du numérique (Google, Meta, Microsoft, Amazon) représentaient 75 % de la capacité utilisée
+      des câbles en 2025, et en financent de plus en plus. Autour de l'Afrique, le cœur du câble 2Africa (45 000 km,
+      plus de 33 pays) est achevé en novembre 2025. Le module <a href="/modules/entree-a-la-page/#voyage">De l'Entrée à la page</a> suit les paquets
       sur ce chemin.
     </p>
     <div slot="histoire">
@@ -75,7 +75,9 @@ const etapes = [
         En février 2024, trois câbles sont endommagés en mer Rouge, très probablement par l'ancre d'un cargo
         touché par un missile houthi. Le 25 décembre 2024, en mer Baltique, le pétrolier <em>Eagle S</em> est
         accusé d'avoir rompu des câbles en traînant son ancre ; la Russie nie toute implication. État au
-        6 novembre 2026 : la cour d'appel d'Helsinki a relancé la procédure en août 2026.
+        29 novembre 2026 : le tribunal d'Helsinki s'était déclaré incompétent en octobre 2025, mais la cour
+        d'appel a relancé la procédure le 27 août 2026. Cette décision pouvait encore être portée devant la Cour
+        suprême, et les trois officiers ont quitté la Finlande.
       </p>
     </div>
     <p slot="mythes">
@@ -92,12 +94,12 @@ const etapes = [
     <p slot="decouverte">
       Le « cloud », ce sont des <Terme id="datacenter">centres de données</Terme> : des bâtiments remplis
       d'ordinateurs allumés jour et nuit, qu'il faut alimenter et refroidir. En 2025, ils ont consommé près de
-      500 TWh, un peu plus de 1,5 % de l'électricité mondiale, en hausse de plus de 15 % en un an.
+      500 TWh (485 selon l'AIE) : un peu plus de 1,5 % de l'électricité mondiale, en hausse de plus de 15 % en un an.
     </p>
     <p slot="curieux">
-      Ce chiffre comprend tout : messageries, vidéos, sites, stockage de photos. L'IA n'en est pas encore la
+      Ce chiffre comprend tout : messageries, vidéos, sites, stockage de tes photos. L'IA n'en fait pas encore la
       majorité, mais c'est elle qui fait grimper la courbe : l'AIE prévoit un doublement d'ici 2030. Et la
-      moyenne cache des écarts : certaines régions concentrent les centres, au point de peser sur leur réseau
+      moyenne cache des écarts. Certaines régions concentrent les centres, au point de peser sur leur réseau
       électrique.
     </p>
     <div slot="ingenieur">
@@ -123,9 +125,9 @@ const etapes = [
   <Etape numero={2} titre="Ce que pèse un téléphone avant d'être allumé" ancre="telephone">
     <Telephone slot="animation" />
     <p slot="decouverte">
-      L'essentiel de l'empreinte d'un téléphone est fait avant même qu'on l'allume : extraire les métaux, graver
-      les puces, assembler, transporter. Pour un smartphone, la fabrication représente la grande majorité de son
-      empreinte carbone.
+      Ton téléphone a déjà fait l'essentiel de son empreinte avant que tu l'allumes : extraire les métaux,
+      graver les puces, assembler, transporter. Pour un smartphone, la fabrication pèse la grande majorité de
+      son empreinte carbone (99 % selon l'ADEME).
     </p>
     <p slot="curieux">
       En France, la fabrication des équipements représente 60 % de l'empreinte carbone du numérique, l'usage
@@ -150,7 +152,8 @@ const etapes = [
     <Estimations slot="animation" />
     <p slot="decouverte">
       Combien coûte une recherche, une question à un agent conversationnel, une heure de vidéo ? Les chiffres
-      publiés varient de 1 à 100. Ce n'est pas qu'on se trompe : chacun ne compte pas la même chose.
+      publiés varient de 1 à plus de 100. Quelqu'un se trompe ? Pas forcément : chacun ne compte pas la même
+      chose.
     </p>
     <div slot="curieux">
       <p>
@@ -164,8 +167,8 @@ const etapes = [
     <p slot="ingenieur">
       Pour la part du numérique dans les émissions mondiales, une revue de 2021 (Freitag et al.) donne 2,1 à
       3,9 % en corrigeant les estimations publiées ; l'Arcep retient « 3 à 4 % ». Les chercheuses Sasha Luccioni
-      et Emma Strubell ont montré qu'un modèle génératif « à tout faire » coûte bien plus qu'un modèle spécialisé
-      pour la même tâche.
+      et Emma Strubell, avec Yacine Jernite, ont montré qu'un modèle génératif « à tout faire » coûte bien plus
+      qu'un modèle spécialisé pour la même tâche.
     </p>
     <p slot="mythes">
       <strong>« Une heure de vidéo, c'est des kilomètres en voiture. »</strong> Ce chiffre venait d'une erreur
@@ -179,9 +182,9 @@ const etapes = [
   <Etape numero={4} titre="Et après ?" ancre="apres">
     <Dechets slot="animation" />
     <p slot="decouverte">
-      Un appareil finit en déchet. En 2022, le monde a produit 62 millions de tonnes de déchets électroniques,
-      7,8 kg par personne, et seule une petite partie est recyclée de façon documentée. Le geste qui compte le
-      plus : garder ses appareils longtemps.
+      Tout appareil finit en déchet. En 2022, le monde a produit 62 millions de tonnes de déchets électroniques :
+      7,8 kg par personne. Seule une petite partie est recyclée de façon documentée. Le geste qui compte le
+      plus ? Garder tes appareils longtemps.
     </p>
     <p slot="curieux">
       Ces déchets ne sont pas surtout des téléphones : téléphones, ordinateurs portables et routeurs font
@@ -200,7 +203,8 @@ const etapes = [
         Agbogbloshie, à Accra, a été présenté comme la « plus grande décharge électronique du monde ». Les
         chercheur·ses Maja van der Velden et Martin Oteng-Ababio ont démonté ce mythe : une cour de ferraille de
         moins d'un demi-kilomètre carré, où l'on démontait surtout des voitures et des métaux. Le site a été rasé
-        en juillet 2021 ; quelque 10 000 ferrailleurs y travaillaient.
+        en juillet 2021 ; quelque 10 000 ferrailleurs y travaillaient. Les dangers, eux, étaient bien réels :
+        câbles brûlés, plomb, mercure.
       </p>
     </div>
     <p slot="mythes">
@@ -225,7 +229,7 @@ const etapes = [
     </p>
 
   <Sources
-    verifie="2026-11-25"
+    verifie="2026-11-29"
     sources={[
       { auteur: 'TeleGeography', titre: 'Submarine Cable Frequently Asked Questions', url: 'https://www2.telegeography.com/submarine-cable-faqs-frequently-asked-questions', type: 'site', annee: 2026, langue: 'en' },
       { auteur: 'M. Brookes', titre: 'Réponse écrite à la U.S.-China Economic and Security Review Commission (navires câbliers)', url: 'https://www.uscc.gov/sites/default/files/2026-04/Rear_Admiral_Mike_Brookes_Question_for_the_Record_Response.pdf', type: 'primaire', annee: 2026, langue: 'en' },

@@ -79,7 +79,7 @@ const jours = Array.from({ length: JOURS }, (_, i) => i);
           : 'Un petit écart dans l’historique suffit : la patrouille va toujours en A, y trouve des délits, et B semble calme. La prévision se confirme d’elle-même.'
         : plus
           ? 'En comparant à présence égale, le modèle découvre que B a plus de délits et y envoie la patrouille la plupart du temps.'
-          : 'À présence égale, les deux quartiers ont à peu près le même taux de délits : le modèle ne s’enferme plus dans A.';
+          : 'La patrouille passe encore en B un jour sur cinq : à présence égale, les deux quartiers ont à peu près le même taux de délits, et B ne passe plus pour calme.';
     }
     radios.forEach((x) => x.addEventListener('input', maj));
     maj();

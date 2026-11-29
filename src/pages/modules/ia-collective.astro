@@ -28,11 +28,12 @@ const etapes = [
 >
   <p class="tag" data-pagefind-ignore>Comment ça marche · <a href="/intelligence-collective/">L'intelligence collective</a><EnConstruction /></p>
   <h1>L'IA, fruit d'une intelligence collective</h1>
-  <MiseAJour date="2026-10-24" evolutif />
+  <MiseAJour date="2026-11-29" evolutif />
   <p class="chapo seulement-debut">
-    Une IA qui écrit n'a rien inventé seule : elle a lu des textes écrits par des millions de
-    personnes, et d'autres personnes lui ont appris ce qu'est une bonne réponse. Tire des exemples
-    d'entraînement, déchiffre un mot avec des internautes, puis apprends à une IA ce que tu préfères.
+    Une IA qui écrit n'a rien inventé seule. Elle a lu des textes écrits par des millions de
+    personnes, et d'autres personnes lui ont appris ce qu'est une bonne réponse. Tu vas tirer des
+    exemples d'entraînement, déchiffrer un mot avec des internautes, puis apprendre à une IA ce que
+    tu préfères. Et peut-être reconnaître, au passage, un peu de ton propre travail.
   </p>
 
   <div class="reglages" data-pagefind-ignore>
@@ -47,9 +48,9 @@ const etapes = [
   <Etape numero={0} titre="Des milliards de pages" ancre="donnees">
     <Melange slot="animation" />
     <p slot="decouverte">
-      Pour apprendre à écrire, un modèle de langage lit d'énormes quantités de textes. D'où
-      viennent-ils ? Regarde le mélange qui a servi à entraîner GPT-3 en 2020, et tire des exemples
-      au hasard.
+      Pour apprendre à écrire, un modèle de langage avale d'énormes quantités de textes. Mais d'où
+      viennent-ils ? Regarde le mélange qui a servi à entraîner GPT-3 en 2020, puis tire des
+      exemples au hasard.
     </p>
     <p slot="curieux">
       Pages web, articles d'encyclopédie, livres : chaque exemple d'entraînement est un morceau de
@@ -87,9 +88,9 @@ const etapes = [
   <Etape numero={1} titre="Un mot pour un livre" ancre="recaptcha">
     <Recaptcha slot="animation" />
     <p slot="decouverte">
-      Pour prouver qu'on n'est pas un robot, on a longtemps recopié deux mots déformés. L'un d'eux
-      servait à numériser de vieux livres. Regarde comment des inconnu·es, sans se concerter, se
-      mettent d'accord sur un mot.
+      Tu te souviens des deux mots déformés à recopier pour prouver que tu n'es pas un robot ?
+      L'un d'eux servait à numériser de vieux livres. Regarde comment des inconnu·es, sans se
+      concerter, se mettent d'accord sur un mot.
     </p>
     <p slot="curieux">
       L'un des deux mots est déjà connu : si tu le tapes juste, tu es sans doute humain·e, et ta
@@ -124,8 +125,8 @@ const etapes = [
   <Etape numero={2} titre="Étiqueter le monde" ancre="annoter">
     <p slot="decouverte">
       Pour qu'une IA reconnaisse un chat sur une photo, il a fallu que des personnes écrivent
-      « chat » sous des milliers de photos. Pour qu'elle repère un message haineux, il a fallu que
-      d'autres en lisent et en classent. Qui fait ce travail, et à quel prix ?
+      « chat » sous des milliers de photos. Pour qu'elle repère un message haineux, d'autres ont
+      dû en lire et en classer, beaucoup. Qui fait ce travail ? Et à quel prix ?
     </p>
     <p slot="curieux">
       Ce travail d'<Terme id="annotation">annotation</Terme> est découpé en micro-tâches payées à la pièce, souvent sous-traitées
@@ -179,9 +180,9 @@ const etapes = [
   <Etape numero={3} titre="Préférer une réponse" ancre="preferer">
     <Recompense slot="animation" />
     <p slot="decouverte">
-      Après avoir lu des milliards de textes, un modèle sait continuer une phrase, pas forcément
-      répondre utilement. Des personnes comparent alors ses réponses deux par deux. Joue les
-      annotateur·rices, et regarde ce que le modèle apprend.
+      Après avoir lu des milliards de textes, un modèle sait continuer une phrase. Répondre
+      utilement, c'est autre chose. Alors des personnes comparent ses réponses, deux par deux.
+      Joue les annotateur·rices, et regarde ce que le modèle apprend de toi.
     </p>
     <p slot="curieux">
       Chaque comparaison dit seulement « celle-ci plutôt que celle-là ». À partir de milliers de
@@ -194,8 +195,9 @@ const etapes = [
       C'est l'apprentissage par renforcement à partir de retours humains (en anglais <em>RLHF</em>).
       Le modèle de score, ou « modèle de récompense », suppose que la probabilité de préférer A à B
       vaut 1 / (1 + e<sup>score(B) − score(A)</sup>) : c'est le modèle de Bradley-Terry, ajusté ici
-      dans ton navigateur. L'IA est ensuite entraînée par <Terme id="apprentissage-automatique">apprentissage
-      automatique</Terme> à produire des réponses à haut score.
+      dans ton navigateur. L'IA est ensuite réglée par apprentissage par renforcement (une forme
+      d'<Terme id="apprentissage-automatique">apprentissage automatique</Terme>) pour produire des
+      réponses à haut score.
     </p>
     <div slot="histoire">
       <p>
@@ -207,8 +209,8 @@ const etapes = [
       <p>
         En 2022, OpenAI décrit InstructGPT : « une équipe d'environ 40
         sous-traitant·es » recrutée via Upwork et Scale AI compare les réponses. Les réponses d'un
-        modèle de 1,3 milliard de paramètres ainsi entraîné sont préférées à celles de GPT-3, cent
-        fois plus gros. Parmi les 19 annotateur·rices qui ont répondu à une enquête volontaire, les
+        modèle de 1,3 milliard de paramètres ainsi entraîné sont préférées à celles de GPT-3, plus
+        de cent fois plus gros (175 milliards). Parmi les 19 annotateur·rices qui ont répondu à une enquête volontaire, les
         nationalités les plus représentées sont philippine et bangladaise (22 % chacune), puis
         américaine (17 %). Les auteur·rices l'écrivent : le modèle est aligné sur « les
         démonstrations et les préférences fournies par nos annotateur·rices ».
@@ -225,7 +227,7 @@ const etapes = [
   <Etape numero={4} titre="L’IA médiatrice ?" ancre="mediatrice">
     <p slot="decouverte">
       Et dans l'autre sens ? Une IA nourrie par l'intelligence collective peut-elle aider des groupes
-      humains à se mettre d'accord ? Une expérience l'a testé.
+      humains à se mettre d'accord ? Une équipe de chercheur·ses a voulu en avoir le cœur net.
     </p>
     <p slot="curieux">
       Dans l'expérience, de petits groupes donnent leur avis sur une question de société, et une IA
@@ -275,7 +277,7 @@ const etapes = [
         <tr><td>Les auteur·rices du web, de Wikipédia, des livres</td><td>Les textes dont le modèle apprend la langue et les connaissances.</td><td>Rarement : ces textes ont été écrits pour d'autres lecteur·rices.</td></tr>
         <tr><td>Les internautes des reCAPTCHA</td><td>Des millions de mots déchiffrés.</td><td>Souvent pas : il s'agissait de prouver qu'on n'est pas un robot.</td></tr>
         <tr><td>Les annotateur·rices</td><td>Les étiquettes, les tris, le filtrage des contenus violents.</td><td>Oui, mais leur travail reste invisible, souvent mal payé.</td></tr>
-        <tr><td>Les comparateur·rices de réponses</td><td>Les préférences qui façonnent le ton et les priorités de l'IA.</td><td>Oui ; ce sont quelques dizaines de personnes pour des millions d'utilisateur·rices.</td></tr>
+        <tr><td>Les comparateur·rices de réponses</td><td>Les préférences qui façonnent le ton et les priorités de l'IA.</td><td>Oui ; pour InstructGPT (2022), une quarantaine de personnes pour des millions d'utilisateur·rices.</td></tr>
       </tbody>
     </table>
     </div>
@@ -287,7 +289,7 @@ const etapes = [
     </p>
 
   <Sources
-    verifie="2026-10-24"
+    verifie="2026-11-29"
     sources={[
       { auteur: 'Common Crawl', titre: 'Page d’accueil', url: 'https://commoncrawl.org/', type: 'primaire', langue: 'en' },
       { auteur: 'T. Brown et al. (OpenAI)', titre: 'Language Models are Few-Shot Learners (section 2.2, tableau 2.2)', url: 'https://arxiv.org/abs/2005.14165', type: 'recherche', annee: 2020, langue: 'en' },

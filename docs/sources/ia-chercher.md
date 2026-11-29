@@ -644,3 +644,13 @@ n'est pas un problème de plus court chemin, mais un problème d'**appariement**
 - Ce que fait réellement Google Maps pour les itinéraires en voiture : non public.
 - Chiffres UPS plus récents (« 100 millions de miles ») : seulement dans des études de cas
   secondaires.
+
+## Vérifications du 29 novembre 2026 (passe de relecture)
+
+Grille : [`docs/relecture/ia-chercher.md`](../relecture/ia-chercher.md).
+
+- T. Taylor, A. Dorin, K. Korb, « Digital Genesis », arXiv 1512.02100 — https://arxiv.org/abs/1512.02100 — R, en, **lu** (introduction) : Barricelli « while working in von Neumann's group at the Institute of Advanced Studies (IAS) in Princeton over the period 1953–1956 ». Le « dès 1953 » de la page est confirmé (la date exacte du premier calcul reste non vérifiée).
+- W. Cook, site « Traveling Salesman Problem » — https://www.math.uwaterloo.ca/tsp/ — relu : record résolu 85 900 villes (pla85900), plus grand problème routier 81 998 bars de Corée ; aucun record plus récent affiché.
+- Calculs des animations refaits avec `src/lib/chercher.ts` (scripts dans le scratchpad, non versionnés) : Dijkstra 167 carrefours / 27 min ; A* 34 / 27 min ; poids 5 : 22 / 81 min ; 8 hameaux : 2 520 tournées, optimum 571 km, au plus proche 612 km, 2-opt 571 km ; fourmis : référence 2-opt atteinte dès la 5ᵉ génération ; sac : optimum 75 points pour 9 kg, trouvé à la 12ᵉ génération avec la graine 2.
+- Correction de vocabulaire : l'animation utilise la distance de Manhattan (pâtés de maisons sans obstacle), pas la distance « à vol d'oiseau » (récit de Nilsson pour Shakey) : 🟢 et légende corrigés.
+- Karp 1972 : le voyageur de commerce est NP-difficile parce qu'il contient le circuit hamiltonien, l'un des 21 problèmes NP-complets de Karp (Johnson 2012, § 4 ci-dessus) : formulation corrigée.

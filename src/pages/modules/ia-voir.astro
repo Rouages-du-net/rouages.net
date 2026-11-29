@@ -28,12 +28,12 @@ const etapes = [
 >
   <p class="tag" data-pagefind-ignore>Comment ça marche · <a href="/ia/">L'IA</a><EnConstruction /></p>
   <h1>Les IA qui voient</h1>
-  <MiseAJour date="2026-11-25" evolutif="règles sur la reconnaissance faciale et la vidéoprotection" />
+  <MiseAJour date="2026-11-29" evolutif="règles sur la reconnaissance faciale et la vidéoprotection" />
   <p class="chapo seulement-debut">
-    Ton téléphone reconnaît ton visage, une application trouve le nom d'une plante, une
-    voiture repère un piéton. Pourtant, une machine ne voit que des nombres. Dessine, filtre,
-    entraîne un petit réseau qui apprend à reconnaître des formes, puis regarde ce qui se
-    passe quand on applique tout cela à des visages.
+    Ton téléphone reconnaît ton visage. Une application trouve le nom d'une plante. Une voiture
+    repère un piéton. Le plus étonnant ? Une machine ne voit que des nombres. Ici, tu vas
+    dessiner, filtrer, entraîner un petit réseau qui apprend à reconnaître des formes, puis
+    regarder ce qui se passe quand on applique tout cela à des visages.
   </p>
 
   <div class="reglages" data-pagefind-ignore>
@@ -48,8 +48,8 @@ const etapes = [
   <Etape numero={0} titre="Une image, ce sont des nombres" ancre="pixels">
     <Pixels slot="animation" />
     <p slot="decouverte">
-      Dessine dans la grille. À droite, voici ce que reçoit vraiment l'ordinateur : un tableau
-      de nombres, un par petit carré (un pixel). 0, c'est vide ; 255, c'est plein.
+      Dessine dans la grille. À droite, voici ce que reçoit vraiment l'ordinateur : pas un dessin,
+      mais un tableau de nombres, un par petit carré (un pixel). 0, c'est vide ; 255, c'est plein.
     </p>
     <p slot="curieux">
       Une photo en couleur a trois nombres par pixel : la quantité de rouge, de vert et de
@@ -78,9 +78,9 @@ const etapes = [
   <Etape numero={1} titre="Des filtres pour voir les bords" ancre="filtres">
     <Convolution slot="animation" />
     <p slot="decouverte">
-      Pour retrouver une forme, on commence par chercher ses bords. On fait glisser sur
-      l'image une petite grille de 9 coefficients, le « filtre », et l'on calcule une somme
-      pour chaque pixel. Change de filtre et compare.
+      Pour retrouver une forme, on commence par chercher ses bords. Comment ? On fait glisser
+      sur l'image une petite grille de 9 coefficients, le « filtre », et l'on calcule une somme
+      pour chaque pixel. Change de filtre, et compare.
     </p>
     <p slot="curieux">
       Cette opération s'appelle une <Terme id="convolution">convolution</Terme>. Le même filtre
@@ -110,8 +110,8 @@ const etapes = [
   <Etape numero={2} titre="Un réseau qui apprend ses filtres" ancre="reseau">
     <Formes slot="animation" />
     <p slot="decouverte">
-      Ce petit réseau n'a jamais vu de forme. Entraîne-le sur 400 dessins, puis dessine un
-      cercle, un carré, un triangle ou une croix : il te dit ce qu'il reconnaît.
+      Ce petit réseau n'a jamais vu de forme. Entraîne-le sur 400 dessins. Puis dessine à ton
+      tour un cercle, un carré, un triangle ou une croix : il te dit ce qu'il reconnaît.
     </p>
     <p slot="curieux">
       Le réseau a 4 filtres de 3 × 3 qui partent du hasard. À chaque erreur, la
@@ -164,13 +164,15 @@ const etapes = [
   <Etape numero={3} titre="Quand l'image est un visage" ancre="visages">
     <Visages slot="animation" />
     <p slot="decouverte">
-      Les mêmes techniques servent à reconnaître des visages. Mais un système peut marcher très
-      bien pour certaines personnes et beaucoup moins pour d'autres. Compare les taux d'erreur
-      mesurés en 2018 sur trois logiciels commerciaux.
+      Les mêmes techniques servent à analyser des visages. Mais un système peut très bien marcher
+      pour certaines personnes, et beaucoup moins pour d'autres. Compare les taux d'erreur mesurés
+      en 2018 sur trois logiciels commerciaux qui devinent, d'après une photo, si la personne est
+      un homme ou une femme.
     </p>
     <p slot="curieux">
-      Ces écarts viennent en grande partie des photos d'entraînement et de test, longtemps
-      composées surtout d'hommes à la peau claire. Une erreur de reconnaissance faciale n'a pas
+      D'où viennent ces écarts ? En grande partie des photos d'entraînement et de test, longtemps
+      composées surtout de personnes à la peau claire (près de 80 % ou plus dans deux bases
+      d'évaluation courantes en 2018). Une erreur de reconnaissance faciale n'a pas
       les mêmes conséquences pour déverrouiller un téléphone que pour une enquête de police.
     </p>
     <p slot="ingenieur">
@@ -202,7 +204,7 @@ const etapes = [
       </p>
     </div>
     <div slot="decide">
-      <p><em>État au 16 octobre 2026.</em></p>
+      <p><em>État au 29 novembre 2026.</em></p>
       <p>
         Depuis le 2 février 2025, le règlement européen sur l'IA interdit de constituer des
         bases de reconnaissance faciale « par le moissonnage non ciblé d'images faciales
@@ -221,7 +223,9 @@ const etapes = [
         constitutionnel a validé en mars 2026 sa reconduction jusqu'au 31 décembre 2027. Hors de cette
         expérimentation, ces logiciels restent interdits sur la voie publique : en janvier 2026, le Conseil
         d'État a donné raison à la CNIL contre la ville de Nice, qui voulait repérer automatiquement les
-        voitures mal garées devant les écoles. La CNIL
+        voitures mal garées devant les écoles. Des propositions de loi voudraient autoriser ces
+        logiciels plus largement ; aucune n'est adoptée (voir <a href="/modules/ia-surveiller/#cameras">Les
+        IA qui surveillent</a>). La CNIL
         rappelle les risques de ces technologies ; l'association La Quadrature du Net y voit
         « une pierre de plus à l'édifice de la surveillance algorithmique de l'espace public » ;
         le Conseil constitutionnel a jugé en 2023 que le dispositif poursuit un objectif de
@@ -253,7 +257,7 @@ const etapes = [
     </p>
 
   <Sources
-    verifie="2026-11-25"
+    verifie="2026-11-29"
     sources={[
       { auteur: 'NIST', titre: 'Fiftieth Anniversary of First Digital Image Marked', url: 'https://www.nist.gov/news-events/news/2007/05/fiftieth-anniversary-first-digital-image-marked', type: 'site', annee: 2007, langue: 'en' },
       { auteur: 'R. A. Kirsch (Journal of Research of NIST)', titre: 'Precision and Accuracy in Scientific Imaging', url: 'https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=905116', type: 'primaire', annee: 2010, langue: 'en' },
@@ -286,6 +290,7 @@ const etapes = [
       { auteur: 'Conseil constitutionnel', titre: 'Décision n° 2025-878 DC du 24 avril 2025', url: 'https://www.conseil-constitutionnel.fr/decision/2025/2025878DC.htm', type: 'primaire', annee: 2025 },
       { auteur: 'Conseil constitutionnel', titre: 'Décision n° 2026-902 DC du 19 mars 2026 (loi JO 2030)', url: 'https://www.conseil-constitutionnel.fr/decision/2026/2026902DC.htm', type: 'primaire', annee: 2026 },
       { auteur: 'La Quadrature du Net', titre: 'Jeux Olympiques 2030 : vous reprendriez bien un peu de VSA ?', url: 'https://www.laquadrature.net/2025/07/28/jeux-olympiques-2030-vous-reprendriez-bien-un-peu-de-vsa/', type: 'site', annee: 2025 },
+      { auteur: 'Sénat', titre: 'Proposition de loi n° 609 (2025-2026) : généraliser la vidéoprotection algorithmique', url: 'https://www.senat.fr/dossier-legislatif/ppl25-609.html', type: 'primaire', annee: 2026 },
       { auteur: 'Conseil d’État', titre: 'Nice : le traitement algorithmique des images de vidéosurveillance de la voie publique n’est, en l’état actuel de la loi, pas autorisé (30 janvier 2026)', url: 'https://conseil-etat.fr/actualites/nice-le-traitement-algorithmique-des-images-de-videosurveillance-de-la-voie-publique-n-est-en-l-etat-actuel-de-la-loi-pas-autorise', type: 'primaire', annee: 2026, langue: 'fr' },
     ]}
   />

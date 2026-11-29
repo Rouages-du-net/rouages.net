@@ -28,11 +28,12 @@ const etapes = [
 >
   <p class="tag" data-pagefind-ignore>Comment ça marche · <a href="/ia/">L'IA</a><EnConstruction /></p>
   <h1>Les IA qui jouent</h1>
-  <MiseAJour date="2026-10-25" />
+  <MiseAJour date="2026-11-29" />
   <p class="chapo seulement-debut">
-    Les jeux sont le terrain d'essai de l'IA depuis ses débuts. Affronte une IA qui voit toute la
-    partie d'avance, regarde des boîtes d'allumettes apprendre le morpion, puis choisis un coup en
-    jouant des centaines de parties au hasard.
+    Depuis ses débuts, l'IA s'entraîne sur des jeux : les règles sont claires, et on sait qui a
+    gagné. Ici, tu vas affronter une IA qui voit toute la partie d'avance. Puis tu regarderas des
+    boîtes d'allumettes apprendre le morpion. Et tu choisiras un coup en jouant des centaines de
+    parties… au hasard.
   </p>
 
   <div class="reglages" data-pagefind-ignore>
@@ -47,17 +48,17 @@ const etapes = [
   <Etape numero={0} titre="L’arbre des coups" ancre="arbre">
     <Arbre slot="animation" />
     <p slot="decouverte">
-      Pour jouer au morpion sans jamais perdre, il suffit de tout prévoir : chaque coup, chaque
-      réponse, jusqu'à la fin. Joue contre une IA qui fait exactement ça, et regarde combien de
-      positions elle examine.
+      Comment ne jamais perdre au morpion ? Tout prévoir : chaque coup, chaque réponse, jusqu'à la
+      fin de la partie. L'IA d'en face fait exactement ça. Joue contre elle, et regarde combien de
+      positions elle examine avant chaque coup.
     </p>
     <p slot="curieux">
-      L'IA dessine dans sa mémoire un arbre : la position actuelle, puis une branche par coup
-      possible, puis une branche par réponse, et ainsi de suite. Elle suppose que son adversaire
-      choisit toujours la réponse la pire pour elle, et elle choisit le coup dont la pire suite est
-      la meilleure. C'est la méthode <Terme id="minimax">minimax</Terme>. L'élagage alpha-bêta
-      permet d'abandonner une branche dès qu'on sait qu'elle ne sera pas choisie : même coup, bien
-      moins de calcul.
+      Dans sa mémoire, l'IA dessine un arbre. Au pied, la position actuelle ; puis une branche par
+      coup possible, une branche par réponse, et ainsi de suite. Elle est pessimiste : elle suppose
+      que tu choisis toujours la réponse la pire pour elle. Et elle prend le coup dont la pire suite
+      est la meilleure. C'est la méthode <Terme id="minimax">minimax</Terme>. L'élagage alpha-bêta
+      lui fait gagner du temps : dès qu'une branche ne sera pas choisie, elle l'abandonne. Même
+      coup, bien moins de calcul.
     </p>
     <p slot="ingenieur">
       Depuis la grille vide, minimax examine 549 946 positions ; avec l'élagage alpha-bêta, 18 297
@@ -93,14 +94,14 @@ const etapes = [
   <Etape numero={1} titre="Apprendre en jouant" ancre="apprendre">
     <Menace slot="animation" />
     <p slot="decouverte">
-      Et si, au lieu de tout calculer, on apprenait en jouant ? MENACE est fait de boîtes
-      d'allumettes et de perles de couleur. Fais-lui jouer des centaines de parties.
+      Et si, au lieu de tout calculer, on apprenait en jouant ? MENACE n'est fait que de boîtes
+      d'allumettes et de perles de couleur. Pas d'ordinateur. Fais-lui jouer des centaines de
+      parties, et regarde-le progresser.
     </p>
     <p slot="curieux">
-      Personne n'explique les règles de stratégie à MENACE. Il tire ses coups au hasard, mais pas
-      tous avec la même chance : les coups qui ont mené à des victoires gagnent des perles, ceux qui
-      ont mené à des défaites en perdent. Partie après partie, les bons coups deviennent les plus
-      probables. C'est l'<Terme id="renforcement">apprentissage par renforcement</Terme> : des
+      Personne n'explique la stratégie à MENACE. Il tire ses coups au hasard, mais pas tous avec la
+      même chance. Un coup a mené à la victoire ? Il gagne des perles. À la défaite ? Il en perd.
+      Partie après partie, les bons coups deviennent les plus probables. C'est l'<Terme id="renforcement">apprentissage par renforcement</Terme> : des
       essais, des erreurs, et une récompense à la fin.
     </p>
     <p slot="ingenieur">
@@ -121,8 +122,9 @@ const etapes = [
       <p>
         En 1992, TD-Gammon, de Gerald Tesauro (IBM), apprend le backgammon en jouant contre
         lui-même. Fin 1991, sa première version avait perdu de peu (13 points en 51 parties) contre
-        des champions du monde comme Bill Robertie et Paul Magriel ; elle surpasse alors tous les
-        programmes, y compris Neurogammon, qui imitait des parties d'experts.
+        d'anciens champions du monde, Bill Robertie et Paul Magriel, et contre Malcolm Davis ; elle
+        surpasse alors tous les programmes, y compris Neurogammon, qui imitait des parties
+        d'experts.
       </p>
     </div>
     <p slot="mythes">
@@ -136,14 +138,14 @@ const etapes = [
   <Etape numero={2} titre="Le go et le hasard" ancre="go">
     <MonteCarlo slot="animation" />
     <p slot="decouverte">
-      Au go, il y a bien trop de coups possibles pour explorer l'arbre, même quelques coups à
-      l'avance. Une idée étonnante : jouer au hasard. Pour chaque coup, finis des parties au hasard,
-      et compte combien sont gagnées.
+      Au go, l'arbre est bien trop grand, même pour voir quelques coups à l'avance. Alors voici une
+      idée étonnante : jouer au hasard. Pour chaque coup possible, finis des parties n'importe
+      comment, et compte combien sont gagnées.
     </p>
     <p slot="curieux">
-      Une partie jouée au hasard ne veut rien dire. Mais des centaines de parties, si : un bon
-      coup laisse plus de chances de gagner, même quand la suite est jouée n'importe comment. C'est
-      la méthode de Monte-Carlo, du nom du casino. AlphaGo l'a combinée avec deux <Terme
+      Une partie jouée au hasard ne veut rien dire. Des centaines, si : après un bon coup, on gagne
+      plus souvent, même quand la suite est jouée n'importe comment. C'est la méthode de
+      Monte-Carlo, du nom du casino. AlphaGo l'a combinée avec deux <Terme
       id="neurone-artificiel">réseaux de neurones</Terme> : l'un propose les coups les plus
       prometteurs à explorer, l'autre estime qui va gagner sans finir la partie.
     </p>
@@ -180,25 +182,25 @@ const etapes = [
   <!-- Étape 3 -->
   <Etape numero={3} titre="Cartes cachées" ancre="cartes-cachees">
     <p slot="decouverte">
-      Aux échecs et au go, tout est sur le plateau. Au poker, tu ne vois pas les cartes des autres,
-      et eux bluffent. Comment une IA peut-elle jouer quand elle ne sait pas tout ?
+      Aux échecs et au go, tout est sur le plateau. Au poker, non : tu ne vois pas les cartes des
+      autres, et ils bluffent. Comment jouer quand on ne sait pas tout ?
     </p>
     <p slot="curieux">
-      Il ne suffit plus de trouver le meilleur coup : il faut une stratégie qu'on ne peut pas
-      deviner. Si l'IA misait fort seulement avec de bonnes cartes, ses adversaires le
-      remarqueraient vite. Elle doit donc parfois bluffer, au hasard mais dans des proportions
-      calculées.
+      Trouver le meilleur coup ne suffit plus : il faut une stratégie impossible à deviner. Si l'IA
+      misait fort seulement avec de bonnes cartes, ses adversaires le remarqueraient vite. Alors
+      elle bluffe, de temps en temps, au hasard, mais dans des proportions calculées.
     </p>
     <p slot="ingenieur">
       Ces programmes cherchent une stratégie que personne ne peut exploiter, en jouant contre
       eux-mêmes. Pendant la partie, Pluribus ne cherche que quelques coups à l'avance, pas jusqu'à
-      la fin de la main : c'est l'une des raisons pour lesquelles il demande si peu de calcul.
+      la fin de la main, et il tourne sur deux processeurs, avec moins de 128 Go de mémoire.
     </p>
     <div slot="histoire">
       <p>
         En 2017, Libratus, de l'université Carnegie-Mellon, bat des professionnel·les en tête à tête.
         En 2019, Pluribus, de Carnegie-Mellon et de Facebook, bat des professionnel·les à six
-        joueur·ses, dont deux vainqueurs du tournoi principal des World Series of Poker. Selon ses
+        joueur·ses, dont deux vainqueurs du tournoi principal des World Series of Poker (Chris
+        Ferguson en 2000, Greg Merson en 2012). Selon ses
         auteurs, il a appris en jouant contre lui-même, sans exemples humains, pour l'équivalent de
         moins de 150 dollars de calcul.
       </p>
@@ -217,13 +219,13 @@ const etapes = [
   <!-- Étape 4 -->
   <Etape numero={4} titre="Pas invincibles" ancre="angles-morts">
     <p slot="decouverte">
-      Une IA qui bat les champions du monde est-elle imbattable ? Pas forcément : elle peut avoir
-      des angles morts qu'aucun humain n'avait pensé à chercher.
+      Une IA qui bat les champions du monde est-elle imbattable ? Pas forcément. Elle peut cacher des
+      angles morts, que personne n'avait pensé à chercher.
     </p>
     <p slot="curieux">
-      Ces IA ont appris contre elles-mêmes et contre des adversaires sérieux. Un adversaire qui joue
-      très mal, mais d'une façon précise et inhabituelle, peut les mener vers des positions qu'elles
-      n'ont jamais appris à défendre. C'est le même principe que les exemples adverses du module <a
+      Ces IA ont appris contre elles-mêmes, et contre des adversaires sérieux. Imagine maintenant un
+      adversaire qui joue très mal, mais d'une façon précise et bizarre. Il peut les entraîner vers
+      des positions qu'elles n'ont jamais appris à défendre. C'est le même principe que les exemples adverses du module <a
       href="/modules/ia-trompe/">Les IA qu'on trompe exprès</a>.
     </p>
     <p slot="ingenieur">
@@ -271,10 +273,11 @@ const etapes = [
     </p>
 
   <Sources
-    verifie="2026-10-25"
+    verifie="2026-11-29"
     sources={[
       { auteur: 'C. E. Shannon', titre: 'Programming a Computer for Playing Chess (Philosophical Magazine 41, 1950), copie PDF', url: 'https://vision.unipv.it/IA1/ProgrammingaComputerforPlayingChess.pdf', type: 'primaire', annee: 1950, langue: 'en' },
       { auteur: 'IBM', titre: 'Deep Blue', url: 'https://www.ibm.com/history/deep-blue', type: 'primaire', langue: 'en' },
+      { auteur: 'Computer History Museum', titre: 'Deep Blue team after 1997 Deep Blue vs. Kasparov re-match (notice, 11 mai 1997)', url: 'https://www.computerhistory.org/chess/stl-430b9bbcef379/', type: 'site', annee: 1997, langue: 'en' },
       { auteur: 'F.-H. Hsu (IBM Research)', titre: 'IBM’s Deep Blue Chess Grandmaster Chips (IEEE Micro, 1999), notice', url: 'https://research.ibm.com/publications/ibms-deep-blue-chess-grandmaster-chips', type: 'recherche', annee: 1999, langue: 'en' },
       { auteur: 'R. S. Sutton, A. G. Barto', titre: 'Reinforcement Learning: An Introduction, 2ᵉ éd. (MENACE, Samuel)', url: 'http://incompleteideas.net/book/the-book-2nd.html', type: 'recherche', annee: 2018, langue: 'en' },
       { auteur: 'O. Child (Chalkdust)', titre: 'Menace: the Machine Educable Noughts And Crosses Engine', url: 'https://chalkdustmagazine.com/features/menace-machine-educable-noughts-crosses-engine/', type: 'presse', annee: 2016, langue: 'en' },
@@ -282,6 +285,8 @@ const etapes = [
       { auteur: 'N. J. Nilsson', titre: 'The Quest for Artificial Intelligence (Strachey, Samuel)', url: 'https://ai.stanford.edu/~nilsson/QAI/qai.pdf', type: 'recherche', annee: 2010, langue: 'en' },
       { auteur: 'G. Tesauro', titre: 'Temporal Difference Learning and TD-Gammon (CACM, 1995)', url: 'https://bkgm.com/articles/tesauro/tdl.html', type: 'primaire', annee: 1995, langue: 'en' },
       { auteur: 'Google DeepMind', titre: 'AlphaGo', url: 'https://deepmind.google/research/breakthroughs/alphago/', type: 'primaire', langue: 'en' },
+      { auteur: 'D. Silver, A. Huang et al. (Nature)', titre: 'Mastering the game of Go with deep neural networks and tree search', url: 'https://www.nature.com/articles/nature16961', type: 'primaire', annee: 2016, langue: 'en' },
+      { auteur: 'The Korea Herald', titre: 'Korean Go master impressed by Google programmer playing for AI (Aja Huang)', url: 'https://www.koreaherald.com/article/896955', type: 'presse', annee: 2016, langue: 'en' },
       { auteur: 'British Go Association', titre: 'AlphaGo Match against Fan Hui', url: 'https://britgo.org/node/5401', type: 'site', annee: 2016, langue: 'en' },
       { auteur: 'D. Hassabis, D. Silver (DeepMind)', titre: 'AlphaGo’s next move', url: 'https://deepmind.google/discover/blog/alphagos-next-move/', type: 'primaire', annee: 2017, langue: 'en' },
       { auteur: 'D. Silver et al.', titre: 'Mastering Chess and Shogi by Self-Play with a General Reinforcement Learning Algorithm, résumé', url: 'https://arxiv.org/abs/1712.01815', type: 'recherche', annee: 2017, langue: 'en' },

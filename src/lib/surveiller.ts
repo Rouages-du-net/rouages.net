@@ -1,8 +1,8 @@
 // Les IA qui surveillent : modèles et données du module du même nom.
 //   - repérer la fraude : un détecteur inventé face à une fraude rare (la
-//     fréquence suit l'ordre de grandeur de la Banque de France) ;
+//     fréquence suit l'Observatoire de la sécurité des moyens de paiement) ;
 //   - vidéosurveillance algorithmique : part des signalements exacts par cas
-//     d'usage, d'après le rapport du Sénat n° 374 (2024-2025).
+//     d'usage, d'après le rapport du comité d'évaluation (janvier 2025).
 
 /** Fonction de répartition de la loi normale (approximation d'Abramowitz et Stegun). */
 export function phi(x: number) {
@@ -13,12 +13,13 @@ export function phi(x: number) {
 }
 
 /**
- * En 2024, environ 7,3 millions de paiements par carte frauduleux sur
- * environ 21 milliards (OSMP) : à peu près 1 sur 2 900. Sur 100 000 paiements,
- * cela fait environ 34 fraudes.
+ * En 2025, environ 6,58 millions de paiements par carte émise en France
+ * frauduleux sur environ 22,35 milliards, hors retraits (OSMP, rapport 2025,
+ * tableaux T5 et T6) : à peu près 1 sur 3 400. Sur 100 000 paiements, cela
+ * fait environ 29 fraudes. (En 2024 : 1 sur 2 900, soit 34.)
  */
 export const PAIEMENTS = 100_000;
-export const FRAUDES = 34;
+export const FRAUDES = 29;
 
 /**
  * Détecteur inventé : il donne à chaque paiement un score de suspicion. Les

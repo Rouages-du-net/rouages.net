@@ -540,3 +540,14 @@ Vérifié le 16 octobre 2026. Toutes les URL ci-dessous ont été ouvertes (HTTP
 - Réponse d'OpenAI à la pétition (ITWeb Africa) : vue en extrait de recherche seulement.
 - Débats et critiques de l'OSAID 1.0, et évaluation éventuelle par l'OSI de Mistral ou DeepSeek : non vérifiés.
 - Mentions de type « premier·e » pour Sweeney, McKeown et Parmar : non vérifiées et volontairement écartées.
+
+---
+
+## Vérifications du 29 novembre 2026 (passe de relecture du module « Les IA qui écrivent »)
+
+- **Sources présentes dans ce dossier ou dans d'autres, ajoutées à `<Sources>`** : Spärck Jones 1972 (notice Crossref, `histoire-ia.md` § 1.2) ; Deng et al. 2009, ImageNet, et Buolamwini et Gebru 2018, Gender Shades (`ia-voir.md`) ; Miceli et Posada 2022 et page de Kathleen McKeown (§ 8 et portraits) ; Cuatrecasas sur l'omnibus (§ 5) ; présentation AIE du 11 juin 2026 (§ 7).
+- **Règlement IA, état au 29 novembre 2026** : calendrier repris du § 5 (art. 50 au 2 août 2026, délai au 2 décembre 2026 pour le marquage des systèmes déjà sur le marché, haut risque en 2027 et 2028) ; confirmé par Lewis Silkin, « The Digital Omnibus on AI enters into force today », 27 juil. 2026 — https://www.lewissilkin.com/insights/2026/07/27/the-digital-omnibus-on-ai-enters-into-force-today — R (cabinet) — en — lu. Texte du JO toujours non lu (EUR-Lex vide).
+- **Énergie** : la page dit désormais « dans son scénario de référence » (point d'attention du § 7) et reprend la mise à jour de juin 2026 (+ 20 % en 2025, trajectoire 2030 proche).
+- **Calculs des animations** (`src/lib/minilm.ts` et données des composants, rejoués avec vite-node) : après « le », chat 31,6 %, chien 26,3 %, boulanger et train 10,5 % (repli de `Temperature` : 32, 26, 11, conforme) ; « le dragon » : aucune suite (encart « Vérifie ») ; BPE à 60 fusions : 1ʳᵉ fusion « ▁ » + « l » (73 fois), 2ᵉ « ▁l » + « e » (44), conforme au repli de `Tokeniseur` ; « anticonstitutionnellement » → 20 tokens ; « les chattes dormaient » → ▁les | ▁chat | t | es | ▁do | r | m | a | i | ent ; `Attention` : « il » → chat 52 % (fatigué), pont 52 % (étroit), conforme au repli ; `Plongements` : roi − homme + femme tombe exactement sur reine (distance 0) ; chat − chien + chienne → chienne puis chatte, conforme au repli.
+- **Masque causal** : l'animation `Attention` laisse « il » regarder « fatigué », placé après lui ; ce n'est possible que sans masque (Vaswani et al. 2017, § 3.2.3, lu sur arxiv.org/html/1706.03762v7 : « Each position in the encoder can attend to all positions in the previous layer of the encoder » ; décodeur : « We need to prevent leftward information flow in the decoder to preserve the auto-regressive property »). Le 🔴 le dit désormais.
+- **Tableau du bilan** : numéros d'étapes décalés (attention « 5 », écrire « 6 », coulisses « 7 ») et ancre `#neurone` inexistante ; corrigés (4, 5, 6 ; `#apprentissage`).

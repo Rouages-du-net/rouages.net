@@ -114,3 +114,12 @@ Même surhumains, ils gardent des angles morts.
   presse) ; rester sur le résultat de l'article.
 - **Deep Blue** ne s'entraînait pas par apprentissage automatique (`ia-intro.md`
   § 6) : recherche + évaluation réglée à la main + puces dédiées.
+
+## Vérifications du 29 novembre 2026 (passe de relecture)
+
+- **TD-Gammon** [2] relu : Robertie et Magriel sont « highly respected former World Champions » ; Malcolm Davis, « the 11th-highest rated player in the world at the time » ; perte nette de 13 points en 51 parties ; « greatly surpassed Neurogammon and all other previous computer programs » ; version 2.0 (recherche à 2 coups) à la coupe du monde de 1992 (perte de 7 points en 38 parties). → « d'anciens champions du monde ».
+- **Pluribus** [6] relu : professionnel·les dont Chris Ferguson (« 2000 World Series of Poker Main Event champion ») et Greg Merson (« 2012 … Main Event champion ») ; recherche « just a few moves ahead » ; en partie, « runs on two CPUs », moins de 128 Go de mémoire ; entraînement de 8 jours sur un serveur de 64 cœurs, « less than $150 » ; Libratus, 2017, deux joueurs. Le lien de cause (« c'est pourquoi il demande peu de calcul ») n'est pas écrit ainsi : retiré.
+- **Wuzhen** [3] relu : Ke Jie ouvre par un « 3:3 point », « a favoured position of our program AlphaGo » ; « this 3,000 year-old game » ; « our final match event with AlphaGo ». Toujours aucun score.
+- **KataGo** [5] : résumé de la v4 (13 juillet 2023) relu : « >97% win rate against KataGo running at superhuman settings » ; « human experts can implement it without algorithmic assistance » ; la faille « persists even in KataGo agents adversarially trained ».
+- **Calculs du module** (`src/lib/morpion.ts`, rejoués avec vite-node) : `chercher` depuis la grille vide examine 549 946 positions sans élagage et 18 297 avec ; MENACE (graine 7) contre l'adversaire parfait : séries de 20 parties 0/7/13, 0/13/7, 0/19/1, 0/19/1, 0/20/0 (victoires/nuls/défaites), 30 boîtes utilisées ; contre le hasard, 299 boîtes après 1 000 parties ; Monte-Carlo, 200 graines par position : à 30 parties par coup, 191 à 200 bons choix sur 200, à 100 et plus, 200 sur 200.
+- Ajoutés à `<Sources>` (déjà au dossier `ia-intro.md`, § 6 et portraits) : notice du Computer History Museum (11 mai 1997), *Nature* 529 (2016), *The Korea Herald* (Aja Huang).
