@@ -70,7 +70,7 @@ const SERVEUR = [
           <ul>{SERVEUR.map((f) => <li data-fichier={f.id}><code>{f.nom}</code><small>{f.role}</small></li>)}</ul>
         </div>
       </div>
-      <div class="ecran" data-ecran role="log" aria-label="Terminal d’alice"></div>
+      <div class="sortie" data-sortie role="log" aria-label="Terminal d’alice"></div>
       <div class="anim-commandes">
         <button type="button" data-action="precedent">← Précédent</button>
         <button type="button" data-action="suivant">Suivant →</button>
@@ -95,7 +95,7 @@ const SERVEUR = [
   document.querySelectorAll<HTMLElement>('[data-ssh]').forEach((racine) => {
     activerScene(racine);
     const etapes: { lignes: [string, string][]; canal: string; actifs: string[]; texte: string }[] = JSON.parse(racine.dataset.etapes!);
-    const ecran = racine.querySelector<HTMLElement>('[data-ecran]')!;
+    const ecran = racine.querySelector<HTMLElement>('[data-sortie]')!;
     const canal = racine.querySelector<HTMLElement>('[data-canal]')!;
     pasAPas(racine, () => etapes.length, (n) => {
       const e = etapes[n - 1];
@@ -132,10 +132,10 @@ const SERVEUR = [
   .canal[data-etat='clair'] { border-color: var(--ill-paquet); color: var(--ill-paquet); border-style: dashed; }
   .canal[data-etat='chiffre'] { border-color: var(--ill-secret-b); color: var(--ill-secret-b); border-style: solid; }
   .canal[data-etat='coupe'] { border-color: var(--accent); color: var(--accent); }
-  .ecran { background: var(--terminal-bg); color: var(--terminal-fg); font-family: var(--police-mono); font-size: 0.78rem; border-radius: 0.5rem; padding: 0.6rem 0.8rem; min-height: 6rem; max-height: 14rem; overflow-y: auto; }
-  .ecran :global(p) { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; opacity: 0.7; }
-  .ecran :global(p.nouveau) { opacity: 1; }
-  .ecran :global(.tapee) { color: var(--terminal-invite); }
-  .ecran :global(.erreur) { color: var(--terminal-erreur); }
+  .sortie { background: var(--terminal-bg); color: var(--terminal-fg); font-family: var(--police-mono); font-size: 0.78rem; border-radius: 0.5rem; padding: 0.6rem 0.8rem; min-height: 6rem; max-height: 14rem; overflow-y: auto; }
+  .sortie :global(p) { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; opacity: 0.7; }
+  .sortie :global(p.nouveau) { opacity: 1; }
+  .sortie :global(.tapee) { color: var(--terminal-invite); }
+  .sortie :global(.erreur) { color: var(--terminal-erreur); }
   .anim-repli pre { overflow-x: auto; font-size: 0.75rem; white-space: pre-wrap; }
 </style>

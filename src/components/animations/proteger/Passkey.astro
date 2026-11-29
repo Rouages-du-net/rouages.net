@@ -15,7 +15,7 @@ import { PASSKEY } from '../../../data/proteger';
   </div>
   <div class="anim-scene" hidden>
     <div class="anim-cadre">
-      <p class="etape" data-etape></p>
+      <p class="etape-cle" data-etape></p>
       <div class="colonnes">
         <div class="col mdp"><h4>Mot de passe + code</h4><p data-mdp></p></div>
         <div class="col pk"><h4>Passkey</h4><p data-pk></p></div>
@@ -50,7 +50,7 @@ import { PASSKEY } from '../../../data/proteger';
 </script>
 
 <style>
-  .etape { font-weight: 700; margin: 0 0 0.5rem; }
+  .etape-cle { font-weight: 700; margin: 0 0 0.5rem; }
   .colonnes { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
   @media (max-width: 32rem) { .colonnes { grid-template-columns: 1fr; } }
   .col { border: 1px solid var(--border); border-radius: 0.5rem; padding: 0.5rem 0.7rem; background: var(--bg); }

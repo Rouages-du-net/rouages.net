@@ -52,7 +52,7 @@ const ETAPES = [
   <div class="anim-scene" hidden>
     <div class="anim-cadre">
       <p class="identite" data-identite></p>
-      <div class="ecran" data-ecran role="log" aria-label="Terminal simulé"></div>
+      <div class="sortie" data-sortie role="log" aria-label="Terminal simulé"></div>
       <div class="anim-commandes">
         <button type="button" data-action="precedent">← Précédent</button>
         <button type="button" data-action="suivant">Suivant →</button>
@@ -70,7 +70,7 @@ const ETAPES = [
   document.querySelectorAll<HTMLElement>('[data-sudo]').forEach((racine) => {
     activerScene(racine);
     const etapes: { lignes: [string, string][]; bandeau: string; root: boolean; texte: string }[] = JSON.parse(racine.dataset.etapes!);
-    const ecran = racine.querySelector<HTMLElement>('[data-ecran]')!;
+    const ecran = racine.querySelector<HTMLElement>('[data-sortie]')!;
     const identite = racine.querySelector<HTMLElement>('[data-identite]')!;
     pasAPas(racine, () => etapes.length, (n) => {
       ecran.replaceChildren();
@@ -92,11 +92,11 @@ const ETAPES = [
 <style>
   .identite { display: inline-block; margin: 0 0 0.5rem; padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.85rem; font-weight: 700; border: 2px solid var(--accent-2); }
   .identite.root { border-color: var(--accent); color: var(--accent); }
-  .ecran { background: var(--terminal-bg); color: var(--terminal-fg); font-family: var(--police-mono); font-size: 0.82rem; border-radius: 0.5rem; padding: 0.6rem 0.8rem; min-height: 9rem; max-height: 16rem; overflow-y: auto; }
-  .ecran :global(p) { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; opacity: 0.7; }
-  .ecran :global(p.nouveau) { opacity: 1; }
-  .ecran :global(.tapee) { color: var(--terminal-invite); }
-  .ecran :global(.erreur) { color: var(--terminal-erreur); }
-  .ecran :global(.info) { font-style: italic; }
+  .sortie { background: var(--terminal-bg); color: var(--terminal-fg); font-family: var(--police-mono); font-size: 0.82rem; border-radius: 0.5rem; padding: 0.6rem 0.8rem; min-height: 9rem; max-height: 16rem; overflow-y: auto; }
+  .sortie :global(p) { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; opacity: 0.7; }
+  .sortie :global(p.nouveau) { opacity: 1; }
+  .sortie :global(.tapee) { color: var(--terminal-invite); }
+  .sortie :global(.erreur) { color: var(--terminal-erreur); }
+  .sortie :global(.info) { font-style: italic; }
   .anim-repli pre { overflow-x: auto; font-size: 0.8rem; white-space: pre-wrap; }
 </style>

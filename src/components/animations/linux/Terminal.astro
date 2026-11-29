@@ -32,7 +32,7 @@ alice@machine:~$</pre>
   </div>
   <div class="anim-scene" hidden>
     <div class="anim-cadre">
-      <div class="ecran" data-ecran role="log" aria-label="Sortie du terminal simulé"></div>
+      <div class="sortie" data-sortie role="log" aria-label="Sortie du terminal simulé"></div>
       <form class="saisie" data-saisie>
         <label class="invite" for="commande-linux" data-invite>alice@machine:~$</label>
         <input id="commande-linux" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ex. cd /etc" data-commande />
@@ -64,7 +64,7 @@ alice@machine:~$</pre>
     };
     const maison = '/home/alice';
     let courant = maison;
-    const ecran = racine.querySelector<HTMLElement>('[data-ecran]')!;
+    const ecran = racine.querySelector<HTMLElement>('[data-sortie]')!;
     const invite = racine.querySelector<HTMLElement>('[data-invite]')!;
     const champ = racine.querySelector<HTMLInputElement>('[data-commande]')!;
     const explication = racine.querySelector<HTMLOListElement>('[data-explication]')!;
@@ -166,11 +166,11 @@ alice@machine:~$</pre>
 </script>
 
 <style>
-  .ecran { background: var(--terminal-bg); color: var(--terminal-fg); font-family: var(--police-mono); font-size: 0.85rem; border-radius: 0.5rem 0.5rem 0 0; padding: 0.6rem 0.8rem; height: 11rem; overflow-y: auto; }
-  .ecran :global(p) { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
-  .ecran :global(.tapee) { color: var(--terminal-invite); }
-  .ecran :global(.erreur) { color: var(--terminal-erreur); }
-  .ecran :global(.info) { opacity: 0.75; }
+  .sortie { background: var(--terminal-bg); color: var(--terminal-fg); font-family: var(--police-mono); font-size: 0.85rem; border-radius: 0.5rem 0.5rem 0 0; padding: 0.6rem 0.8rem; height: 11rem; overflow-y: auto; }
+  .sortie :global(p) { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .sortie :global(.tapee) { color: var(--terminal-invite); }
+  .sortie :global(.erreur) { color: var(--terminal-erreur); }
+  .sortie :global(.info) { opacity: 0.75; }
   .saisie { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; background: var(--terminal-bg); border-radius: 0 0 0.5rem 0.5rem; padding: 0.4rem 0.8rem 0.6rem; }
   .invite { color: var(--terminal-invite); font-family: var(--police-mono); font-size: 0.85rem; }
   .saisie input { flex: 1 1 8rem; min-width: 0; font: 0.9rem var(--police-mono); background: transparent; color: var(--terminal-fg); border: 1px solid var(--terminal-bord); border-radius: 0.3rem; padding: 0.2rem 0.4rem; }

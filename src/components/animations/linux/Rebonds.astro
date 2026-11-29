@@ -82,7 +82,7 @@ const SAUT: Etape[] = [
         <div><dt>Ce que voit le bastion</dt><dd data-voit></dd></div>
         <div><dt>Où est la clé privée</dt><dd data-cle></dd></div>
       </dl>
-      <div class="ecran" data-ecran role="log" aria-label="Terminal d’alice"></div>
+      <div class="sortie" data-sortie role="log" aria-label="Terminal d’alice"></div>
       <div class="anim-commandes">
         <button type="button" data-action="precedent">← Précédent</button>
         <button type="button" data-action="suivant">Suivant →</button>
@@ -103,7 +103,7 @@ const SAUT: Etape[] = [
     activerScene(racine);
     const scenarios: Record<string, Etape[]> = { main: JSON.parse(racine.dataset.main!), saut: JSON.parse(racine.dataset.saut!) };
     let mode = 'main';
-    const ecran = racine.querySelector<HTMLElement>('[data-ecran]')!;
+    const ecran = racine.querySelector<HTMLElement>('[data-sortie]')!;
     const lien = (n: string, t: string) => {
       const el = racine.querySelector<HTMLElement>(`[data-lien="${n}"]`)!;
       el.querySelector('span')!.textContent = t || '—';
@@ -156,9 +156,9 @@ const SAUT: Etape[] = [
   @media (max-width: 40rem) { .constats div { grid-template-columns: 1fr; gap: 0; } }
   .constats dt { font-weight: 600; font-size: 0.9rem; }
   .constats dd { margin: 0; }
-  .ecran { background: var(--terminal-bg); color: var(--terminal-fg); font-family: var(--police-mono); font-size: 0.8rem; border-radius: 0.5rem; padding: 0.6rem 0.8rem; min-height: 5rem; max-height: 13rem; overflow-y: auto; }
-  .ecran :global(p) { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; opacity: 0.7; }
-  .ecran :global(p.nouveau) { opacity: 1; }
-  .ecran :global(.tapee) { color: var(--terminal-invite); }
+  .sortie { background: var(--terminal-bg); color: var(--terminal-fg); font-family: var(--police-mono); font-size: 0.8rem; border-radius: 0.5rem; padding: 0.6rem 0.8rem; min-height: 5rem; max-height: 13rem; overflow-y: auto; }
+  .sortie :global(p) { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; opacity: 0.7; }
+  .sortie :global(p.nouveau) { opacity: 1; }
+  .sortie :global(.tapee) { color: var(--terminal-invite); }
   .anim-repli pre { overflow-x: auto; font-size: 0.8rem; }
 </style>
