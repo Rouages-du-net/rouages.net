@@ -113,7 +113,7 @@ export const EVENEMENTS: Evenement[] = [
     source: { titre: 'Е. Л. Ющенко, « Адресное программирование » (1963)', url: 'https://files.infoua.net/yushchenko/Adresnoe-programmirovanie_EYushchenko_1963.pdf' },
   },
   {
-    annee: '1960', tri: 1960, titre: 'TIFRAC, le premier ordinateur indien',
+    annee: '1960', tri: 1960, titre: 'TIFRAC, premier ordinateur conçu en Inde',
     texte: 'À Bombay, l’équipe de R. Narasimhan au Tata Institute of Fundamental Research met en service le premier ordinateur numérique électronique conçu et construit en Inde : 2 700 tubes, 2 048 mots de mémoire.',
     region: 'asie', theme: 'machines', personnes: ['R. Narasimhan'],
     source: { titre: 'TIFR, « India’s First Digital Computer » (Google Arts & Culture)', url: 'https://artsandculture.google.com/story/NQVhslS0jrdXLA' },
@@ -252,7 +252,7 @@ export const EVENEMENTS: Evenement[] = [
   },
   {
     annee: '1948', tri: 1948, titre: 'Le Plankalkül publié',
-    texte: 'Konrad Zuse publie le Plankalkül, un langage pour décrire des calculs, conçu pendant la guerre. On le considère comme le premier langage de programmation de haut niveau, mais il passe presque inaperçu et n’influence pas les premiers langages.',
+    texte: 'Konrad Zuse publie un premier article sur le Plankalkül, un langage pour décrire des calculs, conçu pendant la guerre (le texte complet ne paraîtra qu’en 1972). On le considère souvent comme le premier langage de programmation de haut niveau conçu, mais il passe presque inaperçu et n’influence pas les premiers langages.',
     region: 'europe', theme: 'logiciel', personnes: ['Konrad Zuse'],
     source: { titre: 'IEEE Computer Society, « Konrad Zuse »', url: 'https://computer.org/profiles/konrad-zuse' },
   },

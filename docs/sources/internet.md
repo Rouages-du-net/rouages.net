@@ -527,3 +527,20 @@ géographie du pouvoir.
 - Article de Feinler dans les *IEEE Annals* (2010) ; norme IEEE 802.1D ;
   anecdote « Vague but exciting » ; document CERN de 1993 sur le domaine
   public (cds.cern.ch inaccessible).
+
+## Relecture du 29 novembre 2026 (grille `docs/relecture/histoire-internet.md`)
+
+- **SDN (Kilnam Chon)** : « le premier réseau TCP/IP hors des États-Unis et de
+  l'Europe » ne repose que sur l'Internet Hall of Fame (S) ; Chon lui-même
+  écrit « one of the first countries ». La page et la frise attribuent
+  désormais la formule à l'Internet Hall of Fame.
+- **CYCLADES (frise)** : « premier réseau qui confie aux ordinateurs… la
+  livraison fiable » devient « l'un des tout premiers réseaux à… » (pas de
+  seconde source pour la priorité ; les points d'attention rappellent le rôle
+  du NPL et d'ARPANET).
+- **Sources de la page** : ajout de trois documents déjà lus au dossier
+  (§ « Câbles sous-marins ») mais absents de `<Sources>` : Cloudflare (mai
+  2024, Afrique de l'Est), Telecom Egypt (achèvement du cœur de 2Africa,
+  19/11/2025), Google (Equiano à Lomé, 18/03/2022).
+- Rien de neuf sur les 75 % (TeleGeography, juin 2026) : chiffre gardé, daté
+  « état au 29 novembre 2026 ». Seconde source toujours absente.

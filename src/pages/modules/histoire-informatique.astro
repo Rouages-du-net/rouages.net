@@ -28,12 +28,12 @@ const etapes = [
 >
   <p class="tag" data-pagefind-ignore>Histoires<EnConstruction /></p>
   <h1>Histoire de l’informatique</h1>
-  <MiseAJour date="2026-11-03" />
+  <MiseAJour date="2026-11-29" />
   <p class="chapo seulement-debut">
     L'informatique n'est pas née d'un génie isolé dans un garage. Elle vient d'idées indiennes et
     arabes, du travail de milliers de calculatrices, de machines construites à Berlin, Moscou, Bombay ou
-    Buenos Aires, d'écoles d'informatique à Ibadan ou Dakar, et de choix politiques. Parcours la frise, filtre-la, puis découvre les personnes
-    qu'on oublie souvent.
+    Buenos Aires, d'écoles d'informatique à Ibadan ou Dakar, et de choix politiques. Parcours la frise,
+    filtre-la, puis fais connaissance avec les personnes qu'on oublie souvent.
   </p>
 
   <div class="reglages" data-pagefind-ignore>
@@ -48,8 +48,9 @@ const etapes = [
   <Etape numero={0} titre="Deux mille ans de calcul" ancre="frise">
     <FriseHistoire slot="animation" donnees={FRISE_INFORMATIQUE} id="informatique" />
     <p slot="decouverte">
-      Une soixantaine de dates, d'un traité indien de poésie au premier processeur ARM. Filtre par
-      région ou par thème, ou n'affiche que les pionnières. Chaque date a sa source.
+      Une soixantaine de dates, d'un traité indien de poésie au premier processeur ARM. Filtre-les par
+      région ou par thème, ou n'affiche que les pionnières. Chaque date a sa source : clique, et
+      vérifie.
     </p>
     <p slot="curieux">
       Les récits les plus connus racontent une suite d'hommes américains et britanniques. La frise
@@ -64,8 +65,8 @@ const etapes = [
   <Etape numero={1} titre="Calculer avant les machines" ancre="avant">
     <p slot="decouverte">
       Bien avant les ordinateurs, il fallait des méthodes pour calculer, et des gens pour le faire.
-      Le mot anglais <em>computer</em> a longtemps désigné un métier : la personne qui fait les calculs
-      à la main.
+      Le savais-tu ? Le mot anglais <em>computer</em> a longtemps désigné un métier : la personne qui
+      fait les calculs à la main.
     </p>
     <div slot="curieux">
       <p>
@@ -97,8 +98,8 @@ const etapes = [
       <p>
         Ailleurs aussi. Pour la Carte du Ciel, lancée en 1887 par 18 observatoires, des équipes de femmes
         mesurent au microscope la position des étoiles : à Paris, Dorothea Klumpke dirige le Bureau des
-        mesures de 1892 à 1901. À Melbourne, six mesureuses sont payées 40 livres par an en 1898 et doivent
-        démissionner en se mariant. À Calcutta, l'Indian Statistical Institute de P. C. Mahalanobis
+        mesures de 1892 à 1901. À Melbourne, en 1898, six mesureuses sont payées 40 livres par an ; à partir de
+        1902, une fonctionnaire fédérale qui se marie doit démissionner. À Calcutta, l'Indian Statistical Institute de P. C. Mahalanobis
         emploie en 1941 jusqu'à 90 calculateurs humains, des hommes semble-t-il, pour ses enquêtes par
         sondage. À Moscou, en 1948, 30 à 40 calculateur·rices font les calculs du projet atomique
         soviétique ; l'une d'elles, Olga Kramer, deviendra programmeuse. Et à Tokyo, en 1946, un employé
@@ -131,8 +132,8 @@ const etapes = [
   <!-- Étape 2 -->
   <Etape numero={2} titre="Des machines partout dans le monde" ancre="machines">
     <p slot="decouverte">
-      Les premiers ordinateurs électroniques apparaissent dans les années 1940 et 1950. Ils ne sont pas
-      seulement américains et britanniques : on en construit aussi à Kyiv, à Moscou, à Tokyo, à Bombay ou à
+      Les premiers ordinateurs électroniques apparaissent dans les années 1940 et 1950. Américains et
+      britanniques ? Pas seulement : on en construit aussi à Kyiv, à Moscou, à Tokyo, à Bombay ou à
       Buenos Aires.
     </p>
     <div slot="curieux">
@@ -229,8 +230,8 @@ const etapes = [
   <!-- Étape 3 -->
   <Etape numero={3} titre="Programmer" ancre="programmer">
     <p slot="decouverte">
-      Une machine ne sait rien faire sans programme. Au début, on programme en branchant des câbles ou
-      en écrivant des nombres. Puis viennent des langages plus proches des mots humains.
+      Une machine ne sait rien faire sans programme. Au début, on la programme en branchant des câbles
+      ou en écrivant des nombres. Puis arrivent des langages plus proches de nos mots.
     </p>
     <div slot="curieux">
       <p>
@@ -289,7 +290,7 @@ const etapes = [
   <Etape numero={4} titre="Puces et petites mains" ancre="puces">
     <p slot="decouverte">
       Les ordinateurs rapetissent grâce aux puces : des millions de transistors gravés sur un morceau de
-      silicium. Il faut les concevoir, mais aussi les fabriquer, souvent à la main et très loin de la
+      silicium. Il faut les concevoir. Il faut aussi les fabriquer, souvent à la main, et très loin de la
       Silicon Valley.
     </p>
     <div slot="curieux">
@@ -349,8 +350,8 @@ const etapes = [
   <!-- Étape 5 -->
   <Etape numero={5} titre="Des choix politiques" ancre="choix">
     <p slot="decouverte">
-      L'informatique n'est pas seulement une affaire d'ingénieur·es. Des gouvernements ont voulu s'en
-      servir pour planifier l'économie, protéger leur industrie ou écrire leur propre langue.
+      L'informatique n'est pas qu'une affaire d'ingénieur·es. Des gouvernements ont voulu s'en servir
+      pour planifier l'économie, protéger leur industrie ou écrire leur propre langue.
     </p>
     <div slot="curieux">
       <p>
@@ -424,7 +425,7 @@ const etapes = [
     </p>
 
   <Sources
-    verifie="2026-11-03"
+    verifie="2026-11-29"
     sources={[
       { auteur: 'J. Shah', titre: 'A History of Piṅgala’s Combinatorics (prépublication, Northeastern University)', url: 'https://sanskrit.uohyd.ac.in/Algorithms_in_Ancient_India/Material/Pingala.pdf', type: 'recherche', langue: 'en' },
       { auteur: 'J. J. O’Connor, E. F. Robertson', titre: 'Abu Ja’far Muhammad ibn Musa Al-Khwarizmi (MacTutor, St Andrews)', url: 'https://mathshistory.st-andrews.ac.uk/Biographies/Al-Khwarizmi/', type: 'recherche', langue: 'en' },

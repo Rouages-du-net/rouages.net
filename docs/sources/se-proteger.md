@@ -1506,3 +1506,49 @@ L'existence des pages a été vérifiée (HTTP 200) le 8 novembre 2026. Leur **l
 ## Mise à jour du 25 novembre 2026
 
 Chat Control (compte rendu du Conseil du 30 septembre 2026), post-quantique, Have I Been Pwned : voir [`mises-a-jour-2026-11-25.md`](mises-a-jour-2026-11-25.md).
+
+## Relecture du 29 novembre 2026 (grille `docs/relecture/se-proteger.md`)
+
+Pages et API ouvertes le 29 novembre 2026.
+
+- **Have I Been Pwned**, API publique `/api/v3/breaches` **[lu]** : 1 055 fuites,
+  17 863 315 853 comptes ; dernier ajout le 23/11/2026. **France Travail n'y
+  figure pas** (aucune entrée « France Travail » ni « Pôle emploi ») ; Free
+  Mobile (13,9 millions) et Bouygues Telecom (5,7 millions) y sont. La page
+  citait France Travail parmi les fuites indexées : corrigé.
+- **Pwned Passwords**, `GET https://api.pwnedpasswords.com/range/{préfixe}` sans
+  remplissage, quatre préfixes quelconques (21BD1, 00000, FFFFF, 7C4A8) : 1 924,
+  2 509, 2 046 et 1 920 lignes. Le « environ 800 » du billet de 2022 est dépassé
+  depuis l'ajout de 1,3 milliard de mots de passe (lot Synthient, novembre
+  2025) : l'animation dit désormais « environ 2 000 ».
+- **NIST SP 800-63B-4**, § 3.1.1.2 **[lu]** : 15 caractères minimum pour un
+  mot de passe utilisé seul, 8 quand il fait partie d'une authentification
+  multifacteur.
+- **Windows 10 ESU** **[lu]** : « You can enroll in ESU any time until the
+  program ends on October 12, 2027. »
+- **Bellaso** : P. Bonavoglia, « Trithemius, Bellaso, Vigenère: Origins of the
+  Polyalphabetic Ciphers », *Proceedings of HistoCrypt 2020* —
+  https://ep.liu.se/ecp/171/007/ecp2020_171_007.pdf — R — en — **[lu]** :
+  chiffre de Bellaso « published in Venice in 1553, which for the first time
+  introduces what today is called a password or pass-phrase as the key » ;
+  Vigenère (1586) cite « un certain Belasio » comme inventeur et simplifie la
+  table. La table « de Vigenère » moderne est donc un mélange : clé-mot de
+  Bellaso, carré de Trithemius, remis en forme par Vigenère. Le mythe de la page
+  est reformulé dans ce sens.
+- **iMessage PQ3** : déjà **[lu]** au dossier (§ 2.5) ; ajouté à `<Sources>`.
+- **Chat Control** : aucune réunion de trilogue trouvée en novembre 2026 ;
+  document du Conseil WK 15082/2026 (déjà cité) : septième trilogue
+  « tentatively scheduled for December 2026 » ; MLex (12/11/2026, payant, titre
+  seulement) signale un nouveau projet de compromis. État de la page inchangé,
+  daté du 29 novembre 2026.
+- **Passkeys synchronisées** : FIDO Alliance, « Passkeys » — https://fidoalliance.org/passkeys/
+  — S (partie prenante) — en — **[lu]** : « passkeys that are synced between
+  user's devices via a cloud service are generally referred to as synced
+  passkeys », par opposition aux « device-bound passkeys » qui « never leave a
+  single device ». D'où la nuance ajoutée au glossaire (`passkey`) et à la
+  donnée `PASSKEY` (« la clé privée ne quitte jamais ton appareil » était faux
+  pour les passkeys synchronisées).
+- **MS17-010** (animation `VieFaille`) : « Personne ne l'exploite encore » devient
+  « Aucune attaque connue du public ne l'exploite encore » : EternalBlue était
+  un outil de la NSA avant sa publication par les Shadow Brokers (même
+  animation, étape suivante).

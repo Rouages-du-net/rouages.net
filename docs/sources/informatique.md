@@ -2487,3 +2487,24 @@ Pour aller plus loin : Wikipédia « Chieko Asakawa » (en), non vérifié ici.
    - Source principale : Domingos Zaparolli, « O legado do Patinho Feio », *Pesquisa FAPESP*, décembre 2022, https://revistapesquisa.fapesp.br/o-legado-do-patinho-feio/
 
 En réserve (à vérifier avant usage) : **1970, CID-201 à Cuba**, à n'utiliser qu'une fois l'EcuRed ou l'article *Islas* lus (seule source lue : *Computerwoche*, 1978) ; **1962, « Lorenzo » à l'Universidad de Chile** (source : Álvarez et Gutiérrez, SHIALC 2012, [lu]).
+
+---
+
+## Relecture du 29 novembre 2026 (grille `docs/relecture/histoire-informatique.md`)
+
+- **Margaret Hamilton** : MIT News, 7 octobre 2026, relu le 29/11/2026
+  **[lu]** : « died on Sep. 30 », « She was 90 » ; « more than 400 people were
+  working on Apollo's software ».
+- **Melbourne** : la page disait que les mesureuses de 1898 « doivent
+  démissionner en se mariant ». Le dossier (Complément 2) ne donne qu'une
+  démission au mariage (Charlotte Peel) et une barrière du mariage dans la
+  fonction publique **fédérale de 1902 à 1966** : texte corrigé (« à partir de
+  1902, une fonctionnaire fédérale qui se marie doit démissionner »).
+- **Frise, Plankalkül (1948)** : nuancé (« un premier article », texte complet
+  en 1972, « souvent considéré comme le premier langage de haut niveau
+  conçu ») pour s'accorder avec `ordinateur.md` § 8 (Bauer et Wössner, 1972) et
+  éviter un « premier » sans nuance. La page de l'IEEE Computer Society sur Zuse
+  renvoie 403 le 29/11/2026 (non relue).
+- **Frise, TIFRAC** : titre « premier ordinateur indien » remplacé par
+  « premier ordinateur conçu en Inde » (point d'attention de la section
+  TIFRAC : l'ISI de Calcutta exploitait un ordinateur importé dès 1955).

@@ -221,3 +221,27 @@ Extraits relus dans l'article fondateur (Dingledine, Mathewson, Syverson,
 - **Financement EFF (2004-2005)** : le début (T4 2004) est sourcé, pas la fin.
 - **Rapport financier 2024-2025 du Tor Project** : introuvable au 11 oct. 2026.
 - Les archives Wayback marquées « aucune » reprennent la réponse de l'API au moment de la requête (sous fort rate limiting). Un nouvel essai pourrait en trouver.
+
+---
+
+## Relecture du 29 novembre 2026 (grille `docs/relecture/dark-net.md`)
+
+- **Tor Metrics**, fichiers CSV téléchargés le 29/11/2026 **[lu]** :
+  - utilisateur·rices en connexion directe (`userstats-relay-country.csv`,
+    tous pays) : médiane d'octobre 2026 ≈ 3,29 millions, médiane de novembre
+    (1er au 27) ≈ 3,04 millions ; mais quelques jours dépassent 10, voire
+    50 millions (jusqu'à 64,5 millions en octobre, 56,6 millions en
+    novembre). La moyenne mensuelle (9,1 et 7,5 millions) n'a donc pas de sens :
+    la page donne la médiane et signale les pics. Tor Metrics ne commente pas
+    ces pics sur la page du graphique ; aucune explication n'a été cherchée.
+  - adresses `.onion` v3 uniques (`hidserv-dir-v3-onions-seen.csv`) : médiane
+    d'octobre ≈ 636 000, de novembre (1er au 26) ≈ 521 000.
+- **Rapport financier 2024-2025 du Tor Project** : toujours introuvable (page
+  d'accueil du blog lue le 29/11/2026, aucun billet sur les comptes) ; la page
+  garde l'exercice 2023-2024.
+- **Annuaire SecureDrop** : le filtre par pays n'a pas pu être exploité
+  (résultat non filtré) ; l'absence de média français reste celle relevée en
+  octobre 2026, non revérifiée.
+- **Nom de Tor** : la page disait « The Onion Router » ; selon la page History
+  du Tor Project (dossier ci-dessus), l'acronyme signifiait à l'origine « The
+  Onion Routing ». Corrigé.

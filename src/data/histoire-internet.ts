@@ -79,7 +79,7 @@ export const EVENEMENTS: Evenement[] = [
   },
   {
     annee: '1971-1973', tri: 1971, titre: 'CYCLADES et le datagramme',
-    texte: 'En France, l’équipe de Louis Pouzin conçoit CYCLADES, premier réseau qui confie aux ordinateurs, et non au réseau, la livraison fiable des données. Première démonstration en 1973.',
+    texte: 'En France, l’équipe de Louis Pouzin conçoit CYCLADES, l’un des tout premiers réseaux à confier aux ordinateurs, et non au réseau, la livraison fiable des données. Première démonstration en 1973.',
     region: 'europe', theme: 'reseaux', personnes: ['Louis Pouzin'],
     source: { titre: 'Entretien avec Louis Pouzin, 1024 n° 6 (Société informatique de France, 2015)', url: 'https://1024.socinfo.fr/2015/07/1024_6_2015_59.pdf' },
   },
@@ -109,7 +109,7 @@ export const EVENEMENTS: Evenement[] = [
   },
   {
     annee: '1982', tri: 1982, titre: 'Le premier réseau TCP/IP d’Asie',
-    texte: 'En Corée du Sud, l’équipe de Kilnam Chon relie en mai Gumi et l’université nationale de Séoul avec ses propres routeurs TCP/IP : le premier réseau à utiliser ce protocole hors des États-Unis et de l’Europe.',
+    texte: 'En Corée du Sud, l’équipe de Kilnam Chon relie en mai Gumi et l’université nationale de Séoul avec ses propres routeurs TCP/IP : selon l’Internet Hall of Fame, le premier réseau à utiliser ce protocole hors des États-Unis et de l’Europe.',
     region: 'asie', theme: 'reseaux', personnes: ['Kilnam Chon'],
     source: { titre: 'Internet Hall of Fame, « Asian Internet Traces Roots To Kilnam Chon »', url: 'https://www.internethalloffame.org/2012/06/26/asian-internet-traces-roots-kilnam-chon/' },
   },

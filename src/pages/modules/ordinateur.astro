@@ -44,10 +44,10 @@ const etapes = [
 >
   <p class="tag" data-pagefind-ignore>Comment ça marche<EnConstruction /></p>
   <h1>Comment marche un ordinateur</h1>
-  <MiseAJour date="2026-10-13" />
+  <MiseAJour date="2026-11-29" evolutif="fondeurs de puces, règles d’exportation, versions d’Unicode" />
   <p class="chapo seulement-debut">
-    Un ordinateur n'a rien de magique : c'est un empilement de mécanismes simples. Suivons un
-    même calcul, <code>2 + 3</code>, depuis de minuscules interrupteurs jusqu'au programme. À
+    Ton ordinateur n'a rien de magique : c'est un empilement de mécanismes tout simples. Suivons un
+    seul calcul, <code>2 + 3</code>, depuis de minuscules interrupteurs jusqu'au programme. À
     chaque étage, c'est toi qui construis la pièce.
   </p>
 
@@ -63,7 +63,7 @@ const etapes = [
   <Etape numero={0} titre="Tout est nombre" ancre="binaire">
     <Octet slot="animation" />
     <p slot="decouverte">
-      Un ordinateur ne connaît que deux états : allumé ou éteint, que l'on note 1 et 0. Avec
+      Ton ordinateur ne connaît que deux états : allumé ou éteint. On les note 1 et 0. Et avec
       assez de 0 et de 1, on peut tout écrire : des nombres, des lettres, des couleurs, des
       sons, et même des programmes.
     </p>
@@ -78,8 +78,9 @@ const etapes = [
       caractère, les 128 premiers étant ceux de l'ASCII. Les nombres négatifs utilisent le
       complément à deux ; les nombres à virgule, la norme IEEE 754. Comme 0,1 ne s'écrit pas
       exactement en binaire (de même que 1/3 en décimal), JavaScript calcule
-      <code>0.1 + 0.2</code> = <code>0.30000000000000004</code>. En octobre 2026, environ 99 % des
-      sites web utilisent UTF-8 (selon W3Techs).
+      <code>0.1 + 0.2</code> = <code>0.30000000000000004</code>, comme tous les langages qui
+      utilisent ces nombres. État au 29 novembre 2026 : 99,1 % des sites web dont on connaît
+      l'encodage utilisent UTF-8 (selon W3Techs).
     </p>
     <div slot="histoire">
       <p>
@@ -95,8 +96,10 @@ const etapes = [
       </p>
     </div>
     <p slot="decide">
-      Le consortium Unicode donne un numéro à chaque caractère de toutes les écritures du
-      monde : la version 18.0 (septembre 2026) en compte 172 808, emojis compris. L'IEEE fixe la
+      Le consortium Unicode donne un numéro à chaque caractère des écritures qu'il a
+      enregistrées : état au 29 novembre 2026, la version 18.0 (septembre 2026) en compte
+      172 808, emojis compris. Et il reste du travail : selon la Script Encoding Initiative de
+      Berkeley, plus de 150 écritures attendent encore leur place. L'IEEE fixe la
       norme des nombres à virgule (IEEE 754, dont le principal architecte est William Kahan).
     </p>
     <p slot="verifie">Tape ton prénom dans l'animation : les lettres accentuées prennent plus d'octets que les autres. Pour compter en binaire, en octal et en hexadécimal, et passer de l'un à l'autre : <a href="/modules/bases/">Compter en binaire, octal et hexadécimal</a>.</p>
@@ -110,17 +113,17 @@ const etapes = [
   <Etape numero={1} titre="Le transistor, un interrupteur sans doigt" ancre="transistor">
     <Transistor slot="animation" echelle={echelle} />
     <p slot="decouverte">
-      Un <Terme id="transistor">transistor</Terme> est un interrupteur sans pièce mobile, que l'on commande avec de
-      l'électricité au lieu d'un doigt. Une puce récente en contient des dizaines de
-      milliards, gravés dans du silicium.
+      Un <Terme id="transistor">transistor</Terme>, c'est un interrupteur sans pièce mobile. On le commande avec de
+      l'électricité au lieu d'un doigt. La puce d'un ordinateur portable récent en contient des
+      dizaines de milliards, gravés dans du silicium.
     </p>
     <p slot="curieux">
       Presque toutes les puces utilisent des transistors MOS : une tension sur la
       <em>grille</em> ouvre un canal dans le silicium, et le courant passe entre la
-      <em>source</em> et le <em>drain</em>, comme un robinet. En 1965, Gordon Moore observe que
-      le nombre de composants par puce double à peu près chaque année ; en 1975, il corrige :
-      tous les deux ans. Ce n'est pas une loi de la nature, mais un objectif que toute
-      l'industrie s'est efforcée de tenir.
+      <em>source</em> et le <em>drain</em>, comme un robinet. En 1965, Gordon Moore remarque que
+      le nombre de composants par puce double à peu près chaque année. En 1975, il corrige :
+      tous les deux ans. Une loi de la nature ? Non : un objectif que toute l'industrie s'est
+      efforcée de tenir.
     </p>
     <p slot="ingenieur">
       Logique CMOS : chaque porte associe des transistors N et P. Les noms de procédés
@@ -136,22 +139,25 @@ const etapes = [
         réalisent le premier transistor MOS qui fonctionne.
       </p>
       <p>
-        Jack Kilby (1958) et Robert Noyce (1959) sont les co-inventeurs du circuit intégré,
-        grâce au procédé planaire de Jean Hoerni. Et derrière les puces, il y a aussi les
+        Jack Kilby (1958) et Robert Noyce (1959) sont considérés comme les co-inventeurs du
+        circuit intégré ; Noyce s'appuie sur le procédé planaire de Jean Hoerni, et d'autres
+        équipes, au Royaume-Uni ou au Japon, cherchaient la même chose. Et derrière les puces, il y a aussi les
         mains des <strong>ouvrières de l'électronique</strong>, d'Asie, du Mexique et de la
         réserve navajo de Shiprock.
       </p>
     </div>
     <p slot="decide">
-      Les fondeurs : la taïwanaise TSMC réalisait au 2ᵉ trimestre 2026 environ 72 % du chiffre
-      d'affaires des dix plus grands. ASML (Pays-Bas) est la seule entreprise à construire les
-      machines de lithographie EUV. Depuis octobre 2022, les États-Unis restreignent
-      l'exportation vers la Chine de puces avancées et de machines pour les fabriquer ; les
-      Pays-Bas ont suivi en 2023.
+      <strong>État au 29 novembre 2026.</strong> Les fondeurs : la taïwanaise TSMC réalisait au
+      2ᵉ trimestre 2026 environ 72 % du chiffre d'affaires des dix plus grands. ASML (Pays-Bas)
+      est la seule entreprise à construire les machines de lithographie EUV. En octobre 2022,
+      les États-Unis ont commencé à restreindre l'exportation vers la Chine de puces avancées et
+      de machines pour les fabriquer, au nom de leur sécurité nationale ; les Pays-Bas ont ajouté
+      leurs propres règles en 2023. Le ministère chinois du Commerce s'y est « fermement »
+      opposé, y voyant de l'« intimidation technologique ». Ces règles changent souvent.
     </p>
     <ul slot="mythes">
       <li><strong>« Une puce en 3 nm a des transistors de 3 nm. »</strong> Non : c'est un nom de génération, aucune pièce ne mesure 3 nanomètres.</li>
-      <li><strong>« La loi de Moore dit que la puissance double tous les 18 mois. »</strong> Non : elle parle du nombre de composants, et Moore n'a jamais dit 18 mois.</li>
+      <li><strong>« La loi de Moore dit que la puissance double tous les 18 mois. »</strong> Non : elle parle du nombre de composants. Et Moore lui-même l'a dit en 1997 : « Je n'ai jamais dit 18 mois. »</li>
     </ul>
   </Etape>
 
@@ -159,22 +165,24 @@ const etapes = [
   <Etape numero={2} titre="Les portes logiques" ancre="portes">
     <PortesLogiques slot="animation" />
     <p slot="decouverte">
-      En reliant quelques transistors, on fabrique des <Terme id="porte-logique">« portes »</Terme> qui répondent à des questions
-      simples : « les deux sont allumés ? » (ET), « au moins un des deux ? » (OU), « le
+      Relie quelques transistors, et tu obtiens des <Terme id="porte-logique">« portes »</Terme>. Chacune répond à une question
+      toute simple : « les deux sont allumés ? » (ET), « au moins un des deux ? » (OU), « le
       contraire ? » (NON).
     </p>
     <p slot="curieux">
       Chaque porte a sa table de vérité, qui donne la sortie pour toutes les entrées
       possibles. Le OU exclusif s'allume quand une seule entrée est allumée : on s'en servira
-      pour additionner. Et avec la seule porte NON-ET, on peut construire toutes les autres.
+      pour additionner. Le plus étonnant ? Avec la seule porte NON-ET, on peut construire toutes
+      les autres.
     </p>
     <p slot="ingenieur">
       Une porte NON-ET en CMOS compte 4 transistors (deux N en série, deux P en parallèle).
       Toute fonction logique se réécrit avec des NON-ET, ou avec des NON-OU.
     </p>
     <p slot="histoire">
-      En 1854, George Boole invente un calcul où <em>vrai</em> et <em>faux</em> se combinent
-      comme dans une équation. Dans les années 1930, trois ingénieurs découvrent chacun de leur
+      En 1847, puis en 1854, George Boole publie un calcul où <em>vrai</em> et <em>faux</em> se
+      combinent comme dans une équation (la version enseignée aujourd'hui doit aussi beaucoup à
+      William Stanley Jevons). Dans les années 1930, trois ingénieurs découvrent chacun de leur
       côté que les circuits à interrupteurs obéissent à ce calcul : <strong>Akira
       Nakashima</strong> au Japon (avec Masao Hanzawa, à partir de 1935-1936), Claude Shannon
       aux États-Unis (1937-1938) et <strong>Victor Chestakov</strong> en URSS (publié en 1941).
@@ -187,8 +195,8 @@ const etapes = [
   <Etape numero={3} titre="Calculer : l'additionneur" ancre="calcul">
     <Additionneur slot="animation" />
     <p slot="decouverte">
-      Avec des portes, on peut additionner. C'est l'addition posée de l'école, avec des
-      retenues, mais en binaire : 1 + 1 = 10 (« on écrit 0, on retient 1 »).
+      Avec des portes, on peut additionner. Tu connais déjà la méthode : c'est l'addition posée
+      de l'école, avec ses retenues, mais en binaire. 1 + 1 = 10 : « on écrit 0, on retient 1 ».
     </p>
     <p slot="curieux">
       Un additionneur complet additionne deux bits et une retenue ; il est fait de deux OU
@@ -210,8 +218,8 @@ const etapes = [
   <Etape numero={4} titre="Se souvenir : la mémoire" ancre="memoire">
     <Memoire slot="animation" />
     <p slot="decouverte">
-      Un ordinateur doit se souvenir de ses données et de son programme. Deux portes qui se
-      tiennent l'une l'autre peuvent garder un 0 ou un 1 tant qu'il y a du courant.
+      Ton ordinateur doit se souvenir de ses données et de son programme. L'astuce : deux portes
+      qui se tiennent l'une l'autre. Elles gardent un 0 ou un 1 tant qu'il y a du courant.
     </p>
     <p slot="curieux">
       C'est une bascule. On en range plusieurs côte à côte pour former des <Terme id="registre-processeur">registres</Terme>. La
@@ -221,7 +229,10 @@ const etapes = [
     </p>
     <p slot="ingenieur">
       La RAM des ordinateurs actuels est de la DRAM : un transistor et un minuscule
-      condensateur par bit, qu'il faut recharger des milliers de fois par seconde. Les caches,
+      condensateur par bit, qui se vide tout seul. Les normes JEDEC imposent de recharger
+      chaque ligne au moins toutes les 64 millisecondes (32 au-delà de 85 °C), soit une
+      quinzaine de fois par seconde ; le contrôleur envoie un ordre de rafraîchissement toutes
+      les 7,8 microsecondes. Les caches,
       plus rapides, utilisent de la SRAM (des bascules de 6 transistors).
     </p>
     <p slot="histoire">
@@ -235,8 +246,8 @@ const etapes = [
   <Etape numero={5} titre="L'horloge" ancre="horloge">
     <Horloge slot="animation" ghz={3} />
     <p slot="decouverte">
-      Une <Terme id="horloge">horloge</Terme> donne le tempo, comme un métronome : à chaque « tic », tous les circuits
-      avancent d'un pas. Un processeur récent bat plusieurs milliards de tics par seconde.
+      Une <Terme id="horloge">horloge</Terme> donne le tempo, comme un métronome. À chaque « tic », tous les circuits
+      avancent d'un pas. Et un processeur récent bat plusieurs milliards de tics par seconde.
     </p>
     <p slot="curieux">
       La fréquence se mesure en hertz : 1 hertz, c'est un tic par seconde ; 1 gigahertz, un
@@ -251,7 +262,7 @@ const etapes = [
       température.
     </p>
     <p slot="verifie">
-      Sous Linux, <code>lscpu</code> affiche la fréquence et le nombre de cœurs ; sous Windows et
+      Sous Linux, <code>lscpu</code> affiche le nombre de cœurs et, le plus souvent, la fréquence ; sous Windows et
       macOS, les informations système.
     </p>
   </Etape>
@@ -261,7 +272,7 @@ const etapes = [
     <MiniProcesseur slot="animation" />
     <p slot="decouverte">
       Le <Terme id="processeur">processeur</Terme> lit une instruction en mémoire, comprend ce qu'elle demande, l'exécute, puis
-      passe à la suivante. Encore, et encore, des milliards de fois par seconde.
+      passe à la suivante. Et il recommence, encore et encore, des milliards de fois par seconde.
     </p>
     <p slot="curieux">
       Le compteur de programme indique la case où se trouve la prochaine instruction. Le
@@ -271,7 +282,7 @@ const etapes = [
       sauts permettent de répéter (boucles) ou de choisir (conditions).
     </p>
     <p slot="ingenieur">
-      Ce mini-processeur a 7 instructions sur 4 bits et 16 adresses. Un vrai jeu
+      Ce mini-processeur a 7 instructions (code d'opération sur 4 bits) et 16 adresses. Un vrai jeu
       d'instructions (x86, ARM, RISC-V) en compte des dizaines à des centaines, avec de
       nombreux registres, une pile, des interruptions ; et les processeurs exécutent plusieurs
       instructions à la fois.
@@ -279,12 +290,14 @@ const etapes = [
     <div slot="histoire">
       <p>
         En 1945, John von Neumann signe un rapport qui décrit un ordinateur gardant programme et
-        données dans la même mémoire. Ces idées sont nées au sein de l'équipe de l'ENIAC
-        (J. Presper Eckert, John Mauchly et d'autres) : d'où le nom d'architecture « dite » de von
-        Neumann. Le 21 juin 1948, à Manchester, la petite machine « Baby » exécute un programme
-        rangé dans sa mémoire électronique ; quelques semaines plus tôt, l'ENIAC transformé, sur
-        des plans d'<strong>Adele Goldstine</strong> notamment, avait exécuté un programme de ce
-        nouveau style, une simulation menée avec <strong>Klára von Neumann</strong>.
+        données dans la même mémoire. Une partie au moins de ces idées vient de l'équipe de
+        l'ENIAC (J. Presper Eckert, John Mauchly et d'autres), et le partage du mérite reste
+        débattu : d'où le nom d'architecture « dite » de von Neumann. Le 21 juin 1948, à
+        Manchester, la petite machine « Baby » exécute un programme rangé dans sa mémoire
+        électronique. Dès avril 1948, l'ENIAC transformé, sur des plans d'<strong>Adele
+        Goldstine</strong> notamment, avait exécuté un programme de ce nouveau style (rangé, lui,
+        dans une mémoire qu'on ne pouvait que lire), une simulation menée avec <strong>Klára von
+        Neumann</strong>.
       </p>
       <Illustration id="masatoshi-shima-stan-mazor" />
       <p>
@@ -295,8 +308,8 @@ const etapes = [
       </p>
       <Illustration id="sophie-wilson" />
       <p>
-        <strong>Kateryna Iouchtchenko</strong>, en Ukraine soviétique, invente dans les années
-        1950 un langage où une case peut contenir l'adresse d'une autre case.
+        <strong>Kateryna Iouchtchenko</strong>, en Ukraine soviétique, propose en 1958 avec
+        Volodymyr Koroliouk un langage où une case peut contenir l'adresse d'une autre case.
         <strong>Sophie Wilson</strong> conçoit en 1983-1985 le jeu d'instructions du processeur
         ARM, avec Steve Furber.
       </p>
@@ -304,8 +317,9 @@ const etapes = [
     <p slot="decide">
       Chaque famille de processeurs a son jeu d'instructions : x86 descend de l'Intel 8086
       (1978) ; ARM a été conçu au Royaume-Uni ; RISC-V, né à Berkeley en 2010, est un jeu
-      d'instructions <strong>ouvert</strong>, que chacun peut utiliser sans licence, géré depuis
-      2020 par une association basée en Suisse.
+      d'instructions <strong>ouvert</strong>, que chacun peut utiliser sans payer de redevance,
+      géré depuis 2020 par une association basée en Suisse. Ouvert ne veut pas dire que les puces
+      RISC-V sont libres : seule la description des instructions l'est.
     </p>
     <p slot="verifie">Modifie une case de la mémoire et relance : écris ton propre programme !</p>
   </Etape>
@@ -314,7 +328,7 @@ const etapes = [
   <Etape numero={7} titre="Du langage humain aux instructions" ancre="langages">
     <Traduction slot="animation" />
     <p slot="decouverte">
-      Personne n'écrit directement des 0 et des 1 : on écrit dans des langages plus proches du
+      Personne n'écrit directement des 0 et des 1. On écrit dans des langages plus proches du
       nôtre, puis un programme les traduit en instructions pour le processeur.
     </p>
     <p slot="curieux">
@@ -331,7 +345,7 @@ const etapes = [
     </p>
     <div slot="histoire">
       <p>
-        En 1947, à Londres, <strong>Kathleen Britten (Booth)</strong> et Andrew Booth proposent
+        En 1947, lors d'un séjour à Princeton, <strong>Kathleen Britten (Booth)</strong> et Andrew Booth, de Londres, proposent
         une « notation contractée » pour écrire les ordres de leur machine ; en 1949, à
         Cambridge, les <em>initial orders</em> de David Wheeler traduisent automatiquement des
         abréviations en binaire pour l'EDSAC. Ces deux travaux annoncent les langages
@@ -340,9 +354,10 @@ const etapes = [
       <Illustration id="grace-hopper" />
       <p>
         Konrad Zuse imagine le Plankalkül entre 1942 et 1945 (publié en entier en 1972).
-        <strong>Grace Hopper</strong> écrit en 1952 l'un des premiers compilateurs ; en Ukraine
+        <strong>Grace Hopper</strong> écrit en 1952 l'un des premiers « compilateurs » (au sens de
+        l'époque, un assembleur de sous-programmes) ; en Ukraine
         soviétique, <strong>Kateryna Iouchtchenko</strong> et Volodymyr Koroliouk créent le
-        langage Adresse ; en 1957, IBM lance FORTRAN, conçu par l'équipe de John Backus, dont
+        langage Adresse (1958) ; en 1957, IBM lance FORTRAN, conçu par l'équipe de John Backus, dont
         <strong>Lois Haibt</strong>. Et dès 1843, <strong>Ada Lovelace</strong> avait publié un
         algorithme destiné à une machine.
       </p>
@@ -364,7 +379,7 @@ const etapes = [
     </table>
 
   <Sources
-    verifie="2026-10-13"
+    verifie="2026-11-29"
     sources={[
       { auteur: 'Computer History Museum', titre: 'The Silicon Engine — chronologie des semi-conducteurs', url: 'https://www.computerhistory.org/siliconengine/', type: 'site', langue: 'en' },
       { auteur: 'Fondation Nobel', titre: 'Prix Nobel de physique 1956 (transistor)', url: 'https://www.nobelprize.org/prizes/physics/1956/summary/', type: 'primaire', langue: 'en' },
@@ -378,12 +393,17 @@ const etapes = [
       { auteur: 'TrendForce', titre: 'Classement des fondeurs, 2ᵉ trimestre 2026', url: 'https://www.trendforce.com/presscenter/news/20260909-13225.html', type: 'presse', annee: 2026, langue: 'en' },
       { auteur: 'G. W. Leibniz', titre: "Explication de l'arithmétique binaire (fac-similé HAL)", url: 'https://hal.science/ads-00104781', type: 'primaire', annee: 1703 },
       { auteur: 'F. Yergeau', titre: 'RFC 3629 — UTF-8', url: 'https://www.rfc-editor.org/rfc/rfc3629.txt', type: 'primaire', annee: 2003, langue: 'en' },
-      { auteur: 'W3Techs', titre: 'Usage statistics of character encodings for websites (relevé du 13/10/2026)', url: 'https://w3techs.com/technologies/overview/character_encoding', type: 'site', annee: 2026, langue: 'en' },
+      { auteur: 'W3Techs', titre: 'Usage statistics of character encodings for websites (relevé du 29/11/2026)', url: 'https://w3techs.com/technologies/overview/character_encoding', type: 'site', annee: 2026, langue: 'en' },
       { auteur: 'MacTutor (St Andrews)', titre: 'The Booth-Britten 1947 reports', url: 'https://mathshistory.st-andrews.ac.uk/Extras/Booth-Britten_reports/', type: 'recherche', langue: 'en' },
       { auteur: 'IBM', titre: 'Fortran (IBM History)', url: 'https://www.ibm.com/history/fortran', type: 'site', langue: 'en' },
       { auteur: 'Lisa Nakamura', titre: 'Indigenous Circuits: Navajo Women and the Racialization of Early Electronic Manufacture (American Quarterly)', url: 'https://muse.jhu.edu/article/563663', type: 'recherche', annee: 2014, langue: 'en' },
       { auteur: 'Computer History Museum', titre: 'Sophie Wilson (Fellow)', url: 'https://computerhistory.org/profile/sophie-wilson/', type: 'site', langue: 'en' },
       { auteur: 'MDN', titre: "Number.EPSILON (précision des nombres à virgule)", url: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/EPSILON', type: 'site' },
+      { auteur: 'Script Encoding Initiative (UC Berkeley)', titre: 'About us (écritures absentes d’Unicode)', url: 'https://sei.berkeley.edu/about-us/', type: 'recherche', langue: 'en' },
+      { auteur: 'P. Nair, C.-C. Chou, M. K. Qureshi', titre: 'A Case for Refresh Pausing in DRAM Memory Systems (HPCA, rafraîchissement JEDEC 64 ms)', url: 'https://fast.cc.gatech.edu/papers/HPCA_2013_1.pdf', type: 'recherche', annee: 2013, langue: 'en' },
+      { auteur: 'Scientific American', titre: 'Gordon E. Moore, part 2 (entretien : « I never said 18 months »)', url: 'https://www.scientificamerican.com/article/gordon-e-moore-part-2/', type: 'presse', annee: 1997, langue: 'en' },
+      { auteur: 'T. Sterling (Reuters)', titre: 'ASML extends chipmaking dominance as customers embrace High NA (« no commercial rival in EUV »)', url: 'https://www.thestar.com.my/tech/tech-news/2026/09/14/analysis-asml-extends-chipmaking-dominance-as-customers-embrace-high-na', type: 'presse', annee: 2026, langue: 'en' },
+      { auteur: 'Quotidien du peuple', titre: 'China opposes new U.S. export controls on semiconductor chips (porte-parole du ministère du Commerce, 10/10/2022)', url: 'https://en.people.cn/n3/2022/1011/c90000-10156382.html', type: 'presse', annee: 2022, langue: 'en' },
     ]}
   />
   </section>

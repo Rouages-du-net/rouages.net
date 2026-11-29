@@ -292,3 +292,34 @@ histoire « Le masque » du module Adresses IP).
   NDRE-TIU, NDRE-RING) n'y figurent pas encore : leur nom vient de la carte.
 - **128 numéros de classe A** : RFC 791, § 2.3 (premier bit à 0, 7 bits de
   réseau).
+
+## 6. Relecture du module « Compter en binaire, octal et hexadécimal » (vérifications du 29 novembre 2026)
+
+Pages ouvertes et lues le 29 novembre 2026.
+
+- MacTutor, « Babylonian numerals » : « only had to learn two symbols to
+  produce their base 60 positional system » ; « it had some vestiges of a base
+  10 system within it ». La page **ne parle pas** des minutes ni des secondes.
+- MacTutor, « An overview of Babylonian mathematics » —
+  https://mathshistory.st-andrews.ac.uk/HistTopics/Babylonian_mathematics/ — R —
+  en : « The Babylonians divided the day into 24 hours, each hour into 60
+  minutes, each minute into 60 seconds. This form of counting has survived for
+  4000 years. » C'est cette page qui porte la phrase du module sur les minutes.
+- MacTutor, « Mayan mathematics » : « a base twenty system » ; « it changes in
+  the third place and this denotes the number of 360's up to 19 instead of the
+  number of 400's » ; zéro noté par un coquillage.
+- MacTutor, « Indian numerals » : « The Indians were the first to develop a
+  base 10 positional system » ; système « transmitted to the Arabs and later
+  into Europe ».
+- POSIX, chmod (table des modes absolus) : 4000 S_ISUID, 2000 S_ISGID, 1000
+  S_ISVTX, puis 0400… 0001 pour les neuf droits de base.
+- Python, *Lexical analysis* : préfixes `0b`/`0B`, `0o`/`0O`, `0x`/`0X` ;
+  chiffres A-F « case-insensitive ».
+- W3C, CSS Color 4, § 5.2 : 3, 4, 6 ou 8 chiffres hexadécimaux ; « the case of
+  the letters doesn't matter ».
+- RFC 4291, § 2.2 : « The preferred form is x:x:x:x:x:x:x:x, where the 'x's are
+  one to four hexadecimal digits of the eight 16-bit pieces of the address. »
+- Quêtes de Sysadmin, code publié (https://sysadmin.rouages.net/integration/quetes-de-sysadmin.js
+  et ses morceaux `story-registry`, `systemd`, `restic`) : le chapitre « root »
+  fait utiliser `chmod` ; la commande accepte un mode octal de 3 ou 4 chiffres
+  (expression `^[0-7]{3,4}$`, quatrième chiffre pour setuid, setgid, sticky).

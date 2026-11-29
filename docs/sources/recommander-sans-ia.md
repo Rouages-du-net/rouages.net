@@ -927,3 +927,20 @@ la page.
     fondation de l'ISI (1960 ?).
 19. Kleinberg : « hubs et autorités dès 1996 » (Cornell Chronicle, vu en résumé).
 20. He, Hollenbeck, Proserpio : chiffres internes de l'article publié (seul le communiqué a été lu).
+
+## Relecture du module PageRank (29 novembre 2026, grille `docs/relecture/pagerank.md`)
+
+- **Calculs de l'animation** recalculés avec `src/lib/pagerank.ts` (copie
+  exécutée sous Node) : PageRank du petit web, d = 0,85, 36 itérations — wiki
+  0,244 ; forum 0,177 ; journal et mairie 0,158 ; club 0,095 ; blog 0,086 ;
+  boutique 0,083. Le repli de `Reseau` est juste (la mairie, deux liens, passe
+  devant les trois autres pages à deux liens). Ferme de liens : dès 5 pages, la
+  boutique (0,125) passe devant la mairie et le journal (0,124) ; avec 40 pages,
+  elle est 2ᵉ ; en ne repartant que du wiki et de la mairie, les pages de la
+  ferme tombent à 0 et la boutique à 0,002-0,006. Le repli de `Ferme` disait
+  « avec quelques dizaines de pages » : corrigé en « dès cinq pages ».
+- **États-Unis, recherche** (D.C. Cir. n° 26-5023) : aucune décision d'appel
+  trouvée au 29/11/2026 (presse spécialisée : échange de mémoires terminé fin
+  octobre 2026). État de la page inchangé, daté du 29 novembre.
+- `<Sources>` citait deux fois le communiqué IP/26/1670 de la Commission :
+  fusionné en une entrée.

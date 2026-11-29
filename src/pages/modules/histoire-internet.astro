@@ -27,11 +27,12 @@ const etapes = [
 >
   <p class="tag" data-pagefind-ignore>Histoires<EnConstruction /></p>
   <h1>Histoire d’internet</h1>
-  <MiseAJour date="2026-11-03" evolutif />
+  <MiseAJour date="2026-11-29" evolutif="câbles sous-marins et leurs propriétaires" />
   <p class="chapo seulement-debut">
     Internet n'a pas été inventé par une personne, ni en un jour, ni dans un seul pays. C'est une
     suite d'idées, de câbles et de conventions, venues des États-Unis, de France, de Corée, de
-    Chine, d'Inde, du Brésil, du Ghana, du Kenya… Parcours la frise, filtre-la, puis découvre les idées qui ont compté.
+    Chine, d'Inde, du Brésil, du Ghana, du Kenya… Parcours la frise, filtre-la, puis découvre
+    les idées qui ont compté.
   </p>
 
   <div class="reglages" data-pagefind-ignore>
@@ -46,8 +47,8 @@ const etapes = [
   <Etape numero={0} titre="Un siècle et demi de réseaux" ancre="frise">
     <FriseHistoire slot="animation" donnees={FRISE_INTERNET} id="internet" />
     <p slot="decouverte">
-      Une trentaine de dates, des câbles télégraphiques de 1858 aux câbles géants d'aujourd'hui. Filtre par
-      région ou par thème, ou n'affiche que les pionnières. Chaque date a sa source.
+      Une trentaine de dates, des câbles télégraphiques de 1858 aux câbles géants d'aujourd'hui. Filtre-les
+      par région ou par thème, ou n'affiche que les pionnières. Chaque date a sa source.
     </p>
     <p slot="curieux">
       Les récits les plus connus parlent surtout des États-Unis et de quelques hommes. La frise montre
@@ -59,9 +60,9 @@ const etapes = [
   <!-- Étape 1 -->
   <Etape numero={1} titre="Un réseau de réseaux" ancre="reseau">
     <p slot="decouverte">
-      Internet, c'est d'abord une convention pour faire parler entre eux des réseaux différents. Les
-      données y voyagent en petits paquets, chacun avec son adresse, comme des lettres plutôt qu'un
-      coup de téléphone.
+      Internet, c'est d'abord une convention pour faire parler entre eux des réseaux différents. Tes
+      données y voyagent en petits paquets, chacun avec son adresse : des lettres, plutôt qu'un coup de
+      téléphone.
     </p>
     <div slot="curieux">
       <p>
@@ -100,8 +101,8 @@ const etapes = [
   <!-- Étape 2 -->
   <Etape numero={2} titre="Des noms plutôt que des numéros" ancre="noms">
     <p slot="decouverte">
-      Les ordinateurs se trouvent par des numéros, mais les humains retiennent des noms. Il a fallu
-      tenir l'annuaire du réseau, puis inventer un système pour qu'il tienne tout seul.
+      Les ordinateurs se trouvent par des numéros, mais toi, tu retiens des noms. Il a fallu tenir
+      l'annuaire du réseau à la main, puis inventer un système pour qu'il tienne tout seul.
     </p>
     <div slot="curieux">
       <p>
@@ -134,7 +135,7 @@ const etapes = [
   <Etape numero={3} titre="Le web n’est pas internet" ancre="web">
     <p slot="decouverte">
       Le web, ce sont des pages reliées par des liens. Internet, c'est le réseau qui les transporte,
-      avec bien d'autres choses : courriels, visioconférences, jeux, applications.
+      avec bien d'autres choses : tes courriels, tes visios, tes jeux, tes applis.
     </p>
     <div slot="curieux">
       <p>
@@ -167,14 +168,15 @@ const etapes = [
   <!-- Étape 4 -->
   <Etape numero={4} titre="Internet ailleurs" ancre="ailleurs">
     <p slot="decouverte">
-      L'histoire d'internet ne s'écrit pas seulement aux États-Unis et en Europe. Elle passe par la
-      Corée, le Ghana, le Kenya, et par les fonds des océans.
+      L'histoire d'internet ne s'écrit pas qu'aux États-Unis et en Europe. Elle passe par la Corée, le
+      Ghana, le Kenya… et par le fond des océans.
     </p>
     <div slot="curieux">
       <Illustration id="kilnam-chon" />
       <p>
         En mai 1982, en Corée du Sud, l'équipe de Kilnam Chon relie deux villes avec ses propres
-        routeurs : le premier réseau TCP/IP hors des États-Unis et de l'Europe. Au Ghana, l'entreprise
+        routeurs : selon l'Internet Hall of Fame, le premier réseau TCP/IP hors des États-Unis et de
+        l'Europe. Au Ghana, l'entreprise
         de Nii Quaynor se connecte en 1993, et le pays obtient en août 1995 une connexion permanente ;
         Nii Quaynor préside ensuite le premier conseil d'AFRINIC, le registre des adresses IP pour
         l'Afrique. Au Kenya, M-Pesa permet dès 2007 d'envoyer de l'argent par téléphone mobile.
@@ -189,14 +191,15 @@ const etapes = [
       </p>
       <p>
         Et presque tout passe par des câbles sous la mer : selon TeleGeography, plus de 99 % du trafic
-        intercontinental (une estimation, pas une mesure exacte). En février 2024, trois câbles
+        intercontinental (une estimation, pas une mesure exacte). Ton message pour l'autre bout du
+        monde passe donc presque toujours sous l'eau. En février 2024, trois câbles
         coupés en mer Rouge ont perturbé l'Afrique de l'Est.
       </p>
     </div>
     <p slot="ingenieur">
       Les câbles appartiennent à des consortiums d'opérateurs et, de plus en plus, aux géants du
-      numérique : selon TeleGeography, les fournisseurs de contenu et de cloud représentaient 75 % de
-      la capacité utilisée en 2025. Equiano (Google) atterrit à Lomé en 2022 ; le cœur de 2Africa
+      numérique : état au 29 novembre 2026, selon TeleGeography, les fournisseurs de contenu et de
+      cloud représentaient 75 % de la capacité utilisée en 2025. Equiano (Google) atterrit à Lomé en 2022 ; le cœur de 2Africa
       (Meta, Orange, Vodafone, China Mobile, MTN…) est achevé en novembre 2025.
     </p>
     <div slot="histoire">
@@ -230,7 +233,7 @@ const etapes = [
     </p>
 
   <Sources
-    verifie="2026-11-03"
+    verifie="2026-11-29"
     sources={[
       { auteur: 'B. Leiner, V. Cerf, D. Clark, R. Kahn et al.', titre: 'A Brief History of the Internet (Internet Society)', url: 'https://www.internetsociety.org/internet/history-internet/brief-history-internet/', type: 'primaire', annee: 1997, langue: 'en' },
       { auteur: 'P. Baran', titre: 'On Distributed Communications (RAND RM-3420)', url: 'https://www.rand.org/pubs/research_memoranda/RM3420.html', type: 'primaire', annee: 1964, langue: 'en' },
@@ -265,6 +268,9 @@ const etapes = [
       { auteur: 'A. Mauldin (TeleGeography)', titre: 'Do Submarine Cables Account For Over 99% of Intercontinental Data Traffic?', url: 'https://resources.telegeography.com/2023-mythbusting-part-3', type: 'primaire', annee: 2023, langue: 'en' },
       { auteur: 'A. Mauldin (TeleGeography)', titre: 'Connecting the AI Revolution: Long-Haul Networks and Bandwidth Growth', url: 'https://resources.telegeography.com/ai-long-haul-networks-bandwidth-growth', type: 'primaire', annee: 2026, langue: 'en' },
       { auteur: 'N. Harrington, M. Cuddington (LINX)', titre: 'Misinformation in the Red Sea: Investigating Concurrent Failures', url: 'https://www.linx.net/wp-content/uploads/2024/11/Misinformation-in-the-Red-Sea-1.pdf', type: 'primaire', annee: 2024, langue: 'en' },
+      { auteur: 'D. Belson (Cloudflare)', titre: 'East African Internet connectivity again impacted by submarine cable cuts', url: 'https://blog.cloudflare.com/east-african-internet-connectivity-again-impacted-by-submarine-cable-cuts/', type: 'primaire', annee: 2024, langue: 'en' },
+      { auteur: 'Telecom Egypt', titre: 'The Completion of 2Africa (communiqué)', url: 'https://ir.te.eg/en/CorporateNews/PressRelease/232/The-Completion-of-2Africa-A-Consortium-Milestone-for-Global-Connectivity', type: 'primaire', annee: 2025, langue: 'en' },
+      { auteur: 'N. Gajria (Google)', titre: 'The Equiano subsea cable has arrived in Togo', url: 'https://blog.google/intl/en-africa/company-news/inside-google/the-equiano-subsea-cable-has-arrived-in/', type: 'primaire', annee: 2022, langue: 'en' },
       { auteur: 'atlantic-cable.com', titre: 'Cable Timeline: Atlantic', url: 'https://atlantic-cable.com/Cables/CableTimeLine/atlantic.htm', type: 'site', langue: 'en' },
     ]}
   />
