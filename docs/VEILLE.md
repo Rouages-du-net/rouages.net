@@ -21,9 +21,11 @@ concerne**, pour repérer les pages à remettre à jour (les « sujets évolutif
    `deploy.yml` (tests compris) : un push fait avec le jeton par défaut ne
    déclencherait pas le déploiement tout seul.
 4. **Le lundi en fin de matinée**, une tâche programmée Claude (voir plus bas)
-   rédige les points saillants, vérifie les modules signalés et ouvre une PR.
-   **Rien n'est publié sans relecture humaine** : la revue reste en brouillon
-   tant que `draft: true`.
+   rédige les points saillants, vérifie les modules signalés et ouvre une PR
+   où la revue passe à `draft: false`. **Rien n'est publié sans relecture
+   humaine** : la relecture et la fusion de la PR valent validation, et la
+   fusion publie. Le brouillon poussé sur `main` par l'action garde
+   `draft: true`.
 
 ## Règles éditoriales
 
@@ -38,12 +40,13 @@ concerne**, pour repérer les pages à remettre à jour (les « sujets évolutif
 
 ## Tâche programmée (Claude)
 
-Session nouvelle chaque lundi à 10 h 41 (heure de Paris), créée depuis Claude
-Code. Elle repart de `main`, complète le brouillon de la semaine (points
-saillants sourcés, liens élagués), vérifie dans les sources primaires les
-modules signalés, et ouvre une PR avec la revue (toujours `draft: true`) et,
-s'il y a lieu, les mises à jour de modules. Pour publier la revue : relire, puis
-passer `draft: false` et fusionner.
+Chaque lundi à 10 h 41 (heure de Paris), une tâche programmée réveille la
+session de veille Claude. Elle repart de `main`, complète le brouillon de la
+semaine (points saillants sourcés, liens élagués), vérifie dans les sources
+primaires les modules signalés, et ouvre une PR avec la revue passée à
+`draft: false` et, s'il y a lieu, les mises à jour de modules. Pour publier la
+revue : relire la PR et la fusionner (règle en vigueur depuis le
+30 novembre 2026).
 
 ## Lancer à la main
 
