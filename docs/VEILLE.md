@@ -38,8 +38,12 @@ concerne**, pour repérer les pages à remettre à jour (les « sujets évolutif
 
 ## Tâche programmée (Claude)
 
-Session nouvelle chaque lundi à 10 h 41 (heure de Paris), créée depuis Claude
-Code. Elle repart de `main`, complète le brouillon de la semaine (points
+Une **session permanente** Claude Code, « Veille hebdomadaire · rouages.net »,
+est réveillée chaque lundi à 10 h 41 (heure de Paris) par une tâche programmée.
+Le dépôt est rattaché à la session (sinon, pas de droit d'écriture : la revue
+du 30 novembre 2026 n'avait pas pu être poussée). On la retrouve toujours au
+même endroit dans l'application Claude, avec l'historique des semaines ; on
+peut lui écrire pour corriger une revue. Chaque lundi, elle repart de `main`, complète le brouillon de la semaine (points
 saillants sourcés, liens élagués), vérifie dans les sources primaires les
 modules signalés, et ouvre une PR avec la revue (toujours `draft: true`) et,
 s'il y a lieu, les mises à jour de modules. Pour publier la revue : relire, puis
