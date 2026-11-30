@@ -16,7 +16,7 @@ automatiquement). Les passages entre crochets `[…]` sont à compléter.
 - [x] Mesure d'audience Umami en place : on verra d'où viennent les visites après chaque annonce.
 - [x] Dépôt public, licences (code MIT, contenus CC BY-SA 4.0), mentions légales.
 - [ ] Valider au moins les modules mis en avant (Entrée à la page, Adresses IP, Linux) : grilles `docs/relecture/`, points « à trancher ».
-- [ ] Publier la première revue de veille (`draft: false`).
+- [ ] Publier la première revue de veille (fusionner sa PR).
 
 ## Après
 

@@ -22,8 +22,9 @@ concerne**, pour repérer les pages à remettre à jour (les « sujets évolutif
    déclencherait pas le déploiement tout seul.
 4. **Le lundi en fin de matinée**, une tâche programmée Claude (voir plus bas)
    rédige les points saillants, vérifie les modules signalés et ouvre une PR.
-   **Rien n'est publié sans relecture humaine** : la revue reste en brouillon
-   tant que `draft: true`.
+   **Rien n'est publié sans relecture humaine** : le brouillon poussé sur `main`
+   le lundi matin reste en `draft: true` (invisible) ; dans la PR, la revue passe
+   à `draft: false`, et c'est la fusion de la PR, après relecture, qui la publie.
 
 ## Règles éditoriales
 
@@ -38,12 +39,17 @@ concerne**, pour repérer les pages à remettre à jour (les « sujets évolutif
 
 ## Tâche programmée (Claude)
 
-Session nouvelle chaque lundi à 10 h 41 (heure de Paris), créée depuis Claude
-Code. Elle repart de `main`, complète le brouillon de la semaine (points
+Une **session permanente** Claude Code, « Veille hebdomadaire · rouages.net »,
+est réveillée chaque lundi à 10 h 41 (heure de Paris) par une tâche programmée.
+Le dépôt est rattaché à la session (sinon, pas de droit d'écriture : la revue
+du 30 novembre 2026 n'avait pas pu être poussée). On la retrouve toujours au
+même endroit dans l'application Claude, avec l'historique des semaines ; on
+peut lui écrire pour corriger une revue. Chaque lundi, elle repart de `main`, complète le brouillon de la semaine (points
 saillants sourcés, liens élagués), vérifie dans les sources primaires les
-modules signalés, et ouvre une PR avec la revue (toujours `draft: true`) et,
-s'il y a lieu, les mises à jour de modules. Pour publier la revue : relire, puis
-passer `draft: false` et fusionner.
+modules signalés, et ouvre une PR avec la revue (en `draft: false`) et, s'il y
+a lieu, les mises à jour de modules. Pour publier la revue : relire la PR et la
+fusionner (règle en vigueur depuis le 30 novembre 2026 ; avant, il fallait
+aussi changer `draft` à la main).
 
 ## Lancer à la main
 
