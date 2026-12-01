@@ -31,7 +31,7 @@
 
 - [ ] **V1** · `src/lib/deliberer.ts`, `tirageStratifie` : tirage **avec remise** dans chaque strate (rejoué : 149 personnes distinctes sur 150 sièges, une personne tirée deux fois) et arrondi strate par strate (151 sièges pour la graine 3) ; `volontaires` pouvait aussi retenir deux fois la même personne. Cela contredit « chacun·e a la même chance d'être choisi·e » et l'assemblée « de 150 ». → Corrigé le 29/11/2026 : tirage sans remise (mélange de Fisher-Yates partiel), sièges répartis par la méthode des plus grands restes (total exact) ; volontaires distincts, boucle bornée. Rejoué : 150 personnes distinctes, répartition conforme à la population à 1 point près.
 - [ ] **V2** · étape « Tirer au sort », histoire : « Le gouvernement dit en avoir repris l'essentiel » n'avait pas de source. La page officielle de suivi (lue) dit « Il en a retenu 146 » et compte, en octobre 2026, 100 propositions mises en œuvre totalement ou partiellement, 46 en cours, 3 écartées ; mais les compteurs de la même page donnent 108 / 24 / 17. → Corrigé le 29/11/2026 : voir F11. → À trancher : l'écart entre les deux décomptes de la page officielle ; lecture critique (Reporterre, d'après le WWF : 24 mesures « vraiment » appliquées) vue en titre seulement (403), non publiée.
-- [ ] **V3** · `docs/SOURCES.md`, « Liens morts » : aucun lien d'archive (Waag, L'Info durable, CCDH). → À trancher : non traité dans cette passe.
+- [ ] **V3** · `docs/SOURCES.md`, « Liens morts » : aucun lien d'archive (Waag, L'Info durable, CCDH). → À trancher : non traité dans cette passe. → Liens d'archive ajoutés le 1/12/2026 (`scripts/sources/archiver.py`) pour toutes les sources qu'a capturées la Wayback Machine.
 
 ## 3. Simplifications à valider
 

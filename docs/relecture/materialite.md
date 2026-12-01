@@ -48,7 +48,7 @@
 - [ ] **V4** · étape « Et après ? », 🔴 : « des réparateur·rices très qualifié·es prolongent la vie des appareils » à Accra, Lagos, Nairobi : affirmation tirée d'un point d'attention du dossier, sans source citée. → À trancher : aucune source dédiée ouverte ce jour ; à sourcer (étude sur la réparation en Afrique de l'Ouest et de l'Est) ou à reformuler.
 - [ ] **V5** · étape « L'usine à calcul », 🟢 et animation : la page disait « près de 500 TWh », l'animation « 485 TWh » ; deux valeurs du même rapport AIE. → Corrigé le 29/11/2026 : « près de 500 TWh (485 selon l'AIE) ».
 - [ ] **V6** · `<Sources>` : l'ADEME Impact CO₂ et le rapport Google 2026 sont dans `<Sources>` mais pas dans le dossier principal (seulement dans la mise à jour du 25/11 pour Google). → Corrigé le 29/11/2026 : Impact CO₂ noté au dossier (§ 10).
-- [ ] **V7** · `docs/SOURCES.md`, « Liens morts » : aucune entrée de `<Sources>` n'a de lien d'archive. → À trancher : non ajoutés.
+- [ ] **V7** · `docs/SOURCES.md`, « Liens morts » : aucune entrée de `<Sources>` n'a de lien d'archive. → À trancher : non ajoutés. → Liens d'archive ajoutés le 1/12/2026 (`scripts/sources/archiver.py`) pour toutes les sources qu'a capturées la Wayback Machine.
 
 ## 3. Simplifications à valider
 

@@ -35,7 +35,7 @@
 - [ ] **V1** · étape « Les faux avis », qui décide, France : les peines (2 ans, 300 000 €) datent d'une réponse de 2023 ; le dossier signalait une source évoquant 5 ans et 750 000 € « pour les infractions en ligne » (non vérifié). Vérifié le 29/11/2026 : la loi n° 2024-420 du 10 mai 2024 a ajouté à l'article L. 132-2 du Code de la consommation une aggravation en ligne (5 ans, 750 000 €, 3,75 M€ pour une personne morale), applicable depuis le 12 mai 2024 (CMS Francis Lefebvre, 28 mai 2024, lu). → Corrigé le 29/11/2026 : voir F15. → À trancher : une seule source lue (cabinet d'avocats) ; Légifrance et la fiche DGCCRF renvoient 403 ; Vie publique écrirait « 75 000 euros » (vu en résumé seulement). Lire le texte consolidé sur Légifrance avant validation.
 - [ ] **V2** · animation `Intervalle`, repli : « Avec 100 avis positifs sur 101… au moins 95 % » : la borne basse vaut 94,6 % (le dossier arrondit à 0,95). → Corrigé le 29/11/2026 : « au moins 94 % ».
 - [ ] **V3** · étape « Les faux avis » : incohérence de dates (« État au 17 octobre 2026 » en tête d'encart, « état au 25 novembre 2026 » dans une puce). → Corrigé le 29/11/2026 : les deux à « 29 novembre 2026 » après revérification (V1, F16).
-- [ ] **V4** · `docs/SOURCES.md`, « Liens morts » : aucun lien d'archive (FAQ IMDb, communiqués FTC). → À trancher : non traité dans cette passe.
+- [ ] **V4** · `docs/SOURCES.md`, « Liens morts » : aucun lien d'archive (FAQ IMDb, communiqués FTC). → À trancher : non traité dans cette passe. → Liens d'archive ajoutés le 1/12/2026 (`scripts/sources/archiver.py`) pour toutes les sources qu'a capturées la Wayback Machine.
 
 ## 3. Simplifications à valider
 

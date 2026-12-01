@@ -49,14 +49,14 @@ export const FAMILLES: Record<Famille, { nom: string; aide: string }> = {
 
 export const VERIFIE = '2026-11-24';
 
-const BYLAWS: SourceFiche = { auteur: 'ICANN', titre: 'Statuts de l’ICANN (Bylaws)', url: 'https://www.icann.org/resources/pages/governance/bylaws-en', type: 'primaire', annee: 2026, langue: 'en' };
-const BUDGET_ICANN: SourceFiche = { auteur: 'ICANN', titre: 'Budget adopté, exercice 2027', url: 'https://www.icann.org/en/system/files/files/adopted-icann-budget-fy2027-published-2026-en.pdf', type: 'primaire', annee: 2026, langue: 'en' };
-const RFC8711: SourceFiche = { auteur: 'IETF', titre: 'RFC 8711 : structure de l’IETF Administration LLC', url: 'https://www.rfc-editor.org/rfc/rfc8711', type: 'primaire', annee: 2020, langue: 'en' };
-const RFC8713: SourceFiche = { auteur: 'IETF', titre: 'RFC 8713 : le comité de nomination (NomCom)', url: 'https://www.rfc-editor.org/rfc/rfc8713', type: 'primaire', annee: 2020, langue: 'en' };
-const RFC2860: SourceFiche = { auteur: 'IAB, IETF, ICANN', titre: 'RFC 2860 : protocole d’accord sur les fonctions IANA', url: 'https://www.rfc-editor.org/rfc/rfc2860', type: 'primaire', annee: 2000, langue: 'en' };
-const ISOC_2025: SourceFiche = { auteur: 'Internet Society', titre: 'Rapport annuel 2025', url: 'https://www.internetsociety.org/wp-content/uploads/2026/03/2025-Annual-Report_EN.pdf', type: 'primaire', annee: 2026, langue: 'en' };
+const BYLAWS: SourceFiche = { auteur: 'ICANN', titre: 'Statuts de l’ICANN (Bylaws)', url: 'https://www.icann.org/resources/pages/governance/bylaws-en', archive: 'https://web.archive.org/web/20250207164311/https://www.icann.org/resources/pages/governance/bylaws-en/', type: 'primaire', annee: 2026, langue: 'en' };
+const BUDGET_ICANN: SourceFiche = { auteur: 'ICANN', titre: 'Budget adopté, exercice 2027', url: 'https://www.icann.org/en/system/files/files/adopted-icann-budget-fy2027-published-2026-en.pdf', archive: 'https://web.archive.org/web/20261111102111/https://www.icann.org/en/system/files/files/adopted-icann-budget-fy2027-published-2026-en.pdf', type: 'primaire', annee: 2026, langue: 'en' };
+const RFC8711: SourceFiche = { auteur: 'IETF', titre: 'RFC 8711 : structure de l’IETF Administration LLC', url: 'https://www.rfc-editor.org/rfc/rfc8711', archive: 'https://web.archive.org/web/20260402042434/https://www.rfc-editor.org/rfc/rfc8711', type: 'primaire', annee: 2020, langue: 'en' };
+const RFC8713: SourceFiche = { auteur: 'IETF', titre: 'RFC 8713 : le comité de nomination (NomCom)', url: 'https://www.rfc-editor.org/rfc/rfc8713', archive: 'https://web.archive.org/web/20260417120024/https://www.rfc-editor.org/rfc/rfc8713', type: 'primaire', annee: 2020, langue: 'en' };
+const RFC2860: SourceFiche = { auteur: 'IAB, IETF, ICANN', titre: 'RFC 2860 : protocole d’accord sur les fonctions IANA', url: 'https://www.rfc-editor.org/rfc/rfc2860', archive: 'https://web.archive.org/web/20251217233627/https://www.rfc-editor.org/rfc/rfc2860', type: 'primaire', annee: 2000, langue: 'en' };
+const ISOC_2025: SourceFiche = { auteur: 'Internet Society', titre: 'Rapport annuel 2025', url: 'https://www.internetsociety.org/wp-content/uploads/2026/03/2025-Annual-Report_EN.pdf', archive: 'https://web.archive.org/web/20261102091525/https://www.internetsociety.org/wp-content/uploads/2026/03/2025-Annual-Report_EN.pdf', type: 'primaire', annee: 2026, langue: 'en' };
 const RGPD: SourceFiche = { auteur: 'Union européenne', titre: 'Règlement (UE) 2016/679 (RGPD), articles 68 à 76', url: 'https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32016R0679', type: 'primaire', annee: 2016, langue: 'fr' };
-const NRO: SourceFiche = { auteur: 'NRO', titre: 'About the NRO', url: 'https://www.nro.net/about/', type: 'primaire', annee: 2026, langue: 'en' };
+const NRO: SourceFiche = { auteur: 'NRO', titre: 'About the NRO', url: 'https://www.nro.net/about/', archive: 'https://web.archive.org/web/20261014043544/https://www.nro.net/about/', type: 'primaire', annee: 2026, langue: 'en' };
 const GOUV = { titre: 'Gouvernance technique', lien: '/modules/gouvernance-technique/' };
 const ETATS = { titre: 'États et régulation', lien: '/modules/etats-regulation/' };
 
@@ -87,11 +87,11 @@ export const FICHES: Fiche[] = [
     personnes: 'Alissa Cooper, présidente de l’IETF de 2017 à 2021 ; Lixia Zhang, membre de l’IAB.',
     module: GOUV,
     sources: [
-      { auteur: 'IETF', titre: 'Introduction to the IETF', url: 'https://www.ietf.org/about/introduction/', type: 'primaire', annee: 2026, langue: 'en' },
-      { auteur: 'IETF', titre: 'RFC 4677 : The Tao of IETF', url: 'https://www.rfc-editor.org/rfc/rfc4677', type: 'primaire', annee: 2006, langue: 'en' },
+      { auteur: 'IETF', titre: 'Introduction to the IETF', url: 'https://www.ietf.org/about/introduction/', archive: 'https://web.archive.org/web/20261128183140/https://www.ietf.org/about/introduction/', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'IETF', titre: 'RFC 4677 : The Tao of IETF', url: 'https://www.rfc-editor.org/rfc/rfc4677', archive: 'https://web.archive.org/web/20251119082932/https://www.rfc-editor.org/rfc/rfc4677', type: 'primaire', annee: 2006, langue: 'en' },
       RFC8711, RFC8713, RFC2860,
-      { auteur: 'IETF LLC', titre: 'Budget 2026 de l’IETF Administration LLC', url: 'https://www.ietf.org/blog/ietf-administration-llc-2026-budget/', type: 'primaire', annee: 2026, langue: 'en' },
-      { auteur: 'IETF', titre: 'ISOC extends financial support to 2029', url: 'https://www.ietf.org/blog/isoc-extends-financial-support-to-2029/', type: 'primaire', annee: 2024, langue: 'en' },
+      { auteur: 'IETF LLC', titre: 'Budget 2026 de l’IETF Administration LLC', url: 'https://www.ietf.org/blog/ietf-administration-llc-2026-budget/', archive: 'https://web.archive.org/web/20260612113253/https://www.ietf.org/blog/ietf-administration-llc-2026-budget/', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'IETF', titre: 'ISOC extends financial support to 2029', url: 'https://www.ietf.org/blog/isoc-extends-financial-support-to-2029/', archive: 'https://web.archive.org/web/20260615083438/https://www.ietf.org/blog/isoc-extends-financial-support-to-2029/', type: 'primaire', annee: 2024, langue: 'en' },
     ],
   },
   {
@@ -120,9 +120,9 @@ export const FICHES: Fiche[] = [
     module: GOUV,
     sources: [
       ISOC_2025,
-      { auteur: 'Internet Society', titre: 'Board of Trustees', url: 'https://www.internetsociety.org/board-of-trustees/', type: 'primaire', annee: 2026, langue: 'en' },
-      { auteur: 'Internet Society', titre: 'History', url: 'https://www.internetsociety.org/history/', type: 'primaire', annee: 2026, langue: 'en' },
-      { auteur: 'ICANN', titre: 'ICANN Board withholds consent for a change of control of PIR', url: 'https://www.icann.org/en/blogs/details/icann-board-withholds-consent-for-a-change-of-control-of-the-public-interest-registry-pir-30-4-2020-en', type: 'primaire', annee: 2020, langue: 'en' },
+      { auteur: 'Internet Society', titre: 'Board of Trustees', url: 'https://www.internetsociety.org/board-of-trustees/', archive: 'https://web.archive.org/web/20261125191148/https://www.internetsociety.org/board-of-trustees/', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'Internet Society', titre: 'History', url: 'https://www.internetsociety.org/history/', archive: 'https://web.archive.org/web/20261129093357/https://www.internetsociety.org/history/', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'ICANN', titre: 'ICANN Board withholds consent for a change of control of PIR', url: 'https://www.icann.org/en/blogs/details/icann-board-withholds-consent-for-a-change-of-control-of-the-public-interest-registry-pir-30-4-2020-en', archive: 'https://web.archive.org/web/20250829071509/https://www.icann.org/en/blogs/details/icann-board-withholds-consent-for-a-change-of-control-of-the-public-interest-registry-pir-30-4-2020-en', type: 'primaire', annee: 2020, langue: 'en' },
       RFC8711, RFC8713,
     ],
   },
@@ -147,9 +147,9 @@ export const FICHES: Fiche[] = [
     personnes: 'Joyce K. Reynolds, qui a tenu les registres avec Jon Postel ; Elise Gerich, vice-présidente de l’IANA à l’ICANN à partir de 2010.',
     module: GOUV,
     sources: [
-      { auteur: 'IANA', titre: 'About us', url: 'https://www.iana.org/about', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'IANA', titre: 'About us', url: 'https://www.iana.org/about', archive: 'https://web.archive.org/web/20261130002007/https://www.iana.org/about', type: 'primaire', annee: 2026, langue: 'en' },
       BYLAWS, BUDGET_ICANN, RFC2860,
-      { auteur: 'ICANN', titre: 'Stewardship of IANA functions transitions to global internet community (1er octobre 2016)', url: 'https://www.icann.org/en/announcements/details/stewardship-of-iana-functions-transitions-to-global-internet-community-as-contract-with-us-government-ends-1-10-2016-en', type: 'primaire', annee: 2016, langue: 'en' },
+      { auteur: 'ICANN', titre: 'Stewardship of IANA functions transitions to global internet community (1er octobre 2016)', url: 'https://www.icann.org/en/announcements/details/stewardship-of-iana-functions-transitions-to-global-internet-community-as-contract-with-us-government-ends-1-10-2016-en', archive: 'https://web.archive.org/web/20261013094244/https://www.icann.org/en/announcements/details/stewardship-of-iana-functions-transitions-to-global-internet-community-as-contract-with-us-government-ends-1-10-2016-en', type: 'primaire', annee: 2016, langue: 'en' },
     ],
   },
   {
@@ -183,10 +183,10 @@ export const FICHES: Fiche[] = [
     module: GOUV,
     sources: [
       BYLAWS, BUDGET_ICANN,
-      { auteur: 'ICANN', titre: 'History of ICANN', url: 'https://www.icann.org/history', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'ICANN', titre: 'History of ICANN', url: 'https://www.icann.org/history', archive: 'https://web.archive.org/web/20261125212746/https://www.icann.org/history', type: 'primaire', annee: 2026, langue: 'en' },
       { auteur: 'ICANN', titre: 'Résolutions du conseil, 22 octobre 2026', url: 'https://www.icann.org/en/board-activities-and-meetings/materials/approved-resolutions-organizational-meeting-of-the-icann-board-22-10-2026-en', type: 'primaire', annee: 2026, langue: 'en' },
-      { auteur: 'GAC', titre: 'About the GAC', url: 'https://gac.icann.org/about', type: 'primaire', annee: 2026, langue: 'en' },
-      { auteur: 'ICANN', titre: 'ICANN Board withholds consent for a change of control of PIR', url: 'https://www.icann.org/en/blogs/details/icann-board-withholds-consent-for-a-change-of-control-of-the-public-interest-registry-pir-30-4-2020-en', type: 'primaire', annee: 2020, langue: 'en' },
+      { auteur: 'GAC', titre: 'About the GAC', url: 'https://gac.icann.org/about', archive: 'https://web.archive.org/web/20261111091700/https://gac.icann.org/about', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'ICANN', titre: 'ICANN Board withholds consent for a change of control of PIR', url: 'https://www.icann.org/en/blogs/details/icann-board-withholds-consent-for-a-change-of-control-of-the-public-interest-registry-pir-30-4-2020-en', archive: 'https://web.archive.org/web/20250829071509/https://www.icann.org/en/blogs/details/icann-board-withholds-consent-for-a-change-of-control-of-the-public-interest-registry-pir-30-4-2020-en', type: 'primaire', annee: 2020, langue: 'en' },
     ],
   },
   {
@@ -215,13 +215,13 @@ export const FICHES: Fiche[] = [
     module: GOUV,
     sources: [
       NRO,
-      { auteur: 'NRO', titre: 'Les registres régionaux', url: 'https://www.nro.net/about/rirs/', type: 'primaire', annee: 2026, langue: 'en' },
-      { auteur: 'ICANN ASO', titre: 'The ASO and the NRO', url: 'https://aso.icann.org/about/aso-and-nro/', type: 'primaire', annee: 2026, langue: 'en' },
-      { auteur: 'APNIC', titre: 'Rapport annuel 2025', url: 'https://www.apnic.net/wp-content/uploads/2026/02/Annual_Report_2025.pdf', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'NRO', titre: 'Les registres régionaux', url: 'https://www.nro.net/about/rirs/', archive: 'https://web.archive.org/web/20261118150449/https://www.nro.net/about/rirs/', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'ICANN ASO', titre: 'The ASO and the NRO', url: 'https://aso.icann.org/about/aso-and-nro/', archive: 'https://web.archive.org/web/20261119142231/https://aso.icann.org/about/aso-and-nro/', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'APNIC', titre: 'Rapport annuel 2025', url: 'https://www.apnic.net/wp-content/uploads/2026/02/Annual_Report_2025.pdf', archive: 'https://web.archive.org/web/20260810082207/https://www.apnic.net/wp-content/uploads/2026/02/Annual_Report_2025.pdf', type: 'primaire', annee: 2026, langue: 'en' },
       { auteur: 'ARIN', titre: 'Rapport financier, ARIN 58', url: 'https://www.arin.net/participate/meetings/ARIN58/materials/ARIN58_financialreport.pdf', type: 'primaire', annee: 2026, langue: 'en' },
-      { auteur: 'AFRINIC', titre: 'Appointment of Mr Mike Silber as CEO-designate', url: 'https://afrinic.net/appointment-of-mr-mike-silber-as-ceo-designate', type: 'primaire', annee: 2026, langue: 'en' },
-      { auteur: 'AFRINIC', titre: 'Official statement on the inclusion of Cloud Innovation in the register of members', url: 'https://afrinic.net/afrinic-official-statement-on-the-inclusion-of-cloud-innovation-limited-in-the-register-of-members', type: 'primaire', annee: 2026, langue: 'en' },
-      { auteur: 'NRO', titre: 'NRO announcement on AFRINIC', url: 'https://www.nro.net/nro-announcement-on-afrinic/', type: 'primaire', annee: 2024, langue: 'en' },
+      { auteur: 'AFRINIC', titre: 'Appointment of Mr Mike Silber as CEO-designate', url: 'https://afrinic.net/appointment-of-mr-mike-silber-as-ceo-designate', archive: 'https://web.archive.org/web/20261017145550/https://www.afrinic.net/appointment-of-mr-mike-silber-as-ceo-designate', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'AFRINIC', titre: 'Official statement on the inclusion of Cloud Innovation in the register of members', url: 'https://afrinic.net/afrinic-official-statement-on-the-inclusion-of-cloud-innovation-limited-in-the-register-of-members', archive: 'https://web.archive.org/web/20261113154543/https://www.afrinic.net/afrinic-official-statement-on-the-inclusion-of-cloud-innovation-limited-in-the-register-of-members', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'NRO', titre: 'NRO announcement on AFRINIC', url: 'https://www.nro.net/nro-announcement-on-afrinic/', archive: 'https://web.archive.org/web/20261108211308/https://www.nro.net/nro-announcement-on-afrinic/', type: 'primaire', annee: 2024, langue: 'en' },
     ],
   },
   {
@@ -240,12 +240,12 @@ export const FICHES: Fiche[] = [
     etat: 'En 2026 : Léonie Watson préside le conseil ; après le départ de Seth Dobbs le 28 mai 2026, Dominique Hazaël-Massieux est PDG par intérim.',
     module: GOUV,
     sources: [
-      { auteur: 'W3C', titre: 'About W3C', url: 'https://www.w3.org/consortium/', type: 'primaire', annee: 2026, langue: 'en' },
-      { auteur: 'W3C', titre: 'Board of Directors', url: 'https://www.w3.org/governance/board/', type: 'primaire', annee: 2026, langue: 'en' },
-      { auteur: 'W3C', titre: 'W3C leadership transition (2026)', url: 'https://www.w3.org/press-releases/2026/w3c-leadership-transition/', type: 'primaire', annee: 2026, langue: 'en' },
-      { auteur: 'W3C', titre: 'History', url: 'https://www.w3.org/about/history/', type: 'primaire', annee: 2026, langue: 'en' },
-      { auteur: 'EFF', titre: 'An open letter to the W3C Director, CEO, team and membership', url: 'https://www.eff.org/deeplinks/2017/09/open-letter-w3c-director-ceo-team-and-membership', type: 'site', annee: 2017, langue: 'en' },
-      { auteur: 'W3C', titre: 'On EME in HTML5', url: 'https://www.w3.org/blog/2017/02/on-eme-in-html5/', type: 'primaire', annee: 2017, langue: 'en' },
+      { auteur: 'W3C', titre: 'About W3C', url: 'https://www.w3.org/consortium/', archive: 'https://web.archive.org/web/20230531205914/https://www.w3.org/Consortium/', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'W3C', titre: 'Board of Directors', url: 'https://www.w3.org/governance/board/', archive: 'https://web.archive.org/web/20230201215203/https://www.w3.org/governance/board/', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'W3C', titre: 'W3C leadership transition (2026)', url: 'https://www.w3.org/press-releases/2026/w3c-leadership-transition/', archive: 'https://web.archive.org/web/20260925224734/https://www.w3.org/press-releases/2026/w3c-leadership-transition/', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'W3C', titre: 'History', url: 'https://www.w3.org/about/history/', archive: 'https://web.archive.org/web/20261128083929/https://www.w3.org/about/history/', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'EFF', titre: 'An open letter to the W3C Director, CEO, team and membership', url: 'https://www.eff.org/deeplinks/2017/09/open-letter-w3c-director-ceo-team-and-membership', archive: 'https://web.archive.org/web/20260917215318/https://www.eff.org/deeplinks/2017/09/open-letter-w3c-director-ceo-team-and-membership', type: 'site', annee: 2017, langue: 'en' },
+      { auteur: 'W3C', titre: 'On EME in HTML5', url: 'https://www.w3.org/blog/2017/02/on-eme-in-html5/', archive: 'https://web.archive.org/web/20230530122527/https://www.w3.org/blog/2017/02/on-eme-in-html5/', type: 'primaire', annee: 2017, langue: 'en' },
     ],
   },
   {
@@ -263,8 +263,8 @@ export const FICHES: Fiche[] = [
     controverses: ['Quatre entreprises tiennent la plume du web. Leur réponse : une norme ne vaut que si les navigateurs l’appliquent, et la discussion reste publique.'],
     module: GOUV,
     sources: [
-      { auteur: 'WHATWG', titre: 'FAQ', url: 'https://whatwg.org/faq', type: 'primaire', annee: 2026, langue: 'en' },
-      { auteur: 'W3C, WHATWG', titre: 'Memorandum of Understanding (2019)', url: 'https://www.w3.org/2019/04/WHATWG-W3C-MOU.html', type: 'primaire', annee: 2019, langue: 'en' },
+      { auteur: 'WHATWG', titre: 'FAQ', url: 'https://whatwg.org/faq', archive: 'https://web.archive.org/web/20261129002155/https://whatwg.org/faq', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'W3C, WHATWG', titre: 'Memorandum of Understanding (2019)', url: 'https://www.w3.org/2019/04/WHATWG-W3C-MOU.html', archive: 'https://web.archive.org/web/20261127123233/https://www.w3.org/2019/04/WHATWG-W3C-MOU.html', type: 'primaire', annee: 2019, langue: 'en' },
     ],
   },
   {
@@ -287,11 +287,11 @@ export const FICHES: Fiche[] = [
     etat: 'Le 12 novembre 2026, à Doha, Doreen Bogdan-Martin (États-Unis) est réélue secrétaire générale avec 164 voix sur 173 : selon l’UIT, la première femme à avoir occupé ses deux postes élus. La conférence se termine le 27 novembre 2026.',
     module: GOUV,
     sources: [
-      { auteur: 'UIT', titre: 'How is ITU funded?', url: 'https://www.itu.int/en/mediacentre/backgrounders/Pages/how-is-itu-funded.aspx', type: 'primaire', annee: 2026, langue: 'en' },
-      { auteur: 'UIT', titre: 'ITU born in 1865', url: 'https://www.itu.int/en/history/Pages/ITUBorn1865.aspx', type: 'primaire', langue: 'en' },
-      { auteur: 'UIT', titre: 'Élection de la secrétaire générale (12 novembre 2026)', url: 'https://www.itu.int/en/mediacentre/Pages/PR-2026-11-12-SG-Election.aspx', type: 'primaire', annee: 2026, langue: 'en' },
-      { auteur: 'UIT', titre: 'Élection des directeur·rices (13 novembre 2026)', url: 'https://www.itu.int/en/mediacentre/Pages/PR-2026-11-13-Directors-Election.aspx', type: 'primaire', annee: 2026, langue: 'en' },
-      { auteur: 'UIT', titre: 'Conférence de plénipotentiaires 2026', url: 'https://pp.itu.int/2026/en/', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'UIT', titre: 'How is ITU funded?', url: 'https://www.itu.int/en/mediacentre/backgrounders/Pages/how-is-itu-funded.aspx', archive: 'https://web.archive.org/web/20261105080613/https://www.itu.int/en/mediacentre/backgrounders/Pages/how-is-itu-funded.aspx', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'UIT', titre: 'ITU born in 1865', url: 'https://www.itu.int/en/history/Pages/ITUBorn1865.aspx', archive: 'https://web.archive.org/web/20261119132102/https://www.itu.int/en/history/Pages/ITUBorn1865.aspx', type: 'primaire', langue: 'en' },
+      { auteur: 'UIT', titre: 'Élection de la secrétaire générale (12 novembre 2026)', url: 'https://www.itu.int/en/mediacentre/Pages/PR-2026-11-12-SG-Election.aspx', archive: 'https://web.archive.org/web/20261122184255/https://www.itu.int/en/mediacentre/Pages/PR-2026-11-12-SG-Election.aspx', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'UIT', titre: 'Élection des directeur·rices (13 novembre 2026)', url: 'https://www.itu.int/en/mediacentre/Pages/PR-2026-11-13-Directors-Election.aspx', archive: 'https://web.archive.org/web/20261119194606/https://www.itu.int/en/mediacentre/Pages/PR-2026-11-13-Directors-Election.aspx', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'UIT', titre: 'Conférence de plénipotentiaires 2026', url: 'https://pp.itu.int/2026/en/', archive: 'https://web.archive.org/web/20261129204258/https://pp.itu.int/2026/en/', type: 'primaire', annee: 2026, langue: 'en' },
     ],
   },
   {
@@ -308,7 +308,7 @@ export const FICHES: Fiche[] = [
     module: GOUV,
     sources: [
       { auteur: 'Assemblée générale des Nations unies', titre: 'Résolution A/RES/80/173 (SMSI+20)', url: 'https://digitallibrary.un.org/record/4097834/files/A_RES_80_173-EN.pdf', type: 'primaire', annee: 2025, langue: 'en' },
-      { auteur: 'SMSI', titre: 'Agenda de Tunis pour la société de l’information', url: 'https://www.itu.int/net/wsis/docs2/tunis/off/6rev1.html', type: 'primaire', annee: 2005, langue: 'en' },
+      { auteur: 'SMSI', titre: 'Agenda de Tunis pour la société de l’information', url: 'https://www.itu.int/net/wsis/docs2/tunis/off/6rev1.html', archive: 'https://web.archive.org/web/20261120020104/https://www.itu.int/net/wsis/docs2/tunis/off/6rev1.html', type: 'primaire', annee: 2005, langue: 'en' },
       ISOC_2025,
     ],
   },
@@ -327,8 +327,8 @@ export const FICHES: Fiche[] = [
     module: ETATS,
     sources: [
       RGPD,
-      { auteur: 'DPC (Irlande)', titre: 'Conclusion de l’enquête sur Meta Ireland', url: 'https://www.dataprotection.ie/en/news-media/press-releases/Data-Protection-Commission-announces-conclusion-of-inquiry-into-Meta-Ireland', type: 'primaire', annee: 2023, langue: 'en' },
-      { auteur: 'CEPD et CEPD', titre: 'Avis conjoint sur l’omnibus numérique', url: 'https://www.edpb.europa.eu/system/files/2026-02/edpb_edps_jointopinion_202602_digitalomnibus_en.pdf', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'DPC (Irlande)', titre: 'Conclusion de l’enquête sur Meta Ireland', url: 'https://www.dataprotection.ie/en/news-media/press-releases/Data-Protection-Commission-announces-conclusion-of-inquiry-into-Meta-Ireland', archive: 'https://web.archive.org/web/20261129014551/https://dataprotection.ie/en/news-media/press-releases/Data-Protection-Commission-announces-conclusion-of-inquiry-into-Meta-Ireland', type: 'primaire', annee: 2023, langue: 'en' },
+      { auteur: 'CEPD et CEPD', titre: 'Avis conjoint sur l’omnibus numérique', url: 'https://www.edpb.europa.eu/system/files/2026-02/edpb_edps_jointopinion_202602_digitalomnibus_en.pdf', archive: 'https://web.archive.org/web/20260516145835/https://www.edpb.europa.eu/system/files/2026-02/edpb_edps_jointopinion_202602_digitalomnibus_en.pdf', type: 'primaire', annee: 2026, langue: 'en' },
     ],
   },
   {
@@ -347,9 +347,9 @@ export const FICHES: Fiche[] = [
     controverses: ['Hors Google et Shein, les 81 autres sanctions de 2025 totalisent environ 12 millions d’euros : trop faible pour certains. La CNIL a créé en 2022 une procédure simplifiée pour sanctionner plus vite les petits manquements.'],
     module: ETATS,
     sources: [
-      { auteur: 'CNIL', titre: 'Rapport annuel 2025', url: 'https://cnil.fr/sites/default/files/2026-05/rapport_annuel_2025.pdf', type: 'primaire', annee: 2026, langue: 'fr' },
-      { auteur: 'CNIL', titre: 'Bilan des sanctions 2025', url: 'https://cnil.fr/fr/bilan-sanctions-2025', type: 'primaire', annee: 2026, langue: 'fr' },
-      { auteur: 'CNIL', titre: 'La loi Informatique et Libertés', url: 'https://www.cnil.fr/fr/la-loi-informatique-et-libertes', type: 'primaire', annee: 2026, langue: 'fr' },
+      { auteur: 'CNIL', titre: 'Rapport annuel 2025', url: 'https://cnil.fr/sites/default/files/2026-05/rapport_annuel_2025.pdf', archive: 'https://web.archive.org/web/20260921005322/https://cnil.fr/sites/default/files/2026-05/rapport_annuel_2025.pdf', type: 'primaire', annee: 2026, langue: 'fr' },
+      { auteur: 'CNIL', titre: 'Bilan des sanctions 2025', url: 'https://cnil.fr/fr/bilan-sanctions-2025', archive: 'https://web.archive.org/web/20261019145510/https://www.cnil.fr/fr/bilan-sanctions-2025', type: 'primaire', annee: 2026, langue: 'fr' },
+      { auteur: 'CNIL', titre: 'La loi Informatique et Libertés', url: 'https://www.cnil.fr/fr/la-loi-informatique-et-libertes', archive: 'https://web.archive.org/web/20250219051512/https://www.cnil.fr/fr/la-loi-informatique-et-libertes', type: 'primaire', annee: 2026, langue: 'fr' },
       RGPD,
     ],
   },
@@ -369,8 +369,8 @@ export const FICHES: Fiche[] = [
     controverses: ['La vérification d’âge : l’éditeur Aylo a coupé ses sites en France plutôt que de l’appliquer, et des associations s’inquiètent pour la vie privée ; ses défenseurs y voient la protection des mineur·es. Le blocage DNS, lui, se contourne facilement.'],
     module: ETATS,
     sources: [
-      { auteur: 'Sénat', titre: 'Rapport d’information sur l’Arcom (23 octobre 2025)', url: 'https://www.senat.fr/rap/r25-068/r25-068-syn.pdf', type: 'primaire', annee: 2025, langue: 'fr' },
-      { auteur: 'Arcom', titre: 'L’Arcom prend acte de la décision du groupe Aylo', url: 'https://www.arcom.fr/presse/larcom-prend-acte-de-la-decision-du-groupe-aylo', type: 'primaire', annee: 2025, langue: 'fr' },
+      { auteur: 'Sénat', titre: 'Rapport d’information sur l’Arcom (23 octobre 2025)', url: 'https://www.senat.fr/rap/r25-068/r25-068-syn.pdf', archive: 'https://web.archive.org/web/20251027130928/https://www.senat.fr/rap/r25-068/r25-068-syn.pdf', type: 'primaire', annee: 2025, langue: 'fr' },
+      { auteur: 'Arcom', titre: 'L’Arcom prend acte de la décision du groupe Aylo', url: 'https://www.arcom.fr/presse/larcom-prend-acte-de-la-decision-du-groupe-aylo', archive: 'https://web.archive.org/web/20260824234221/https://www.arcom.fr/presse/larcom-prend-acte-de-la-decision-du-groupe-aylo', type: 'primaire', annee: 2025, langue: 'fr' },
       { auteur: 'Arcom', titre: 'Personnalité qualifiée : rapport d’activité 2024', url: 'https://www.arcom.fr/en/find-out-more/studies-and-data/studies-reviews-and-reports/qualified-persons-2024-activity-report', type: 'primaire', annee: 2025, langue: 'en' },
     ],
   },
@@ -389,9 +389,9 @@ export const FICHES: Fiche[] = [
     etat: 'État au 24 novembre 2026 : le mandat de la présidente, Laure de La Raudière, prend fin le 3 janvier 2027 ; un appel à candidatures a été publié le 17 juillet 2026.',
     module: ETATS,
     sources: [
-      { auteur: 'Ministère de l’Économie (DGE)', titre: 'Appel à candidatures pour la présidence de l’Arcep', url: 'https://www.entreprises.gouv.fr/espace-presse/appel-candidature-la-presidence-de-lautorite-de-regulation-des-communications', type: 'primaire', annee: 2026, langue: 'fr' },
+      { auteur: 'Ministère de l’Économie (DGE)', titre: 'Appel à candidatures pour la présidence de l’Arcep', url: 'https://www.entreprises.gouv.fr/espace-presse/appel-candidature-la-presidence-de-lautorite-de-regulation-des-communications', archive: 'https://web.archive.org/web/20260727135200/https://www.entreprises.gouv.fr/espace-presse/appel-candidature-la-presidence-de-lautorite-de-regulation-des-communications', type: 'primaire', annee: 2026, langue: 'fr' },
       { auteur: 'Arcep', titre: 'Biographies de la présidente et des membres du collège', url: 'https://www.arcep.fr/larcep/le-college-et-les-directions/biographies-de-la-presidente-et-des-membres-du-college.html', type: 'primaire', annee: 2026, langue: 'fr' },
-      { auteur: 'Union européenne', titre: 'Règlement (UE) 2015/2120 (internet ouvert)', url: 'https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32015R2120', type: 'primaire', annee: 2015, langue: 'fr' },
+      { auteur: 'Union européenne', titre: 'Règlement (UE) 2015/2120 (internet ouvert)', url: 'https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32015R2120', archive: 'https://web.archive.org/web/20250708030707/https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX%3A32015R2120', type: 'primaire', annee: 2015, langue: 'fr' },
     ],
   },
   {
@@ -423,12 +423,12 @@ export const FICHES: Fiche[] = [
     etat: 'État au 24 novembre 2026 : le gouvernement a consulté (juillet-octobre 2026) sur une prolongation de cinq ans de la délégation ; décision non publiée.',
     module: GOUV,
     sources: [
-      { auteur: 'Afnic', titre: 'Présentation', url: 'https://www.afnic.fr/association-excellences/qui-sommes-nous/presentation/', type: 'primaire', annee: 2026, langue: 'fr' },
-      { auteur: 'Afnic', titre: 'Fonctionnement et statuts', url: 'https://www.afnic.fr/association-excellences/qui-sommes-nous/fonctionnement-statuts/', type: 'primaire', annee: 2026, langue: 'fr' },
+      { auteur: 'Afnic', titre: 'Présentation', url: 'https://www.afnic.fr/association-excellences/qui-sommes-nous/presentation/', archive: 'https://web.archive.org/web/20261013020433/https://www.afnic.fr/association-excellences/qui-sommes-nous/presentation/', type: 'primaire', annee: 2026, langue: 'fr' },
+      { auteur: 'Afnic', titre: 'Fonctionnement et statuts', url: 'https://www.afnic.fr/association-excellences/qui-sommes-nous/fonctionnement-statuts/', archive: 'https://web.archive.org/web/20260612115326/https://www.afnic.fr/association-excellences/qui-sommes-nous/fonctionnement-statuts/', type: 'primaire', annee: 2026, langue: 'fr' },
       { auteur: 'Afnic', titre: 'Comptes annuels 2025', url: 'https://www.afnic.fr/wp-media/uploads/2026/07/Afnic_Comptes-annuels-2025.pdf', type: 'primaire', annee: 2026, langue: 'fr' },
-      { auteur: 'Ministère de l’Économie (DGE)', titre: 'L’Afnic désignée pour les extensions ultramarines', url: 'https://www.entreprises.gouv.fr/espace-presse/souverainete-numerique-lafnic-designee-pour-gerer-et-developper-les-extensions', type: 'primaire', annee: 2026, langue: 'fr' },
-      { auteur: 'Ministère de l’Économie (DGE)', titre: 'Consultation sur la prorogation de la délégation du .fr', url: 'https://www.entreprises.gouv.fr/espace-entreprises/consultations-publiques/consultation-publique-relative-la-prorogation-de-la', type: 'primaire', annee: 2026, langue: 'fr' },
-      { auteur: 'Conseil constitutionnel', titre: 'Décision n° 2010-45 QPC du 6 octobre 2010', url: 'https://www.conseil-constitutionnel.fr/decision/2010/201045QPC.htm', type: 'primaire', annee: 2010, langue: 'fr' },
+      { auteur: 'Ministère de l’Économie (DGE)', titre: 'L’Afnic désignée pour les extensions ultramarines', url: 'https://www.entreprises.gouv.fr/espace-presse/souverainete-numerique-lafnic-designee-pour-gerer-et-developper-les-extensions', archive: 'https://web.archive.org/web/20260819015242/https://www.entreprises.gouv.fr/espace-presse/souverainete-numerique-lafnic-designee-pour-gerer-et-developper-les-extensions', type: 'primaire', annee: 2026, langue: 'fr' },
+      { auteur: 'Ministère de l’Économie (DGE)', titre: 'Consultation sur la prorogation de la délégation du .fr', url: 'https://www.entreprises.gouv.fr/espace-entreprises/consultations-publiques/consultation-publique-relative-la-prorogation-de-la', archive: 'https://web.archive.org/web/20260814220708/https://www.entreprises.gouv.fr/espace-entreprises/consultations-publiques/consultation-publique-relative-la-prorogation-de-la', type: 'primaire', annee: 2026, langue: 'fr' },
+      { auteur: 'Conseil constitutionnel', titre: 'Décision n° 2010-45 QPC du 6 octobre 2010', url: 'https://www.conseil-constitutionnel.fr/decision/2010/201045QPC.htm', archive: 'https://web.archive.org/web/20250117033334/https://www.conseil-constitutionnel.fr/decision/2010/201045QPC.htm', type: 'primaire', annee: 2010, langue: 'fr' },
     ],
   },
 ];

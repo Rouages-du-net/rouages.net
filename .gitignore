@@ -10,3 +10,4 @@ playwright-report/
 *.whl
 __pycache__/
 .*.part
+.archives-cache.json

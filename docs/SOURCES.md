@@ -56,9 +56,13 @@ Sci-Hub), la date de vérification est aussi affichée **en haut** de la page.
 
 ## Liens morts
 
-Pour les sources web, conserver aussi un lien d'archive (Internet Archive /
-archive.today) dans le code source de la page, pour pouvoir le substituer si
-le lien d'origine disparaît.
+Pour les sources web, conserver aussi un lien d'archive (champ `archive` de
+`<Sources>`, affiché « archive » à côté du lien). Après avoir ajouté des sources,
+lancer `python3 scripts/sources/archiver.py` : il cherche la capture la plus
+récente sur la Wayback Machine (Internet Archive) et l'ajoute, sans jamais en
+inventer une. Un test vérifie que chaque lien d'archive pointe vers une capture
+datée de `web.archive.org`. Le 1er décembre 2026, 225 sources n'avaient encore
+aucune capture.
 
 ## Dossiers de sources
 

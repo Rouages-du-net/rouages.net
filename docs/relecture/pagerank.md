@@ -36,7 +36,7 @@
 - [ ] **V2** · `<Sources>` : le communiqué IP/26/1670 de la Commission figurait deux fois (deux titres, même URL). → Corrigé le 29/11/2026 : une seule entrée (« amendes de 460 et 430 millions d'euros (890 millions au total) au titre du DMA »).
 - [ ] **V3** · étape 4, Royaume-Uni : « l'obligation s'applique six mois plus tard, en décembre 2026 » : échéance très proche. → À trancher : à réécrire au passé après décembre 2026 (vérifier l'entrée en application sur le site de la CMA).
 - [ ] **V4** · animation `Ferme`, repli : « avec quelques dizaines de pages, elle passe devant la mairie et le journal ». Recalcul (`src/lib/pagerank.ts`) : dès 5 pages, la boutique (0,125) passe devant la mairie et le journal (0,124). → Corrigé le 29/11/2026 : « dès cinq pages, elle passe devant la mairie et le journal ».
-- [ ] **V5** · `docs/SOURCES.md`, « Liens morts » : aucune entrée de `<Sources>` n'a de lien d'archive. → À trancher : non ajoutés.
+- [ ] **V5** · `docs/SOURCES.md`, « Liens morts » : aucune entrée de `<Sources>` n'a de lien d'archive. → À trancher : non ajoutés. → Liens d'archive ajoutés le 1/12/2026 (`scripts/sources/archiver.py`) pour toutes les sources qu'a capturées la Wayback Machine.
 
 ## 3. Simplifications à valider
 
