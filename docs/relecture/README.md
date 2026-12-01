@@ -63,6 +63,12 @@ tant que sa grille n'existe pas ou qu'il y reste une case vide.
 - On peut tout faire au clavier : touche Tab pour avancer, Entrée pour
   ouvrir un encart.
 
+## Décisions en attente
+
+Les points « → À trancher » de toutes les grilles sont regroupés dans
+[DECISIONS.md](DECISIONS.md), par type, avec une recommandation pour chacun : on
+y répond en bloc (« tout OK sauf D12 »).
+
 ## État
 
 Total de cases et lignes portant un point « à trancher » (décision humaine). La

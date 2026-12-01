@@ -31,7 +31,7 @@
 
 - [ ] **V1** · étape « Ranger », histoire : « un village du Tamil Nadu » en 1931 : anachronisme (présidence de Madras à l'époque). Proposition : « un village de l'actuel Tamil Nadu », et nommer Melavasal (source primaire). → Corrigé le 29/11/2026 : voir F7.
 - [ ] **V2** · étape « Hit-parade », animation `HitParade` : la légende après la « payola » dit qu'« une chanson qui passe souvent à la radio finit aussi par se vendre davantage », mais le modèle ne fait monter que les passages radio, pas les ventes. Recalculé : avec les poids de départ (5, 3, 2), « Petite fleur des Andes » passe de la 5ᵉ place (0,455) à la 1ʳᵉ (0,705, contre 0,647 pour « Mambo du dimanche ») ; au passage, le maximum radio devient 130, ce qui fait baisser le score radio de toutes les autres chansons. Proposition : laisser la phrase (effet décrit au 🟡, hors calcul) ou préciser « ici, seules les radios changent ». → À trancher : légende laissée telle quelle (l'effet sur les ventes est décrit comme une suite possible, pas comme un calcul).
-- [ ] **V3** · `docs/SOURCES.md`, « Liens morts » : aucun lien d'archive pour les sources web (Westword, Ritchie Yorke Project, ORICON NEWS sont fragiles). → À trancher : non traité dans cette passe.
+- [ ] **V3** · `docs/SOURCES.md`, « Liens morts » : aucun lien d'archive pour les sources web (Westword, Ritchie Yorke Project, ORICON NEWS sont fragiles). → À trancher : non traité dans cette passe. → Liens d'archive ajoutés le 1/12/2026 (`scripts/sources/archiver.py`) pour toutes les sources qu'a capturées la Wayback Machine.
 
 ## 3. Simplifications à valider
 

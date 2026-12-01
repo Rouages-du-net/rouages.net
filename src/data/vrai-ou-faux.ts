@@ -51,8 +51,8 @@ export const FICHES: Fiche[] = [
     verifie: '2026-11-01',
     sources: [
       { auteur: 'M. K. Bergman', titre: 'White Paper: The Deep Web: Surfacing Hidden Value (Journal of Electronic Publishing 7-1)', url: 'https://doi.org/10.3998/3336451.0007.104', type: 'primaire', annee: 2001, langue: 'en' },
-      { auteur: 'Liste EAS-info (Yale)', titre: 'The Deep Web (reprise des conclusions de Bergman)', url: 'https://mailman.yale.edu/pipermail/eas-info/2001/000234.html', type: 'site', annee: 2001, langue: 'en' },
-      { auteur: 'The Tor Project', titre: 'Some statistics about onions (données préliminaires)', url: 'https://blog.torproject.org/some-statistics-about-onions/', type: 'primaire', annee: 2015, langue: 'en' },
+      { auteur: 'Liste EAS-info (Yale)', titre: 'The Deep Web (reprise des conclusions de Bergman)', url: 'https://mailman.yale.edu/pipermail/eas-info/2001/000234.html', archive: 'https://web.archive.org/web/20260427111217/https://mailman.yale.edu/pipermail/eas-info/2001/000234.html', type: 'site', annee: 2001, langue: 'en' },
+      { auteur: 'The Tor Project', titre: 'Some statistics about onions (données préliminaires)', url: 'https://blog.torproject.org/some-statistics-about-onions/', archive: 'https://web.archive.org/web/20261020221745/https://blog.torproject.org/some-statistics-about-onions/', type: 'primaire', annee: 2015, langue: 'en' },
     ],
   },
   {
@@ -75,9 +75,9 @@ export const FICHES: Fiche[] = [
     dossier: 'dark-net.md',
     verifie: '2026-11-01',
     sources: [
-      { auteur: 'ANSSI', titre: 'Crypto, le webdoc – Chapitre III : Sécurité, secret et légalité', url: 'https://cyber.gouv.fr/crypto-le-webdoc/chapitre-iii-s%C3%A9curit%C3%A9-secret-et-l%C3%A9galit%C3%A9/', type: 'primaire' },
-      { auteur: 'M. Rees (Next INpact)', titre: '« L’interdiction du Wi-Fi public n’est pas une piste » assure Manuel Valls', url: 'https://next.ink/15998/97646-l-interdiction-wi-fi-public-n-est-pas-piste-assure-manuel-valls/', type: 'presse', annee: 2015 },
-      { auteur: 'C. Baraniuk (BBC News)', titre: 'AlphaBay and Hansa dark web markets shut down', url: 'https://www.bbc.com/news/technology-40670010', type: 'presse', annee: 2017, langue: 'en' },
+      { auteur: 'ANSSI', titre: 'Crypto, le webdoc – Chapitre III : Sécurité, secret et légalité', url: 'https://cyber.gouv.fr/crypto-le-webdoc/chapitre-iii-s%C3%A9curit%C3%A9-secret-et-l%C3%A9galit%C3%A9/', archive: 'https://web.archive.org/web/20260617163936/https://cyber.gouv.fr/crypto-le-webdoc/chapitre-iii-s%C3%A9curit%C3%A9-secret-et-l%C3%A9galit%C3%A9/', type: 'primaire' },
+      { auteur: 'M. Rees (Next INpact)', titre: '« L’interdiction du Wi-Fi public n’est pas une piste » assure Manuel Valls', url: 'https://next.ink/15998/97646-l-interdiction-wi-fi-public-n-est-pas-piste-assure-manuel-valls/', archive: 'https://web.archive.org/web/20260518161808/https://next.ink/15998/97646-l-interdiction-wi-fi-public-n-est-pas-piste-assure-manuel-valls/', type: 'presse', annee: 2015 },
+      { auteur: 'C. Baraniuk (BBC News)', titre: 'AlphaBay and Hansa dark web markets shut down', url: 'https://www.bbc.com/news/technology-40670010', archive: 'https://web.archive.org/web/20261018033318/https://www.bbc.com/news/technology-40670010', type: 'presse', annee: 2017, langue: 'en' },
     ],
   },
   {
@@ -100,10 +100,10 @@ export const FICHES: Fiche[] = [
     dossier: 'internet.md',
     verifie: '2026-11-01',
     sources: [
-      { auteur: 'P. Baran', titre: 'On Distributed Communications (RAND RM-3420)', url: 'https://www.rand.org/pubs/research_memoranda/RM3420.html', type: 'primaire', annee: 1964, langue: 'en' },
+      { auteur: 'P. Baran', titre: 'On Distributed Communications (RAND RM-3420)', url: 'https://www.rand.org/pubs/research_memoranda/RM3420.html', archive: 'https://web.archive.org/web/20261124062651/https://www.rand.org/pubs/research_memoranda/RM3420.html', type: 'primaire', annee: 1964, langue: 'en' },
       { auteur: 'B. Leiner, V. Cerf, R. Kahn et al.', titre: 'A Brief History of the Internet', url: 'https://www.internetsociety.org/internet/history-internet/brief-history-internet/', type: 'primaire', annee: 1997, langue: 'en' },
-      { auteur: 'J. Pelkey', titre: 'Interview of Robert W. “Bob” Taylor (Computer History Museum)', url: 'https://archive.computerhistory.org/resources/access/text/2017/12/102738691-05-01-acc.pdf', type: 'primaire', annee: 1988, langue: 'en' },
-      { auteur: 'RAND', titre: 'Paul Baran and the Origins of the Internet', url: 'https://www.rand.org/pubs/articles/2018/paul-baran-and-the-origins-of-the-internet.html', type: 'site', annee: 2018, langue: 'en' },
+      { auteur: 'J. Pelkey', titre: 'Interview of Robert W. “Bob” Taylor (Computer History Museum)', url: 'https://archive.computerhistory.org/resources/access/text/2017/12/102738691-05-01-acc.pdf', archive: 'https://web.archive.org/web/20260309022642/https://archive.computerhistory.org/resources/access/text/2017/12/102738691-05-01-acc.pdf', type: 'primaire', annee: 1988, langue: 'en' },
+      { auteur: 'RAND', titre: 'Paul Baran and the Origins of the Internet', url: 'https://www.rand.org/pubs/articles/2018/paul-baran-and-the-origins-of-the-internet.html', archive: 'https://web.archive.org/web/20261118082527/https://www.rand.org/pubs/articles/2018/paul-baran-and-the-origins-of-the-internet.html', type: 'site', annee: 2018, langue: 'en' },
     ],
   },
   {
@@ -127,10 +127,10 @@ export const FICHES: Fiche[] = [
     dossier: 'informatique.md',
     verifie: '2026-11-01',
     sources: [
-      { auteur: 'H. K. Markey, G. Antheil', titre: 'Secret communication system, brevet US 2 292 387', url: 'https://patents.google.com/patent/US2292387A/en', type: 'primaire', annee: 1942, langue: 'en' },
-      { auteur: 'National Inventors Hall of Fame', titre: 'Hedy Lamarr — Frequency Hopping Communication System', url: 'https://www.invent.org/inductees/hedy-lamarr', type: 'site', langue: 'en' },
-      { auteur: 'Bluetooth SIG', titre: 'Bluetooth Technology Overview', url: 'https://www.bluetooth.com/learn-about-bluetooth/tech-overview/', type: 'primaire', langue: 'en' },
-      { auteur: 'IEEE Standards Association', titre: 'IEEE 802.11-1997', url: 'https://standards.ieee.org/ieee/802.11/1163/', type: 'primaire', annee: 1997, langue: 'en' },
+      { auteur: 'H. K. Markey, G. Antheil', titre: 'Secret communication system, brevet US 2 292 387', url: 'https://patents.google.com/patent/US2292387A/en', archive: 'https://web.archive.org/web/20261121015356/https://patents.google.com/patent/US2292387A/en', type: 'primaire', annee: 1942, langue: 'en' },
+      { auteur: 'National Inventors Hall of Fame', titre: 'Hedy Lamarr — Frequency Hopping Communication System', url: 'https://www.invent.org/inductees/hedy-lamarr', archive: 'https://web.archive.org/web/20261120073909/https://www.invent.org/inductees/hedy-lamarr', type: 'site', langue: 'en' },
+      { auteur: 'Bluetooth SIG', titre: 'Bluetooth Technology Overview', url: 'https://www.bluetooth.com/learn-about-bluetooth/tech-overview/', archive: 'https://web.archive.org/web/20261101001524/https://www.bluetooth.com/learn-about-bluetooth/tech-overview/', type: 'primaire', langue: 'en' },
+      { auteur: 'IEEE Standards Association', titre: 'IEEE 802.11-1997', url: 'https://standards.ieee.org/ieee/802.11/1163/', archive: 'https://web.archive.org/web/20261115113524/https://standards.ieee.org/ieee/802.11/1163/', type: 'primaire', annee: 1997, langue: 'en' },
     ],
   },
   {
@@ -155,7 +155,7 @@ export const FICHES: Fiche[] = [
     sources: [
       { auteur: 'Computer History Museum', titre: 'This Day in History — September 9', url: 'https://www.computerhistory.org/tdih/September/09/', type: 'site', langue: 'en' },
       { auteur: 'F. R. Shapiro', titre: 'Etymology of the Computer Bug: History and Folklore (American Speech 62-4)', url: 'https://gwern.net/doc/cs/hardware/1987-shapiro.pdf', type: 'recherche', annee: 1987, langue: 'en' },
-      { auteur: 'Computerworld', titre: 'Did Grace Hopper really invent the term “bug”… ?', url: 'https://www.computerworld.com/article/1537941', type: 'presse', annee: 2011, langue: 'en' },
+      { auteur: 'Computerworld', titre: 'Did Grace Hopper really invent the term “bug”… ?', url: 'https://www.computerworld.com/article/1537941', archive: 'https://web.archive.org/web/20240724101457/https://www.computerworld.com/article/1537941', type: 'presse', annee: 2011, langue: 'en' },
     ],
   },
   {
@@ -179,9 +179,9 @@ export const FICHES: Fiche[] = [
     dossier: 'penser-la-technique.md',
     verifie: '2026-11-01',
     sources: [
-      { auteur: 'E. M. Bender, T. Gebru et al.', titre: 'On the Dangers of Stochastic Parrots: Can Language Models Be Too Big? (FAccT ’21)', url: 'https://s10251.pcdn.co/pdf/2021-bender-parrots.pdf', type: 'recherche', annee: 2021, langue: 'en' },
-      { auteur: 'S. Bubeck et al.', titre: 'Sparks of Artificial General Intelligence: Early experiments with GPT-4', url: 'https://arxiv.org/abs/2303.12712', type: 'recherche', annee: 2023, langue: 'en' },
-      { auteur: 'C. R. Jones, B. K. Bergen', titre: 'Test de Turing à trois joueurs (arXiv 2503.23674), résumé', url: 'https://arxiv.org/abs/2503.23674', type: 'recherche', annee: 2025, langue: 'en' },
+      { auteur: 'E. M. Bender, T. Gebru et al.', titre: 'On the Dangers of Stochastic Parrots: Can Language Models Be Too Big? (FAccT ’21)', url: 'https://s10251.pcdn.co/pdf/2021-bender-parrots.pdf', archive: 'https://web.archive.org/web/20261123090330/https://s10251.pcdn.co/pdf/2021-bender-parrots.pdf', type: 'recherche', annee: 2021, langue: 'en' },
+      { auteur: 'S. Bubeck et al.', titre: 'Sparks of Artificial General Intelligence: Early experiments with GPT-4', url: 'https://arxiv.org/abs/2303.12712', archive: 'https://web.archive.org/web/20261123125315/https://arxiv.org/abs/2303.12712', type: 'recherche', annee: 2023, langue: 'en' },
+      { auteur: 'C. R. Jones, B. K. Bergen', titre: 'Test de Turing à trois joueurs (arXiv 2503.23674), résumé', url: 'https://arxiv.org/abs/2503.23674', archive: 'https://web.archive.org/web/20261121071328/https://arxiv.org/abs/2503.23674', type: 'recherche', annee: 2025, langue: 'en' },
       { auteur: 'Stanford Encyclopedia of Philosophy', titre: 'The Chinese Room Argument', url: 'https://plato.stanford.edu/entries/chinese-room/', type: 'recherche', annee: 2024, langue: 'en' },
     ],
   },
@@ -205,9 +205,9 @@ export const FICHES: Fiche[] = [
     dossier: 'penser-la-technique.md',
     verifie: '2026-11-01',
     sources: [
-      { auteur: 'D. J. Solove', titre: '“I’ve Got Nothing to Hide” and Other Misunderstandings of Privacy (San Diego Law Review 44)', url: 'https://scholarship.law.gwu.edu/faculty_publications/158/', type: 'recherche', annee: 2007, langue: 'en' },
-      { auteur: 'L. Sweeney', titre: 'Simple Demographics Often Identify People Uniquely (Data Privacy Lab)', url: 'https://dataprivacylab.org/projects/identifiability/', type: 'recherche', langue: 'en' },
-      { auteur: 'J. Mayer, P. Mutchler, J. C. Mitchell', titre: 'Evaluating the privacy properties of telephone metadata (PNAS 113-20)', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4878528/', type: 'recherche', annee: 2016, langue: 'en' },
+      { auteur: 'D. J. Solove', titre: '“I’ve Got Nothing to Hide” and Other Misunderstandings of Privacy (San Diego Law Review 44)', url: 'https://scholarship.law.gwu.edu/faculty_publications/158/', archive: 'https://web.archive.org/web/20260921102142/https://scholarship.law.gwu.edu/faculty_publications/158/', type: 'recherche', annee: 2007, langue: 'en' },
+      { auteur: 'L. Sweeney', titre: 'Simple Demographics Often Identify People Uniquely (Data Privacy Lab)', url: 'https://dataprivacylab.org/projects/identifiability/', archive: 'https://web.archive.org/web/20261105063241/https://dataprivacylab.org/projects/identifiability/', type: 'recherche', langue: 'en' },
+      { auteur: 'J. Mayer, P. Mutchler, J. C. Mitchell', titre: 'Evaluating the privacy properties of telephone metadata (PNAS 113-20)', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4878528/', archive: 'https://web.archive.org/web/20261004140814/https://pmc.ncbi.nlm.nih.gov/articles/PMC4878528/', type: 'recherche', annee: 2016, langue: 'en' },
     ],
   },
   {
@@ -229,7 +229,7 @@ export const FICHES: Fiche[] = [
     dossier: 'penser-la-technique.md',
     verifie: '2026-11-01',
     sources: [
-      { auteur: 'Bibliothèque nationale de France', titre: '« Jikji », a treasure of the world of printing', url: 'https://bnf.fr/en/jikji-treasure-world-printing', type: 'site', langue: 'en' },
+      { auteur: 'Bibliothèque nationale de France', titre: '« Jikji », a treasure of the world of printing', url: 'https://bnf.fr/en/jikji-treasure-world-printing', archive: 'https://web.archive.org/web/20261003224742/https://www.bnf.fr/en/jikji-treasure-world-printing', type: 'site', langue: 'en' },
     ],
   },
   {
@@ -253,8 +253,8 @@ export const FICHES: Fiche[] = [
     dossier: 'ia-surveiller.md',
     verifie: '2026-11-01',
     sources: [
-      { auteur: 'Z. Yang (MIT Technology Review)', titre: 'China just announced a new social credit law. Here’s what it means', url: 'https://www.technologyreview.com/2022/11/22/1063605/china-announced-a-new-social-credit-law-what-does-it-mean/', type: 'presse', annee: 2022, langue: 'en' },
-      { auteur: 'V. Brussee (MERICS)', titre: 'China’s social credit score – untangling myth from reality', url: 'https://merics.org/en/short-analysis/chinas-social-credit-score-untangling-myth-reality', type: 'recherche', annee: 2022, langue: 'en' },
+      { auteur: 'Z. Yang (MIT Technology Review)', titre: 'China just announced a new social credit law. Here’s what it means', url: 'https://www.technologyreview.com/2022/11/22/1063605/china-announced-a-new-social-credit-law-what-does-it-mean/', archive: 'https://web.archive.org/web/20261124000521/https://www.technologyreview.com/2022/11/22/1063605/china-announced-a-new-social-credit-law-what-does-it-mean', type: 'presse', annee: 2022, langue: 'en' },
+      { auteur: 'V. Brussee (MERICS)', titre: 'China’s social credit score – untangling myth from reality', url: 'https://merics.org/en/short-analysis/chinas-social-credit-score-untangling-myth-reality', archive: 'https://web.archive.org/web/20230424212239/https://merics.org/en/short-analysis/chinas-social-credit-score-untangling-myth-reality', type: 'recherche', annee: 2022, langue: 'en' },
     ],
   },
   {
@@ -301,12 +301,12 @@ export const FICHES: Fiche[] = [
     dossier: 'vrai-ou-faux.md',
     verifie: '2026-11-06',
     sources: [
-      { auteur: 'Google', titre: 'Naviguer en mode navigation privée (Aide Google Chrome)', url: 'https://support.google.com/chrome/answer/95464?hl=fr', type: 'primaire' },
-      { auteur: 'Apple', titre: 'Naviguer de manière privée dans Safari sur Mac', url: 'https://support.apple.com/fr-fr/guide/safari/ibrw1069/mac', type: 'primaire' },
-      { auteur: 'CNIL', titre: 'La navigation privée pour limiter les risques de piratage de vos comptes en ligne', url: 'https://www.cnil.fr/fr/la-navigation-privee-pour-limiter-les-risques-de-piratage-de-vos-comptes-en-ligne', type: 'primaire', annee: 2016 },
-      { auteur: 'P. Eckersley (EFF)', titre: 'How Unique Is Your Web Browser?', url: 'https://coveryourtracks.eff.org/static/browser-uniqueness.pdf', type: 'recherche', annee: 2010, langue: 'en' },
+      { auteur: 'Google', titre: 'Naviguer en mode navigation privée (Aide Google Chrome)', url: 'https://support.google.com/chrome/answer/95464?hl=fr', archive: 'https://web.archive.org/web/20260920060345/https://support.google.com/chrome/answer/95464?hl=fr', type: 'primaire' },
+      { auteur: 'Apple', titre: 'Naviguer de manière privée dans Safari sur Mac', url: 'https://support.apple.com/fr-fr/guide/safari/ibrw1069/mac', archive: 'https://web.archive.org/web/20261006053144/https://support.apple.com/fr-fr/guide/safari/ibrw1069/mac', type: 'primaire' },
+      { auteur: 'CNIL', titre: 'La navigation privée pour limiter les risques de piratage de vos comptes en ligne', url: 'https://www.cnil.fr/fr/la-navigation-privee-pour-limiter-les-risques-de-piratage-de-vos-comptes-en-ligne', archive: 'https://web.archive.org/web/20260514044216/https://www.cnil.fr/fr/la-navigation-privee-pour-limiter-les-risques-de-piratage-de-vos-comptes-en-ligne', type: 'primaire', annee: 2016 },
+      { auteur: 'P. Eckersley (EFF)', titre: 'How Unique Is Your Web Browser?', url: 'https://coveryourtracks.eff.org/static/browser-uniqueness.pdf', archive: 'https://web.archive.org/web/20261117214853/https://coveryourtracks.eff.org/static/browser-uniqueness.pdf', type: 'recherche', annee: 2010, langue: 'en' },
       { auteur: 'A. Gómez-Boix, P. Laperdrix, B. Baudry', titre: 'Hiding in the Crowd: an Analysis of the Effectiveness of Browser Fingerprinting at Large Scale (WWW 2018)', url: 'https://doi.org/10.1145/3178876.3186097', type: 'recherche', annee: 2018, langue: 'en' },
-      { auteur: 'Brown et al. c. Google LLC', titre: 'Settlement Agreement, n° 4:20-cv-03664-YGR', url: 'https://www.classaction.org/media/brown-et-al-v-google-llc-et-al-settlement-agreement.pdf', type: 'primaire', annee: 2024, langue: 'en' },
+      { auteur: 'Brown et al. c. Google LLC', titre: 'Settlement Agreement, n° 4:20-cv-03664-YGR', url: 'https://www.classaction.org/media/brown-et-al-v-google-llc-et-al-settlement-agreement.pdf', archive: 'https://web.archive.org/web/20261117121330/https://www.classaction.org/media/brown-et-al-v-google-llc-et-al-settlement-agreement.pdf', type: 'primaire', annee: 2024, langue: 'en' },
     ],
   },
   {
@@ -330,10 +330,10 @@ export const FICHES: Fiche[] = [
     dossier: 'vrai-ou-faux.md',
     verifie: '2026-11-06',
     sources: [
-      { auteur: 'Agence internationale de l’énergie', titre: 'Energy and AI in East Asia (reprend les chiffres de Energy and AI, 2025)', url: 'https://iea.blob.core.windows.net/assets/431d7d22-039e-46d3-9832-090a8b4075fc/EnergyandAIinEastAsia.pdf', type: 'primaire', annee: 2026, langue: 'en' },
-      { auteur: 'ADEME et Arcep', titre: 'Évaluation de l’impact environnemental du numérique en France, mise à jour (données 2022)', url: 'https://ecoresponsable.numerique.gouv.fr/docs/2024/etude-ademe-impacts-environnementaux-numerique.pdf', type: 'primaire', annee: 2025 },
-      { auteur: 'Arcep', titre: 'Enquête annuelle « Pour un numérique soutenable », édition 2026', url: 'https://www.arcep.fr/cartes-et-donnees/nos-publications-chiffrees/impact-environnemental/enquete-annuelle-pour-un-numerique-soutenable-edition-2026.html', type: 'primaire', annee: 2026 },
-      { auteur: 'TeleGeography', titre: 'Submarine Cable FAQs', url: 'https://www2.telegeography.com/submarine-cable-faqs-frequently-asked-questions', type: 'site', annee: 2026, langue: 'en' },
+      { auteur: 'Agence internationale de l’énergie', titre: 'Energy and AI in East Asia (reprend les chiffres de Energy and AI, 2025)', url: 'https://iea.blob.core.windows.net/assets/431d7d22-039e-46d3-9832-090a8b4075fc/EnergyandAIinEastAsia.pdf', archive: 'https://web.archive.org/web/20260418051205/https://iea.blob.core.windows.net/assets/431d7d22-039e-46d3-9832-090a8b4075fc/EnergyandAIinEastAsia.pdf', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'ADEME et Arcep', titre: 'Évaluation de l’impact environnemental du numérique en France, mise à jour (données 2022)', url: 'https://ecoresponsable.numerique.gouv.fr/docs/2024/etude-ademe-impacts-environnementaux-numerique.pdf', archive: 'https://web.archive.org/web/20261022142043/https://ecoresponsable.numerique.gouv.fr/docs/2024/etude-ademe-impacts-environnementaux-numerique.pdf', type: 'primaire', annee: 2025 },
+      { auteur: 'Arcep', titre: 'Enquête annuelle « Pour un numérique soutenable », édition 2026', url: 'https://www.arcep.fr/cartes-et-donnees/nos-publications-chiffrees/impact-environnemental/enquete-annuelle-pour-un-numerique-soutenable-edition-2026.html', archive: 'https://web.archive.org/web/20261128080619/https://www.arcep.fr/cartes-et-donnees/nos-publications-chiffrees/impact-environnemental/enquete-annuelle-pour-un-numerique-soutenable-edition-2026.html', type: 'primaire', annee: 2026 },
+      { auteur: 'TeleGeography', titre: 'Submarine Cable FAQs', url: 'https://www2.telegeography.com/submarine-cable-faqs-frequently-asked-questions', archive: 'https://web.archive.org/web/20261130104356/https://www2.telegeography.com/submarine-cable-faqs-frequently-asked-questions', type: 'site', annee: 2026, langue: 'en' },
     ],
   },
   {
@@ -357,10 +357,10 @@ export const FICHES: Fiche[] = [
     dossier: 'vrai-ou-faux.md',
     verifie: '2026-11-06',
     sources: [
-      { auteur: 'NIST', titre: 'SP 800-88 Rev. 2, Guidelines for Media Sanitization', url: 'https://csrc.nist.gov/pubs/sp/800/88/r2/final', type: 'primaire', annee: 2025, langue: 'en' },
-      { auteur: 'M. Wei, L. M. Grupp, F. E. Spada, S. Swanson (USENIX FAST)', titre: 'Reliably Erasing Data From Flash-Based Solid State Drives', url: 'https://www.usenix.org/legacy/events/fast11/tech/full_papers/Wei.pdf', type: 'recherche', annee: 2011, langue: 'en' },
-      { auteur: 'G. B. Bell, R. Boddington', titre: 'Solid State Drives: The Beginning of the End for Current Practice in Digital Forensic Recovery? (JDFSL 5-3)', url: 'https://commons.erau.edu/jdfsl/vol5/iss3/1/', type: 'recherche', annee: 2010, langue: 'en' },
-      { auteur: 'CNIL', titre: 'Sécurité : encadrer la maintenance et la fin de vie des matériels et logiciels', url: 'https://www.cnil.fr/fr/securite-encadrer-la-maintenance-et-la-fin-de-vie-des-materiels-et-logiciels', type: 'primaire', annee: 2024 },
+      { auteur: 'NIST', titre: 'SP 800-88 Rev. 2, Guidelines for Media Sanitization', url: 'https://csrc.nist.gov/pubs/sp/800/88/r2/final', archive: 'https://web.archive.org/web/20261113183449/https://csrc.nist.gov/pubs/sp/800/88/r2/final', type: 'primaire', annee: 2025, langue: 'en' },
+      { auteur: 'M. Wei, L. M. Grupp, F. E. Spada, S. Swanson (USENIX FAST)', titre: 'Reliably Erasing Data From Flash-Based Solid State Drives', url: 'https://www.usenix.org/legacy/events/fast11/tech/full_papers/Wei.pdf', archive: 'https://web.archive.org/web/20261130104319/https://www.usenix.org/legacy/events/fast11/tech/full_papers/Wei.pdf', type: 'recherche', annee: 2011, langue: 'en' },
+      { auteur: 'G. B. Bell, R. Boddington', titre: 'Solid State Drives: The Beginning of the End for Current Practice in Digital Forensic Recovery? (JDFSL 5-3)', url: 'https://commons.erau.edu/jdfsl/vol5/iss3/1/', archive: 'https://web.archive.org/web/20261112020641/https://commons.erau.edu/jdfsl/vol5/iss3/1/', type: 'recherche', annee: 2010, langue: 'en' },
+      { auteur: 'CNIL', titre: 'Sécurité : encadrer la maintenance et la fin de vie des matériels et logiciels', url: 'https://www.cnil.fr/fr/securite-encadrer-la-maintenance-et-la-fin-de-vie-des-materiels-et-logiciels', archive: 'https://web.archive.org/web/20260808161513/https://cnil.fr/fr/securite-encadrer-la-maintenance-et-la-fin-de-vie-des-materiels-et-logiciels', type: 'primaire', annee: 2024 },
       { auteur: 'Microsoft', titre: 'Récupération de fichiers Windows', url: 'https://support.microsoft.com/fr-fr/windows/r%C3%A9cup%C3%A9ration-de-fichiers-windows-61f5b28a-f5b8-3cc2-0f8e-a63cb4e1d4c4', type: 'primaire' },
     ],
   },
@@ -385,11 +385,11 @@ export const FICHES: Fiche[] = [
     dossier: 'vrai-ou-faux.md',
     verifie: '2026-11-06',
     sources: [
-      { auteur: 'ADEME', titre: 'Impact CO₂, usage numérique (FAQ : vider sa boîte mail permet-il de réduire son impact numérique ?)', url: 'https://impactco2.fr/outils/usagenumerique', type: 'primaire', annee: 2026 },
-      { auteur: 'ADEME', titre: 'Impact CO₂, un an de stockage d’un Go dans le cloud', url: 'https://impactco2.fr/outils/usagenumerique/stockagedonnee', type: 'primaire', annee: 2026 },
-      { auteur: 'ADEME', titre: 'Impact CO₂, smartphone (étude ADEME-Arcep, mise à jour 2025)', url: 'https://impactco2.fr/outils/numerique/smartphone', type: 'primaire', annee: 2025 },
-      { auteur: 'ADEME et Arcep', titre: 'Évaluation de l’impact environnemental du numérique en France, mise à jour (données 2022)', url: 'https://ecoresponsable.numerique.gouv.fr/docs/2024/etude-ademe-impacts-environnementaux-numerique.pdf', type: 'primaire', annee: 2025 },
-      { auteur: 'Enerzine', titre: 'Mail, requête web et clé USB pèsent lourd en CO2 (étude ADEME de 2011)', url: 'https://www.enerzine.com/mail-requete-web-et-cle-usb-pesent-lourds-en-co2-i/13551-2011-07', type: 'presse', annee: 2011 },
+      { auteur: 'ADEME', titre: 'Impact CO₂, usage numérique (FAQ : vider sa boîte mail permet-il de réduire son impact numérique ?)', url: 'https://impactco2.fr/outils/usagenumerique', archive: 'https://web.archive.org/web/20260828131912/https://impactco2.fr/outils/usagenumerique', type: 'primaire', annee: 2026 },
+      { auteur: 'ADEME', titre: 'Impact CO₂, un an de stockage d’un Go dans le cloud', url: 'https://impactco2.fr/outils/usagenumerique/stockagedonnee', archive: 'https://web.archive.org/web/20260509140847/https://impactco2.fr/outils/usagenumerique/stockagedonnee', type: 'primaire', annee: 2026 },
+      { auteur: 'ADEME', titre: 'Impact CO₂, smartphone (étude ADEME-Arcep, mise à jour 2025)', url: 'https://impactco2.fr/outils/numerique/smartphone', archive: 'https://web.archive.org/web/20260807130007/https://impactco2.fr/outils/numerique/smartphone', type: 'primaire', annee: 2025 },
+      { auteur: 'ADEME et Arcep', titre: 'Évaluation de l’impact environnemental du numérique en France, mise à jour (données 2022)', url: 'https://ecoresponsable.numerique.gouv.fr/docs/2024/etude-ademe-impacts-environnementaux-numerique.pdf', archive: 'https://web.archive.org/web/20261022142043/https://ecoresponsable.numerique.gouv.fr/docs/2024/etude-ademe-impacts-environnementaux-numerique.pdf', type: 'primaire', annee: 2025 },
+      { auteur: 'Enerzine', titre: 'Mail, requête web et clé USB pèsent lourd en CO2 (étude ADEME de 2011)', url: 'https://www.enerzine.com/mail-requete-web-et-cle-usb-pesent-lourds-en-co2-i/13551-2011-07', archive: 'https://web.archive.org/web/20260810083542/https://www.enerzine.com/mail-requete-web-et-cle-usb-pesent-lourds-en-co2-i/13551-2011-07', type: 'presse', annee: 2011 },
     ],
   },
   {
@@ -413,10 +413,10 @@ export const FICHES: Fiche[] = [
     dossier: 'vrai-ou-faux.md',
     verifie: '2026-11-06',
     sources: [
-      { auteur: 'The Shift Project', titre: 'Did The Shift Project really overestimate the carbon footprint of online video?', url: 'https://theshiftproject.org/app/uploads/2025/04/2020-06_Did-TSP-overestimate-the-carbon-footprint-of-online-video_EN.pdf', type: 'primaire', annee: 2020, langue: 'en' },
-      { auteur: 'Carbon Brief', titre: 'Factcheck: What is the carbon footprint of streaming video on Netflix?', url: 'https://www.carbonbrief.org/factcheck-what-is-the-carbon-footprint-of-streaming-video-on-netflix/', type: 'presse', annee: 2020, langue: 'en' },
-      { auteur: 'ADEME', titre: 'Impact CO₂, streaming vidéo', url: 'https://impactco2.fr/outils/usagenumerique/streamingvideo', type: 'primaire', annee: 2026 },
-      { auteur: 'ADEME', titre: 'Impact CO₂, voiture thermique', url: 'https://impactco2.fr/outils/transport/voiturethermique', type: 'primaire', annee: 2025 },
+      { auteur: 'The Shift Project', titre: 'Did The Shift Project really overestimate the carbon footprint of online video?', url: 'https://theshiftproject.org/app/uploads/2025/04/2020-06_Did-TSP-overestimate-the-carbon-footprint-of-online-video_EN.pdf', archive: 'https://web.archive.org/web/20260409215828/https://theshiftproject.org/app/uploads/2025/04/2020-06_Did-TSP-overestimate-the-carbon-footprint-of-online-video_EN.pdf', type: 'primaire', annee: 2020, langue: 'en' },
+      { auteur: 'Carbon Brief', titre: 'Factcheck: What is the carbon footprint of streaming video on Netflix?', url: 'https://www.carbonbrief.org/factcheck-what-is-the-carbon-footprint-of-streaming-video-on-netflix/', archive: 'https://web.archive.org/web/20261125030149/https://www.carbonbrief.org/factcheck-what-is-the-carbon-footprint-of-streaming-video-on-netflix?', type: 'presse', annee: 2020, langue: 'en' },
+      { auteur: 'ADEME', titre: 'Impact CO₂, streaming vidéo', url: 'https://impactco2.fr/outils/usagenumerique/streamingvideo', archive: 'https://web.archive.org/web/20260809191524/https://impactco2.fr/outils/usagenumerique/streamingvideo', type: 'primaire', annee: 2026 },
+      { auteur: 'ADEME', titre: 'Impact CO₂, voiture thermique', url: 'https://impactco2.fr/outils/transport/voiturethermique', archive: 'https://web.archive.org/web/20260714224734/https://impactco2.fr/outils/transport/voiturethermique', type: 'primaire', annee: 2025 },
     ],
   },
   {
@@ -440,9 +440,9 @@ export const FICHES: Fiche[] = [
     dossier: 'materialite.md',
     verifie: '2026-11-06',
     sources: [
-      { auteur: 'M. van der Velden, M. Oteng-Ababio', titre: 'Six myths about electronic waste in Agbogbloshie, Ghana (Africa Is a Country)', url: 'https://africasacountry.com/2019/03/six-myths-about-electronic-waste-in-agbogbloshie-ghana', type: 'recherche', annee: 2019, langue: 'en' },
-      { auteur: 'C. P. Baldé et al. (UNITAR, UIT)', titre: 'Rapport mondial sur les déchets d’équipements électriques et électroniques 2024', url: 'https://ewastemonitor.info/wp-content/uploads/2024/12/GEM_2024_FR_28_NOV-web.pdf', type: 'primaire', annee: 2024 },
-      { auteur: 'T. Ngnenbe, J. Bediako Koomson (Daily Graphic)', titre: 'Agbogbloshie reclaimed land under siege', url: 'https://www.graphic.com.gh/news/general-news/ghana-news-agbogbloshie-reclaimed-land-under-siege-scrap-dealers-onion-sellers-occupy-80-acre-land.html', type: 'presse', annee: 2025, langue: 'en' },
+      { auteur: 'M. van der Velden, M. Oteng-Ababio', titre: 'Six myths about electronic waste in Agbogbloshie, Ghana (Africa Is a Country)', url: 'https://africasacountry.com/2019/03/six-myths-about-electronic-waste-in-agbogbloshie-ghana', archive: 'https://web.archive.org/web/20260712150057/https://africasacountry.com/2019/03/six-myths-about-electronic-waste-in-agbogbloshie-ghana', type: 'recherche', annee: 2019, langue: 'en' },
+      { auteur: 'C. P. Baldé et al. (UNITAR, UIT)', titre: 'Rapport mondial sur les déchets d’équipements électriques et électroniques 2024', url: 'https://ewastemonitor.info/wp-content/uploads/2024/12/GEM_2024_FR_28_NOV-web.pdf', archive: 'https://web.archive.org/web/20260920023747/https://ewastemonitor.info/wp-content/uploads/2024/12/GEM_2024_FR_28_NOV-web.pdf', type: 'primaire', annee: 2024 },
+      { auteur: 'T. Ngnenbe, J. Bediako Koomson (Daily Graphic)', titre: 'Agbogbloshie reclaimed land under siege', url: 'https://www.graphic.com.gh/news/general-news/ghana-news-agbogbloshie-reclaimed-land-under-siege-scrap-dealers-onion-sellers-occupy-80-acre-land.html', archive: 'https://web.archive.org/web/20250207060215/https://www.graphic.com.gh/news/general-news/ghana-news-agbogbloshie-reclaimed-land-under-siege-scrap-dealers-onion-sellers-occupy-80-acre-land.html', type: 'presse', annee: 2025, langue: 'en' },
     ],
   },
 ];

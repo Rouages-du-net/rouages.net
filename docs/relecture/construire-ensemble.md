@@ -39,7 +39,7 @@
 - [ ] **V1** · animation `Galaxies`, repli : « Avec cinq avis et la règle de la majorité, il en reste moins d'une sur vingt » : faux pour une fiabilité de 80 % (calcul binomial : 5,8 % d'erreurs ; simulation de l'animation : 5,9 %). → Corrigé le 29/11/2026 : « il en reste environ 6 % ; avec quinze avis, presque aucune (moins de 1 %) » (simulation : 0,5 %).
 - [ ] **V2** · étape « Cartographier », 🟢 : « Deux fois, des bénévoles du monde entier l'ont dessinée pour eux [les secours] » : la carte d'Ushahidi (Kenya) rassemblait des signalements d'habitant·es, elle n'a pas été dessinée « depuis chez eux » par des bénévoles du monde entier pour les secours. → Corrigé le 29/11/2026 : « Au Kenya en 2008, en Haïti en 2010, des bénévoles ont dessiné ces cartes en quelques jours ou quelques semaines, souvent depuis chez eux ».
 - [ ] **V3** · étape « Écrire ensemble », histoire : statistiques de fr.wikipedia datées du 16 octobre 2026. → Corrigé le 29/11/2026 : API `siteinfo` interrogée (après deux refus « too many requests ») : « État au 29 novembre 2026, la version en français compte 2 791 682 articles et 35 333 comptes ayant fait au moins une action dans les 30 derniers jours » ; titre de la source mis à jour.
-- [ ] **V4** · `docs/SOURCES.md`, « Liens morts » : aucun lien d'archive (blogs Banque mondiale, SSRC, Mozilla). → À trancher : non traité dans cette passe.
+- [ ] **V4** · `docs/SOURCES.md`, « Liens morts » : aucun lien d'archive (blogs Banque mondiale, SSRC, Mozilla). → À trancher : non traité dans cette passe. → Liens d'archive ajoutés le 1/12/2026 (`scripts/sources/archiver.py`) pour toutes les sources qu'a capturées la Wayback Machine.
 
 ## 3. Simplifications à valider
 

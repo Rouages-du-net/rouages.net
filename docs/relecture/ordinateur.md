@@ -62,7 +62,7 @@
 - [ ] **V11** · étape « Le processeur », qui décide : « que chacun peut utiliser sans licence » : RISC-V est « royalty-free » (sans redevance) ; ses spécifications sont publiées sous licence ouverte, et « ouvert » ne concerne que la spécification (point d'attention du dossier). → Corrigé le 29/11/2026 : « sans payer de redevance » + « Ouvert ne veut pas dire que les puces RISC-V sont libres : seule la description des instructions l'est ».
 - [ ] **V12** · étape « Les langages », histoire : « En 1947, à Londres ». MacTutor : les deux premiers rapports ont été écrits à l'Institute for Advanced Study de Princeton, à l'été 1947 (page lue le 29/11/2026). → Corrigé le 29/11/2026 : « En 1947, lors d'un séjour à Princeton, Kathleen Britten (Booth) et Andrew Booth, de Londres, proposent… ».
 - [ ] **V13** · `<Sources>` : plusieurs faits ne sont sourcés que dans le dossier (Setun, Boole et Nakashima, Eccles-Jordan, Dennard, FORTRAN, RISC-V, BIS, government.nl…), pas dans le bloc « Sources » de la page. → À trancher : liste de la page non complétée pour ces faits (sources présentes dans le dossier) ; à décider si le bloc doit tout reprendre.
-- [ ] **V14** · `docs/SOURCES.md`, « Liens morts » : les liens d'archive existent dans le dossier mais aucune entrée de `<Sources>` n'a de champ `archive`. → À trancher : non ajoutés (archives non rouvertes ce jour).
+- [ ] **V14** · `docs/SOURCES.md`, « Liens morts » : les liens d'archive existent dans le dossier mais aucune entrée de `<Sources>` n'a de champ `archive`. → À trancher : non ajoutés (archives non rouvertes ce jour). → Liens d'archive ajoutés le 1/12/2026 (`scripts/sources/archiver.py`) pour toutes les sources qu'a capturées la Wayback Machine.
 
 ## 3. Simplifications à valider
 

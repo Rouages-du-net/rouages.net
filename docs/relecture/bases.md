@@ -42,7 +42,7 @@
 - [ ] **V5** · étape « Hexadécimal et octal », 🔴 : « Tu peux t'y exercer dans le jeu Quêtes de Sysadmin » n'est sourcé nulle part. Proposition : vérifier dans le jeu. → Vérifié (code publié du jeu lu le 29/11/2026 : le chapitre « root » fait utiliser `chmod`, qui accepte un mode octal de 3 ou 4 chiffres) : l'affirmation est juste ; noté au dossier (§ 6). Le dépôt du jeu n'a pas été consulté.
 - [ ] **V6** · date : `<MiseAJour>` et `verifie` du 5 novembre 2026. → Corrigé le 29/11/2026 : les deux dates passées au 29 novembre 2026.
 - [ ] **V7** · histoire : aucun « premier·e X » (Leibniz n'est pas présenté comme l'inventeur du binaire) ; l'histoire cite Babylone, les Mayas, l'Inde et le monde arabe. Le module ne mentionne pas le Yi Jing, que le dossier `ordinateur.md` traite avec prudence. → Vérifié : rien à changer ; le Yi Jing est traité dans le module « Comment marche un ordinateur ».
-- [ ] **V8** · `docs/SOURCES.md`, « Liens morts » : aucune source web de `<Sources>` n'a de lien d'archive. → À trancher : liens d'archive non ajoutés (aucun ouvert ce jour) ; à faire par un humain.
+- [ ] **V8** · `docs/SOURCES.md`, « Liens morts » : aucune source web de `<Sources>` n'a de lien d'archive. → À trancher : liens d'archive non ajoutés (aucun ouvert ce jour) ; à faire par un humain. → Liens d'archive ajoutés le 1/12/2026 (`scripts/sources/archiver.py`) pour toutes les sources qu'a capturées la Wayback Machine.
 
 ## 3. Simplifications à valider
 

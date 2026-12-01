@@ -38,7 +38,7 @@
 - [ ] **V3** · étape « Internet ailleurs », 🟡 et 🔴 : Equiano, 2Africa et la perturbation de l'Afrique de l'Est sont sourcés au dossier (Google, Telecom Egypt, Cloudflare) mais absents de `<Sources>` ; les 75 % n'ont qu'une source sectorielle. → Corrigé le 29/11/2026 : les trois documents ajoutés à `<Sources>` ; 75 % daté « état au 29 novembre 2026 ». → À trancher : seconde source indépendante pour les 99 % et les 75 % toujours absente (point « À vérifier plus tard » du dossier).
 - [ ] **V4** · frise (1971-1973) : CYCLADES « premier réseau qui confie aux ordinateurs, et non au réseau, la livraison fiable des données » : priorité non établie par une seconde source (NPL, ARPANET). → Corrigé le 29/11/2026 : « l'un des tout premiers réseaux à confier aux ordinateurs… ».
 - [ ] **V5** · étape « Internet ailleurs », 🟡 : « Nii Quaynor préside ensuite le premier conseil d'AFRINIC » : fait historique ; le dossier signale une crise de gouvernance d'AFRINIC depuis 2021 (non vérifiée). → Vérifié : la page ne décrit pas AFRINIC au présent ; rien à changer.
-- [ ] **V6** · `docs/SOURCES.md`, « Liens morts » : le dossier donne des liens d'archive ; `<Sources>` n'en a aucun (sauf INET'96, déjà une archive). → À trancher : non ajoutés.
+- [ ] **V6** · `docs/SOURCES.md`, « Liens morts » : le dossier donne des liens d'archive ; `<Sources>` n'en a aucun (sauf INET'96, déjà une archive). → À trancher : non ajoutés. → Liens d'archive ajoutés le 1/12/2026 (`scripts/sources/archiver.py`) pour toutes les sources qu'a capturées la Wayback Machine.
 
 ## 3. Simplifications à valider
 

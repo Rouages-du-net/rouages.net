@@ -38,7 +38,7 @@
 - [ ] **V3** · étape « Un oignon à trois couches », histoire : financement 2023-2024 ; un rapport 2024-2025 a pu paraître. → Vérifié : blog du Tor Project relu le 29/11/2026, aucun billet sur les comptes 2024-2025 ; l'exercice 2023-2024 reste le dernier publié trouvé. Rien à changer.
 - [ ] **V4** · étape « Des sites sans adresse », 🟡 : « En octobre 2026, l'annuaire de SecureDrop ne recensait aucun média français ». → À trancher : le filtre par pays de l'annuaire n'a pas pu être exploité le 29/11/2026 ; phrase laissée datée d'octobre 2026, à revérifier à la main.
 - [ ] **V5** · étape « Un oignon à trois couches », histoire : « ouvert au public en 2003 » : sources primaires contradictoires (Tor Project : réseau lancé et code publié en octobre 2002 ; NRL : octobre 2003). → À trancher : la page suit le NRL sans signaler le désaccord ; proposer « ouvert au public en 2002 ou 2003 selon les sources », ou garder.
-- [ ] **V6** · `docs/SOURCES.md`, « Liens morts » : le dossier donne des liens d'archive, mais `<Sources>` n'en a aucun. → À trancher : non ajoutés.
+- [ ] **V6** · `docs/SOURCES.md`, « Liens morts » : le dossier donne des liens d'archive, mais `<Sources>` n'en a aucun. → À trancher : non ajoutés. → Liens d'archive ajoutés le 1/12/2026 (`scripts/sources/archiver.py`) pour toutes les sources qu'a capturées la Wayback Machine.
 
 ## 3. Simplifications à valider
 

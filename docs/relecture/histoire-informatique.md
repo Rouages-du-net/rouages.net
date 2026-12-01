@@ -55,7 +55,7 @@
 - [ ] **V5** · étape « Des machines partout », 🟡 : « Adenike Osofisan y devient la première Nigériane docteure en informatique » : un « premier·e X ». → À trancher : le dossier (Complément 3) le donne, mais une seconde source indépendante n'a pas été cherchée ce jour ; garder ou écrire « l'une des premières ».
 - [ ] **V6** · étape « Programmer », 🟡 : « Yamamoto Kinko… forme à partir de 1958 une grande partie des premier·es programmeur·ses du pays » : formulation forte. → À trancher : conforme au Complément 6 (sources japonaises), non revérifié ce jour.
 - [ ] **V7** · points « À vérifier plus tard » du dossier (Iouchtchenko 1955, Sammet 1978, origine d'« ISA », mois de la Channel F, Shiprock 1975…) : la page évite les points non vérifiés ou les formule prudemment. → Vérifié : aucun fait de cette liste n'est affirmé sans réserve sur la page ; rien à changer.
-- [ ] **V8** · `docs/SOURCES.md`, « Liens morts » : le dossier donne des liens d'archive, mais `<Sources>` (112 entrées) n'en a aucun. → À trancher : non ajoutés.
+- [ ] **V8** · `docs/SOURCES.md`, « Liens morts » : le dossier donne des liens d'archive, mais `<Sources>` (112 entrées) n'en a aucun. → À trancher : non ajoutés. → Liens d'archive ajoutés le 1/12/2026 (`scripts/sources/archiver.py`) pour toutes les sources qu'a capturées la Wayback Machine.
 
 ## 3. Simplifications à valider
 
