@@ -1,6 +1,320 @@
 {
-  "genere_le": "2026-11-30T17:24:47.994Z",
+  "genere_le": "2026-12-02T00:18:19.099Z",
   "items": [
+    {
+      "titre": "☕️ Shadow toujours à l’arrêt après des attaques",
+      "lien": "https://next.ink/brief-article/shadow-toujours-a-larret-apres-des-attaques/",
+      "date": "2026-12-01T20:53:31.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-02T00:18:19.099Z"
+    },
+    {
+      "titre": "A New Tactic for Copyright Trolls Emerges",
+      "lien": "https://www.eff.org/deeplinks/2026/12/new-tactic-copyright-trolls-emerges",
+      "date": "2026-12-01T20:39:48.000Z",
+      "extrait": "It's already trivially easy to use copyright to censor critical speech. Copyright claims, either under the DMCA or through company policies like YouTube’s ContentID, provide a shortcut way to remove any content—true,…",
+      "source_id": "eff",
+      "source": "Electronic Frontier Foundation",
+      "themes": [
+        "libertes"
+      ],
+      "modules": [
+        "ia-creer"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-02T00:18:19.099Z"
+    },
+    {
+      "titre": "Quatre ans d’IA générative : d’une « démo maladroite » à l’omniprésence",
+      "lien": "https://next.ink/271372/quatre-ans-dia-generative-dune-demo-maladroite-a-lomnipresence/",
+      "date": "2026-12-01T17:04:05.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-02T00:18:19.099Z"
+    },
+    {
+      "titre": "Évolution de l’IA : OpenAI veut de l’auto-régulation, Anthropic milite pour une loi",
+      "lien": "https://next.ink/271385/evolution-de-lia-openai-veut-de-lauto-regulation-anthropic-milite-pour-une-loi/",
+      "date": "2026-12-01T16:10:15.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-02T00:18:19.099Z"
+    },
+    {
+      "titre": "Privacy's Defenders Podcast: Privacy's Relay Race",
+      "lien": "https://www.eff.org/deeplinks/2026/11/privacys-defenders-podcast-privacys-relay-race",
+      "date": "2026-12-01T16:00:36.000Z",
+      "extrait": "After 9/11, the FBI turned National Security Letters – a tool previously used sparingly to track spies – into a massive, secret program without judicial oversight. Companies receiving NSLs were ordered to produce…",
+      "source_id": "eff",
+      "source": "Electronic Frontier Foundation",
+      "themes": [
+        "libertes"
+      ],
+      "modules": [],
+      "langue": "en",
+      "vu_le": "2026-12-02T00:18:19.099Z"
+    },
+    {
+      "titre": "Democracy’s Library Enriched with Addition of Local Government Documents",
+      "lien": "https://blog.archive.org/2026/12/01/democracys-library-october-stage/",
+      "date": "2026-12-01T16:00:00.000Z",
+      "extrait": "Digitizing years of city, county and regional government publications is a big task – with big returns. Easy access to public documents, such as budgets and planning documents, can help […] The post Democracy’s Library…",
+      "source_id": "internet-archive",
+      "source": "Internet Archive",
+      "themes": [
+        "savoirs"
+      ],
+      "modules": [
+        "savoirs"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-02T00:18:19.099Z"
+    },
+    {
+      "titre": "Une application a caché le logiciel espion UltraMob sur l’App Store pendant six mois",
+      "lien": "https://next.ink/271366/une-application-a-cache-le-logiciel-espion-ultramob-sur-lapp-store-pendant-six-mois/",
+      "date": "2026-12-01T15:57:00.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-02T00:18:19.099Z"
+    },
+    {
+      "titre": "☕️ « Slopaganda », mot de l’année pour Oxford University Press",
+      "lien": "https://next.ink/brief-article/slopaganda-mot-de-lannee-pour-oxford-university-press/",
+      "date": "2026-12-01T15:28:00.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-02T00:18:19.099Z"
+    },
+    {
+      "titre": "Quantique : les start-up lèvent des millions, la France et l’Europe misent des milliards",
+      "lien": "https://next.ink/271192/quantique-les-start-up-levent-des-millions-la-france-et-leurope-misent-des-milliards/",
+      "date": "2026-12-01T14:59:47.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-02T00:18:19.099Z"
+    },
+    {
+      "titre": "GM October 2026: A Look at Voter Turnout",
+      "lien": "https://labs.ripe.net/author/ilke-ilhan/gm-october-2026-a-look-at-voter-turnout/",
+      "date": "2026-12-01T13:16:50.000Z",
+      "extrait": "A change to the Articles of Association, the cost of renewing our infrastructure and a vote on what to do with the surplus all featured at the October RIPE NCC General Meeting. So what did voter turnout look like?",
+      "source_id": "ripe-labs",
+      "source": "RIPE Labs",
+      "themes": [
+        "reseau",
+        "gouvernance"
+      ],
+      "modules": [
+        "gouvernance-technique"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-02T00:18:19.099Z"
+    },
+    {
+      "titre": "Crypto post-quantique : Anthropic publie une attaque théorique, sans réel danger",
+      "lien": "https://next.ink/271137/crypto-post-quantique-anthropic-publie-une-attaque-theorique-sans-reel-danger/",
+      "date": "2026-12-01T11:49:44.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [
+        "se-proteger"
+      ],
+      "langue": "fr",
+      "vu_le": "2026-12-02T00:18:19.099Z"
+    },
+    {
+      "titre": "Face à l’afflux de démos, Steam annule la prochaine édition de son Next Fest",
+      "lien": "https://next.ink/271225/face-a-lafflux-de-demos-steam-annule-la-prochaine-edition-de-son-next-fest/",
+      "date": "2026-12-01T11:15:00.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-02T00:18:19.099Z"
+    },
+    {
+      "titre": "SpeedCrunch 1.2 la calculette ergonomique rapide",
+      "lien": "https://linuxfr.org/news/speedcrunch-1-2-la-calculette-ergonomique-rapide",
+      "date": "2026-12-01T08:44:23.000Z",
+      "extrait": "",
+      "source_id": "linuxfr",
+      "source": "LinuxFr.org",
+      "themes": [
+        "reseau"
+      ],
+      "modules": [
+        "linux"
+      ],
+      "langue": "fr",
+      "vu_le": "2026-12-02T00:18:19.099Z"
+    },
+    {
+      "titre": "🔌 Get Amped⚡ Your Donation Gets a Free Match!",
+      "lien": "https://www.eff.org/deeplinks/2026/11/get-amped-your-donation-gets-free-match",
+      "date": "2026-12-01T08:07:05.000Z",
+      "extrait": "People used to talk about being “off the grid” and connecting “in cyberspace.” But most parts of our lives connect with technology now, whether that’s education, healthcare, talking to friends, or getting to a new…",
+      "source_id": "eff",
+      "source": "Electronic Frontier Foundation",
+      "themes": [
+        "libertes"
+      ],
+      "modules": [],
+      "langue": "en",
+      "vu_le": "2026-12-02T00:18:19.099Z"
+    },
+    {
+      "titre": "IPv6 and SRv6 in Power Utilities – Are We There Yet?",
+      "lien": "https://pulse.internetsociety.org/en/blog/2026/12/ipv6-and-srv6-in-power-utilities-are-we-there-yet/",
+      "date": "2026-12-01T07:07:10.000Z",
+      "extrait": "While global IPv6 adoption has surged to 45% on the public Internet, power utilities remain heavily reliant on IPv4 because of isolated private networks, long 15-to-25-year asset lifecycles, and legacy operational…",
+      "source_id": "isoc-pulse",
+      "source": "Internet Society Pulse (coupures)",
+      "themes": [
+        "gouvernance",
+        "libertes"
+      ],
+      "modules": [
+        "adresses-ip",
+        "etats-regulation"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-02T00:18:19.099Z"
+    },
+    {
+      "titre": "Towards scalable and trusted time-sensitive networks",
+      "lien": "https://blog.apnic.net/2026/12/01/towards-scalable-and-trusted-time-sensitive-networks/",
+      "date": "2026-12-01T04:20:23.000Z",
+      "extrait": "Guest Post: Time-sensitive networks are widely used in safety-critical applications with stringent timing requirements. DNaaS aims to bridge the trust gap between DetNet service requesters and providers, allowing…",
+      "source_id": "apnic-blog",
+      "source": "APNIC",
+      "themes": [
+        "reseau"
+      ],
+      "modules": [
+        "adresses-ip",
+        "gouvernance-technique"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-02T00:18:19.099Z"
+    },
+    {
+      "titre": "Petition to Unionize",
+      "lien": "https://blog.archive.org/2026/11/30/petition-to-unionize/",
+      "date": "2026-12-01T02:07:11.000Z",
+      "extrait": "The Internet Archive is a nonprofit research library dedicated to Universal Access to All Knowledge. Our employees—librarians, engineers, technicians, archivists, researchers, administrative staff, facilities workers,…",
+      "source_id": "internet-archive",
+      "source": "Internet Archive",
+      "themes": [
+        "savoirs"
+      ],
+      "modules": [
+        "savoirs"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-02T00:18:19.099Z"
+    },
+    {
+      "titre": "Post-quantum cryptography is still safe",
+      "lien": "https://blog.cloudflare.com/pq-is-still-safe/",
+      "date": "2026-12-01T01:04:14.000Z",
+      "extrait": "Anthropic published new math on the lattice problems behind post-quantum cryptography. The attacks need quantum computers that don't exist, and runtimes longer than the life of the galaxy. Your encrypted data and…",
+      "source_id": "cloudflare",
+      "source": "Cloudflare",
+      "themes": [
+        "reseau"
+      ],
+      "modules": [
+        "entree-a-la-page",
+        "se-proteger"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-02T00:18:19.099Z"
+    },
+    {
+      "titre": "IETF Wiki and Notes update",
+      "lien": "http://www.ietf.org/blog/wiki-notes-update/",
+      "date": "2026-11-30T18:38:00.000Z",
+      "extrait": "A major upgrade to IETF wikis—authors.ietf.org, and chairs.ietf.org—has been deployed, which includes an improved editing experience and support for live collaboration, retaining markdown-based editing and 2-way Git…",
+      "source_id": "ietf",
+      "source": "IETF",
+      "themes": [
+        "gouvernance",
+        "reseau"
+      ],
+      "modules": [
+        "gouvernance-technique"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-02T00:18:19.099Z"
+    },
+    {
+      "titre": "Four Things a Bill Prohibiting Weaponized Police Drones and Robots Must Do",
+      "lien": "https://www.eff.org/deeplinks/2026/11/four-things-bill-prohibiting-weaponized-police-drones-and-robots-must-do",
+      "date": "2026-11-30T18:20:25.000Z",
+      "extrait": "Recently, the issue of “killer robots” in warfare took center stage at the United Nations’ Conference on Certain Conventional Weapons. Experts warned that there are few regulations in place on autonomous weapon…",
+      "source_id": "eff",
+      "source": "Electronic Frontier Foundation",
+      "themes": [
+        "libertes"
+      ],
+      "modules": [],
+      "langue": "en",
+      "vu_le": "2026-12-02T00:18:19.099Z"
+    },
     {
       "titre": "Revue de presse de l’April pour la semaine 48 de l’année 2026",
       "lien": "https://linuxfr.org/news/revue-de-presse-de-l-april-pour-la-semaine-48-de-l-annee-2026",
