@@ -188,7 +188,7 @@ export const EVENEMENTS: Evenement[] = [
     annee: '1980', tri: 1980, titre: 'Le chinois en photocomposition laser',
     texte: 'À l’université de Pékin, le système de photocomposition laser de Wang Xuan et Chen Kunqiu, qui en conçoit et écrit le logiciel, compose son premier livre-échantillon, de 26 pages (selon l’université). Appelé Huaguang, il entre dans les rédactions entre 1985 et 1987. La compression des caractères chinois (contours et paramètres) permet de les composer avec des ordinateurs à mémoire très limitée.',
     region: 'asie', theme: 'logiciel', personnes: ['Wang Xuan', 'Chen Kunqiu'], pionniere: true,
-    source: { titre: 'PKU News, « Wang Xuan: Exploring the way of independent innovation » (2019)', url: 'https://english.pku.edu.cn/news_events/news/people/8889.html', archive: 'https://web.archive.org/web/20251207035854/https://english.pku.edu.cn/news_events/news/people/8889.html' },
+    source: { titre: 'PKU News, « Wang Xuan: Exploring the way of independent innovation » (2019)', url: 'https://newsen.pku.edu.cn/news_events/news/people/8889.html', archive: 'https://web.archive.org/web/20251207035854/https://english.pku.edu.cn/news_events/news/people/8889.html' },
   },
   {
     annee: '1981', tri: 1981, titre: 'Le bus du PC d’IBM',
