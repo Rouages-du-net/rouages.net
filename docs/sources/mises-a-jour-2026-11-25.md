@@ -1646,3 +1646,27 @@ refroidis à l'air n'en consomment presque pas. »
 ## Compléments publiés le 25 novembre 2026 (seconde passe)
 
 À la demande de l'équipe, les ajouts facultatifs de la partie 3 ont été publiés : affaire publicitaire américaine (AdX), conclusions AdSense (C-826/24 P), montants DMA (460 + 430 M€, vérifiés dans IP/26/1670), règle britannique de classement équitable (CMA ; point de vue de Google non trouvé), EU KIDS Act (avec la critique d'EDRi) et proposition du 11 novembre 2026 sur les fonctionnalités addictives.
+
+## Échéances du 2 décembre 2026 (vérifiées le 3 décembre 2026)
+
+- **AI Act** : déjà au passé depuis la PR #81 (« applicable depuis le
+  2 décembre 2026 » dans etats-regulation, ia-creer, ia-texte). Aucun report
+  publié n'a été signalé par la veille ; texte EUR-Lex non relu (robots bloqués,
+  voir DECISIONS.md, D46).
+- **Netsim** (src/data/jeux.ts) : `https://netsim.erinn.io/` ne répond plus en
+  HTTPS (connexion réinitialisée) ; en HTTP, le serveur sert une page vide d'un
+  octet, modifiée pour la dernière fois le 21 janvier 2023. Passé dans « Disparus
+  ou à éviter » (page /jeux/).
+- **Conférence de plénipotentiaires de l'UIT (PP-26, Doha)** : communiqué de
+  clôture de l'UIT du 27 novembre 2026 [lu] —
+  https://www.itu.int/en/mediacentre/Pages/PR-2026-11-27-PP26-closing.aspx —
+  consensus des États membres sur l'IA, la résilience des infrastructures
+  (câbles sous-marins, réseaux terrestres, satellites), la connectivité, la
+  protection des enfants en ligne ; actes finaux signés par 158 États ; prochaine
+  conférence en Inde en 2030. Ajouté à gouvernance-technique (date au 3/12).
+- **Armes autonomes, Assemblée générale de l'ONU (projet A/C.1/81/L.37)** :
+  aucune source lue. press.un.org, Reaching Critical Will et Stop Killer Robots
+  refusent les lectures automatiques ; un moteur de recherche résume un vote de
+  la Première Commission (163 pour, 5 contre, 9 abstentions) sans vote en séance
+  plénière trouvé au 3 décembre. Module ia-agir inchangé (« état au 29 novembre
+  2026 ») : à revérifier dans un navigateur après le vote en plénière.
