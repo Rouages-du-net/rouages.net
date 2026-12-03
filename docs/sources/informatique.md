@@ -2508,3 +2508,11 @@ En réserve (à vérifier avant usage) : **1970, CID-201 à Cuba**, à n'utilise
 - **Frise, TIFRAC** : titre « premier ordinateur indien » remplacé par
   « premier ordinateur conçu en Inde » (point d'attention de la section
   TIFRAC : l'ISI de Calcutta exploitait un ordinateur importé dès 1955).
+
+## Liens (3 décembre 2026)
+
+- PKU News, « [70 years on] Wang Xuan… » : l'ancienne adresse
+  english.pku.edu.cn/…/8889.html renvoie 404 ; l'article est en ligne à
+  https://newsen.pku.edu.cn/news_events/news/people/8889.html (même titre, ouvert
+  le 3/12/2026). Lien remplacé dans la frise et le bloc Sources ; l'archive du
+  7 décembre 2025 est conservée.
