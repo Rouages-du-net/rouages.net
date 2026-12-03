@@ -1,6 +1,250 @@
 {
-  "genere_le": "2026-12-02T00:18:19.099Z",
+  "genere_le": "2026-12-03T05:34:29.607Z",
   "items": [
+    {
+      "titre": "APNIC and NNIX launch RPKI repository mirror and local training environment in China",
+      "lien": "https://blog.apnic.net/2026/12/03/apnic-and-nnix-launch-rpki-repository-mirror-and-local-training-environment-in-china/",
+      "date": "2026-12-03T01:46:40.000Z",
+      "extrait": "APNIC and NNIX launched a new RPKI repository mirror and demonstrated a locally hosted APNIC Academy training environment in Hangzhou, China. The initiatives aim to improve access to RPKI data and practical technical…",
+      "source_id": "apnic-blog",
+      "source": "APNIC",
+      "themes": [
+        "reseau"
+      ],
+      "modules": [
+        "adresses-ip",
+        "gouvernance-technique"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-03T05:34:29.607Z"
+    },
+    {
+      "titre": "☕️ BRED Banque Populaire victime d’une cyberattaque, le site web et les apps suspendus",
+      "lien": "https://next.ink/brief-article/bred-banque-populaire-victime-dune-cyberattaque-le-site-web-et-les-apps-suspendus/",
+      "date": "2026-12-02T16:25:35.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-03T05:34:29.607Z"
+    },
+    {
+      "titre": "[MàJ] Les contenus générés par IA devront être tatoués, sauf s’ils sont vérifiés par un humain",
+      "lien": "https://next.ink/237971/les-contenus-generes-par-ia-devront-etre-tatoues-sauf-sils-sont-verifies-par-un-humain/",
+      "date": "2026-12-02T16:21:00.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [
+        "etats-regulation",
+        "ia"
+      ],
+      "langue": "fr",
+      "vu_le": "2026-12-03T05:34:29.607Z"
+    },
+    {
+      "titre": "Raspberry Pi OS passe aux images quotidiennes et retire les navigateurs",
+      "lien": "https://next.ink/271738/raspberry-pi-os-passe-aux-images-quotidiennes-et-retire-les-navigateurs/",
+      "date": "2026-12-02T16:11:00.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-03T05:34:29.607Z"
+    },
+    {
+      "titre": "KIDS Act : les petits réseaux européens dénoncent des règles trop lourdes",
+      "lien": "https://next.ink/271746/kids-act-les-petits-reseaux-europeens-denoncent-des-regles-trop-lourdes/",
+      "date": "2026-12-02T15:52:17.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [
+        "etats-regulation",
+        "ia-recommander"
+      ],
+      "langue": "fr",
+      "vu_le": "2026-12-03T05:34:29.607Z"
+    },
+    {
+      "titre": "☕️ L’ESA publie la cartographie la plus complète de la Voie lactée grâce au satellite Gaia",
+      "lien": "https://next.ink/brief-article/lesa-publie-la-cartographie-la-plus-complete-de-la-voie-lactee-grace-au-satellite-gaia/",
+      "date": "2026-12-02T15:05:44.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-03T05:34:29.607Z"
+    },
+    {
+      "titre": "simpleParallax.js 8.0 : huit ans à optimiser un effet parallaxe sur une simple balise",
+      "lien": "https://linuxfr.org/news/simpleparallax-js-8-0-huit-ans-a-optimiser-un-effet-parallaxe-sur-une-simple-balise-img",
+      "date": "2026-12-02T14:42:54.000Z",
+      "extrait": "",
+      "source_id": "linuxfr",
+      "source": "LinuxFr.org",
+      "themes": [
+        "reseau"
+      ],
+      "modules": [
+        "linux"
+      ],
+      "langue": "fr",
+      "vu_le": "2026-12-03T05:34:29.607Z"
+    },
+    {
+      "titre": "☕️ Home Assistant renvoie désormais les nouvelles intégrations à sa Marketplace",
+      "lien": "https://next.ink/brief-article/home-assistant-renvoie-desormais-les-nouvelles-integrations-a-sa-marketplace/",
+      "date": "2026-12-02T14:37:50.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-03T05:34:29.607Z"
+    },
+    {
+      "titre": "Trainium3SR : la mémoire HBM est trop lente, Amazon passe à la SRAM",
+      "lien": "https://next.ink/271592/trainium3sr-la-memoire-hbm-est-trop-lente-amazon-passe-a-la-sram/",
+      "date": "2026-12-02T13:03:17.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-03T05:34:29.607Z"
+    },
+    {
+      "titre": "Changing Responsibility for IoT and Device Security",
+      "lien": "https://labs.ripe.net/author/kathleen_moriarty/changing-responsibility-for-iot-and-device-security/",
+      "date": "2026-12-02T12:36:55.000Z",
+      "extrait": "A shop owner buying a new fridge shouldn’t need to be an expert in Internet security. After a series of attacks on supermarket refrigeration systems in Europe, Kathleen Moriarty looks at what manufacturers can do to…",
+      "source_id": "ripe-labs",
+      "source": "RIPE Labs",
+      "themes": [
+        "reseau",
+        "gouvernance"
+      ],
+      "modules": [
+        "gouvernance-technique"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-03T05:34:29.607Z"
+    },
+    {
+      "titre": "A Meshtastic–MeshCore Bridge at RIPE 93: What I Built, What It Measured, and What It Didn’t",
+      "lien": "https://labs.ripe.net/author/fernandodpr/a-meshtasticmeshcore-bridge-at-ripe-93-what-i-built-what-it-measured-and-what-it-didnt/",
+      "date": "2026-12-02T10:54:41.000Z",
+      "extrait": "There’s something in the air at RIPE Meetings. A small experiment in Sofia set out to connect two radio chat networks and ended up giving us a snapshot of the traffic one radio could hear from the meeting venue.",
+      "source_id": "ripe-labs",
+      "source": "RIPE Labs",
+      "themes": [
+        "reseau",
+        "gouvernance"
+      ],
+      "modules": [
+        "gouvernance-technique"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-03T05:34:29.607Z"
+    },
+    {
+      "titre": "Using Data to Close the United States and Canada’s Digital Divide",
+      "lien": "https://pulse.internetsociety.org/en/blog/2026/12/using-data-to-close-the-united-states-and-canadas-digital-divide/",
+      "date": "2026-12-02T09:41:25.000Z",
+      "extrait": "In two countries with some of the most advanced Internet infrastructure on Earth, how can we use data to help better tell the story of those left behind?",
+      "source_id": "isoc-pulse",
+      "source": "Internet Society Pulse (coupures)",
+      "themes": [
+        "gouvernance",
+        "libertes"
+      ],
+      "modules": [
+        "etats-regulation"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-03T05:34:29.607Z"
+    },
+    {
+      "titre": "EU ban on AI ‘nudification' apps starts to apply",
+      "lien": "https://digital-strategy.ec.europa.eu/en/news/eu-ban-ai-nudification-apps-starts-apply",
+      "date": "2026-12-02T08:58:00.000Z",
+      "extrait": "EU ban on AI ‘nudification' apps starts to apply Anonymous (not verified) Wed, 12/02/2026 - 09:58 Starting today, the EU's Artificial Intelligence (AI) Act applies to AI systems that generate non-consensual sexually…",
+      "source_id": "commission-numerique",
+      "source": "Commission européenne (stratégie numérique)",
+      "themes": [
+        "regulation"
+      ],
+      "modules": [
+        "etats-regulation"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-03T05:34:29.607Z"
+    },
+    {
+      "titre": "Changing responsibility for IoT and device security",
+      "lien": "https://blog.apnic.net/2026/12/02/changing-responsibility-for-iot-and-device-security/",
+      "date": "2026-12-02T05:44:38.000Z",
+      "extrait": "Guest Post: Insecure IoT devices can expose businesses and critical systems to attack. Clearer vendor guidance and visible built-in protections can help shift responsibility from buyers to vendors and promote security…",
+      "source_id": "apnic-blog",
+      "source": "APNIC",
+      "themes": [
+        "reseau"
+      ],
+      "modules": [
+        "adresses-ip",
+        "gouvernance-technique"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-03T05:34:29.607Z"
+    },
+    {
+      "titre": "Consultation on the draft guidelines on prohibited practices for AI systems generating non-consensual intimate material and child sexual abuse material",
+      "lien": "https://digital-strategy.ec.europa.eu/en/consultations/consultation-draft-guidelines-prohibited-practices-ai-systems-generating-non-consensual-intimate",
+      "date": "2026-12-02T01:00:00.000Z",
+      "extrait": "Consultation on the draft guidelines on prohibited practices for AI systems generating non-consensual intimate material and child sexual abuse material Anonymous (not verified) Wed, 12/02/2026 - 02:00 Opening: 02…",
+      "source_id": "commission-numerique",
+      "source": "Commission européenne (stratégie numérique)",
+      "themes": [
+        "regulation"
+      ],
+      "modules": [
+        "etats-regulation"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-03T05:34:29.607Z"
+    },
     {
       "titre": "☕️ Shadow toujours à l’arrêt après des attaques",
       "lien": "https://next.ink/brief-article/shadow-toujours-a-larret-apres-des-attaques/",
