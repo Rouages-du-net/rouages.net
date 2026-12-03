@@ -24,6 +24,9 @@ const parcourir = (dossier) => {
       const url = m[1].replace(/&amp;/g, '&');
       // Liens vers le site lui-même (adresse canonique, partage) : pas des liens externes.
       if (/^https?:\/\/(www\.)?rouages\.net\//.test(url)) continue;
+      // Liens d'archive (web.archive.org) : copies de secours, pas des sources à vérifier
+      // (les contrôler un par un rendrait la vérification très longue).
+      if (/^https?:\/\/web\.archive\.org\//.test(url)) continue;
       if (!liens.has(url)) liens.set(url, new Set());
       liens.get(url).add(page);
     }
