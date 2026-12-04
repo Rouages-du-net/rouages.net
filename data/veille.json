@@ -1,6 +1,276 @@
 {
-  "genere_le": "2026-12-03T05:34:29.607Z",
+  "genere_le": "2026-12-04T06:20:33.863Z",
   "items": [
+    {
+      "titre": "NVIDIA : jeu de massacre au Sénat pour Jensen Huang",
+      "lien": "https://next.ink/272131/nvidia-jeu-de-massacre-au-senat-pour-jensen-huang/",
+      "date": "2026-12-04T06:08:00.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-04T06:20:33.863Z"
+    },
+    {
+      "titre": "Why SPF or DKIM can pass while DMARC fails",
+      "lien": "https://blog.apnic.net/2026/12/04/why-spf-or-dkim-can-pass-while-dmarc-fails/",
+      "date": "2026-12-03T23:41:22.000Z",
+      "extrait": "Guest Post: SPF and DKIM can both pass while DMARC fails because authentication alone is not enough. Here's how to troubleshoot the failure.",
+      "source_id": "apnic-blog",
+      "source": "APNIC",
+      "themes": [
+        "reseau"
+      ],
+      "modules": [
+        "adresses-ip",
+        "gouvernance-technique"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-04T06:20:33.863Z"
+    },
+    {
+      "titre": "What This Week's Cryptography News Means for You",
+      "lien": "https://www.eff.org/deeplinks/2026/12/what-weeks-cryptography-news-means-you",
+      "date": "2026-12-03T20:38:31.000Z",
+      "extrait": "This week, news broke about encryption algorithms that will affect people’s privacy. It’s a big deal, but not the end of the world. There are already better algorithms available, and while it requires a big, urgent…",
+      "source_id": "eff",
+      "source": "Electronic Frontier Foundation",
+      "themes": [
+        "libertes"
+      ],
+      "modules": [],
+      "langue": "en",
+      "vu_le": "2026-12-04T06:20:33.863Z"
+    },
+    {
+      "titre": "The Justice Department Is Helping Patent Owners Dodge Antitrust Scrutiny",
+      "lien": "https://www.eff.org/deeplinks/2026/12/justice-department-helping-patent-owners-dodge-antitrust-scrutiny",
+      "date": "2026-12-03T20:30:16.000Z",
+      "extrait": "A patent grants its owner a limited monopoly over a certain technology. If a patent covers technology that is integrated into a technical standard, like streaming video, it can give it's owners leverage over an entire…",
+      "source_id": "eff",
+      "source": "Electronic Frontier Foundation",
+      "themes": [
+        "libertes"
+      ],
+      "modules": [
+        "economie",
+        "pagerank"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-04T06:20:33.863Z"
+    },
+    {
+      "titre": "XWiki et CryptPad : la gestion des identifiants CVE passe sous l'égide de l'ENISA",
+      "lien": "https://linuxfr.org/news/xwiki-et-cryptpad-la-gestion-des-identifiants-cve-passe-sous-l-egide-de-l-enisa",
+      "date": "2026-12-03T17:10:47.000Z",
+      "extrait": "",
+      "source_id": "linuxfr",
+      "source": "LinuxFr.org",
+      "themes": [
+        "reseau"
+      ],
+      "modules": [
+        "linux"
+      ],
+      "langue": "fr",
+      "vu_le": "2026-12-04T06:20:33.863Z"
+    },
+    {
+      "titre": "En Moldavie, l’ingérence russe passe aussi par les IPTV et les VPN",
+      "lien": "https://next.ink/270680/en-moldavie-lingerence-russe-passe-aussi-par-les-iptv-et-les-vpn/",
+      "date": "2026-12-03T16:29:00.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-04T06:20:33.863Z"
+    },
+    {
+      "titre": "KIDS Act : le Sénat veut durcir les règles pour toutes les plateformes",
+      "lien": "https://next.ink/272098/kids-act-le-senat-veut-durcir-les-regles-pour-toutes-les-plateformes/",
+      "date": "2026-12-03T16:01:24.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-04T06:20:33.863Z"
+    },
+    {
+      "titre": "The Path Ahead: Building a More Accessible Internet",
+      "lien": "https://www.internetsociety.org/blog/2026/12/the-path-ahead-building-a-more-accessible-internet/",
+      "date": "2026-12-03T14:55:09.000Z",
+      "extrait": "On this International Day of Persons with Disabilities, the Internet Society works to build a culture of accessibility. The post The Path Ahead: Building a More Accessible Internet appeared first on Internet Society .",
+      "source_id": "isoc",
+      "source": "Internet Society",
+      "themes": [
+        "gouvernance"
+      ],
+      "modules": [
+        "gouvernance-technique"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-04T06:20:33.863Z"
+    },
+    {
+      "titre": "Agents personnels : OpenAI fait débouler ses dots sur l’Europe",
+      "lien": "https://next.ink/272003/agents-personnels-openai-fait-debouler-ses-dots-sur-leurope/",
+      "date": "2026-12-03T14:34:21.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-04T06:20:33.863Z"
+    },
+    {
+      "titre": "Forte de 167 milliards de dollars, la fondation OpenAI devient la plus riche des États-Unis",
+      "lien": "https://next.ink/271894/forte-de-167-milliards-de-dollars-la-fondation-openai-devient-la-plus-riche-des-etats-unis/",
+      "date": "2026-12-03T13:39:00.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-04T06:20:33.863Z"
+    },
+    {
+      "titre": "Project Quantum Leap: Cloudflare will be fully post-quantum in 2027",
+      "lien": "https://blog.cloudflare.com/project-quantum-leap/",
+      "date": "2026-12-03T12:13:29.000Z",
+      "extrait": "Cloudflare spent almost a decade helping push the industry to post-quantum cryptography. Now that AI-accelerated research has made the move to post-quantum even more urgent we’ve moved our deadline to be fully…",
+      "source_id": "cloudflare",
+      "source": "Cloudflare",
+      "themes": [
+        "reseau"
+      ],
+      "modules": [
+        "entree-a-la-page",
+        "se-proteger"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-04T06:20:33.863Z"
+    },
+    {
+      "titre": "[Rediffusion] Evènement air 2026 : L'éthique du numérique à l'épreuve des urnes",
+      "lien": "https://www.cnil.fr/fr/air2026",
+      "date": "2026-12-03T12:00:00.000Z",
+      "extrait": "Protection des droits des électeurs, ingérences étrangères… Le lundi 16&nbsp;novembre 2026, la CNIL a organisé un événement dédié aux enjeux éthiques associés aux communications politiques et aux ingérences.",
+      "source_id": "cnil",
+      "source": "CNIL",
+      "themes": [
+        "regulation"
+      ],
+      "modules": [
+        "etats-regulation",
+        "surveillance-vie-privee"
+      ],
+      "langue": "fr",
+      "vu_le": "2026-12-04T06:20:33.863Z"
+    },
+    {
+      "titre": "Virtum, des labs de machines virtuelles KVM décrits dans un fichier YAML",
+      "lien": "https://linuxfr.org/news/virtum-des-labs-de-machines-virtuelles-kvm-decrits-dans-un-fichier-yaml",
+      "date": "2026-12-03T10:56:24.000Z",
+      "extrait": "",
+      "source_id": "linuxfr",
+      "source": "LinuxFr.org",
+      "themes": [
+        "reseau"
+      ],
+      "modules": [
+        "linux"
+      ],
+      "langue": "fr",
+      "vu_le": "2026-12-04T06:20:33.863Z"
+    },
+    {
+      "titre": "Les États-Unis sonnent l’alerte générale sur le chiffrement… sans dire pourquoi",
+      "lien": "https://next.ink/271829/les-etats-unis-sonnent-lalerte-generale-sur-le-chiffrement-sans-dire-pourquoi/",
+      "date": "2026-12-03T10:52:54.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-04T06:20:33.863Z"
+    },
+    {
+      "titre": "☕️ LIDD : vous reprendrez bien un peu du défragmenteur de disque de Windows XP ?",
+      "lien": "https://next.ink/brief-article/lidd-vous-reprendrez-bien-un-peu-du-defragmenteur-de-disque-de-windows-xp/",
+      "date": "2026-12-03T09:49:19.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-04T06:20:33.863Z"
+    },
+    {
+      "titre": "What the RETN Order Exposes",
+      "lien": "https://labs.ripe.net/author/remco-van-mook/what-the-retn-order-exposes/",
+      "date": "2026-12-03T09:38:12.000Z",
+      "extrait": "On 27 November the US Department of Commerce filed an order that bars RETN (AS9002) from providing transit, peering, exchange access and BGP routing in the US or to US persons from 1 January 2027. I want to look at…",
+      "source_id": "ripe-labs",
+      "source": "RIPE Labs",
+      "themes": [
+        "reseau",
+        "gouvernance"
+      ],
+      "modules": [
+        "economie",
+        "gouvernance-technique"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-04T06:20:33.863Z"
+    },
+    {
+      "titre": "AS2Biz: Using Web Presence to Categorise Networks by Business",
+      "lien": "https://pulse.internetsociety.org/en/blog/2026/12/as2biz-using-web-presence-to-categorise-networks-by-business/",
+      "date": "2026-12-03T06:12:00.000Z",
+      "extrait": "AS2Biz is a system that reads network operators' websites, combines labels across networks held by the same organization, and falls back to other public sources when no site exists.",
+      "source_id": "isoc-pulse",
+      "source": "Internet Society Pulse (coupures)",
+      "themes": [
+        "gouvernance",
+        "libertes"
+      ],
+      "modules": [
+        "etats-regulation"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-04T06:20:33.863Z"
+    },
     {
       "titre": "APNIC and NNIX launch RPKI repository mirror and local training environment in China",
       "lien": "https://blog.apnic.net/2026/12/03/apnic-and-nnix-launch-rpki-repository-mirror-and-local-training-environment-in-china/",
