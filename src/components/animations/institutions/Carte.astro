@@ -16,7 +16,7 @@ const POS: Record<string, [number, number]> = {
 };
 const COURT: Record<string, string> = {
   registres: 'Registres (.com…)', navigateurs: 'Navigateurs', 'ag-onu': 'Assemblée de l’ONU',
-  gac: 'Gouvernements (GAC)', commission: 'Commission europ.', 'etat-fr': 'État français', pir: 'PIR (.org)',
+  gac: 'États (GAC)', commission: 'Commission europ.', 'etat-fr': 'État français', pir: 'PIR (.org)',
 };
 const L = 136, H = 40;
 const acteurs = [
@@ -146,7 +146,7 @@ const types = Object.keys(TYPES_LIENS) as TypeLien[];
       titre.textContent = `${nomActeur(choisi)} : ${liens.length} lien${liens.length > 1 ? 's' : ''}.`;
       liste.replaceChildren(...liens.map((l) => {
         const li = document.createElement('li');
-        li.append(Object.assign(document.createElement('strong'), { textContent: nomActeur(l.de) }), ` ${TYPES_LIENS[l.type].verbe} `, Object.assign(document.createElement('strong'), { textContent: nomActeur(l.vers) }), ` : ${l.texte} `);
+        li.append(Object.assign(document.createElement('strong'), { textContent: nomActeur(l.de) }), ' → ', Object.assign(document.createElement('strong'), { textContent: nomActeur(l.vers) }), ` (${TYPES_LIENS[l.type].verbe}) : ${l.texte} `);
         const a = Object.assign(document.createElement('a'), { href: l.url, textContent: '(source)' });
         li.append(a);
         return li;
