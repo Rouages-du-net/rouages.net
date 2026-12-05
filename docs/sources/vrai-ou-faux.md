@@ -593,3 +593,141 @@ footprint of streaming video: fact-checking the headlines »,
 | web.archive.org | connexion coupée | archives |
 | Rapport ADEME 2011 sur le courriel | introuvable | origine du « 19 g » |
 | Communiqué OVO Energy 2019 | redirigé vers une page générique | origine du « merci de moins » |
+
+---
+
+## Passe de relecture du 5 décembre 2026
+
+Grille : [`docs/relecture/vrai-ou-faux.md`](../relecture/vrai-ou-faux.md).
+Les 16 fiches portent désormais `verifie: '2026-12-05'` ; cinq sont marquées
+`evolutif` (tor-illegal, ia-comprend, score-social-chine, cloud-dematerialise,
+agbogbloshie). Légende : **[lu]** ouvert et lu le 5 décembre 2026 ;
+**[extrait]** seulement par un moteur de recherche. Aucune donnée personnelle
+dans les requêtes ; Wikipédia non consultée.
+
+### Sources ajoutées aux fiches
+
+- **Légifrance**, loi n° 2004-575 du 21 juin 2004 (LCEN), article 30 —
+  https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000006421577 — P —
+  [lu] : I « L'utilisation des moyens de cryptologie est libre » ; II libre
+  pour l'authentification et l'intégrité seules ; III déclaration préalable
+  (fourniture, transfert depuis l'UE, importation) ; IV autorisation du
+  Premier ministre (transfert vers l'UE, exportation). (tor-illegal)
+- **M. Valat, avocat général**, avis, Cour de cassation, assemblée plénière,
+  pourvoi n° 21-83.146, arrêt n° 659 du 7 novembre 2022 —
+  https://www.droit-technologie.org/wp-content/uploads/2022/11/avis-avocat-general-3.pdf
+  — P — [lu] : « La loi du 21 juin 2004 a en outre aggravé les peines d'un
+  degré lorsqu'un moyen de cryptologie a été utilisé pour préparer ou
+  commettre un crime ou un délit […]. Cette disposition, prévue à l'article
+  132-79 du code pénal, est toujours en vigueur » ; « Ce n'est évidemment pas
+  la pratique suivie par les parquets » ; refus de remettre une convention de
+  déchiffrement : art. 434-15-2 (trois ans, 270 000 €). Le texte de
+  l'art. 132-79 n'a pas été lu sur Légifrance. (tor-illegal)
+- **The Tor Project**, billet sur la censure de Tor en Russie, 7 décembre 2021
+  (mis à jour) — https://blog.torproject.org/tor-censorship-in-russia/ — P —
+  [lu] : blocages par des FAI depuis le 1ᵉʳ décembre 2021 ; mise à jour : le
+  gouvernement russe a « officially blocked our main website in Russia ».
+  (tor-illegal)
+- Next INpact (9 décembre 2015) relu : la note de 2015 vient de la DLPAJ du
+  ministère de l'Intérieur et reprend des demandes de policiers et gendarmes
+  (*Le Monde*) ; Valls « défavorable à l'interdiction du réseau Tor ».
+  The Register (11 décembre 2015) relu : « no plans to block the software ».
+- **S. J. Lukasik**, « Unpublished Autobiographical Essay of Steve Lukasik on
+  His Accomplishments at ARPA », CircleID, 6 octobre 2019 —
+  https://circleid.com/posts/20191006_unpublished_autobiographical_essay_of_steve_lukasik_at_arpa
+  — P — [lu] : « I made the connection between store-and-forward
+  packet-switched networks and survivable nuclear command and control » ;
+  « I was in his position for five years, 70-74 ». (internet-attaque-nucleaire)
+- **DARPA**, *Defense Advanced Research Projects Agency 1958-2018* —
+  https://www.darpa.mil/sites/default/files/attachment/2025-02/magazine-darpa-60th-anniversary.pdf
+  — P — [lu] : « Stephen J. Lukasik 1970-1975 ». La fiche disait « 1971 à
+  1975 », comme `internet.md` : **le dossier `internet.md` et le module
+  Histoire d'internet sont peut-être à corriger aussi** (hors périmètre).
+- **N. Shachtman** (Wired, Internet Hall of Fame, 27 août 2012) relu :
+  Charles Herzfeld, « There were about 100 mainframe computers in the whole
+  country ». (internet-attaque-nucleaire)
+- RAND 2018 relu (études de 1960 à 1962, livre de 1964) ; Leiner et al. relu
+  (note 5, « This was never true of the ARPANET »).
+- **eeNews Europe**, « A short history of spread spectrum », 29 janvier 2012 —
+  https://www.eenewseurope.com/en/a-short-history-of-spread-spectrum — Pr —
+  [lu] : le livre de Jonathan Zenneck (1908, en allemand) « includes a section
+  on frequency hopping » ; Tesla, brevet de 1903 ; usage militaire allemand en
+  1915 (non repris). Seule source lue sur les précurseurs ; *American
+  Scientist* (Rothman 2019) toujours en HTTP 503. NIHF relu (« Inducted in
+  2014 », sans Wi-Fi). (hedy-lamarr-wifi)
+- CHM *This Day in History* et Computerworld (2011) relus. (premier-bug-papillon)
+- **UC San Diego Today**, 19 mai 2026 (Jones et Bergen, *PNAS*) relu : 73 %
+  avec consigne de personnage ; 36 % sans ; Bergen : le test mesure de plus en
+  plus la ressemblance humaine. (ia-comprend)
+- Solove (résumé GWU) relu : « According to the nothing to hide argument,
+  there is no threat to privacy unless the government uncovers unlawful
+  activity » — c'est l'argument critiqué. Sweeney (Data Privacy Lab) relu :
+  document de 2000. (rien-a-cacher)
+- BnF (Jikji) relue. **W. B. Ashworth Jr., Linda Hall Library**, « Scientist
+  of the Day — The Diamond Sutra », 11 mai 2023 —
+  https://lindahall.org/about/news/scientist-of-the-day/the-diamond-sutra —
+  S — [lu] : 11 mai 868, « carved onto a number of woodblocks », « oldest
+  known dated printed book anywhere », à la British Library ; « Printing was
+  practiced in China long before Johannes Gutenberg devised his system of
+  moveable type ». **Columbia University, Asia for Educators**, « Song Dynasty
+  China » — https://afe.easia.columbia.edu/songdynasty-module/tech-experiment.html
+  — S — [lu] : Shen Gua (Shen Kuo, 1031-1095) « explained in detail how Bi
+  Sheng first made movable type from clay ». Non ouverts : British Library
+  (site dégradé), IDP (403), Smithsonian (403). Dates de Bi Sheng (1041-1048)
+  seulement [extrait]. (gutenberg-imprimerie)
+- MIT Technology Review (2022) et MERICS (2022) relus : Wenzhou
+  « encouragement-only scheme » ; Rongcheng « could only issue rewards » après
+  2021 ; « does not mean that the SoCS is benign ». **G. Interesse, China
+  Briefing**, 15 avril 2025 —
+  https://www.china-briefing.com/news/china-social-credit-system-dishonest-consequences-2025/
+  — Pr — [lu] : *Guidelines on Improving the Social Credit System*, Bureaux
+  généraux du Comité central et du Conseil des affaires de l'État, 31 mars
+  2025, 23 mesures, entreprises et individus, pas de note nationale
+  individuelle. Texte officiel non lu (China Law Translate en 403).
+  (score-social-chine)
+- **P. Jaillon**, « L'essai clinique contrôlé randomisé », *Bull. Acad. Natle
+  Méd.* 191 (4-5), 2007, p. 739-758 —
+  https://www.academie-medecine.fr/lessai-clinique-controle-randomise/ — R —
+  [lu] : « la preuve de la relation causale est fondée sur la comparaison » ;
+  « Seule l'attribution aléatoire (donc par tirage au sort) » ; niveau de
+  preuve « le plus élevé et le moins discutable ». (correlation-cause)
+- Aide Google Chrome relue (activité visible par « votre établissement
+  scolaire, votre employeur », FAI, sites ; cookies tiers bloqués par défaut).
+  Brown c. Google : approbation définitive **toujours non vérifiée**.
+  (navigation-privee-anonyme)
+- **Agence internationale de l'énergie (N. Kauf)**, *Key questions on energy
+  and AI*, présentation du 11 juin 2026 (Asia Clean Energy Forum) —
+  https://asiacleanenergyforum.adb.org/wp-content/uploads/2026/06/Key-questions-on-energy-and-AI.pdf
+  — P — [lu] : « data centre electricity demand grew by almost 20% in 2025 » ;
+  « our central data centre demand outlook to 2030 remains close to the
+  trajectory set out in our 2025 report ». Le communiqué de l'AIE (485 TWh en
+  2025, 950 TWh en 2030) n'est connu que par [extrait] (iea.org en 403) : non
+  repris. **A. Regalado**, « Who Coined “Cloud Computing”? », *MIT Technology
+  Review*, 31 octobre 2011 —
+  https://www.technologyreview.com/2011/10/31/257406/who-coined-cloud-computing/
+  — Pr — [lu] : « in engineering drawings, a cloud represented the network ».
+  (cloud-dematerialise)
+- Wei et al. (FAST 2011) relu : « none of the existing hard drive-oriented
+  techniques for individual file sanitization are effective on SSDs ».
+  NIST csrc en 503 le 5 décembre. (fichier-supprime)
+- Impact CO₂ relu : stockage 0,24 g CO₂e par Go et par an ; smartphone
+  80,2 kg dont 79,3 kg de fabrication (99 %) ; voiture thermique 142 g/km
+  (moyenne, diesel ; fabrication 22 %) ; streaming 64 g CO₂e par heure.
+  Calcul : 2,4 g / 142 g/km ≈ 17 m (« moins de vingt mètres »). La FAQ sur la
+  boîte mail n'apparaît plus dans la page outil (lien vers
+  https://impactco2.fr/doc/questions-frequentes, non ouvert).
+  (supprimer-mails, streaming-voiture)
+- Shift Project (juin 2020) relu : « our "1byte" model […] yields an impact of
+  0.40 kgCO2e per hour » ; le facteur 32 est celui du modèle de G. Kamiya
+  (AIE) : « In Kamiya's model, we also find a factor of 32 » ; l'erreur
+  « affects only marginally – 1% error – our macroscopic results ». Carbon
+  Brief relu (36 g, « 100 times », 7 et 0,7 GB/h, « 10 metres » ; métadonnées :
+  modifiée le 17 juillet 2026). (streaming-voiture)
+- Van der Velden et Oteng-Ababio (2019) relu en entier : « less than half a
+  square kilometer » ; « not an e-waste dump, but a scrap metal yard » ;
+  « an important repair and recycling culture ». *Daily Graphic* (24 janvier
+  2025) lu sur sa reprise par Adom Online
+  (https://www.adomonline.com/agbogbloshie-reclaimed-land-under-siege-scrap-dealers-onion-sellers-occupy-80-acre-land/,
+  graphic.com.gh en 403) : « on July 1, 2021, and demolished structures that
+  had hosted about 10,000 scrap dealers » ; retour de ferrailleurs en janvier
+  2025. (agbogbloshie)

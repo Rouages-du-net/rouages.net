@@ -154,7 +154,7 @@ nucléaire vient d'une étude distincte de Paul Baran (RAND, 1960-1964).
 - Charles Herzfeld (ARPA) : il n'y avait qu'environ 100 grands ordinateurs dans
   tout le pays [5]. RAND confirme qu'ARPANET était destiné au partage
   d'ordinateurs à distance [2].
-- Nuance : Stephen Lukasik, directeur de l'ARPA de 1971 à 1975, soutient que la
+- Nuance : Stephen Lukasik, directeur de l'ARPA de 1970 à 1975 (dates de la DARPA, voir vrai-ou-faux.md, passe du 5 décembre 2026), soutient que la
   justification du financement militaire était le commandement et contrôle
   face à la menace nucléaire [6][7].
 
