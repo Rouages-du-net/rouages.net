@@ -1,6 +1,254 @@
 {
-  "genere_le": "2026-12-04T06:20:33.863Z",
+  "genere_le": "2026-12-05T14:40:48.332Z",
   "items": [
+    {
+      "titre": "Flock : Buzz cut !",
+      "lien": "https://next.ink/272422/flock-buzz-cut/",
+      "date": "2026-12-05T12:37:00.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-05T14:40:48.332Z"
+    },
+    {
+      "titre": "Congress Could Put Encrypted Messaging at Risk in Next Week’s Defense Vote",
+      "lien": "https://www.eff.org/deeplinks/2026/12/congress-could-put-encrypted-messaging-risk-next-weeks-defense-vote",
+      "date": "2026-12-05T00:04:57.000Z",
+      "extrait": "Congress is likely to vote next week on “must-pass” legislation that could include the STOP CSAM Act , a bill that threatens the privacy and security of anyone who uses encrypted messaging. In July, Senator Josh Hawley…",
+      "source_id": "eff",
+      "source": "Electronic Frontier Foundation",
+      "themes": [
+        "libertes"
+      ],
+      "modules": [
+        "se-proteger"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-05T14:40:48.332Z"
+    },
+    {
+      "titre": "How EFF and Certbot Are Working to Protect Websites",
+      "lien": "https://www.eff.org/deeplinks/2026/12/how-eff-and-certbot-are-working-protect-websites",
+      "date": "2026-12-04T23:38:28.000Z",
+      "extrait": "Earlier this week, news broke about encryption algorithms that will require an urgent push from industry to remedy. Right now, there’s a lot of work to do to protect people’s privacy, but we’re hard at work getting…",
+      "source_id": "eff",
+      "source": "Electronic Frontier Foundation",
+      "themes": [
+        "libertes"
+      ],
+      "modules": [],
+      "langue": "en",
+      "vu_le": "2026-12-05T14:40:48.332Z"
+    },
+    {
+      "titre": "Is This a Scam?",
+      "lien": "https://www.internetsociety.org/blog/2026/12/is-this-a-scam/",
+      "date": "2026-12-04T17:04:11.000Z",
+      "extrait": "Even if you’re unfamiliar with certain types of scams, learning how to spot common manipulation tactics can help you identify and avoid them. The post Is This a Scam? appeared first on Internet Society .",
+      "source_id": "isoc",
+      "source": "Internet Society",
+      "themes": [
+        "gouvernance"
+      ],
+      "modules": [
+        "gouvernance-technique"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-05T14:40:48.332Z"
+    },
+    {
+      "titre": "Données personnelles : Free met à jour ses conditions relatives à l’entraînement d’IA",
+      "lien": "https://next.ink/272314/donnees-personnelles-free-met-a-jour-ses-conditions-relatives-a-lentrainement-dia/",
+      "date": "2026-12-04T16:58:00.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-05T14:40:48.332Z"
+    },
+    {
+      "titre": "Wikipédia lance son opération « Noël sans IA »",
+      "lien": "https://next.ink/271989/wikipedia-lance-son-operation-noel-sans-ia/",
+      "date": "2026-12-04T16:40:00.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-05T14:40:48.332Z"
+    },
+    {
+      "titre": "Le PDG du CNRS impose sa réorganisation malgré les réticences de certaines communautés",
+      "lien": "https://next.ink/271511/le-pdg-du-cnrs-impose-sa-reorganisation-malgre-les-reticences-de-certaines-communautes/",
+      "date": "2026-12-04T16:23:33.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-05T14:40:48.332Z"
+    },
+    {
+      "titre": "Kubii et DoorDash victimes de fuites de données",
+      "lien": "https://next.ink/272319/kubii-et-doordash-victimes-de-fuites-de-donnees/",
+      "date": "2026-12-04T15:49:13.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-05T14:40:48.332Z"
+    },
+    {
+      "titre": "La France votera en faveur de la conduite assistée de Tesla",
+      "lien": "https://next.ink/272345/la-france-votera-en-faveur-de-la-conduite-assistee-de-tesla/",
+      "date": "2026-12-04T15:42:52.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-05T14:40:48.332Z"
+    },
+    {
+      "titre": "Bluesky & co : le protocole AT a maintenant ses Spaces privés",
+      "lien": "https://next.ink/272308/bluesky-co-le-protocole-at-a-maintenant-ses-spaces-prives/",
+      "date": "2026-12-04T15:11:00.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-05T14:40:48.332Z"
+    },
+    {
+      "titre": "IETF 127 Highlights",
+      "lien": "http://www.ietf.org/blog/ietf127-recap/",
+      "date": "2026-12-04T15:09:00.000Z",
+      "extrait": "More than 900 onsite participants and more than 900 remote gathered for the IETF 127 meeting 14–20 November 2026 at the Hilton San Francisco Union Square in San Francisco, California, and online, hosted by Verisign.…",
+      "source_id": "ietf",
+      "source": "IETF",
+      "themes": [
+        "gouvernance",
+        "reseau"
+      ],
+      "modules": [
+        "gouvernance-technique"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-05T14:40:48.332Z"
+    },
+    {
+      "titre": "W3C Workshop Report: AI and Society Mini Workshop",
+      "lien": "https://www.w3.org/news/2026/w3c-workshop-report-ai-and-society-mini-workshop/",
+      "date": "2026-12-04T15:03:00.000Z",
+      "extrait": "W3C is pleased to announce the report from the AI and Society mini workshop, part of the mini workshop series at TPAC 2026, held in October in Dublin, Ireland.",
+      "source_id": "w3c",
+      "source": "W3C",
+      "themes": [
+        "gouvernance"
+      ],
+      "modules": [
+        "gouvernance-technique"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-05T14:40:48.332Z"
+    },
+    {
+      "titre": "SliTaz 5.1-RC1 : un bureau complet en moins de 100 Mo, en 32 et 64 bits",
+      "lien": "https://linuxfr.org/news/slitaz-5-1-rc1-un-bureau-complet-en-moins-de-100-mo-en-32-et-64-bits",
+      "date": "2026-12-04T13:03:05.000Z",
+      "extrait": "",
+      "source_id": "linuxfr",
+      "source": "LinuxFr.org",
+      "themes": [
+        "reseau"
+      ],
+      "modules": [
+        "linux"
+      ],
+      "langue": "fr",
+      "vu_le": "2026-12-05T14:40:48.332Z"
+    },
+    {
+      "titre": "EFF's Reflections from MozFest 2026",
+      "lien": "https://www.eff.org/deeplinks/2026/12/effs-reflections-mozfest-2026",
+      "date": "2026-12-04T13:00:31.000Z",
+      "extrait": "“In a moment when technology feels increasingly centralized, extractive, and controlled, Wilding is a provocation: what happens when we loosen rigid systems and create the conditions for communities and technologies to…",
+      "source_id": "eff",
+      "source": "Electronic Frontier Foundation",
+      "themes": [
+        "libertes"
+      ],
+      "modules": [],
+      "langue": "en",
+      "vu_le": "2026-12-05T14:40:48.332Z"
+    },
+    {
+      "titre": "Journée RGPD à Poitiers : des échanges au cœur des enjeux numériques",
+      "lien": "https://www.cnil.fr/fr/retour-journee-rgpd-poitiers",
+      "date": "2026-12-04T12:00:00.000Z",
+      "extrait": "Plus de 200 professionnels se sont réunis à Poitiers pour la journée RGPD de la CNIL. Cet évènement, ouvert par la présidente de la CNIL, Marie-Laure Denis, a été l’occasion d’échanger sur les enjeux numériques liés à…",
+      "source_id": "cnil",
+      "source": "CNIL",
+      "themes": [
+        "regulation"
+      ],
+      "modules": [
+        "etats-regulation",
+        "surveillance-vie-privee"
+      ],
+      "langue": "fr",
+      "vu_le": "2026-12-05T14:40:48.332Z"
+    },
+    {
+      "titre": "Call for evidence on the Digital Services Act evaluation",
+      "lien": "https://digital-strategy.ec.europa.eu/en/consultations/call-evidence-digital-services-act-evaluation",
+      "date": "2026-12-04T08:13:00.000Z",
+      "extrait": "Call for evidence on the Digital Services Act evaluation Anonymous (not verified) Fri, 12/04/2026 - 09:13 Opening: 04 December 2026 Closing: 22 January 2027 The Commission is seeking input for the evaluation of the…",
+      "source_id": "commission-numerique",
+      "source": "Commission européenne (stratégie numérique)",
+      "themes": [
+        "regulation"
+      ],
+      "modules": [
+        "etats-regulation",
+        "ia-recommander"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-05T14:40:48.332Z"
+    },
     {
       "titre": "NVIDIA : jeu de massacre au Sénat pour Jensen Huang",
       "lien": "https://next.ink/272131/nvidia-jeu-de-massacre-au-senat-pour-jensen-huang/",
@@ -189,6 +437,23 @@
       ],
       "langue": "fr",
       "vu_le": "2026-12-04T06:20:33.863Z"
+    },
+    {
+      "titre": "Ordre du jour de la séance plénière du 3 décembre 2026",
+      "lien": "https://www.cnil.fr/fr/ordre-du-jour-de-la-seance-pleniere-du-3-decembre-2026",
+      "date": "2026-12-03T12:00:00.000Z",
+      "extrait": "La Commission nationale de l'informatique et des libertés s’est réunie le jeudi 3 décembre 2026 à 9&nbsp;h&nbsp;30 avec l’ordre du jour suivant&nbsp;:",
+      "source_id": "cnil",
+      "source": "CNIL",
+      "themes": [
+        "regulation"
+      ],
+      "modules": [
+        "etats-regulation",
+        "surveillance-vie-privee"
+      ],
+      "langue": "fr",
+      "vu_le": "2026-12-05T14:40:48.332Z"
     },
     {
       "titre": "Virtum, des labs de machines virtuelles KVM décrits dans un fichier YAML",
