@@ -1,0 +1,189 @@
+---
+// « Pose ta question » : sans IA générative. La question est réduite à ses
+// mots importants (src/lib/question.ts) ; on affiche les définitions du
+// glossaire qu'elle cite, puis les passages du site qui en parlent, retrouvés
+// par l'index Pagefind (servi par le site, aucun service tiers) et cités tels
+// quels avec leur lien. La page ne rédige aucune réponse.
+import Base from '../layouts/Base.astro';
+import { GLOSSAIRE } from '../data/glossaire';
+
+const glossaire = Object.entries(GLOSSAIRE).map(([id, e]) => ({ id, terme: e.terme, definition: e.definition }));
+const EXEMPLES = [
+  'Pourquoi mon adresse IP change-t-elle ?',
+  'La navigation privée me rend-elle anonyme ?',
+  "Comment une IA apprend-elle à reconnaître un chat ?",
+  'Qui décide des noms de domaine ?',
+  'Que veut dire chmod 755 ?',
+];
+---
+<Base title="Pose ta question" description="Pose une question sur internet, l'informatique ou l'IA : le site retrouve les définitions et les passages des modules qui y répondent, sans IA générative." indexer={false}>
+  <p class="tag">Question au cours</p>
+  <h1>Pose ta question</h1>
+  <p class="chapo">
+    Écris ta question comme elle te vient. Le site cherche les mots importants dans tous les modules et te montre
+    les passages qui en parlent, avec leur lien. Pas d'IA qui invente une réponse : tu lis les vrais passages, et
+    leurs sources sont en bas de chaque page.
+  </p>
+  <form class="question" action="/question/" method="get" role="search" data-question>
+    <label for="q">Ta question</label>
+    <div class="ligne">
+      <input id="q" type="search" name="q" autocomplete="off" placeholder="Pourquoi mon adresse IP change-t-elle ?" data-champ />
+      <button type="submit" class="anim-bouton principal">Chercher</button>
+    </div>
+  </form>
+  <p class="exemples" data-exemples hidden>
+    Par exemple :
+    {EXEMPLES.map((e, i) => <>{i > 0 && ' · '}<a href={`/question/?q=${encodeURIComponent(e)}`}>{e}</a></>)}
+  </p>
+  <p class="etat" aria-live="polite" data-etat>
+    Sans JavaScript, la question au cours n'est pas disponible : le <a href="/glossaire/">glossaire</a> et
+    l'<a href="/notions/">index des notions</a> donnent accès à tous les modules.
+  </p>
+  <section class="definitions" aria-labelledby="t-def" data-definitions hidden>
+    <h2 id="t-def">Dans le glossaire</h2>
+    <dl data-liste-def></dl>
+  </section>
+  <section aria-labelledby="t-pass" data-bloc-passages hidden>
+    <h2 id="t-pass">Les passages qui en parlent</h2>
+    <ol class="passages" data-passages></ol>
+    <p class="anim-note">Pas ce que tu cherchais ? Reformule avec d'autres mots, ou essaie la <a href="/recherche/">recherche par mot</a>.</p>
+  </section>
+  <script type="application/json" id="glossaire-question" is:inline set:html={JSON.stringify(glossaire)} />
+</Base>
+
+<script>
+  import { classer, motsCles, termesCites, type Passage, type TermeGlossaire } from '../lib/question';
+
+  const form = document.querySelector<HTMLFormElement>('[data-question]')!;
+  const champ = form.querySelector<HTMLInputElement>('[data-champ]')!;
+  const etat = document.querySelector<HTMLElement>('[data-etat]')!;
+  const blocDef = document.querySelector<HTMLElement>('[data-definitions]')!;
+  const listeDef = document.querySelector<HTMLElement>('[data-liste-def]')!;
+  const blocPass = document.querySelector<HTMLElement>('[data-bloc-passages]')!;
+  const liste = document.querySelector<HTMLOListElement>('[data-passages]')!;
+  document.querySelector<HTMLElement>('[data-exemples]')!.hidden = false;
+  const glossaire: TermeGlossaire[] = JSON.parse(document.getElementById('glossaire-question')!.textContent ?? '[]');
+
+  type Resultat = { url: string; excerpt: string; meta: { title?: string }; sub_results?: { title: string; url: string; excerpt: string }[] };
+  type Pagefind = {
+    options: (o: object) => Promise<void>;
+    search: (q: string) => Promise<{ results: { data: () => Promise<Resultat> }[] }>;
+  };
+  let pagefind: Pagefind | null = null;
+  async function charger(): Promise<Pagefind | null> {
+    if (pagefind) return pagefind;
+    try {
+      const chemin = '/pagefind/' + 'pagefind.js';
+      pagefind = (await import(/* @vite-ignore */ chemin)) as Pagefind;
+      await pagefind.options({ excerptLength: 30 });
+      return pagefind;
+    } catch {
+      etat.textContent = 'La question au cours n’est pas disponible pour le moment. Utilisez le glossaire ou l’index des notions.';
+      return null;
+    }
+  }
+
+  // Les extraits de Pagefind sont du texte où seuls les <mark> sont du HTML.
+  function extrait(html: string) {
+    const p = document.createElement('p');
+    p.className = 'extrait';
+    html.split(/(<mark>.*?<\/mark>)/).forEach((morceau) => {
+      const m = morceau.match(/^<mark>(.*)<\/mark>$/);
+      if (m) p.append(Object.assign(document.createElement('mark'), { textContent: m[1] }));
+      else p.append(document.createTextNode(morceau.replace(/&#39;|&apos;/g, '’').replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')));
+    });
+    return p;
+  }
+
+  // Passages d'une recherche : les étapes (sous-résultats avec ancre), sinon la page.
+  async function passages(pf: Pagefind, requete: string, poids: number) {
+    const { results } = await pf.search(requete);
+    const donnees = await Promise.all(results.slice(0, 8).map((r) => r.data()));
+    const trouvailles: { passage: Passage; rang: number; poids: number }[] = [];
+    // Ni l'accueil ni le glossaire (ses définitions sont affichées à part) : ce ne sont pas des passages.
+    donnees.filter((d) => !/^\/(glossaire\/)?$/.test(new URL(d.url, location.href).pathname)).forEach((d, rang) => {
+      const page = (d.meta.title ?? d.url).replace(/ · Les rouages du net$/, '');
+      const sous = (d.sub_results ?? []).filter((s) => s.url.includes('#')).slice(0, 2);
+      if (sous.length === 0) trouvailles.push({ passage: { url: d.url, titre: page, page, extrait: d.excerpt }, rang, poids });
+      sous.forEach((s, j) => trouvailles.push({
+        passage: { url: s.url, titre: s.title.replace(/^Étape \d+ : /, ''), page, extrait: s.excerpt },
+        rang: rang + j, poids,
+      }));
+    });
+    return trouvailles;
+  }
+
+  let demande = 0;
+  async function repondre(question: string) {
+    const n = ++demande;
+    listeDef.replaceChildren();
+    liste.replaceChildren();
+    blocDef.hidden = true;
+    blocPass.hidden = true;
+    const mots = motsCles(question);
+    if (!question.trim()) { etat.textContent = 'Écris ta question, ou choisis un exemple.'; return; }
+    if (mots.length === 0) { etat.textContent = 'Ta question ne contient que des petits mots : ajoute le sujet (« adresse IP », « mot de passe »…).'; return; }
+
+    const termes = termesCites(question, glossaire);
+    for (const t of termes) {
+      const dt = document.createElement('dt');
+      dt.append(Object.assign(document.createElement('a'), { href: `/glossaire/#${t.id}`, textContent: t.terme }));
+      listeDef.append(dt, Object.assign(document.createElement('dd'), { textContent: t.definition }));
+    }
+    blocDef.hidden = termes.length === 0;
+
+    const pf = await charger();
+    if (!pf || n !== demande) return;
+    etat.textContent = `Je cherche : ${mots.join(', ')}…`;
+    // La question entière (tous les mots), puis chaque mot-clé seul, moins fort.
+    const lots = await Promise.all([
+      passages(pf, mots.join(' '), 3),
+      ...mots.slice(0, 5).map((m) => passages(pf, m, 1)),
+    ]);
+    if (n !== demande) return;
+    const meilleurs = classer(lots.flat());
+    if (meilleurs.length === 0) {
+      etat.textContent = `Aucun passage trouvé pour : ${mots.join(', ')}. Essaie d'autres mots.`;
+      return;
+    }
+    etat.textContent = `${meilleurs.length} passage${meilleurs.length > 1 ? 's' : ''} trouvé${meilleurs.length > 1 ? 's' : ''} pour : ${mots.join(', ')}.`;
+    for (const p of meilleurs) {
+      const li = document.createElement('li');
+      const lien = Object.assign(document.createElement('a'), { href: p.url, className: 'titre' });
+      lien.append(Object.assign(document.createElement('span'), { className: 'page', textContent: p.page }));
+      if (p.titre !== p.page) lien.append(document.createTextNode(` › ${p.titre}`));
+      li.append(lien, extrait(p.extrait));
+      liste.append(li);
+    }
+    blocPass.hidden = false;
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    history.replaceState(null, '', `?q=${encodeURIComponent(champ.value)}`);
+    repondre(champ.value);
+  });
+  const initiale = new URLSearchParams(location.search).get('q') ?? '';
+  champ.value = initiale;
+  repondre(initiale);
+  if (!initiale) champ.focus();
+</script>
+
+<style>
+  .chapo { font-size: 1.1rem; max-width: var(--mesure); }
+  .question { max-width: var(--mesure); margin: 1rem 0; }
+  .question label { display: block; font-weight: 600; margin-bottom: 0.35rem; }
+  .ligne { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .ligne input { flex: 1 1 14rem; font: inherit; font-size: 1.1rem; padding: 0.45rem 0.7rem; border: 1px solid var(--border); border-radius: 0.5rem; background: var(--card); color: var(--fg); }
+  .exemples, .etat { color: var(--muted); max-width: var(--mesure); }
+  .definitions, section { max-width: var(--mesure); }
+  .definitions dl { margin: 0; padding: 0.6rem 1rem; border-left: 4px solid var(--accent); background: var(--card); border-radius: 0 0.6rem 0.6rem 0; }
+  .definitions dt { font-weight: 700; margin-top: 0.4rem; }
+  .definitions dd { margin: 0.1rem 0 0.4rem; }
+  .passages { list-style: none; padding: 0; margin: 1rem 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
+  :global(.passages li) { overflow-wrap: anywhere; padding-left: 0.8rem; border-left: 3px solid var(--border); }
+  :global(.passages .titre) { font-weight: 700; }
+  :global(.passages .page) { color: var(--accent-2); }
+  :global(.passages .extrait) { margin: 0.25rem 0 0; }
+  :global(.passages mark) { background: none; color: var(--accent); font-weight: 700; text-decoration: underline; text-underline-offset: 0.15em; }
+</style>

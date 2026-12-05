@@ -344,3 +344,16 @@ test('économie : tuyaux, enchère, argent', async ({ page }) => {
   await expect(a.locator('.anim-legende')).toContainText('57 %');
   expect(err).toEqual([]);
 });
+
+test('question au cours : définition du glossaire et passages des modules', async ({ page }) => {
+  const err = erreurs(page);
+  await page.goto('/question/?q=' + encodeURIComponent('Pourquoi mon adresse IP change-t-elle ?'));
+  await expect(page.locator('[data-etat]')).toContainText('passage');
+  await expect(page.locator('[data-liste-def] dt')).toContainText(['Adresse IP']);
+  await expect(page.locator('.passages li').first()).toBeVisible();
+  // Les passages renvoient vers des pages du site, jamais vers l'accueil ou le glossaire.
+  for (const href of await page.locator('.passages .titre').evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).pathname))) {
+    expect(href).not.toMatch(/^\/(glossaire\/)?$/);
+  }
+  expect(err).toEqual([]);
+});
