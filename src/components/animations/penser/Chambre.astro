@@ -51,7 +51,6 @@
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'regle';
-      b.setAttribute('aria-label', `Règle ${k + 1}`);
       const q = document.createElement('span');
       q.lang = 'zh';
       q.className = 'symboles';
@@ -66,7 +65,11 @@
       tr.className = 'traduction';
       tr.hidden = true;
       tr.textContent = `(« ${f.questionFr} » → « ${f.reponseFr} »)`;
-      b.append(q, fl, r, tr);
+      // Nom accessible tiré du texte visible (WCAG 2.5.3), numéro de règle en fin.
+      const num = document.createElement('span');
+      num.className = 'visuellement-cache';
+      num.textContent = ` (règle ${k + 1})`;
+      b.append(q, fl, r, tr, num);
       b.addEventListener('click', () => choisir(k));
       li.append(b);
       livre.append(li);

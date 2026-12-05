@@ -36,7 +36,7 @@ const phrases = CORPUS.split('\n').length;
     </div>
     <details class="corpus">
       <summary>Voir les {phrases} phrases que le modèle a lues</summary>
-      <pre>{CORPUS}</pre>
+      <pre tabindex="0" role="region" aria-label="Phrases lues par le modèle">{CORPUS}</pre>
     </details>
   </div>
 </div>
@@ -80,9 +80,9 @@ const phrases = CORPUS.split('\n').length;
         const b = document.createElement('button');
         b.type = 'button';
         b.className = 'mot';
-        b.innerHTML = `<span class="libelle"></span><span class="barre" style="--p:${s.p}"></span><span class="pct">${Math.round(s.p * 100)} %</span>`;
+        // Nom accessible tiré du texte visible (WCAG 2.5.3) : « mot : 45 % ».
+        b.innerHTML = `<span class="libelle"></span><span class="visuellement-cache"> : </span><span class="barre" aria-hidden="true" style="--p:${s.p}"></span><span class="pct">${Math.round(s.p * 100)} %</span>`;
         b.querySelector('.libelle')!.textContent = s.mot;
-        b.setAttribute('aria-label', `${s.mot} : ${Math.round(s.p * 100)} pour cent`);
         b.addEventListener('click', () => {
           if (occupe) return;
           mots.push(s.mot);

@@ -58,8 +58,9 @@ import { DECHETS } from '../../../data/materialite';
   .titre-flux { font-weight: 700; margin: 0 0 0.4rem; }
   .flux { display: flex; gap: 2px; min-height: 3.2rem; border-radius: 0.4rem; overflow: hidden; font-size: 0.75rem; }
   .part { display: grid; place-items: center; padding: 0.25rem; text-align: center; color: var(--fg); min-width: 0; overflow-wrap: anywhere; }
-  .doc { background: color-mix(in srgb, var(--ill-secret-b) 55%, transparent); }
-  .inf { background: color-mix(in srgb, var(--ill-commun) 55%, transparent); }
+  /* 35 % : le texte --fg garde un contraste ≥ 4,5:1 dans les deux thèmes. */
+  .doc { background: color-mix(in srgb, var(--ill-secret-b) 35%, transparent); }
+  .inf { background: color-mix(in srgb, var(--ill-commun) 35%, transparent); }
   .autre { background: color-mix(in srgb, var(--muted) 30%, transparent); }
   .duree { display: grid; gap: 0.25rem; font-weight: 600; margin-top: 1rem; max-width: 24rem; }
   .duree input { accent-color: var(--accent); }

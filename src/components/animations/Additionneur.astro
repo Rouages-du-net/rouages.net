@@ -20,8 +20,8 @@ const colonnes = [3, 2, 1, 0]; // indice du bit, affiché de gauche (poids fort)
       <table class="pose">
         <tbody>
           <tr class="retenues"><th scope="row">Retenues</th>{colonnes.map((i) => <td data-retenue={i}></td>)}<td class="vide"></td></tr>
-          <tr><th scope="row">A</th>{colonnes.map((i) => <td><button type="button" class="bit" data-nombre="a" data-i={i} aria-pressed="false" aria-label={`Bit ${i} de A`}>0</button></td>)}<td class="dec" data-dec="a"></td></tr>
-          <tr><th scope="row">+ B</th>{colonnes.map((i) => <td><button type="button" class="bit" data-nombre="b" data-i={i} aria-pressed="false" aria-label={`Bit ${i} de B`}>0</button></td>)}<td class="dec" data-dec="b"></td></tr>
+          <tr><th scope="row">A</th>{colonnes.map((i) => <td><button type="button" class="bit" data-nombre="a" data-i={i} aria-pressed="false"><span class="valeur">0</span><span class="visuellement-cache">, bit de poids {2 ** i} de A</span></button></td>)}<td class="dec" data-dec="a"></td></tr>
+          <tr><th scope="row">+ B</th>{colonnes.map((i) => <td><button type="button" class="bit" data-nombre="b" data-i={i} aria-pressed="false"><span class="valeur">0</span><span class="visuellement-cache">, bit de poids {2 ** i} de B</span></button></td>)}<td class="dec" data-dec="b"></td></tr>
           <tr class="somme"><th scope="row">= Somme</th>{colonnes.map((i) => <td data-somme={i}></td>)}<td class="dec" data-dec="s"></td></tr>
           <tr class="poids"><th scope="row">Vaut</th>{colonnes.map((i) => <td>{2 ** i}</td>)}<td class="vide"></td></tr>
         </tbody>
@@ -51,7 +51,7 @@ const colonnes = [3, 2, 1, 0]; // indice du bit, affiché de gauche (poids fort)
     function poserBits() {
       racine.querySelectorAll<HTMLButtonElement>('.bit').forEach((b) => {
         const v = (val[b.dataset.nombre as 'a' | 'b'] >> Number(b.dataset.i)) & 1;
-        b.textContent = String(v);
+        b.querySelector('.valeur')!.textContent = String(v);
         b.setAttribute('aria-pressed', String(v === 1));
       });
       cell('[data-dec="a"]').textContent = `= ${val.a}`;

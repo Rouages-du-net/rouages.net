@@ -90,7 +90,7 @@ const types = Object.keys(TYPES_LIENS) as TypeLien[];
             {acteurs.map((a) => {
               const [x, y] = POS[a.id];
               return (
-                <g class="noeud" data-acteur={a.id} transform={`translate(${x - L / 2} ${y - H / 2})`} tabindex="0" role="button" aria-pressed="false" aria-label={`${nomActeur(a.id)} (${FAMILLES[a.famille].nom})`}>
+                <g class="noeud" data-acteur={a.id} transform={`translate(${x - L / 2} ${y - H / 2})`} tabindex="0" role="button" aria-pressed="false" aria-label={COURT[a.id] && COURT[a.id] !== nomActeur(a.id) ? `${COURT[a.id]} : ${nomActeur(a.id)} (${FAMILLES[a.famille].nom})` : `${nomActeur(a.id)} (${FAMILLES[a.famille].nom})`}>
                   <rect width={L} height={H} rx="8" style={`stroke: ${COULEUR_FAMILLE[a.famille]}`} class={a.fiche ? 'fiche' : 'autre'} />
                   <text x={L / 2} y={H / 2 + 5} text-anchor="middle">{COURT[a.id] ?? nomActeur(a.id)}</text>
                 </g>

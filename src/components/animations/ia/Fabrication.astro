@@ -75,11 +75,13 @@ const { maillons } = Astro.props;
     border-radius: 999px;
     border: 1px solid var(--border);
     font-size: 0.85rem;
-    opacity: 0.5;
+    /* À venir : texte --muted et pointillés (pas d'opacité, WCAG 1.4.3). */
+    color: var(--muted);
+    border-style: dashed;
   }
   .chaine li + li::before { content: '→'; margin-right: 0.35rem; color: var(--muted); }
-  .chaine li.fait { opacity: 0.8; }
-  .chaine li.courant { opacity: 1; border-color: var(--ill-paquet); border-width: 2px; font-weight: 600; }
+  .chaine li.fait { color: var(--fg); border-style: solid; }
+  .chaine li.courant { color: var(--fg); border-style: solid; border-color: var(--ill-paquet); border-width: 2px; font-weight: 600; }
   .detail { min-height: 9rem; }
   .detail h4 { margin: 0 0 0.4rem; }
   .detail p { margin: 0 0 0.5rem; max-width: var(--mesure); }

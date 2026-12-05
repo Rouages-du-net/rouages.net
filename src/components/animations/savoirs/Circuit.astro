@@ -59,8 +59,9 @@ const ETAPES = [
 <style>
   .chaine { list-style: none; margin: 0 0 0.8rem; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.5rem; }
   @media (max-width: 44rem) { .chaine { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  .chaine li { position: relative; display: grid; justify-items: center; gap: 0.2rem; text-align: center; padding: 0.5rem 0.3rem; border: 2px dashed var(--border); border-radius: 0.7rem; opacity: 0.45; transition: opacity 0.3s, transform 0.3s; }
-  .chaine li:global(.fait) { opacity: 1; border-style: solid; border-color: var(--fg); background: var(--card); }
+  .chaine li { position: relative; display: grid; justify-items: center; gap: 0.2rem; text-align: center; padding: 0.5rem 0.3rem; border: 2px dashed var(--border); border-radius: 0.7rem; color: var(--muted); transition: transform 0.3s; }
+  /* À venir : pointillés et texte --muted (pas d'opacité, WCAG 1.4.3). */
+  .chaine li:global(.fait) { color: var(--fg); border-style: solid; border-color: var(--fg); background: var(--card); }
   .chaine li:global(.actif) { transform: translateY(-4px); box-shadow: var(--ombre); }
   .icone { font-size: 1.6rem; }
   .nom { font-size: 0.8rem; font-weight: 700; line-height: 1.2; }

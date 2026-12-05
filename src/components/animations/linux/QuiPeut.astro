@@ -111,9 +111,10 @@ const exemples = [
   .ls { margin: 0.8rem 0 0.2rem; font-size: 0.9rem; }
   .ls code { font-weight: 700; }
   .trios { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.6rem 0; }
-  .trios :global(.trio) { display: flex; align-items: center; gap: 0.2rem; border: 2px solid var(--border); border-radius: 0.4rem; padding: 0.25rem 0.45rem; background: var(--bg); opacity: 0.55; }
-  .trios :global(.trio.actif) { border-color: var(--accent-2); opacity: 1; }
-  .trios :global(.trio.ignore) { opacity: 0.35; text-decoration: line-through; }
+  .trios :global(.trio) { display: flex; align-items: center; gap: 0.2rem; border: 2px dashed var(--border); border-radius: 0.4rem; padding: 0.25rem 0.45rem; background: var(--bg); color: var(--muted); }
+  /* Trio non retenu : pointillés et texte --muted (pas d'opacité, WCAG 1.4.3). */
+  .trios :global(.trio.actif) { border-style: solid; border-color: var(--accent-2); color: var(--fg); }
+  .trios :global(.trio.ignore) { text-decoration: line-through; }
   .trios :global(.qui) { font-size: 0.75rem; color: var(--muted); margin-right: 0.3rem; }
   .trios :global(.lettre) { font: 700 1rem var(--police-mono); width: 1.2rem; text-align: center; border-radius: 0.2rem; }
   .trios :global(.lettre.oui) { outline: 2px solid var(--ill-secret-b); }

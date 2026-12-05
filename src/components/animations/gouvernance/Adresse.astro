@@ -57,9 +57,10 @@ import { CHAINE_ADRESSE, RIRS } from '../../../data/gouvernance';
 
 <style>
   .chaine { list-style: none; padding: 0; margin: 0 0 0.75rem; display: grid; gap: 0.35rem; }
-  .chaine li { display: grid; grid-template-columns: minmax(7rem, 12rem) 1fr; gap: 0.5rem; align-items: center; padding: 0.4rem 0.6rem; border: 1px solid var(--border); border-radius: 0.4rem; background: var(--bg); opacity: 0.45; position: relative; }
+  .chaine li { display: grid; grid-template-columns: minmax(7rem, 12rem) 1fr; gap: 0.5rem; align-items: center; padding: 0.4rem 0.6rem; border: 1px dashed var(--border); border-radius: 0.4rem; background: var(--bg); color: var(--muted); position: relative; }
   .chaine li + li { margin-left: 0.8rem; }
-  .chaine li.passe { opacity: 1; }
+  /* Maillon pas encore parcouru : texte --muted et pointillés (pas d'opacité, WCAG 1.4.3). */
+  .chaine li.passe { color: var(--fg); border-style: solid; }
   .chaine li.ici { border-color: var(--accent); box-shadow: inset 0.35rem 0 0 var(--accent); }
   .qui { font-weight: 700; font-size: 0.9rem; }
   .bloc { font-family: var(--police-mono); font-size: 0.82rem; overflow-wrap: anywhere; }
