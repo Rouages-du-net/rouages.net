@@ -75,12 +75,17 @@ const NB = 12;
           b.type = 'button';
           b.className = 'bit-g';
           b.textContent = c;
+          // Nom accessible : le chiffre affiché d'abord (WCAG 2.5.3), puis la précision masquée.
+          const precision = document.createElement('span');
+          precision.className = 'visuellement-cache';
+          precision.textContent = `, bit de poids ${2 ** r}`;
+          b.append(precision);
+          b.dataset.rang = String(r);
           b.setAttribute('aria-pressed', String(c === '1'));
-          b.setAttribute('aria-label', `Bit de poids ${2 ** r}`);
           b.addEventListener('click', () => {
             n ^= 1 << r;
             rendre(`Bit de poids ${2 ** r} ${c === '1' ? 'éteint' : 'allumé'}.`);
-            zone.querySelector<HTMLButtonElement>(`[aria-label="Bit de poids ${2 ** r}"]`)?.focus();
+            zone.querySelector<HTMLButtonElement>(`.bit-g[data-rang="${r}"]`)?.focus();
           });
           bits.append(b);
         }

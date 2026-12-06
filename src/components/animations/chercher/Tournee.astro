@@ -25,7 +25,7 @@ const fmt = (x: number) =>
 
   <div class="anim-scene" hidden>
     <div class="anim-cadre">
-      <svg viewBox="0 0 320 220" role="img" aria-labelledby="tournee-titre">
+      <svg viewBox="0 0 320 220" role="group" aria-labelledby="tournee-titre">
         <title id="tournee-titre">Huit hameaux et la tournée en cours.</title>
         <rect x="0" y="0" width="320" height="220" class="fond" />
         <polyline data-trace class="trace" points="" />
@@ -68,7 +68,7 @@ const fmt = (x: number) =>
       g.setAttribute('class', 'ville');
       g.setAttribute('tabindex', '0');
       g.setAttribute('role', 'button');
-      g.setAttribute('aria-label', `Aller à la ville ${v.nom}`);
+      g.setAttribute('aria-label', `${v.nom} : aller à ce hameau`);
       const c = document.createElementNS(NS, 'circle');
       c.setAttribute('cx', String(v.x));
       c.setAttribute('cy', String(v.y));

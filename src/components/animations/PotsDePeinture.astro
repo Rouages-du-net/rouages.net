@@ -343,7 +343,9 @@ const etapes = [
     transition: opacity 0.3s ease-out, transform 0.3s ease-out, visibility 0.3s;
   }
   .pot.visible, .choix.visible { opacity: 1; visibility: visible; transform: none; }
-  .choix { opacity: 0.35; }
+  /* Avant l'étape 2, seules les pastilles (désactivées) sont estompées :
+     la légende reste lisible (WCAG 1.4.3). */
+  .choix:not(.visible) .pastilles { opacity: 0.35; }
   .pot span {
     display: block;
     width: 3.25rem;

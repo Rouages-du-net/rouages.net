@@ -42,11 +42,12 @@ const dents = (b: number) => (b === 2 ? 6 : b);
                     <g class="engrenage"><path d={traceRouage(dents(r.b), 10, 7.8, 2.2)} fill-rule="evenodd" /></g>
                   </svg>
                   <span class="chiffre-roue">0</span>
+                  {r.b === 2 && <span class="visuellement-cache">, bit de poids </span>}
                   <span class="poids-roue">{r.b ** rang}</span>
                 </>
               );
               return r.b === 2 ? (
-                <button type="button" class="roue" data-rang={rang} aria-label={`Bit de poids ${2 ** rang}`} aria-pressed="false">{contenu}</button>
+                <button type="button" class="roue" data-rang={rang} aria-pressed="false">{contenu}</button>
               ) : (
                 <span class="roue" data-rang={rang}>{contenu}</span>
               );

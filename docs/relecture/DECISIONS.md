@@ -1,7 +1,8 @@
 # Décisions à prendre sur les grilles de relecture
 
 État au 1ᵉʳ décembre 2026 : 116 lignes « → À trancher » des grilles, regroupées
-ici en 105 décisions (D1 à D105 ; les doublons sont fusionnés).
+ici en 105 décisions (D1 à D105 ; les doublons sont fusionnés). Le 5 décembre 2026,
+14 points des fiches « Vrai ou faux ? » et institutions s'y ajoutent (D106 à D119).
 
 **Comment répondre.** Chaque point porte un numéro D et une recommandation.
 Réponds en bloc, par exemple : « tout OK sauf D12 (non), D40 (autre : …) ».
@@ -153,3 +154,22 @@ En attendant, la page reste telle quelle (réponse attendue : « OK pour attendr
 - **D103** · [ia-texte F23](ia-texte.md), [materialite V2](materialite.md) : rapports de l'AIE non lus (*Key Questions on Energy and AI*, avril 2026, déjà listé ; *World Energy Outlook 2026*). Vérifier les TWh de 2025 et 2030 avant de mettre les chiffres à jour.
 - **D104** · [sagesse-des-foules S2](sagesse-des-foules.md) : Bikhchandani, Hirshleifer et Welch, *Journal of Political Economy* (1992, JSTOR). Confirmer la règle de départage de l'animation `Cascade`.
 - **D105** · [technique-neutre V3](technique-neutre.md) : M. McLuhan, *Understanding Media* (1964) ; R. Williams, *Television: Technology and Cultural Form* (1974). Vérifier les citations sur les originaux.
+
+## 9. Fiches « Vrai ou faux ? » et institutions (ajoutées le 5 décembre 2026)
+
+Points issus de la relecture des fiches ; recommandation par défaut : garder la formulation prudente actuelle, ou vérifier dans un navigateur quand c'est indiqué.
+
+- **D106** · [hedy-lamarr-wifi-F4](vrai-ou-faux.md) : une seule source lue (presse spécialisée) ; Scholtz, Price et Rothman (*American Scientist*, HTTP 503) toujours non lus. **Recommandation** : garder la formulation actuelle (déjà prudente) ; à revoir si une source primaire est lue.
+- **D107** · [correlation-cause-F3](vrai-ou-faux.md) : « méthodes d'inférence causale » reste sans source. **Recommandation** : garder la formulation actuelle (déjà prudente) ; à revoir si une source primaire est lue.
+- **D108** · [tor-illegal-V2](vrai-ou-faux.md) : le texte de l'art. 132-79 n'a pas été lu sur Légifrance (identifiant non trouvé) ; seule la description de l'avocat général l'est. **Recommandation** : garder la formulation actuelle (déjà prudente) ; à revoir si une source primaire est lue.
+- **D109** · [hedy-lamarr-wifi-V1](vrai-ou-faux.md) : seconde source indépendante à trouver (Scholtz 1982 ou Rothman 2019). **Recommandation** : garder la formulation actuelle (déjà prudente) ; à revoir si une source primaire est lue.
+- **D110** · [rien-a-cacher-V2](vrai-ou-faux.md) : nuance non sourcée ici, non écrite ; la fiche dit bien « recensement américain de 1990 » et « probablement ». **Recommandation** : garder la formulation actuelle (déjà prudente) ; à revoir si une source primaire est lue.
+- **D111** · [gutenberg-imprimerie-V1](vrai-ou-faux.md) : dates de Bi Sheng (1041-1048 selon des résumés) non vérifiées dans une source ouverte : non écrites. **Recommandation** : garder la formulation actuelle (déjà prudente) ; à revoir si une source primaire est lue.
+- **D112** · [score-social-chine-V1](vrai-ou-faux.md) : texte officiel chinois non lu (China Law Translate en 403) ; une seule source, de presse spécialisée. **Recommandation** : garder la formulation actuelle (déjà prudente) ; à revoir si une source primaire est lue.
+- **D113** · [navigation-privee-anonyme-V1](vrai-ou-faux.md) : toujours non vérifiée le 5/12/2026 (audience prévue en juillet-août 2024 d'après les résultats de recherche ; CourtListener non ouvert). La fiche dit seulement que Google « a accepté », ce qui reste exact. **Recommandation** : garder la formulation actuelle (déjà prudente) ; à revoir si une source primaire est lue.
+- **D114** · [navigation-privee-anonyme-V2](vrai-ou-faux.md) : non rouverte (anti-robot) ; non ajoutée. **Recommandation** : garder la formulation actuelle (déjà prudente) ; à revoir si une source primaire est lue.
+- **D115** · [streaming-voiture-V2](vrai-ou-faux.md) : non marquée (aucun chiffre récent à dater) ; à décider. **Recommandation** : garder la formulation actuelle (déjà prudente) ; à revoir si une source primaire est lue.
+- **D116** · [arcep-V1](institutions.md) : l'encart dit « doivent d'abord l'auditionner » ; à mettre à jour après le vote des commissions et le décret (et avant le 3 janvier 2027). **Recommandation** : rien à décider : je mets l'encart à jour après le vote des commissions et le décret de nomination.
+- **D117** · [arcep-V2](institutions.md) : reformulé le 05/12/2026 sans attribuer d'avis (« pose la question des conflits d'intérêts ; l'argument inverse, c'est la connaissance du secteur ») ; garder, sourcer (règlement intérieur de l'Arcep sur les déports) ou retirer. **Recommandation** : garder la formulation actuelle (déjà prudente) ; à revoir si une source primaire est lue.
+- **D118** · [fgi-S1](institutions.md) : intgovforum.org toujours inaccessible (403) le 05/12/2026 ; formulation laissée telle quelle. **Recommandation** : garder la formulation actuelle (déjà prudente) ; à revoir si une source primaire est lue.
+- **D119** · [uit-S1](institutions.md) : non revérifié le 05/12/2026 ; laissé tel quel. **Recommandation** : garder la formulation actuelle (déjà prudente) ; à revoir si une source primaire est lue.

@@ -11,6 +11,7 @@ export interface SourceFiche {
   auteur: string;
   titre: string;
   url: string;
+  archive?: string; // lien d'archive, utilisé si le lien d'origine est mort
   type: TypeSource;
   annee?: number;
   langue?: string;
@@ -47,7 +48,7 @@ export const FAMILLES: Record<Famille, { nom: string; aide: string }> = {
   france: { nom: 'France', aide: 'Autorités et organismes français.' },
 };
 
-export const VERIFIE = '2026-11-24';
+export const VERIFIE = '2026-12-05';
 
 const BYLAWS: SourceFiche = { auteur: 'ICANN', titre: 'Statuts de l’ICANN (Bylaws)', url: 'https://www.icann.org/resources/pages/governance/bylaws-en', archive: 'https://web.archive.org/web/20250207164311/https://www.icann.org/resources/pages/governance/bylaws-en/', type: 'primaire', annee: 2026, langue: 'en' };
 const BUDGET_ICANN: SourceFiche = { auteur: 'ICANN', titre: 'Budget adopté, exercice 2027', url: 'https://www.icann.org/en/system/files/files/adopted-icann-budget-fy2027-published-2026-en.pdf', archive: 'https://web.archive.org/web/20261111102111/https://www.icann.org/en/system/files/files/adopted-icann-budget-fy2027-published-2026-en.pdf', type: 'primaire', annee: 2026, langue: 'en' };
@@ -72,17 +73,17 @@ export const FICHES: Fiche[] = [
       'Un comité de nomination de volontaires tirés au sort choisit les membres de l’IESG et de l’IAB. L’IAB confirme ceux de l’IESG ; le conseil de l’Internet Society confirme ceux de l’IAB.',
     ],
     finance: [
-      'Budget 2026 de l’IETF LLC : environ 14 millions de dollars de recettes, dont 4,6 millions issus des réunions.',
-      'Premier financeur : l’Internet Society, engagée pour 47,1 millions de dollars de 2024 à 2029. S’y ajoutent une subvention de l’ICANN et des dons (1 million de dollars d’ARIN en 2025).',
+      'Budget 2026 de l’IETF LLC : environ 14 millions de dollars de recettes, dont 4,6 millions issus des réunions. Le projet de budget 2027 (10 novembre 2026) prévoit 14,4 millions de recettes et un léger déficit.',
+      'Premier financeur : l’Internet Society, engagée pour 47,1 millions de dollars de 2024 à 2029. S’y ajoutent des dons (1 million de dollars d’ARIN en 2025) et, jusqu’en 2026, une subvention de l’ICANN.',
     ],
     fait: [
-      'Publie les RFC : environ 8 900 à ce jour, dont TLS 1.3, QUIC, HTTP.',
+      'Publie les RFC : près de 9 900 au 28 novembre 2026, dont celles de TLS 1.3, QUIC et HTTP.',
       'Trois réunions par an, ouvertes à qui paie l’inscription, et des listes de diffusion ouvertes à tous.',
       'Dit à l’IANA comment tenir les registres de protocoles (numéros de ports, codes…).',
     ],
     pouvoirs: 'Aucun pouvoir contraignant : ses normes sont volontaires (« l’IETF ne contrôle en rien internet, ni même ne le surveille »). Leur force vient de ce que tout le monde les applique.',
     controverses: [
-      'Participation dominée par l’Amérique du Nord, l’Europe, la Chine et quelques grandes entreprises, en anglais seulement. Réponse de l’IETF : chacun·e participe à titre personnel, et le consensus ne se compte pas en voix.',
+      'Qui tient la plume ? Surtout l’Europe et l’Amérique du Nord (plus des trois quarts des réponses à l’enquête 2025 de l’IETF) et quelques grandes entreprises, et tout se passe en anglais. Réponse de l’IETF : chacun·e participe à titre personnel, et le consensus ne se compte pas en voix.',
     ],
     personnes: 'Alissa Cooper, présidente de l’IETF de 2017 à 2021 ; Lixia Zhang, membre de l’IAB.',
     module: GOUV,
@@ -91,6 +92,8 @@ export const FICHES: Fiche[] = [
       { auteur: 'IETF', titre: 'RFC 4677 : The Tao of IETF', url: 'https://www.rfc-editor.org/rfc/rfc4677', archive: 'https://web.archive.org/web/20251119082932/https://www.rfc-editor.org/rfc/rfc4677', type: 'primaire', annee: 2006, langue: 'en' },
       RFC8711, RFC8713, RFC2860,
       { auteur: 'IETF LLC', titre: 'Budget 2026 de l’IETF Administration LLC', url: 'https://www.ietf.org/blog/ietf-administration-llc-2026-budget/', archive: 'https://web.archive.org/web/20260612113253/https://www.ietf.org/blog/ietf-administration-llc-2026-budget/', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'IETF LLC', titre: 'Projet de budget 2027 de l’IETF Administration LLC (10 novembre 2026)', url: 'https://www.ietf.org/blog/ietf-administration-llc-2027-draft-budget/', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'RFC Editor', titre: 'Index des RFC', url: 'https://www.rfc-editor.org/rfc-index.txt', type: 'primaire', annee: 2026, langue: 'en' },
       { auteur: 'IETF', titre: 'ISOC extends financial support to 2029', url: 'https://www.ietf.org/blog/isoc-extends-financial-support-to-2029/', archive: 'https://web.archive.org/web/20260615083438/https://www.ietf.org/blog/isoc-extends-financial-support-to-2029/', type: 'primaire', annee: 2024, langue: 'en' },
     ],
   },
@@ -100,7 +103,7 @@ export const FICHES: Fiche[] = [
     nature: 'Association à but non lucratif, constituée à Washington (États-Unis).',
     creation: '1992 (premier conseil d’administration à Kobe, au Japon).',
     decide: [
-      'Un conseil d’administration de 14 membres, élus ou nommés par les sections locales, les organisations membres et l’IETF ; il peut en coopter.',
+      'Un conseil d’administration de 14 membres, dont la PDG sans droit de vote. Les autres sont élus ou nommés par les sections locales, les organisations membres et l’IETF ; le conseil peut en coopter.',
       'En 2025, ses administrateur·rices venaient notamment du Nigeria, du Bénin, des îles Cook, de Hong Kong, du Sri Lanka, des États-Unis et du Portugal.',
       '156 880 membres individuels, 124 sections locales et 79 organisations membres (2025).',
     ],
@@ -114,7 +117,7 @@ export const FICHES: Fiche[] = [
     ],
     pouvoirs: 'Aucun pouvoir sur les normes, mais un pouvoir financier (premier financeur de l’IETF) et de confirmation : son conseil confirme les membres de l’IAB et nomme un administrateur de l’IETF LLC.',
     controverses: [
-      'En novembre 2019, l’ISOC annonce la vente de PIR, donc du .org, au fonds d’investissement Ethos Capital. Le 30 avril 2020, l’ICANN refuse son accord : elle invoque la perte de la nature « d’intérêt public » de PIR et une dette de 360 millions de dollars. La vente est abandonnée.',
+      'En novembre 2019, l’ISOC annonce la vente de PIR, donc du .org, au fonds d’investissement Ethos Capital. Le 30 avril 2020, l’ICANN refuse son accord : elle invoque la perte de la nature « d’intérêt public » de PIR et une dette de 360 millions de dollars. La vente est abandonnée. Pour le PDG de l’ISOC de l’époque, Andrew Sullivan, la vente était bonne pour l’ISOC, pour PIR et pour les titulaires de noms en .org, et l’ICANN est sortie de son rôle en se faisant régulatrice.',
     ],
     personnes: 'Sally Wentworth, présidente-directrice générale.',
     module: GOUV,
@@ -123,6 +126,7 @@ export const FICHES: Fiche[] = [
       { auteur: 'Internet Society', titre: 'Board of Trustees', url: 'https://www.internetsociety.org/board-of-trustees/', archive: 'https://web.archive.org/web/20261125191148/https://www.internetsociety.org/board-of-trustees/', type: 'primaire', annee: 2026, langue: 'en' },
       { auteur: 'Internet Society', titre: 'History', url: 'https://www.internetsociety.org/history/', archive: 'https://web.archive.org/web/20261129093357/https://www.internetsociety.org/history/', type: 'primaire', annee: 2026, langue: 'en' },
       { auteur: 'ICANN', titre: 'ICANN Board withholds consent for a change of control of PIR', url: 'https://www.icann.org/en/blogs/details/icann-board-withholds-consent-for-a-change-of-control-of-the-public-interest-registry-pir-30-4-2020-en', archive: 'https://web.archive.org/web/20250829071509/https://www.icann.org/en/blogs/details/icann-board-withholds-consent-for-a-change-of-control-of-the-public-interest-registry-pir-30-4-2020-en', type: 'primaire', annee: 2020, langue: 'en' },
+      { auteur: 'Andrew Sullivan (Internet Society)', titre: 'Our work to make the internet for everyone marches on (1er mai 2020)', url: 'https://www.internetsociety.org/blog/2020/05/our-work-to-make-the-internet-for-everyone-marches-on/', type: 'primaire', annee: 2020, langue: 'en' },
       RFC8711, RFC8713,
     ],
   },
@@ -142,13 +146,14 @@ export const FICHES: Fiche[] = [
       'Distribue les grands blocs d’adresses IP aux registres régionaux.',
       'Tient les registres de protocoles (ports, codes…) selon les RFC, et organise les cérémonies des clés DNSSEC de la racine.',
     ],
-    pouvoirs: 'Un rôle d’exécution : elle applique des règles écrites par d’autres. Mais tout passe par elle.',
+    pouvoirs: 'Un rôle d’exécution : elle applique des règles écrites par d’autres. Mais tout passe par elle, de la plus petite extension au moindre numéro de port.',
     controverses: ['Malgré la transition de 2016, l’IANA reste une société de droit californien, donc soumise au droit américain : un reproche fait par plusieurs États.'],
-    personnes: 'Joyce K. Reynolds, qui a tenu les registres avec Jon Postel ; Elise Gerich, vice-présidente de l’IANA à l’ICANN à partir de 2010.',
+    personnes: 'Joyce K. Reynolds, qui a tenu les registres avec Jon Postel ; Elise Gerich, vice-présidente de l’IANA à l’ICANN à partir de 2010 ; Kim Davies, président de PTI, reconduit le 22 octobre 2026.',
     module: GOUV,
     sources: [
       { auteur: 'IANA', titre: 'About us', url: 'https://www.iana.org/about', archive: 'https://web.archive.org/web/20261130002007/https://www.iana.org/about', type: 'primaire', annee: 2026, langue: 'en' },
       BYLAWS, BUDGET_ICANN, RFC2860,
+      { auteur: 'ICANN', titre: 'Résolutions du conseil, 22 octobre 2026 (conseil de PTI)', url: 'https://www.icann.org/en/board-activities-and-meetings/materials/approved-resolutions-organizational-meeting-of-the-icann-board-22-10-2026-en', type: 'primaire', annee: 2026, langue: 'en' },
       { auteur: 'ICANN', titre: 'Stewardship of IANA functions transitions to global internet community (1er octobre 2016)', url: 'https://www.icann.org/en/announcements/details/stewardship-of-iana-functions-transitions-to-global-internet-community-as-contract-with-us-government-ends-1-10-2016-en', archive: 'https://web.archive.org/web/20261013094244/https://www.icann.org/en/announcements/details/stewardship-of-iana-functions-transitions-to-global-internet-community-as-contract-with-us-government-ends-1-10-2016-en', type: 'primaire', annee: 2016, langue: 'en' },
     ],
   },
@@ -178,7 +183,7 @@ export const FICHES: Fiche[] = [
       'La juridiction américaine, et le long contrôle du gouvernement des États-Unis, jusqu’en 2016.',
       'Les extensions .amazon et .africa : entreprises, États et communautés s’y sont opposés.',
     ],
-    etat: 'Le 22 octobre 2026, Tripti Sinha est réélue présidente du conseil ; Kurtis Lindqvist est le PDG.',
+    etat: 'État au 5 décembre 2026 : le 22 octobre 2026, le conseil a réélu Tripti Sinha à sa présidence et reconduit Kurtis Lindqvist comme PDG.',
     personnes: 'Esther Dyson, première présidente du conseil (1998) ; Tripti Sinha ; Nii Quaynor (Ghana), qui a aussi présidé le premier conseil d’AFRINIC.',
     module: GOUV,
     sources: [
@@ -210,7 +215,7 @@ export const FICHES: Fiche[] = [
     controverses: [
       'AFRINIC est sous administration judiciaire à Maurice depuis 2023, après un conflit avec Cloud Innovation, une société qui louait hors d’Afrique des adresses africaines. AFRINIC dénonce une guerre judiciaire destinée à le paralyser, soutenue en cela par l’ICANN et les autres registres ; Cloud Innovation affirme avoir obtenu ses adresses légitimement et réclame des procédures régulières ; des voix africaines s’inquiètent aussi de l’influence de quelques États sur le nouveau conseil.',
     ],
-    etat: 'État au 24 novembre 2026 : AFRINIC a un conseil élu en septembre 2025 (élection contestée en justice), un PDG désigné, Mike Silber, en poste au 1ᵉʳ janvier 2027, et une demande de liquidation toujours pendante ; l’ICANN est autorisée à intervenir dans la procédure.',
+    etat: 'État au 5 décembre 2026 : AFRINIC a un conseil élu en septembre 2025 (élection contestée en justice) et un PDG désigné, Mike Silber, qui doit prendre ses fonctions le 1ᵉʳ janvier 2027. La demande de liquidation est toujours pendante ; l’ICANN est autorisée à intervenir dans la procédure.',
     personnes: 'Anne Lord et Mirjam Kühne (RIPE NCC) ; Ida Holz (LACNIC) ; Nii Quaynor et Fiona Asonga (AFRINIC).',
     module: GOUV,
     sources: [
@@ -237,7 +242,7 @@ export const FICHES: Fiche[] = [
     fait: ['CSS, les règles d’accessibilité WCAG, et la validation des normes HTML et DOM écrites par le WHATWG.'],
     pouvoirs: 'Non contraignants (« le W3C n’a aucun pouvoir d’interdire quoi que ce soit »), mais des lois rendent les WCAG obligatoires, comme la norme européenne EN 301 549.',
     controverses: ['En 2017, le W3C normalise EME, qui permet aux navigateurs de lire des vidéos protégées (DRM). L’EFF quitte le consortium en protestation ; le W3C répond qu’il valait mieux encadrer ces protections que les laisser hors du web ouvert.'],
-    etat: 'En 2026 : Léonie Watson préside le conseil ; après le départ de Seth Dobbs le 28 mai 2026, Dominique Hazaël-Massieux est PDG par intérim.',
+    etat: 'État au 5 décembre 2026 : Léonie Watson préside le conseil ; depuis le départ de Seth Dobbs, le 28 mai 2026, Dominique Hazaël-Massieux est PDG par intérim, et aucun·e successeur·e n’a été annoncé·e.',
     module: GOUV,
     sources: [
       { auteur: 'W3C', titre: 'About W3C', url: 'https://www.w3.org/consortium/', archive: 'https://web.archive.org/web/20230531205914/https://www.w3.org/Consortium/', type: 'primaire', annee: 2026, langue: 'en' },
@@ -284,13 +289,15 @@ export const FICHES: Fiche[] = [
     ],
     pouvoirs: 'Certains de ses textes sont des traités, contraignants pour les États qui les ratifient ; ses recommandations techniques sont volontaires.',
     controverses: ['Plusieurs États voudraient lui confier la gouvernance d’internet (conférence de Dubaï en 2012, proposition « New IP » en 2019-2020) ; la communauté technique et d’autres États défendent le modèle multipartite.'],
-    etat: 'Le 12 novembre 2026, à Doha, Doreen Bogdan-Martin (États-Unis) est réélue secrétaire générale avec 164 voix sur 173 : selon l’UIT, la première femme à avoir occupé ses deux postes élus. La conférence se termine le 27 novembre 2026.',
+    etat: 'État au 5 décembre 2026 : le 12 novembre, à Doha, Doreen Bogdan-Martin (États-Unis) est réélue secrétaire générale avec 164 voix sur 173 ; selon l’UIT, c’est la première femme à avoir occupé ses deux postes élus. Le 13 novembre sont élus Adel Darwish (Bahreïn), vice-secrétaire général, et trois directeur·rices : Eric Fournier (France) aux radiocommunications, Seizo Onoe (Japon, réélu) à la normalisation, Nele Leosk (Estonie) au développement. La conférence s’achève le 27 novembre ; 158 États en signent les actes finaux. Les élu·es prennent leurs fonctions le 15 janvier 2027.',
     module: GOUV,
     sources: [
       { auteur: 'UIT', titre: 'How is ITU funded?', url: 'https://www.itu.int/en/mediacentre/backgrounders/Pages/how-is-itu-funded.aspx', archive: 'https://web.archive.org/web/20261105080613/https://www.itu.int/en/mediacentre/backgrounders/Pages/how-is-itu-funded.aspx', type: 'primaire', annee: 2026, langue: 'en' },
       { auteur: 'UIT', titre: 'ITU born in 1865', url: 'https://www.itu.int/en/history/Pages/ITUBorn1865.aspx', archive: 'https://web.archive.org/web/20261119132102/https://www.itu.int/en/history/Pages/ITUBorn1865.aspx', type: 'primaire', langue: 'en' },
       { auteur: 'UIT', titre: 'Élection de la secrétaire générale (12 novembre 2026)', url: 'https://www.itu.int/en/mediacentre/Pages/PR-2026-11-12-SG-Election.aspx', archive: 'https://web.archive.org/web/20261122184255/https://www.itu.int/en/mediacentre/Pages/PR-2026-11-12-SG-Election.aspx', type: 'primaire', annee: 2026, langue: 'en' },
       { auteur: 'UIT', titre: 'Élection des directeur·rices (13 novembre 2026)', url: 'https://www.itu.int/en/mediacentre/Pages/PR-2026-11-13-Directors-Election.aspx', archive: 'https://web.archive.org/web/20261119194606/https://www.itu.int/en/mediacentre/Pages/PR-2026-11-13-Directors-Election.aspx', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'UIT', titre: 'Élection du vice-secrétaire général (13 novembre 2026)', url: 'https://www.itu.int/en/mediacentre/Pages/PR-2026-11-13-DSG-Election.aspx', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'UIT', titre: 'PP-26 in Doha strengthens global digital cooperation and sets priorities (communiqué de clôture, 27 novembre 2026)', url: 'https://www.itu.int/en/mediacentre/Pages/PR-2026-11-27-PP26-closing.aspx', type: 'primaire', annee: 2026, langue: 'en' },
       { auteur: 'UIT', titre: 'Conférence de plénipotentiaires 2026', url: 'https://pp.itu.int/2026/en/', archive: 'https://web.archive.org/web/20261129204258/https://pp.itu.int/2026/en/', type: 'primaire', annee: 2026, langue: 'en' },
     ],
   },
@@ -304,12 +311,14 @@ export const FICHES: Fiche[] = [
     fait: ['Un forum mondial chaque année, et plus de 170 forums nationaux, régionaux et de jeunes.'],
     pouvoirs: 'Aucun pouvoir contraignant.',
     controverses: ['Pour les uns, sa force est d’être ouvert à tous ; pour d’autres, un forum sans décision laisse le pouvoir aux États et aux entreprises qui décident ailleurs.'],
-    etat: 'État au 24 novembre 2026 : le forum 2026 se tient à Nairobi du 14 au 18 décembre.',
+    etat: 'État au 5 décembre 2026 : le forum 2026, le premier depuis qu’il est permanent, se tient à Nairobi du 14 au 18 décembre.',
     module: GOUV,
     sources: [
       { auteur: 'Assemblée générale des Nations unies', titre: 'Résolution A/RES/80/173 (SMSI+20)', url: 'https://digitallibrary.un.org/record/4097834/files/A_RES_80_173-EN.pdf', type: 'primaire', annee: 2025, langue: 'en' },
       { auteur: 'SMSI', titre: 'Agenda de Tunis pour la société de l’information', url: 'https://www.itu.int/net/wsis/docs2/tunis/off/6rev1.html', archive: 'https://web.archive.org/web/20261120020104/https://www.itu.int/net/wsis/docs2/tunis/off/6rev1.html', type: 'primaire', annee: 2005, langue: 'en' },
       ISOC_2025,
+      { auteur: 'Nations unies', titre: 'FGI 2026, Nairobi (Indico)', url: 'https://indico.un.org/event/1024890/', archive: 'https://web.archive.org/web/20261130063518/https://indico.un.org/event/1024890/', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'EDRi', titre: 'IGF 2026 – Internet Governance Forum (agenda)', url: 'https://edri.org/take-action/events/igf-2026-internet-governance-forum/', type: 'site', annee: 2026, langue: 'en' },
     ],
   },
   {
@@ -319,16 +328,17 @@ export const FICHES: Fiche[] = [
     creation: '2018, avec l’entrée en application du RGPD.',
     decide: [
       'Les chef·fes des autorités de protection des données de chaque État (dont la CNIL) et le Contrôleur européen de la protection des données.',
-      'La Commission européenne y participe sans droit de vote. Président·e et vice-président·es élu·es pour cinq ans.',
+      'La Commission européenne y participe sans droit de vote. Une présidente, Anu Talus, et deux vice-président·es, élu·es pour cinq ans.',
     ],
     finance: ['Son secrétariat est fourni par le Contrôleur européen de la protection des données, sous l’autorité exclusive de la présidence du comité.'],
     fait: ['Lignes directrices sur le RGPD ; avis communs (par exemple contre une partie de l’« omnibus numérique » en 2026) ; décisions en cas de désaccord entre autorités.'],
-    pouvoirs: 'Décisions contraignantes pour les autorités nationales en cas de litige entre elles : c’est ainsi que l’amende de 1,2 milliard d’euros contre Meta a été imposée à l’autorité irlandaise.',
+    pouvoirs: 'Quand les autorités nationales ne sont pas d’accord, il tranche, et sa décision s’impose à elles. C’est lui qui a obligé l’autorité irlandaise à infliger à Meta une amende de 1,2 milliard d’euros.',
     module: ETATS,
     sources: [
       RGPD,
+      { auteur: 'Comité européen de la protection des données', titre: 'The European Data Protection Board', url: 'https://www.edpb.europa.eu/about-edpb/the-european-data-protection-board_en', type: 'primaire', annee: 2026, langue: 'en' },
       { auteur: 'DPC (Irlande)', titre: 'Conclusion de l’enquête sur Meta Ireland', url: 'https://www.dataprotection.ie/en/news-media/press-releases/Data-Protection-Commission-announces-conclusion-of-inquiry-into-Meta-Ireland', archive: 'https://web.archive.org/web/20261129014551/https://dataprotection.ie/en/news-media/press-releases/Data-Protection-Commission-announces-conclusion-of-inquiry-into-Meta-Ireland', type: 'primaire', annee: 2023, langue: 'en' },
-      { auteur: 'CEPD et CEPD', titre: 'Avis conjoint sur l’omnibus numérique', url: 'https://www.edpb.europa.eu/system/files/2026-02/edpb_edps_jointopinion_202602_digitalomnibus_en.pdf', archive: 'https://web.archive.org/web/20260516145835/https://www.edpb.europa.eu/system/files/2026-02/edpb_edps_jointopinion_202602_digitalomnibus_en.pdf', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'Comité européen et Contrôleur européen de la protection des données', titre: 'Avis conjoint sur l’omnibus numérique', url: 'https://www.edpb.europa.eu/system/files/2026-02/edpb_edps_jointopinion_202602_digitalomnibus_en.pdf', archive: 'https://web.archive.org/web/20260516145835/https://www.edpb.europa.eu/system/files/2026-02/edpb_edps_jointopinion_202602_digitalomnibus_en.pdf', type: 'primaire', annee: 2026, langue: 'en' },
     ],
   },
   {
@@ -338,7 +348,7 @@ export const FICHES: Fiche[] = [
     creation: 'Loi du 6 janvier 1978, après l’affaire SAFARI, un projet de fichage croisé des Français·es.',
     decide: [
       'Un collège de 18 membres : 6 issus des hautes juridictions, 5 personnalités qualifiées, 4 parlementaires, 2 membres du Conseil économique, social et environnemental, 1 de la Commission d’accès aux documents administratifs.',
-      'Une formation restreinte de 5 membres prononce les sanctions.',
+      'Les sanctions sont prononcées par la formation restreinte : un président et cinq autres membres du collège, sans la présidente de la CNIL.',
       'Présidente : Marie-Laure Denis, conseillère d’État, depuis février 2019.',
     ],
     finance: ['Budget de 30,2 millions d’euros et 303 agents en 2025, payés par l’État. Les amendes vont au budget de l’État, pas à la CNIL.'],
@@ -348,6 +358,7 @@ export const FICHES: Fiche[] = [
     module: ETATS,
     sources: [
       { auteur: 'CNIL', titre: 'Rapport annuel 2025', url: 'https://cnil.fr/sites/default/files/2026-05/rapport_annuel_2025.pdf', archive: 'https://web.archive.org/web/20260921005322/https://cnil.fr/sites/default/files/2026-05/rapport_annuel_2025.pdf', type: 'primaire', annee: 2026, langue: 'fr' },
+      { auteur: 'CNIL', titre: 'Statut et organisation de la CNIL', url: 'https://www.cnil.fr/fr/fonctionnement/statut-et-organisation-de-la-cnil', type: 'primaire', annee: 2026, langue: 'fr' },
       { auteur: 'CNIL', titre: 'Bilan des sanctions 2025', url: 'https://cnil.fr/fr/bilan-sanctions-2025', archive: 'https://web.archive.org/web/20261019145510/https://www.cnil.fr/fr/bilan-sanctions-2025', type: 'primaire', annee: 2026, langue: 'fr' },
       { auteur: 'CNIL', titre: 'La loi Informatique et Libertés', url: 'https://www.cnil.fr/fr/la-loi-informatique-et-libertes', archive: 'https://web.archive.org/web/20250219051512/https://www.cnil.fr/fr/la-loi-informatique-et-libertes', type: 'primaire', annee: 2026, langue: 'fr' },
       RGPD,
@@ -356,20 +367,27 @@ export const FICHES: Fiche[] = [
   {
     slug: 'arcom', sigle: 'Arcom', nom: 'Autorité de régulation de la communication audiovisuelle et numérique', famille: 'france',
     resume: 'Régule l’audiovisuel et une partie du numérique : piratage, vérification d’âge, blocages administratifs.',
-    nature: 'Autorité indépendante née de la fusion du CSA et de l’Hadopi.',
+    nature: 'Autorité publique indépendante, dotée de la personnalité juridique, née de la fusion du CSA et de l’Hadopi.',
     creation: 'Loi du 25 octobre 2021 ; en place le 1ᵉʳ janvier 2022.',
-    decide: ['Un collège de neuf membres nommés par cinq autorités différentes, pour six ans non renouvelables.'],
+    decide: [
+      'Un collège de neuf membres, pour six ans non renouvelables, nommés par cinq autorités : le président de la République (la présidence), les présidents de l’Assemblée nationale et du Sénat (trois chacun), le vice-président du Conseil d’État et le premier président de la Cour de cassation (un chacun).',
+      'Président : Martin Ajdari, depuis le 2 février 2025.',
+    ],
     finance: ['49,9 millions d’euros et 379 emplois au plus (loi de finances 2025), payés par l’État.'],
     fait: [
       'Fait bloquer les sites « miroirs » de sites déjà condamnés et le piratage des retransmissions sportives.',
       'Impose la vérification de l’âge aux sites pornographiques (loi SREN de 2024).',
       'Désigne la personnalité qualifiée qui contrôle les blocages administratifs demandés par la police (depuis 2022, à la place de la CNIL).',
+      'Coordonne en France l’application du règlement européen sur les services numériques (DSA), avec la CNIL et la DGCCRF, depuis la loi SREN de mai 2024.',
     ],
     pouvoirs: 'Contraignants : sanctions, demandes de blocage et de déréférencement.',
     controverses: ['La vérification d’âge : l’éditeur Aylo a coupé ses sites en France plutôt que de l’appliquer, et des associations s’inquiètent pour la vie privée ; ses défenseurs y voient la protection des mineur·es. Le blocage DNS, lui, se contourne facilement.'],
     module: ETATS,
     sources: [
       { auteur: 'Sénat', titre: 'Rapport d’information sur l’Arcom (23 octobre 2025)', url: 'https://www.senat.fr/rap/r25-068/r25-068-syn.pdf', archive: 'https://web.archive.org/web/20251027130928/https://www.senat.fr/rap/r25-068/r25-068-syn.pdf', type: 'primaire', annee: 2025, langue: 'fr' },
+      { auteur: 'Arcom', titre: 'FAQ : rôle et missions', url: 'https://www.arcom.fr/en/assistance/faq/role-missions', type: 'primaire', annee: 2026, langue: 'fr' },
+      { auteur: 'Élysée', titre: 'Proposition de nomination de Martin Ajdari en qualité de président de l’Arcom (28 novembre 2024)', url: 'https://www.elysee.fr/emmanuel-macron/2024/11/28/proposition-de-nomination-de-martin-ajdari-en-qualite-de-president-de-larcom', type: 'primaire', annee: 2024, langue: 'fr' },
+      { auteur: 'Arcom', titre: 'L’Arcom se réjouit de la promulgation de la loi SREN, qui la désigne coordinateur pour les services numériques (22 mai 2024)', url: 'https://arcom.fr/sites/default/files/2024-05/Communiqu%C3%A9%20de%20presse%20-%20L%E2%80%99Arcom%20se%20r%C3%A9jouit%20de%20la%20promulgation%20de%20la%20loi%20visant%20%C3%A0%20s%C3%A9curiser%20et%20%C3%A0%20r%C3%A9guler%20l%27espace%20num%C3%A9rique%2C%20qui%20la%20d%C3%A9signe%20coordinateur%20pour%20les%20services%20num%C3%A9riques%20en%20France.pdf', type: 'primaire', annee: 2024, langue: 'fr' },
       { auteur: 'Arcom', titre: 'L’Arcom prend acte de la décision du groupe Aylo', url: 'https://www.arcom.fr/presse/larcom-prend-acte-de-la-decision-du-groupe-aylo', archive: 'https://web.archive.org/web/20260824234221/https://www.arcom.fr/presse/larcom-prend-acte-de-la-decision-du-groupe-aylo', type: 'primaire', annee: 2025, langue: 'fr' },
       { auteur: 'Arcom', titre: 'Personnalité qualifiée : rapport d’activité 2024', url: 'https://www.arcom.fr/en/find-out-more/studies-and-data/studies-reviews-and-reports/qualified-persons-2024-activity-report', type: 'primaire', annee: 2025, langue: 'en' },
     ],
@@ -385,11 +403,14 @@ export const FICHES: Fiche[] = [
     finance: ['Budget de l’État ; près de 185 agents.'],
     fait: ['Régule la concurrence entre opérateurs, la couverture mobile et la fibre ; veille au respect de la neutralité du net.'],
     pouvoirs: 'Réglementation, autorisations, contrôles, règlement des litiges et sanctions.',
-    controverses: ['En 2026, le président du Sénat nomme au collège une ancienne dirigeante de SFR, opérateur que l’Arcep régule : le passage du privé au régulateur est un risque de conflit d’intérêts pour les uns, une garantie de connaissance du secteur pour les autres.'],
-    etat: 'État au 24 novembre 2026 : le mandat de la présidente, Laure de La Raudière, prend fin le 3 janvier 2027 ; un appel à candidatures a été publié le 17 juillet 2026.',
+    controverses: ['Au 1ᵉʳ mai 2026, le président du Sénat nomme au collège une ancienne secrétaire générale adjointe d’Altice France-SFR, un opérateur que l’Arcep régule. Passer d’une entreprise au régulateur qui la contrôle pose la question des conflits d’intérêts ; l’argument inverse, c’est la connaissance du secteur.'],
+    etat: 'État au 5 décembre 2026 : le mandat de la présidente, Laure de La Raudière, prend fin le 3 janvier 2027. Après un appel à candidatures (17 juillet 2026), le président de la République propose le 30 novembre 2026 de nommer à sa place Éric Bothorel, député des Côtes-d’Armor. Les commissions des affaires économiques de l’Assemblée nationale et du Sénat doivent d’abord l’auditionner : la nomination est impossible si les votes contre atteignent les trois cinquièmes.',
     module: ETATS,
     sources: [
       { auteur: 'Ministère de l’Économie (DGE)', titre: 'Appel à candidatures pour la présidence de l’Arcep', url: 'https://www.entreprises.gouv.fr/espace-presse/appel-candidature-la-presidence-de-lautorite-de-regulation-des-communications', archive: 'https://web.archive.org/web/20260727135200/https://www.entreprises.gouv.fr/espace-presse/appel-candidature-la-presidence-de-lautorite-de-regulation-des-communications', type: 'primaire', annee: 2026, langue: 'fr' },
+      { auteur: 'LCP', titre: 'Le député Eric Bothorel proposé à la tête de l’Arcep par Emmanuel Macron (1er décembre 2026)', url: 'https://lcp.fr/actualites/le-depute-eric-bothorel-propose-a-la-tete-de-l-arcep-par-emmanuel-macron-446149', type: 'presse', annee: 2026, langue: 'fr' },
+      { auteur: 'Journal du Net', titre: 'Emmanuel Macron propose Eric Bothorel à la présidence de l’Arcep (1er décembre 2026)', url: 'https://www.journaldunet.com/business/1559453-emmanuel-macron-propose-eric-bothorel-a-la-presidence-de-l-arcep/', type: 'presse', annee: 2026, langue: 'fr' },
+      { auteur: 'Arcep', titre: 'Nomination au collège de l’Arcep (communiqué du 3 avril 2026)', url: 'https://www.arcep.fr/actualites/actualites-et-communiques/detail/n/nomination-030426.html', type: 'primaire', annee: 2026, langue: 'fr' },
       { auteur: 'Arcep', titre: 'Biographies de la présidente et des membres du collège', url: 'https://www.arcep.fr/larcep/le-college-et-les-directions/biographies-de-la-presidente-et-des-membres-du-college.html', type: 'primaire', annee: 2026, langue: 'fr' },
       { auteur: 'Union européenne', titre: 'Règlement (UE) 2015/2120 (internet ouvert)', url: 'https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32015R2120', archive: 'https://web.archive.org/web/20250708030707/https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX%3A32015R2120', type: 'primaire', annee: 2015, langue: 'fr' },
     ],
@@ -403,10 +424,11 @@ export const FICHES: Fiche[] = [
     finance: ['Budget de l’État ; environ 660 agents (2026).'],
     fait: ['Répond aux cyberattaques ; impose des règles de sécurité aux opérateurs d’importance vitale ; publie des guides (administration sécurisée, SSH…) ; certifie des produits.'],
     pouvoirs: 'Prescriptifs pour les opérateurs régulés. Avec la directive européenne NIS 2, environ 20 000 entités seraient régulées en France, avec une commission des sanctions indépendante.',
-    etat: 'État au 24 novembre 2026 : la loi qui transpose NIS 2 n’est pas encore promulguée (examen à l’Assemblée nationale le 9 novembre 2026).',
+    etat: 'État au 5 décembre 2026 : la loi qui transpose NIS 2 (projet de loi « résilience ») n’est pas encore promulguée. Le Sénat l’a adoptée le 12 mars 2025, l’Assemblée nationale le 17 novembre 2026 ; une commission mixte paritaire a été convoquée le 24 novembre.',
     module: { titre: 'Linux : fichiers, droits, comptes et SSH', lien: '/modules/linux/#rebonds' },
     sources: [
       { auteur: 'Assemblée nationale', titre: 'Audition de Vincent Strubel (13 mai 2026)', url: 'https://www.assemblee-nationale.fr/dyn/opendata/CRCANR5L17S2026PO59046N067.html', type: 'primaire', annee: 2026, langue: 'fr' },
+      { auteur: 'Assemblée nationale', titre: 'Dossier législatif : projet de loi relatif à la résilience des infrastructures critiques et au renforcement de la cybersécurité', url: 'https://www.assemblee-nationale.fr/dyn/17/dossiers/DLR5L17N50731', type: 'primaire', annee: 2026, langue: 'fr' },
       { auteur: 'LCP', titre: 'Cybersécurité : les secteurs hautement critiques bientôt inscrits dans la loi', url: 'https://lcp.fr/actualites/cybersecurite-les-secteurs-hautement-critiques-bientot-inscrits-dans-la-loi-444844', type: 'presse', annee: 2026, langue: 'fr' },
     ],
   },
@@ -420,7 +442,7 @@ export const FICHES: Fiche[] = [
     fait: ['Tient le registre du .fr ; depuis juin 2026, gère aussi .gp, .mq, .gf, .re, .yt, .pm, .tf et .wf.'],
     pouvoirs: 'Une délégation de l’État : désignée par arrêté du 20 septembre 2021, avec un cahier des charges et une convention de 2022.',
     controverses: ['En 2010, le Conseil constitutionnel juge que la loi laissait trop de liberté au gouvernement pour fixer les règles d’attribution des noms en .fr : la loi a dû être réécrite.'],
-    etat: 'État au 24 novembre 2026 : le gouvernement a consulté (juillet-octobre 2026) sur une prolongation de cinq ans de la délégation ; décision non publiée.',
+    etat: 'État au 5 décembre 2026 : le gouvernement a consulté (juillet-octobre 2026) sur une prolongation de cinq ans de la délégation ; aucune décision publiée.',
     module: GOUV,
     sources: [
       { auteur: 'Afnic', titre: 'Présentation', url: 'https://www.afnic.fr/association-excellences/qui-sommes-nous/presentation/', archive: 'https://web.archive.org/web/20261013020433/https://www.afnic.fr/association-excellences/qui-sommes-nous/presentation/', type: 'primaire', annee: 2026, langue: 'fr' },
@@ -437,23 +459,25 @@ export const FICHES: Fiche[] = [
 
 export type TypeLien = 'finance' | 'nomme' | 'controle' | 'delegue' | 'conseille' | 'membre';
 export const TYPES_LIENS: Record<TypeLien, { nom: string; verbe: string }> = {
+  // `verbe` s'affiche entre parenthèses après « A → B » : pas de préposition
+  // (« de IETF », « à la CNIL ») qui demanderait l'article de chaque sigle.
   finance: { nom: 'Finance', verbe: 'finance' },
-  nomme: { nom: 'Nomme ou élit', verbe: 'nomme des membres de' },
+  nomme: { nom: 'Nomme ou élit', verbe: 'nomme ou élit des membres' },
   controle: { nom: 'Contrôle ou supervise', verbe: 'contrôle' },
-  delegue: { nom: 'Délègue, donne des règles', verbe: 'délègue à' },
+  delegue: { nom: 'Délègue, donne des règles', verbe: 'délègue, donne des règles' },
   conseille: { nom: 'Conseille', verbe: 'conseille' },
-  membre: { nom: 'Est membre de', verbe: 'est membre de' },
+  membre: { nom: 'Est membre de', verbe: 'en est membre' },
 };
 
 /** Acteurs sans fiche, présents sur la carte. */
 export const AUTRES: { id: string; nom: string; famille: Famille }[] = [
   { id: 'pir', nom: 'PIR (.org)', famille: 'noms' },
   { id: 'registres', nom: 'Registres et bureaux d’enregistrement', famille: 'noms' },
-  { id: 'gac', nom: 'Gouvernements (GAC)', famille: 'onu' },
+  { id: 'gac', nom: 'Les États (et le GAC, leur comité à l’ICANN)', famille: 'onu' },
   { id: 'navigateurs', nom: 'Apple, Google, Microsoft, Mozilla', famille: 'web' },
   { id: 'ag-onu', nom: 'Assemblée générale de l’ONU', famille: 'onu' },
   { id: 'commission', nom: 'Commission européenne', famille: 'europe' },
-  { id: 'etat-fr', nom: 'Président·e, Parlement, gouvernement', famille: 'france' },
+  { id: 'etat-fr', nom: 'Pouvoirs publics français (exécutif, Parlement, juridictions)', famille: 'france' },
 ];
 
 export interface Lien { de: string; vers: string; type: TypeLien; texte: string; url: string }
@@ -463,7 +487,7 @@ export const LIENS: Lien[] = [
   { de: 'isoc', vers: 'ietf', type: 'nomme', texte: 'Confirme les membres de l’IAB ; nomme un administrateur de l’IETF LLC.', url: 'https://www.rfc-editor.org/rfc/rfc8713' },
   { de: 'pir', vers: 'isoc', type: 'finance', texte: '58 M$ en 2025, issus des noms en .org.', url: ISOC_2025.url },
   { de: 'icann', vers: 'pir', type: 'controle', texte: 'Contrat du registre .org ; refus de la vente en 2020.', url: 'https://www.icann.org/en/blogs/details/icann-board-withholds-consent-for-a-change-of-control-of-the-public-interest-registry-pir-30-4-2020-en' },
-  { de: 'icann', vers: 'ietf', type: 'finance', texte: 'Une subvention au budget de l’IETF LLC.', url: 'https://www.ietf.org/blog/ietf-administration-llc-2026-budget/' },
+  { de: 'icann', vers: 'ietf', type: 'finance', texte: 'Une subvention au budget de l’IETF LLC, qui prend fin en 2026.', url: 'https://www.ietf.org/blog/ietf-administration-llc-2027-draft-budget/' },
   { de: 'rir', vers: 'ietf', type: 'finance', texte: 'Don d’ARIN : 1 M$ en 2025.', url: 'https://www.ietf.org/blog/ietf-administration-llc-2026-budget/' },
   { de: 'ietf', vers: 'iana', type: 'delegue', texte: 'L’IANA tient les registres de protocoles selon les RFC.', url: 'https://www.rfc-editor.org/rfc/rfc2860' },
   { de: 'ietf', vers: 'icann', type: 'conseille', texte: 'Un agent de liaison sans droit de vote au conseil.', url: BYLAWS.url },
@@ -471,7 +495,7 @@ export const LIENS: Lien[] = [
   { de: 'icann', vers: 'iana', type: 'finance', texte: '11,5 M$ (exercice 2026-2027).', url: BUDGET_ICANN.url },
   { de: 'registres', vers: 'icann', type: 'finance', texte: 'Environ 162 M$ de redevances (exercice 2026-2027).', url: BUDGET_ICANN.url },
   { de: 'icann', vers: 'registres', type: 'controle', texte: 'Contrats des extensions génériques et accréditations.', url: BUDGET_ICANN.url },
-  { de: 'afnic', vers: 'icann', type: 'finance', texte: 'Contribution volontaire des extensions nationales (2,1 M$ au total).', url: BUDGET_ICANN.url },
+  { de: 'afnic', vers: 'icann', type: 'finance', texte: 'Contribution volontaire : 100 000 $ pour l’exercice 2024-2025 (2,1 M$ attendus de toutes les extensions nationales en 2026-2027).', url: 'https://www.icann.org/en/system/files/files/fy25-cctld-contributions-01oct25-en.pdf' },
   { de: 'rir', vers: 'icann', type: 'finance', texte: 'Contribution volontaire (0,8 M$).', url: BUDGET_ICANN.url },
   { de: 'rir', vers: 'icann', type: 'nomme', texte: 'Par l’ASO : deux sièges du conseil.', url: BYLAWS.url },
   { de: 'gac', vers: 'icann', type: 'conseille', texte: 'Avis de consensus rejetables seulement à 60 % ; membre de la communauté habilitée.', url: 'https://gac.icann.org/about' },
@@ -479,18 +503,18 @@ export const LIENS: Lien[] = [
   { de: 'rir', vers: 'iana', type: 'controle', texte: 'Accord de service (2016) : les RIR sont « clients » des fonctions IANA.', url: 'https://www.icann.org/en/stewardship-implementation' },
   { de: 'navigateurs', vers: 'whatwg', type: 'nomme', texte: 'Forment le comité de pilotage.', url: 'https://whatwg.org/faq' },
   { de: 'whatwg', vers: 'w3c', type: 'delegue', texte: 'Accord de 2019 : le W3C valide des instantanés de HTML et du DOM.', url: 'https://www.w3.org/2019/04/WHATWG-W3C-MOU.html' },
-  { de: 'navigateurs', vers: 'w3c', type: 'finance', texte: 'Parmi les membres qui paient des cotisations.', url: 'https://www.w3.org/consortium/' },
+  { de: 'navigateurs', vers: 'w3c', type: 'finance', texte: 'Tous quatre membres, donc cotisants.', url: 'https://www.w3.org/membership/list/' },
   { de: 'ag-onu', vers: 'fgi', type: 'controle', texte: 'Forum permanent depuis la résolution du 17 décembre 2025.', url: 'https://digitallibrary.un.org/record/4097834/files/A_RES_80_173-EN.pdf' },
   { de: 'isoc', vers: 'fgi', type: 'finance', texte: '2 M$ aux forums nationaux et régionaux (2025).', url: ISOC_2025.url },
   { de: 'gac', vers: 'uit', type: 'membre', texte: 'Les États, membres de l’UIT, qu’ils financent à 68,4 %.', url: 'https://www.itu.int/en/mediacentre/backgrounders/Pages/how-is-itu-funded.aspx' },
   { de: 'cnil', vers: 'cepd', type: 'membre', texte: 'Chaque autorité nationale y siège.', url: RGPD.url },
   { de: 'commission', vers: 'cepd', type: 'membre', texte: 'Participe sans droit de vote.', url: RGPD.url },
   { de: 'cepd', vers: 'cnil', type: 'controle', texte: 'Décisions contraignantes en cas de désaccord entre autorités.', url: RGPD.url },
-  { de: 'etat-fr', vers: 'cnil', type: 'nomme', texte: 'Juridictions, Parlement, Premier ministre nomment le collège.', url: 'https://cnil.fr/sites/default/files/2026-05/rapport_annuel_2025.pdf' },
-  { de: 'etat-fr', vers: 'arcom', type: 'nomme', texte: 'Cinq autorités nomment les neuf membres.', url: 'https://www.senat.fr/rap/r25-068/r25-068-syn.pdf' },
+  { de: 'etat-fr', vers: 'cnil', type: 'nomme', texte: 'Hautes juridictions, Parlement, CESE, CADA et gouvernement désignent les 18 membres.', url: 'https://cnil.fr/sites/default/files/2026-05/rapport_annuel_2025.pdf' },
+  { de: 'etat-fr', vers: 'arcom', type: 'nomme', texte: 'Président de la République (la présidence), présidents des assemblées (3 chacun), Conseil d’État et Cour de cassation (1 chacun).', url: 'https://www.arcom.fr/en/assistance/faq/role-missions' },
   { de: 'etat-fr', vers: 'arcep', type: 'nomme', texte: '3 membres par le président de la République, 4 par les présidents des assemblées.', url: 'https://www.arcep.fr/larcep/le-college-et-les-directions/biographies-de-la-presidente-et-des-membres-du-college.html' },
   { de: 'etat-fr', vers: 'anssi', type: 'controle', texte: 'Service rattaché au Premier ministre (SGDSN).', url: 'https://www.assemblee-nationale.fr/dyn/opendata/CRCANR5L17S2026PO59046N067.html' },
-  { de: 'etat-fr', vers: 'afnic', type: 'delegue', texte: 'Délègue la gestion du .fr (arrêté de 2021) et nomme 5 administrateurs sur 10.', url: 'https://www.afnic.fr/association-excellences/qui-sommes-nous/fonctionnement-statuts/' },
+  { de: 'etat-fr', vers: 'afnic', type: 'delegue', texte: 'Délègue la gestion du .fr (arrêté de 2021) ; trois ministères et l’Inria désignent 5 administrateurs sur 10.', url: 'https://www.afnic.fr/association-excellences/qui-sommes-nous/fonctionnement-statuts/' },
 ];
 
 export function nomActeur(id: string): string {

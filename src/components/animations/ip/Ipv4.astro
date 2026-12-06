@@ -69,8 +69,13 @@
           b.type = 'button';
           b.className = 'bit-ip';
           b.textContent = c;
+          // Le nom accessible commence par le chiffre affiché (WCAG 2.5.3) ;
+          // la précision vient d'un texte masqué visuellement, pas d'un aria-label.
+          const precision = document.createElement('span');
+          precision.className = 'visuellement-cache';
+          precision.textContent = `, octet ${i + 1}, bit de poids ${2 ** (7 - j)}`;
+          b.append(precision);
           b.setAttribute('aria-pressed', String(c === '1'));
-          b.setAttribute('aria-label', `Octet ${i + 1}, bit de poids ${2 ** (7 - j)}`);
           b.addEventListener('click', () => {
             ip = (ip ^ (2 ** rangGlobal)) >>> 0;
             rendre();
@@ -117,7 +122,7 @@
   :global(.ipv4 .o1), :global(.ipv4 .o3) { border: 2px solid var(--ill-paquet); }
   :global(.ipv4 .bits-octet) { display: flex; gap: 1px; }
   :global(.ipv4 .bit-ip) {
-    font-family: var(--police-mono); font-size: 0.85rem; width: 1.15rem; height: 1.7rem; padding: 0;
+    font-family: var(--police-mono); font-size: 0.85rem; width: 1.5rem; height: 1.7rem; padding: 0;
     border: 1px solid var(--border); border-radius: 0.25rem; background: var(--bg); color: var(--fg); cursor: pointer;
   }
   :global(.ipv4 .bit-ip[aria-pressed='true']) { background: var(--accent); color: var(--bg); border-color: var(--accent); }

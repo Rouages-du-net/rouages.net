@@ -60,8 +60,9 @@ import { CALENDRIER_IA } from '../../../data/etats';
   .curseur { display: grid; gap: 0.25rem; font-weight: 600; max-width: 22rem; margin-bottom: 0.75rem; }
   .curseur input { accent-color: var(--accent); }
   .jalons { list-style: none; padding: 0; margin: 0 0 0.5rem; display: grid; gap: 0.35rem; }
-  .jalons li { display: grid; grid-template-columns: minmax(7.5rem, 10rem) 1fr; gap: 0.6rem; padding: 0.4rem 0.6rem; border-left: 4px solid var(--border); background: var(--bg); opacity: 0.55; }
-  .jalons li.applique { border-left-color: var(--accent); opacity: 1; }
+  /* Inactif : texte --muted et pointillés plutôt qu'une opacité (contraste WCAG 1.4.3). */
+  .jalons li { display: grid; grid-template-columns: minmax(7.5rem, 10rem) 1fr; gap: 0.6rem; padding: 0.4rem 0.6rem; border-left: 4px dashed var(--border); background: var(--bg); color: var(--muted); }
+  .jalons li.applique { border-left-style: solid; border-left-color: var(--accent); color: var(--fg); }
   .date { font-weight: 700; font-size: 0.88rem; }
   .date del { display: block; font-weight: 400; color: var(--muted); }
   .quoi { font-size: 0.9rem; }

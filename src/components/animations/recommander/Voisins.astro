@@ -85,8 +85,10 @@ import { VIDEOS } from '../../../lib/recommander';
   .liste li { display: grid; grid-template-columns: 1fr auto; grid-template-areas: 'titre etoiles' 'pred pred'; gap: 0 0.5rem; border-bottom: 1px solid var(--border); padding: 0.25rem 0; font-size: 0.9rem; }
   .titre { grid-area: titre; }
   .etoiles { grid-area: etoiles; display: inline-flex; gap: 0.05rem; }
-  .etoiles button { font: inherit; background: none; border: none; color: var(--border); cursor: pointer; padding: 0.1rem 0.15rem; font-size: 1.05rem; line-height: 1; }
-  .etoiles button.pleine { color: var(--ill-commun); }
+  .etoiles button { font: inherit; background: none; border: none; color: var(--border); cursor: pointer; padding: 0.1rem 0.15rem; font-size: 1.05rem; line-height: 1; min-width: 1.5rem; min-height: 1.5rem; /* cible ≥ 24 px (WCAG 2.5.8) */ }
+  /* Contraste des étoiles (WCAG 1.4.11) : vide = contour gris, pleine = jaune cerclé de la couleur du texte. */
+  .etoiles button:not(.pleine):not(.effacer) { color: transparent; -webkit-text-stroke: 1.2px var(--muted); }
+  .etoiles button.pleine { color: var(--ill-commun); -webkit-text-stroke: 1px var(--fg); }
   .etoiles .effacer { color: var(--muted); font-size: 0.8rem; }
   .etoiles button:focus-visible { outline: 2px solid var(--accent); }
   .prediction { grid-area: pred; font-family: var(--police-mono); font-size: 0.8rem; color: var(--muted); }

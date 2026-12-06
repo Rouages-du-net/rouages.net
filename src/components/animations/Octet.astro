@@ -19,8 +19,9 @@ const poids = [128, 64, 32, 16, 8, 4, 2, 1];
     <div class="anim-cadre">
       <div class="bits" role="group" aria-label="Les 8 bits de l'octet (du plus fort au plus faible)">
         {poids.map((p) => (
-          <button type="button" class="bit" data-poids={p} aria-pressed="false" aria-label={`Bit de poids ${p}`}>
+          <button type="button" class="bit" data-poids={p} aria-pressed="false">
             <span class="valeur">0</span>
+            <span class="visuellement-cache">, bit de poids </span>
             <span class="poids">{p}</span>
           </button>
         ))}
@@ -129,7 +130,7 @@ const poids = [128, 64, 32, 16, 8, 4, 2, 1];
   }
   .bit[aria-pressed='true'] { background: var(--ill-client); border-color: var(--ill-client); color: var(--bg); }
   .bit .valeur { font-family: var(--police-mono); font-size: 1.4rem; font-weight: 700; }
-  .bit .poids { font-size: 0.75rem; opacity: 0.85; }
+  .bit .poids { font-size: 0.75rem; }
   .lectures { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 0.25rem 1rem; margin-top: 0.75rem; }
   .lectures p { margin: 0; }
   .etiquette { display: block; font-size: 0.8rem; color: var(--muted); }

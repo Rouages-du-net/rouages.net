@@ -48,14 +48,15 @@ const entrants = LIENS.filter((l) => l.vers === fiche.slug);
     {(sortants.length > 0 || entrants.length > 0) && (
       <>
         <h2>Ses liens avec les autres</h2>
+        <p>Chaque flèche va de l’acteur qui agit vers celui qui reçoit.</p>
         <ul class="liens">
           {sortants.map((l) => {
             const h = lienActeur(l.vers);
-            return <li><strong>{fiche.sigle}</strong> {TYPES_LIENS[l.type].verbe} {h ? <a href={h}>{nomActeur(l.vers)}</a> : nomActeur(l.vers)} : {l.texte}</li>;
+            return <li><strong>{fiche.sigle}</strong> → {h ? <a href={h}>{nomActeur(l.vers)}</a> : nomActeur(l.vers)} ({TYPES_LIENS[l.type].verbe}) : {l.texte}</li>;
           })}
           {entrants.map((l) => {
             const h = lienActeur(l.de);
-            return <li>{h ? <a href={h}>{nomActeur(l.de)}</a> : nomActeur(l.de)} {TYPES_LIENS[l.type].verbe} <strong>{fiche.sigle}</strong> : {l.texte}</li>;
+            return <li>{h ? <a href={h}>{nomActeur(l.de)}</a> : nomActeur(l.de)} → <strong>{fiche.sigle}</strong> ({TYPES_LIENS[l.type].verbe}) : {l.texte}</li>;
           })}
         </ul>
         <p><a href={`/institutions/#carte`}>Voir la carte des rapports de force</a></p>

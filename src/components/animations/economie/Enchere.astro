@@ -72,8 +72,10 @@ const ETAPES = [
   .acteurs { display: grid; grid-template-columns: 1fr 1fr 1.3fr; gap: 0.6rem; align-items: center; }
   @media (max-width: 40rem) { .acteurs { grid-template-columns: 1fr; } }
   .acheteurs { display: grid; gap: 0.4rem; }
-  .acteur { padding: 0.45rem 0.6rem; border: 2px dashed var(--border); border-radius: 0.7rem; opacity: 0.35; font-weight: 700; font-size: 0.9rem; transition: opacity 0.3s; }
-  .acteur:global(.visible) { opacity: 1; border-style: solid; border-color: var(--fg); background: var(--card); }
+  /* Acteur pas encore entré en scène : pointillés, texte --muted en graisse normale
+     (une opacité rendait le texte illisible, WCAG 1.4.3). */
+  .acteur { padding: 0.45rem 0.6rem; border: 2px dashed var(--border); border-radius: 0.7rem; color: var(--muted); font-weight: 400; font-size: 0.9rem; transition: background-color 0.3s, border-color 0.3s; }
+  .acteur:global(.visible) { color: var(--fg); font-weight: 700; border-style: solid; border-color: var(--fg); background: var(--card); }
   .acteur:global(.gagnant) { background: var(--soleil); color: var(--sur-soleil); box-shadow: var(--ombre); }
   .acteur:global(.elimine) { text-decoration: line-through; }
   .acteur:global(.fuite) { outline: 3px dashed var(--accent-2); outline-offset: 2px; }

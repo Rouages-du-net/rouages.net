@@ -16,7 +16,7 @@ const POS: Record<string, [number, number]> = {
 };
 const COURT: Record<string, string> = {
   registres: 'Registres (.com…)', navigateurs: 'Navigateurs', 'ag-onu': 'Assemblée de l’ONU',
-  gac: 'Gouvernements (GAC)', commission: 'Commission europ.', 'etat-fr': 'État français', pir: 'PIR (.org)',
+  gac: 'États (GAC)', commission: 'Commission europ.', 'etat-fr': 'État français', pir: 'PIR (.org)',
 };
 const L = 136, H = 40;
 const acteurs = [
@@ -90,7 +90,7 @@ const types = Object.keys(TYPES_LIENS) as TypeLien[];
             {acteurs.map((a) => {
               const [x, y] = POS[a.id];
               return (
-                <g class="noeud" data-acteur={a.id} transform={`translate(${x - L / 2} ${y - H / 2})`} tabindex="0" role="button" aria-pressed="false" aria-label={`${nomActeur(a.id)} (${FAMILLES[a.famille].nom})`}>
+                <g class="noeud" data-acteur={a.id} transform={`translate(${x - L / 2} ${y - H / 2})`} tabindex="0" role="button" aria-pressed="false" aria-label={COURT[a.id] && COURT[a.id] !== nomActeur(a.id) ? `${COURT[a.id]} : ${nomActeur(a.id)} (${FAMILLES[a.famille].nom})` : `${nomActeur(a.id)} (${FAMILLES[a.famille].nom})`}>
                   <rect width={L} height={H} rx="8" style={`stroke: ${COULEUR_FAMILLE[a.famille]}`} class={a.fiche ? 'fiche' : 'autre'} />
                   <text x={L / 2} y={H / 2 + 5} text-anchor="middle">{COURT[a.id] ?? nomActeur(a.id)}</text>
                 </g>
@@ -146,7 +146,7 @@ const types = Object.keys(TYPES_LIENS) as TypeLien[];
       titre.textContent = `${nomActeur(choisi)} : ${liens.length} lien${liens.length > 1 ? 's' : ''}.`;
       liste.replaceChildren(...liens.map((l) => {
         const li = document.createElement('li');
-        li.append(Object.assign(document.createElement('strong'), { textContent: nomActeur(l.de) }), ` ${TYPES_LIENS[l.type].verbe} `, Object.assign(document.createElement('strong'), { textContent: nomActeur(l.vers) }), ` : ${l.texte} `);
+        li.append(Object.assign(document.createElement('strong'), { textContent: nomActeur(l.de) }), ' → ', Object.assign(document.createElement('strong'), { textContent: nomActeur(l.vers) }), ` (${TYPES_LIENS[l.type].verbe}) : ${l.texte} `);
         const a = Object.assign(document.createElement('a'), { href: l.url, textContent: '(source)' });
         li.append(a);
         return li;

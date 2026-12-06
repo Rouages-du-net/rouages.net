@@ -87,7 +87,10 @@ Consignes à donner à tout agent de recherche web :
   `src/styles/global.css` (voir `docs/CHARTE.md`) ; mode sombre obligatoire.
 - Accessibilité : contenu lisible sans JavaScript, équivalent texte de chaque
   animation, `prefers-reduced-motion` respecté, navigation au clavier, contraste
-  AA.
+  AA ; `tests/navigateur/accessibilite.spec.ts` audite chaque page avec axe-core
+  (WCAG 2.2 AA, encarts ouverts, thèmes clair et sombre) : aucun défaut toléré.
+  Un nom accessible commence par le texte visible ; un élément inactif d'animation
+  reste lisible (pas d'opacité qui casse le contraste) ; cibles d'au moins 24 px.
 - Aucun pisteur, aucune ressource tierce (polices et scripts servis par le
   site lui-même). Exception : la **mesure d'audience Umami**, auto-hébergée,
   sans cookie, respectant Do Not Track, chargée seulement en production si les

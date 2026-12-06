@@ -697,3 +697,100 @@ Format : **source → cible** (type) : précision. Source.
     siège exact de l'ISOC ; forme juridique d'APNIC et du RIPE NCC ; mode de nomination du MAG du FGI ; décision de
     prorogation de l'Afnic ; prix de la vente du .org ; statut d'« autorité publique indépendante » de l'Arcom
     (Légifrance bloqué) ; issue de la PP-26 sur les résolutions liées à internet (conférence jusqu'au 27 novembre 2026).
+
+---
+
+## Revérification du 5 décembre 2026 (passe de relecture)
+
+Grille : `docs/relecture/institutions.md`. Outils WebFetch, WebSearch et curl (User-Agent
+`RouagesDuNet-research/0.1 (https://rouages.net)`). Aucune donnée personnelle dans les requêtes.
+Date affichée de toutes les fiches : `VERIFIE = '2026-12-05'`.
+
+### Sources lues le 5 décembre 2026 [lu]
+
+- **IETF**, projet de budget 2027 (billet de Jay Daley, 10 novembre 2026) :
+  https://www.ietf.org/blog/ietf-administration-llc-2027-draft-budget/ : recettes 14 390 865 $, dépenses
+  14 781 660 $, déficit prévu 390 795 $ ; « ICANN grant revenue ended in 2026. » ; contribution de l'ISOC « as per
+  our agreement ». → la subvention de l'ICANN est donnée « jusqu'en 2026 » (fiche et carte).
+- **Nombre de RFC** : repris du module Gouvernance technique (revu le 29 novembre 2026) : 9 869 RFC publiées dans
+  l'index du 28 novembre 2026 (« près de 9 900 »), https://www.rfc-editor.org/rfc-index.txt (voir GT et sa grille, V1).
+- **ISOC** : https://www.internetsociety.org/board-of-trustees/ (14 membres dont la PDG, « ex officio », non
+  votante) ; https://www.internetsociety.org/team/ (Sally Wentworth, présidente et PDG) ;
+  billet d'Andrew Sullivan, alors PDG, 1er mai 2020 :
+  https://www.internetsociety.org/blog/2020/05/our-work-to-make-the-internet-for-everyone-marches-on/ (vente
+  « good for the Internet Society, good for PIR, and good for registrants in .ORG » ; l'ICANN a « stepped outside its
+  remit by acting as a regulator it was never intended to be »).
+- **ICANN / PTI**, résolutions du 22 octobre 2026 :
+  https://www.icann.org/en/board-activities-and-meetings/materials/approved-resolutions-organizational-meeting-of-the-icann-board-22-10-2026-en
+  (2026.10.22.23 Tripti Sinha présidente ; .24 Sajid Rahman vice-président ; .26 Kurtis Lindqvist « elected as
+  President and CEO » ; .32 Kim Davies réélu président de PTI ; .33 Tomslin Samme-Nlar au siège 2 de PTI).
+- **Contribution de l'Afnic à l'ICANN** : ICANN, « ccTLD Contributions as of Fiscal Year 2025 » (1er octobre 2025) :
+  https://www.icann.org/en/system/files/files/fy25-cctld-contributions-01oct25-en.pdf : .fr (France) 100 000 $ pour
+  2024-2025, 110 000 $ par an de 2019-2020 à 2023-2024. → lien de la carte précisé.
+- **W3C** : https://www.w3.org/groups/other/board/ (Chair : Léonie Watson) ;
+  https://www.w3.org/news/2026/consortium-members-elect-board-of-directors/ (28 septembre 2026, mandats jusqu'au
+  30 septembre 2028) ; https://www.w3.org/governance/board/ (Dominique Hazaël-Massieux « Interim President ») ;
+  aucune nomination de PDG trouvée. https://www.w3.org/membership/list/ (Apple Inc., Google LLC, Microsoft
+  Corporation et Mozilla.org figurent parmi les membres) → source du lien « navigateurs → W3C ».
+- **WHATWG**, FAQ : https://whatwg.org/faq (fondé en 2004 par Apple, Mozilla, Opera ; Steering Group formé par
+  Apple, Google, Microsoft et Mozilla ; aucun financement mentionné) : inchangé.
+- **AFRINIC**, liste des actualités (curl) https://www.afrinic.net/news : dernières entrées du 26 novembre 2026
+  (appel à volontaires pour l'ASO AC), du 9 novembre (AFRINIC-38) et du 31 octobre (Cloud Innovation) ; aucune
+  décision de justice nouvelle. État inchangé.
+- **UIT** : communiqué de clôture de la PP-26 (27 novembre 2026)
+  https://www.itu.int/en/mediacentre/Pages/PR-2026-11-27-PP26-closing.aspx (179 États présents, 158 signent les actes
+  finaux ; « Member States elected two women for the organization's leadership team » ; prise de fonctions le
+  15 janvier pour 2027-2030) ; élection des directeurs (13 novembre 2026)
+  https://www.itu.int/en/mediacentre/Pages/PR-2026-11-13-Directors-Election.aspx (Eric Fournier, Seizo Onoe, Nele
+  Leosk) ; élection du vice-secrétaire général https://www.itu.int/en/mediacentre/Pages/PR-2026-11-13-DSG-Election.aspx
+  (Adel Darwish, Bahreïn, 90 voix sur 177) [lu, auparavant résumé seulement].
+- **FGI 2026** : Nairobi, 14-18 décembre 2026 : EDRi, https://edri.org/take-action/events/igf-2026-internet-governance-forum/
+  (secrétariat du FGI au DESA) ; Université des Nations unies, 12 novembre 2026,
+  https://unu.edu/publication/internet-governance-forum-twenty-years-multistakeholder-cooperation-and-road-nairobi
+  (Nairobi, premier forum depuis le statut permanent). indico.un.org : 503 ce jour (lu le 29 novembre par GT) ;
+  intgovforum.org : 403.
+- **CEPD** : https://www.edpb.europa.eu/about-edpb/the-european-data-protection-board_en (présidente Anu Talus,
+  vice-président·es Jelena Virant Burnik et Zdravko Vukić, « five year term » ; secrétariat assuré par le
+  Contrôleur européen, à Bruxelles).
+- **CNIL** : https://www.cnil.fr/fr/fonctionnement/statut-et-organisation-de-la-cnil (« autorité administrative
+  indépendante » ; 18 membres ; formation restreinte « composée de 5 membres et d'un Président distinct du Président
+  de la CNIL » ; mandat de 5 ans). Corrige « formation restreinte de 5 membres ». Présidence : aucune annonce de
+  changement trouvée (recherche).
+- **Arcom** : FAQ https://www.arcom.fr/en/assistance/faq/role-missions (« autorité publique indépendante » dotée de
+  la personnalité juridique ; « Depuis le 2 février 2025, le président de l'Arcom est Martin Ajdari » ; collège :
+  1 président nommé par le président de la République, 3 par le président de l'Assemblée, 3 par le président du
+  Sénat, 1 par le vice-président du Conseil d'État, 1 par le premier président de la Cour de cassation ; mandat
+  unique de six ans) ; Élysée, 28 novembre 2024,
+  https://www.elysee.fr/emmanuel-macron/2024/11/28/proposition-de-nomination-de-martin-ajdari-en-qualite-de-president-de-larcom ;
+  communiqué Arcom du 22 mai 2024 (loi SREN, coordinateur pour les services numériques, en lien avec la CNIL et la
+  DGCCRF) :
+  https://arcom.fr/sites/default/files/2024-05/Communiqu%C3%A9%20de%20presse%20-%20L%E2%80%99Arcom%20se%20r%C3%A9jouit%20de%20la%20promulgation%20de%20la%20loi%20visant%20%C3%A0%20s%C3%A9curiser%20et%20%C3%A0%20r%C3%A9guler%20l%27espace%20num%C3%A9rique%2C%20qui%20la%20d%C3%A9signe%20coordinateur%20pour%20les%20services%20num%C3%A9riques%20en%20France.pdf
+  → lèvent les points « non vérifié » de la § 13 (nature, présidence, cinq autorités, coordinateur DSA).
+- **Arcep, succession** (deux sources de presse indépendantes) : LCP, 1er décembre 2026,
+  https://lcp.fr/actualites/le-depute-eric-bothorel-propose-a-la-tete-de-l-arcep-par-emmanuel-macron-446149 ;
+  Journal du Net, 1er décembre 2026,
+  https://www.journaldunet.com/business/1559453-emmanuel-macron-propose-eric-bothorel-a-la-presidence-de-l-arcep/
+  (communiqué de l'Élysée du lundi 30 novembre ; avis des commissions requis, rejet à trois cinquièmes des votes).
+  Aussi Next, 30 novembre 2026, https://next.ink/271063/eric-bothorel-bloque-en-adsl-propose-a-la-presidence-de-larcep/
+  (proposition « sur proposition du premier ministre » ; autre candidat cité). Le communiqué de l'Élysée lui-même n'a
+  pas été ouvert. Auditions : aucune date trouvée au 5 décembre 2026.
+- **Arcep, collège** : https://www.arcep.fr/actualites/actualites-et-communiques/detail/n/nomination-030426.html
+  (nomination au 1er mai 2026 d'une ancienne secrétaire générale adjointe d'Altice France/SFR). Critique publique
+  de cette nomination : **[non trouvé]** (recherche du 5 décembre 2026) ; la fiche présente donc les deux arguments
+  sans les attribuer (voir grille, arcep-V2).
+- **ANSSI / NIS 2** : dossier législatif de l'Assemblée nationale
+  https://www.assemblee-nationale.fr/dyn/17/dossiers/DLR5L17N50731 (dépôt au Sénat 15 octobre 2024 ; adoption au
+  Sénat 12 mars 2025 ; adoption à l'Assemblée 17 novembre 2026, T.A. n° 366 ; commission mixte paritaire convoquée
+  le 24 novembre 2026 ; aucune promulgation). Lève le doute « mars 2025 ou 2026 » (§ 15 et point 8 ci-dessus) :
+  **12 mars 2025**. Directeur général : aucune annonce de changement trouvée (cyber.gouv.fr ne s'affiche pas).
+- **Afnic** : page de consultation de la DGE (déjà citée) : en-tête « du 28 juillet au 15 août 2026 », mais le texte
+  accepte les contributions « au plus tard le 15 octobre 2026 » (la fiche garde « juillet-octobre 2026 ») ; aucune
+  décision publiée trouvée.
+
+### Seulement en résumé ou métadonnées le 5 décembre 2026
+
+- Composition du GAC (184 membres) : non affichée sur gac.icann.org (pages « About » et « Members ») ; chiffre
+  conservé tel que vérifié dans GT.
+- Contrôleur européen de la protection des données : successeur·e de Wojciech Wiewiórowski toujours non trouvé·e
+  (résultats de recherche de 2025 seulement) ; hors fiche.
+- Arcom, budget 2026 (« environ 50 M€, 378 ETPT ») : résumé seulement ; la fiche garde la loi de finances 2025.
