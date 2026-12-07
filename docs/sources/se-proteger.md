@@ -1552,3 +1552,42 @@ Pages et API ouvertes le 29 novembre 2026.
   « Aucune attaque connue du public ne l'exploite encore » : EternalBlue était
   un outil de la NSA avant sa publication par les Shadow Brokers (même
   animation, étape suivante).
+
+## Veille du 7 décembre 2026 : alerte américaine sur la cryptographie
+
+Pages ouvertes le 7 décembre 2026 (User-Agent générique).
+
+- **Cloudflare**, « Project Quantum Leap: Cloudflare will be fully post-quantum
+  in 2027 », 3 décembre 2026 **[lu]** : cite la déclaration commune de la NSA,
+  de la CISA et de l'Office of the National Cyber Director : de nouvelles
+  découvertes « impact the security of some cryptography currently in use »,
+  mais « do not present an immediate and widespread threat to that
+  cryptography » ; appel à « expeditiously upgrade our digital
+  infrastructure ». Cloudflare avance de 2029 à 2027 son passage complet au
+  post-quantique et parle de « AI-accelerated research ».
+- **Next** (S. Gavois), « Les États-Unis sonnent l'alerte générale sur le
+  chiffrement… sans dire pourquoi », 3 décembre 2026 **[lu]** : même citation
+  traduite ; menaces non précisées, liées à « l'intelligence artificielle
+  générative et aux modèles frontière » ; le NCSC britannique et le BSI
+  allemand recommandent aussi d'accélérer ; Vincent Strubel (ANSSI) : « il n'y
+  a pas lieu de paniquer, mais c'est maintenant qu'il faut s'y mettre ».
+- **EFF**, « What This Week's Cryptography News Means for You », 3 décembre
+  2026 **[lu]** : faute de détails publics, l'EFF suppose qu'il s'agit
+  d'algorithmes classiques (certaines courbes elliptiques, peut-être RSA)
+  attaqués par des ordinateurs ordinaires ; Signal et iMessage sont déjà
+  post-quantiques, WhatsApp en cours de déploiement (réponse de Meta à l'EFF).
+- **Cloudflare**, « Post-quantum cryptography is still safe », 1er décembre
+  2026 **[lu]** : les articles d'Anthropic (30 novembre) sur les problèmes de
+  réseaux euclidiens derrière ML-KEM et ML-DSA sont théoriques et sans effet
+  pratique ; même avis de l'ANSSI cité par Next.
+- **Déclaration commune** d'Amazon, Anthropic, Apple, Cloudflare, Google, Meta,
+  Microsoft, OpenAI et Oracle (anthropic.com, 2 décembre 2026) **[lu]** :
+  soutien à la migration vers les normes post-quantiques du NIST.
+- **NSA**, communiqués du 1er décembre 2026 et avis technique
+  `CSA_Immediate_Actions_Push_Toward_PQC.PDF` : **non lus** (réponse 403 aux
+  requêtes automatiques) ; contenu connu seulement par les citations ci-dessus.
+
+Changement : une phrase « état au 7 décembre 2026 » dans l'étape « La clé
+publique » (🔴). Aucune autre affirmation du module n'est contredite : le mythe
+« les ordinateurs quantiques cassent déjà tout » reste juste, et ces sources ne
+modifient pas le calendrier du NIST IR 8547.

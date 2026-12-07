@@ -37,7 +37,7 @@ const etapes = [
 >
   <p class="tag" data-pagefind-ignore>Comment ça marche<EnConstruction /></p>
   <h1>Se protéger : mots de passe, hameçonnage, chiffrement, mises à jour</h1>
-  <MiseAJour date="2026-11-29" evolutif="règlement européen « Chat Control », compteurs des fuites, fin de Windows 10" />
+  <MiseAJour date="2026-12-07" evolutif="règlement européen « Chat Control », compteurs des fuites, fin de Windows 10, passage au post-quantique" />
   <p class="chapo seulement-debut">
     La plupart des attaques ne te visent pas, toi. Des robots essaient des mots de passe volés, des messages
     piégés partent par millions, des failles connues attendent qu'on oublie une mise à jour. Ce module montre
@@ -241,6 +241,10 @@ const etapes = [
       56 heures. Un futur ordinateur quantique pourrait casser RSA et les courbes elliptiques. Le NIST a publié en
       2024 des algorithmes « post-quantiques », et prévoit d'interdire les anciens après 2035 ; Signal et iMessage
       les utilisent déjà. Le danger actuel : collecter aujourd'hui des messages chiffrés pour les lire demain.
+      Début décembre 2026, la NSA, la CISA et la Maison-Blanche ont annoncé que des découvertes récentes, liées
+      à l'IA, touchent « la sécurité de certains chiffrements en usage », sans menace « immédiate et généralisée »
+      selon elles ni détails publiés, et ont appelé à accélérer le passage au post-quantique (état au
+      7 décembre 2026).
     </p>
     <div slot="histoire">
       <p>
@@ -356,7 +360,7 @@ const etapes = [
     </p>
 
   <Sources
-    verifie="2026-11-29"
+    verifie="2026-12-07"
     sources={[
       { auteur: 'ANSSI', titre: 'Recommandations relatives à l’authentification multifacteur et aux mots de passe (v2.0)', url: 'https://messervices.cyber.gouv.fr/documents-guides/anssi-guide-authentification_multifacteur_et_mots_de_passe.pdf', archive: 'https://web.archive.org/web/20261011120233/https://messervices.cyber.gouv.fr/documents-guides/anssi-guide-authentification_multifacteur_et_mots_de_passe.pdf', type: 'primaire', annee: 2021 },
       { auteur: 'CNIL', titre: 'Délibération n° 2022-100 (recommandation sur les mots de passe)', url: 'https://cnil.fr/sites/cnil/files/atoms/files/deliberation-2022-100-du-21-juillet-2022_recommandation-aux-mots-de-passe.pdf', archive: 'https://web.archive.org/web/20260404171839/https://www.cnil.fr/sites/cnil/files/atoms/files/deliberation-2022-100-du-21-juillet-2022_recommandation-aux-mots-de-passe.pdf', type: 'primaire', annee: 2022 },
@@ -416,6 +420,8 @@ const etapes = [
       { auteur: 'EFF', titre: 'DES Cracker FAQ', url: 'https://w2.eff.org/Privacy/Crypto/Crypto_misc/DESCracker/HTML/19980716_eff_des_faq.html', archive: 'https://web.archive.org/web/20261104003205/https://w2.eff.org/Privacy/Crypto/Crypto_misc/DESCracker/HTML/19980716_eff_des_faq.html', type: 'primaire', annee: 1998, langue: 'en' },
       { auteur: 'NIST', titre: 'NIST releases first 3 finalized post-quantum encryption standards', url: 'https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards', archive: 'https://web.archive.org/web/20261130022225/https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards', type: 'primaire', annee: 2024, langue: 'en' },
       { auteur: 'NIST', titre: 'IR 8547 : Transition to Post-Quantum Cryptography Standards', url: 'https://csrc.nist.gov/pubs/ir/8547/final', archive: 'https://web.archive.org/web/20261130002514/https://csrc.nist.gov/pubs/ir/8547/final', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'Cloudflare (J.-P. Aumasson, M. Galicer, S. Goldberg, J. Graham-Cumming)', titre: 'Project Quantum Leap: Cloudflare will be fully post-quantum in 2027 (cite la déclaration commune ONCD, NSA, CISA)', url: 'https://blog.cloudflare.com/project-quantum-leap/', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'Next (S. Gavois)', titre: 'Les États-Unis sonnent l’alerte générale sur le chiffrement… sans dire pourquoi', url: 'https://next.ink/271829/les-etats-unis-sonnent-lalerte-generale-sur-le-chiffrement-sans-dire-pourquoi/', type: 'presse', annee: 2026, langue: 'fr' },
       { auteur: 'C. Gidney', titre: 'How to factor 2048 bit RSA integers with less than a million noisy qubits', url: 'https://arxiv.org/abs/2505.15917', archive: 'https://web.archive.org/web/20261116063531/https://arxiv.org/abs/2505.15917', type: 'recherche', annee: 2025, langue: 'en' },
       { auteur: 'Apple Security Research', titre: 'iMessage with PQ3: The new state of the art in quantum-secure messaging at scale', url: 'https://security.apple.com/blog/imessage-pq3/', archive: 'https://web.archive.org/web/20261125062213/https://security.apple.com/blog/imessage-pq3/', type: 'primaire', annee: 2024, langue: 'en' },
       { auteur: 'Signal', titre: 'Quantum resistance and the Signal protocol (PQXDH)', url: 'https://signal.org/blog/pqxdh/', archive: 'https://web.archive.org/web/20261123144116/https://signal.org/blog/pqxdh/', type: 'primaire', annee: 2023, langue: 'en' },
