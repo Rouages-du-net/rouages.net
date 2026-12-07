@@ -1,6 +1,144 @@
 {
-  "genere_le": "2026-12-07T09:42:16.753Z",
+  "genere_le": "2026-12-07T17:30:17.206Z",
   "items": [
+    {
+      "titre": "Ibou lance son moteur de recherche « 100 % français »",
+      "lien": "https://next.ink/272610/ibou-lance-son-moteur-de-recherche-100-francais/",
+      "date": "2026-12-07T16:58:51.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-07T17:30:17.206Z"
+    },
+    {
+      "titre": "Pas de grand chambardement pour la première bêta d’Android 18",
+      "lien": "https://next.ink/272622/pas-de-grand-chambardement-pour-la-premiere-beta-dandroid-18/",
+      "date": "2026-12-07T16:35:00.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-07T17:30:17.206Z"
+    },
+    {
+      "titre": "Entre Tesla et SpaceX, la fusion capote",
+      "lien": "https://next.ink/272602/entre-tesla-et-spacex-la-fusion-capote/",
+      "date": "2026-12-07T16:12:18.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-07T17:30:17.206Z"
+    },
+    {
+      "titre": "20 centimes l’actu : depuis deux mois, Next laisse une IA publier seule",
+      "lien": "https://next.ink/261114/20-centimes-lactu-depuis-deux-mois-next-laisse-une-ia-publier-seule/",
+      "date": "2026-12-07T15:24:55.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-07T17:30:17.206Z"
+    },
+    {
+      "titre": "Meta lance son agent IA Muse en Europe",
+      "lien": "https://next.ink/272591/meta-lance-son-agent-ia-muse-en-europe/",
+      "date": "2026-12-07T14:54:20.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-07T17:30:17.206Z"
+    },
+    {
+      "titre": "Introducing Registry Check: A Simpler Way to Keep Registry Information Accurate",
+      "lien": "https://labs.ripe.net/author/smahena-amakran/introducing-registry-check-a-simpler-way-to-keep-registry-information-accurate/",
+      "date": "2026-12-07T13:49:10.000Z",
+      "extrait": "Registry Check, now available in the LIR Portal, lets invited RIPE NCC members review and confirm their details in their own time. The goal: less time arranging checks, an easier process for members, and a RIPE…",
+      "source_id": "ripe-labs",
+      "source": "RIPE Labs",
+      "themes": [
+        "reseau",
+        "gouvernance"
+      ],
+      "modules": [
+        "gouvernance-technique"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-07T17:30:17.206Z"
+    },
+    {
+      "titre": "YouTube va réduire la monétisation des vidéos musicales générées par IA",
+      "lien": "https://next.ink/272493/youtube-va-reduire-la-monetisation-des-videos-musicales-generees-par-ia/",
+      "date": "2026-12-07T13:11:23.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-07T17:30:17.206Z"
+    },
+    {
+      "titre": "L’ANSSI pousse à muscler la gouvernance open source pour augmenter la sécurité",
+      "lien": "https://next.ink/272445/lanssi-pousse-a-muscler-la-gouvernance-open-source-pour-augmenter-la-securite/",
+      "date": "2026-12-07T11:28:22.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-07T17:30:17.206Z"
+    },
+    {
+      "titre": "Revue de presse de l’April pour la semaine 49 de l’année 2026",
+      "lien": "https://linuxfr.org/news/revue-de-presse-de-l-april-pour-la-semaine-49-de-l-annee-2026",
+      "date": "2026-12-07T10:26:32.000Z",
+      "extrait": "",
+      "source_id": "linuxfr",
+      "source": "LinuxFr.org",
+      "themes": [
+        "reseau"
+      ],
+      "modules": [
+        "linux"
+      ],
+      "langue": "fr",
+      "vu_le": "2026-12-07T17:30:17.206Z"
+    },
     {
       "titre": "Wireshark 5.0 relie enfin chaque paquet reçu ou envoyé à son processus",
       "lien": "https://next.ink/272444/wireshark-5-0-relie-enfin-chaque-paquet-recu-ou-envoye-a-son-processus/",
@@ -149,6 +287,22 @@
       ],
       "langue": "en",
       "vu_le": "2026-12-07T09:42:16.753Z"
+    },
+    {
+      "titre": "Bulletin d'actualité CERTFR-2026-ACT-051 (07 décembre 2026)",
+      "lien": "https://www.cert.cyber.gouv.fr/actualite/CERTFR-2026-ACT-051/",
+      "date": "2026-12-07T00:00:00.000Z",
+      "extrait": "Ce bulletin d'actualité du CERT-FR revient sur les vulnérabilités significatives de la semaine passée pour souligner leurs criticités. Il ne remplace pas l'analyse de l'ensemble des avis et alertes publiés par le…",
+      "source_id": "cert-fr",
+      "source": "CERT-FR (ANSSI)",
+      "themes": [
+        "securite"
+      ],
+      "modules": [
+        "se-proteger"
+      ],
+      "langue": "fr",
+      "vu_le": "2026-12-07T17:30:17.206Z"
     },
     {
       "titre": "Les résultats de notre concours et la liste des 15 gagnants… alors heureux ?",
@@ -764,6 +918,24 @@
       "modules": [],
       "langue": "fr",
       "vu_le": "2026-12-03T05:34:29.607Z"
+    },
+    {
+      "titre": "Response to the European Commission’s consultation on the EU KIDS Act for child online safety",
+      "lien": "https://algorithmwatch.org/en/response-eucom-consultation-eu-kids-act/",
+      "date": "2026-12-02T16:06:03.000Z",
+      "extrait": "AlgorithmWatch responds to the European Commission’s consultation on the EU KIDS Act. It warns that age checks will not make platforms safer – and that the new law could end up weakening protection against compulsive…",
+      "source_id": "algorithmwatch",
+      "source": "AlgorithmWatch",
+      "themes": [
+        "ia",
+        "libertes"
+      ],
+      "modules": [
+        "ia-decident",
+        "ia-surveiller"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-07T17:30:17.206Z"
     },
     {
       "titre": "KIDS Act : les petits réseaux européens dénoncent des règles trop lourdes",
