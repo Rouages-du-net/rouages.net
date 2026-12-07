@@ -1,6 +1,155 @@
 {
-  "genere_le": "2026-12-06T14:40:25.501Z",
+  "genere_le": "2026-12-07T09:42:16.753Z",
   "items": [
+    {
+      "titre": "Wireshark 5.0 relie enfin chaque paquet reçu ou envoyé à son processus",
+      "lien": "https://next.ink/272444/wireshark-5-0-relie-enfin-chaque-paquet-recu-ou-envoye-a-son-processus/",
+      "date": "2026-12-07T09:07:00.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-07T09:42:16.753Z"
+    },
+    {
+      "titre": "☕️ Microsoft alerte sur une faille XSS au niveau d’Outlook Web Access (OWA)",
+      "lien": "https://next.ink/brief-article/microsoft-alerte-sur-une-faille-xss-au-niveau-doutlook-web-access-owa/",
+      "date": "2026-12-07T08:35:51.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-07T09:42:16.753Z"
+    },
+    {
+      "titre": "☕️ Bruxelles pourrait enquêter sur OpenAI et Anthropic après les attaques de leurs agents IA",
+      "lien": "https://next.ink/brief-article/bruxelles-pourrait-enqueter-sur-openai-et-anthropic-apres-les-attaques-de-leurs-agents-ia/",
+      "date": "2026-12-07T07:42:33.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-07T09:42:16.753Z"
+    },
+    {
+      "titre": "AMD décline la puce du Steam Deck pour les PC portables",
+      "lien": "https://next.ink/272428/amd-decline-la-puce-du-steam-deck-pour-les-pc-portables/",
+      "date": "2026-12-07T07:18:00.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-07T09:42:16.753Z"
+    },
+    {
+      "titre": "Eine Alternative zur Schufa: Neue Studie zeigt, wie Kredit-Scoring in Deutschland endlich fairer wird",
+      "lien": "https://algorithmwatch.org/de/eine-alternative-zur-schufa-neue-studie-zeigt-wie-kredit-scoring-in-deutschland-endlich-fairer-wird/",
+      "date": "2026-12-07T07:00:00.000Z",
+      "extrait": "Über zwei Jahre hat AlgorithmWatch dazu geforscht, wie Bonitätsbewertungen in Deutschland fairer und transparenter werden können. Die FOCiS-Studie stellt vier klare Forderungen auf.",
+      "source_id": "algorithmwatch",
+      "source": "AlgorithmWatch",
+      "themes": [
+        "ia",
+        "libertes"
+      ],
+      "modules": [
+        "ia-decident",
+        "ia-surveiller"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-07T09:42:16.753Z"
+    },
+    {
+      "titre": "☕️ WhatsApp active les discussions de groupe avec les messageries tierces dans l’UE",
+      "lien": "https://next.ink/brief-article/whatsapp-active-les-discussions-de-groupe-avec-les-messageries-tierces-dans-lue/",
+      "date": "2026-12-07T06:46:17.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [
+        "economie",
+        "etats-regulation",
+        "pagerank"
+      ],
+      "langue": "fr",
+      "vu_le": "2026-12-07T09:42:16.753Z"
+    },
+    {
+      "titre": "FOCiS – Faires und offenes Kredit-Scoring",
+      "lien": "https://algorithmwatch.org/de/focis/",
+      "date": "2026-12-07T06:00:00.000Z",
+      "extrait": "Über zwei Jahre haben wir mithilfe von Gutachten, Vergleichsstudien und Stakeholder-Workshops geprüft, wie ein „Faires und offenes Kredit-Scoring“ („Fair Open Credit Scoring“, FOCiS) aussehen müsste, damit die…",
+      "source_id": "algorithmwatch",
+      "source": "AlgorithmWatch",
+      "themes": [
+        "ia",
+        "libertes"
+      ],
+      "modules": [
+        "ia-decident",
+        "ia-surveiller"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-07T09:42:16.753Z"
+    },
+    {
+      "titre": "What would it really mean if RSA and ECC were ‘broken’",
+      "lien": "https://blog.apnic.net/2026/12/07/what-would-it-really-mean-if-rsa-and-ecc-were-broken/",
+      "date": "2026-12-07T05:00:00.000Z",
+      "extrait": "RSA underpins the security of the modern Internet and a lot of non-Internet technology systems. What happens if it breaks?",
+      "source_id": "apnic-blog",
+      "source": "APNIC",
+      "themes": [
+        "reseau"
+      ],
+      "modules": [
+        "adresses-ip",
+        "gouvernance-technique"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-07T09:42:16.753Z"
+    },
+    {
+      "titre": "APNIC EC appoints Bertrand Cherrier to NRO NC and Seluvaia Kauvaka to IANA RC",
+      "lien": "https://blog.apnic.net/2026/12/07/apnic-ec-appoints-bertrand-cherrier-to-nro-nc-and-seluvaia-kauvaka-to-iana-rc/",
+      "date": "2026-12-07T01:44:17.000Z",
+      "extrait": "The APNIC Executive Council has appointed Bertrand Cherrier to the NRO NC for 2027 and Seluvaia Kauvaka to the IANA RC for 2027–2028. Both will represent the APNIC region in their respective roles.",
+      "source_id": "apnic-blog",
+      "source": "APNIC",
+      "themes": [
+        "reseau"
+      ],
+      "modules": [
+        "adresses-ip",
+        "gouvernance-technique"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-07T09:42:16.753Z"
+    },
     {
       "titre": "Les résultats de notre concours et la liste des 15 gagnants… alors heureux ?",
       "lien": "https://next.ink/266061/les-resultats-de-notre-concours-et-la-liste-des-15-gagnants-alors-heureux/",
