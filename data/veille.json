@@ -1,6 +1,262 @@
 {
-  "genere_le": "2026-12-07T17:30:17.206Z",
+  "genere_le": "2026-12-08T17:08:41.312Z",
   "items": [
+    {
+      "titre": "☕️ OpenAI, Microsoft, NVIDIA et Notion veulent rendre le contexte des agents interopérable",
+      "lien": "https://next.ink/brief-article/openai-microsoft-nvidia-et-notion-veulent-rendre-le-contexte-des-agents-interoperable/",
+      "date": "2026-12-08T16:32:00.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-08T17:08:41.312Z"
+    },
+    {
+      "titre": "IA générative et télétravail : le remake de Rayman cache un message contre Ubisoft",
+      "lien": "https://next.ink/272965/ia-generative-et-teletravail-le-remake-de-rayman-cache-un-message-contre-ubisoft/",
+      "date": "2026-12-08T16:01:00.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-08T17:08:41.312Z"
+    },
+    {
+      "titre": "Copyright : le New York Times attaque SpaceX pour l’entrainement de Grok",
+      "lien": "https://next.ink/272891/copyright-le-new-york-times-attaque-spacex-pour-lentrainement-de-grok/",
+      "date": "2026-12-08T15:44:15.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [
+        "ia-creer"
+      ],
+      "langue": "fr",
+      "vu_le": "2026-12-08T17:08:41.312Z"
+    },
+    {
+      "titre": "Le gouvernement officialise huit nouveaux réacteurs nucléaires EPR2 et quatre sites",
+      "lien": "https://next.ink/272948/le-gouvernement-officialise-huit-nouveaux-reacteurs-nucleaires-epr2-et-quatre-sites/",
+      "date": "2026-12-08T15:28:36.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-08T17:08:41.312Z"
+    },
+    {
+      "titre": "Comment Next teste les IA qui génèrent du code : scripts, Rust piégé, assembleur, debug…",
+      "lien": "https://next.ink/272438/comment-next-teste-les-ia-qui-generent-du-code-script-rust-piege-assembleur-debug/",
+      "date": "2026-12-08T14:44:33.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-08T17:08:41.312Z"
+    },
+    {
+      "titre": "☕️ Suno veut étiqueter la musique IA contenant une dose de créativité humaine",
+      "lien": "https://next.ink/brief-article/suno-veut-etiqueter-la-musique-ia-contenant-une-dose-de-creativite-humaine/",
+      "date": "2026-12-08T14:22:47.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-08T17:08:41.312Z"
+    },
+    {
+      "titre": "Royaume-Uni : le blocage des réseaux sociaux aux moins de 16 ans prévu pour mai 2027",
+      "lien": "https://next.ink/272797/royaume-uni-le-blocage-des-reseaux-sociaux-aux-moins-de-16-ans-prevu-pour-mai-2027/",
+      "date": "2026-12-08T13:44:18.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-08T17:08:41.312Z"
+    },
+    {
+      "titre": "La CNIL, Inria, le PEReN et l’ANSSI publient PANAME, la librairie en source ouverte pour évaluer la confidentialité des modèles d’IA",
+      "lien": "https://www.cnil.fr/fr/paname",
+      "date": "2026-12-08T12:00:00.000Z",
+      "extrait": "À l’occasion de la journée Evaluation et sécurité de l’IA de l’INESIA du 7&nbsp;décembre 2026, la CNIL, Inria, le PEReN et l’ANSSI annoncent la publication de la première version de PANAME, un outil standardisé d’audit…",
+      "source_id": "cnil",
+      "source": "CNIL",
+      "themes": [
+        "regulation"
+      ],
+      "modules": [
+        "etats-regulation",
+        "surveillance-vie-privee"
+      ],
+      "langue": "fr",
+      "vu_le": "2026-12-08T17:08:41.312Z"
+    },
+    {
+      "titre": "Dangling DNS in DMARC: An Expired Reporting Endpoint for 80 Dutch Organisations",
+      "lien": "https://labs.ripe.net/author/alex-shakhov/dangling-dns-in-dmarc-an-expired-reporting-endpoint-for-80-dutch-organisations/",
+      "date": "2026-12-08T11:11:02.000Z",
+      "extrait": "While scanning Dutch domains, we found 80 DMARC records pointing to the same reporting address on an expired domain. We registered the domain and began receiving reports. Here’s what they revealed.",
+      "source_id": "ripe-labs",
+      "source": "RIPE Labs",
+      "themes": [
+        "reseau",
+        "gouvernance"
+      ],
+      "modules": [
+        "gouvernance-technique"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-08T17:08:41.312Z"
+    },
+    {
+      "titre": "☕️ DMA : Amazon Web Services et Microsoft Azure sont désormais des contrôleurs d’accès",
+      "lien": "https://next.ink/brief-article/dma-amazon-web-services-et-microsoft-azure-sont-desormais-des-controleurs-dacces/",
+      "date": "2026-12-08T10:38:00.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [
+        "economie",
+        "etats-regulation",
+        "pagerank"
+      ],
+      "langue": "fr",
+      "vu_le": "2026-12-08T17:08:41.312Z"
+    },
+    {
+      "titre": "Commission designates Amazon's and Microsoft's cloud services under the Digital Markets Act",
+      "lien": "https://digital-strategy.ec.europa.eu/en/news/commission-designates-amazons-and-microsofts-cloud-services-under-digital-markets-act",
+      "date": "2026-12-08T08:16:28.000Z",
+      "extrait": "Commission designates Amazon's and Microsoft's cloud services under the Digital Markets Act baertal Tue, 12/08/2026 - 09:16 The European Commission has today designated the first gatekeepers for cloud computing…",
+      "source_id": "commission-numerique",
+      "source": "Commission européenne (stratégie numérique)",
+      "themes": [
+        "regulation"
+      ],
+      "modules": [
+        "economie",
+        "etats-regulation",
+        "pagerank"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-08T17:08:41.312Z"
+    },
+    {
+      "titre": "Calypso’s Voyage: Charting Traceroute Paths Through Submarine Cables",
+      "lien": "https://pulse.internetsociety.org/en/blog/2026/12/calypsos-voyage-charting-traceroute-paths-through-submarine-cables/",
+      "date": "2026-12-08T06:48:48.000Z",
+      "extrait": "Calypso is a new framework that infers which submarine cables observed Internet paths may traverse and where networks may share dependencies.",
+      "source_id": "isoc-pulse",
+      "source": "Internet Society Pulse (coupures)",
+      "themes": [
+        "gouvernance",
+        "libertes"
+      ],
+      "modules": [
+        "etats-regulation"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-08T17:08:41.312Z"
+    },
+    {
+      "titre": "EFF to Supreme Court: Apple Can’t Evade Court Orders Meant to Protect Competition",
+      "lien": "https://www.eff.org/deeplinks/2026/12/eff-supreme-court-apple-cant-evade-court-orders-meant-protect-competition",
+      "date": "2026-12-08T02:58:45.000Z",
+      "extrait": "When you buy a phone, even an iPhone, you should be able to learn about cheaper ways to purchase digital content, including subscriptions, premium app features, ebooks, and games. But for years, Apple* has banned app…",
+      "source_id": "eff",
+      "source": "Electronic Frontier Foundation",
+      "themes": [
+        "libertes"
+      ],
+      "modules": [],
+      "langue": "en",
+      "vu_le": "2026-12-08T17:08:41.312Z"
+    },
+    {
+      "titre": "Network Time at IETF 127",
+      "lien": "https://blog.apnic.net/2026/12/08/network-time-at-ietf-127/",
+      "date": "2026-12-07T23:56:14.000Z",
+      "extrait": "Some Network Time Protocol (NTP) highlights from IETF 127, ranging from bootstrapping problems and the last call for NTPv5, to the 2036 rollover and time in deep space.",
+      "source_id": "apnic-blog",
+      "source": "APNIC",
+      "themes": [
+        "reseau"
+      ],
+      "modules": [
+        "adresses-ip",
+        "gouvernance-technique"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-08T17:08:41.312Z"
+    },
+    {
+      "titre": "Apps for Detecting Hidden Cameras Generally Don't Work, EFF Report Finds",
+      "lien": "https://www.eff.org/press/releases/apps-detecting-hidden-cameras-generally-dont-work-eff-report-finds",
+      "date": "2026-12-07T20:00:33.000Z",
+      "extrait": "Poor-performing Apps Could Lull Vulnerable People into False Sense of Security SAN FRANCISCO – The top 20 hidden camera detector apps on the market are highly unreliable, potentially creating a dangerous false sense of…",
+      "source_id": "eff",
+      "source": "Electronic Frontier Foundation",
+      "themes": [
+        "libertes"
+      ],
+      "modules": [],
+      "langue": "en",
+      "vu_le": "2026-12-08T17:08:41.312Z"
+    },
+    {
+      "titre": "Are Frankenstein and Dracula in the Public Domain?",
+      "lien": "https://blog.archive.org/2026/12/07/frankenstein-dracula-pd/",
+      "date": "2026-12-07T20:00:00.000Z",
+      "extrait": "In 2027, the films Frankenstein and Dracula (1931) will enter the public domain in the United States. The sharp-minded reader might wonder: aren’t these already in the public domain? Well, […] The post Are Frankenstein…",
+      "source_id": "internet-archive",
+      "source": "Internet Archive",
+      "themes": [
+        "savoirs"
+      ],
+      "modules": [
+        "savoirs"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-08T17:08:41.312Z"
+    },
     {
       "titre": "Ibou lance son moteur de recherche « 100 % français »",
       "lien": "https://next.ink/272610/ibou-lance-son-moteur-de-recherche-100-francais/",
@@ -270,6 +526,20 @@
       ],
       "langue": "en",
       "vu_le": "2026-12-07T09:42:16.753Z"
+    },
+    {
+      "titre": "We Tested 20 Apps That Claim to Find Hidden Cameras: They Were Confusing, Often Unreliable, and Sometimes Useless",
+      "lien": "https://www.eff.org/deeplinks/2026/12/we-tested-20-apps-claim-find-hidden-cameras-they-were-confusing-often-unreliable",
+      "date": "2026-12-07T04:25:27.000Z",
+      "extrait": "While surveillance is widespread in public spaces , most people expect privacy in their own homes, or in places they stay temporarily. Yet people have reported finding hidden cameras in Airbnbs, disguised as or within…",
+      "source_id": "eff",
+      "source": "Electronic Frontier Foundation",
+      "themes": [
+        "libertes"
+      ],
+      "modules": [],
+      "langue": "en",
+      "vu_le": "2026-12-08T17:08:41.312Z"
     },
     {
       "titre": "APNIC EC appoints Bertrand Cherrier to NRO NC and Seluvaia Kauvaka to IANA RC",
