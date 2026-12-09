@@ -40,6 +40,8 @@ tant que sa grille n'existe pas ou qu'il y reste une case vide.
   sources primaires passent d'abord.
 - Un fait surprenant ou contesté a deux sources indépendantes.
 - Wikipédia n'apparaît qu'en « pour aller plus loin ».
+- Citations courtes, entre guillemets, avec leur source ; aucun tableau ni
+  aucune figure de tiers repris sans sa licence (`docs/SOURCES.md`, « Droits »).
 - Ce qui bouge vite (lois, procès, chiffres) est marqué « état au [date] »,
   et la page porte le marqueur ⏳ « évolutif ».
 - Aucun « premier·e X » ni « inventé par » sans nuance ; l'histoire n'est pas

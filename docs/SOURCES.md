@@ -64,6 +64,33 @@ inventer une. Un test vérifie que chaque lien d'archive pointe vers une capture
 datée de `web.archive.org`. Le 1er décembre 2026, 225 sources n'avaient encore
 aucune capture.
 
+## Droits : citer, reprendre
+
+Règles fixées le 9 décembre 2026 (issue #56).
+
+- **Les faits et les chiffres ne sont pas protégés.** Les citer avec leur
+  source (auteur, titre, année, lien) suffit, quel que soit l'éditeur (AIE,
+  USGS, ONU, Arcep…). Cette forme vaut aussi attribution au sens des licences
+  CC BY de ces producteurs.
+- **Reprendre un tableau, une figure ou un jeu de données tel quel**, c'est
+  autre chose : on applique alors la licence du producteur, avec la forme
+  d'attribution qu'elle demande. Par exemple, pour l'AIE (CC BY 4.0) : « IEA
+  (2025), *Energy and AI*, IEA, Paris, licence CC BY 4.0 », et la mention
+  « modifié » si on a adapté. Pour l'USGS (domaine public), la source suffit.
+  Pour un jeu sous Licence Ouverte (Etalab 2.0), citer le producteur et la
+  date de mise à jour du jeu. Aujourd'hui, en dehors des illustrations de
+  Wikimedia Commons (reprises avec leur licence, voir `docs/ILLUSTRATIONS.md`),
+  le site ne reprend aucun tableau ni aucune figure de tiers : ses schémas
+  sont redessinés à partir des chiffres.
+- **Citations** : courtes, entre guillemets, avec leur auteur et leur source
+  (droit de citation, article L122-5 du code de la propriété intellectuelle).
+  Repère : quelques phrases au plus, jamais un paragraphe entier d'une œuvre.
+  Les textes officiels (lois, règlements, décisions de justice) peuvent être
+  cités plus longuement. Une traduction maison est aussi une citation : même
+  règle, avec la mention « traduction des Rouages du net ».
+  Relevé du 9 décembre 2026 : aucune citation de plus de 40 mots, sauf la
+  définition de l'IA du règlement européen (62 mots, texte officiel).
+
 ## Dossiers de sources
 
 Les recherches détaillées (faits vérifiés, sources, archives, labels

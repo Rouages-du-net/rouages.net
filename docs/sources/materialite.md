@@ -216,11 +216,15 @@ Repris des dossiers déjà vérifiés du dépôt (non relus ici, sauf mention) :
   — P — fr — **[lu]** (résumé, §1.1, §2.4)
 - [D5] Groupement CLIK (L. de Montenay, B. Petit, C. Diguet, E. Fourboul)
   pour l'ADEME, *Prospective d'évolution des consommations des centres de
-  données en France de 2024 à 2060*, rapport final, janvier 2026 — copie
-  hébergée par *Édition Multimédi@* :
-  https://www.editionmultimedia.fr/wp-content/uploads/2026/01/Rapport-de-lAdeme-sur-la-consommation-les-datacenters-06-01-26.pdf
-  — P — fr — **[lu]** (synthèse, p. 8-12). À remplacer par l'URL de la
-  librairie ADEME (voir « Liens bloqués »).
+  données en France de 2024 à 2060*, rapport final, janvier 2026 — page
+  officielle de la librairie ADEME (mise en ligne le 06/01/2026, rapport
+  final et synthèse) :
+  https://librairie.ademe.fr/energies/8910-prospective-d-evolution-des-consommations-des-data-centers-a-court-moyen-et-long-terme-de-2024-a-2060.html
+  — P — fr — **[lu]** (synthèse, p. 8-12, lue d'abord dans la copie hébergée
+  par *Édition Multimédi@*,
+  https://www.editionmultimedia.fr/wp-content/uploads/2026/01/Rapport-de-lAdeme-sur-la-consommation-les-datacenters-06-01-26.pdf ;
+  page de la librairie ouverte le 9 décembre 2026 : titre, auteurs et date
+  concordent).
 - [D6] Connaissance des Énergies, « Data centers en France : quelle
   consommation d'électricité à venir ? », mis à jour le 12/01/2026 —
   https://www.connaissancedesenergies.org/data-centers-en-france-quelle-consommation-delectricite-venir
@@ -773,7 +777,7 @@ contrôle (GEM 2024).
 | https://www.iea.org/commentaries/the-carbon-footprint-of-streaming-video-fact-checking-the-headlines | Version AIE du calcul streaming (kWh par heure, détail terminal/réseau/centre) |
 | https://www.iea.org/reports/global-critical-minerals-outlook-2025 | Part de la Chine dans le raffinage (terres rares, cobalt, graphite) |
 | https://eta-publications.lbl.gov/sites/default/files/2024-12/lbnl-2024-united-states-data-center-energy-usage-report.pdf | États-Unis : 176 TWh en 2023 (4,4 %), projections 2028, eau directe |
-| https://librairie.ademe.fr/ (fiche « Prospective d'évolution des consommations des centres de données… 2024 à 2060 ») | URL officielle du rapport [D5], à substituer à la copie d'*Édition Multimédi@* |
+| https://librairie.ademe.fr/ (fiche « Prospective d'évolution des consommations des centres de données… 2024 à 2060 ») | Réglé le 9 décembre 2026 : la fiche de la librairie s'ouvre, elle remplace la copie d'*Édition Multimédi@* dans [D5] |
 | https://infos.ademe.fr/magazine-janvier-2025/numerique-quel-impact-environnemental-en-2022/ | Synthèse ADEME grand public de [D4] (403) |
 | https://www.rte-france.com/ (Bilan prévisionnel 2025, chapitre consommation) | Fourchettes TWh des centres de données 2030-2035 |
 | https://www.pnas.org/doi/10.1073/pnas.2212037120 | Texte complet de Gulley 2023 (méthode, enfants) — 403 |
