@@ -1,6 +1,314 @@
 {
-  "genere_le": "2026-12-08T17:08:41.312Z",
+  "genere_le": "2026-12-09T19:24:37.351Z",
   "items": [
+    {
+      "titre": "Congress Can Take Action Now To Restore Strong Patent Reviews",
+      "lien": "https://www.eff.org/deeplinks/2026/12/congress-can-take-action-now-restore-strong-patent-reviews",
+      "date": "2026-12-09T18:01:09.000Z",
+      "extrait": "Small business owners and independent software developers are already beset by the thousands of bad software patents that get asserted every year. Now, they’re losing the rights they have to effectively challenge…",
+      "source_id": "eff",
+      "source": "Electronic Frontier Foundation",
+      "themes": [
+        "libertes"
+      ],
+      "modules": [],
+      "langue": "en",
+      "vu_le": "2026-12-09T19:24:37.351Z"
+    },
+    {
+      "titre": "🔞 New Year, New Age Gates | EFFector 38.22",
+      "lien": "https://www.eff.org/deeplinks/2026/12/new-year-new-age-gates-effector-3822",
+      "date": "2026-12-09T17:02:25.000Z",
+      "extrait": "Come January 2027, everyday social media browsing in two of the country's largest states will look noticeably different. Under the guise of safety, age-gating mandates in California and New York will trade away…",
+      "source_id": "eff",
+      "source": "Electronic Frontier Foundation",
+      "themes": [
+        "libertes"
+      ],
+      "modules": [],
+      "langue": "en",
+      "vu_le": "2026-12-09T19:24:37.351Z"
+    },
+    {
+      "titre": "Celebrate “The Joy of the Public Domain” with the Internet Archive in January",
+      "lien": "https://blog.archive.org/2026/12/09/celebrate-the-joy-of-the-public-domain-with-the-internet-archive-in-january/",
+      "date": "2026-12-09T16:55:16.000Z",
+      "extrait": "Every January, a new collection of creative works enters the public domain in the United States, opening up new possibilities for discovery, creativity, and reuse. In January 2027, creative works […] The post Celebrate…",
+      "source_id": "internet-archive",
+      "source": "Internet Archive",
+      "themes": [
+        "savoirs"
+      ],
+      "modules": [
+        "savoirs"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-09T19:24:37.351Z"
+    },
+    {
+      "titre": "EFF and 11 Civil Society Groups Urge Government to Protect Transparency as UK Launches “British FBI”",
+      "lien": "https://www.eff.org/deeplinks/2026/12/eff-and-11-civil-society-groups-urge-government-protect-transparency-uk-launches",
+      "date": "2026-12-09T16:36:19.000Z",
+      "extrait": "EFF and 11 other civil society groups have written to the UK Home Secretary Shabana Mahmood warning that the government’s planned National Police Service (NPS)—billed as the centerpiece of a major policing overhaul and…",
+      "source_id": "eff",
+      "source": "Electronic Frontier Foundation",
+      "themes": [
+        "libertes"
+      ],
+      "modules": [],
+      "langue": "en",
+      "vu_le": "2026-12-09T19:24:37.351Z"
+    },
+    {
+      "titre": "☕️ Flock : Thermostat Ikea tout feu tout flamme",
+      "lien": "https://next.ink/brief-article/thermostat-ikea-tout-feu-tout-flamme/",
+      "date": "2026-12-09T16:28:00.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-09T19:24:37.351Z"
+    },
+    {
+      "titre": "On a testé le thermostat connecté d’Ikea à 20 euros, une bonne surprise !",
+      "lien": "https://next.ink/273008/on-a-teste-le-thermostat-connecte-dikea-a-20-euros-une-bonne-surprise/",
+      "date": "2026-12-09T16:05:33.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-09T19:24:37.351Z"
+    },
+    {
+      "titre": "☕️ Les Pixel 6 et 6 Pro ont reçu leur dernier lot de correctifs",
+      "lien": "https://next.ink/brief-article/les-pixel-6-et-6-pro-ont-recu-leur-dernier-lot-de-correctifs/",
+      "date": "2026-12-09T16:00:53.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-09T19:24:37.351Z"
+    },
+    {
+      "titre": "Affaire Spotify : Apple conteste son amende de 1,84 milliard d’euros",
+      "lien": "https://next.ink/273085/affaire-spotify-apple-conteste-son-amende-de-184-milliard-deuros/",
+      "date": "2026-12-09T15:32:00.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-09T19:24:37.351Z"
+    },
+    {
+      "titre": "« L’IA échappe au contrôle humain » : Microsoft réclame un cadre juridique contraignant",
+      "lien": "https://next.ink/273065/lia-echappe-au-controle-humain-microsoft-reclame-un-cadre-juridique-contraignant/",
+      "date": "2026-12-09T15:05:40.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-09T19:24:37.351Z"
+    },
+    {
+      "titre": "☕️ Spotify se porte bien et licencie 400 personnes",
+      "lien": "https://next.ink/brief-article/spotify-se-porte-bien-et-licencie-400-personnes/",
+      "date": "2026-12-09T14:09:23.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-09T19:24:37.351Z"
+    },
+    {
+      "titre": "Engineering for Continuity in RPKI Certification",
+      "lien": "https://labs.ripe.net/author/job/engineering-for-continuity-in-rpki-certification/",
+      "date": "2026-12-09T14:00:37.000Z",
+      "extrait": "On 18 November 2026 the RIPE NCC published a renewed RPKI Trust Anchor certificate before the start of its usability period. Some validators fell back to a previously fetched, still-valid certificate. Others rejected…",
+      "source_id": "ripe-labs",
+      "source": "RIPE Labs",
+      "themes": [
+        "reseau",
+        "gouvernance"
+      ],
+      "modules": [
+        "gouvernance-technique"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-09T19:24:37.351Z"
+    },
+    {
+      "titre": "Dons aux associations, épisode 15",
+      "lien": "https://linuxfr.org/news/dons-aux-associations-episode-15",
+      "date": "2026-12-09T13:27:35.000Z",
+      "extrait": "",
+      "source_id": "linuxfr",
+      "source": "LinuxFr.org",
+      "themes": [
+        "reseau"
+      ],
+      "modules": [
+        "linux"
+      ],
+      "langue": "fr",
+      "vu_le": "2026-12-09T19:24:37.351Z"
+    },
+    {
+      "titre": "Nextcloud va intégrer Tchap et Visio d’Ariane dans sa suite",
+      "lien": "https://next.ink/273020/nextcloud-va-integrer-tchap-et-visio-dariane-dans-sa-suite/",
+      "date": "2026-12-09T10:00:58.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-09T19:24:37.351Z"
+    },
+    {
+      "titre": "Anthropic CEO Admitted He Approved LibGen Torrenting, Music Publishers Say",
+      "lien": "https://torrentfreak.com/anthropic-ceo-admitted-approving-libgen-torrenting-music-publishers-say/",
+      "date": "2026-12-09T09:25:33.000Z",
+      "extrait": "",
+      "source_id": "torrentfreak",
+      "source": "TorrentFreak",
+      "themes": [
+        "savoirs"
+      ],
+      "modules": [
+        "savoirs"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-09T19:24:37.351Z"
+    },
+    {
+      "titre": "Patch Tuesday : plus de 1 300 failles corrigées par Microsoft le 8 décembre",
+      "lien": "https://next.ink/273006/patch-tuesday-plus-de-1-300-failles-corrigees-par-microsoft-le-8-decembre/",
+      "date": "2026-12-09T08:46:20.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-09T19:24:37.351Z"
+    },
+    {
+      "titre": "Recapping PIMF Washington, D.C.: Bridging Internet Research and Public Policy",
+      "lien": "https://pulse.internetsociety.org/en/blog/2026/12/recapping-pimf-washington-dc-bridging-internet-research-and-public-policy/",
+      "date": "2026-12-09T03:49:00.000Z",
+      "extrait": "How do we turn Internet measurement into meaningful action?",
+      "source_id": "isoc-pulse",
+      "source": "Internet Society Pulse (coupures)",
+      "themes": [
+        "gouvernance",
+        "libertes"
+      ],
+      "modules": [
+        "etats-regulation"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-09T19:24:37.351Z"
+    },
+    {
+      "titre": "What South Korea’s PQC pilots could teach Asia Pacific operators about QUIC",
+      "lien": "https://blog.apnic.net/2026/12/09/what-south-koreas-pqc-pilots-could-teach-asia-pacific-operators-about-quic/",
+      "date": "2026-12-09T03:34:01.000Z",
+      "extrait": "Guest Post: South Korea is testing post-quantum cryptography on live infrastructure, offering valuable lessons for network operators across the Asia Pacific region. For QUIC deployments, larger post-quantum handshakes…",
+      "source_id": "apnic-blog",
+      "source": "APNIC",
+      "themes": [
+        "reseau"
+      ],
+      "modules": [
+        "adresses-ip",
+        "gouvernance-technique",
+        "se-proteger"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-09T19:24:37.351Z"
+    },
+    {
+      "titre": "Keeping the Public in the Dark? There’s an Award for That.",
+      "lien": "https://www.eff.org/deeplinks/2026/12/keeping-public-dark-theres-award",
+      "date": "2026-12-08T20:22:30.000Z",
+      "extrait": "Government secrecy deserves the spotlight. The Electronic Frontier Foundation and MuckRock are seeking nominations for the 2027 Foilies. This post was originally written by MuckRock editor Anna Massoglia and published…",
+      "source_id": "eff",
+      "source": "Electronic Frontier Foundation",
+      "themes": [
+        "libertes"
+      ],
+      "modules": [],
+      "langue": "en",
+      "vu_le": "2026-12-09T19:24:37.351Z"
+    },
+    {
+      "titre": "Grammalecte Android : un correcteur grammatical libre et hors ligne pour Android",
+      "lien": "https://linuxfr.org/news/grammalecte-android-un-correcteur-grammatical-libre-et-hors-ligne-pour-android",
+      "date": "2026-12-08T17:35:01.000Z",
+      "extrait": "",
+      "source_id": "linuxfr",
+      "source": "LinuxFr.org",
+      "themes": [
+        "reseau"
+      ],
+      "modules": [
+        "linux"
+      ],
+      "langue": "fr",
+      "vu_le": "2026-12-09T19:24:37.351Z"
+    },
+    {
+      "titre": "Nouveautés de décembre 2026 de la communauté Scenari",
+      "lien": "https://linuxfr.org/news/nouveautes-de-decembre-2026-de-la-communaute-scenari",
+      "date": "2026-12-08T17:17:08.000Z",
+      "extrait": "",
+      "source_id": "linuxfr",
+      "source": "LinuxFr.org",
+      "themes": [
+        "reseau"
+      ],
+      "modules": [
+        "linux"
+      ],
+      "langue": "fr",
+      "vu_le": "2026-12-09T19:24:37.351Z"
+    },
     {
       "titre": "☕️ OpenAI, Microsoft, NVIDIA et Notion veulent rendre le contexte des agents interopérable",
       "lien": "https://next.ink/brief-article/openai-microsoft-nvidia-et-notion-veulent-rendre-le-contexte-des-agents-interoperable/",
