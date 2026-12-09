@@ -1,0 +1,99 @@
+---
+// Coin des profs : utiliser les modules en classe, les imprimer, les réutiliser.
+// Données : src/data/profs.ts ; dossier : docs/sources/profs.md.
+import Base from '../../layouts/Base.astro';
+import MiseAJour from '../../components/MiseAJour.astro';
+import Sources from '../../components/Sources.astro';
+import { FICHES_PROFS, PROGRAMMES, VERIFIE } from '../../data/profs';
+import { SOURCES_PROFS } from '../../data/profs-sources';
+---
+<Base title="Coin des profs" description="Utiliser les modules des Rouages du net en classe : durée, lien avec les programmes de SNT, NSI et BTS SIO, questions pour la classe, version imprimable, licence libre.">
+  <p class="tag" data-pagefind-ignore>Pour enseigner</p>
+  <h1>Coin des profs</h1>
+  <MiseAJour date={VERIFIE} evolutif="programme de SNT en cours de refonte" />
+  <p class="chapo">
+    Chaque module peut servir de support de cours, de lecture à la maison ou de base pour un débat. Pour chacun, une
+    fiche donne une durée indicative, le public visé, les points des programmes officiels qu'il traite et trois
+    questions pour la classe.
+  </p>
+
+  <h2 id="en-classe">En classe</h2>
+  <ul class="texte">
+    <li><strong>Trois niveaux de lecture.</strong> 🟢 l'essentiel, 🟡 pour aller plus loin, 🔴 dans le détail : on choisit en haut de chaque module, et le choix vaut pour tout le site.</li>
+    <li><strong>Au vidéoprojecteur.</strong> Le mode « une étape par écran » affiche une étape à la fois, avec des boutons précédent / suivant ; les animations avancent pas à pas, au clavier comme à la souris.</li>
+    <li><strong>Sur papier.</strong> Imprimer un module (ou « Enregistrer en PDF ») donne une version complète au niveau choisi : encarts dépliés, chaque animation remplacée par sa description en texte, sources avec leur adresse en bas.</li>
+    <li><strong>Sans compte, sans pisteur.</strong> Rien à installer, aucune inscription ; les élèves peuvent lire sans JavaScript.</li>
+  </ul>
+
+  <h2 id="programmes">Les modules, programme par programme</h2>
+  <p class="texte">
+    Ne figurent ici que les points que le module traite vraiment ; les intitulés sont recopiés des textes officiels.
+    <strong>État au 9 décembre 2026 :</strong> le programme de SNT est celui de 2019, mais le ministère a demandé
+    en juillet 2026 sa refonte complète pour la rentrée 2027, avec une place pour l'intelligence artificielle ; cette
+    liste sera revue quand le nouveau programme sera publié.
+  </p>
+  {PROGRAMMES.map((p) => {
+    const lignes = FICHES_PROFS.flatMap((f) => f.programme.filter((c) => c.prog === p.id).map((c) => ({ f, c })));
+    return lignes.length > 0 && (
+      <section class="programme" aria-labelledby={`p-${p.id}`}>
+        <h3 id={`p-${p.id}`}>{p.nom}</h3>
+        <p class="texte-officiel"><a href={p.url}>{p.texte}</a></p>
+        <ul class="correspondances">
+          {lignes.map(({ f, c }) => (
+            <li><a href={`/profs/${f.slug}/`}>{f.titre}</a> — <span class="intitule">« {c.intitule} »</span> <span class="theme">({c.theme})</span></li>
+          ))}
+        </ul>
+      </section>
+    );
+  })}
+
+  <h2 id="fiches">Toutes les fiches</h2>
+  <div class="tableau" tabindex="0" role="region" aria-label="Fiches des modules : durée et public">
+    <table>
+      <thead><tr><th scope="col">Module</th><th scope="col">Durée</th><th scope="col">Public</th></tr></thead>
+      <tbody>
+        {FICHES_PROFS.map((f) => (
+          <tr><th scope="row"><a href={`/profs/${f.slug}/`}>{f.titre}</a></th><td>{f.duree}</td><td>{f.public.join(', ')}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="texte">Les durées sont des estimations à partir de la longueur des modules, pas des mesures en classe : vos retours nous aideront à les corriger.</p>
+
+  <h2 id="reutiliser">Réutiliser</h2>
+  <div class="texte">
+    <p>
+      Les textes et les animations du site sont sous licence <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">CC BY-SA 4.0</a> :
+      vous pouvez les copier, les distribuer, les adapter (polycopié, diaporama, exercice), y compris pour un usage
+      commercial, à condition de citer la source et de partager vos adaptations sous la même licence. Le code du site
+      est sous licence MIT.
+    </p>
+    <p>Formule de citation :</p>
+    <p class="citation"><cite>Les rouages du net</cite>, « [titre du module] », https://rouages.net/modules/[module]/, licence CC BY-SA 4.0.</p>
+    <p>
+      Exceptions : les illustrations venues de Wikimedia Commons gardent leur propre licence, indiquée sous chaque
+      image ; les courts extraits cités restent à leurs auteur·rices. Détails : <a href="/mentions-legales/">mentions légales</a>.
+    </p>
+    <p>
+      Vous utilisez un module en classe ? Une coquille, une question d'élève restée sans réponse ? Écrivez-nous à
+      <a href="mailto:contact@rouages.net">contact@rouages.net</a> : c'est ainsi que nous savons ce qui sert.
+    </p>
+  </div>
+
+  <Sources sources={SOURCES_PROFS} verifie={VERIFIE} />
+</Base>
+
+<style>
+  .chapo { font-size: 1.15rem; max-width: var(--mesure); }
+  .texte, .programme { max-width: var(--mesure); }
+  .texte li { margin-bottom: 0.4rem; }
+  .programme { margin-top: 1.5rem; }
+  .texte-officiel { font-size: 0.9rem; color: var(--muted); }
+  .correspondances li { margin-bottom: 0.4rem; overflow-wrap: anywhere; }
+  .theme { color: var(--muted); font-size: 0.9rem; }
+  .citation { padding: 0.6rem 0.9rem; border-left: 4px solid var(--accent); background: var(--card); overflow-wrap: anywhere; }
+  .tableau { overflow-x: auto; max-width: var(--mesure); }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { text-align: left; padding: 0.35rem 0.5rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tbody th { font-weight: 400; }
+</style>

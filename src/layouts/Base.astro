@@ -8,6 +8,7 @@ import '../styles/impression.css';
 import Rouage from '../components/Rouage.astro';
 import { AUDIENCE_ACTIVE, UMAMI_SRC, UMAMI_WEBSITE_ID } from '../lib/audience';
 import { existsSync } from 'node:fs';
+import { ficheProf } from '../data/profs';
 
 interface Props {
   title?: string;
@@ -23,6 +24,7 @@ const {
 const fullTitle = title ? `${title} · Les rouages du net` : 'Les rouages du net';
 const canonique = new URL(Astro.url.pathname, Astro.site).href;
 // La page 404 est servie à toutes les adresses inconnues : pas d'adresse canonique.
+const fichePourProfs = ficheProf(Astro.url.pathname.match(/^\/modules\/([^/]+)\/?$/)?.[1] ?? '');
 const pageErreur = /^\/404\/?$/.test(Astro.url.pathname);
 // Image d'aperçu propre à la page (scripts/og/pages.mjs), sinon celle du site.
 const nomImage = Astro.url.pathname.split('/').filter(Boolean).join('-');
@@ -103,11 +105,20 @@ const donnees = {
     </header>
     <main class="wrap" data-pagefind-body={indexer ? '' : undefined}>
       <slot />
+      {fichePourProfs && (
+        <aside class="pour-profs" aria-label="Pour les profs" data-pagefind-ignore>
+          <p>
+            <strong>Vous enseignez ?</strong> <a href={`/profs/${fichePourProfs.slug}/`}>Fiche pour la classe</a> (durée, programmes, questions)
+            · <a href="/profs/#reutiliser">réutiliser ce module</a>
+            <button type="button" class="bouton-imprimer" data-imprimer hidden>Imprimer ce module</button>
+          </p>
+        </aside>
+      )}
       {!pageErreur && <p class="pied-impression" data-pagefind-ignore>Imprimé depuis {canonique} — Les rouages du net, contenus sous licence CC BY-SA 4.0 : vous pouvez copier, distribuer et adapter ce document en citant la source.</p>}
     </main>
     <footer class="site">
       <div class="wrap">
-        <p>Les rouages du net — contenus sous licence CC BY-SA 4.0. Sans publicité, sans cookie{AUDIENCE_ACTIVE ? <>, avec une <a href="/a-propos/#confidentialite">mesure d'audience anonyme</a></> : ', sans mesure d’audience'}. <a href="/a-propos/">À propos</a> · <a href="https://github.com/Rouages-du-net/rouages.net">Code source</a> · <a href="/mentions-legales/">Mentions légales</a> · <a href="/veille/">Veille</a> · <a href="/veille/revues.xml">Flux Atom</a></p>
+        <p>Les rouages du net — contenus sous licence CC BY-SA 4.0. Sans publicité, sans cookie{AUDIENCE_ACTIVE ? <>, avec une <a href="/a-propos/#confidentialite">mesure d'audience anonyme</a></> : ', sans mesure d’audience'}. <a href="/a-propos/">À propos</a> · <a href="https://github.com/Rouages-du-net/rouages.net">Code source</a> · <a href="/mentions-legales/">Mentions légales</a> · <a href="/profs/">Coin des profs</a> · <a href="/veille/">Veille</a> · <a href="/veille/revues.xml">Flux Atom</a></p>
         <p class="clin">Fabriqué avec des rouages, des RFC et beaucoup de curiosité. Il paraît que des secrets se cachent ici et là… ↑ ↑ ↓ ↓</p>
       </div>
     </footer>

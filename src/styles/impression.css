@@ -16,7 +16,7 @@
   /* Ce qui sert à naviguer ou à manipuler ne s'imprime pas. */
   header.site, footer.site, .reglages, .frise, .ecran-nav, .mode-lecture, .selecteur-niveau,
   .anim-scene, .anim-commandes, .anim-legende, .clin-bulle, button, .seulement-ecran,
-  form[role='search'] { display: none !important; }
+  form[role='search'], .pour-profs { display: none !important; }
   .anim-repli { display: block !important; }
   html[data-lecture='ecrans'] .ecran { display: block !important; }
 
