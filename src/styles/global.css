@@ -251,3 +251,9 @@ html[data-phosphore] body::after {
 }
 /* Planche d'illustrations : plusieurs tirages côte à côte (src/components/Illustration.astro). */
 .planche { clear: both; display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 0 1.1rem; }
+
+/* Encart « Vous enseignez ? » en bas des modules (Base.astro). */
+.pour-profs { max-width: var(--mesure); margin: 2rem 0 0; padding: 0.7rem 1rem; border: 2px dashed var(--border); border-radius: 0.7rem; font-size: 0.95rem; }
+.pour-profs p { margin: 0; }
+.bouton-imprimer { font: inherit; margin-left: 0.4rem; min-height: 24px; background: var(--soleil); color: var(--sur-soleil); border: 2px solid var(--fg); border-radius: 0.5rem; padding: 0.15rem 0.6rem; cursor: pointer; }
+.bouton-imprimer[hidden] { display: none; }

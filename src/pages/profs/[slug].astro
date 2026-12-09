@@ -1,0 +1,70 @@
+---
+// Fiche « pour les profs » d'un module (données dans src/data/profs.ts).
+import Base from '../../layouts/Base.astro';
+import MiseAJour from '../../components/MiseAJour.astro';
+import Sources from '../../components/Sources.astro';
+import { FICHES_PROFS, VERIFIE, programme, type FicheProf } from '../../data/profs';
+import { SOURCES_PROFS } from '../../data/profs-sources';
+
+export function getStaticPaths() {
+  return FICHES_PROFS.map((f) => ({ params: { slug: f.slug }, props: { fiche: f } }));
+}
+
+const { fiche } = Astro.props as { fiche: FicheProf };
+const module = `/modules/${fiche.slug}/`;
+const ids = new Set(fiche.programme.map((c) => c.prog));
+const sources = SOURCES_PROFS.filter((s) => [...ids].some((id) => programme(id)?.url === s.url));
+---
+<Base title={`${fiche.titre} : fiche pour les profs`} description={`Le module « ${fiche.titre} » en classe : durée, public, points des programmes officiels traités, questions pour la classe.`}>
+  <p class="tag" data-pagefind-ignore><a href="/profs/">Coin des profs</a> · Fiche</p>
+  <h1>{fiche.titre}</h1>
+  <MiseAJour date={VERIFIE} />
+  <p class="lien-module"><a href={module}>Ouvrir le module</a> · imprimez-le depuis sa page, au niveau de lecture choisi.</p>
+
+  <dl class="identite">
+    <div><dt>Durée indicative</dt><dd>{fiche.duree}</dd></div>
+    <div><dt>Public</dt><dd>{fiche.public.join(', ')}</dd></div>
+  </dl>
+
+  <section class="texte">
+    <h2>Dans les programmes</h2>
+    {fiche.programme.length > 0 ? (
+      <ul>
+        {fiche.programme.map((c) => {
+          const p = programme(c.prog)!;
+          return <li><strong>{p.nom}</strong>, {c.theme} : « {c.intitule} »</li>;
+        })}
+      </ul>
+    ) : (
+      <p>Ce module ne correspond pas à un point précis des programmes de SNT, NSI ou BTS SIO : il se prête à la culture générale, à l'enseignement moral et civique ou à un débat.</p>
+    )}
+
+    <h2>Questions pour la classe</h2>
+    <ol>
+      {fiche.questions.map((q) => (
+        <li>{q.q} <span class="ou">→ étape <a href={`${module}#${q.etape}`}>{fiche.titresEtapes[q.etape]}</a></span></li>
+      ))}
+    </ol>
+    <p class="note">Les réponses sont dans le module, parfois dans un encart 🟡 ou 🔴 : choisissez le niveau de lecture en conséquence.</p>
+
+    <h2>Si le temps manque</h2>
+    <p>Les étapes à garder en priorité :</p>
+    <ul>
+      {fiche.etapes.map((e) => <li><a href={`${module}#${e.ancre}`}>{e.titre}</a></li>)}
+    </ul>
+  </section>
+
+  <p class="texte"><a href="/profs/#reutiliser">Réutiliser ce module</a> : licence CC BY-SA 4.0, formule de citation.</p>
+
+  <Sources sources={sources.length > 0 ? sources : SOURCES_PROFS} verifie={VERIFIE} />
+</Base>
+
+<style>
+  .texte, .lien-module { max-width: var(--mesure); }
+  .identite { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; margin: 1rem 0; }
+  .identite dt { font-size: 0.85rem; color: var(--muted); }
+  .identite dd { margin: 0; font-weight: 700; }
+  .texte li { margin-bottom: 0.45rem; overflow-wrap: anywhere; }
+  .ou { color: var(--muted); font-size: 0.9rem; }
+  .note { font-size: 0.9rem; color: var(--muted); }
+</style>

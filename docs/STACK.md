@@ -117,3 +117,30 @@ des fichiers versionnés d'Astro (`/_astro/`), et la page 404.
 - **CI** : `.github/workflows/tests.yml` sur chaque PR ; `deploy.yml` relance les
   tests avant l'envoi FTP ; `liens.yml` vérifie les liens le 3 de chaque mois
   (rapport dans le résumé de la tâche).
+
+## Performance
+
+Mesure : `node scripts/poids/mesurer.mjs` (après `npm run build`) liste les
+pages les plus lourdes : HTML, CSS, JavaScript chargé (morceaux importés
+compris) et images (pour chacune, la plus grande variante de son `srcset`,
+soit le pire cas). Les polices, communes à tout le site, sont à part.
+
+`tests/navigateur/poids.spec.ts` impose des plafonds, avant la compression
+gzip du serveur : 260 Ko de HTML, 80 Ko de CSS, 100 Ko de JavaScript,
+350 Ko par image et 900 Ko au total par page. État au 9 décembre 2026 : la
+page la plus lourde (`/modules/entree-a-la-page/`) pèse 670 Ko, dont 404 Ko
+d'images chargées à la demande (`loading="lazy"`). Si un plafond saute,
+alléger (image plus petite, module découpé) avant de le relever.
+
+Côté serveur (`public/.htaccess`) : compression gzip du HTML, du CSS et du
+JavaScript ; cache d'un an pour `/_astro/` (fichiers nommés par leur
+empreinte), revalidation à chaque visite pour le HTML.
+
+## Impression
+
+`src/styles/impression.css` et `src/scripts/impression.ts` : thème clair,
+encarts dépliés juste avant l'impression puis refermés, tous les écrans à la
+suite, version texte des animations à la place des scènes, réglages et
+navigation masqués, adresse des liens des sources, pied avec l'adresse de la
+page et la licence. Le niveau de lecture choisi est conservé. Testé par
+`tests/navigateur/impression.spec.ts`.
