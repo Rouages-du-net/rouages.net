@@ -1,0 +1,46 @@
+/* Impression et « Enregistrer en PDF » (pour la classe).
+   Toujours en thème clair, sans décor ; les animations cèdent la place à leur
+   version texte (.anim-repli) ; les encarts sont ouverts par src/scripts/impression.ts
+   juste avant l'impression ; les liens des sources affichent leur adresse. */
+@media print {
+  :root {
+    --bg: #fff; --card: #fff; --border: #b8bfd9; --fg: #000; --muted: #333;
+    --accent: #1a3aa8; --accent-2: #9c1c40; --soleil: #ffe680; --sur-soleil: #000;
+    --grille: transparent; --ombre: none;
+    color-scheme: light;
+  }
+  @page { margin: 15mm 14mm; }
+  html, body { background: #fff !important; color: #000; font-size: 11pt; line-height: 1.5; }
+  body { background-image: none !important; }
+
+  /* Ce qui sert à naviguer ou à manipuler ne s'imprime pas. */
+  header.site, footer.site, .reglages, .frise, .ecran-nav, .mode-lecture, .selecteur-niveau,
+  .anim-scene, .anim-commandes, .anim-legende, .clin-bulle, button, .seulement-ecran,
+  form[role='search'] { display: none !important; }
+  .anim-repli { display: block !important; }
+  html[data-lecture='ecrans'] .ecran { display: block !important; }
+
+  main.wrap { max-width: none; padding: 0; }
+  h1, h2, h3 { break-after: avoid; page-break-after: avoid; }
+  .etape { break-inside: auto; }
+  .encart, figure, table, pre, .definitions { break-inside: avoid; page-break-inside: avoid; }
+  details > summary { list-style: none; font-weight: 700; }
+  details > summary::-webkit-details-marker { display: none; }
+
+  /* Illustrations : plus petites, sans inclinaison. */
+  .photo { transform: none !important; float: right; max-width: 6cm !important; box-shadow: none !important; }
+  .agrafe { display: none !important; }
+
+  /* Adresse des liens externes, dans les sources et le texte. */
+  .sources a[href^='http']::after, main p a[href^='http']::after {
+    content: ' (' attr(href) ')';
+    font-size: 0.8em;
+    color: #333;
+    overflow-wrap: anywhere;
+  }
+  .sources a[href*='web.archive.org']::after { content: ''; }
+
+  /* Pied d'impression : d'où vient la page, sa licence. */
+  .pied-impression { display: block !important; margin-top: 1.5em; padding-top: 0.5em; border-top: 1px solid #999; font-size: 9pt; color: #333; }
+}
+.pied-impression { display: none; }

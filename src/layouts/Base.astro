@@ -4,6 +4,7 @@ import '@fontsource-variable/atkinson-hyperlegible-mono';
 import '@fontsource-variable/bricolage-grotesque';
 import '@fontsource/silkscreen';
 import '../styles/global.css';
+import '../styles/impression.css';
 import Rouage from '../components/Rouage.astro';
 import { AUDIENCE_ACTIVE, UMAMI_SRC, UMAMI_WEBSITE_ID } from '../lib/audience';
 import { existsSync } from 'node:fs';
@@ -102,6 +103,7 @@ const donnees = {
     </header>
     <main class="wrap" data-pagefind-body={indexer ? '' : undefined}>
       <slot />
+      {!pageErreur && <p class="pied-impression" data-pagefind-ignore>Imprimé depuis {canonique} — Les rouages du net, contenus sous licence CC BY-SA 4.0 : vous pouvez copier, distribuer et adapter ce document en citant la source.</p>}
     </main>
     <footer class="site">
       <div class="wrap">
@@ -112,6 +114,7 @@ const donnees = {
     <p class="clin-bulle" role="status" aria-live="polite" data-clin hidden></p>
     <script>
       import '../scripts/clins';
+      import '../scripts/impression';
     </script>
   </body>
 </html>
