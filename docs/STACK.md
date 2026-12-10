@@ -38,7 +38,10 @@ d'audience », et mentions légales).
 
 Recommandations de la CNIL à suivre **sur l'instance** : conserver les données
 **25 mois au plus**, et réexaminer cette durée de temps en temps (réglage ou
-purge périodique des anciennes données dans Umami).
+purge périodique des anciennes données dans Umami). **Réglé le 10 décembre
+2026** : l'éditeur a limité la conservation à 25 mois sur l'instance ; les
+pages À propos et Mentions légales l'indiquent. Si ce réglage change, mettre
+ces deux pages à jour.
 
 ## Arborescence
 
