@@ -1,6 +1,275 @@
 {
-  "genere_le": "2026-12-09T19:24:37.351Z",
+  "genere_le": "2026-12-10T21:19:14.419Z",
   "items": [
+    {
+      "titre": "2,9 Wh et 1 ml par requête ChatGPT : on plonge dans les eaux troubles d’OpenAI",
+      "lien": "https://next.ink/273514/29-wh-et-1-ml-par-requete-chatgpt-on-plonge-dans-les-eaux-troubles-dopenai/",
+      "date": "2026-12-10T17:09:20.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-10T21:19:14.419Z"
+    },
+    {
+      "titre": "☕️ La Commission européenne ne veut pas d’une IA qui vire les travailleurs",
+      "lien": "https://next.ink/brief-article/la-commission-europeenne-ne-veut-pas-dune-ia-qui-vire-les-travailleurs/",
+      "date": "2026-12-10T15:48:00.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-10T21:19:14.419Z"
+    },
+    {
+      "titre": "Cloudflare annonce le retrait de son résolveur DNS 1.1.1.1 de Belgique",
+      "lien": "https://next.ink/273515/cloudflare-annonce-le-retrait-de-son-resolveur-dns-1-1-1-1-de-belgique/",
+      "date": "2026-12-10T15:30:48.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-10T21:19:14.419Z"
+    },
+    {
+      "titre": "videolighting : lire les vraies couleurs d'une vidéo, sur ses bords, dans un worker",
+      "lien": "https://linuxfr.org/news/videolighting-lire-les-vraies-couleurs-d-une-video-sur-ses-bords-dans-un-worker",
+      "date": "2026-12-10T15:21:51.000Z",
+      "extrait": "",
+      "source_id": "linuxfr",
+      "source": "LinuxFr.org",
+      "themes": [
+        "reseau"
+      ],
+      "modules": [
+        "linux"
+      ],
+      "langue": "fr",
+      "vu_le": "2026-12-10T21:19:14.419Z"
+    },
+    {
+      "titre": "Apache corrige une nouvelle faille critique dans son module HTTP/2",
+      "lien": "https://next.ink/273523/apache-corrige-une-nouvelle-faille-critique-dans-son-module-http-2/",
+      "date": "2026-12-10T15:13:29.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-10T21:19:14.419Z"
+    },
+    {
+      "titre": "[Édito] Quand la NSA aboie, Anthropic muselle la cryptographie",
+      "lien": "https://next.ink/273207/edito-quand-la-nsa-aboie-anthropic-muselle-la-cryptographie/",
+      "date": "2026-12-10T14:39:28.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-10T21:19:14.419Z"
+    },
+    {
+      "titre": "Réseaux sociaux interdits aux ados : après 6 mois, la loi australienne peu efficace",
+      "lien": "https://next.ink/273361/reseaux-sociaux-interdits-aux-ados-apres-6-mois-la-loi-australienne-peu-efficace/",
+      "date": "2026-12-10T13:58:41.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-10T21:19:14.419Z"
+    },
+    {
+      "titre": "☕️ Sony précise le calendrier de la fin des disques PlayStation",
+      "lien": "https://next.ink/brief-article/sony-precise-le-calendrier-de-la-fin-des-disques-playstation/",
+      "date": "2026-12-10T12:35:22.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-10T21:19:14.419Z"
+    },
+    {
+      "titre": "Ordre du jour de la séance plénière du 10 décembre 2026",
+      "lien": "https://www.cnil.fr/fr/ordre-du-jour-de-la-seance-pleniere-du-10-decembre-2026",
+      "date": "2026-12-10T12:00:00.000Z",
+      "extrait": "La Commission nationale de l'informatique et des libertés s’est réunie le jeudi 10 décembre 2026 à 9&nbsp;h&nbsp;30 avec l’ordre du jour suivant&nbsp;:",
+      "source_id": "cnil",
+      "source": "CNIL",
+      "themes": [
+        "regulation"
+      ],
+      "modules": [
+        "etats-regulation",
+        "surveillance-vie-privee"
+      ],
+      "langue": "fr",
+      "vu_le": "2026-12-10T21:19:14.419Z"
+    },
+    {
+      "titre": "Cybersécurité : la CNIL met en demeure la direction générale des finances publiques (DGFIP)",
+      "lien": "https://www.cnil.fr/fr/mise-en-demeure-dgfip",
+      "date": "2026-12-10T12:00:00.000Z",
+      "extrait": "Faisant suite à ses investigations sur les violations de données du service des impôts et du cadastre, la CNIL met publiquement en demeure le ministère de l’action et des comptes publics d’assurer la sécurité de ses…",
+      "source_id": "cnil",
+      "source": "CNIL",
+      "themes": [
+        "regulation"
+      ],
+      "modules": [
+        "etats-regulation",
+        "surveillance-vie-privee"
+      ],
+      "langue": "fr",
+      "vu_le": "2026-12-10T21:19:14.419Z"
+    },
+    {
+      "titre": "PANAME : l’outil pour évaluer la mémorisation des données personnelles dans les modèles",
+      "lien": "https://next.ink/273003/paname-loutil-pour-evaluer-la-memorisation-des-donnees-personnelles-dans-les-modeles/",
+      "date": "2026-12-10T11:41:49.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-10T21:19:14.419Z"
+    },
+    {
+      "titre": "Cloudflare’s forced withdrawal of 1.1.1.1 from Belgium",
+      "lien": "https://blog.cloudflare.com/1111-withdrawal-from-belgium/",
+      "date": "2026-12-10T10:00:00.000Z",
+      "extrait": "On January 2, 2027, as a result of a recent court order, Cloudflare will stop offering its public DNS resolver 1.1.1.1 to users in Belgium. We have serious concerns about the impact this will have on Internet users in…",
+      "source_id": "cloudflare",
+      "source": "Cloudflare",
+      "themes": [
+        "reseau"
+      ],
+      "modules": [
+        "entree-a-la-page"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-10T21:19:14.419Z"
+    },
+    {
+      "titre": "TERM-GTK4",
+      "lien": "https://linuxfr.org/news/term-gtk4",
+      "date": "2026-12-10T09:10:35.000Z",
+      "extrait": "",
+      "source_id": "linuxfr",
+      "source": "LinuxFr.org",
+      "themes": [
+        "reseau"
+      ],
+      "modules": [
+        "linux"
+      ],
+      "langue": "fr",
+      "vu_le": "2026-12-10T21:19:14.419Z"
+    },
+    {
+      "titre": "[Podcast] Rolling the root key: What happened",
+      "lien": "https://blog.apnic.net/2026/12/10/podcast-rolling-the-root-key-what-happened/",
+      "date": "2026-12-10T05:36:24.000Z",
+      "extrait": "Geoff Huston discusses what actually happened in the October KSK roll, as seen by the APNIC Labs measurement system.",
+      "source_id": "apnic-blog",
+      "source": "APNIC",
+      "themes": [
+        "reseau"
+      ],
+      "modules": [
+        "adresses-ip",
+        "gouvernance-technique"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-10T21:19:14.419Z"
+    },
+    {
+      "titre": "First Public Working Draft: ActivityPub",
+      "lien": "https://www.w3.org/news/2026/first-public-working-draft-activitypub/",
+      "date": "2026-12-10T04:48:00.000Z",
+      "extrait": "The ActivityPub protocol is a decentralized social networking protocol based upon the Activity Streams 2.0 data format.",
+      "source_id": "w3c",
+      "source": "W3C",
+      "themes": [
+        "gouvernance"
+      ],
+      "modules": [
+        "gouvernance-technique"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-10T21:19:14.419Z"
+    },
+    {
+      "titre": "Coverage Isn’t Connection: Global Gaps in Internet Use and Affordability",
+      "lien": "https://pulse.internetsociety.org/en/blog/2026/12/coverage-isnt-connection-global-gaps-in-internet-use-and-affordability/",
+      "date": "2026-12-10T04:45:33.000Z",
+      "extrait": "ITU’s 2026 Data Show How Coverage, Adoption, Affordability, and Inclusion Shape Meaningful Connectivity.",
+      "source_id": "isoc-pulse",
+      "source": "Internet Society Pulse (coupures)",
+      "themes": [
+        "gouvernance",
+        "libertes"
+      ],
+      "modules": [
+        "etats-regulation",
+        "gouvernance-technique"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-10T21:19:14.419Z"
+    },
+    {
+      "titre": "W3C/GS1 Workshop Report: E-commerce for Humans and AI Agents",
+      "lien": "https://www.w3.org/news/2026/w3c-gs1-workshop-report-e-commerce-for-humans-and-ai-agents/",
+      "date": "2026-12-10T03:55:00.000Z",
+      "extrait": "W3C is pleased to announce the report from the W3C/GS1 Workshop on E-commerce for Humans and AI Agents, held on 8–9 September 2026 in Zurich and online.",
+      "source_id": "w3c",
+      "source": "W3C",
+      "themes": [
+        "gouvernance"
+      ],
+      "modules": [
+        "gouvernance-technique"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-10T21:19:14.419Z"
+    },
     {
       "titre": "Congress Can Take Action Now To Restore Strong Patent Reviews",
       "lien": "https://www.eff.org/deeplinks/2026/12/congress-can-take-action-now-restore-strong-patent-reviews",
