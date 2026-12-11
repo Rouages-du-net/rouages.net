@@ -72,6 +72,12 @@ Consignes à donner à tout agent de recherche web :
   (encarts repliés), `Frise`, `ModeLecture` (un écran par étape, voir
   `src/lib/ecrans.ts` ; la section finale d'un module porte `id="bilan"
   data-ecran`), `Sources`.
+- Repères de lecture, communs à tous les niveaux (chaque niveau n'affiche que
+  son propre texte) : `<EnBref>` après le chapo (idée d'ensemble + une ligne
+  par étape : la question à laquelle elle répond), slot `observer` d'`Etape`
+  au-dessus de chaque animation (quoi faire, quoi remarquer), slot `retenir`
+  à la fin de chaque étape (la conclusion, pas une accroche). Exigés par
+  `tests/unit/reperes.test.ts`.
 - Relecture humaine : le bandeau « module en construction » vient de
   `<EnConstruction />` et disparaît quand le module figure dans
   `src/data/relecture.ts`, ce qui exige une grille `docs/relecture/<slug>.md`
