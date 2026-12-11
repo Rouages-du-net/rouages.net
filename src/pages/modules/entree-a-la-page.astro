@@ -8,6 +8,7 @@ import SelecteurNiveau from '../../components/SelecteurNiveau.astro';
 import Sources from '../../components/Sources.astro';
 import MiseAJour from '../../components/MiseAJour.astro';
 import Frise from '../../components/Frise.astro';
+import EnBref from '../../components/EnBref.astro';
 import ModeLecture from '../../components/ModeLecture.astro';
 import PotsDePeinture from '../../components/animations/PotsDePeinture.astro';
 import QuestionDns from '../../components/animations/QuestionDns.astro';
@@ -46,6 +47,28 @@ const etapes = [
     de ce site, de ton clavier jusqu'à ton écran.
   </p>
 
+  <EnBref>
+    <p>
+      Afficher une page web, c'est une suite d'étapes qui s'enchaînent, chacune confiée à d'autres
+      machines et à d'autres règles. Il faut d'abord trouver l'adresse du site, sortir de chez toi par
+      ta box, ouvrir une liaison avec le serveur et la chiffrer. Ta demande voyage alors de réseau en
+      réseau, le serveur répond, puis ton navigateur va chercher tout ce qui manque et dessine la page.
+      Connaître ces étapes aide aussi à comprendre une panne : chaque message d'erreur correspond à
+      l'une d'elles.
+    </p>
+    <ol start="0">
+      <li><a href="#avant">Avant même d'appuyer sur Entrée</a> : comment le navigateur sait-il si tu veux aller sur un site ou faire une recherche ?</li>
+      <li><a href="#nom">Le nom devient une adresse</a> : comment « rouages.net » devient-il un numéro que l'ordinateur comprend ?</li>
+      <li><a href="#box">Ta box et ton réseau local</a> : comment plusieurs appareils partagent-ils une seule adresse vers l'extérieur ?</li>
+      <li><a href="#liaison">Ouvrir la liaison</a> : comment deux machines s'assurent-elles de bien se recevoir, même si des paquets se perdent ?</li>
+      <li><a href="#cadenas">Le cadenas</a> : comment fabriquer une clé secrète sans l'envoyer, et vérifier qu'on parle au bon serveur ?</li>
+      <li><a href="#voyage">Le voyage des paquets</a> : comment ta demande trouve-t-elle son chemin alors que personne ne connaît toute la route ?</li>
+      <li><a href="#serveur">Le serveur répond</a> : comment un serveur qui loge plusieurs sites sait-il quelle page te renvoyer ?</li>
+      <li><a href="#retour">Le retour, et tout ce qui manque encore</a> : pourquoi une seule page demande-t-elle des dizaines de fichiers ?</li>
+      <li><a href="#affichage">L'affichage</a> : comment du texte devient-il des pixels à l'écran ?</li>
+    </ol>
+  </EnBref>
+
   <div class="reglages" data-pagefind-ignore>
     <SelecteurNiveau />
     <ModeLecture />
@@ -56,6 +79,14 @@ const etapes = [
 
   <!-- Étape 0 -->
   <Etape numero={0} titre="Avant même d'appuyer sur Entrée" ancre="avant">
+    <div slot="observer">
+      <p>
+        Tape quelque chose dans la barre, ou clique sur un des exemples proposés. Regarde le verdict :
+        « Adresse » ou « Recherche ». Pour une adresse, lis le découpage en schéma, hôte et chemin, et
+        remarque quand le navigateur ajoute lui-même <code>https</code>. Essaie « chat qui dort » :
+        les espaces suffisent à en faire une recherche.
+      </p>
+    </div>
     <BarreAdresse slot="animation" />
     <p slot="decouverte">
       Tu n'as même pas fini de taper que ton navigateur s'active déjà. Il essaie de deviner où tu vas, et il
@@ -81,10 +112,23 @@ const etapes = [
       services d'internet. Ton logiciel de messagerie, par exemple, envoie et relève ton
       courriel avec ses propres protocoles (SMTP, IMAP), sans passer par le web.
     </p>
+    <p slot="retenir">
+      Avant même l'appui sur Entrée, le navigateur décide si tu tapes une adresse ou une recherche.
+      Pour une adresse, il essaie d'abord la porte chiffrée, <code>https://</code>. Et le web n'est
+      qu'un des services d'internet.
+    </p>
   </Etape>
 
   <!-- Étape 1 -->
   <Etape numero={1} titre="Le nom devient une adresse" ancre="nom" duree="~0 à 200 ms">
+    <div slot="observer">
+      <p>
+        Choisis d'abord « Mémoire vide », puis avance avec « Suivant ▶ » et suis la flèche : le
+        résolveur interroge la racine, puis le registre de <code>.net</code>, puis les serveurs du
+        domaine. Chacun ne sait qu'une partie de la réponse. Essaie ensuite « Cas courant » et « Déjà
+        en mémoire » : compte les questions, il en faut de moins en moins grâce à la mémoire.
+      </p>
+    </div>
     <QuestionDns slot="animation" />
     <div slot="decouverte">
       <p>
@@ -164,10 +208,23 @@ const etapes = [
       <li><strong>« Changer de DNS rend anonyme. »</strong> Non : ton fournisseur d'accès voit toujours l'adresse contactée, et souvent le nom du site.</li>
       <li><strong>« Un site bloqué a disparu. »</strong> Non : il existe toujours. Certains résolveurs refusent seulement de donner son adresse, ou en donnent une fausse (parfois celle d'une page d'avertissement).</li>
     </ul>
+    <p slot="retenir">
+      L'ordinateur ne connaît que des numéros, les adresses IP. Le DNS, un annuaire réparti entre de
+      nombreux serveurs, traduit le nom en adresse, et chaque réponse est gardée un moment en mémoire.
+      C'est aussi là qu'on bloque souvent des sites en France.
+    </p>
   </Etape>
 
   <!-- Étape 2 -->
   <Etape numero={2} titre="Ta box et ton réseau local" ancre="box" duree="~1 à 10 ms">
+    <div slot="observer">
+      <p>
+        Choisis un appareil et « IPv4 (avec NAT) », puis avance avec « Suivant ▶ ». Regarde les lignes
+        « De » et « À » du paquet : à la sortie, la box remplace l'adresse privée par la sienne et
+        note la correspondance dans sa table. Au retour, elle s'en sert pour retrouver le bon appareil.
+        Recommence en « IPv6 » : plus de table, chaque appareil garde sa propre adresse.
+      </p>
+    </div>
     <BoxNat slot="animation" />
     <p slot="decouverte">
       Ta demande quitte ton ordinateur par le Wi-Fi ou un câble et file vers ta
@@ -199,10 +256,23 @@ const etapes = [
       <code>ip addr</code> ou <code>ipconfig</code> (adresse privée), puis un site « quelle est
       mon IP » (adresse publique). En IPv4 elles diffèrent ; en IPv6, ce peut être la même.
     </p>
+    <p slot="retenir">
+      Chez toi, chaque appareil a une adresse privée. En IPv4, la box les cache derrière une seule
+      adresse publique et note qui a demandé quoi : c'est le NAT. En IPv6, chaque appareil peut avoir
+      sa propre adresse publique.
+    </p>
   </Etape>
 
   <!-- Étape 3 -->
   <Etape numero={3} titre="Ouvrir la liaison" ancre="liaison" duree="~10 à 100 ms">
+    <div slot="observer">
+      <p>
+        Avance avec « Suivant ▶ ». Les trois premiers messages (SYN, SYN-ACK, ACK) forment la poignée
+        de main. Ensuite, surveille la « Mémoire de réception du navigateur » : les morceaux arrivent
+        dans le désordre et le n° 4 se perd. Lis la ligne « Lisible pour l'instant » : elle reste
+        bloquée tant que le morceau manquant n'est pas renvoyé.
+      </p>
+    </div>
     <PoigneeTcp slot="animation" />
     <p slot="decouverte">
       Avant de se parler, on se dit bonjour. Ton navigateur et le {' '}<Terme id="serveur">serveur</Terme> vérifient
@@ -239,10 +309,23 @@ const etapes = [
       Outils de développement → onglet Réseau → clic droit sur l'en-tête du tableau pour
       afficher la colonne « Protocole » (<code>h2</code>, <code>h3</code>…).
     </p>
+    <p slot="retenir">
+      Internet transporte des paquets qui peuvent se perdre ou arriver dans le désordre. TCP commence
+      par une poignée de main en trois temps, puis numérote, range et fait renvoyer ce qui manque.
+      QUIC fait le même travail en économisant un aller-retour.
+    </p>
   </Etape>
 
   <!-- Étape 4 -->
   <Etape numero={4} titre="Le cadenas" ancre="cadenas" duree="~10 à 100 ms">
+    <div slot="observer">
+      <p>
+        Avance avec « Suivant ▶ ». À l'étape 2, choisis une couleur secrète de chaque côté. Regarde la
+        colonne du milieu : c'est tout ce que l'espion voit passer, la couleur commune et les deux
+        mélanges. À la fin, compare l'essai de l'espion à la vraie couleur finale : le navigateur et le
+        serveur ont la même, l'espion non, car il lui manque un secret.
+      </p>
+    </div>
     <PotsDePeinture slot="animation" />
     <p slot="decouverte">
       Avant d'envoyer quoi que ce soit, deux questions. Est-ce que je parle au <strong>bon</strong> serveur, et pas à
@@ -284,10 +367,23 @@ const etapes = [
       <li><strong>« Cadenas = site sûr. »</strong> Non : un faux site qui imite ta banque pour voler ton mot de passe ({' '}<Terme id="hameconnage">hameçonnage</Terme>) peut très bien avoir un cadenas.</li>
       <li><strong>« HTTPS cache tout. »</strong> Non : le nom du site reste souvent visible, et ton fournisseur d'accès voit à quel serveur tu te connectes.</li>
     </ul>
+    <p slot="retenir">
+      Les deux machines fabriquent ensemble une clé secrète sans jamais l'envoyer, puis chiffrent la
+      conversation. Le certificat prouve que le serveur a le droit de parler au nom du site, mais pas
+      que son propriétaire est honnête.
+    </p>
   </Etape>
 
   <!-- Étape 5 -->
   <Etape numero={5} titre="Le voyage des paquets" ancre="voyage" duree="~5 à 150 ms">
+    <div slot="observer">
+      <p>
+        Clique sur « Envoyer un paquet ▶ » et suis-le de saut en saut : son TTL baisse de 1 à chaque
+        routeur, et la liste « Ce que verrait traceroute » se remplit. Coupe ensuite un lien, en cliquant
+        sur un trait ou dans la liste, et renvoie un paquet : une autre route est trouvée. Choisis enfin
+        « À New York » : même à la vitesse de la lumière, la traversée de l'Atlantique prend du temps.
+      </p>
+    </div>
     <VoyagePaquets slot="animation" />
     <p slot="decouverte">
       Ta demande voyage en petits morceaux, les {' '}<Terme id="paquet">paquets</Terme>. Ils sautent de
@@ -335,10 +431,23 @@ const etapes = [
       <li><strong>« Internet passe par satellite. »</strong> Non : l'immense majorité du trafic intercontinental passe par câble.</li>
       <li><strong>« Le cloud est dématérialisé. »</strong> Non : ce sont des serveurs bien réels, dans des bâtiments, reliés par des câbles.</li>
     </ul>
+    <p slot="retenir">
+      Ta demande voyage en paquets, de routeur en routeur, et chaque routeur sait seulement à qui la
+      passer ensuite. Les réseaux s'annoncent ce qu'ils savent atteindre avec BGP. Ce voyage se refait
+      à chaque aller-retour : c'est pourquoi la distance du serveur compte.
+    </p>
   </Etape>
 
   <!-- Étape 6 -->
   <Etape numero={6} titre="Le serveur répond" ancre="serveur" duree="~1 à 50 ms">
+    <div slot="observer">
+      <p>
+        Choisis un site et une page, puis clique sur « Envoyer la requête ▶ ». Regarde quel casier
+        s'ouvre : le serveur choisit le dossier grâce au nom du site demandé. Lis la réponse : le
+        code <code>200</code> si la page existe dans ce dossier, <code>404</code> sinon. Essaie
+        <code>/horaires/</code> sur rouages.net, puis sur la boulangerie.
+      </p>
+    </div>
     <ServeurCasiers slot="animation" />
     <p slot="decouverte">
       Au bout du voyage, le <Terme id="serveur">serveur</Terme> : un ordinateur allumé jour et nuit dans un
@@ -375,10 +484,23 @@ const etapes = [
       <code>server:</code> donne le nom que l'hébergeur choisit d'afficher : pour ce site,
       <code>o2switch-PowerBoost-v3</code> (état au 28 novembre 2026).
     </p>
+    <p slot="retenir">
+      Un même serveur loge souvent de nombreux sites : il regarde le nom demandé pour choisir le bon.
+      Il trouve le fichier et le renvoie avec un code, 200 si tout va bien, 404 si la page n'existe pas.
+      Ici, la page a été fabriquée à l'avance.
+    </p>
   </Etape>
 
   <!-- Étape 7 -->
   <Etape numero={7} titre="Le retour, et tout ce qui manque encore" ancre="retour" duree="~10 à 500 ms">
+    <div slot="observer">
+      <p>
+        Clique sur « Mesurer cette page maintenant ▶ » : ton navigateur compte les requêtes que cette
+        page a vraiment faites, domaine par domaine. Compare avec la colonne de droite, une page web
+        typique. Regarde surtout s'il y a des services « tiers », c'est-à-dire d'autres serveurs que
+        celui du site.
+      </p>
+    </div>
     <CompteurRequetes slot="animation" />
     <p slot="decouverte">
       La page arrive… mais ce n'est qu'un plan. Pour la dessiner, il manque encore les styles (couleurs, mise en
@@ -403,10 +525,23 @@ const etapes = [
       qui bloquent ou cloisonnent plus ou moins les cookies tiers.
     </p>
     <p slot="verifie">Outils de développement → onglet Réseau : nombre de requêtes et domaines contactés.</p>
+    <p slot="retenir">
+      Le HTML n'est qu'un plan : le navigateur va ensuite chercher les styles, les images, les polices
+      et les scripts, souvent en parallèle. Sur beaucoup de sites, une partie vient d'autres serveurs :
+      publicité, statistiques, réseaux sociaux.
+    </p>
   </Etape>
 
   <!-- Étape 8 -->
   <Etape numero={8} titre="L'affichage" ancre="affichage" duree="~10 à 200 ms">
+    <div slot="observer">
+      <p>
+        Avance avec « Suivant ▶ » et regarde la partie surlignée à gauche, puis ce qui apparaît à
+        droite : l'arbre DOM, puis l'aperçu de la page. À l'étape « Mise en page », les tailles
+        affichées sont mesurées à l'instant dans ton navigateur : elles changent avec la largeur de ton
+        écran.
+      </p>
+    </div>
     <Affichage slot="animation" />
     <p slot="decouverte">
       Dernière étape : le navigateur assemble les pièces comme un puzzle. Il lit le plan, applique le style, place
@@ -422,6 +557,10 @@ const etapes = [
       (souvent sur la carte graphique). Mesures (brouillons de travail du W3C) : First Contentful
       Paint, Largest Contentful Paint (Google recommande un LCP de 2,5 s au plus, mesuré sur
       75 % des chargements de page).
+    </p>
+    <p slot="retenir">
+      Le navigateur transforme le HTML en arbre d'éléments, applique le CSS, calcule la place de chaque
+      boîte, puis peint les pixels. Même affichée, la page peut encore changer, à cause des scripts.
     </p>
   </Etape>
 

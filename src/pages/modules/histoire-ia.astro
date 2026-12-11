@@ -7,6 +7,7 @@ import SelecteurNiveau from '../../components/SelecteurNiveau.astro';
 import Sources from '../../components/Sources.astro';
 import MiseAJour from '../../components/MiseAJour.astro';
 import Frise from '../../components/Frise.astro';
+import EnBref from '../../components/EnBref.astro';
 import ModeLecture from '../../components/ModeLecture.astro';
 import FriseHistoire from '../../components/FriseHistoire.astro';
 import { FRISE_IA } from '../../data/histoire-ia';
@@ -36,6 +37,25 @@ const etapes = [
     est portée par des personnes qu'on cite rarement, jusqu'aux travailleur·ses qui étiquettent les données.
   </p>
 
+  <EnBref>
+    <p>
+      L'IA n'a ni date de naissance ni inventeur unique : c'est une longue suite d'automates, d'idées
+      mathématiques, d'espoirs et de déceptions, venue du monde entier. Le module commence par une frise,
+      puis suit le fil dans l'ordre : les machines d'avant le mot « IA », les deux façons de faire (écrire
+      des règles ou apprendre à partir d'exemples), les « hivers », l'arrivée des données massives, et
+      enfin les débats sur qui doit décider. Un fil traverse tout le récit : derrière la machine, il y a
+      souvent du travail humain qu'on ne voit pas.
+    </p>
+    <ol start="0">
+      <li><a href="#frise">Deux mille ans de machines</a> : que devient l'histoire de l'IA quand on regarde au-delà des États-Unis ?</li>
+      <li><a href="#avant">Avant le mot</a> : qu'imaginait-on, et que construisait-on, avant les ordinateurs ?</li>
+      <li><a href="#deux-voies">Deux façons de faire</a> : faut-il écrire les règles du raisonnement, ou laisser la machine apprendre ?</li>
+      <li><a href="#hivers">Hivers et critiques</a> : pourquoi l'IA a-t-elle connu des vagues d'espoir et de déception ?</li>
+      <li><a href="#donnees">L'ère des données</a> : qu'est-ce qui a changé dans les années 2010, et qui fait le travail caché ?</li>
+      <li><a href="#qui-decide">Qui décide ?</a> : qui choisit comment l'IA se construit et s'encadre ?</li>
+    </ol>
+  </EnBref>
+
   <div class="reglages" data-pagefind-ignore>
     <SelecteurNiveau />
     <ModeLecture />
@@ -46,6 +66,14 @@ const etapes = [
 
   <!-- Étape 0 -->
   <Etape numero={0} titre="Deux mille ans de machines" ancre="frise">
+    <div slot="observer">
+      <p>
+        Choisis une région, puis un thème, et regarde le compteur : combien d'événements restent
+        affichés. Coche « seulement les pionnières » pour voir les femmes qu'on cite rarement. Remarque combien de
+        dates viennent d'ailleurs que des États-Unis, et que chaque date donne sa source, à ouvrir pour
+        vérifier.
+      </p>
+    </div>
     <FriseHistoire slot="animation" donnees={FRISE_IA} id="ia" />
     <p slot="decouverte">
       Une cinquantaine de dates, des automates d'Alexandrie au règlement européen sur l'IA. Filtre par région,
@@ -56,6 +84,10 @@ const etapes = [
       frise y ajoute l'URSS (traduction automatique, théorie de l'apprentissage), le Japon (descente de gradient,
       néocognitron), la Chine, l'Inde, l'Afrique et l'Océanie, et des femmes dont le travail compte : Masterman,
       Spärck Jones, Bajcsy, Nii, Li, Buolamwini, Gebru…
+    </p>
+    <p slot="retenir">
+      L'histoire de l'IA ne suit pas une seule lignée américaine. L'URSS, le Japon, la Chine, l'Inde,
+      l'Afrique, l'Océanie et de nombreuses femmes y ont apporté des idées et des machines.
     </p>
   </Etape>
 
@@ -94,6 +126,11 @@ const etapes = [
       <strong>« Le test de Turing décide si une machine pense. »</strong> Turing jugeait cette question « trop
       vide de sens » et proposait de la remplacer par un jeu. Voir <a href="/modules/machine-pense/">Une machine
       peut-elle penser ?</a>
+    </p>
+    <p slot="retenir">
+      Bien avant les ordinateurs, on construisait des automates qui imitaient la vie, et certains
+      cachaient un humain. Puis sont venues des idées clés : le neurone vu comme une petite unité
+      logique, et des machines qui pourraient apprendre.
     </p>
   </Etape>
 
@@ -146,6 +183,11 @@ const etapes = [
         Les débats de priorité sont nombreux en IA.
       </p>
     </div>
+    <p slot="retenir">
+      Deux idées s'affrontent depuis les années 1950 : écrire à la main les règles du raisonnement
+      (l'IA symbolique), ou laisser la machine apprendre à partir d'exemples. C'est la seconde qui
+      domine aujourd'hui. Et beaucoup d'idées ont été trouvées plusieurs fois, par plusieurs personnes.
+    </p>
   </Etape>
 
   <!-- Étape 3 -->
@@ -177,6 +219,11 @@ const etapes = [
       <strong>« Il y a eu deux hivers de l'IA, partout. »</strong> Le mot est une étiquette donnée après coup,
       surtout pour le Royaume-Uni et les États-Unis. Pendant ce temps, le Japon finançait sa cinquième
       génération (1982-1992) et l'Inde son programme KBCS (1986).
+    </p>
+    <p slot="retenir">
+      L'IA a avancé par vagues : de grandes promesses, puis des déceptions et des budgets coupés, appelés
+      après coup des « hivers ». Ces hivers n'ont pas touché tous les pays en même temps, et des critiques
+      sont venues des chercheur·ses eux-mêmes.
     </p>
   </Etape>
 
@@ -211,6 +258,11 @@ const etapes = [
       étiquetées par des humains, et des humains corrigent ses réponses. Comme le Turc mécanique en 1770, une
       partie de « l'intelligence » est du travail humain qu'on ne voit pas.
     </p>
+    <p slot="retenir">
+      Dans les années 2010, beaucoup de données, des cartes graphiques puissantes et des réseaux
+      profonds se rencontrent, jusqu'à ChatGPT. Mais ces données sont choisies, nettoyées et étiquetées
+      par des humains, dont le travail reste souvent invisible.
+    </p>
   </Etape>
 
   <!-- Étape 5 -->
@@ -243,6 +295,11 @@ const etapes = [
       <strong>« L'IA se fait dans la Silicon Valley, le reste du monde la subit. »</strong> La frise montre des
       apports de Moscou, Kyiv, Tokyo, Pékin, Bombay ou Johannesburg ; et des communautés construisent leurs
       propres outils, à leurs conditions.
+    </p>
+    <p slot="retenir">
+      L'IA touche à l'emploi, aux droits, aux langues et aux inégalités. Chercheur·ses, communautés et
+      États se disputent la façon de la construire et de l'encadrer, et des communautés construisent
+      leurs propres outils.
     </p>
   </Etape>
 

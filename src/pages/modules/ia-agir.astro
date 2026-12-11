@@ -6,6 +6,7 @@ import SelecteurNiveau from '../../components/SelecteurNiveau.astro';
 import Sources from '../../components/Sources.astro';
 import MiseAJour from '../../components/MiseAJour.astro';
 import Frise from '../../components/Frise.astro';
+import EnBref from '../../components/EnBref.astro';
 import ModeLecture from '../../components/ModeLecture.astro';
 import Ligne from '../../components/animations/agir/Ligne.astro';
 import Freinage from '../../components/animations/agir/Freinage.astro';
@@ -32,6 +33,23 @@ const etapes = [
     robot, revis seconde par seconde l'accident de Tempe, puis pèse les promesses des robotaxis.
   </p>
 
+  <EnBref>
+    <p>
+      Une machine qui agit tourne en boucle : elle perçoit, décide, agit, puis perçoit le résultat. Son
+      pire ennemi est le retard, car le monde bouge pendant qu'elle calcule. Le module part d'un petit
+      robot qui suit une ligne, puis montre avec l'accident de Tempe que voir un obstacle ne suffit pas :
+      il faut le comprendre et réagir à temps. Il se demande ensuite si les robotaxis sont plus sûrs que
+      nous, et qui fournit les chiffres. Il finit par le cas le plus grave : des armes qui choisiraient
+      seules leur cible.
+    </p>
+    <ol start="0">
+      <li><a href="#boucle">Percevoir, décider, agir</a> : comment un robot corrige-t-il sa trajectoire, et pourquoi le retard est-il si dangereux ?</li>
+      <li><a href="#freiner">Voir n'est pas comprendre</a> : pourquoi une voiture qui avait « vu » une piétonne ne l'a-t-elle pas évitée ?</li>
+      <li><a href="#robotaxis">Plus sûrs que nous ?</a> : les taxis sans conducteur ont-ils moins d'accidents, et comment le savoir ?</li>
+      <li><a href="#armes">Des machines qui tirent ?</a> : faut-il interdire les armes qui choisissent seules leur cible ?</li>
+    </ol>
+  </EnBref>
+
   <div class="reglages" data-pagefind-ignore>
     <SelecteurNiveau />
     <ModeLecture />
@@ -42,6 +60,14 @@ const etapes = [
 
   <!-- Étape 0 -->
   <Etape numero={0} titre="Percevoir, décider, agir" ancre="boucle">
+    <div slot="observer">
+      <p>
+        Le trait montre le trajet du robot, de gauche à droite, par rapport à la ligne à suivre. Laisse
+        le retard à 0 et monte la « Force de la réaction » : le robot rejoint la ligne de plus en plus
+        vite. Augmente ensuite le « Retard de la perception » : avec une réaction forte, il dépasse la
+        ligne, puis zigzague. Lis la phrase sous le schéma : elle dit ce qui ne va pas.
+      </p>
+    </div>
     <Ligne slot="animation" />
     <p slot="decouverte">
       Un robot tourne en boucle. Il perçoit (ses capteurs), décide (un calcul), agit (ses moteurs)…
@@ -90,10 +116,24 @@ const etapes = [
       avaient des comportements étonnants avec presque rien. À l'inverse, comprendre parfaitement une
       scène ne suffit pas si la réaction arrive trop tard.
     </p>
+    <p slot="retenir">
+      Un robot tourne en boucle : percevoir, décider, agir. S'il réagit trop mollement, il arrive trop
+      tard ; s'il réagit fort à une information en retard, il oscille. Il faut trouver le bon réglage,
+      et c'est plus difficile quand la machine va vite.
+    </p>
   </Etape>
 
   <!-- Étape 1 -->
   <Etape numero={1} titre="Voir n’est pas comprendre" ancre="freiner">
+    <div slot="observer">
+      <p>
+        Les boutons te placent aux moments clés de l'accident ; le curseur choisit quand le freinage
+        commence, et les cases sa force. Commence par « Première détection (5,6 s) » : la voiture
+        s'arrête largement à temps. Puis clique sur « Urgence reconnue » et « Après une seconde
+        d'attente », et lis la vitesse de l'impact. Cherche le dernier moment où freiner suffisait
+        encore.
+      </p>
+    </div>
     <Freinage slot="animation" />
     <p slot="decouverte">
       Une voiture autonome doit repérer les obstacles, comprendre ce qu'ils sont, deviner où ils
@@ -138,6 +178,11 @@ const etapes = [
       <strong>« Une voiture autonome voit tout, donc elle ne peut pas rater un piéton. »</strong> À
       Tempe, le système avait bien « vu » la piétonne, plus de cinq secondes à l'avance. Il ne l'a pas
       comprise, et sa conception l'empêchait de freiner à fond à temps.
+    </p>
+    <p slot="retenir">
+      À Tempe, le système avait détecté la piétonne plus de cinq secondes avant le choc, mais il ne l'a
+      pas comprise et sa conception l'empêchait de freiner fort à temps. Et une personne chargée de
+      surveiller une machine qui marche presque toujours finit par décrocher.
     </p>
   </Etape>
 
@@ -184,6 +229,11 @@ const etapes = [
       peuvent être plus sûres en moyenne et commettre des erreurs qu'aucun humain ne ferait. Ce qui
       compte : des données vérifiées par d'autres que le constructeur, et des corrections rapides.
     </p>
+    <p slot="retenir">
+      Les robotaxis semblent avoir beaucoup moins d'accidents, mais ces chiffres viennent surtout des
+      entreprises, et ils peuvent faire des erreurs qu'aucun humain ne ferait. Il faut des données
+      vérifiées par d'autres et des corrections rapides.
+    </p>
   </Etape>
 
   <!-- Étape 3 -->
@@ -219,6 +269,11 @@ const etapes = [
     <p slot="mythes">
       <strong>« Les robots tueurs, c'est de la science-fiction. »</strong> Le débat porte sur des
       systèmes qui existent ou sont en développement, et il occupe l'ONU depuis plusieurs années.
+    </p>
+    <p slot="retenir">
+      Des armes capables de choisir et frapper une cible sans humain se développent. Une erreur de
+      classification y devient une question de vie ou de mort. Les États en débattent à l'ONU, mais
+      aucun traité ne les interdit.
     </p>
   </Etape>
 

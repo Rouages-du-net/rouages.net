@@ -8,6 +8,7 @@ import SelecteurNiveau from '../../components/SelecteurNiveau.astro';
 import Sources from '../../components/Sources.astro';
 import MiseAJour from '../../components/MiseAJour.astro';
 import Frise from '../../components/Frise.astro';
+import EnBref from '../../components/EnBref.astro';
 import ModeLecture from '../../components/ModeLecture.astro';
 import Couches from '../../components/animations/gouvernance/Couches.astro';
 import ParcoursRfc from '../../components/animations/gouvernance/ParcoursRfc.astro';
@@ -44,6 +45,26 @@ const etapes = [
     module montre qui les écrit, comment on les décide, et qui manque autour de la table.
   </p>
 
+  <EnBref>
+    <p>
+      Pour que des milliards d'appareils se comprennent, il faut des règles communes. Personne ne
+      dirige tout internet : chaque couche a ses règles et ses organisations, et ces règles sont
+      volontaires. On les suit parce qu'un appareil incompatible ne parle à personne. Le module montre
+      comment elles s'écrivent (les RFC, le consensus), qui participe vraiment, qui distribue les
+      adresses et les noms, puis la place que réclament les États. Au passage, il montre qu'un choix
+      technique est souvent aussi un choix politique.
+    </p>
+    <ol start="0">
+      <li><a href="#couches">Qui dirige internet ?</a> : qui écrit les règles de chaque couche, et pourquoi tout le monde les suit-il ?</li>
+      <li><a href="#rfc">Les RFC : des règles qui demandent l'avis</a> : comment une idée devient-elle une règle d'internet ?</li>
+      <li><a href="#consensus">Ni rois, ni présidents, ni votes</a> : comment décider sans voter ?</li>
+      <li><a href="#salle">Ouvert à tous… vraiment ?</a> : qui participe réellement, et qui manque ?</li>
+      <li><a href="#adresses">D'où vient ton adresse IP ?</a> : qui distribue les adresses, et que se passe-t-il quand il n'y en a plus ?</li>
+      <li><a href="#racine">Les noms et la racine</a> : qui tient le sommet de l'annuaire d'internet ?</li>
+      <li><a href="#etats">Et les États ?</a> : internet doit-il être gouverné par les États ou par tous les acteurs ensemble ?</li>
+    </ol>
+  </EnBref>
+
   <div class="reglages" data-pagefind-ignore>
     <SelecteurNiveau />
     <ModeLecture />
@@ -54,6 +75,13 @@ const etapes = [
 
   <!-- Étape 0 -->
   <Etape numero={0} titre="Qui dirige internet ?" ancre="couches">
+    <div slot="observer">
+      <p>
+        Clique sur chaque couche de la pile, du haut vers le bas. Lis à chaque fois « Qui ? » et
+        « Comment ? ». Remarque que l'organisation change d'une couche à l'autre : aucune ne s'occupe de
+        tout.
+      </p>
+    </div>
     <Couches slot="animation" />
     <p slot="decouverte">
       Qui dirige internet ? Personne, en tout cas pas tout seul. Internet est fait de couches, et chaque couche a
@@ -68,8 +96,8 @@ const etapes = [
     </p>
     <p slot="ingenieur">
       Les lois des États s'ajoutent à ces règles techniques : protection des données, blocage de sites,
-      fréquences radio. Ce module parle des règles techniques ; les lois feront l'objet d'un module « États et
-      régulation ».
+      fréquences radio. Ce module parle des règles techniques ; les lois sont dans le module
+      <a href="/modules/etats-regulation/">États et régulation</a>.
     </p>
     <p slot="mythes">
       <strong>« Internet n'a pas de règles. »</strong> Il en a des milliers, publiées et numérotées. Mais aucune
@@ -77,10 +105,23 @@ const etapes = [
       a proposé le <em>web</em> en 1989 au CERN : une application qui fonctionne sur internet. La première RFC date
       de 1969, vingt ans plus tôt.
     </p>
+    <p slot="retenir">
+      Personne ne dirige tout internet : chaque couche a ses règles, écrites par des organisations
+      différentes. Ces règles sont volontaires ; tout le monde les suit parce qu'un appareil qui ne
+      parle pas comme les autres ne peut parler à personne.
+    </p>
   </Etape>
 
   <!-- Étape 1 -->
   <Etape numero={1} titre="Les RFC : des règles qui demandent l'avis" ancre="rfc">
+    <div slot="observer">
+      <p>
+        Deux animations. Dans la première, avance avec « Suivant ▶ » et regarde le nom du document
+        changer, du brouillon jusqu'à la RFC numérotée. Lis à chaque étape la ligne « Qui décide ». Dans
+        la seconde, devine le statut de chaque RFC, puis passe à la suivante : remarque que peu de RFC
+        sont des « normes d'internet ».
+      </p>
+    </div>
     <div slot="animation">
       <ParcoursRfc />
       <TriRfc />
@@ -124,10 +165,22 @@ const etapes = [
       <strong>« Steve Crocker a inventé les RFC tout seul »</strong> : il décrit lui-même un travail de groupe,
       surtout d'étudiants.
     </p>
+    <p slot="retenir">
+      Les règles d'internet sont des RFC : des documents numérotés, gratuits, lisibles par tous. Une
+      RFC n'est pas une loi, et toutes ne sont pas des normes. Une RFC publiée ne change plus : une
+      nouvelle la remplace.
+    </p>
   </Etape>
 
   <!-- Étape 2 -->
   <Etape numero={2} titre="Ni rois, ni présidents, ni votes" ancre="consensus">
+    <div slot="observer">
+      <p>
+        Avance avec « Suivant ▶ » dans ce groupe de travail fictif. Regarde les jauges A et B, puis la
+        ligne d'état. À l'étape 3, A est toujours largement préférée, mais une seule objection technique
+        bloque tout. Remarque ce qui débloque la situation : pas plus de voix, une réponse à l'objection.
+      </p>
+    </div>
     <Hum slot="animation" />
     <p slot="decouverte">
       À l'IETF, on ne vote pas. Les décisions se prennent par « consensus approximatif » : pas besoin que tout le
@@ -173,10 +226,22 @@ const etapes = [
       Toutes les discussions sont publiques : la liste des groupes de travail de l'IETF et leurs archives sont sur
       datatracker.ietf.org, et chaque RFC se lit gratuitement sur rfc-editor.org.
     </p>
+    <p slot="retenir">
+      À l'IETF, on ne vote pas : on cherche un « consensus approximatif ». Pas besoin que tout le monde
+      soit d'accord, mais aucune objection sérieuse ne doit rester sans réponse. Et ces choix techniques
+      peuvent être politiques, comme le refus d'intégrer l'écoute légale aux protocoles.
+    </p>
   </Etape>
 
   <!-- Étape 3 -->
   <Etape numero={3} titre="Ouvert à tous… vraiment ?" ancre="salle">
+    <div slot="observer">
+      <p>
+        Dans le menu « Afficher », choisis d'abord une réunion, puis une autre : regarde quel pays arrive
+        en tête et lis la phrase en dessous. Choisis ensuite les vues de l'enquête 2025 : genre, régions,
+        secteurs. Remarque les toutes petites barres : ce sont les gens qui manquent.
+      </p>
+    </div>
     <Salle slot="animation" />
     <p slot="decouverte">
       Tout le monde peut participer à l'IETF. Sur le papier. Il faut du temps, parler anglais (« l'IETF travaille
@@ -223,10 +288,22 @@ const etapes = [
         dernier mot.
       </p>
     </div>
+    <p slot="retenir">
+      Tout le monde peut participer à l'IETF, en principe. En pratique, il faut du temps, l'anglais et
+      souvent un employeur qui paie : il y a peu de femmes, peu de pays du Sud, et beaucoup
+      d'entreprises. Ouvert ne veut pas dire égal.
+    </p>
   </Etape>
 
   <!-- Étape 4 -->
   <Etape numero={4} titre="D'où vient ton adresse IP ?" ancre="adresses">
+    <div slot="observer">
+      <p>
+        Avance avec « Suivant ▶ » et suis l'adresse de main en main : l'IANA, le registre régional,
+        l'opérateur, ta box, ton appareil. Regarde le bloc se rétrécir à chaque maillon. Le tableau en
+        dessous montre les cinq registres régionaux et l'état de leurs adresses IPv4.
+      </p>
+    </div>
     <Adresse slot="animation" />
     <p slot="decouverte">
       Ton <Terme id="adresse-ip">adresse IP</Terme> a fait du chemin avant d'arriver chez toi : elle a été distribuée de main en main. L'<Terme id="iana">IANA</Terme>
@@ -273,10 +350,23 @@ const etapes = [
         conseil.
       </p>
     </div>
+    <p slot="retenir">
+      Ton adresse IP descend une chaîne : l'IANA donne des blocs à cinq registres régionaux, qui en
+      donnent aux opérateurs, qui en donnent à ta box. Les adresses IPv4 neuves sont presque épuisées :
+      elles se revendent, d'où l'importance d'IPv6.
+    </p>
   </Etape>
 
   <!-- Étape 5 -->
   <Etape numero={5} titre="Les noms et la racine" ancre="racine">
+    <div slot="observer">
+      <p>
+        Lis les trois compteurs : 13 lettres, 12 opérateurs, et des milliers d'instances. Clique sur une
+        lettre : les points qui lui appartiennent s'allument, et la phrase dit qui l'exploite et
+        combien de copies elle a. Repère les lettres encadrées : ce sont celles exploitées hors des
+        États-Unis.
+      </p>
+    </div>
     <Racine slot="animation" />
     <p slot="decouverte">
       Au sommet du <Terme id="dns">DNS</Terme>, l'annuaire d'internet, il y a la <Terme id="serveur-racine">racine</Terme> :
@@ -320,14 +410,26 @@ const etapes = [
       <strong>« Internet a 13 serveurs racine. »</strong> Il a 13 <em>identités</em>, tenues par 12 organisations
       (dont trois hors des États-Unis : en Suède, aux Pays-Bas et au Japon), et environ 2 000 copies dans plus de
       150 pays. <strong>« Les États-Unis contrôlent internet. »</strong> Jusqu'en 2016, ils avaient un vrai levier
-      sur le sommet du DNS, pas sur les câbles ni sur les contenus. Depuis, ce contrat a disparu ; restent que
+      sur le sommet du DNS, pas sur les câbles ni sur les contenus. Depuis, ce contrat a disparu ; reste que
       l'ICANN est une association californienne, et que dix lettres sur treize sont tenues par des organisations
       américaines.
+    </p>
+    <p slot="retenir">
+      Au sommet du DNS, la racine liste toutes les extensions. Elle a 13 identités mais environ 2 000
+      copies dans le monde, et elle est signée. L'ICANN la coordonne, et le choix des extensions fait
+      parfois l'objet de conflits.
     </p>
   </Etape>
 
   <!-- Étape 6 -->
   <Etape numero={6} titre="Et les États ?" ancre="etats">
+    <div slot="observer">
+      <p>
+        Pour chaque action, demande-toi qui pourrait la faire, puis ouvre la carte pour lire la réponse.
+        Remarque combien de fois la réponse est « personne » ou un refus : aucune organisation ne peut
+        tout décider seule.
+      </p>
+    </div>
     <Couper slot="animation" />
     <p slot="decouverte">
       Deux visions s'opposent. Pour les un·es, internet doit être gouverné de façon <Terme id="multipartite">multipartite</Terme> :
@@ -379,6 +481,11 @@ const etapes = [
       <strong>« L'ONU gouverne internet. »</strong> Non : le FGI n'a « aucune fonction de contrôle » et ses
       conclusions ne sont pas contraignantes. <strong>« L'ICANN peut couper un pays. »</strong> En 2022, elle a
       refusé de le faire, rappelant que « personne n'a la capacité de contrôler internet ou de l'éteindre ».
+    </p>
+    <p slot="retenir">
+      Deux visions s'opposent : gouverner internet avec tous les acteurs ensemble, ou donner les
+      grandes décisions aux États, à égalité. Chacune a ses angles morts. Aujourd'hui, l'ONU discute
+      mais ne contrôle pas internet.
     </p>
   </Etape>
 

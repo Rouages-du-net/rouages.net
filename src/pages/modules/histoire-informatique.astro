@@ -7,6 +7,7 @@ import SelecteurNiveau from '../../components/SelecteurNiveau.astro';
 import Sources from '../../components/Sources.astro';
 import MiseAJour from '../../components/MiseAJour.astro';
 import Frise from '../../components/Frise.astro';
+import EnBref from '../../components/EnBref.astro';
 import ModeLecture from '../../components/ModeLecture.astro';
 import FriseHistoire from '../../components/FriseHistoire.astro';
 import { FRISE_INFORMATIQUE } from '../../data/histoire-informatique';
@@ -36,6 +37,25 @@ const etapes = [
     filtre-la, puis fais connaissance avec les personnes qu'on oublie souvent.
   </p>
 
+  <EnBref>
+    <p>
+      Personne n'a inventé l'informatique seul. Elle est née d'idées venues d'Inde, de Bagdad, d'Europe
+      et d'ailleurs, du travail de calculatrices humaines, de machines construites sur plusieurs
+      continents, de programmeuses longtemps oubliées et d'ouvrières qui assemblaient les puces. Après une
+      frise d'ensemble, le module suit ce fil dans l'ordre : calculer, construire des machines,
+      programmer, fabriquer des puces. Il finit par les choix politiques, car la technique sert aussi à
+      planifier, à protéger une industrie, à écrire sa langue ou à trier les personnes.
+    </p>
+    <ol start="0">
+      <li><a href="#frise">Deux mille ans de calcul</a> : que devient l'histoire de l'informatique quand on regarde le monde entier ?</li>
+      <li><a href="#avant">Calculer avant les machines</a> : comment calculait-on avant les ordinateurs, et qui faisait les calculs ?</li>
+      <li><a href="#machines">Des machines partout dans le monde</a> : où sont nés les premiers ordinateurs, et pourquoi n'y a-t-il pas de « premier » ?</li>
+      <li><a href="#programmer">Programmer</a> : comment est-on passé des câbles aux langages, et qui l'a fait ?</li>
+      <li><a href="#puces">Puces et petites mains</a> : qui conçoit les puces, et qui les fabrique ?</li>
+      <li><a href="#choix">Des choix politiques</a> : comment des gouvernements se sont-ils servis de l'informatique ?</li>
+    </ol>
+  </EnBref>
+
   <div class="reglages" data-pagefind-ignore>
     <SelecteurNiveau />
     <ModeLecture />
@@ -46,6 +66,14 @@ const etapes = [
 
   <!-- Étape 0 -->
   <Etape numero={0} titre="Deux mille ans de calcul" ancre="frise">
+    <div slot="observer">
+      <p>
+        Choisis une région, puis un thème, et regarde le compteur : combien d'événements restent
+        affichés. Coche « seulement les pionnières » pour voir les femmes que les récits oublient.
+        Remarque combien de dates viennent d'ailleurs que des États-Unis et du Royaume-Uni, et que
+        chaque date donne sa source, à ouvrir pour vérifier.
+      </p>
+    </div>
     <FriseHistoire slot="animation" donnees={FRISE_INFORMATIQUE} id="informatique" />
     <p slot="decouverte">
       Une soixantaine de dates, d'un traité indien de poésie au premier processeur ARM. Filtre-les par
@@ -58,6 +86,11 @@ const etapes = [
       l'Uruguay, le Chili, le Brésil, le Nigeria, le Sénégal, l'Afrique du Sud, l'Australie, la Chine et
       le Japon, et
       les femmes qui ont calculé, programmé et assemblé les puces.
+    </p>
+    <p slot="retenir">
+      L'histoire de l'informatique ne se résume pas à une suite d'hommes américains et britanniques.
+      Elle passe par l'Inde, le monde arabe, l'URSS, l'Amérique latine, l'Afrique et l'Asie, et par des
+      femmes qui ont calculé, programmé et assemblé les puces.
     </p>
   </Etape>
 
@@ -126,6 +159,11 @@ const etapes = [
       inventé les chiffres « arabes »</strong> : ils viennent d'Inde, il les a fait connaître. Enfin, <strong>al-Jazarī n'a pas construit
       « le premier robot programmable »</strong> : ses automates rejouent des séquences fixes, et
       l'expression est une lecture moderne.
+    </p>
+    <p slot="retenir">
+      Avant les machines, il y a eu des méthodes, comme l'algorithme, et des gens dont le métier était
+      de calculer, souvent des femmes moins payées. Le premier algorithme publié destiné à une machine,
+      celui d'Ada Lovelace, n'a jamais tourné.
     </p>
   </Etape>
 
@@ -225,6 +263,11 @@ const etapes = [
       Colossus, lui, n'a pas été conçu par Turing mais par Tommy Flowers.
       </p>
     </div>
+    <p slot="retenir">
+      Les premiers ordinateurs sont apparus presque en même temps dans plusieurs pays, souvent en
+      secret. Savoir lequel est « le premier » dépend du critère choisi. Et ce sont des équipes, avec
+      beaucoup de femmes, qui les ont construits et fait tourner.
+    </p>
   </Etape>
 
   <!-- Étape 3 -->
@@ -284,6 +327,11 @@ const etapes = [
         Iouchtchenko n'a pas « inventé les pointeurs » : la formule vient d'un article de son fils.
       </p>
     </div>
+    <p slot="retenir">
+      Une machine ne fait rien sans programme. Les compilateurs et les langages proches de nos mots ont
+      rendu la programmation plus facile. C'est un travail collectif, longtemps porté par des femmes
+      que les récits ont oubliées.
+    </p>
   </Etape>
 
   <!-- Étape 4 -->
@@ -344,6 +392,11 @@ const etapes = [
       venait d'un prototype de l'entreprise Alpex, et le brevet de la cartouche est au nom de deux
       collègues de Lawson. Leur rôle reste décisif, mais aucune de ces inventions n'est l'œuvre d'une
       seule personne.
+    </p>
+    <p slot="retenir">
+      Concevoir une puce demande des méthodes et des équipes. La fabriquer a longtemps reposé sur des
+      ouvrières mal payées, loin de la Silicon Valley. Le discours sur leurs « doigts agiles » servait
+      surtout à payer peu.
     </p>
   </Etape>
 
@@ -406,6 +459,11 @@ const etapes = [
       japonais, et le Japon y renonce. Mais TRON ne figure pas dans les sanctions décidées ensuite, et sa
       version embarquée a prospéré. De même, OGAS n'était pas un « internet soviétique » : c'était un
       système hiérarchique de gestion, pas un réseau de paquets.
+    </p>
+    <p slot="retenir">
+      Des gouvernements ont utilisé l'informatique pour planifier l'économie, protéger leur industrie,
+      écrire leur langue, mais aussi pour trier les personnes, comme sous l'apartheid. La technique est
+      aussi politique.
     </p>
   </Etape>
 
