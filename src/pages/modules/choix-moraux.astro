@@ -10,6 +10,7 @@ import ModeLecture from '../../components/ModeLecture.astro';
 import Tramway from '../../components/animations/moral/Tramway.astro';
 import Machine from '../../components/animations/moral/Machine.astro';
 import Voile from '../../components/animations/moral/Voile.astro';
+import EnBref from '../../components/EnBref.astro';
 
 // Faits sourcés : voir docs/sources/penser-la-technique.md (thème 3).
 const etapes = [
@@ -32,6 +33,21 @@ const etapes = [
     règle d'un algorithme sans savoir quelle place sera la tienne.
   </p>
 
+  <EnBref>
+    <p>
+      Quand une machine doit choisir entre deux malheurs, quelqu'un a décidé à l'avance de sa règle.
+      Le module te met à cette place. D'abord avec le dilemme du tramway, qui montre que nos réponses
+      changent avec des détails qui ne changent pas le nombre de vies. Puis avec une voiture autonome :
+      faut-il la programmer selon ce que préfère la majorité, ou selon des principes ? Enfin, avec le
+      voile d'ignorance, une façon de choisir une règle juste sans savoir quelle place sera la tienne.
+    </p>
+    <ol start="0">
+      <li><a href="#tramway">Le dilemme du tramway</a> : pourquoi répond-on différemment à des situations où le calcul est le même ?</li>
+      <li><a href="#moral-machine">Moral Machine</a> : une voiture autonome doit-elle suivre les préférences de la majorité ?</li>
+      <li><a href="#voile">Le voile d'ignorance</a> : quelle règle choisirais-tu si tu ne savais pas quelle place serait la tienne ?</li>
+    </ol>
+  </EnBref>
+
   <div class="reglages" data-pagefind-ignore>
     <SelecteurNiveau />
     <ModeLecture />
@@ -42,6 +58,14 @@ const etapes = [
 
   <!-- Étape 0 -->
   <Etape numero={0} titre="Le dilemme du tramway" ancre="tramway">
+    <div slot="observer">
+      <p>
+        Réponds « Oui » ou « Non » aux trois versions : l'aiguillage, la boucle, la passerelle. Après
+        chaque réponse, une jauge montre la part des gens qui répondent « oui » en moyenne dans 42 pays :
+        elle baisse d'une version à l'autre, alors que c'est toujours une vie contre cinq. Une fois les
+        trois réponses données, la légende commente ta position.
+      </p>
+    </div>
     <Tramway slot="animation" />
     <p slot="decouverte">
       Un tramway fou fonce vers cinq personnes. Tu as la main sur un levier : si tu agis, c'est une
@@ -84,10 +108,23 @@ const etapes = [
       sert à révéler nos principes et leurs contradictions, pas à trancher. Et nos réponses varient
       avec des détails qui ne changent pas le nombre de vies.
     </p>
+    <p slot="retenir">
+      Dans les trois versions, c'est une vie contre cinq, mais beaucoup moins de gens acceptent de
+      pousser quelqu'un que d'actionner un aiguillage. Le dilemme n'a pas de « bonne réponse » : il sert
+      à révéler nos principes, compter les vies ou respecter des interdits, et leurs contradictions.
+    </p>
   </Etape>
 
   <!-- Étape 1 -->
   <Etape numero={1} titre="Moral Machine" ancre="moral-machine">
+    <div slot="observer">
+      <p>
+        Fais ton choix dans chacun des trois dilemmes. Le tableau compare alors ta réponse, celle de la
+        foule de Moral Machine et la règle de la commission allemande. Repère la ligne où la foule et la
+        commission ne disent pas la même chose : c'est celle de l'âge. C'est là toute la question :
+        majorité ou principes ?
+      </p>
+    </div>
     <Machine slot="animation" />
     <p slot="decouverte">
       Une voiture autonome n'a plus de freins. Qui doit-elle épargner ? Fais tes choix, puis
@@ -132,10 +169,23 @@ const etapes = [
       de la population mondiale. Le jeu est dans la page <a href="/jeux/">Jeux</a>, avec cet
       avertissement.
     </p>
+    <p slot="retenir">
+      Une préférence majoritaire n'est pas forcément juste : la foule préfère épargner un enfant, mais
+      une commission d'éthique interdit à une voiture de trier les vies selon l'âge. Programmer une
+      machine, c'est décider à l'avance qui vaut plus que qui : il faut choisir qui fixe ces règles.
+    </p>
   </Etape>
 
   <!-- Étape 2 -->
   <Etape numero={2} titre="Le voile d’ignorance" ancre="voile">
+    <div slot="observer">
+      <p>
+        Choisis une des trois règles et regarde les parts des cinq places : le total et la part de la
+        place la moins bien lotie s'affichent. Puis clique sur « Lever le voile (100 fois) » : tu es placé·e
+        au hasard, cent fois. Compare les règles : la moyenne, le pire cas, et le nombre de fois où tu
+        tombes à 5 parts ou moins. Les parts sont inventées : c'est la façon de choisir qui compte.
+      </p>
+    </div>
     <Voile slot="animation" />
     <p slot="decouverte">
       Un algorithme va répartir des ressources entre cinq places. Tu choisis la règle, mais tu ne
@@ -168,6 +218,11 @@ const etapes = [
       Rawls, une inégalité peut être juste si elle profite aussi aux plus défavorisé·es. Dans
       l'animation, l'égalité stricte laisse la place la moins bien lotie plus pauvre que la règle du
       maximin.
+    </p>
+    <p slot="retenir">
+      Choisir une règle sans savoir quelle place sera la tienne pousse à protéger la pire place.
+      C'est le voile d'ignorance de John Rawls : une façon de juger si un système, un algorithme
+      compris, est équitable. Être juste ne veut pas forcément dire donner la même part à tout le monde.
     </p>
   </Etape>
 

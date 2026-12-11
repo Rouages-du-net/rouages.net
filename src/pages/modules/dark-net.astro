@@ -9,6 +9,7 @@ import MiseAJour from '../../components/MiseAJour.astro';
 import Frise from '../../components/Frise.astro';
 import ModeLecture from '../../components/ModeLecture.astro';
 import Oignon from '../../components/animations/darknet/Oignon.astro';
+import EnBref from '../../components/EnBref.astro';
 
 // Faits sourcés : voir docs/sources/dark-net.md.
 const etapes = [
@@ -32,6 +33,23 @@ const etapes = [
     demande par trois relais. Suis une demande, couche par couche. Puis découvre qui s'en sert, et ce
     que ce réseau ne protège pas.
   </p>
+
+  <EnBref>
+    <p>
+      Le « dark net » n'est pas un continent caché sous internet : c'est surtout un réseau, Tor, qui
+      protège l'anonymat en faisant passer chaque demande par trois relais. Le module commence par
+      remettre les mots à leur place, puis ouvre la mécanique : comment une demande traverse les
+      relais sans qu'aucun ne sache tout, et comment un site peut lui-même cacher son adresse. Il finit
+      par ce que Tor ne protège pas. Le but : comprendre l'outil, ses usages légitimes et ses limites,
+      sans fantasme.
+    </p>
+    <ol start="0">
+      <li><a href="#termes">Web profond, dark web</a> : quelle différence entre ces deux mots, et quelle taille fait vraiment le dark web ?</li>
+      <li><a href="#oignon">Un oignon à trois couches</a> : comment Tor fait-il pour qu'aucun relais ne sache à la fois qui tu es et ce que tu consultes ?</li>
+      <li><a href="#onion">Des sites sans adresse</a> : comment un site en <code>.onion</code> cache-t-il sa propre adresse, et à quoi ça sert ?</li>
+      <li><a href="#limites">Ce que Tor ne protège pas</a> : pourquoi Tor ne rend-il ni invisible, ni intouchable ?</li>
+    </ol>
+  </EnBref>
 
   <div class="reglages" data-pagefind-ignore>
     <SelecteurNiveau />
@@ -82,10 +100,23 @@ const etapes = [
       <strong>« Le dark net, c'est 90 % d'internet. »</strong> C'est un chiffre de 2001 sur tout autre
       chose. Voir la fiche <a href="/vrai-ou-faux/dark-net-90-pour-cent/">Vrai ou faux ?</a>
     </p>
+    <p slot="retenir">
+      Le web profond, ce sont les pages que les moteurs ne trouvent pas, comme ta messagerie : tu y vas
+      tous les jours. Le dark web, ce sont les sites accessibles seulement par un réseau comme Tor, en
+      <code>.onion</code> : une toute petite partie du web. Le « 90 % d'internet » est un mythe.
+    </p>
   </Etape>
 
   <!-- Étape 1 -->
   <Etape numero={1} titre="Un oignon à trois couches" ancre="oignon">
+    <div slot="observer">
+      <p>
+        Avance avec « Suivant » et suis la demande, enveloppée de trois couches, d'un relais à l'autre : à
+        chaque relais, une couche tombe. Regarde surtout le tableau « Ce que voit chaque maillon » : aucune
+        ligne ne sait à la fois qui envoie et quel site est demandé. Décoche ensuite « le site utilise
+        HTTPS » : le relais de sortie voit alors le contenu.
+      </p>
+    </div>
     <Oignon slot="animation" />
     <p slot="decouverte">
       Sur le web ordinaire, ton fournisseur d'accès voit quels sites tu visites, et chaque site voit
@@ -132,6 +163,11 @@ const etapes = [
       logiciel libre, porté depuis 2006 par une association, et le Tor Project compte comme
       fondateurs Dingledine et Mathewson, avec d'autres. Il ne faut ni en faire « l'outil de la CIA »,
       ni prétendre qu'il ne doit rien à aucun État.
+    </p>
+    <p slot="retenir">
+      Tor enveloppe ta demande dans trois couches de chiffrement et la fait passer par trois relais.
+      Chacun retire une couche et ne connaît qu'un morceau du chemin : aucun ne sait à la fois qui tu es
+      et ce que tu consultes. Sans HTTPS, le relais de sortie voit le contenu.
     </p>
   </Etape>
 
@@ -182,6 +218,11 @@ const etapes = [
       <strong>« Un site en .onion, c'est forcément louche. »</strong> Des journaux, la BBC, des réseaux
       sociaux en ont un. Le dark web héberge aussi des marchés illégaux, mais il ne s'y résume pas.
     </p>
+    <p slot="retenir">
+      Un site en <code>.onion</code> cache aussi son adresse : le visiteur et le serveur se retrouvent sur
+      un relais de rendez-vous, et aucun ne connaît l'adresse de l'autre. Ça sert à des sources de
+      journalistes ou à des personnes sous censure, pas seulement à des marchés illégaux.
+    </p>
   </Etape>
 
   <!-- Étape 3 -->
@@ -229,6 +270,11 @@ const etapes = [
       <strong>« Avec Tor, on est totalement anonyme. »</strong> Tor cache ton adresse aux sites et
       ce que tu consultes à ton fournisseur d'accès. Tes comptes, tes documents, ta façon d'écrire
       peuvent encore te trahir.
+    </p>
+    <p slot="retenir">
+      Tor cache qui parle à qui, mais tes comptes, tes documents ou ta façon d'écrire peuvent te trahir,
+      et l'infiltration reste possible. En France, utiliser Tor est légal ; ce sont les actes commis avec
+      qui peuvent être illégaux.
     </p>
   </Etape>
 

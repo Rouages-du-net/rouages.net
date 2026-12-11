@@ -13,6 +13,7 @@ import Paquets from '../../components/animations/bases/Paquets.astro';
 import CompteurRouages from '../../components/animations/bases/CompteurRouages.astro';
 import Conversion from '../../components/animations/bases/Conversion.astro';
 import GroupesBits from '../../components/animations/bases/GroupesBits.astro';
+import EnBref from '../../components/EnBref.astro';
 
 // Faits sourcés : voir docs/sources/bases-ip.md.
 const etapes = [
@@ -36,6 +37,22 @@ const etapes = [
     ranger des jetons, faire tourner des roues, puis passer d'une base à l'autre comme un·e pro.
   </p>
 
+  <EnBref>
+    <p>
+      Écrire un nombre, c'est dire combien on a de paquets de chaque taille. En décimal, les paquets
+      sont de 10 ; en binaire de 2, en octal de 8, en hexadécimal de 16. Le principe ne change pas,
+      seule la taille des paquets change. Le module part de cette idée avec des jetons, la retrouve
+      dans des roues qui tournent, puis donne les recettes pour passer d'une base à l'autre. Il finit
+      par les raccourcis qu'utilisent les informaticien·nes pour lire le binaire sans s'y perdre.
+    </p>
+    <ol start="0">
+      <li><a href="#paquets">Compter par paquets</a> : que veut dire chaque chiffre d'un nombre, quelle que soit la base ?</li>
+      <li><a href="#rouages">Le compteur à rouages</a> : que se passe-t-il quand une colonne est pleine (la retenue) ?</li>
+      <li><a href="#conversion">Passer d'une base à l'autre</a> : quelles sont les deux recettes pour convertir un nombre ?</li>
+      <li><a href="#raccourcis">Les raccourcis : hexadécimal et octal</a> : pourquoi ces deux bases servent-elles à lire facilement le binaire ?</li>
+    </ol>
+  </EnBref>
+
   <div class="reglages" data-pagefind-ignore>
     <SelecteurNiveau />
     <ModeLecture />
@@ -46,6 +63,14 @@ const etapes = [
 
   <!-- Étape 0 -->
   <Etape numero={0} titre="Compter par paquets" ancre="paquets">
+    <div slot="observer">
+      <p>
+        Choisis un nombre de jetons avec le curseur et une taille de paquets (10, 2, 8 ou 16), puis avance
+        avec « Suivant ». À chaque pas, les jetons se regroupent en paquets plus gros. À la fin, lis
+        l'écriture : chaque chiffre est le nombre de paquets d'une colonne, et la légende vérifie le
+        calcul. Compare 13 en paquets de 10 et en paquets de 2 : même nombre de jetons, écriture différente.
+      </p>
+    </div>
     <Paquets slot="animation" />
     <p slot="decouverte">
       Tu as une montagne de bonbons à compter ? Fais des paquets. En décimal, ce sont des paquets de 10,
@@ -82,10 +107,23 @@ const etapes = [
       avec des paquets de 2 au lieu de 10. Seule différence : il faut plus de chiffres. 13 en prend 2 en
       décimal, mais 4 en binaire (1101).
     </p>
+    <p slot="retenir">
+      La base, c'est la taille des paquets. Chaque chiffre dit combien il y a de paquets d'une taille,
+      et sa valeur dépend de sa place. Le binaire fonctionne exactement comme le décimal, avec des
+      paquets de 2 : il faut seulement plus de chiffres.
+    </p>
   </Etape>
 
   <!-- Étape 1 -->
   <Etape numero={1} titre="Le compteur à rouages" ancre="rouages">
+    <div slot="observer">
+      <p>
+        Quatre compteurs (décimal, octal, hexadécimal, binaire) avancent ensemble. Clique sur « +1 » ou sur
+        « Compter 16 pas » et lis la légende : elle dit quelle roue a fini son tour et fait avancer sa
+        voisine. Va de 15 à 16 (champ « Aller à » puis « +1 ») : en hexadécimal, F devient 10 ; en binaire,
+        quatre roues repartent à 0 d'un coup. Tu peux aussi cliquer sur une roue binaire pour basculer un bit.
+      </p>
+    </div>
     <CompteurRouages slot="animation" />
     <p slot="decouverte">
       Regarde le compteur kilométrique d'une vieille voiture : ce sont des roues. Quand la roue des
@@ -110,10 +148,23 @@ const etapes = [
       unité ». En binaire, 10 vaut deux ; en octal, huit ; en hexadécimal, seize. D'où la blague : « il y
       a 10 sortes de personnes, celles qui comprennent le binaire et les autres ».
     </p>
+    <p slot="retenir">
+      Une retenue, c'est une roue qui a fini son tour et fait avancer sa voisine. Chaque roue a
+      autant de crans que la base. Et « 10 » ne veut pas toujours dire dix : c'est « un paquet et zéro
+      unité », quelle que soit la base.
+    </p>
   </Etape>
 
   <!-- Étape 2 -->
   <Etape numero={2} titre="Passer d'une base à l'autre" ancre="conversion">
+    <div slot="observer">
+      <p>
+        Choisis le sens (du décimal vers la base, ou l'inverse), la base, puis un nombre, et avance avec
+        « Suivant ». Vers une base : regarde les divisions s'empiler, puis les restes se lire de bas en
+        haut. Vers le décimal : chaque chiffre est multiplié par son poids, puis tout est additionné.
+        Ce sont les deux seules recettes à connaître.
+      </p>
+    </div>
     <Conversion slot="animation" />
     <p slot="decouverte">
       Deux recettes, et c'est tout. Pour écrire un nombre décimal dans une autre base, divise-le par la
@@ -135,10 +186,22 @@ const etapes = [
       <strong>« On lit les restes dans l'ordre. »</strong> Non : le premier reste est le chiffre des unités,
       donc le plus à droite. Lu de haut en bas, 13 donnerait 1011 (11) au lieu de 1101.
     </p>
+    <p slot="retenir">
+      Vers une autre base : on divise par la base, encore et encore, et on lit les restes de bas en haut.
+      Vers le décimal : on multiplie chaque chiffre par son poids et on additionne.
+    </p>
   </Etape>
 
   <!-- Étape 3 -->
   <Etape numero={3} titre="Les raccourcis : hexadécimal et octal" ancre="raccourcis">
+    <div slot="observer">
+      <p>
+        Choisis « 4 bits (hexadécimal) » ou « 3 bits (octal) » : les 12 bits se regroupent en paquets
+        depuis la droite, et chaque paquet devient un chiffre. Clique sur un bit pour le basculer, ou sur
+        les exemples « chmod 755 » et « couleur #F00 ». En hexadécimal, regarde la pastille de couleur
+        CSS ; en octal, lis les droits Unix qui apparaissent. Le nombre ne change pas, seule l'écriture change.
+      </p>
+    </div>
     <GroupesBits slot="animation" />
     <p slot="decouverte">
       Essaie de lire 111101101 sans te tromper : pas facile. Comme 16 = 2 × 2 × 2 × 2, un chiffre
@@ -164,6 +227,11 @@ const etapes = [
       <strong>« Les lettres de l'hexadécimal sont un code secret. »</strong> Ce sont juste des chiffres en
       plus. Après 9, il fallait six symboles pour 10 à 15 : on a pris A à F. Majuscules ou minuscules,
       c'est la même valeur.
+    </p>
+    <p slot="retenir">
+      Un chiffre hexadécimal remplace exactement 4 bits, un chiffre octal 3 bits. Pour passer du binaire
+      à l'une de ces bases, on coupe en paquets depuis la droite. C'est pourquoi un octet s'écrit en deux
+      chiffres hexadécimaux, et les droits d'un fichier Unix en octal.
     </p>
   </Etape>
 

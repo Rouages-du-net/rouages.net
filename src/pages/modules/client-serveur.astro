@@ -16,6 +16,7 @@ import Arborescence from '../../components/animations/client-serveur/Arborescenc
 import Acces from '../../components/animations/client-serveur/Acces.astro';
 import Transfert from '../../components/animations/client-serveur/Transfert.astro';
 import Requete from '../../components/animations/client-serveur/Requete.astro';
+import EnBref from '../../components/EnBref.astro';
 
 // Faits sourcés : voir docs/sources/client-serveur.md.
 const etapes = [
@@ -43,6 +44,26 @@ const etapes = [
     <Terme id="url">URL</Terme>. Ce module les montre en pleine conversation.
   </p>
 
+  <EnBref>
+    <p>
+      Chaque fois que tu ouvres une page ou déposes un fichier, deux programmes se parlent : un client
+      qui demande et un serveur qui répond. Pour se trouver et se comprendre, il leur faut une adresse
+      (l'adresse IP), une porte (le port), une désignation de ce qu'on veut (l'URL) et des règles de
+      conversation (le protocole). Le module assemble ces pièces une par une : qui parle, sur quel port,
+      comment lire une URL, quel fichier elle désigne sur le serveur, comment on dépose ces fichiers, et
+      enfin à quoi ressemble la conversation du web, HTTP.
+    </p>
+    <ol start="0">
+      <li><a href="#qui-demande">Qui demande, qui répond</a> : qu'est-ce qui fait d'un programme un client ou un serveur ?</li>
+      <li><a href="#ports">Une adresse, plusieurs portes : les ports</a> : comment une seule machine fait-elle tourner plusieurs services ?</li>
+      <li><a href="#url">Lire une URL</a> : que dit chaque morceau d'une adresse web ?</li>
+      <li><a href="#fichiers">De l'URL au fichier</a> : comment le serveur trouve-t-il le fichier qu'on lui demande ?</li>
+      <li><a href="#trois-chemins">Un fichier, trois chemins</a> : pourquoi un même fichier s'atteint-il par le web, SFTP ou FTPS ?</li>
+      <li><a href="#transferts">Transférer des fichiers : FTP, FTPS, SFTP</a> : quel protocole utiliser pour déposer ses fichiers sans montrer son mot de passe ?</li>
+      <li><a href="#http">Une conversation HTTP</a> : que se disent vraiment un navigateur et un serveur web ?</li>
+    </ol>
+  </EnBref>
+
   <div class="reglages" data-pagefind-ignore>
     <SelecteurNiveau />
     <ModeLecture />
@@ -53,6 +74,14 @@ const etapes = [
 
   <!-- Étape 0 -->
   <Etape numero={0} titre="Qui demande, qui répond" ancre="qui-demande">
+    <div slot="observer">
+      <p>
+        Avance avec « Suivant » et lis la légende à chaque pas. Remarque qui commence : toujours le client.
+        Puis le serveur répond à plusieurs clients en même temps, chacun séparément. Au dernier pas, le
+        programme serveur est arrêté : le client reçoit « connexion refusée », alors que la machine peut être
+        allumée.
+      </p>
+    </div>
     <Dialogue slot="animation" />
     <p slot="decouverte">
       Le client demande, le serveur répond. Le navigateur de ton téléphone est un client ; le programme qui envoie les
@@ -89,10 +118,21 @@ const etapes = [
       fait tourner peut être n'importe lequel. Et <strong>« le serveur est en panne »</strong> veut souvent dire que
       le programme est arrêté, pas que la machine est éteinte.
     </p>
+    <p slot="retenir">
+      Le client demande, le serveur répond, et c'est toujours le client qui commence. Un serveur est
+      d'abord un programme qui attend qu'on lui parle ; n'importe quel ordinateur peut le faire tourner.
+    </p>
   </Etape>
 
   <!-- Étape 1 -->
   <Etape numero={1} titre="Une adresse, plusieurs portes : les ports" ancre="ports">
+    <div slot="observer">
+      <p>
+        Le serveur <code>cours.example</code> a une seule adresse IP, mais plusieurs portes numérotées. Clique
+        sur les boutons des protocoles, un par un : sur certains ports, un programme écoute et répond ; sur
+        les autres, « connexion refusée ». Même machine, même adresse : c'est le port qui désigne le service.
+      </p>
+    </div>
     <Ports slot="animation" />
     <p slot="decouverte">
       L'<Terme id="adresse-ip">adresse IP</Terme> désigne une machine, comme l'adresse d'un immeuble. Le
@@ -121,10 +161,22 @@ const etapes = [
       <a href="/jeux/quetes-de-sysadmin/">Quêtes de Sysadmin</a> fait ouvrir et fermer des ports sur un pare-feu
       (<code>ufw</code>).
     </p>
+    <p slot="retenir">
+      L'adresse IP désigne la machine, le port désigne le programme à qui l'on parle : 443 pour HTTPS,
+      22 pour SSH, 21 pour FTP. Ces numéros sont des conventions, tenues dans un registre par l'IANA.
+    </p>
   </Etape>
 
   <!-- Étape 2 -->
   <Etape numero={2} titre="Lire une URL" ancre="url">
+    <div slot="observer">
+      <p>
+        Clique sur les exemples, ou tape ta propre URL dans le champ « URL à découper ». L'URL est découpée
+        en morceaux, chacun avec son nom : schéma, hôte, port, chemin, requête, fragment. Compare une URL sans
+        port et une avec <code>:8080</code>, et repère le fragment après le <code>#</code> : c'est le morceau
+        qui n'est jamais envoyé au serveur.
+      </p>
+    </div>
     <LireUrl slot="animation" />
     <p slot="decouverte">
       Une URL, c'est un petit message pour le client, qui lui dit trois choses : <strong>comment</strong> parler (le
@@ -150,10 +202,23 @@ const etapes = [
       domaine pour son serveur web, comme « mail » ou « cours ». <code>http://info.cern.ch/</code>, l'adresse du
       premier site web, n'en a pas.
     </p>
+    <p slot="retenir">
+      Une URL dit au client comment parler (le schéma), à qui (le serveur, parfois avec le port) et quoi
+      demander (le chemin). Le port est souvent sous-entendu, et le fragment après <code>#</code> reste dans
+      ton navigateur.
+    </p>
   </Etape>
 
   <!-- Étape 3 -->
   <Etape numero={3} titre="De l'URL au fichier" ancre="fichiers">
+    <div slot="observer">
+      <p>
+        Choisis une URL dans la liste « URL demandée » et regarde à droite quel fichier du dossier du site
+        s'allume, avec le code de réponse. Essaie les cas particuliers : une URL qui finit par un dossier
+        (le serveur envoie <code>index.html</code>), une sans barre finale (301), un fichier absent (404), et
+        un chemin avec « .. », refusé.
+      </p>
+    </div>
     <Arborescence slot="animation" />
     <p slot="decouverte">
       Sur un serveur web simple, un site n'est rien d'autre qu'un dossier. Le chemin de l'URL dit quel fichier y
@@ -180,10 +245,22 @@ const etapes = [
         <code>TheProject.html</code>. Celle qu'on lit aujourd'hui est une copie de 1992, remise en ligne en 2013.
       </p>
     </div>
+    <p slot="retenir">
+      Sur un serveur web simple, un site est un dossier, et le chemin de l'URL dit quel fichier y prendre.
+      Un dossier donne son <code>index.html</code> ; si rien ne correspond, c'est la 404.
+    </p>
   </Etape>
 
   <!-- Étape 4 -->
   <Etape numero={4} titre="Un fichier, trois chemins" ancre="trois-chemins">
+    <div slot="observer">
+      <p>
+        Clique sur un fichier du disque du serveur : à droite, les trois chemins pour l'atteindre (web, SFTP
+        ou SSH, FTPS). Un fichier rangé hors de <code>public_html</code>, comme <code>notes-perso.txt</code>,
+        n'a pas d'adresse web. Puis clique sur « Modifier ce fichier par SFTP » : la version vue par le web
+        change aussi, parce que c'est le même fichier.
+      </p>
+    </div>
     <Acces slot="animation" />
     <p slot="decouverte">
       Sur le serveur, le site est un dossier. Sur un hébergement comme celui de ce site, il s'appelle
@@ -208,10 +285,22 @@ const etapes = [
       accessible à quiconque devine son adresse, même si aucune page n'y mène. Ce qui doit rester privé (sauvegardes,
       notes, mots de passe) se range hors de <code>public_html</code>.
     </p>
+    <p slot="retenir">
+      Tout fichier rangé dans la racine du site (<code>public_html</code>) a une adresse web, même si aucun
+      lien n'y mène ; ce qui est rangé ailleurs n'en a pas. HTTPS, SFTP et FTPS sont trois portes vers
+      les mêmes fichiers.
+    </p>
   </Etape>
 
   <!-- Étape 5 -->
   <Etape numero={5} titre="Transférer des fichiers : FTP, FTPS, SFTP" ancre="transferts">
+    <div slot="observer">
+      <p>
+        Choisis FTP, FTPS ou SFTP, puis avance avec « Suivant ». À chaque pas, regarde le cadre « Ce que lit
+        une personne qui écoute le réseau ». Avec FTP, elle lit ton mot de passe en clair ; avec FTPS et
+        SFTP, elle ne lit plus que des octets illisibles. Note aussi les ports utilisés par chacun.
+      </p>
+    </div>
     <Transfert slot="animation" />
     <p slot="decouverte">
       Pour déposer les fichiers d'un site sur un serveur, on utilise un protocole de transfert. Le plus ancien, FTP,
@@ -250,10 +339,22 @@ const etapes = [
       Ce site lui-même est envoyé sur son hébergement par FTPS, à chaque mise à jour, par un programme automatique :
       le mot de passe ne circule jamais en clair.
     </p>
+    <p slot="retenir">
+      FTP envoie tout en clair, mot de passe compris. FTPS (FTP dans TLS) et SFTP (qui passe par SSH)
+      chiffrent l'échange : ce sont eux qu'il faut utiliser. Malgré son nom, SFTP n'a rien à voir avec FTP.
+    </p>
   </Etape>
 
   <!-- Étape 6 -->
   <Etape numero={6} titre="Une conversation HTTP" ancre="http">
+    <div slot="observer">
+      <p>
+        Clique sur chacun des quatre échanges : une page qui existe, une qui n'existe pas, un dossier sans
+        barre finale, un programme qui plante. Lis la requête du client (la première ligne et la ligne
+        <code>Host</code>) et la réponse du serveur, surtout son code : 200, 404, 301 ou 500. Le premier
+        chiffre du code suffit à savoir qui a un problème.
+      </p>
+    </div>
     <Requete slot="animation" />
     <p slot="decouverte">
       Le web parle <Terme id="http">HTTP</Terme>. Le client envoie quelques lignes de texte (« donne-moi
@@ -279,6 +380,11 @@ const etapes = [
     <p slot="verifie">
       Dans ton navigateur, ouvre les outils de développement (souvent la touche F12), onglet « Réseau », puis recharge la
       page : chaque ligne est une requête du client, avec son code de réponse.
+    </p>
+    <p slot="retenir">
+      En HTTP, le client envoie quelques lignes de texte et le serveur répond par un code et un contenu.
+      Le premier chiffre du code dit tout : 2xx ça va, 3xx c'est ailleurs, 4xx erreur du client, 5xx
+      problème du serveur. HTTPS, c'est la même conversation dans un canal chiffré.
     </p>
   </Etape>
 
