@@ -8,6 +8,7 @@ import Sources from '../../components/Sources.astro';
 import MiseAJour from '../../components/MiseAJour.astro';
 import Frise from '../../components/Frise.astro';
 import ModeLecture from '../../components/ModeLecture.astro';
+import EnBref from '../../components/EnBref.astro';
 import MotSuivant from '../../components/animations/ia/MotSuivant.astro';
 import Tokeniseur from '../../components/animations/ia/Tokeniseur.astro';
 import Plongements from '../../components/animations/ia/Plongements.astro';
@@ -72,6 +73,27 @@ const etapes = [
     ils devinent la suite d'un texte, morceau par morceau, et ils le font très bien. Démontons
     la machine, pièce par pièce, avec un vrai petit modèle qui tourne dans ton navigateur.
   </p>
+
+  <EnBref>
+    <p>
+      Un assistant comme ChatGPT ne pioche pas une réponse toute faite : il devine la suite d'un
+      texte, un morceau après l'autre. Pour y arriver, il découpe ton texte en morceaux numérotés
+      (les tokens), transforme chacun en une liste de nombres, laisse chaque mot regarder les
+      autres pour se comprendre, puis tire au sort le morceau suivant parmi les plus probables. Tous
+      ces calculs ont été réglés pendant un long apprentissage, avec des textes écrits par des
+      humains et le travail d'autres humains. Comprendre cette chaîne aide à voir pourquoi une IA
+      peut écrire juste… ou se tromper avec aplomb.
+    </p>
+    <ol start="0">
+      <li><a href="#prediction">Deviner le mot suivant</a> : comment un modèle écrit-il un texte sans avoir de réponse toute faite ?</li>
+      <li><a href="#tokens">Découper le texte en tokens</a> : comment transforme-t-on un texte en nombres ?</li>
+      <li><a href="#plongements">Les mots deviennent des points</a> : comment des nombres peuvent-ils dire que deux mots ont un sens proche ?</li>
+      <li><a href="#apprentissage">Apprendre : des milliards de réglages</a> : comment le modèle passe-t-il de « n'importe quoi » à des prédictions justes ?</li>
+      <li><a href="#attention">L'attention</a> : comment un mot comme « il » sait-il de qui on parle ?</li>
+      <li><a href="#generation">Écrire : un peu de hasard</a> : pourquoi la même question n'obtient-elle pas deux fois la même réponse ?</li>
+      <li><a href="#fabrication">Les coulisses : des humains et des machines</a> : qui et quoi faut-il pour fabriquer un tel modèle ?</li>
+    </ol>
+  </EnBref>
   <aside class="autres-ia seulement-debut" aria-labelledby="titre-autres-ia">
     <p id="titre-autres-ia"><strong>L'IA ne se limite pas aux chatbots.</strong></p>
     <p>
@@ -93,6 +115,14 @@ const etapes = [
 
   <!-- Étape 0 -->
   <Etape numero={0} titre="Deviner le mot suivant" ancre="prediction">
+    <div slot="observer">
+      <p>
+        Clique sur un des mots proposés, ou sur « Laisser le modèle finir la phrase ». Regarde la
+        liste : pour les derniers mots écrits, le modèle affiche les mots qui les suivaient dans ses
+        lectures, avec un pourcentage. Il ne choisit pas au hasard total : il suit ce qu'il a lu. Ouvre
+        « Voir les phrases que le modèle a lues » pour vérifier qu'il ne sait rien d'autre.
+      </p>
+    </div>
     <MotSuivant slot="animation" />
     <p slot="decouverte">
       Un assistant d'IA n'a pas de réponse toute faite dans un tiroir. Il l'écrit un morceau
@@ -135,10 +165,23 @@ const etapes = [
       convaincues qu'ELIZA n'est pas humain ». On appelle aujourd'hui « effet ELIZA » cette
       tendance à prêter de la compréhension à une machine qui produit des phrases plausibles.
     </p>
+    <p slot="retenir">
+      Un modèle de langage écrit en devinant, encore et encore, le morceau de texte le plus probable
+      après ce qui précède. Il ne vérifie pas que c'est vrai : il calcule ce qui est vraisemblable
+      d'après ce qu'il a lu.
+    </p>
   </Etape>
 
   <!-- Étape 1 -->
   <Etape numero={1} titre="Découper le texte en tokens" ancre="tokens">
+    <div slot="observer">
+      <p>
+        Dans la partie 1, clique sur « Suivant » : à chaque fusion, l'algorithme colle les deux morceaux
+        voisins les plus fréquents. Dans la partie 2, tape un texte : il est découpé en tokens, chacun
+        avec son numéro. Remarque que les mots fréquents tiennent en un seul token, et les mots rares en
+        plusieurs morceaux. Le modèle, lui, ne voit que les numéros.
+      </p>
+    </div>
     <Tokeniseur slot="animation" />
     <p slot="decouverte">
       Un ordinateur ne sait calculer qu'avec des nombres. Première étape, donc : découper ton
@@ -168,10 +211,23 @@ const etapes = [
       pour certaines langues. Plus de tokens, c'est plus de calcul, et souvent plus cher.
     </p>
     <p slot="verifie">Tape « anticonstitutionnellement » : notre petit tokeniseur le découpe en nombreux morceaux, parce qu'il ne l'a jamais lu.</p>
+    <p slot="retenir">
+      Avant tout calcul, le texte est découpé en tokens, des morceaux numérotés : un mot courant ou un
+      bout de mot rare. Ce découpage est surtout appris sur de l'anglais : un texte en français demande
+      plus de tokens, donc plus de calcul.
+    </p>
   </Etape>
 
   <!-- Étape 2 -->
   <Etape numero={2} titre="Les mots deviennent des points" ancre="plongements">
+    <div slot="observer">
+      <p>
+        Clique sur un mot de la carte pour voir ses voisins : des mots proches ont des sens proches.
+        Choisis ensuite trois mots et clique sur « = ? », ou sur « Essayer chat − chien + chienne ». Lis
+        la phrase sous le calcul : le point le plus proche est parfois un des mots de départ, qu'il faut
+        exclure. Cette carte est dessinée à la main ; les vrais plongements ont des centaines de dimensions.
+      </p>
+    </div>
     <Plongements slot="animation" />
     <p slot="decouverte">
       Chaque token devient ensuite une liste de nombres, comme des coordonnées sur une carte.
@@ -209,6 +265,11 @@ const etapes = [
       </p>
     </div>
     <p slot="verifie">Clique sur un mot de la carte pour voir ses voisins, puis essaie « chat − chien + chienne ».</p>
+    <p slot="retenir">
+      Chaque token devient une liste de nombres, comme des coordonnées sur une carte où les mots de sens
+      proche sont voisins. Cette carte est apprise sur des textes humains : elle en reproduit aussi les
+      stéréotypes.
+    </p>
   </Etape>
 
   <!-- Étape 3 -->
@@ -239,10 +300,23 @@ const etapes = [
       <strong>« Un réseau de neurones fonctionne comme un cerveau. »</strong> Le neurone
       artificiel est une formule très simplifiée, à peine inspirée des neurones biologiques.
     </p>
+    <p slot="retenir">
+      Le modèle apprend en devinant le mot suivant, en mesurant son erreur, puis en corrigeant un peu
+      ses milliards de poids, des milliards de fois. Malgré son nom, un neurone artificiel n'est qu'une
+      formule très simple, loin d'un vrai cerveau.
+    </p>
   </Etape>
 
   <!-- Étape 4 -->
   <Etape numero={4} titre="L'attention" ancre="attention">
+    <div slot="observer">
+      <p>
+        Choisis le dernier mot de la phrase : « fatigué » ou « étroit ». Regarde les pourcentages sur
+        chaque mot : c'est la part d'attention que « il » leur donne. Avec « fatigué », « il » regarde
+        surtout « chat » ; avec « étroit », surtout « pont ». Un seul mot changé à la fin suffit à changer
+        le sens de « il ».
+      </p>
+    </div>
     <Attention slot="animation" />
     <p slot="decouverte">
       Pour bien deviner la suite, il faut savoir de quoi parle chaque mot. « Il », c'est qui ?
@@ -279,10 +353,23 @@ const etapes = [
       </p>
     </div>
     <p slot="verifie">Change le dernier mot de la phrase : « fatigué » ou « étroit ». Le même « il » ne regarde plus le même mot.</p>
+    <p slot="retenir">
+      Grâce à l'attention, chaque mot regarde les autres mots de la phrase et y prend ce qui l'aide à se
+      comprendre. C'est la pièce maîtresse des transformeurs, l'architecture des grands modèles de
+      langage actuels.
+    </p>
   </Etape>
 
   <!-- Étape 5 -->
   <Etape numero={5} titre="Écrire : un peu de hasard" ancre="generation">
+    <div slot="observer">
+      <p>
+        Bouge le curseur « Température », puis clique sur « Écrire 5 phrases ». Regarde les barres :
+        à basse température, le mot le plus probable écrase les autres et les phrases se répètent ; à
+        haute température, les mots rares ont leur chance, et les phrases deviennent plus variées, mais
+        aussi plus bizarres.
+      </p>
+    </div>
     <Temperature slot="animation" />
     <p slot="decouverte">
       Le modèle ne prend pas toujours le mot le plus probable : il tire au sort, en favorisant
@@ -322,10 +409,22 @@ const etapes = [
         pionnière de la génération automatique de texte et du résumé automatique.
       </p>
     </div>
+    <p slot="retenir">
+      Le modèle tire au sort le mot suivant en favorisant les mots probables ; la température règle la
+      dose de hasard. Comme il produit le texte le plus vraisemblable et non le plus vrai, il peut
+      inventer des réponses plausibles mais fausses : des hallucinations.
+    </p>
   </Etape>
 
   <!-- Étape 6 -->
   <Etape numero={6} titre="Les coulisses : des humains et des machines" ancre="fabrication">
+    <div slot="observer">
+      <p>
+        Clique sur « Suivant » pour parcourir la chaîne, de « Rassembler des textes » à « Répondre ».
+        À chaque maillon, lis la ligne « Qui ? » : derrière chaque étape, il y a des machines, mais aussi
+        des personnes, souvent invisibles.
+      </p>
+    </div>
     <Fabrication slot="animation" maillons={maillons} />
     <p slot="decouverte">
       Derrière chaque réponse, il y a des textes écrits par des millions de personnes. Il y a
@@ -395,6 +494,11 @@ const etapes = [
         estiment que l'entraînement de GPT-3 a pu évaporer environ 700 000 litres d'eau douce.
       </p>
     </div>
+    <p slot="retenir">
+      Un assistant d'IA repose sur des textes écrits par des millions de personnes, sur des centres de
+      données qui consomment électricité et eau, et sur des personnes qui annotent et modèrent, souvent
+      mal payées. Ce qu'il juge « bonne réponse » vient des préférences d'un petit groupe de gens.
+    </p>
   </Etape>
 
   <section class="final" id="bilan" data-ecran aria-labelledby="titre-final">

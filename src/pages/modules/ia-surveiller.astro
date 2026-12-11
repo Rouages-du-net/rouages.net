@@ -7,6 +7,7 @@ import Sources from '../../components/Sources.astro';
 import MiseAJour from '../../components/MiseAJour.astro';
 import Frise from '../../components/Frise.astro';
 import ModeLecture from '../../components/ModeLecture.astro';
+import EnBref from '../../components/EnBref.astro';
 import Alarme from '../../components/animations/surveiller/Alarme.astro';
 import Signalements from '../../components/animations/surveiller/Signalements.astro';
 
@@ -32,6 +33,22 @@ const etapes = [
     des Jeux de Paris, puis découvrir ce que la loi interdit.
   </p>
 
+  <EnBref>
+    <p>
+      Surveiller avec une IA, c'est chercher quelque chose de rare (une fraude, un incident) au milieu
+      d'une foule de gens ordinaires. Un logiciel donne une alerte, et quand ce qu'on cherche est rare,
+      la plupart des alertes tombent sur des innocent·es. Tu le vois d'abord avec un détecteur de fraude
+      à la carte bancaire, puis avec les vrais résultats des caméras « intelligentes » testées aux Jeux
+      de Paris. Comme ces erreurs touchent des personnes, la loi fixe des limites : certains usages sont
+      même interdits en Europe.
+    </p>
+    <ol start="0">
+      <li><a href="#fraude">Repérer la fraude</a> : pourquoi un bon détecteur bloque-t-il surtout des paiements honnêtes ?</li>
+      <li><a href="#cameras">Des caméras qui signalent</a> : que valaient vraiment les signalements des caméras « intelligentes » des Jeux de Paris ?</li>
+      <li><a href="#interdits">Ce que la loi interdit</a> : quels usages de surveillance par IA l'Union européenne interdit-elle ?</li>
+    </ol>
+  </EnBref>
+
   <div class="reglages" data-pagefind-ignore>
     <SelecteurNiveau />
     <ModeLecture />
@@ -42,6 +59,15 @@ const etapes = [
 
   <!-- Étape 0 -->
   <Etape numero={0} titre="Repérer la fraude" ancre="fraude">
+    <div slot="observer">
+      <p>
+        Bouge le curseur « Sévérité du blocage » puis le curseur « Qualité du détecteur ». Lis les trois
+        chiffres : fraudes repérées, fraudes passées inaperçues, paiements honnêtes bloqués. La grille de
+        100 cases montre, sur 100 alertes, combien sont de vraies fraudes. Remarque que tu ne peux pas tout
+        gagner : plus sévère, tu bloques moins d'innocent·es mais tu laisses passer les fraudes ; plus
+        souple, c'est l'inverse. Seul un détecteur excellent donne un bon compromis.
+      </p>
+    </div>
     <Alarme slot="animation" />
     <p slot="decouverte">
       Chaque paiement par carte passe par un logiciel qui estime s'il est suspect. Trop suspect ? Il
@@ -79,10 +105,24 @@ const etapes = [
       trouver. Quand ce qu'on cherche est rare, il faut regarder la part des alertes justes, pas le
       pourcentage de réussite global.
     </p>
+    <p slot="retenir">
+      Quand ce qu'on cherche est très rare, même un bon détecteur donne surtout de fausses alertes. Il
+      faut donc regarder la part des alertes justes, pas le pourcentage de réussite global. Régler le
+      seuil, c'est choisir entre laisser passer des fraudes et déranger des innocent·es.
+    </p>
   </Etape>
 
   <!-- Étape 1 -->
   <Etape numero={1} titre="Des caméras qui signalent" ancre="cameras">
+    <div slot="observer">
+      <p>
+        Choisis ce que l'algorithme devait repérer (une intrusion, une foule trop dense, un objet
+        abandonné), puis l'exploitant (RATP ou SNCF). La grille montre, sur 100 signalements, combien
+        correspondaient à un vrai événement. Compare les cas : les intrusions et les foules sont plutôt bien
+        repérées, les objets abandonnés beaucoup moins. Lis aussi la ligne de chiffres : un signalement
+        exact n'est pas forcément utile pour intervenir.
+      </p>
+    </div>
     <Signalements slot="animation" />
     <p slot="decouverte">
       Pour les Jeux de Paris 2024, la France a testé des logiciels qui regardent les images des
@@ -156,6 +196,11 @@ const etapes = [
       personnes. Le débat porte sur leur efficacité, sur les erreurs, et sur le risque de glisser
       peu à peu vers des usages plus intrusifs.
     </p>
+    <p slot="retenir">
+      Ces caméras ne reconnaissent pas les visages : elles repèrent des situations et alertent une
+      personne, qui décide. Elles marchent bien pour certaines tâches et mal pour d'autres, et leurs
+      erreurs tombent surtout sur les personnes qui restent immobiles, comme les personnes sans domicile.
+    </p>
   </Etape>
 
   <!-- Étape 2 -->
@@ -203,6 +248,11 @@ const etapes = [
       notes individuelles, souvent abandonnées ou limitées à des récompenses. MERICS souligne que ce
       système n'est pas pour autant anodin, et que se focaliser sur un score imaginaire détourne des
       vraies menaces de surveillance en Chine.
+    </p>
+    <p slot="retenir">
+      En Europe, certains usages de l'IA sont interdits depuis 2025 : noter les gens selon leur
+      comportement social, prédire un crime d'après un profil, deviner les émotions au travail ou à
+      l'école, et, sauf exceptions strictes, identifier les gens à distance en temps réel pour la police.
     </p>
   </Etape>
 

@@ -8,6 +8,7 @@ import MiseAJour from '../../components/MiseAJour.astro';
 import Frise from '../../components/Frise.astro';
 import ModeLecture from '../../components/ModeLecture.astro';
 import Terme from '../../components/Terme.astro';
+import EnBref from '../../components/EnBref.astro';
 import Eliza from '../../components/animations/penser/Eliza.astro';
 import Chambre from '../../components/animations/penser/Chambre.astro';
 import Perroquet from '../../components/animations/penser/Perroquet.astro';
@@ -33,6 +34,24 @@ const etapes = [
     Discute avec un petit ELIZA, enferme-toi dans la chambre chinoise, puis tente de démasquer les
     phrases qu'un modèle invente.
   </p>
+
+  <EnBref>
+    <p>
+      Une machine qui répond comme quelqu'un comprend-elle ce qu'elle dit ? Le module suit un débat
+      vieux de plus de soixante-dix ans. Turing propose de juger une machine sur son comportement :
+      imite-t-elle bien une conversation ? ELIZA montre qu'un programme très simple peut donner
+      l'illusion d'écouter. Searle répond qu'on peut suivre des règles à la perfection sans rien
+      comprendre. Aujourd'hui, le même débat revient avec les grands modèles de langage : simples
+      « perroquets », ou début d'intelligence ? Le fil qui relie tout : faut-il juger une machine sur ce
+      qu'elle fait, ou sur ce qui se passe à l'intérieur ?
+    </p>
+    <ol start="0">
+      <li><a href="#imitation">Le jeu de l’imitation</a> : comment Turing remplace-t-il la question « une machine peut-elle penser ? » par un jeu ?</li>
+      <li><a href="#eliza">L’illusion d’ELIZA</a> : pourquoi un programme qui ne comprend rien donne-t-il l'impression d'écouter ?</li>
+      <li><a href="#chambre">La chambre chinoise</a> : peut-on donner des réponses parfaites sans rien comprendre ?</li>
+      <li><a href="#perroquets">Des perroquets ?</a> : les modèles de langage ne font-ils que répéter, ou font-ils plus ?</li>
+    </ol>
+  </EnBref>
 
   <div class="reglages" data-pagefind-ignore>
     <SelecteurNiveau />
@@ -84,10 +103,23 @@ const etapes = [
       question « trop dénuée de sens pour mériter d'être discutée » et proposait de la remplacer par
       le jeu. Réussir le jeu montre qu'une machine imite bien une conversation, pas qu'elle pense.
     </p>
+    <p slot="retenir">
+      Turing trouve la question « une machine peut-elle penser ? » trop floue. Il la remplace par un jeu :
+      une machine peut-elle imiter un humain dans une conversation écrite au point de tromper
+      l'interrogateur ? Réussir ce jeu montre une bonne imitation, pas une pensée.
+    </p>
   </Etape>
 
   <!-- Étape 1 -->
   <Etape numero={1} titre="L’illusion d’ELIZA" ancre="eliza">
+    <div slot="observer">
+      <p>
+        Écris une phrase et clique sur « Envoyer », plusieurs fois. Lis les réponses : on a l'impression
+        d'être écouté·e. Coche ensuite « Montrer la règle utilisée pour chaque réponse » : sous chaque
+        réponse apparaît la règle qui l'a fabriquée. Remarque qu'il ne fait que repérer un mot-clé,
+        retourner ta phrase ou relancer avec une phrase passe-partout.
+      </p>
+    </div>
     <Eliza slot="animation" />
     <p slot="decouverte">
       Parle à ce petit programme. Il a vraiment l'air de t'écouter, non ? Coche ensuite la case :
@@ -120,10 +152,22 @@ const etapes = [
       <strong>« Weizenbaum a inventé l'expression “effet ELIZA”. »</strong> Elle est postérieure, et
       rien dans son article de 1966 ne l'emploie. Lui parlait d'une « illusion de compréhension ».
     </p>
+    <p slot="retenir">
+      ELIZA ne comprend rien : il repère des mots-clés et retourne nos phrases. Pourtant, on a
+      l'impression d'être écouté·e. Le sens, c'est nous qui le prêtons à ce que la machine écrit.
+    </p>
   </Etape>
 
   <!-- Étape 2 -->
   <Etape numero={2} titre="La chambre chinoise" ancre="chambre">
+    <div slot="observer">
+      <p>
+        Regarde les symboles qui arrivent sous la porte, puis clique sur la règle du livre dont la question
+        a exactement la même forme. Recommence avec les questions suivantes. Tu réussis sans connaître le
+        chinois. Coche ensuite « Voir ce que tout cela veut dire » : tu découvres le sens des échanges,
+        que la personne dans la chambre ne voit jamais.
+      </p>
+    </div>
     <Chambre slot="animation" />
     <p slot="decouverte">
       Te voilà enfermé·e dans une chambre, avec un livre de règles. Des symboles chinois glissent sous
@@ -157,10 +201,23 @@ const etapes = [
       thèse précise : qu'un programme suffise à comprendre. Beaucoup de philosophes la contestent, et
       la question de ce que serait « comprendre » reste ouverte.
     </p>
+    <p slot="retenir">
+      Pour Searle, un ordinateur manipule des symboles selon des règles, sans accès à leur sens : se
+      comporter comme si l'on comprenait ne serait pas comprendre. Beaucoup de philosophes contestent cet
+      argument, et la question reste ouverte.
+    </p>
   </Etape>
 
   <!-- Étape 3 -->
   <Etape numero={3} titre="Des perroquets ?" ancre="perroquets">
+    <div slot="observer">
+      <p>
+        Lis la phrase affichée, puis clique sur « Lue dans le corpus » ou « Fabriquée par le modèle ». Le
+        score s'affiche après chaque réponse. Remarque qu'il est souvent impossible de faire la différence :
+        une phrase courte et banale peut avoir été écrite par une personne ou assemblée par un modèle qui ne
+        sait que quels mots se suivent.
+      </p>
+    </div>
     <Perroquet slot="animation" />
     <p slot="decouverte">
       Un tout petit modèle de langage a lu 38 phrases, et il en fabrique de nouvelles. Sauras-tu
@@ -202,6 +259,12 @@ const etapes = [
       rien d'intéressant ».</strong> Les deux raccourcis sont trompeurs : parler bien ne prouve pas la
       compréhension, et « ne pas comprendre » au sens humain n'empêche pas d'être très utile, ou très
       trompeur.
+    </p>
+    <p slot="retenir">
+      Un modèle de langage assemble des mots selon ce qui les suit d'habitude, et ses phrases ont souvent
+      l'air sensées. Certain·es y voient des « perroquets », d'autres des « étincelles d'intelligence ».
+      Parler bien ne prouve pas la compréhension, mais ne pas comprendre n'empêche pas d'être très utile,
+      ou très trompeur.
     </p>
   </Etape>
 
