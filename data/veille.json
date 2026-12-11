@@ -1,6 +1,301 @@
 {
-  "genere_le": "2026-12-10T21:19:14.419Z",
+  "genere_le": "2026-12-11T22:22:40.644Z",
   "items": [
+    {
+      "titre": "Certbot 5.11.0, Out Now, Strengthens the Web’s Encryption",
+      "lien": "https://www.eff.org/deeplinks/2026/12/certbot-5110-out-now-strengthens-webs-encryption",
+      "date": "2026-12-11T20:12:41.000Z",
+      "extrait": "Last week we wrote about the changes to the security of popular encryption algorithms and how we were prioritizing getting Certbot users onto stronger certificates . On Tuesday, we followed through with the release of…",
+      "source_id": "eff",
+      "source": "Electronic Frontier Foundation",
+      "themes": [
+        "libertes"
+      ],
+      "modules": [],
+      "langue": "en",
+      "vu_le": "2026-12-11T22:22:40.644Z"
+    },
+    {
+      "titre": "The U.S. Combined Federal Campaign Is Back",
+      "lien": "https://www.eff.org/deeplinks/2026/12/cfc-back-year",
+      "date": "2026-12-11T17:23:06.000Z",
+      "extrait": "In a surprise twist, the U.S. Office of Personnel Management (OPM) has brought the Combined Federal Campaign (CFC) back for 2026 . If you are a government employee or retiree, now is the time to make your pledge and…",
+      "source_id": "eff",
+      "source": "Electronic Frontier Foundation",
+      "themes": [
+        "libertes"
+      ],
+      "modules": [],
+      "langue": "en",
+      "vu_le": "2026-12-11T22:22:40.644Z"
+    },
+    {
+      "titre": "« Palestine libre » : le studio de Big Walk appelle au boycott de Xbox aux Game Awards",
+      "lien": "https://next.ink/273820/palestine-libre-le-studio-de-big-walk-appelle-au-boycott-de-xbox-aux-game-awards/",
+      "date": "2026-12-11T17:19:43.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-11T22:22:40.644Z"
+    },
+    {
+      "titre": "L’IA générative en entreprise : une utilisation pour des tâches superficielles",
+      "lien": "https://next.ink/273767/lia-generative-en-entreprise-une-utilisation-pour-des-taches-superficielles/",
+      "date": "2026-12-11T16:16:00.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-11T22:22:40.644Z"
+    },
+    {
+      "titre": "Ahead of the deadline: How Cloudflare is upgrading your domain's cryptography",
+      "lien": "https://blog.cloudflare.com/pq-your-domain/",
+      "date": "2026-12-11T15:59:41.000Z",
+      "extrait": "Newly disclosed cryptographic weaknesses are driving an urgent migration to post-quantum cryptography, and browsers will start rejecting P-256 CA keys starting in March 2027. Here is how Cloudflare is protecting your…",
+      "source_id": "cloudflare",
+      "source": "Cloudflare",
+      "themes": [
+        "reseau"
+      ],
+      "modules": [
+        "entree-a-la-page",
+        "se-proteger"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-11T22:22:40.644Z"
+    },
+    {
+      "titre": "OpenAI s’installe à Shanghai pour préparer ses appareils IA",
+      "lien": "https://next.ink/273797/openai-sinstalle-a-shanghai-pour-preparer-ses-appareils-ia/",
+      "date": "2026-12-11T15:51:07.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-11T22:22:40.644Z"
+    },
+    {
+      "titre": "The IGF’s Next Chapter Starts in Nairobi",
+      "lien": "https://www.internetsociety.org/blog/2026/12/the-igfs-next-chapter-starts-in-nairobi/",
+      "date": "2026-12-11T15:34:08.000Z",
+      "extrait": "After two decades of existence, the IGF has cemented its approach—collaborative, open, and bottom-up—as the best chance we have within the United Nations system to tackle our common challenges. For anyone who shares…",
+      "source_id": "isoc",
+      "source": "Internet Society",
+      "themes": [
+        "gouvernance"
+      ],
+      "modules": [
+        "gouvernance-technique"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-11T22:22:40.644Z"
+    },
+    {
+      "titre": "☕️ Apple lance un programme de crédit pour l’iPhone : un impayé peut bloquer des apps",
+      "lien": "https://next.ink/brief-article/apple-lance-un-programme-de-credit-pour-liphone-un-impaye-peut-bloquer-des-apps/",
+      "date": "2026-12-11T15:00:00.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-11T22:22:40.644Z"
+    },
+    {
+      "titre": "Deux systèmes du Cyber Command américain ont été infiltrés par des pirates étrangers",
+      "lien": "https://next.ink/273751/deux-systemes-du-cyber-command-americain-ont-ete-infiltres-par-des-pirates-etrangers/",
+      "date": "2026-12-11T14:39:00.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-11T22:22:40.644Z"
+    },
+    {
+      "titre": "La bataille pour la neutralité du Net n’est pas terminée",
+      "lien": "https://www.laquadrature.net/2026/12/11/la-bataille-pour-la-neutralite-du-net-nest-pas-terminee/",
+      "date": "2026-12-11T14:32:01.000Z",
+      "extrait": "La neutralité du Net, c’est la non-discrimination des communications sur INTERNET, qui est le fondement des bénéfices démocratiques et sociaux en ligne. La Quadrature du Net a toujours milité pour la reconnaissance de…",
+      "source_id": "lqdn",
+      "source": "La Quadrature du Net",
+      "themes": [
+        "libertes"
+      ],
+      "modules": [
+        "etats-regulation",
+        "ia-surveiller",
+        "surveillance-vie-privee"
+      ],
+      "langue": "fr",
+      "vu_le": "2026-12-11T22:22:40.644Z"
+    },
+    {
+      "titre": "☕️ Le vol de données du FBI par ShinyHunters concernerait 100 000 personnes",
+      "lien": "https://next.ink/brief-article/le-vol-de-donnees-du-fbi-par-shinyhunters-concernerait-100-000-personnes/",
+      "date": "2026-12-11T13:24:54.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-11T22:22:40.644Z"
+    },
+    {
+      "titre": "Algorithmes et décisions : comment savoir si les règles relatives aux décisions automatisées s’appliquent ?",
+      "lien": "https://www.cnil.fr/fr/decisions-automatisees-quelles-regles",
+      "date": "2026-12-11T12:00:00.000Z",
+      "extrait": "Vous utilisez un logiciel pour trier des candidatures, attribuer des aides ou orienter des usagers ? Le RGPD encadre les décisions prises sans intervention humaine significative lorsqu’elles ont des conséquences…",
+      "source_id": "cnil",
+      "source": "CNIL",
+      "themes": [
+        "regulation"
+      ],
+      "modules": [
+        "etats-regulation",
+        "surveillance-vie-privee"
+      ],
+      "langue": "fr",
+      "vu_le": "2026-12-11T22:22:40.644Z"
+    },
+    {
+      "titre": "☕️ Cybersécurité : le projet de loi Résilience passe l’étape de la commission mixte paritaire",
+      "lien": "https://next.ink/brief-article/cybersecurite-le-projet-de-loi-resilience-passe-letape-de-la-commission-mixte-paritaire/",
+      "date": "2026-12-11T11:21:00.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-11T22:22:40.644Z"
+    },
+    {
+      "titre": "☕️ Une bibliothèque Python vulnérable pousse Home Assistant à publier un correctif urgent",
+      "lien": "https://next.ink/brief-article/une-bibliotheque-python-vulnerable-pousse-home-assistant-a-publier-un-correctif-urgent/",
+      "date": "2026-12-11T10:59:58.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-11T22:22:40.644Z"
+    },
+    {
+      "titre": "🪶 Les journaux LinuxFr.org les mieux notés de novembre 2026",
+      "lien": "https://linuxfr.org/news/les-journaux-linuxfr-org-les-mieux-notes-de-novembre-2026",
+      "date": "2026-12-11T09:18:23.000Z",
+      "extrait": "",
+      "source_id": "linuxfr",
+      "source": "LinuxFr.org",
+      "themes": [
+        "reseau"
+      ],
+      "modules": [
+        "linux"
+      ],
+      "langue": "fr",
+      "vu_le": "2026-12-11T22:22:40.644Z"
+    },
+    {
+      "titre": "Statement zum Energieeffizienzgesetz: AlgorithmWatch kritisiert Abschwächungen der Regeln für Rechenzentren",
+      "lien": "https://algorithmwatch.org/de/enefg-kritik-abschwachungen-regeln-rechenzentren/",
+      "date": "2026-12-11T08:22:59.000Z",
+      "extrait": "Berlin, 11. Dezember 2026 – Gestern hat der Bundestag über das „Gesetz zur Beschleunigung der Umsetzung der Energieeffizienzrichtlinie“ abgestimmt und damit das Energieeffizienzgesetz novelliert. Mit den Änderungen aus…",
+      "source_id": "algorithmwatch",
+      "source": "AlgorithmWatch",
+      "themes": [
+        "ia",
+        "libertes"
+      ],
+      "modules": [
+        "ia-decident",
+        "ia-surveiller"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-11T22:22:40.644Z"
+    },
+    {
+      "titre": "Almost 30 years since Tonga’s first ping",
+      "lien": "https://blog.apnic.net/2026/12/11/almost-30-years-since-tongas-first-ping/",
+      "date": "2026-12-11T03:15:13.000Z",
+      "extrait": "In January 1997, Tonga sent its first successful ping over a newly commissioned 64kbps VSAT link. Eric Gullicshen recalls the deployment and the networking landscape that surrounded this milestone in Tonga’s Internet…",
+      "source_id": "apnic-blog",
+      "source": "APNIC",
+      "themes": [
+        "reseau"
+      ],
+      "modules": [
+        "adresses-ip",
+        "gouvernance-technique"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-11T22:22:40.644Z"
+    },
+    {
+      "titre": "Unofficial “Recomps” of Grand Theft Auto 6 Spotlight the Need For Stronger User Rights",
+      "lien": "https://www.eff.org/deeplinks/2026/12/unofficial-recomps-grand-theft-auto-6-spotlight-need-stronger-user-rights",
+      "date": "2026-12-10T23:15:22.000Z",
+      "extrait": "The recent blockbuster release of Grand Theft Auto VI kicked off a frenzy of unofficial efforts to make the game playable on desktop computers. Predictably, this has launched a cat-and-mouse game between GTA’s…",
+      "source_id": "eff",
+      "source": "Electronic Frontier Foundation",
+      "themes": [
+        "libertes"
+      ],
+      "modules": [],
+      "langue": "en",
+      "vu_le": "2026-12-11T22:22:40.644Z"
+    },
+    {
+      "titre": "EFF Fights for the Right to Post Repair Guides Online",
+      "lien": "https://www.eff.org/deeplinks/2026/12/eff-fights-right-post-repair-guides-online",
+      "date": "2026-12-10T21:48:27.000Z",
+      "extrait": "When crucial medical devices break, people should be able to fix them. iFixit , an EFF ally, provides the public with the information necessary to do so. iFixit’s Repair Guide Database contains repair guides and…",
+      "source_id": "eff",
+      "source": "Electronic Frontier Foundation",
+      "themes": [
+        "libertes"
+      ],
+      "modules": [],
+      "langue": "en",
+      "vu_le": "2026-12-11T22:22:40.644Z"
+    },
     {
       "titre": "2,9 Wh et 1 ml par requête ChatGPT : on plonge dans les eaux troubles d’OpenAI",
       "lien": "https://next.ink/273514/29-wh-et-1-ml-par-requete-chatgpt-on-plonge-dans-les-eaux-troubles-dopenai/",
