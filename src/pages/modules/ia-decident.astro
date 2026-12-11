@@ -7,6 +7,7 @@ import SelecteurNiveau from '../../components/SelecteurNiveau.astro';
 import Sources from '../../components/Sources.astro';
 import MiseAJour from '../../components/MiseAJour.astro';
 import Frise from '../../components/Frise.astro';
+import EnBref from '../../components/EnBref.astro';
 import ModeLecture from '../../components/ModeLecture.astro';
 import Score from '../../components/animations/decider/Score.astro';
 import Equite from '../../components/animations/decider/Equite.astro';
@@ -34,6 +35,23 @@ const etapes = [
     une équité impossible entre deux groupes, puis regarde une boucle de contrôles se refermer.
   </p>
 
+  <EnBref>
+    <p>
+      La plupart des algorithmes qui décident pour nous ne sont pas des IA spectaculaires : ce
+      sont des scores, souvent des calculs assez simples. Ils pèsent pourtant sur un crédit, un
+      contrôle ou une détention. Le module montre trois pièges : un score se lit, à condition
+      qu'on le montre ; on ne peut pas le rendre « juste » selon toutes les définitions à la fois ;
+      et un modèle qui n'apprend que de ses propres contrôles peut se donner raison tout seul. Il
+      finit par tes droits : savoir, comprendre, contester.
+    </p>
+    <ol start="0">
+      <li><a href="#score">Un score qui décide</a> : comment une grille de points accorde ou refuse un crédit, et comment l'expliquer ?</li>
+      <li><a href="#equite">Juste, mais selon quelle définition ?</a> : pourquoi ne peut-on pas être juste envers deux groupes de toutes les façons à la fois ?</li>
+      <li><a href="#controles">Qui est contrôlé ?</a> : comment des contrôles ciblés peuvent-ils confirmer leur propre idée ?</li>
+      <li><a href="#droit">Le droit de comprendre</a> : quels droits as-tu face à une décision prise avec un algorithme ?</li>
+    </ol>
+  </EnBref>
+
   <div class="reglages" data-pagefind-ignore>
     <SelecteurNiveau />
     <ModeLecture />
@@ -44,6 +62,14 @@ const etapes = [
 
   <!-- Étape 0 -->
   <Etape numero={0} titre="Un score qui décide" ancre="score">
+    <div slot="observer">
+      <p>
+        Règle les critères du dossier : revenu, ancienneté, mensualités en cours, incidents de
+        paiement, apport. Lis le score et la décision, puis le détail des points de chaque critère.
+        Quand le crédit est refusé, lis « Ce qui aurait suffi » : c'est l'explication
+        contrefactuelle. Ajoute un incident de paiement : certains critères ne se changent pas.
+      </p>
+    </div>
     <Score slot="animation" />
     <p slot="decouverte">
       Tu demandes un crédit. Le prêteur peut calculer un score : ici, une grille inventée qui
@@ -79,10 +105,24 @@ const etapes = [
       de près une situation sociale, ou si le passé était inégal, le calcul reproduit l'inégalité,
       sans jamais nommer personne.
     </p>
+    <p slot="retenir">
+      Un score additionne des points et compare le total à un seuil. Il peut s'expliquer ligne par
+      ligne, ou en disant ce qu'il aurait fallu changer pour obtenir une autre décision. Mais il
+      reproduit les inégalités contenues dans ses critères et dans les données du passé.
+    </p>
   </Etape>
 
   <!-- Étape 1 -->
   <Etape numero={1} titre="Juste, mais selon quelle définition ?" ancre="equite">
+    <div slot="observer">
+      <p>
+        Le tableau compare les deux groupes, ligne par ligne. Avec le même seuil, la valeur
+        prédictive est proche, mais le groupe B a bien plus de personnes signalées à tort. Décoche
+        « Même seuil pour les deux groupes » et bouge les deux curseurs pour tout égaliser : tu n'y
+        arriveras pas. Coche « Même taux de base » : le dilemme disparaît. C'est la différence de
+        taux de base qui le crée.
+      </p>
+    </div>
     <Equite slot="animation" />
     <p slot="decouverte">
       Un score prédit un risque pour deux groupes qui ne sont pas touchés au même taux. Règle les
@@ -125,10 +165,24 @@ const etapes = [
       l'entourage) peuvent la refléter en partie, et les taux de base différents suffisent à créer
       le dilemme.
     </p>
+    <p slot="retenir">
+      Il existe plusieurs définitions de l'équité, toutes raisonnables. Quand deux groupes ne sont
+      pas touchés au même taux, on ne peut pas les satisfaire toutes à la fois. Choisir laquelle
+      respecter est une décision politique, pas technique.
+    </p>
   </Etape>
 
   <!-- Étape 2 -->
   <Etape numero={2} titre="Qui est contrôlé ?" ancre="controles">
+    <div slot="observer">
+      <p>
+        Les deux groupes font exactement autant d'erreurs. Chaque barre montre la part des contrôles
+        faits dans le groupe B, tour par tour ; le trait marque sa vraie part des dossiers. Avec
+        « Erreurs trouvées ÷ tous les dossiers du groupe », B reste surcontrôlé. Choisis
+        « Erreurs trouvées ÷ dossiers contrôlés », ou augmente la part des contrôles tirés au
+        hasard, et lis les taux estimés après 10 tours.
+      </p>
+    </div>
     <Controles slot="animation" />
     <p slot="decouverte">
       Une caisse d'allocations veut cibler ses contrôles sur les dossiers où une erreur est la plus
@@ -183,6 +237,11 @@ const etapes = [
       plus une fraude : la CNAF elle-même parle d'erreurs à corriger, la réglementation étant
       « parfois complexe ».
     </p>
+    <p slot="retenir">
+      On ne trouve des erreurs que là où l'on cherche. Un modèle qui confond « erreur trouvée » et
+      « erreur commise » contrôle toujours les mêmes et confirme sa propre idée. Des contrôles au
+      hasard permettent de mesurer la réalité.
+    </p>
   </Etape>
 
   <!-- Étape 3 -->
@@ -217,6 +276,12 @@ const etapes = [
       l'administration, les règles d'un algorithme qui a fondé une décision te concernant peuvent
       être demandées, et la CNAF a fini par publier son code. Le secret existe, mais il n'est pas
       la règle.
+    </p>
+    <p slot="retenir">
+      Si un algorithme a pesé sur une décision qui te concerne, tu peux demander comment il
+      fonctionne. Si une machine a décidé seule, tu peux obtenir l'intervention d'un humain et
+      contester la décision. Le
+      secret existe parfois, mais il n'est pas la règle.
     </p>
   </Etape>
 

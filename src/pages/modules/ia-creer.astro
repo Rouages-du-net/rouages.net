@@ -7,6 +7,7 @@ import SelecteurNiveau from '../../components/SelecteurNiveau.astro';
 import Sources from '../../components/Sources.astro';
 import MiseAJour from '../../components/MiseAJour.astro';
 import Frise from '../../components/Frise.astro';
+import EnBref from '../../components/EnBref.astro';
 import ModeLecture from '../../components/ModeLecture.astro';
 import Diffusion2D from '../../components/animations/creer/Diffusion2D.astro';
 import DiffusionImage from '../../components/animations/creer/DiffusionImage.astro';
@@ -35,6 +36,23 @@ const etapes = [
     résultat.
   </p>
 
+  <EnBref>
+    <p>
+      Une IA qui « crée » ne colle pas des morceaux d'images : elle a appris, sur des exemples, à
+      enlever du bruit pas à pas, ou à deviner la note suivante. Selon qu'elle se souvient trop
+      bien ou plus vaguement de ses exemples, elle recopie ou elle produit du nouveau ; les vrais
+      modèles généralisent la plupart du temps, mais recopient parfois. C'est pour cela que la
+      question du droit d'auteur se pose : à qui appartient le résultat, et a-t-on le droit
+      d'entraîner une IA sur les œuvres des autres ? Les tribunaux n'ont pas fini de trancher.
+    </p>
+    <ol start="0">
+      <li><a href="#bruit">Du bruit à la forme</a> : comment une forme peut-elle sortir d'un nuage de points jetés au hasard ?</li>
+      <li><a href="#image">Une image qui sort du bruit</a> : l'image produite est-elle une copie ou une création ?</li>
+      <li><a href="#musique">Composer une mélodie</a> : comment une machine compose-t-elle en devinant la note suivante, et que recopie-t-elle ?</li>
+      <li><a href="#auteur">À qui appartient l'œuvre ?</a> : qui est l'auteur d'une création d'IA, et peut-on l'entraîner sur des œuvres sans accord ?</li>
+    </ol>
+  </EnBref>
+
   <div class="reglages" data-pagefind-ignore>
     <SelecteurNiveau />
     <ModeLecture />
@@ -45,6 +63,15 @@ const etapes = [
 
   <!-- Étape 0 -->
   <Etape numero={0} titre="Du bruit à la forme" ancre="bruit">
+    <div slot="observer">
+      <p>
+        En gris, 160 exemples dessinent une étoile. Clique sur « Noyer les exemples dans le
+        bruit » : ils deviennent un nuage au hasard. Clique ensuite sur « Générer 40 points » et
+        regarde les points retrouver l'étoile, pas à pas. Lis combien tombent exactement sur un
+        exemple, puis change la « Mémoire du modèle » : parfaite, il recopie ; floue, il produit des
+        points nouveaux.
+      </p>
+    </div>
     <Diffusion2D slot="animation" />
     <p slot="decouverte">
       Les IA qui fabriquent des images partent… du bruit, comme la neige d'une vieille
@@ -89,10 +116,23 @@ const etapes = [
       il apprend à prédire le bruit à enlever. Mais il n'oublie pas tout non plus : l'étape
       suivante montre qu'il peut retenir certaines images.
     </p>
+    <p slot="retenir">
+      Un modèle de diffusion apprend à enlever le bruit qu'on a ajouté à ses exemples. Pour créer,
+      il part d'un bruit pur et l'enlève pas à pas, jusqu'à ce qu'une forme apparaisse. Il ne
+      colle pas de morceaux, mais il peut retenir certains exemples.
+    </p>
   </Etape>
 
   <!-- Étape 1 -->
   <Etape numero={1} titre="Une image qui sort du bruit" ancre="image">
+    <div slot="observer">
+      <p>
+        Choisis ta demande, puis clique sur « Générer » : de gauche à droite, l'image passe du
+        bruit pur à la forme. Compare ensuite « Image produite » et « L'exemple le plus proche ».
+        Avec une mémoire parfaite, c'est une copie exacte ; avec une mémoire floue, c'est une forme
+        nouvelle. La frontière entre copier et créer dépend de ce que le modèle a retenu.
+      </p>
+    </div>
     <DiffusionImage slot="animation" />
     <p slot="decouverte">
       Même chose avec une petite image. Ta demande, « un cercle », guide le débruitage. Compare
@@ -127,10 +167,23 @@ const etapes = [
         puis publié en 2024 une version nettoyée.
       </p>
     </div>
+    <p slot="retenir">
+      La phrase tapée guide le débruitage. Un modèle qui se souvient trop bien de ses exemples les
+      recopie ; un modèle qui n'en garde que les régularités produit du nouveau. Les vrais modèles
+      généralisent la plupart du temps, mais recopient parfois des images vues très souvent.
+    </p>
   </Etape>
 
   <!-- Étape 2 -->
   <Etape numero={2} titre="Composer une mélodie" ancre="musique">
+    <div slot="observer">
+      <p>
+        Écoute d'abord les trois comptines que la machine connaît. Clique sur « Composer », puis sur
+        « Écouter ». Sur le dessin, une barre par note : en orange, la plus longue suite recopiée
+        telle quelle, et la légende dit de quel air elle vient. Change l'« Audace (température) »
+        et recompose. Avec si peu d'exemples, la machine recopie des passages entiers.
+      </p>
+    </div>
     <Melodie slot="animation" />
     <p slot="decouverte">
       La machine connaît trois comptines. Pour composer, elle tire au sort chaque note, selon ce
@@ -166,6 +219,11 @@ const etapes = [
         entraîner des IA.
       </p>
     </div>
+    <p slot="retenir">
+      Pour composer, la machine tire au sort chaque note selon ce qu'elle a entendu après les deux
+      précédentes : elle devine la suite, comme les IA qui écrivent. Avec peu d'exemples, elle
+      recopie beaucoup ; avec beaucoup d'exemples, la copie devient plus rare, sans disparaître.
+    </p>
   </Etape>
 
   <!-- Étape 3 -->
@@ -238,6 +296,12 @@ const etapes = [
       <strong>« Si c'est sur internet, c'est libre de droits. »</strong> Une image accessible
       en ligne a presque toujours un auteur. L'entraîner dans une IA est permis en Europe
       seulement dans certaines conditions, et l'auteur peut s'y opposer.
+    </p>
+    <p slot="retenir">
+      Dans la plupart des pays, une image faite par une IA à partir d'une simple phrase n'a pas
+      d'auteur protégé. Mais les œuvres qui ont servi à l'entraîner en ont un. A-t-on le droit de
+      les utiliser sans accord ? Les tribunaux tranchent au cas par cas, et pas toujours dans le
+      même sens.
     </p>
   </Etape>
 

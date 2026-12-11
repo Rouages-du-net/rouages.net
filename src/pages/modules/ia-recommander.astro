@@ -7,6 +7,7 @@ import SelecteurNiveau from '../../components/SelecteurNiveau.astro';
 import Sources from '../../components/Sources.astro';
 import MiseAJour from '../../components/MiseAJour.astro';
 import Frise from '../../components/Frise.astro';
+import EnBref from '../../components/EnBref.astro';
 import ModeLecture from '../../components/ModeLecture.astro';
 import Voisins from '../../components/animations/recommander/Voisins.astro';
 import GoutsCaches from '../../components/animations/recommander/GoutsCaches.astro';
@@ -37,6 +38,25 @@ const etapes = [
     optimise, et observer les boucles qu'il peut créer.
   </p>
 
+  <EnBref>
+    <p>
+      Un système de recommandation choisit ce que tu vois. Il ne comprend pas forcément les
+      contenus : il se sert surtout de ce que les gens font, leurs notes et leurs clics, pour
+      trouver qui te ressemble et deviner tes goûts. Puis il classe ton fil pour pousser un
+      chiffre choisi par l'entreprise, comme le temps passé. Le module suit ce chemin, puis
+      regarde ses effets : des boucles où ce qui est populaire le devient encore plus, et la
+      question, encore discutée, des « bulles de filtre ». Il finit par les règles européennes et
+      ce que tu peux faire.
+    </p>
+    <ol start="0">
+      <li><a href="#voisins">Les gens qui te ressemblent</a> : comment te recommander une vidéo sans rien savoir de son contenu ?</li>
+      <li><a href="#gouts">Des goûts cachés</a> : comment un modèle découvre-t-il seul des thèmes, rien qu'à partir des notes ?</li>
+      <li><a href="#objectif">Ce qu'on optimise</a> : que cherche à maximiser ton fil, et qu'est-ce que ça change ?</li>
+      <li><a href="#boucle">La boucle de popularité</a> : pourquoi ce qui est déjà populaire le devient-il encore plus ?</li>
+      <li><a href="#bulle">Une bulle autour de toi ?</a> : les recommandations nous enferment-elles, et que disent les recherches et la loi ?</li>
+    </ol>
+  </EnBref>
+
   <div class="reglages" data-pagefind-ignore>
     <SelecteurNiveau />
     <ModeLecture />
@@ -47,6 +67,15 @@ const etapes = [
 
   <!-- Étape 0 -->
   <Etape numero={0} titre="Les gens qui te ressemblent" ancre="voisins">
+    <div slot="observer">
+      <p>
+        Note au moins deux vidéos avec les étoiles. Lis ensuite la liste des personnes qui te
+        ressemblent, avec leur ressemblance et le nombre de vidéos en commun. Sous les autres
+        vidéos s'affiche une note prévue, et la légende propose une recommandation. Change une
+        note : les voisin·es et les recommandations changent. Le système n'a jamais regardé une
+        vidéo, seulement des notes.
+      </p>
+    </div>
     <Voisins slot="animation" />
     <p slot="decouverte">
       Note quelques vidéos. Le système cherche les personnes qui ont noté comme toi, puis te
@@ -88,10 +117,23 @@ const etapes = [
       des informations sur les contenus (sons, hashtags, légendes), mais ce qui compte le plus,
       selon elles, reste ce que les gens <em>font</em>.
     </p>
+    <p slot="retenir">
+      Le filtrage collaboratif cherche les personnes qui notent comme toi, puis te propose ce
+      qu'elles ont aimé. Il n'a pas besoin de comprendre les contenus, mais il lui faut beaucoup de
+      notes : une vidéo que personne n'a vue est impossible à recommander.
+    </p>
   </Etape>
 
   <!-- Étape 1 -->
   <Etape numero={1} titre="Des goûts cachés" ancre="gouts">
+    <div slot="observer">
+      <p>
+        Au départ, les vidéos (icônes) et les personnes (initiales) sont placées au hasard. Clique
+        plusieurs fois sur « Entraîner » et regarde l'erreur moyenne baisser. Les vidéos se
+        regroupent par thème, et chaque personne se rapproche de ce qu'elle aime. Personne n'a donné
+        les thèmes au modèle : il les a déduits des notes. Essaie « Repartir du hasard ».
+      </p>
+    </div>
     <GoutsCaches slot="animation" />
     <p slot="decouverte">
       Le modèle pose chaque vidéo et chaque personne sur une carte, au hasard. Puis il les déplace,
@@ -134,10 +176,24 @@ const etapes = [
       Netflix a montré le contraire : quelques notes et leurs dates suffisent souvent à
       reconnaître quelqu'un, et elles en disent long sur ses goûts et ses opinions.
     </p>
+    <p slot="retenir">
+      Le modèle place vidéos et personnes sur une carte et les déplace jusqu'à ce que ses notes
+      prédites ressemblent aux vraies. Il découvre ainsi seul des « goûts cachés ». Mais ces notes
+      sont des données personnelles : quelques-unes suffisent souvent à reconnaître quelqu'un.
+    </p>
   </Etape>
 
   <!-- Étape 2 -->
   <Etape numero={2} titre="Ce qu'on optimise" ancre="objectif">
+    <div slot="observer">
+      <p>
+        Coche les thèmes que tu aimes. Puis fais glisser le curseur « La plateforme optimise » de
+        « ce qui te plaît » vers « le temps passé ». Regarde ton fil changer, et lis le bilan des
+        5 premières vidéos : combien sont de tes thèmes, combien sont « choc ». Personne n'a
+        programmé « montre des vidéos choc » : c'est un effet de l'objectif choisi. Les chiffres
+        sont inventés.
+      </p>
+    </div>
     <Fil slot="animation" />
     <p slot="decouverte">
       Un système de recommandation ne cherche pas « ce qui est bien pour toi ». Il pousse un
@@ -186,10 +242,24 @@ const etapes = [
       maximise l'objectif chiffré qu'on lui a donné. C'est le choix de cet objectif, fait par
       l'entreprise, qui compte, et c'est lui que les autorités examinent.
     </p>
+    <p slot="retenir">
+      Un fil de recommandation pousse vers le haut un chiffre choisi par l'entreprise : clics,
+      temps passé, partages. Ce qui se mesure facilement n'est pas forcément ce qui te fait du
+      bien. Le choix de cet objectif change ce que tu vois.
+    </p>
   </Etape>
 
   <!-- Étape 3 -->
   <Etape numero={3} titre="La boucle de popularité" ancre="boucle">
+    <div slot="observer">
+      <p>
+        Deux mondes, avec les mêmes douze morceaux ; le n° 1 est le meilleur. Clique plusieurs fois
+        sur « Rejouer un monde » et compare les deux côtés : le gagnant et l'inégalité (Gini). Lis
+        la liste des gagnants en bas. Sans classement visible, l'un des meilleurs gagne presque
+        toujours. Avec le classement, les écarts explosent et le gagnant change selon le hasard du
+        début.
+      </p>
+    </div>
     <Boucle slot="animation" />
     <p slot="decouverte">
       Montre aux gens ce qui est déjà populaire, et ça devient encore plus populaire. Compare
@@ -228,6 +298,11 @@ const etapes = [
       <strong>« Si c'est en tête, c'est que c'est le meilleur. »</strong> Pas forcément : un
       classement mesure aussi ce qui a eu de la chance au début, et ce que le classement
       lui-même a déjà mis en avant.
+    </p>
+    <p slot="retenir">
+      Montrer ce qui est déjà populaire le rend encore plus populaire. Un succès dû en partie à la
+      chance au début peut alors tout emporter. Un système qui recommande d'après les clics passés
+      peut renforcer ces boucles.
     </p>
   </Etape>
 
@@ -348,6 +423,12 @@ const etapes = [
       c'est la part de l'algorithme et son effet sur ce que pensent les gens. Les études
       récentes trouvent peu d'effet de l'algorithme seul, sur des périodes courtes et surtout
       aux États-Unis.
+    </p>
+    <p slot="retenir">
+      La séparation des informations selon les opinions existe, mais nos propres choix y jouent
+      un grand rôle. La part de l'algorithme et son effet sur nos opinions restent discutés, car
+      ils sont difficiles à mesurer. En Europe, la loi impose déjà d'expliquer les recommandations
+      et de proposer un fil sans profilage.
     </p>
   </Etape>
 
