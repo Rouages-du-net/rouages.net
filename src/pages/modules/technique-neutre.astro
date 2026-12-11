@@ -7,6 +7,7 @@ import SelecteurNiveau from '../../components/SelecteurNiveau.astro';
 import Sources from '../../components/Sources.astro';
 import MiseAJour from '../../components/MiseAJour.astro';
 import Frise from '../../components/Frise.astro';
+import EnBref from '../../components/EnBref.astro';
 import ModeLecture from '../../components/ModeLecture.astro';
 import Jevons from '../../components/animations/neutre/Jevons.astro';
 import Pont from '../../components/animations/neutre/Pont.astro';
@@ -36,6 +37,25 @@ const etapes = [
     et regarde qui ne passe plus, choisis qui règle internet, rends une technique plus efficace
     et regarde la consommation… augmenter, puis cherche le bon moment pour changer une technique.
   </p>
+
+  <EnBref>
+    <p>
+      On dit souvent qu'une technique n'est qu'un outil, et que tout dépend de l'usage. Ce module
+      montre pourquoi c'est trop simple : une technique rend certains usages faciles et d'autres
+      difficiles, elle peut exclure sans aucune loi, fixer des règles dans son code, faire
+      consommer plus en devenant plus efficace, et devenir difficile à changer une fois partout.
+      Chaque étape présente une idée de penseur·ses de la technique, avec ses critiques. Le bilan
+      en tire des questions à poser à n'importe quelle technique.
+    </p>
+    <ol start="0">
+      <li><a href="#kranzberg">Ni bonne, ni mauvaise, ni neutre</a> : si une technique n'a pas de morale, pourquoi n'est-elle pas neutre pour autant ?</li>
+      <li><a href="#artefacts">Les objets font-ils de la politique ?</a> : comment un simple objet peut-il décider qui a accès à quoi ?</li>
+      <li><a href="#code">Le code est la loi</a> : qui fixe les règles sur internet, et comment le code agit-il ?</li>
+      <li><a href="#jevons">Plus efficace, plus consommé</a> : pourquoi une technique plus économe peut-elle faire consommer davantage ?</li>
+      <li><a href="#collingridge">Trop tôt pour savoir, trop tard pour changer</a> : quand faut-il corriger une nouvelle technique ?</li>
+      <li><a href="#mcluhan">Le médium est le message</a> : un moyen de communication nous change-t-il, quel que soit son contenu ?</li>
+    </ol>
+  </EnBref>
 
   <div class="reglages" data-pagefind-ignore>
     <SelecteurNiveau />
@@ -81,10 +101,24 @@ const etapes = [
       interdire le DDT, n'avait pas le même sens dans un pays riche et dans un pays frappé par le
       paludisme.
     </p>
+    <p slot="retenir">
+      Une technique n'est ni bonne ni mauvaise en elle-même, mais elle n'est pas neutre : elle a
+      des effets imprévus, surtout à grande échelle, et ces effets changent selon le pays, le
+      moment et les personnes. Le DDT n'avait pas le même sens dans un pays riche et dans un pays
+      frappé par le paludisme.
+    </p>
   </Etape>
 
   <!-- Étape 1 -->
   <Etape numero={1} titre="Les objets font-ils de la politique ?" ancre="artefacts">
+    <div slot="observer">
+      <p>
+        Fais glisser le curseur « Hauteur des ponts » et regarde la liste des véhicules : lesquels
+        passent, lesquels sont bloqués. Lis la part des habitant·es privé·es de plage. À la bonne
+        hauteur, les voitures passent mais pas les bus : celles et ceux qui n'ont que le bus ne vont
+        plus à la plage. Aucune loi ne l'interdit. La ville est inventée.
+      </p>
+    </div>
     <Pont slot="animation" />
     <p slot="decouverte">
       La route vers la plage passe sous des ponts. Règle leur hauteur et regarde qui peut encore y
@@ -131,10 +165,23 @@ const etapes = [
       discussion continue. Notre animation ne raconte pas
       ce qui s'est passé à Long Island : elle montre seulement le mécanisme, dans une ville inventée.
     </p>
+    <p slot="retenir">
+      Un objet peut avoir un effet politique sans aucune loi : une hauteur, une marche, un réglage
+      par défaut décident qui pourra s'en servir. L'exemple célèbre des ponts de Long Island est
+      contesté, mais le mécanisme, lui, existe.
+    </p>
   </Etape>
 
   <!-- Étape 2 -->
   <Etape numero={2} titre="Le code est la loi" ancre="code">
+    <div slot="observer">
+      <p>
+        Coche les régulateurs un par un : la loi, les normes, le marché, puis le code. Lis combien
+        de personnes sur 1 000 copient encore le fichier. Les trois premiers réduisent la copie sans
+        l'empêcher ; le code la rend impossible pour presque tout le monde, sans juge ni débat. Le
+        modèle est inventé.
+      </p>
+    </div>
     <Code slot="animation" />
     <p slot="decouverte">
       Mille personnes veulent copier un fichier protégé. Choisis ce qui va les en dissuader : la loi,
@@ -171,10 +218,23 @@ const etapes = [
       communautés, des entreprises, et surtout celles inscrites dans le code des plateformes, souvent
       invisibles.
     </p>
+    <p slot="retenir">
+      La loi punit après coup, les normes jouent sur la réputation, le marché sur l'intérêt. Le
+      code, lui, rend une action possible ou impossible : ceux qui écrivent les logiciels fixent
+      donc, en partie, les règles d'internet, souvent sans débat public.
+    </p>
   </Etape>
 
   <!-- Étape 3 -->
   <Etape numero={3} titre="Plus efficace, plus consommé" ancre="jevons">
+    <div slot="observer">
+      <p>
+        Augmente le curseur « Efficacité de la technique », puis change la « Réaction de la demande
+        quand le coût baisse ». Compare les deux barres, « Service consommé » et « Énergie
+        consommée ». Avec une réaction forte, l'énergie consommée dépasse celle du départ, alors que
+        la technique est plus efficace ; avec une réaction faible, elle baisse.
+      </p>
+    </div>
     <Jevons slot="animation" />
     <p slot="decouverte">
       Une technique devient plus efficace : elle demande moins d'énergie pour le même service. On
@@ -208,10 +268,24 @@ const etapes = [
       contribuer, mais rien ne le garantit : une technique plus efficace peut aussi faire consommer
       plus. Les choix d'usage et les règles comptent autant que l'efficacité.
     </p>
+    <p slot="retenir">
+      Une technique plus efficace rend son service moins cher, et on en consomme davantage. Si
+      l'usage augmente plus vite que l'efficacité, la consommation totale monte : c'est le paradoxe
+      de Jevons, ou « effet rebond ». Son ampleur réelle fait débat.
+    </p>
   </Etape>
 
   <!-- Étape 4 -->
   <Etape numero={4} titre="Trop tôt pour savoir, trop tard pour changer" ancre="collingridge">
+    <div slot="observer">
+      <p>
+        Fais glisser le curseur de l'année où l'on décide de changer la technique et suis les trois
+        barres : diffusion, ce qu'on sait de ses effets, coût d'un changement. Sans précaution, le
+        ruban des années reste vide : aucun moment ne permet de savoir assez pour un coût abordable.
+        Coche ensuite les deux précautions : une fenêtre de quelques années s'ouvre. Le modèle est
+        inventé.
+      </p>
+    </div>
     <Collingridge slot="animation" />
     <p slot="decouverte">
       Quand faut-il corriger une nouvelle technique ? Au début, c'est facile, mais on ne connaît pas
@@ -305,6 +379,11 @@ const etapes = [
       plus difficile, plus coûteux et plus long, mais pas impossible : le protocole de Montréal a fait
       interdire les CFC les plus dangereux, et l'essence plombée a disparu, en un siècle. Le dilemme dit surtout qu'agir tôt suppose de s'y préparer.
     </p>
+    <p slot="retenir">
+      Au début, changer une technique est facile, mais on ne connaît pas ses effets ; quand on les
+      connaît, elle est partout et la changer coûte cher. Plutôt que de tout prévoir, Collingridge
+      conseille de repérer ses dégâts tôt et de garder la technique réversible.
+    </p>
   </Etape>
 
   <!-- Étape 5 -->
@@ -358,6 +437,11 @@ const etapes = [
       registre Mémoire du monde de l'UNESCO depuis 2001.
     </p>
     </div>
+    <p slot="retenir">
+      Pour McLuhan, l'effet le plus important d'un moyen de communication vient du moyen lui-même :
+      ce qu'il change dans nos façons de faire, quel que soit son contenu. Ses critiques, comme
+      Raymond Williams, rappellent que la technique fixe des limites, mais ne décide pas de tout.
+    </p>
   </Etape>
 
   <section class="final" id="bilan" data-ecran aria-labelledby="titre-final">

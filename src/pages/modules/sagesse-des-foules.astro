@@ -7,6 +7,7 @@ import SelecteurNiveau from '../../components/SelecteurNiveau.astro';
 import Sources from '../../components/Sources.astro';
 import MiseAJour from '../../components/MiseAJour.astro';
 import Frise from '../../components/Frise.astro';
+import EnBref from '../../components/EnBref.astro';
 import ModeLecture from '../../components/ModeLecture.astro';
 import Foire from '../../components/animations/foules/Foire.astro';
 import Jury from '../../components/animations/foules/Jury.astro';
@@ -34,6 +35,22 @@ const etapes = [
     gens se copier… et regarder la sagesse de la foule s'effondrer.
   </p>
 
+  <EnBref>
+    <p>
+      Quand on rassemble beaucoup de réponses, les erreurs des un·es peuvent compenser celles des
+      autres : la foule devine alors mieux que presque chacun·e de ses membres. Mais ce n'est pas
+      magique. Il faut que chacun·e sache un peu quelque chose, que les erreurs partent dans tous
+      les sens et que les gens répondent sans se copier. Le module montre d'abord la foule qui
+      réussit, puis, une par une, les conditions qui la font échouer.
+    </p>
+    <ol start="0">
+      <li><a href="#boeuf">Le bœuf de Galton</a> : pourquoi la moyenne de centaines d'estimations tombe-t-elle si près du vrai poids ?</li>
+      <li><a href="#erreur-commune">Une erreur partagée</a> : que se passe-t-il quand tout le monde se trompe dans le même sens ?</li>
+      <li><a href="#jury">Le jury de Condorcet</a> : un groupe qui vote à la majorité a-t-il plus souvent raison qu'une personne seule ?</li>
+      <li><a href="#cascade">Quand on se copie</a> : que perd une foule quand chacun·e voit les réponses des autres avant de répondre ?</li>
+    </ol>
+  </EnBref>
+
   <div class="reglages" data-pagefind-ignore>
     <SelecteurNiveau />
     <ModeLecture />
@@ -44,6 +61,15 @@ const etapes = [
 
   <!-- Étape 0 -->
   <Etape numero={0} titre="Le bœuf de Galton" ancre="boeuf">
+    <div slot="observer">
+      <p>
+        Pousse le curseur « Nombre d'estimations » de 1 vers 800. Sur le graphique, compare le
+        trait de la moyenne à celui du vrai poids, et lis la ligne en dessous : l'écart de la
+        moyenne devient bien plus petit que l'erreur d'une personne prise seule. Clique sur
+        « Une autre foire » : les estimations changent, mais avec beaucoup de monde la moyenne
+        reste proche du vrai poids.
+      </p>
+    </div>
     <Foire slot="animation" />
     <p slot="decouverte">
       À une foire, des centaines de personnes essaient de deviner le poids d'un bœuf. Chacune se
@@ -87,10 +113,23 @@ const etapes = [
       un lecteur qui a mis la moyenne en avant. Les histoires trop belles méritent qu'on relise la
       source.
     </p>
+    <p slot="retenir">
+      Chacun·e se trompe, mais si les erreurs partent dans tous les sens, celles vers le haut
+      compensent celles vers le bas. Avec beaucoup d'estimations, la moyenne (ou la médiane)
+      tombe plus près du vrai poids que presque tous les individus.
+    </p>
   </Etape>
 
   <!-- Étape 1 -->
   <Etape numero={1} titre="Une erreur partagée" ancre="erreur-commune">
+    <div slot="observer">
+      <p>
+        Cette fois, un second curseur ajoute une « Erreur commune » : tout le monde surestime du
+        même nombre de livres. Avec beaucoup d'estimations, regarde le trait de la moyenne : il
+        reste décalé du vrai poids, et augmenter le nombre de personnes n'y change rien. Remets
+        l'erreur commune à 0 : la moyenne retombe sur le vrai poids.
+      </p>
+    </div>
     <Foire slot="animation" avecBiais />
     <p slot="decouverte">
       Et si tout le monde se trompait dans le même sens ? Ajoute une erreur commune. Cette fois,
@@ -112,10 +151,23 @@ const etapes = [
       une information différente. Mille personnes qui ont lu le même message trompeur valent à
       peine plus qu'une seule.
     </p>
+    <p slot="retenir">
+      La moyenne n'efface que les erreurs personnelles, qui partent dans tous les sens. Une erreur
+      que tout le monde partage reste entière, même avec des centaines de personnes : la foule se
+      trompe alors avec assurance.
+    </p>
   </Etape>
 
   <!-- Étape 2 -->
   <Etape numero={2} titre="Le jury de Condorcet" ancre="jury">
+    <div slot="observer">
+      <p>
+        Règle d'abord la « Chance de chacun·e d'avoir raison », puis la « Taille du groupe ». Lis
+        la phrase « La majorité a raison dans … des cas » et suis la courbe. Au-dessus de 50 %, la
+        courbe monte quand le groupe grandit ; en dessous de 50 %, elle descend. À 50 % pile, le
+        groupe ne fait pas mieux qu'une pièce jetée en l'air.
+      </p>
+    </div>
     <Jury slot="animation" />
     <p slot="decouverte">
       Une question, deux réponses possibles. Un groupe qui vote à la majorité a-t-il plus souvent
@@ -148,10 +200,24 @@ const etapes = [
       le contraire de ce raccourci : la majorité n'a raison que si ses membres ont, chacun·e, plus
       de chances d'avoir raison que tort, et ne se copient pas.
     </p>
+    <p slot="retenir">
+      Le nombre amplifie ce qu'il y a dans chaque tête. Si chacun·e a un peu plus d'une chance sur
+      deux d'avoir raison et vote sans copier, un grand groupe a presque toujours raison ; sinon,
+      il se trompe de plus en plus sûrement.
+    </p>
   </Etape>
 
   <!-- Étape 3 -->
   <Etape numero={3} titre="Quand on se copie" ancre="cascade">
+    <div slot="observer">
+      <p>
+        Chaque case de la file est une réponse : A est la bonne, B la mauvaise. Avec la case
+        « Chacun·e voit les réponses des personnes précédentes » cochée, clique plusieurs fois sur
+        « Une nouvelle file » : parfois, après deux ou trois premières réponses fausses, tout le
+        monde suit. Clique ensuite sur « 1 000 files », puis décoche la case et recommence :
+        compare la part des files où la majorité se trompe.
+      </p>
+    </div>
     <Cascade slot="animation" />
     <p slot="decouverte">
       Vingt et une personnes répondent l'une après l'autre. Chacune a un indice personnel, juste
@@ -193,6 +259,11 @@ const etapes = [
       ou peut-être que tout le monde copie les deux ou trois premiers. Les classements de
       popularité des plateformes peuvent produire le même effet : voir la <a
       href="/modules/ia-recommander/#boucle">boucle de popularité</a>.
+    </p>
+    <p slot="retenir">
+      Suivre les autres semble raisonnable, mais chacun·e abandonne alors son propre indice, qui
+      est perdu pour tout le monde. Une cascade peut emporter toute la file dans la mauvaise
+      direction à cause des toutes premières réponses.
     </p>
   </Etape>
 

@@ -7,6 +7,7 @@ import SelecteurNiveau from '../../components/SelecteurNiveau.astro';
 import Sources from '../../components/Sources.astro';
 import MiseAJour from '../../components/MiseAJour.astro';
 import Frise from '../../components/Frise.astro';
+import EnBref from '../../components/EnBref.astro';
 import ModeLecture from '../../components/ModeLecture.astro';
 import Reseau from '../../components/animations/pagerank/Reseau.astro';
 import Surfeur from '../../components/animations/pagerank/Surfeur.astro';
@@ -36,6 +37,25 @@ const etapes = [
     était bien plus ancienne que Google.
   </p>
 
+  <EnBref>
+    <p>
+      Pour classer des pages, PageRank regarde les liens : un lien, c'est un peu une
+      recommandation. Mais tous les liens ne se valent pas : un lien compte plus quand il vient
+      d'une page elle-même importante. On peut le voir comme un internaute imaginaire qui clique
+      au hasard : là où il passe le plus de temps, il y a les pages importantes. Dès que les liens
+      rapportent une bonne place, certain·es en fabriquent, et les moteurs cherchent des parades.
+      Enfin, l'idée est plus ancienne que Google, et le classement est devenu une affaire de
+      concurrence jugée dans le monde entier.
+    </p>
+    <ol start="0">
+      <li><a href="#voix">Un lien, une voix ?</a> : pourquoi tous les liens reçus par une page ne comptent-ils pas pareil ?</li>
+      <li><a href="#surfeur">Le surfeur aléatoire</a> : que représente le score PageRank d'une page ?</li>
+      <li><a href="#ferme">Les fermes de liens</a> : comment triche-t-on avec des liens, et comment les moteurs répondent-ils ?</li>
+      <li><a href="#avant">Bien avant Google</a> : d'où vient l'idée de classer par les citations, et qui l'a eue ?</li>
+      <li><a href="#concurrence">Un classement, des milliards en jeu</a> : que reproche-t-on à Google devant les tribunaux et les autorités ?</li>
+    </ol>
+  </EnBref>
+
   <div class="reglages" data-pagefind-ignore>
     <SelecteurNiveau />
     <ModeLecture />
@@ -46,6 +66,16 @@ const etapes = [
 
   <!-- Étape 0 -->
   <Etape numero={0} titre="Un lien, une voix ?" ancre="voix">
+    <div slot="observer">
+      <p>
+        Sept pages inventées se citent entre elles. Avec les boutons radio « le nombre de liens
+        reçus » et « PageRank », compare la taille des pages selon les deux façons de compter.
+        Dans le tableau, la mairie et le blog reçoivent autant de liens, mais la mairie a un
+        PageRank bien plus fort : ses liens viennent du wiki et du journal, très cités. Choisis
+        une page de départ et une d'arrivée, clique sur « Ajouter ce lien » et regarde quels
+        liens font vraiment bouger le classement.
+      </p>
+    </div>
     <Reseau slot="animation" />
     <p slot="decouverte">
       Quand une page met un lien vers une autre, c'est un peu comme si elle la recommandait.
@@ -86,10 +116,24 @@ const etapes = [
       PageRank : deux liens venant de pages très citées valent plus que dix liens venant de pages
       que personne ne cite.
     </p>
+    <p slot="retenir">
+      Pour PageRank, un lien est une recommandation, mais elle ne pèse pas toujours pareil : elle
+      compte plus si elle vient d'une page importante, et moins si cette page distribue beaucoup
+      de liens. Une page est importante quand des pages importantes la citent.
+    </p>
   </Etape>
 
   <!-- Étape 1 -->
   <Etape numero={1} titre="Le surfeur aléatoire" ancre="surfeur">
+    <div slot="observer">
+      <p>
+        Le surfeur part du wiki, en couleur. Clique sur « 1 clic » pour le voir passer d'une page
+        à l'autre, puis sur « 100 clics » et « 2 000 clics ». Dans le tableau, compare la colonne
+        « Temps passé » à la colonne « PageRank » : l'écart affiché sous le tableau diminue à
+        mesure qu'il clique. Change ensuite le curseur d : avec un d faible, il saute tout le
+        temps au hasard et toutes les pages se valent.
+      </p>
+    </div>
     <Surfeur slot="animation" />
     <p slot="decouverte">
       Brin et Page expliquent PageRank avec un internaute imaginaire qui clique au hasard. Fais-le
@@ -121,10 +165,24 @@ const etapes = [
       <strong>« Le surfeur aléatoire, c'est un vrai internaute moyen. »</strong> Non : c'est un
       modèle. Personne ne clique au hasard, mais ce modèle donne un classement utile.
     </p>
+    <p slot="retenir">
+      Le PageRank d'une page, c'est la part du temps qu'un internaute imaginaire, qui clique au
+      hasard, passe sur cette page. De temps en temps, il repart d'une page au hasard pour ne pas
+      rester coincé. Ce n'est pas un vrai internaute, mais un modèle utile pour classer.
+    </p>
   </Etape>
 
   <!-- Étape 2 -->
   <Etape numero={2} titre="Les fermes de liens" ancre="ferme">
+    <div slot="observer">
+      <p>
+        Pousse le curseur « Pages de la ferme » : des pages vides qui ne servent qu'à pointer vers
+        la boutique apparaissent. Lis la ligne sous la case : la part de la boutique et sa place
+        dans le classement montent. Coche ensuite « Ne repartir que depuis des sites de
+        confiance » : personne de fiable ne cite la ferme, et la boutique retombe. C'est l'idée de
+        TrustRank.
+      </p>
+    </div>
     <Ferme slot="animation" />
     <p slot="decouverte">
       Dès que les liens rapportent une place en tête, certains en fabriquent. À toi de tricher :
@@ -169,6 +227,12 @@ const etapes = [
       <strong>« Il suffit d'avoir beaucoup de liens pour être premier sur Google. »</strong> Les
       liens achetés ou fabriqués sont interdits par les règles de Google et peuvent faire
       déclasser un site ; et les liens ne sont qu'un signal parmi beaucoup d'autres.
+    </p>
+    <p slot="retenir">
+      Puisque les liens font grimper, certain·es fabriquent des fermes de liens. Les moteurs
+      répondent par des règles (acheter des liens pour grimper est interdit), par la détection et
+      par des calculs qui partent de sites jugés fiables. Ces règles, c'est l'entreprise elle-même
+      qui les écrit et les applique.
     </p>
   </Etape>
 
@@ -218,6 +282,11 @@ const etapes = [
       <strong>« Google a inventé l'idée de classer les pages par les liens. »</strong> L'idée vient
       de l'analyse des citations, et plusieurs équipes, aux États-Unis comme en Chine, l'ont
       appliquée au web presque en même temps.
+    </p>
+    <p slot="retenir">
+      Google n'a pas inventé l'idée de classer par les liens. Elle vient de l'analyse des
+      citations scientifiques et de la sociologie, et plusieurs équipes, aux États-Unis comme en
+      Chine, l'ont appliquée au web presque en même temps.
     </p>
   </Etape>
 
@@ -273,6 +342,11 @@ const etapes = [
         européennes peuvent aussi faire l'objet de recours.
       </p>
     </div>
+    <p slot="retenir">
+      Être en tête des résultats vaut beaucoup d'argent. Les procès ne visent pas PageRank
+      lui-même, mais la façon dont Google s'impose comme moteur par défaut et favorise ses propres
+      services. Plusieurs décisions sont encore contestées.
+    </p>
   </Etape>
 
   <section class="final" id="bilan" data-ecran aria-labelledby="titre-final">

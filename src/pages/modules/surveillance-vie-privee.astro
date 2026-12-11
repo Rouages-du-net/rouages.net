@@ -7,6 +7,7 @@ import SelecteurNiveau from '../../components/SelecteurNiveau.astro';
 import Sources from '../../components/Sources.astro';
 import MiseAJour from '../../components/MiseAJour.astro';
 import Frise from '../../components/Frise.astro';
+import EnBref from '../../components/EnBref.astro';
 import ModeLecture from '../../components/ModeLecture.astro';
 import Panoptique from '../../components/animations/surveillance/Panoptique.astro';
 import Unique from '../../components/animations/surveillance/Unique.astro';
@@ -35,6 +36,23 @@ const etapes = [
     figure pas un mot de conversation.
   </p>
 
+  <EnBref>
+    <p>
+      La surveillance n'agit pas seulement sur les personnes qu'on regarde : la simple possibilité
+      d'être vu·e change le comportement de tout le monde. On répond souvent qu'on n'a « rien à
+      cacher », mais la vie privée protège une liberté, pas une faute. Et ce qu'on croit banal ne
+      l'est pas : quelques informations sans nom suffisent à te reconnaître, et un journal d'appels
+      sans un mot de conversation peut révéler ta santé. Le module part d'une idée de philosophe et
+      finit sur des données très concrètes.
+    </p>
+    <ol start="0">
+      <li><a href="#panoptique">Le panoptique</a> : pourquoi la possibilité d'être regardé·e suffit-elle à changer les comportements ?</li>
+      <li><a href="#rien-a-cacher">« Je n'ai rien à cacher »</a> : que répondre à cet argument, et que met en avant le camp de la sécurité ?</li>
+      <li><a href="#unique">Unique dans la foule</a> : pourquoi un fichier sans nom n'est-il pas anonyme ?</li>
+      <li><a href="#metadonnees">Rien que des métadonnées</a> : que révèle un journal d'appels où ne figure aucune conversation ?</li>
+    </ol>
+  </EnBref>
+
   <div class="reglages" data-pagefind-ignore>
     <SelecteurNiveau />
     <ModeLecture />
@@ -45,6 +63,15 @@ const etapes = [
 
   <!-- Étape 0 -->
   <Etape numero={0} titre="Le panoptique" ancre="panoptique">
+    <div slot="observer">
+      <p>
+        Règle le curseur « Part des cellules réellement regardées » et lis combien de personnes sur
+        100 respectent la règle : tant qu'on voit où regarde le gardien, seules les personnes
+        surveillées obéissent. Coche ensuite « La tour est opaque », puis remets le curseur à 0 :
+        presque tout le monde obéit, alors que personne ne regarde. Le modèle est inventé, mais il
+        montre l'idée du panoptique.
+      </p>
+    </div>
     <Panoptique slot="animation" />
     <p slot="decouverte">
       Cent cellules autour d'une tour de garde. Règle combien de cellules le gardien regarde vraiment,
@@ -76,6 +103,11 @@ const etapes = [
       <strong>« La surveillance ne gêne que ceux qu'on regarde. »</strong> Le panoptique montre
       l'inverse : c'est la possibilité d'être vu·e qui change les comportements de tout le monde,
       y compris quand personne ne regarde.
+    </p>
+    <p slot="retenir">
+      Quand on ne peut pas savoir si l'on est observé·e, on se comporte comme si on l'était
+      toujours. La surveillance n'a donc pas besoin de regarder tout le monde : la possibilité
+      d'être vu·e suffit à changer les comportements.
     </p>
   </Etape>
 
@@ -117,10 +149,24 @@ const etapes = [
       bien la porte des toilettes sans rien avoir à se reprocher. La vie privée protège une liberté,
       pas une faute.
     </p>
+    <p slot="retenir">
+      La surveillance a des défenseurs, au nom de la sécurité, et le débat porte sur l'équilibre
+      avec les libertés. Mais « rien à cacher » ne suffit pas : ce qui est « à cacher » change, on
+      ne contrôle pas ce qu'on déduit de nos données, et la vie privée protège une liberté, pas
+      une faute.
+    </p>
   </Etape>
 
   <!-- Étape 2 -->
   <Etape numero={2} titre="Unique dans la foule" ancre="unique">
+    <div slot="observer">
+      <p>
+        Coche, une par une, ce que quelqu'un sait de toi : ton quartier, ton sexe, ton année, puis
+        ton jour et ton mois de naissance. Lis combien de personnes correspondent encore : le
+        groupe fond très vite, jusqu'à ce que tu sois la seule. Aucune de ces informations n'est
+        secrète ; c'est leur combinaison qui te désigne.
+      </p>
+    </div>
     <Unique slot="animation" />
     <p slot="decouverte">
       Dans une ville inventée de 20 000 habitant·es, coche ce qu'on sait de toi et regarde combien de
@@ -153,10 +199,22 @@ const etapes = [
       <strong>« Les données sont anonymes : il n'y a pas de nom. »</strong> Sans nom, mais avec un code
       postal, une date de naissance ou quelques lieux, la plupart des gens restent reconnaissables.
     </p>
+    <p slot="retenir">
+      Retirer le nom d'un fichier ne le rend pas anonyme. Quelques informations banales,
+      combinées, suffisent souvent à désigner une seule personne : on parle de données
+      « pseudonymisées » plutôt qu'anonymes.
+    </p>
   </Etape>
 
   <!-- Étape 3 -->
   <Etape numero={3} titre="Rien que des métadonnées" ancre="metadonnees">
+    <div slot="observer">
+      <p>
+        Le tableau ne contient que des jours, des heures, des numéros et des durées. Demande-toi
+        d'abord ce que tu en déduis. Clique ensuite sur « Chercher à qui sont ces numéros » : sans
+        avoir écouté une seule conversation, on devine un problème de santé.
+      </p>
+    </div>
     <Metadonnees slot="animation" />
     <p slot="decouverte">
       Voici le journal d'appels d'une personne : des numéros, des heures, des durées, rien d'autre.
@@ -187,6 +245,11 @@ const etapes = [
       <strong>« On ne collecte que des métadonnées, pas le contenu : c'est sans danger. »</strong> Ce
       sont justement les métadonnées qui permettent de reconstituer les relations, les habitudes et
       parfois la santé d'une personne.
+    </p>
+    <p slot="retenir">
+      Les métadonnées disent qui parle à qui, quand et combien de temps, sans le contenu. Elles
+      paraissent anodines, mais elles révèlent des relations, des habitudes et parfois la santé,
+      et elles se croisent facilement par millions.
     </p>
   </Etape>
 

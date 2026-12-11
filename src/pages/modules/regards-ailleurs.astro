@@ -7,6 +7,7 @@ import SelecteurNiveau from '../../components/SelecteurNiveau.astro';
 import Sources from '../../components/Sources.astro';
 import MiseAJour from '../../components/MiseAJour.astro';
 import Frise from '../../components/Frise.astro';
+import EnBref from '../../components/EnBref.astro';
 import ModeLecture from '../../components/ModeLecture.astro';
 import Langue from '../../components/animations/ailleurs/Langue.astro';
 
@@ -31,6 +32,22 @@ const etapes = [
     Nord. Ailleurs, d'autres traditions posent d'autres questions : qui est une personne, à qui appartiennent les données, ce que l'IA prend à la
     terre et aux gens. Et toi, comment partagerais-tu les voix d'une langue menacée ?
   </p>
+
+  <EnBref>
+    <p>
+      Les grands principes d'éthique de l'IA viennent surtout de quelques pays, et ils ne sont pas
+      universels. D'autres traditions changent les questions elles-mêmes : qui est une personne,
+      ce qu'est une technique, à qui appartiennent les données, ce que l'IA prend à la terre et aux
+      gens. Chaque étape présente un de ces regards et la question qu'il ajoute. Ensemble, ils
+      aident à ne pas laisser la technique décider seule.
+    </p>
+    <ol start="0">
+      <li><a href="#ubuntu">Je suis parce que nous sommes</a> : que change l'ubuntu, qui voit la personne à travers ses relations, dans la façon de juger une IA ?</li>
+      <li><a href="#cosmotechniques">Plusieurs techniques, plusieurs mondes</a> : pourquoi parler des techniques au pluriel ?</li>
+      <li><a href="#donnees">À qui sont les données ?</a> : comment partager les voix d'une langue sans en retirer le contrôle à sa communauté ?</li>
+      <li><a href="#extraction">Ce que l'IA prend</a> : quels coûts et quelles inégalités se cachent derrière une IA présentée comme neutre ?</li>
+    </ol>
+  </EnBref>
 
   <div class="reglages" data-pagefind-ignore>
     <SelecteurNiveau />
@@ -88,6 +105,12 @@ const etapes = [
       d'Amérique du Sud n'en avait publié en son nom propre. D'autres traditions changent les questions
       elles-mêmes : la personne, la communauté, la relation.
     </p>
+    <p slot="retenir">
+      Pour l'ubuntu, on devient une personne à travers ses relations avec les autres. Une décision
+      automatisée ne touche donc pas qu'un individu : elle peut abîmer des liens, une famille, une
+      communauté. La question devient : ce système renforce-t-il ou défait-il les relations entre
+      les gens ?
+    </p>
   </Etape>
 
   <!-- Étape 1 -->
@@ -121,10 +144,24 @@ const etapes = [
       montre des techniques nées de visions du monde différentes. Celle que l'on présente comme
       universelle n'en est qu'une parmi d'autres.
     </p>
+    <p slot="retenir">
+      Il n'y a pas « la » technique, mais des techniques nées de visions du monde différentes.
+      Une technique importée ailleurs n'a pas le même sens : on peut se demander quels autres
+      chemins sont possibles.
+    </p>
   </Etape>
 
   <!-- Étape 2 -->
   <Etape numero={2} titre="À qui sont les données ?" ancre="donnees">
+    <div slot="observer">
+      <p>
+        Une communauté a enregistré des centaines d'heures de sa langue. Change les réglages : la
+        case « Publier en ligne la description », l'accès, la licence, qui décide des usages, et
+        la case sur ce qui profite à la communauté. Regarde les deux jauges, FAIR (les données) et
+        CARE (les personnes), et la phrase en dessous. Tout ouvrir fait monter FAIR et chuter CARE ;
+        tout fermer fait l'inverse. Cherche les choix qui font monter les deux à la fois.
+      </p>
+    </div>
     <Langue slot="animation" />
     <p slot="decouverte">
       Une communauté a enregistré les voix de sa langue. Des chercheur·ses et des entreprises veulent
@@ -165,6 +202,11 @@ const etapes = [
       profite d'abord à celles et ceux qui ont les moyens de s'en servir. Pour une communauté, garder
       le contrôle de sa langue ou de ses savoirs peut être une condition pour en profiter.
     </p>
+    <p slot="retenir">
+      Ouvrir des données n'est pas toujours la bonne réponse : il y a des personnes derrière.
+      Les principes CARE proposent de faire connaître les données tout en laissant la communauté
+      décider de leur usage et en profiter : « Be FAIR and CARE ».
+    </p>
   </Etape>
 
   <!-- Étape 3 -->
@@ -200,6 +242,11 @@ const etapes = [
     <p slot="mythes">
       <strong>« L'IA est dématérialisée. »</strong> Elle repose sur des mines, des centres de données,
       de l'électricité, de l'eau et du travail humain, souvent loin de celles et ceux qui l'utilisent.
+    </p>
+    <p slot="retenir">
+      L'IA n'est ni immatérielle ni neutre : elle prend des minerais, du travail mal payé et des
+      données. Et des outils présentés comme objectifs peuvent reproduire, voire cacher, des
+      discriminations anciennes.
     </p>
   </Etape>
 
