@@ -11,6 +11,7 @@ import ModeLecture from '../../components/ModeLecture.astro';
 import Patrouille from '../../components/animations/construire/Patrouille.astro';
 import Galaxies from '../../components/animations/construire/Galaxies.astro';
 import Communs from '../../components/animations/construire/Communs.astro';
+import EnBref from '../../components/EnBref.astro';
 
 // Faits sourcés : voir docs/sources/intelligence-collective.md (thème 2).
 const etapes = [
@@ -36,6 +37,23 @@ const etapes = [
     règles qui font durer ces communs.
   </p>
 
+  <EnBref>
+    <p>
+      Wikipédia, les logiciels libres, la carte d'OpenStreetMap, des catalogues de galaxies : personne
+      ne les possède, des milliers de bénévoles les construisent. Ce sont des communs. Le module montre
+      ce qui les fait tenir : beaucoup de gens qui font chacun un peu, des tâches découpées en petits
+      morceaux, des avis croisés qui corrigent les erreurs, et surtout des règles que la communauté se
+      donne. Il finit par une question qui pèse sur le contenu de ces communs : qui y participe vraiment ?
+    </p>
+    <ol start="0">
+      <li><a href="#ecrire">Écrire ensemble</a> : pourquoi un wiki que tout le monde peut modifier n'est-il pas saccagé ?</li>
+      <li><a href="#cartographier">Cartographier ensemble</a> : comment des bénévoles dessinent-ils en quelques jours la carte d'une catastrophe ?</li>
+      <li><a href="#galaxies">Classer des galaxies</a> : comment des volontaires qui se trompent parfois arrivent-ils ensemble à un classement fiable ?</li>
+      <li><a href="#communs">Des règles pour durer</a> : comment éviter qu'une ressource partagée s'épuise ?</li>
+      <li><a href="#qui-participe">Qui participe ?</a> : qui construit vraiment ces communs, et qu'est-ce que ça change à leur contenu ?</li>
+    </ol>
+  </EnBref>
+
   <div class="reglages" data-pagefind-ignore>
     <SelecteurNiveau />
     <ModeLecture />
@@ -46,6 +64,14 @@ const etapes = [
 
   <!-- Étape 0 -->
   <Etape numero={0} titre="Écrire ensemble" ancre="ecrire">
+    <div slot="observer">
+      <p>
+        Bouge le curseur « Personnes qui surveillent la page », puis clique sur « Vingt nouvelles
+        dégradations ». Chaque barre montre combien de temps une dégradation reste visible ; lis la durée
+        moyenne en dessous. Avec une seule personne, c'est long ; avec vingt ou cent, ça tombe à quelques
+        minutes, alors que chacune ne regarde qu'une minute sur cent.
+      </p>
+    </div>
     <Patrouille slot="animation" />
     <p slot="decouverte">
       Sur un wiki, n'importe qui peut modifier une page. Y compris pour la saccager. Alors
@@ -93,6 +119,11 @@ const etapes = [
       huit ans, et Torvalds le cite dans son message d'annonce. Linux est une pièce, majeure,
       d'un édifice construit par des milliers de personnes et d'entreprises.
     </p>
+    <p slot="retenir">
+      Sur un wiki, n'importe qui peut dégrader une page, mais il suffit d'une personne pour réparer, et
+      annuler coûte un clic. Avec beaucoup de gens qui veillent un peu, les dégradations disparaissent
+      vite. L'historique garde toutes les versions.
+    </p>
   </Etape>
 
   <!-- Étape 1 -->
@@ -139,10 +170,23 @@ const etapes = [
       selon les sources : plus de 450 bénévoles pour la Banque mondiale, plus de 600 pour
       OpenStreetMap.
     </p>
+    <p slot="retenir">
+      Des bénévoles peuvent dessiner une carte en quelques jours en se partageant des images satellites
+      découpées en petits carrés. Pour que ça tienne, il faut organiser le travail et le faire relire. Et
+      la connaissance du terrain vient des habitant·es.
+    </p>
   </Etape>
 
   <!-- Étape 2 -->
   <Etape numero={2} titre="Classer des galaxies" ancre="galaxies">
+    <div slot="observer">
+      <p>
+        Bouge le curseur « Avis par galaxie » de 1 à 15 et compte les croix, les galaxies mal classées :
+        elles fondent à mesure que les avis s'ajoutent. Les points d'interrogation marquent les galaxies où
+        les avis sont partagés à égalité, mises de côté pour être revues. Change aussi la fiabilité de chaque
+        volontaire avec le second curseur, et clique sur « D'autres galaxies » pour un nouveau tirage.
+      </p>
+    </div>
     <Galaxies slot="animation" />
     <p slot="decouverte">
       Des télescopes photographient des millions de galaxies : bien trop pour les astronomes.
@@ -190,10 +234,23 @@ const etapes = [
       chercheur·ses ont fini le travail. Et Galaxy Zoo n'est pas la première science
       participative en ligne : l'article de 2008 cite lui-même un projet antérieur, Stardust@home.
     </p>
+    <p slot="retenir">
+      Chaque volontaire se trompe parfois, mais plusieurs avis indépendants sur la même galaxie font des
+      erreurs différentes : la majorité tranche juste. Les cas où les avis se partagent sont ceux qui
+      méritent d'être revus.
+    </p>
   </Etape>
 
   <!-- Étape 3 -->
   <Etape numero={3} titre="Des règles pour durer" ancre="communs">
+    <div slot="observer">
+      <p>
+        Choisis une des trois règles du groupe, puis clique sur « Jouer trente saisons ». Suis le nombre de
+        poissons dans le lac, saison après saison, et lis le bilan : la saison où le lac se vide, ou ce qui
+        reste après trente saisons, et la pêche totale du groupe. Compare les trois réglages : le quota seul
+        ne suffit pas.
+      </p>
+    </div>
     <Communs slot="animation" />
     <p slot="decouverte">
       Six personnes partagent un lac. Si chacune pêche autant qu'elle peut, que reste-t-il au
@@ -249,6 +306,11 @@ const etapes = [
       communautés qui l'évitent. Mais l'inverse n'est pas vrai non plus : les communs ne
       s'organisent pas tout seuls, et beaucoup échouent faute de règles adaptées.
     </p>
+    <p slot="retenir">
+      Une ressource partagée sans règles s'épuise : c'est la « tragédie des communs ». Elinor Ostrom a
+      montré que des communautés l'évitent en se donnant leurs propres règles, avec quelqu'un pour vérifier
+      et des sanctions d'abord légères. Les communs ne s'organisent pas tout seuls.
+    </p>
   </Etape>
 
   <!-- Étape 4 -->
@@ -298,6 +360,11 @@ const etapes = [
       retrouvent dans ce qui est écrit, et ce qui ne l'est pas. Le module <a
       href="/modules/ia-texte/">Les IA qui écrivent</a> montre que ces textes servent ensuite à
       entraîner des IA.
+    </p>
+    <p slot="retenir">
+      « Ouvert à tous » ne veut pas dire « fait par tout le monde » : peu de femmes écrivent Wikipédia, et
+      une petite minorité fait l'essentiel de la carte. Qui écrit pèse sur ce qui est écrit, et sur ce qui
+      manque.
     </p>
   </Etape>
 

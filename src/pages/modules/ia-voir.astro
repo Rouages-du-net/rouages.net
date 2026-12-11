@@ -8,6 +8,7 @@ import Sources from '../../components/Sources.astro';
 import MiseAJour from '../../components/MiseAJour.astro';
 import Frise from '../../components/Frise.astro';
 import ModeLecture from '../../components/ModeLecture.astro';
+import EnBref from '../../components/EnBref.astro';
 import Pixels from '../../components/animations/voir/Pixels.astro';
 import Convolution from '../../components/animations/voir/Convolution.astro';
 import Formes from '../../components/animations/voir/Formes.astro';
@@ -36,6 +37,23 @@ const etapes = [
     regarder ce qui se passe quand on applique tout cela à des visages.
   </p>
 
+  <EnBref>
+    <p>
+      Une machine ne voit pas d'images : elle reçoit des tableaux de nombres. Pour y retrouver une
+      forme, elle fait glisser de petits filtres qui font ressortir les bords. Un réseau convolutif
+      va plus loin : il apprend lui-même ses filtres à partir d'exemples. Appliquées aux visages, ces
+      techniques posent une question de plus : un système peut très bien marcher pour certaines
+      personnes et beaucoup moins pour d'autres, et ses erreurs n'ont pas les mêmes conséquences selon
+      l'usage. C'est pourquoi la loi encadre la reconnaissance faciale.
+    </p>
+    <ol start="0">
+      <li><a href="#pixels">Une image, ce sont des nombres</a> : que reçoit vraiment l'ordinateur quand on lui montre une image ?</li>
+      <li><a href="#filtres">Des filtres pour voir les bords</a> : comment des calculs simples font-ils ressortir les contours d'une forme ?</li>
+      <li><a href="#reseau">Un réseau qui apprend ses filtres</a> : comment une machine apprend-elle seule à reconnaître des formes ?</li>
+      <li><a href="#visages">Quand l'image est un visage</a> : pourquoi un système marche-t-il mieux pour certaines personnes, et que dit la loi ?</li>
+    </ol>
+  </EnBref>
+
   <div class="reglages" data-pagefind-ignore>
     <SelecteurNiveau />
     <ModeLecture />
@@ -46,6 +64,14 @@ const etapes = [
 
   <!-- Étape 0 -->
   <Etape numero={0} titre="Une image, ce sont des nombres" ancre="pixels">
+    <div slot="observer">
+      <p>
+        Dessine dans la grille « Ce que tu vois », ou clique sur « Un exemple ». À droite, sous « Ce que
+        reçoit l'ordinateur », chaque carré devient un nombre : 0 pour vide, 255 pour plein. Remarque que
+        l'ordinateur ne reçoit ni cercle ni visage, seulement ces 256 nombres. Tout le travail d'une IA qui
+        voit consiste à retrouver la forme dans ces nombres.
+      </p>
+    </div>
     <Pixels slot="animation" />
     <p slot="decouverte">
       Dessine dans la grille. À droite, voici ce que reçoit vraiment l'ordinateur : pas un dessin,
@@ -72,10 +98,23 @@ const etapes = [
         regretté plus tard d'avoir lancé la tradition du pixel carré.
       </p>
     </div>
+    <p slot="retenir">
+      Pour un ordinateur, une image n'est qu'un tableau de nombres, un ou trois par pixel. Le même objet,
+      un peu décalé ou autrement éclairé, donne des nombres très différents : c'est ce qui rend la vision
+      difficile pour une machine.
+    </p>
   </Etape>
 
   <!-- Étape 1 -->
   <Etape numero={1} titre="Des filtres pour voir les bords" ancre="filtres">
+    <div slot="observer">
+      <p>
+        Choisis un noyau : « Flou », « Bords verticaux », « Bords horizontaux », « Tous les contours ».
+        Compare l'image de départ et le résultat : dans le résultat, l'orange marque les valeurs positives
+        et le bleu les négatives. Avec un filtre de bords, les zones unies deviennent nulles et seuls les
+        contours ressortent. Lis la ligne de calcul : c'est juste une somme de 9 multiplications.
+      </p>
+    </div>
     <Convolution slot="animation" />
     <p slot="decouverte">
       Pour retrouver une forme, on commence par chercher ses bords. Comment ? On fait glisser
@@ -104,10 +143,23 @@ const etapes = [
         loin.
       </p>
     </div>
+    <p slot="retenir">
+      Une convolution fait glisser un petit filtre de 9 coefficients sur toute l'image et calcule une
+      somme pour chaque pixel. Selon les coefficients, on floute l'image ou on fait ressortir ses bords,
+      où qu'ils soient.
+    </p>
   </Etape>
 
   <!-- Étape 2 -->
   <Etape numero={2} titre="Un réseau qui apprend ses filtres" ancre="reseau">
+    <div slot="observer">
+      <p>
+        Clique sur « Entraîner sur 400 formes » et lis la ligne d'état : elle dit combien de formes jamais
+        vues le réseau reconnaît. Dessine ensuite une forme, ou clique sur un des boutons de forme, et
+        regarde les barres de « Ce que répond le réseau ». Sous « Ses 4 filtres », observe ce que chaque
+        filtre appris fait ressortir dans ton dessin. Personne ne lui a dit de chercher des coins : il l'a appris.
+      </p>
+    </div>
     <Formes slot="animation" />
     <p slot="decouverte">
       Ce petit réseau n'a jamais vu de forme. Entraîne-le sur 400 dessins. Puis dessine à ton
@@ -158,10 +210,22 @@ const etapes = [
       Elle peut se tromper là où personne ne se tromperait, ou répondre avec assurance sur un
       dessin qui n'a rien à voir avec ce qu'elle connaît.
     </p>
+    <p slot="retenir">
+      Un réseau convolutif part de filtres pris au hasard et les corrige à chaque erreur. Il découvre seul
+      les traits utiles, comme des coins ou des diagonales. Mais il ne connaît que ce qu'on lui a montré :
+      face à un dessin d'un autre genre, il répond quand même.
+    </p>
   </Etape>
 
   <!-- Étape 3 -->
   <Etape numero={3} titre="Quand l'image est un visage" ancre="visages">
+    <div slot="observer">
+      <p>
+        Choisis un service testé : Microsoft, Face++ ou IBM. Compare la barre « Tout le monde » avec la
+        barre des femmes à peau foncée et celle des hommes à peau claire. Remarque que le taux d'erreur
+        moyen semble bas, alors qu'il est bien plus élevé pour un groupe. La moyenne cache l'écart.
+      </p>
+    </div>
     <Visages slot="animation" />
     <p slot="decouverte">
       Les mêmes techniques servent à analyser des visages. Mais un système peut très bien marcher
@@ -236,6 +300,11 @@ const etapes = [
       <strong>« L'Europe interdit la reconnaissance faciale. »</strong> Elle en interdit
       certains usages (bases constituées en aspirant des visages, identification en temps réel
       par la police, sauf exceptions). D'autres sont autorisés sous conditions.
+    </p>
+    <p slot="retenir">
+      Un système d'analyse de visages peut se tromper beaucoup plus pour certains groupes, notamment à
+      cause des photos d'entraînement. Une erreur n'a pas les mêmes conséquences pour déverrouiller un
+      téléphone ou pour une enquête de police. L'Europe interdit certains usages, pas tous.
     </p>
   </Etape>
 

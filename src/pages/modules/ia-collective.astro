@@ -7,6 +7,7 @@ import SelecteurNiveau from '../../components/SelecteurNiveau.astro';
 import Sources from '../../components/Sources.astro';
 import MiseAJour from '../../components/MiseAJour.astro';
 import Frise from '../../components/Frise.astro';
+import EnBref from '../../components/EnBref.astro';
 import ModeLecture from '../../components/ModeLecture.astro';
 import Melange from '../../components/animations/ia-collective/Melange.astro';
 import Recaptcha from '../../components/animations/ia-collective/Recaptcha.astro';
@@ -36,6 +37,24 @@ const etapes = [
     tu préfères. Et peut-être reconnaître, au passage, un peu de ton propre travail.
   </p>
 
+  <EnBref>
+    <p>
+      Une IA qui écrit ou qui voit est faite du travail de millions de personnes, presque
+      toujours anonymes. Le module suit ce travail dans l'ordre où il sert : les textes écrits par
+      d'autres, les mots déchiffrés par des internautes, les étiquettes posées à la pièce, puis les
+      comparaisons de réponses qui donnent à l'IA son ton et ses priorités. Chaque fois, l'IA
+      apprend ce que ces personnes lui ont donné, avec leurs choix et leurs oublis. Pour finir, on
+      regarde l'autre sens : une IA peut-elle aider des groupes humains à se mettre d'accord ?
+    </p>
+    <ol start="0">
+      <li><a href="#donnees">Des milliards de pages</a> : d'où viennent les textes dont un modèle de langage apprend, et pèsent-ils tous pareil ?</li>
+      <li><a href="#recaptcha">Un mot pour un livre</a> : comment le fait de recopier un mot déformé a-t-il servi à déchiffrer de vieux livres ?</li>
+      <li><a href="#annoter">Étiqueter le monde</a> : qui prépare les exemples dont l'IA apprend, et dans quelles conditions ?</li>
+      <li><a href="#preferer">Préférer une réponse</a> : comment des comparaisons humaines apprennent-elles à une IA ce qu'est une « bonne » réponse ?</li>
+      <li><a href="#mediatrice">L'IA médiatrice ?</a> : une IA peut-elle aider un groupe à trouver un accord, et avec quelles limites ?</li>
+    </ol>
+  </EnBref>
+
   <div class="reglages" data-pagefind-ignore>
     <SelecteurNiveau />
     <ModeLecture />
@@ -46,6 +65,15 @@ const etapes = [
 
   <!-- Étape 0 -->
   <Etape numero={0} titre="Des milliards de pages" ancre="donnees">
+    <div slot="observer">
+      <p>
+        Pour chaque source, compare les deux barres : la grise donne sa part du volume de données,
+        la colorée sa part des exemples d'entraînement. Wikipédia et les livres pèsent plus que leur
+        volume, le web filtré moins. Clique sur « Tirer 100 exemples » et lis le décompte : chaque
+        exemple est un morceau de texte écrit par quelqu'un. Ce mélange est un choix des créateurs
+        du modèle.
+      </p>
+    </div>
     <Melange slot="animation" />
     <p slot="decouverte">
       Pour apprendre à écrire, un modèle de langage avale d'énormes quantités de textes. Mais d'où
@@ -82,10 +110,24 @@ const etapes = [
       exemples d'entraînement, pas du volume de données, où Wikipédia pèse moins de 1 %. Et ce
       qu'un modèle « sait » ne se découpe pas source par source.
     </p>
+    <p slot="retenir">
+      Un modèle de langage apprend à partir de textes écrits par des millions de personnes qui ne
+      savaient pas qu'ils serviraient à cela. Le mélange n'est pas neutre : ses créateurs donnent
+      plus de poids aux sources qu'ils jugent meilleures.
+    </p>
   </Etape>
 
   <!-- Étape 1 -->
   <Etape numero={1} titre="Un mot pour un livre" ancre="recaptcha">
+    <div slot="observer">
+      <p>
+        Clique sur « Mot suivant » : un mot mal imprimé apparaît, puis la liste des lectures, des
+        logiciels puis des personnes, avec les voix obtenues. Le mot est retenu dès qu'une lecture
+        atteint deux voix et demie. Clique ensuite sur « 1 000 mots » : la plupart du temps, deux
+        personnes suffisent, et presque tous les mots sont justes. Aucune personne ne voit les
+        autres réponses : l'accord vient du vote.
+      </p>
+    </div>
     <Recaptcha slot="animation" />
     <p slot="decouverte">
       Tu te souviens des deux mots déformés à recopier pour prouver que tu n'es pas un robot ?
@@ -118,6 +160,12 @@ const etapes = [
       <strong>« Luis von Ahn a inventé le CAPTCHA tout seul. »</strong> Le CAPTCHA est issu de
       travaux antérieurs, menés notamment avec Manuel Blum, co-auteur de l'article de 2008. L'idée
       nouvelle de reCAPTCHA était de faire servir cet effort à quelque chose.
+    </p>
+    <p slot="retenir">
+      Avec reCAPTCHA, chaque internaute qui prouvait être humain·e votait aussi pour un mot qu'un
+      logiciel n'avait pas su lire. En additionnant des votes indépendants, des millions de mots
+      de vieux livres ont été transcrits, presque sans erreur, souvent sans que les gens le
+      sachent.
     </p>
   </Etape>
 
@@ -174,10 +222,24 @@ const etapes = [
       partie de ces exemples a été préparée, triée ou corrigée par des personnes. Leur nom n'apparaît
       nulle part, et leurs conditions de travail sont rarement connues.
     </p>
+    <p slot="retenir">
+      Pour apprendre, une IA a besoin d'exemples étiquetés par des personnes. Ce travail
+      d'annotation est découpé en petites tâches payées à la pièce, souvent mal payées, parfois
+      éprouvantes, et presque toujours invisibles.
+    </p>
   </Etape>
 
   <!-- Étape 3 -->
   <Etape numero={3} titre="Préférer une réponse" ancre="preferer">
+    <div slot="observer">
+      <p>
+        Cinq réponses à la même question sont classées par score, du haut vers le bas. Déplace le
+        curseur qui règle la part d'annotateur·rices qui aiment le détail : l'ordre change. Décoche
+        « Elles et ils ont le temps de vérifier » : une réponse fausse mais flatteuse peut monter en
+        tête. Tu peux aussi comparer toi-même deux réponses. Le score suit les goûts de qui compare,
+        pas forcément la vérité.
+      </p>
+    </div>
     <Recompense slot="animation" />
     <p slot="decouverte">
       Après avoir lu des milliards de textes, un modèle sait continuer une phrase. Répondre
@@ -221,6 +283,11 @@ const etapes = [
       préférences d'un groupe précis de personnes, dans des conditions précises : quelques dizaines
       d'annotateur·rices, d'accord entre elles et eux environ trois fois sur quatre.
     </p>
+    <p slot="retenir">
+      Des personnes comparent les réponses deux par deux ; un modèle en tire un score, et l'IA
+      apprend à produire des réponses à haut score. Elle reprend donc les préférences de ce petit
+      groupe, et aussi ses oublis quand il n'a pas le temps de vérifier.
+    </p>
   </Etape>
 
   <!-- Étape 4 -->
@@ -261,6 +328,11 @@ const etapes = [
       <strong>« L'IA va remplacer les médiateur·rices. »</strong> L'étude montre que ses synthèses
       plaisent dans un cadre précis, pas qu'elle sait mener un débat. Elle peut aider des humain·es
       qui animent une délibération, à condition de savoir qui l'a entraînée, et sur quoi.
+    </p>
+    <p slot="retenir">
+      Dans une expérience, une IA a rédigé des synthèses d'avis que les participant·es ont
+      préférées à celles de médiateur·rices humain·es. Mais elle ne vérifie pas les faits et ne
+      sait pas mener un débat : elle peut aider des humain·es, pas les remplacer.
     </p>
   </Etape>
 

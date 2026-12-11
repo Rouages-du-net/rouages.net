@@ -9,6 +9,7 @@ import Sources from '../../components/Sources.astro';
 import MiseAJour from '../../components/MiseAJour.astro';
 import Frise from '../../components/Frise.astro';
 import ModeLecture from '../../components/ModeLecture.astro';
+import EnBref from '../../components/EnBref.astro';
 import Octet from '../../components/animations/Octet.astro';
 import Transistor from '../../components/animations/Transistor.astro';
 import PortesLogiques from '../../components/animations/PortesLogiques.astro';
@@ -51,6 +52,27 @@ const etapes = [
     chaque étage, c'est toi qui construis la pièce.
   </p>
 
+  <EnBref>
+    <p>
+      Un ordinateur n'a rien de magique : c'est un empilement d'étages tout simples, chacun construit
+      avec celui du dessous. Tout commence par des 0 et des 1, qu'on fabrique avec des transistors,
+      de minuscules interrupteurs. En les reliant, on obtient des portes logiques ; avec des portes, on
+      additionne et on se souvient. Une horloge donne le tempo, et le processeur lit puis exécute des
+      instructions, l'une après l'autre. Tout en haut, des langages proches du nôtre sont traduits en
+      ces instructions. Le fil rouge : un seul calcul, <code>2 + 3</code>, suivi d'un étage à l'autre.
+    </p>
+    <ol start="0">
+      <li><a href="#binaire">Tout est nombre</a> : comment écrire des nombres, des lettres et des couleurs avec seulement des 0 et des 1 ?</li>
+      <li><a href="#transistor">Le transistor, un interrupteur sans doigt</a> : quelle pièce physique fabrique ces 0 et ces 1 ?</li>
+      <li><a href="#portes">Les portes logiques</a> : comment des interrupteurs reliés répondent-ils à des questions comme « les deux sont allumés ? » ?</li>
+      <li><a href="#calcul">Calculer : l'additionneur</a> : comment des portes font-elles une addition ?</li>
+      <li><a href="#memoire">Se souvenir : la mémoire</a> : comment un circuit garde-t-il un 0 ou un 1 en mémoire ?</li>
+      <li><a href="#horloge">L'horloge</a> : qui donne le tempo à tous ces circuits ?</li>
+      <li><a href="#processeur">Le processeur : chercher, décoder, exécuter</a> : comment le processeur suit-il un programme ?</li>
+      <li><a href="#langages">Du langage humain aux instructions</a> : comment un programme écrit par un humain devient-il des 0 et des 1 ?</li>
+    </ol>
+  </EnBref>
+
   <div class="reglages" data-pagefind-ignore>
     <SelecteurNiveau />
     <ModeLecture />
@@ -61,6 +83,14 @@ const etapes = [
 
   <!-- Étape 0 -->
   <Etape numero={0} titre="Tout est nombre" ancre="binaire">
+    <div slot="observer">
+      <p>
+        Clique sur les 8 bits pour les allumer ou les éteindre. Regarde le nombre en décimal, la somme
+        des poids allumés, et le même octet lu comme un caractère et comme un gris. Puis tape un mot dans
+        la case du bas : chaque caractère devient un ou plusieurs octets. Remarque que les lettres
+        accentuées en prennent plusieurs.
+      </p>
+    </div>
     <Octet slot="animation" />
     <p slot="decouverte">
       Ton ordinateur ne connaît que deux états : allumé ou éteint. On les note 1 et 0. Et avec
@@ -107,10 +137,23 @@ const etapes = [
       <strong>« L'ordinateur pense en 0 et en 1. »</strong> Il ne « pense » pas : 0 et 1 sont
       notre façon de décrire deux niveaux de tension électrique.
     </p>
+    <p slot="retenir">
+      Un ordinateur ne connaît que deux états, notés 0 et 1. Avec assez de bits, regroupés en octets de
+      8, on écrit tout : nombres, lettres, couleurs, sons et programmes. C'est le programme qui décide
+      comment lire un octet.
+    </p>
   </Etape>
 
   <!-- Étape 1 -->
   <Etape numero={1} titre="Le transistor, un interrupteur sans doigt" ancre="transistor">
+    <div slot="observer">
+      <p>
+        Clique sur « Mettre une tension sur la grille », puis coupe-la. Regarde le schéma : avec une
+        tension, le courant passe entre la source et le drain ; sans, il ne passe pas. C'est un 1 ou un 0.
+        Descends ensuite à « Combien de transistors dans une puce ? » : les barres suivent une échelle
+        logarithmique, sinon celle du 4004 serait invisible.
+      </p>
+    </div>
     <Transistor slot="animation" echelle={echelle} />
     <p slot="decouverte">
       Un <Terme id="transistor">transistor</Terme>, c'est un interrupteur sans pièce mobile. On le commande avec de
@@ -159,10 +202,22 @@ const etapes = [
       <li><strong>« Une puce en 3 nm a des transistors de 3 nm. »</strong> Non : c'est un nom de génération, aucune pièce ne mesure 3 nanomètres.</li>
       <li><strong>« La loi de Moore dit que la puissance double tous les 18 mois. »</strong> Non : elle parle du nombre de composants. Et Moore lui-même l'a dit en 1997 : « Je n'ai jamais dit 18 mois. »</li>
     </ul>
+    <p slot="retenir">
+      Un transistor est un interrupteur commandé par l'électricité : une tension sur la grille laisse
+      passer le courant. Une puce en contient des dizaines de milliards, et leur nombre a longtemps doublé
+      environ tous les deux ans.
+    </p>
   </Etape>
 
   <!-- Étape 2 -->
   <Etape numero={2} titre="Les portes logiques" ancre="portes">
+    <div slot="observer">
+      <p>
+        Choisis une porte (ET, OU, NON…), puis clique sur les interrupteurs A et B. Regarde si la lampe
+        s'allume, et suis la ligne correspondante dans la table de vérité. Ouvre enfin le défi : à partir
+        d'une table de vérité, retrouve la porte qui la donne.
+      </p>
+    </div>
     <PortesLogiques slot="animation" />
     <p slot="decouverte">
       Relie quelques transistors, et tu obtiens des <Terme id="porte-logique">« portes »</Terme>. Chacune répond à une question
@@ -189,10 +244,23 @@ const etapes = [
       C'est le travail de Shannon, écrit en anglais, qui s'est diffusé dans le monde entier.
     </p>
     <p slot="verifie">Fais le défi de l'animation : retrouve la porte à partir de sa table de vérité.</p>
+    <p slot="retenir">
+      En reliant quelques transistors, on fabrique des portes logiques : ET, OU, NON, OU exclusif. Chacune
+      répond à une question simple sur ses entrées. Avec la seule porte NON-ET, on peut construire toutes
+      les autres.
+    </p>
   </Etape>
 
   <!-- Étape 3 -->
   <Etape numero={3} titre="Calculer : l'additionneur" ancre="calcul">
+    <div slot="observer">
+      <p>
+        Clique sur « 2 + 3 », puis sur « Calculer colonne par colonne » plusieurs fois. Lis la phrase sous
+        le tableau : à chaque colonne, on additionne deux bits et la retenue, on écrit un chiffre et on
+        retient peut-être 1, comme à l'école. Essaie ensuite « 15 + 1 » : sur 4 bits, le résultat ne tient
+        plus.
+      </p>
+    </div>
     <Additionneur slot="animation" />
     <p slot="decouverte">
       Avec des portes, on peut additionner. Tu connais déjà la méthode : c'est l'addition posée
@@ -212,10 +280,22 @@ const etapes = [
       <strong>« L'ordinateur ne se trompe jamais en calcul. »</strong> Il calcule sur un
       nombre fixe de bits : au-delà, il y a dépassement. Essaie 15 + 1 sur 4 bits.
     </p>
+    <p slot="retenir">
+      Avec des portes, on additionne en binaire exactement comme à l'école, colonne par colonne, avec des
+      retenues. Mais l'ordinateur calcule sur un nombre fixe de bits : au-delà, il y a dépassement.
+    </p>
   </Etape>
 
   <!-- Étape 4 -->
   <Etape numero={4} titre="Se souvenir : la mémoire" ancre="memoire">
+    <div slot="observer">
+      <p>
+        En haut, clique sur « Mettre (S) » puis sur « Effacer (R) », et regarde la sortie Q. Remarque
+        qu'après l'impulsion, Q garde sa valeur : le verrou se souvient. En bas, choisis une adresse et une
+        valeur, clique sur « Écrire », puis sur « Lire ». Une seule case change : celle de l'adresse
+        choisie.
+      </p>
+    </div>
     <Memoire slot="animation" />
     <p slot="decouverte">
       Ton ordinateur doit se souvenir de ses données et de son programme. L'astuce : deux portes
@@ -240,10 +320,21 @@ const etapes = [
       électroniques. La cellule de DRAM à un seul transistor a été imaginée en 1966 chez IBM
       par Robert Dennard.
     </p>
+    <p slot="retenir">
+      Deux portes qui se tiennent l'une l'autre gardent un 0 ou un 1 : c'est une bascule. La mémoire vive
+      est un grand tableau de cases numérotées par leur adresse ; elle s'efface quand on coupe le courant.
+    </p>
   </Etape>
 
   <!-- Étape 5 -->
   <Etape numero={5} titre="L'horloge" ancre="horloge">
+    <div slot="observer">
+      <p>
+        Clique sur « Démarrer » et laisse compter quelques tics, à un rythme humain. Lis la phrase sous le
+        compteur : elle compare ton rythme à celui d'un processeur, qui fait des milliards de tics par
+        seconde. À chaque tic, tous les circuits avancent d'un pas en même temps.
+      </p>
+    </div>
     <Horloge slot="animation" ghz={3} />
     <p slot="decouverte">
       Une <Terme id="horloge">horloge</Terme> donne le tempo, comme un métronome. À chaque « tic », tous les circuits
@@ -265,10 +356,23 @@ const etapes = [
       Sous Linux, <code>lscpu</code> affiche le nombre de cœurs et, le plus souvent, la fréquence ; sous Windows et
       macOS, les informations système.
     </p>
+    <p slot="retenir">
+      L'horloge donne le tempo : à chaque tic, tous les circuits avancent d'un pas. Un processeur récent
+      bat des milliards de tics par seconde, mais la fréquence n'augmente presque plus : on multiplie
+      plutôt les cœurs.
+    </p>
   </Etape>
 
   <!-- Étape 6 -->
   <Etape numero={6} titre="Le processeur : chercher, décoder, exécuter" ancre="processeur">
+    <div slot="observer">
+      <p>
+        Garde le programme « 2 + 3 » et clique sur « Phase suivante » : regarde le processeur passer par
+        « Chercher », « Décoder » et « Exécuter », et les registres changer. Suis le compteur de programme,
+        qui pointe vers la prochaine case à lire. Dans la mémoire, la dernière colonne montre que la même
+        case peut être lue comme une instruction ou comme un nombre.
+      </p>
+    </div>
     <MiniProcesseur slot="animation" />
     <p slot="decouverte">
       Le <Terme id="processeur">processeur</Terme> lit une instruction en mémoire, comprend ce qu'elle demande, l'exécute, puis
@@ -322,10 +426,22 @@ const etapes = [
       RISC-V sont libres : seule la description des instructions l'est.
     </p>
     <p slot="verifie">Modifie une case de la mémoire et relance : écris ton propre programme !</p>
+    <p slot="retenir">
+      Le processeur répète sans fin la même boucle : chercher une instruction en mémoire, la décoder,
+      l'exécuter, puis passer à la suivante. Programme et données sont rangés dans la même mémoire.
+    </p>
   </Etape>
 
   <!-- Étape 7 -->
   <Etape numero={7} titre="Du langage humain aux instructions" ancre="langages">
+    <div slot="observer">
+      <p>
+        Clique sur « Suivant » pour descendre les étages : la ligne Python <code>total = 2 + 3</code>, puis
+        le langage d'assemblage, puis le code machine. Recommence en choisissant « Un vrai processeur
+        RISC-V » : les instructions changent, et chacune prend 32 bits au lieu de 8. La même idée doit être
+        traduite différemment pour chaque processeur.
+      </p>
+    </div>
     <Traduction slot="animation" />
     <p slot="decouverte">
       Personne n'écrit directement des 0 et des 1. On écrit dans des langages plus proches du
@@ -362,6 +478,11 @@ const etapes = [
         algorithme destiné à une machine.
       </p>
     </div>
+    <p slot="retenir">
+      Personne n'écrit en 0 et en 1 : on écrit dans un langage proche du nôtre, qu'un compilateur ou un
+      interpréteur traduit en instructions pour le processeur. Chaque famille de processeurs a son propre
+      jeu d'instructions.
+    </p>
   </Etape>
 
   <section class="final" id="bilan" data-ecran aria-labelledby="titre-final">

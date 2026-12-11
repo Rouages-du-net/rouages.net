@@ -7,6 +7,7 @@ import SelecteurNiveau from '../../components/SelecteurNiveau.astro';
 import Sources from '../../components/Sources.astro';
 import MiseAJour from '../../components/MiseAJour.astro';
 import Frise from '../../components/Frise.astro';
+import EnBref from '../../components/EnBref.astro';
 import ModeLecture from '../../components/ModeLecture.astro';
 import FriseHistoire from '../../components/FriseHistoire.astro';
 import { FRISE_INTERNET } from '../../data/histoire-internet';
@@ -35,6 +36,23 @@ const etapes = [
     les idées qui ont compté.
   </p>
 
+  <EnBref>
+    <p>
+      Internet n'a pas d'inventeur unique : c'est une suite d'idées, de câbles et de conventions,
+      partagées entre équipes et pays. Après une frise d'ensemble, le module suit les idées qui ont
+      compté : relier des réseaux différents avec des paquets, tenir un annuaire de noms, puis le web,
+      qui n'est qu'un service parmi d'autres. Il finit loin des États-Unis et de l'Europe, et au fond des
+      océans, car internet est aussi une histoire mondiale et matérielle.
+    </p>
+    <ol start="0">
+      <li><a href="#frise">Un siècle et demi de réseaux</a> : que montre l'histoire d'internet quand on regarde le monde entier ?</li>
+      <li><a href="#reseau">Un réseau de réseaux</a> : comment faire parler entre eux des réseaux différents ?</li>
+      <li><a href="#noms">Des noms plutôt que des numéros</a> : comment retrouver un ordinateur par son nom ?</li>
+      <li><a href="#web">Le web n'est pas internet</a> : quelle différence entre le web et internet ?</li>
+      <li><a href="#ailleurs">Internet ailleurs</a> : comment internet est-il arrivé en Asie, en Afrique, en Amérique latine, et par où passe-t-il ?</li>
+    </ol>
+  </EnBref>
+
   <div class="reglages" data-pagefind-ignore>
     <SelecteurNiveau />
     <ModeLecture />
@@ -45,6 +63,13 @@ const etapes = [
 
   <!-- Étape 0 -->
   <Etape numero={0} titre="Un siècle et demi de réseaux" ancre="frise">
+    <div slot="observer">
+      <p>
+        Choisis une région, puis un thème, et regarde le compteur : combien d'événements restent
+        affichés. Coche « seulement les pionnières » pour voir les femmes qui ont tenu l'annuaire, les
+        noms ou les commutateurs. Remarque que chaque date donne sa source, à ouvrir pour vérifier.
+      </p>
+    </div>
     <FriseHistoire slot="animation" donnees={FRISE_INTERNET} id="internet" />
     <p slot="decouverte">
       Une trentaine de dates, des câbles télégraphiques de 1858 aux câbles géants d'aujourd'hui. Filtre-les
@@ -54,6 +79,11 @@ const etapes = [
       Les récits les plus connus parlent surtout des États-Unis et de quelques hommes. La frise montre
       aussi la France, la Corée du Sud, la Chine, l'Inde, le Brésil, le Ghana, le Kenya, et des femmes dont le travail fait encore
       tourner le réseau : l'annuaire, les noms, les commutateurs, le navigateur.
+    </p>
+    <p slot="retenir">
+      L'histoire d'internet ne se limite pas aux États-Unis et à quelques hommes. Elle passe par la
+      France, l'Asie, l'Afrique et l'Amérique latine, et par des femmes dont le travail fait encore
+      tourner le réseau.
     </p>
   </Etape>
 
@@ -96,6 +126,11 @@ const etapes = [
       l'idée vient de l'étude distincte de Paul Baran. Voir la fiche <a
       href="/vrai-ou-faux/internet-attaque-nucleaire/">Vrai ou faux ?</a>
     </p>
+    <p slot="retenir">
+      Internet est une convention pour relier des réseaux différents. Les données voyagent en paquets
+      indépendants, et ce sont les ordinateurs aux deux bouts qui vérifient que tout est arrivé :
+      une idée de CYCLADES, reprise par TCP/IP.
+    </p>
   </Etape>
 
   <!-- Étape 2 -->
@@ -128,6 +163,11 @@ const etapes = [
       personne n'a inventé internet seul, et ce titre met en avant son genre plutôt que son travail.
       De même, Elizabeth Feinler n'a pas « inventé le DNS » : son équipe a tenu les noms avant lui et
       contribué au schéma des domaines.
+    </p>
+    <p slot="retenir">
+      Les ordinateurs se trouvent par des numéros, mais nous retenons des noms. L'annuaire a d'abord
+      été tenu à la main, dans un seul fichier ; devenu trop gros, il a été réparti entre de nombreux
+      serveurs : c'est le DNS.
     </p>
   </Etape>
 
@@ -162,6 +202,11 @@ const etapes = [
       <strong>« Tim Berners-Lee a inventé internet. »</strong> Il a inventé le web, en 1989-1990, sur
       un internet qui existait déjà. Et le premier navigateur utilisable partout est celui de Nicola
       Pellow.
+    </p>
+    <p slot="retenir">
+      Le web, ce sont des pages reliées par des liens ; internet est le réseau qui les transporte, avec
+      bien d'autres services. Le web est né au CERN sur un internet qui existait déjà, et son logiciel
+      a été placé dans le domaine public.
     </p>
   </Etape>
 
@@ -215,6 +260,11 @@ const etapes = [
       Norvège utilisaient déjà TCP/IP, et SDN est resté un réseau national jusqu'à sa première ligne IP
       vers les États-Unis, en 1990. Kilnam Chon écrit lui-même « one of the first countries ». De même,
       le Ghana n'est pas le premier pays africain connecté : l'Afrique du Sud l'était avant.
+    </p>
+    <p slot="retenir">
+      Internet s'est construit aussi en Corée, en Chine, en Inde, au Ghana, au Brésil ou au Kenya. Et
+      presque tout le trafic entre continents passe par des câbles sous-marins, qui appartiennent de
+      plus en plus aux géants du numérique.
     </p>
   </Etape>
 

@@ -9,6 +9,7 @@ import Sources from '../../components/Sources.astro';
 import MiseAJour from '../../components/MiseAJour.astro';
 import Frise from '../../components/Frise.astro';
 import ModeLecture from '../../components/ModeLecture.astro';
+import EnBref from '../../components/EnBref.astro';
 import Arborescence from '../../components/animations/linux/Arborescence.astro';
 import Terminal from '../../components/animations/linux/Terminal.astro';
 import Passwd from '../../components/animations/linux/Passwd.astro';
@@ -45,6 +46,28 @@ const etapes = [
     machine en machine. Ce module montre tout cela avec les vraies commandes.
   </p>
 
+  <EnBref>
+    <p>
+      Travailler sur un serveur Linux, c'est répondre à quatre questions : où sont les choses, qui
+      es-tu, qui a le droit de toucher à quoi, et comment atteindre la machine à distance. Tout est
+      rangé dans un seul arbre de dossiers, qui part de la racine <code>/</code>. Chaque personne et
+      chaque programme a un compte, rangé dans des groupes. Chaque fichier dit, avec ses droits, ce que
+      son propriétaire, son groupe et les autres peuvent en faire, et le noyau vérifie à chaque accès.
+      Pour administrer sans tout risquer, on passe par sudo ; pour travailler à distance, par SSH,
+      éventuellement en rebondissant par un bastion.
+    </p>
+    <ol start="0">
+      <li><a href="#racine">Tout part de la racine</a> : comment les fichiers sont-ils rangés sous Linux ?</li>
+      <li><a href="#chemins">Se déplacer : chemins absolus et relatifs</a> : comment dire où aller depuis un terminal ?</li>
+      <li><a href="#comptes">Comptes et groupes</a> : qui peut utiliser la machine, et où sont rangés les comptes ?</li>
+      <li><a href="#droits">Les droits et leurs écritures</a> : comment lire et écrire les droits d'un fichier (rwx, 750, chmod) ?</li>
+      <li><a href="#qui-peut">Qui peut faire quoi ?</a> : comment le noyau décide-t-il d'ouvrir ou de refuser un fichier ?</li>
+      <li><a href="#root-sudo">root et sudo : administrer sans tout risquer</a> : comment avoir les pleins pouvoirs le temps d'une seule commande ?</li>
+      <li><a href="#ssh">Se connecter à distance : SSH</a> : comment travailler sur une machine lointaine sans que personne n'écoute ?</li>
+      <li><a href="#rebonds">Rebondir de machine en machine</a> : comment atteindre un serveur caché derrière un bastion sans lui confier sa clé ?</li>
+    </ol>
+  </EnBref>
+
   <div class="reglages" data-pagefind-ignore>
     <SelecteurNiveau />
     <ModeLecture />
@@ -55,6 +78,13 @@ const etapes = [
 
   <!-- Étape 0 -->
   <Etape numero={0} titre="Tout part de la racine" ancre="racine">
+    <div slot="observer">
+      <p>
+        Clique sur les dossiers de l'arbre pour les déplier, ou sur « Tout déplier ». À droite, lis le rôle
+        du dossier choisi et la commande pour y aller. Remarque que tout, même une clé USB ou un disque,
+        finit rangé quelque part sous la même racine <code>/</code>, et que chaque grosse branche a son métier.
+      </p>
+    </div>
     <Arborescence slot="animation" />
     <p slot="decouverte">
       Imagine un arbre posé la tête en bas. Tout en haut, un seul point de départ : la <strong>racine</strong>, qu'on
@@ -115,10 +145,23 @@ const etapes = [
       « Linux ». Et <strong>« root » a deux sens</strong> : la racine <code>/</code>, et le compte administrateur
       root, dont le dossier personnel est <code>/root</code>.
     </p>
+    <p slot="retenir">
+      Sous Linux, tout est rangé dans un seul arbre de dossiers qui part de la racine <code>/</code>, même
+      les disques et les clés USB. Chaque grande branche a un rôle : <code>/home</code> pour les dossiers
+      personnels, <code>/etc</code> pour la configuration, <code>/var/log</code> pour les journaux.
+    </p>
   </Etape>
 
   <!-- Étape 1 -->
   <Etape numero={1} titre="Se déplacer : chemins absolus et relatifs" ancre="chemins">
+    <div slot="observer">
+      <p>
+        Clique sur les commandes proposées sous le terminal, dans l'ordre (<code>pwd</code>, <code>cd cours</code>,
+        <code>cd ..</code>…), ou tape les tiennes. Regarde l'invite changer : elle dit toujours où tu es. Lis
+        l'explication sous le terminal pour savoir si le chemin était absolu ou relatif. Essaie
+        <code>cd ../bob</code> : le chemin est juste, mais le dossier est fermé aux autres comptes.
+      </p>
+    </div>
     <Terminal slot="animation" />
     <p slot="decouverte">
       Dans un terminal, tu es toujours quelque part, comme dans une maison : c'est le dossier courant. Pour aller
@@ -152,10 +195,22 @@ const etapes = [
       <strong>« Un chemin relatif est moins précis. »</strong> Il est tout aussi exact, mais son sens dépend du
       dossier courant. Dans un script, qu'on peut lancer depuis n'importe où, on préfère les chemins absolus.
     </p>
+    <p slot="retenir">
+      Un chemin absolu part de la racine (il commence par <code>/</code>) et marche d'où que tu sois. Un
+      chemin relatif part du dossier courant. <code>.</code> veut dire « ici », <code>..</code> « le dossier
+      au-dessus » et <code>~</code> « chez moi ».
+    </p>
   </Etape>
 
   <!-- Étape 2 -->
   <Etape numero={2} titre="Comptes et groupes" ancre="comptes">
+    <div slot="observer">
+      <p>
+        Choisis une ligne de <code>/etc/passwd</code>, puis un de ses champs, et lis ce qu'il signifie.
+        Compare un compte de personne et un compte de programme. Remarque que le champ du mot de passe ne
+        contient plus de mot de passe : ils sont rangés ailleurs, dans <code>/etc/shadow</code>.
+      </p>
+    </div>
     <Passwd slot="animation" />
     <p slot="decouverte">
       Sur une même machine Linux, plein de monde peut cohabiter : chaque personne a son compte, son mot de passe, son
@@ -187,10 +242,24 @@ const etapes = [
       avec le même UID sont le même compte, et un fichier garde son UID même si le compte est supprimé
       (<code>ls -l</code> affiche alors un nombre au lieu d'un nom).
     </p>
+    <p slot="retenir">
+      Chaque personne et chaque programme a son compte, et les comptes sont rangés en groupes. La liste
+      est un simple fichier texte, <code>/etc/passwd</code> ; les mots de passe hachés sont à part. Pour le
+      noyau, un compte n'est qu'un numéro, l'UID.
+    </p>
   </Etape>
 
   <!-- Étape 3 -->
   <Etape numero={3} titre="Les droits et leurs écritures" ancre="droits">
+    <div slot="observer">
+      <p>
+        Coche ou décoche les cases de la grille (lire, écrire, exécuter, pour le propriétaire, le groupe et
+        les autres). Regarde les mêmes droits se réécrire d'un coup en <code>ls -l</code>, en octal, en
+        binaire et en chmod symbolique. Essaie aussi de taper une commande <code>chmod</code>, comme
+        <code>g+w</code> ou <code>640</code>, ou clique sur un des droits courants. Ce sont plusieurs
+        langues pour dire exactement la même chose.
+      </p>
+    </div>
     <Droits slot="animation" />
     <p slot="decouverte">
       Chaque fichier a un <strong>propriétaire</strong> et un <strong>groupe</strong>. Et il distribue trois
@@ -233,10 +302,23 @@ const etapes = [
       modifier et de lancer le fichier. Sur un serveur web, n'importe quel programme compromis pourrait le
       réécrire. On cherche plutôt le droit qui manque, et à qui.
     </p>
+    <p slot="retenir">
+      Chaque fichier a un propriétaire et un groupe, et donne trois droits (lire r, écrire w, exécuter x)
+      à trois catégories : propriétaire, groupe, autres. Les mêmes droits s'écrivent en lettres
+      (<code>rwxr-x---</code>) ou en chiffres (<code>750</code>).
+    </p>
   </Etape>
 
   <!-- Étape 4 -->
   <Etape numero={4} titre="Qui peut faire quoi ?" ancre="qui-peut">
+    <div slot="observer">
+      <p>
+        Choisis un compte, une opération et un fichier. Lis le verdict et la liste des raisons : le noyau
+        cherche d'abord si tu es le propriétaire, puis si tu es dans le groupe, sinon il prend les droits
+        des autres. Remarque qu'il s'arrête à la première catégorie qui correspond, sans cumuler. Essaie aussi
+        avec root.
+      </p>
+    </div>
     <QuiPeut slot="animation" />
     <p slot="decouverte">
       Un programme veut ouvrir un fichier. Le noyau, le gardien de la machine, mène l'enquête : « Qui es-tu ? Le
@@ -261,10 +343,21 @@ const etapes = [
       revanche, tu peux toujours les modifier : la propriété donne le pouvoir de changer les règles, pas de les
       ignorer.
     </p>
+    <p slot="retenir">
+      Le noyau regarde une seule catégorie : propriétaire, sinon groupe, sinon les autres. Si la lettre
+      demandée manque, c'est refusé, sauf pour root. Être propriétaire permet de changer les droits, pas de les ignorer.
+    </p>
   </Etape>
 
   <!-- Étape 5 -->
   <Etape numero={5} titre="root et sudo : administrer sans tout risquer" ancre="root-sudo">
+    <div slot="observer">
+      <p>
+        Clique sur « Suivant » pour avancer dans la scène. Regarde l'identité au-dessus du terminal : elle
+        dit sous quel compte tourne la commande. Remarque que sudo demande le mot de passe d'alice, pas celui
+        de root, qu'il note tout dans un journal, et qu'il refuse bob, qui n'est pas dans le groupe sudo.
+      </p>
+    </div>
     <Sudo slot="animation" />
     <p slot="decouverte">
       <Terme id="root">root</Terme>, c'est le compte qui a tous les pouvoirs. Tous : y compris celui de tout casser
@@ -307,10 +400,23 @@ const etapes = [
       rien demander : en root, aucun droit ne l'arrête. Et le journal ne dit pas qui a fait quoi si plusieurs
       personnes partagent le mot de passe root.
     </p>
+    <p slot="retenir">
+      root a tous les pouvoirs, y compris celui de tout casser. On travaille donc avec un compte ordinaire,
+      et on met <code>sudo</code> devant une commande qui a besoin de ces pouvoirs : sudo vérifie que tu en as
+      le droit et garde une trace de chaque commande.
+    </p>
   </Etape>
 
   <!-- Étape 6 -->
   <Etape numero={6} titre="Se connecter à distance : SSH" ancre="ssh">
+    <div slot="observer">
+      <p>
+        Clique sur « Suivant » pour suivre une connexion SSH, de la création des clés à la session. Regarde
+        quels fichiers s'allument sur le portable et sur le serveur, et l'état de la connexion entre les
+        deux. Remarque que la clé privée ne quitte jamais le portable, et qu'à la fin, ssh refuse de
+        continuer quand la clé du serveur a changé.
+      </p>
+    </div>
     <Ssh slot="animation" />
     <p slot="decouverte">
       Et si ton clavier pouvait taper sur un ordinateur à l'autre bout du monde ? C'est ce que fait
@@ -355,10 +461,23 @@ const etapes = [
       être deviné. D'où les clés, et l'interdiction de la connexion directe en root (<code>PermitRootLogin
       no</code>), que recommande l'ANSSI.
     </p>
+    <p slot="retenir">
+      SSH ouvre un terminal chiffré sur une machine à distance. Le serveur prouve qui il est avec sa clé
+      d'hôte, et toi avec une paire de clés dont la clé privée ne quitte jamais ton ordinateur. Chiffré ne
+      veut pas dire sûr si l'on accepte une empreinte sans la vérifier.
+    </p>
   </Etape>
 
   <!-- Étape 7 -->
   <Etape numero={7} titre="Rebondir de machine en machine" ancre="rebonds">
+    <div slot="observer">
+      <p>
+        Choisis « À la main », puis clique sur « Suivant » pour suivre les étapes. Recommence avec « Avec
+        ssh -J ». À chaque étape, compare les deux lignes du bas : « Ce que voit le bastion » et « Où est la
+        clé privée ». Avec <code>ssh -J</code>, le bastion ne fait que relayer une connexion chiffrée, et la
+        clé reste sur le portable.
+      </p>
+    </div>
     <Rebonds slot="animation" />
     <p slot="decouverte">
       Dans un réseau bien tenu, les serveurs les plus importants ne sont pas joignables directement depuis internet. Pour les atteindre, il
@@ -403,6 +522,11 @@ const etapes = [
       <strong>« Plus il y a de rebonds, plus c'est sûr. »</strong> Chaque machine de la chaîne est un point de plus
       à protéger. Ce qui protège, c'est de n'exposer qu'une entrée bien surveillée, de garder les clés sur son poste
       et de journaliser les accès.
+    </p>
+    <p slot="retenir">
+      Les serveurs importants se cachent derrière un bastion, une seule porte d'entrée surveillée. Avec
+      <code>ssh -J</code>, le bastion relaie seulement la connexion : il ne voit que du chiffré et on ne lui
+      confie aucune clé. Chaque machine de plus dans la chaîne reste un point de plus à protéger.
     </p>
   </Etape>
 

@@ -8,6 +8,7 @@ import SelecteurNiveau from '../../components/SelecteurNiveau.astro';
 import Sources from '../../components/Sources.astro';
 import MiseAJour from '../../components/MiseAJour.astro';
 import Frise from '../../components/Frise.astro';
+import EnBref from '../../components/EnBref.astro';
 import ModeLecture from '../../components/ModeLecture.astro';
 import PhraseDePasse from '../../components/animations/proteger/PhraseDePasse.astro';
 import Kanonymat from '../../components/animations/proteger/Kanonymat.astro';
@@ -44,6 +45,25 @@ const etapes = [
     comment tout cela marche, et les quelques gestes qui protègent vraiment. Sans jargon, et sans faire peur.
   </p>
 
+  <EnBref>
+    <p>
+      La plupart des attaques sont automatiques : elles cherchent les portes laissées ouvertes,
+      pas toi en particulier. Le module suit ces portes une par une : le mot de passe, le compte
+      qui fuit, le message piégé, puis le chiffrement qui protège ce qui circule, et enfin les
+      mises à jour et les sauvegardes. À chaque fois, il montre comment l'attaque marche, pour
+      comprendre pourquoi quelques gestes simples suffisent à s'en protéger.
+    </p>
+    <ol start="0">
+      <li><a href="#mot-de-passe">Ton mot de passe</a> : qu'est-ce qui rend un mot de passe difficile à deviner ?</li>
+      <li><a href="#comptes">Tes comptes : fuites, double authentification, passkeys</a> : que faire quand des mots de passe fuient, et pourquoi une passkey résiste-t-elle aux faux sites ?</li>
+      <li><a href="#arnaques">Hameçonnage et arnaques</a> : comment reconnaître un message piégé, et quel réflexe adopter ?</li>
+      <li><a href="#chiffrer">Chiffrer : plus de deux mille ans d'histoire</a> : comment cache-t-on un message, et comment l'a-t-on cassé ?</li>
+      <li><a href="#cle-publique">La clé publique : un secret partagé en public</a> : comment deux inconnus se mettent-ils d'accord sur un secret sous les yeux de tout le monde ?</li>
+      <li><a href="#qui-voit">Qui voit quoi ?</a> : que protègent HTTPS et le chiffrement de bout en bout, et que laissent-ils voir ?</li>
+      <li><a href="#mises-a-jour">Mettre à jour et sauvegarder</a> : pourquoi installer les correctifs vite, et comment ne pas tout perdre face à un rançongiciel ?</li>
+    </ol>
+  </EnBref>
+
   <div class="reglages" data-pagefind-ignore>
     <SelecteurNiveau />
     <ModeLecture />
@@ -54,6 +74,14 @@ const etapes = [
 
   <!-- Étape 0 -->
   <Etape numero={0} titre="Ton mot de passe" ancre="mot-de-passe">
+    <div slot="observer">
+      <p>
+        Pousse le curseur « Nombre de mots » et clique sur « Tirer d'autres mots ». Lis le nombre
+        de bits d'entropie et le temps moyen d'attaque : chaque mot en plus multiplie ce temps,
+        alors que les mots restent simples. Regarde aussi quel seuil recommandé est atteint. Ces
+        temps ne valent que pour des mots vraiment tirés au hasard.
+      </p>
+    </div>
     <PhraseDePasse slot="animation" />
     <p slot="decouverte">
       Un bon mot de passe est long et imprévisible. Pas compliqué : long. Une phrase de passe, faite de mots tirés
@@ -88,10 +116,25 @@ const etapes = [
       d'administration. <strong>« P@ssw0rd! est sûr. »</strong> Ces substitutions sont les premières que testent
       les attaquants : selon le NIST, les gens répondent aux règles de composition « de façon très prévisible ».
     </p>
+    <p slot="retenir">
+      Un bon mot de passe est long et tiré au hasard, pas compliqué : une phrase de mots pris au
+      hasard fait l'affaire. Il en faut un différent pour chaque site, et un gestionnaire de mots
+      de passe s'en souvient pour toi. On ne le change que s'il a fuité.
+    </p>
   </Etape>
 
   <!-- Étape 1 -->
   <Etape numero={1} titre="Tes comptes : fuites, double authentification, passkeys" ancre="comptes">
+    <div slot="observer">
+      <p>
+        Première animation : clique sur un mot d'exemple. Son empreinte est calculée chez toi ;
+        regarde la ligne « Envoyé au service » : seuls les 5 premiers caractères partiraient, le
+        reste est « Gardé chez toi ». On peut ainsi vérifier un mot de passe sans le dévoiler.
+        Seconde animation : avance avec « Suivant ▶ » et compare les deux colonnes face à un faux
+        site. Le mot de passe et le code sont relayés par l'escroc ; la passkey, liée au vrai
+        domaine, ne marche pas sur le faux.
+      </p>
+    </div>
     <div slot="animation">
       <Kanonymat />
       <Passkey />
@@ -126,10 +169,23 @@ const etapes = [
       choix : cela revient à lui donner ton adresse). Pour un mot de passe, il utilise le principe montré dans
       l'animation : seuls 5 caractères de l'empreinte partent.
     </p>
+    <p slot="retenir">
+      Les bases de données fuient, et des robots essaient ensuite les mêmes identifiants
+      ailleurs : un mot de passe réutilisé est dangereux. La double authentification ajoute une
+      deuxième preuve ; la passkey va plus loin, car elle ne fonctionne pas sur un faux site.
+    </p>
   </Etape>
 
   <!-- Étape 2 -->
   <Etape numero={2} titre="Hameçonnage et arnaques" ancre="arnaques">
+    <div slot="observer">
+      <p>
+        Lis chaque message fictif, regarde bien l'expéditeur et le lien, puis réponds « Piège » ou
+        « Pas de piège ». L'explication s'affiche : repère les signes qui reviennent (l'urgence, une
+        petite somme à payer, un domaine qui ressemble au vrai, une demande de code). Ton score
+        apparaît au dernier message.
+      </p>
+    </div>
     <Hameconnage slot="animation" />
     <p slot="decouverte">
       L'<Terme id="hameconnage">hameçonnage</Terme> imite un service connu pour te faire cliquer, payer ou donner un
@@ -172,10 +228,23 @@ const etapes = [
       plupart des attaques sont automatiques, et 93 % des demandes d'aide à Cybermalveillance viennent de
       particuliers.
     </p>
+    <p slot="retenir">
+      L'hameçonnage imite un service connu pour te faire cliquer, payer ou donner un code. Méfie-toi
+      de l'urgence et des demandes de code, et passe par l'appli ou l'adresse que tu tapes
+      toi-même : aucune banque ne demande tes codes.
+    </p>
   </Etape>
 
   <!-- Étape 3 -->
   <Etape numero={3} titre="Chiffrer : plus de deux mille ans d'histoire" ancre="chiffrer">
+    <div slot="observer">
+      <p>
+        Le message en haut est chiffré par décalage. Fais glisser le curseur « Décalage essayé » et
+        compare les deux histogrammes : en haut, les lettres du message déchiffré avec ce
+        décalage ; en bas, celles du français. Quand les pics coïncident, le message devient
+        lisible : c'est la méthode d'al-Kindi, comparer les fréquences.
+      </p>
+    </div>
     <AlKindi slot="animation" />
     <p slot="decouverte">
       Chiffrer, c'est rendre un message illisible pour qui n'a pas la clé. Jules César décalait chaque lettre de
@@ -220,10 +289,23 @@ const etapes = [
       Belasio ». Et les « code talkers basques »
       de 1942 sont un mythe : les historiens n'en ont trouvé aucune trace.
     </p>
+    <p slot="retenir">
+      Un chiffrement simple garde la forme de la langue : en comptant les lettres les plus
+      fréquentes, on le casse. Depuis Kerckhoffs, on sait que la méthode peut être connue de
+      tous : tout le secret doit tenir dans la clé.
+    </p>
   </Etape>
 
   <!-- Étape 4 -->
   <Etape numero={4} titre="La clé publique : un secret partagé en public" ancre="cle-publique">
+    <div slot="observer">
+      <p>
+        Avance avec « Suivant ▶ ». Suis les trois colonnes, Alice, Ève qui écoute, et Bob, et les
+        pots de couleur. Chacun garde une couleur secrète, et n'envoie qu'un mélange. À la fin,
+        Alice et Bob ont la même couleur finale et le même nombre, alors qu'Ève a tout vu passer.
+        Sous les couleurs, les vrais calculs avec de petits nombres.
+      </p>
+    </div>
     <DiffieHellman slot="animation" />
     <p slot="decouverte">
       Pendant des siècles, il fallait se retrouver pour échanger une clé secrète. Depuis les années 1970, deux
@@ -260,10 +342,24 @@ const etapes = [
       faudrait environ un million de qubits pour casser une clé RSA de 2048 bits, loin des machines actuelles. Et le
       chiffrement symétrique résiste en doublant la taille des clés.
     </p>
+    <p slot="retenir">
+      Depuis les années 1970, deux inconnus peuvent se mettre d'accord sur un secret en se
+      parlant en public : chacun garde une part secrète qui n'est jamais envoyée. Ton navigateur
+      le fait au début de chaque connexion HTTPS.
+    </p>
   </Etape>
 
   <!-- Étape 5 -->
   <Etape numero={5} titre="Qui voit quoi ?" ancre="qui-voit">
+    <div slot="observer">
+      <p>
+        Clique sur chaque situation : « Site en HTTP », « Site en HTTPS », « Messagerie chiffrée de
+        bout en bout ». Pour les quatre observateurs (le Wi-Fi du café, ton fournisseur d'accès, le
+        site ou la messagerie, un État), lis s'il « voit le contenu » ou non. Remarque qu'en HTTPS,
+        le site voit toujours tout, et qu'avec le chiffrement de bout en bout, les métadonnées
+        restent visibles.
+      </p>
+    </div>
     <CeQueVoit slot="animation" />
     <p slot="decouverte">
       HTTPS chiffre le trajet entre toi et un site. Le Wi-Fi du café ne voit pas ce que tu tapes ; le site, lui,
@@ -304,10 +400,25 @@ const etapes = [
       connexion HTTPS, et les messages de milliards de personnes. En France, depuis 2004, « l'utilisation des moyens
       de cryptologie est libre ».
     </p>
+    <p slot="retenir">
+      HTTPS chiffre le trajet : le réseau ne voit pas ce que tu tapes, mais le site, lui, voit tout.
+      Le chiffrement de bout en bout empêche même la messagerie de lire tes messages ; restent
+      les métadonnées (qui, quand, combien). Laisser une porte d'accès à la police fait débat.
+    </p>
   </Etape>
 
   <!-- Étape 6 -->
   <Etape numero={6} titre="Mettre à jour et sauvegarder" ancre="mises-a-jour">
+    <div slot="observer">
+      <p>
+        Première animation : avance dans la frise de 2017 avec « Suivant ▶ », puis décoche « Mon
+        ordinateur a installé le correctif en mars » et recommence. Le correctif existait deux mois
+        avant WannaCry : seul l'ordinateur pas mis à jour est touché. Seconde animation : coche les
+        endroits où tu ranges tes photos, puis clique sur « Lancer le rançongiciel simulé ». Tout ce
+        qui est branché est chiffré ; seules les copies débranchées ou en ligne avec historique
+        restent intactes.
+      </p>
+    </div>
     <div slot="animation">
       <VieFaille />
       <Sauvegarde />
@@ -341,6 +452,11 @@ const etapes = [
       <strong>« Mettre à jour, c'est risqué. »</strong> WannaCry exploitait une faille corrigée deux mois plus tôt.
       Les mises à jour défectueuses existent, d'où le conseil de faire une sauvegarde avant ; mais ne pas mettre à
       jour est bien plus risqué.
+    </p>
+    <p slot="retenir">
+      Le plus souvent, on est attaqué après que le correctif existe, parce qu'on ne l'a pas
+      installé : mets à jour vite. Et garde une sauvegarde débranchée ou hors de chez toi : c'est
+      ce qui sauve tes fichiers face à un rançongiciel.
     </p>
   </Etape>
 

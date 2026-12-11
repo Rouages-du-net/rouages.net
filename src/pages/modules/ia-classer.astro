@@ -7,6 +7,7 @@ import SelecteurNiveau from '../../components/SelecteurNiveau.astro';
 import Sources from '../../components/Sources.astro';
 import MiseAJour from '../../components/MiseAJour.astro';
 import Frise from '../../components/Frise.astro';
+import EnBref from '../../components/EnBref.astro';
 import ModeLecture from '../../components/ModeLecture.astro';
 import Trier from '../../components/animations/classer/Trier.astro';
 import FiltreSpam from '../../components/animations/classer/FiltreSpam.astro';
@@ -37,6 +38,24 @@ const etapes = [
     qui change quand, dans les cases, on range des personnes.
   </p>
 
+  <EnBref>
+    <p>
+      Un classeur reçoit un cas, regarde des indices et le range dans une catégorie fixée à
+      l'avance par des humains. Il apprend à le faire à partir d'exemples déjà triés. Le module
+      suit un filtre anti-spam : on trie soi-même, puis on voit comment la machine compte les
+      mots, pourquoi elle fait forcément deux sortes d'erreurs, et comment un arbre de décision
+      montre son raisonnement. Enfin, on range des personnes : là, une erreur ou un préjugé
+      appris du passé a des conséquences graves, et la loi s'en mêle.
+    </p>
+    <ol start="0">
+      <li><a href="#trier">Trier, c'est décider</a> : sur quels indices te fondes-tu pour reconnaître un spam ?</li>
+      <li><a href="#bayes">Compter les mots</a> : comment un filtre décide-t-il, rien qu'en comptant les mots de ses exemples ?</li>
+      <li><a href="#seuil">Le seuil</a> : à partir de quelle probabilité bloquer, et quelle erreur préfère-t-on ?</li>
+      <li><a href="#arbre">Un arbre qui s'explique</a> : pourquoi est-ce utile de pouvoir lire le raisonnement d'une IA ?</li>
+      <li><a href="#personnes">Quand on classe des personnes</a> : comment une IA reproduit-elle les préjugés du passé, même sans la colonne « genre » ?</li>
+    </ol>
+  </EnBref>
+
   <div class="reglages" data-pagefind-ignore>
     <SelecteurNiveau />
     <ModeLecture />
@@ -47,6 +66,13 @@ const etapes = [
 
   <!-- Étape 0 -->
   <Etape numero={0} titre="Trier, c'est décider" ancre="trier">
+    <div slot="observer">
+      <p>
+        Pour chaque courriel, clique sur « Spam » ou « Normal ». Après chaque choix, lis l'indice
+        qui s'affiche. Remarque ce sur quoi tu t'es appuyé·e : l'expéditeur, ce qu'on te demande,
+        le ton. Un filtre anti-spam cherche aussi des indices, mais il les transforme en nombres.
+      </p>
+    </div>
     <Trier slot="animation" />
     <p slot="decouverte">
       Avant de laisser une machine trier, trie toi-même. Pour chaque courriel, tu cherches des
@@ -83,10 +109,23 @@ const etapes = [
         plus célèbre des premières affaires de spam.
       </p>
     </div>
+    <p slot="retenir">
+      Classer, c'est ranger un cas dans une catégorie à partir d'indices. Les catégories sont
+      choisies par des humains ; la machine apprend seulement à y ranger les cas, à partir
+      d'exemples déjà triés : c'est l'apprentissage supervisé.
+    </p>
   </Etape>
 
   <!-- Étape 1 -->
   <Etape numero={1} titre="Compter les mots" ancre="bayes">
+    <div slot="observer">
+      <p>
+        Écris un message, ou clique sur un des exemples. Lis la probabilité de spam, puis la liste
+        des mots qui ont pesé, avec leur poids (×8 vers le spam, ÷3 vers le normal…). Essaie
+        « Une vraie banque » : le filtre se trompe, car il ne comprend pas la négation. Avec
+        « C'est normal », apprends-lui ce message et réessaie : il a recompté ses mots.
+      </p>
+    </div>
     <FiltreSpam slot="animation" />
     <p slot="decouverte">
       Ce filtre a lu 24 courriels déjà triés, et il a compté les mots de chaque catégorie. Écris
@@ -137,10 +176,24 @@ const etapes = [
       Clique sur « Une vraie banque » : le filtre la soupçonne, à cause de « mot de passe ».
       Puis apprends-lui ce message comme normal, et réessaie.
     </p>
+    <p slot="retenir">
+      Le filtre bayésien naïf compte combien chaque mot est plus fréquent dans les spams ou dans
+      les courriels normaux, puis combine tous ces indices. Il ne comprend rien au sens : il
+      ignore l'ordre des mots et la négation. Pour l'améliorer, on lui donne de nouveaux
+      exemples.
+    </p>
   </Etape>
 
   <!-- Étape 2 -->
   <Etape numero={2} titre="Le seuil : quelle erreur préfères-tu ?" ancre="seuil">
+    <div slot="observer">
+      <p>
+        Chaque point est un courriel jamais vu, placé selon la probabilité de spam que lui donne le
+        filtre. Déplace le curseur « Seuil de blocage » : tout ce qui est dans la zone grisée est
+        bloqué. Regarde le tableau : quand une erreur baisse, l'autre monte. Il faut donc choisir
+        laquelle on préfère éviter.
+      </p>
+    </div>
     <Seuil slot="animation" />
     <p slot="decouverte">
       Le filtre ne répond pas « spam » ou « pas spam » : il donne une probabilité. À partir de
@@ -176,10 +229,24 @@ const etapes = [
         écho au milieu du bruit), puis reprise en psychologie et en médecine.
       </p>
     </div>
+    <p slot="retenir">
+      Un classeur donne une probabilité, et c'est un humain qui choisit le seuil. Il y a deux
+      erreurs possibles : le faux positif (un vrai courriel bloqué) et le faux négatif (un spam
+      qui passe). On ne peut presque jamais éviter les deux : on règle le seuil selon ce que coûte
+      chaque erreur.
+    </p>
   </Etape>
 
   <!-- Étape 3 -->
   <Etape numero={3} titre="Un arbre qui s'explique" ancre="arbre">
+    <div slot="observer">
+      <p>
+        Lis l'arbre appris : une seule question suffit, sur l'expéditeur. Regarde le score à
+        l'examen et les courriels ratés. Décoche cette question dans « Questions que l'arbre a le
+        droit de poser » : l'arbre en choisit d'autres, et tu peux lire pourquoi il se trompe sur
+        chaque courriel. Avec une boîte noire, ce raccourci resterait invisible.
+      </p>
+    </div>
     <ArbreCourriel slot="animation" />
     <p slot="decouverte">
       Un arbre de décision classe en posant des questions, l'une après l'autre. Il choisit seul
@@ -220,10 +287,24 @@ const etapes = [
       parfait pour une mauvaise raison (un raccourci présent dans ses exemples). Sans comprendre
       comment elle décide, on ne le découvre qu'une fois l'erreur commise.
     </p>
+    <p slot="retenir">
+      Un arbre de décision classe en posant des questions, et on peut lire tout son raisonnement.
+      Cela permet de repérer un raccourci appris dans les exemples, parfait à l'entraînement et
+      faux dans la vraie vie. Une bonne note ne prouve pas qu'une IA décide pour de bonnes
+      raisons.
+    </p>
   </Etape>
 
   <!-- Étape 4 -->
   <Etape numero={4} titre="Quand on classe des personnes" ancre="personnes">
+    <div slot="observer">
+      <p>
+        Lis ce que l'IA a appris des décisions passées, puis compare les barres : la part de femmes
+        et d'hommes qualifiés retenus. Décoche « genre » : l'écart reste. Décoche aussi
+        « interruption de carrière » : l'écart disparaît. Une autre colonne peut donc porter le
+        même biais. Les données sont inventées pour l'exemple.
+      </p>
+    </div>
     <TriCV slot="animation" />
     <p slot="decouverte">
       Une entreprise veut trier les candidatures automatiquement. Elle entraîne une IA sur ses
@@ -285,6 +366,12 @@ const etapes = [
       <strong>« Il suffit de ne pas donner le genre (ou l'origine) à l'IA pour qu'elle soit
       juste. »</strong> D'autres colonnes peuvent porter la même information : c'est ce que
       montre l'animation.
+    </p>
+    <p slot="retenir">
+      Une IA entraînée sur des décisions passées en apprend aussi les préjugés. Retirer la
+      colonne « genre » ne suffit pas : une autre colonne, comme l'interruption de carrière, peut
+      transmettre le même biais. Il faut mesurer les écarts entre groupes, et la loi donne le
+      droit à une intervention humaine.
     </p>
   </Etape>
 

@@ -1,6 +1,9 @@
 ---
 // Une étape d'un module (voir aussi src/lib/ecrans.ts : un écran par étape).
 // Slots : decouverte, curieux, ingenieur (texte à trois niveaux),
+// observer (« À observer » : quoi faire et quoi remarquer dans l'animation,
+// affiché à tous les niveaux, juste au-dessus d'elle), retenir (« À retenir » :
+// l'idée de l'étape en une ou deux phrases, à tous les niveaux),
 // animation (scène interactive) ou, à défaut, scene (description de
 // l'animation à venir), decide, histoire, verifie,
 // mythes. Les encarts absents ne sont pas affichés ; les autres sont repliés
@@ -30,6 +33,13 @@ const rendus = await Promise.all(encarts.map((e) => s.render(e.slot)));
     {duree && <span class="duree" title="Ordre de grandeur indicatif">⏱ {duree}</span>}
   </header>
 
+  {s.has('observer') && (
+    <div class="reperes observer">
+      <p class="etiquette-repere"><span aria-hidden="true">👀 </span>À observer</p>
+      <slot name="observer" />
+    </div>
+  )}
+
   {s.has('animation') ? (
     <div class="animation">
       <slot name="animation" />
@@ -46,6 +56,13 @@ const rendus = await Promise.all(encarts.map((e) => s.render(e.slot)));
     <slot name="curieux" slot="curieux" />
     <slot name="ingenieur" slot="ingenieur" />
   </Niveaux>
+
+  {s.has('retenir') && (
+    <div class="reperes retenir">
+      <p class="etiquette-repere"><span aria-hidden="true">📌 </span>À retenir</p>
+      <slot name="retenir" />
+    </div>
+  )}
 
   {(encarts.length > 0 || s.has('mythes')) && (
     <div class="encarts">
@@ -66,6 +83,18 @@ const rendus = await Promise.all(encarts.map((e) => s.render(e.slot)));
 </section>
 
 <style>
+  .reperes {
+    max-width: var(--mesure);
+    margin: 0 0 1.25rem;
+    padding: 0.6rem 0.9rem;
+    border-left: 4px solid var(--accent);
+    background: var(--card);
+    border-radius: 0 0.6rem 0.6rem 0;
+  }
+  .retenir { border-left-color: var(--accent-2); margin-top: 1.25rem; }
+  .etiquette-repere { margin: 0 0 0.25rem; font-weight: 700; font-size: 0.9rem; }
+  .reperes :global(p) { margin: 0 0 0.5rem; }
+  .reperes :global(p:last-child), .reperes :global(ul:last-child) { margin-bottom: 0; }
   .etape {
     padding: 3.5rem 0 4rem;
     border-top: 1px solid var(--border);

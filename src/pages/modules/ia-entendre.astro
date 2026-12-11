@@ -7,6 +7,7 @@ import SelecteurNiveau from '../../components/SelecteurNiveau.astro';
 import Sources from '../../components/Sources.astro';
 import MiseAJour from '../../components/MiseAJour.astro';
 import Frise from '../../components/Frise.astro';
+import EnBref from '../../components/EnBref.astro';
 import ModeLecture from '../../components/ModeLecture.astro';
 import Echantillons from '../../components/animations/entendre/Echantillons.astro';
 import Spectrogramme from '../../components/animations/entendre/Spectrogramme.astro';
@@ -38,6 +39,25 @@ const etapes = [
     quand tu cliques.
   </p>
 
+  <EnBref>
+    <p>
+      Pour une machine, un son n'est qu'une longue suite de nombres. Le module suit le chemin de
+      ta voix : on la mesure des milliers de fois par seconde, on en fait une image (le
+      spectrogramme) où chaque voyelle laisse sa signature, les formants, et la machine reconnaît
+      ce qu'elle a déjà entendu. Le même savoir sert dans l'autre sens, pour fabriquer une voix.
+      Ces progrès ont un revers : une machine reconnaît moins bien les voix qui ne ressemblent pas
+      à celles de son apprentissage, et ta voix, devenue une donnée, peut être enregistrée ou
+      imitée.
+    </p>
+    <ol start="0">
+      <li><a href="#nombres">Le son en nombres</a> : combien de mesures faut-il pour mettre un son dans un ordinateur sans le déformer ?</li>
+      <li><a href="#spectre">Voir le son</a> : à quoi reconnaît-on une voyelle sur une « photo » du son ?</li>
+      <li><a href="#reconnaitre">Reconnaître une voyelle</a> : comment la machine décide-t-elle quelle voyelle tu as dite, et pourquoi se trompe-t-elle sur certaines voix ?</li>
+      <li><a href="#parler">Faire parler une machine</a> : comment fabriquer une voix de toutes pièces ?</li>
+      <li><a href="#voix">Ta voix, une donnée sensible</a> : que risque-t-on quand sa voix est enregistrée ou imitée ?</li>
+    </ol>
+  </EnBref>
+
   <div class="reglages" data-pagefind-ignore>
     <SelecteurNiveau />
     <ModeLecture />
@@ -48,6 +68,15 @@ const etapes = [
 
   <!-- Étape 0 -->
   <Etape numero={0} titre="Le son en nombres" ancre="nombres">
+    <div slot="observer">
+      <p>
+        Sur le dessin, la courbe du vrai son, les points des mesures, et la courbe qu'on
+        reconstruit à partir de ces points. Baisse le curseur « Mesures par seconde », ou monte le
+        curseur « Son ». Tant qu'il y a plus du double de mesures, les deux courbes se superposent.
+        En dessous, la courbe reconstruite devient plus lente : compare avec les deux boutons
+        « Écouter ». Ce faux son grave, c'est le repliement.
+      </p>
+    </div>
     <Echantillons slot="animation" />
     <p slot="decouverte">
       Un son, c'est de l'air qui vibre. Pour le mettre dans un ordinateur, on le mesure, encore
@@ -89,10 +118,24 @@ const etapes = [
       légende tenace, que Kees Immink, ingénieur du projet chez Philips, conteste : « il ne faut
       pas y croire ».
     </p>
+    <p slot="retenir">
+      Pour numériser un son, on le mesure à intervalles réguliers, et chaque mesure devient un
+      nombre. Il faut plus de deux mesures par vibration ; sinon, on fabrique un faux son grave
+      qui n'existait pas. Un CD mesure le son 44 100 fois par seconde.
+    </p>
   </Etape>
 
   <!-- Étape 1 -->
   <Etape numero={1} titre="Voir le son" ancre="spectre">
+    <div slot="observer">
+      <p>
+        Lis l'image : le temps de gauche à droite, les graves en bas, les aigus en haut. Repère
+        les zones les plus sombres, les formants : elles changent de hauteur entre « a », « i » et
+        « ou ». Change de voix : les fines lignes des harmoniques s'écartent, les formants bougent
+        un peu, mais chaque voyelle garde sa signature. Clique sur « Écouter » pour entendre les
+        trois voyelles.
+      </p>
+    </div>
     <Spectrogramme slot="animation" />
     <p slot="decouverte">
       Ce dessin, c'est un spectrogramme : une photo du son. Le temps va de gauche à droite, les
@@ -122,10 +165,24 @@ const etapes = [
         publient <em>Visible Speech</em>, un manuel pour apprendre à lire les spectrogrammes.
       </p>
     </div>
+    <p slot="retenir">
+      Un spectrogramme est une image du son. La forme de ta bouche renforce certaines fréquences,
+      les formants, qui dessinent des bandes sombres. C'est grâce à eux qu'on reconnaît une
+      voyelle, que la voix soit grave ou aiguë.
+    </p>
   </Etape>
 
   <!-- Étape 2 -->
   <Etape numero={2} titre="Reconnaître une voyelle" ancre="reconnaitre">
+    <div slot="observer">
+      <p>
+        Choisis une voix et une voyelle. Le premier dessin montre les formants que l'ordinateur
+        estime ; le second place la voyelle (✚) sur la carte, près des modèles. Lis la réponse
+        et le score sur les 15 essais. Avec des modèles appris sur « des voix d'hommes », les voix
+        d'enfants sont parfois confondues. Passe à « des voix variées » : les erreurs
+        disparaissent ici.
+      </p>
+    </div>
     <Voyelles slot="animation" />
     <p slot="decouverte">
       L'ordinateur mesure les deux premiers formants de la voyelle, puis la place sur une carte.
@@ -177,10 +234,23 @@ const etapes = [
       boutade un peu différente, lancée en 1988, et intitule en 2004 une conférence « Certains
       de mes meilleurs amis sont linguistes ».
     </p>
+    <p slot="retenir">
+      La machine mesure les formants et choisit le modèle de voyelle le plus proche. Elle reconnaît
+      mieux les voix qui ressemblent à celles de son apprentissage. Les vrais systèmes ont le même
+      défaut, avec les accents, les langues rares ou les voix d'enfants.
+    </p>
   </Etape>
 
   <!-- Étape 3 -->
   <Etape numero={3} titre="Faire parler une machine" ancre="parler">
+    <div slot="observer">
+      <p>
+        Trois curseurs : la hauteur de la voix et les deux premiers formants. Bouge F1 et F2, puis
+        clique sur « Écouter » : la voyelle change. Les boutons de voyelles placent les curseurs
+        sur une voyelle connue, et la légende dit de quelle voyelle tes réglages sont proches. Ces
+        trois réglages suffisent à fabriquer une voyelle.
+      </p>
+    </div>
     <Voder slot="animation" />
     <p slot="decouverte">
       Et dans l'autre sens ? Pour faire parler une machine, on fabrique le son de toutes
@@ -224,6 +294,11 @@ const etapes = [
       s'affiche, pour les personnes aveugles et malvoyantes. Et les personnes qui risquent de
       perdre la parole peuvent enregistrer leur voix à l'avance : une « banque de voix » permet
       ensuite de fabriquer une voix de synthèse qui leur ressemble.
+    </p>
+    <p slot="retenir">
+      Pour faire parler une machine, on fabrique le son : une vibration de base, puis des formants.
+      Les premières voix se réglaient à la main ; aujourd'hui, des réseaux de neurones nourris de
+      nombreux enregistrements produisent une voix si naturelle qu'on s'y trompe.
     </p>
   </Etape>
 
@@ -287,6 +362,11 @@ const etapes = [
     <p slot="mythes">
       <strong>« Une voix au téléphone, c'est une preuve. »</strong> Plus maintenant : une voix
       peut être imitée. En cas de demande urgente d'argent, on raccroche et on rappelle.
+    </p>
+    <p slot="retenir">
+      Ta voix permet de te reconnaître, comme ton visage : c'est une donnée sensible. Elle peut
+      être enregistrée, écoutée, et aujourd'hui imitée à partir de quelques secondes. Une voix au
+      téléphone n'est donc plus une preuve.
     </p>
   </Etape>
 

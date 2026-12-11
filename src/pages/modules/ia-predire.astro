@@ -6,6 +6,7 @@ import SelecteurNiveau from '../../components/SelecteurNiveau.astro';
 import Sources from '../../components/Sources.astro';
 import MiseAJour from '../../components/MiseAJour.astro';
 import Frise from '../../components/Frise.astro';
+import EnBref from '../../components/EnBref.astro';
 import ModeLecture from '../../components/ModeLecture.astro';
 import Serie from '../../components/animations/predire/Serie.astro';
 import Correlation from '../../components/animations/predire/Correlation.astro';
@@ -33,6 +34,24 @@ const etapes = [
     consommation, découvrir qu'une corrélation peut prédire sans rien expliquer, puis regarder une
     patrouille s'enfermer dans un quartier.
   </p>
+
+  <EnBref>
+    <p>
+      Prédire, c'est deviner l'avenir à partir du passé : la météo de demain, la consommation
+      d'électricité de la semaine prochaine, les rues où des délits seront commis. Les machines y
+      arrivent souvent bien, mais à trois conditions que le module examine une par une : l'avenir
+      doit ressembler au passé, ou le modèle doit savoir d'où viennent les variations ; une
+      corrélation permet de prévoir, pas de savoir quoi faire ; et la prédiction ne doit pas
+      fabriquer elle-même ce qu'elle prédit. Ce dernier piège devient grave quand on envoie la
+      police là où le modèle le dit.
+    </p>
+    <ol start="0">
+      <li><a href="#meteo">Prévoir le temps</a> : que change l'IA dans la prévision météo, et a-t-elle encore besoin de la physique ?</li>
+      <li><a href="#consommation">Prévoir la consommation</a> : quelle méthode prévoit le mieux la consommation d'électricité, surtout quand une vague de froid arrive ?</li>
+      <li><a href="#correlation">Prédire n'est pas expliquer</a> : si deux choses varient ensemble, l'une cause-t-elle l'autre ?</li>
+      <li><a href="#police">Prédire les délits ?</a> : comment une prédiction peut-elle se confirmer toute seule ?</li>
+    </ol>
+  </EnBref>
 
   <div class="reglages" data-pagefind-ignore>
     <SelecteurNiveau />
@@ -88,10 +107,25 @@ const etapes = [
       présente son modèle d'IA et son modèle physique comme complémentaires, et fait de leur combinaison
       un sujet de recherche pour les années à venir.
     </p>
+    <p slot="retenir">
+      Les modèles physiques calculent comment l'air, l'eau et la chaleur se déplacent ; les IA ont
+      appris sur des décennies de météo passée et prévoient bien plus vite, pour beaucoup moins
+      d'énergie. Les deux approches se complètent, et les IA ont besoin des observations du
+      passé.
+    </p>
   </Etape>
 
   <!-- Étape 1 -->
   <Etape numero={1} titre="Prévoir la consommation" ancre="consommation">
+    <div slot="observer">
+      <p>
+        La courbe montre quatre semaines connues ; la zone grisée est la semaine à prévoir.
+        Choisis une méthode de prévision et compare son trait à la consommation réelle ; lis
+        l'erreur moyenne sous le dessin. Coche ensuite « une vague de froid arrive » : les méthodes
+        qui recopient le passé se trompent lourdement, pas le modèle qui utilise la température
+        prévue.
+      </p>
+    </div>
     <Serie slot="animation" />
     <p slot="decouverte">
       L'électricité se stocke mal. À chaque instant, il faut en produire autant que tout le pays en
@@ -123,10 +157,24 @@ const etapes = [
       ressemble pas au passé : ici, quatre semaines d'hiver doux n'apprennent rien d'une vague de froid
       aux méthodes qui se contentent de recopier.
     </p>
+    <p slot="retenir">
+      Recopier le passé ne permet pas de voir venir ce qui ne s'est jamais produit, comme une vague
+      de froid. Un modèle qui a appris d'où viennent les variations, ici le week-end et la
+      température, peut utiliser la prévision météo. Toute prévision doit d'abord faire mieux
+      qu'une méthode naïve.
+    </p>
   </Etape>
 
   <!-- Étape 2 -->
   <Etape numero={2} titre="Prédire n’est pas expliquer" ancre="correlation">
+    <div slot="observer">
+      <p>
+        Chaque point est une journée : les glaces vendues et les coups de soleil soignés. Lis la
+        corrélation : elle est presque parfaite. Coche « comparer à température égale » : elle
+        tombe à presque rien. Coche « interdire la vente de glaces » : le nombre total de coups de
+        soleil ne change pas. Les glaces permettaient de prédire, pas d'agir.
+      </p>
+    </div>
     <Correlation slot="animation" />
     <p slot="decouverte">
       Quand deux choses varient ensemble, l'une permet de prédire l'autre. Mais l'une cause-t-elle
@@ -162,10 +210,24 @@ const etapes = [
       partir d'un indice qui n'est qu'un symptôme. S'en servir pour décider d'une action peut ne rien
       changer, ou nuire.
     </p>
+    <p slot="retenir">
+      Quand deux choses varient ensemble, l'une permet de prédire l'autre, mais pas forcément de
+      l'expliquer. Souvent, une troisième cause agit sur les deux. Pour prédire, une corrélation
+      suffit ; pour agir, il faut connaître la cause.
+    </p>
   </Etape>
 
   <!-- Étape 3 -->
   <Etape numero={3} titre="Prédire les délits ?" ancre="police">
+    <div slot="observer">
+      <p>
+        Choisis d'abord la réalité dans les deux quartiers, puis la méthode. La bande de 60 cases
+        montre le quartier patrouillé chaque jour ; le tableau compare délits commis, délits
+        enregistrés et jours de patrouille. Avec « là où l'on a enregistré le plus de délits », la
+        patrouille ne quitte plus A, même si B a deux fois plus de délits. Avec la méthode corrigée,
+        B redevient visible.
+      </p>
+    </div>
     <Boucle slot="animation" />
     <p slot="decouverte">
       Des logiciels de « police prédictive » désignent les rues où des délits risquent d'être commis,
@@ -229,6 +291,11 @@ const etapes = [
       <strong>« Les données ne mentent pas. »</strong> Les données de police disent où la police a
       cherché autant qu'où les délits ont eu lieu. Un modèle entraîné dessus peut reproduire, et
       amplifier, ces choix passés.
+    </p>
+    <p slot="retenir">
+      La police enregistre surtout les délits là où elle patrouille. Un modèle qui l'envoie là où
+      l'on a déjà enregistré des délits confirme sa propre prévision : c'est une boucle de
+      rétroaction. Il prédit alors où ira la police, pas où auront lieu les délits.
     </p>
   </Etape>
 

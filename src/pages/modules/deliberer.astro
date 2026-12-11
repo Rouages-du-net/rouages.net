@@ -7,6 +7,7 @@ import SelecteurNiveau from '../../components/SelecteurNiveau.astro';
 import Sources from '../../components/Sources.astro';
 import MiseAJour from '../../components/MiseAJour.astro';
 import Frise from '../../components/Frise.astro';
+import EnBref from '../../components/EnBref.astro';
 import ModeLecture from '../../components/ModeLecture.astro';
 import Polis from '../../components/animations/deliberer/Polis.astro';
 import Pont from '../../components/animations/deliberer/Pont.astro';
@@ -34,6 +35,22 @@ const etapes = [
     classer des notes de contexte « par le pont », et tirer une assemblée au sort.
   </p>
 
+  <EnBref>
+    <p>
+      Quand des milliers de personnes doivent se mettre d'accord, un forum ne suffit pas : les avis
+      les plus tranchés prennent toute la place. Des règles et des algorithmes peuvent aider, mais
+      chacun répond à une question différente : comment repérer ce qui rassemble, comment rassembler
+      les avis, qui délibère. Aucun ne décide à la place des gens. Ils marchent quand ils recueillent
+      des avis variés et indépendants, et quand leurs règles sont connues et acceptées.
+    </p>
+    <ol start="0">
+      <li><a href="#polis">Cartographier les opinions</a> : comment trouver, dans une foule divisée, les phrases qui mettent tout le monde d'accord ?</li>
+      <li><a href="#notes">Des notes qui font le pont</a> : qui décide qu'une note de contexte est bonne, et pourquoi la majorité ne suffit-elle pas ?</li>
+      <li><a href="#tirage">Tirer au sort</a> : pour former une assemblée, vaut-il mieux des volontaires ou le hasard ?</li>
+      <li><a href="#porto-alegre">Le budget en assemblée</a> : à quoi ressemble ce calcul collectif quand il se fait sans ordinateur ?</li>
+    </ol>
+  </EnBref>
+
   <div class="reglages" data-pagefind-ignore>
     <SelecteurNiveau />
     <ModeLecture />
@@ -44,6 +61,15 @@ const etapes = [
 
   <!-- Étape 0 -->
   <Etape numero={0} titre="Cartographier les opinions" ancre="polis">
+    <div slot="observer">
+      <p>
+        Chaque point est une personne : deux points proches ont voté de façon semblable. Coche
+        « Montrer les groupes trouvés par l'algorithme » et regarde les deux couleurs. Sous la carte,
+        lis les chiffres de chaque phrase : certaines sont marquées « divise », d'autres « consensus »
+        parce que les deux groupes sont d'accord. Change le nombre de participant·es ou clique sur
+        « D'autres participant·es » : les points bougent, mais des phrases de consensus restent.
+      </p>
+    </div>
     <Polis slot="animation" />
     <p slot="decouverte">
       Des dizaines de personnes votent « d'accord », « pas d'accord » ou « passer » sur de courtes
@@ -89,10 +115,24 @@ const etapes = [
       pas ministre. Le chiffre de participant·es au débat sur Uber varie aussi selon les sources :
       environ 2 000 selon l'article scientifique sur Polis, davantage selon d'autres récits.
     </p>
+    <p slot="retenir">
+      Polis ne fait pas débattre les gens : il les fait voter sur des phrases courtes, puis les
+      place sur une carte selon leurs votes. Même entre deux camps opposés, il fait ressortir les
+      phrases qui rassemblent, et c'est sur elles que la discussion peut avancer.
+    </p>
   </Etape>
 
   <!-- Étape 1 -->
   <Etape numero={1} titre="Des notes qui font le pont" ancre="notes">
+    <div slot="observer">
+      <p>
+        Commence avec la règle « La majorité » et le camp A à 70 % : regarde la colonne
+        « Affichée ? » et la phrase sous le tableau, des notes qui penchent vers un camp passent.
+        Bouge le curseur « Part du camp A » : le résultat change avec la taille des camps. Choisis
+        ensuite « Le pont » : seules les notes utiles pour les deux camps restent affichées, quelle
+        que soit la position du curseur.
+      </p>
+    </div>
     <Pont slot="animation" />
     <p slot="decouverte">
       Sur un réseau social, des bénévoles écrivent des notes pour corriger ou compléter des
@@ -157,10 +197,24 @@ const etapes = [
       rares et plus lentes, surtout sur les sujets les plus polarisés, là où elles seraient le plus
       utiles.
     </p>
+    <p slot="retenir">
+      Avec la règle de la majorité, le camp le plus nombreux impose ses notes. La règle du pont
+      n'affiche une note que si des personnes qui d'habitude s'opposent la jugent utile. Elle donne
+      des notes plus consensuelles, mais plus rares et souvent trop tardives.
+    </p>
   </Etape>
 
   <!-- Étape 2 -->
   <Etape numero={2} titre="Tirer au sort" ancre="tirage">
+    <div slot="observer">
+      <p>
+        Trois blocs : la population, une assemblée de 150 volontaires et une assemblée de 150
+        personnes tirées au sort par catégories. Compare les jauges ligne par ligne, surtout la part
+        des moins de 35 ans et des diplômé·es, et lis la phrase en dessous. Clique sur « Former de
+        nouvelles assemblées » : les chiffres bougent un peu, mais les volontaires ne ressemblent
+        toujours pas à la population.
+      </p>
+    </div>
     <Tirage slot="animation" />
     <p slot="decouverte">
       Pour former une assemblée de citoyen·nes, vaut-il mieux appeler aux volontaires ou tirer
@@ -201,6 +255,11 @@ const etapes = [
       propose ; en France, ce sont ensuite le gouvernement et le Parlement qui décident. Tout
       l'enjeu est la suite donnée à ses propositions, et c'est là que les avis divergent.
     </p>
+    <p slot="retenir">
+      Les volontaires sont surtout des gens qui ont du temps, de l'aisance ou un fort intérêt pour
+      le sujet. Le tirage au sort par catégories donne une assemblée qui ressemble à la population.
+      Mais elle propose seulement : tout dépend de la suite donnée.
+    </p>
   </Etape>
 
   <!-- Étape 3 -->
@@ -236,6 +295,11 @@ const etapes = [
       <strong>« Le budget participatif a fait passer l'eau à 98 % des foyers. »</strong> Les
       chiffres varient selon les sources et les années retenues, et d'autres causes ont pu jouer :
       l'amélioration est réelle, le lien de cause à effet n'est pas démontré.
+    </p>
+    <p slot="retenir">
+      Un budget participatif est un calcul collectif sans ordinateur : des assemblées de quartier
+      classent leurs priorités et élisent des délégué·es qui négocient avec la mairie. Les services
+      se sont améliorés à Porto Alegre, mais on ne peut pas prouver que c'est grâce à lui.
     </p>
   </Etape>
 

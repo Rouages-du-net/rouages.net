@@ -7,6 +7,7 @@ import SelecteurNiveau from '../../components/SelecteurNiveau.astro';
 import Sources from '../../components/Sources.astro';
 import MiseAJour from '../../components/MiseAJour.astro';
 import Frise from '../../components/Frise.astro';
+import EnBref from '../../components/EnBref.astro';
 import ModeLecture from '../../components/ModeLecture.astro';
 import Itineraire from '../../components/animations/chercher/Itineraire.astro';
 import Tournee from '../../components/animations/chercher/Tournee.astro';
@@ -36,6 +37,25 @@ const etapes = [
     parfois chercher l'inspiration chez les fourmis, ou dans l'évolution des espèces.
   </p>
 
+  <EnBref>
+    <p>
+      Beaucoup de problèmes se ramènent à choisir la meilleure solution parmi un nombre énorme de
+      possibilités : un trajet, une tournée, le contenu d'un sac. Les essayer toutes est souvent
+      impossible. Ces IA n'apprennent rien : elles <strong>cherchent</strong>, avec astuce. Le
+      module va du cas où l'on peut être sûr d'avoir le meilleur résultat (le plus court chemin)
+      aux cas où il faut se contenter de très bonnes solutions, trouvées par des méthodes
+      approchées, parfois inspirées des fourmis ou de l'évolution. À la fin, une question reste :
+      « le meilleur », selon quel critère, et choisi par qui ?
+    </p>
+    <ol start="0">
+      <li><a href="#chemin">Le plus court chemin</a> : comment trouver le meilleur trajet sans essayer les millions de trajets possibles ?</li>
+      <li><a href="#astar">Chercher malin : A*</a> : comment aller plus vite en devinant la direction de l'arrivée, sans perdre la garantie ?</li>
+      <li><a href="#tournee">Trop de tournées</a> : pourquoi certains problèmes deviennent-ils impossibles à résoudre en essayant tout ?</li>
+      <li><a href="#fourmis">S'inspirer des fourmis</a> : comment une colonie sans chef trouve-t-elle une très bonne tournée ?</li>
+      <li><a href="#evolution">S'inspirer de l'évolution</a> : comment faire « évoluer » des solutions pour remplir au mieux un sac ?</li>
+    </ol>
+  </EnBref>
+
   <div class="reglages" data-pagefind-ignore>
     <SelecteurNiveau />
     <ModeLecture />
@@ -46,6 +66,14 @@ const etapes = [
 
   <!-- Étape 0 -->
   <Etape numero={0} titre="Le plus court chemin" ancre="chemin">
+    <div slot="observer">
+      <p>
+        Clique sur « Chercher » et regarde les carrefours examinés se colorer, dans l'ordre. Ils
+        s'étendent en onde autour de D, dans toutes les directions, même à l'opposé de A. Lis la
+        ligne sous le plan : le nombre de carrefours examinés et la durée du trajet trouvé, qui
+        contourne le bouchon. C'est lent, mais le résultat est sûr.
+      </p>
+    </div>
     <Itineraire slot="animation" modes={['dijkstra']} />
     <p slot="decouverte">
       Pour aller de D à A, il y a des millions de trajets possibles. L'algorithme de Dijkstra
@@ -83,10 +111,23 @@ const etapes = [
       méthodes proches à la même époque, comme Leyzorek et ses collègues en 1957, ou Edward
       Moore, aux Bell Labs, pour acheminer les appels téléphoniques.
     </p>
+    <p slot="retenir">
+      On transforme la carte en graphe : des carrefours reliés par des rues qui ont chacune un
+      coût. Dijkstra calcule le meilleur temps pour chaque carrefour, des plus proches aux plus
+      lointains. Il n'essaie pas tous les trajets, et il est sûr de trouver le meilleur.
+    </p>
   </Etape>
 
   <!-- Étape 1 -->
   <Etape numero={1} titre="Chercher malin : A*" ancre="astar">
+    <div slot="observer">
+      <p>
+        Choisis une méthode, puis clique sur « Chercher ». Compare, sous le plan, le nombre de
+        carrefours examinés et la durée du trajet. A* trouve le même trajet que Dijkstra en
+        examinant bien moins de carrefours. « Foncer vers l'arrivée » en examine encore moins…
+        mais se jette dans le bouchon. Aller vite ou être sûr : c'est un choix.
+      </p>
+    </div>
     <Itineraire slot="animation" />
     <p slot="decouverte">
       Dijkstra explore même les rues qui partent à l'opposé de l'arrivée. A* (« A étoile »)
@@ -128,10 +169,24 @@ const etapes = [
       référence sur ces méthodes est cosignée notamment par <strong>Hannah Bast</strong>,
       <strong>Dorothea Wagner</strong> et Peter Sanders, en Allemagne.
     </p>
+    <p slot="retenir">
+      A* ajoute une estimation de la distance qui reste : il examine d'abord les carrefours qui
+      rapprochent de l'arrivée. Tant que cette estimation ne surestime jamais le temps restant,
+      il trouve toujours le meilleur trajet. Si on lui fait trop confiance, on va plus vite, mais
+      on perd cette garantie.
+    </p>
   </Etape>
 
   <!-- Étape 2 -->
   <Etape numero={2} titre="Trop de tournées" ancre="tournee">
+    <div slot="observer">
+      <p>
+        Clique sur les hameaux dans l'ordre de ta tournée, puis lis sa longueur et celle de la
+        meilleure possible. Essaie ensuite « Au plus proche », « Décroiser (2-opt) » et « Essayer
+        les 2 520 ». Regarde surtout le tableau : le nombre de tournées explose quand on ajoute des
+        villes. C'est pour cela qu'au-delà de quelques villes, on ne peut plus tout essayer.
+      </p>
+    </div>
     <Tournee slot="animation" />
     <p slot="decouverte">
       Un livreur doit passer par 8 hameaux et revenir au départ, par le chemin le plus court.
@@ -186,10 +241,24 @@ const etapes = [
       exactement des problèmes de dizaines de milliers de villes, et l'on trouve de très bonnes
       tournées pour bien plus.
     </p>
+    <p slot="retenir">
+      Pour le voyageur de commerce, le nombre de tournées explose avec le nombre de villes : on ne
+      peut pas toutes les essayer. On utilise alors des méthodes approchées, les heuristiques, qui
+      trouvent vite de très bonnes tournées, sans garantir la meilleure.
+    </p>
   </Etape>
 
   <!-- Étape 3 -->
   <Etape numero={3} titre="S'inspirer des fourmis" ancre="fourmis">
+    <div slot="observer">
+      <p>
+        Clique sur « Une génération », puis sur « 10 générations ». Les traits épais sont les
+        liaisons qui portent beaucoup de phéromone : regarde-les se concentrer sur quelques
+        routes, pendant que les autres s'effacent. Lis la longueur de la meilleure tournée et
+        compare-la à la référence. Coche « Montrer la meilleure tournée trouvée » pour la voir.
+        Aucune fourmi ne connaît la solution : elle vient du groupe.
+      </p>
+    </div>
     <Fourmis slot="animation" />
     <p slot="decouverte">
       Une fourmi seule ne sait pas trouver le plus court chemin. Une colonie, si ! Chaque
@@ -227,10 +296,25 @@ const etapes = [
         simples : se séparer, s'aligner, rester groupés.
       </p>
     </div>
+    <p slot="retenir">
+      Chaque fourmi virtuelle laisse de la phéromone sur sa route, d'autant plus que sa tournée
+      est courte, et la phéromone s'évapore ailleurs. Sans chef, les bonnes routes se renforcent :
+      c'est l'intelligence collective. La méthode trouve de très bonnes solutions, sans garantir
+      la meilleure.
+    </p>
   </Etape>
 
   <!-- Étape 4 -->
   <Etape numero={4} titre="S'inspirer de l'évolution" ancre="evolution">
+    <div slot="observer">
+      <p>
+        Chaque ligne est un sac de la population, chaque case colorée un objet emporté ; les sacs
+        trop lourds sont grisés. Clique sur « Une génération » plusieurs fois, ou sur « 10
+        générations ». Regarde le meilleur sac, son poids et son utilité, et compare au meilleur
+        possible. Les lignes se ressemblent de plus en plus : la population converge. Avec
+        « Nouvelle population », vérifie que le résultat n'est pas garanti.
+      </p>
+    </div>
     <Evolution slot="animation" />
     <p slot="decouverte">
       Tu pars en randonnée : qu'emporter sans dépasser 9 kg ? Un <Terme
@@ -281,6 +365,11 @@ const etapes = [
       évolution sont des images utiles, pas des garanties. Sur beaucoup de problèmes, une
       méthode mathématique classique fait mieux. Elles servent surtout quand le problème est
       trop irrégulier pour les méthodes exactes.
+    </p>
+    <p slot="retenir">
+      Un algorithme génétique fait évoluer une population de solutions : les meilleures se
+      reproduisent, se mélangent et mutent un peu. Il trouve souvent une excellente solution en
+      n'en examinant qu'une petite partie. Mais c'est une image utile, pas une garantie.
     </p>
   </Etape>
 

@@ -8,6 +8,7 @@ import SelecteurNiveau from '../../components/SelecteurNiveau.astro';
 import Sources from '../../components/Sources.astro';
 import MiseAJour from '../../components/MiseAJour.astro';
 import Frise from '../../components/Frise.astro';
+import EnBref from '../../components/EnBref.astro';
 import ModeLecture from '../../components/ModeLecture.astro';
 import Monde from '../../components/animations/etats/Monde.astro';
 import DemandeRgpd from '../../components/animations/etats/DemandeRgpd.astro';
@@ -46,6 +47,26 @@ const etapes = [
     ces lois, ce qu'on leur reproche, et ce qu'en disent les juges.
   </p>
 
+  <EnBref>
+    <p>
+      Les règles techniques d'internet s'écrivent par consensus, mais les lois, elles, sont votées par
+      les États, et elles s'appliquent en ligne comme ailleurs. Le module part de ce qui te protège :
+      tes droits sur tes données, les comptes que doivent rendre les plateformes, les limites posées à
+      l'IA, la neutralité du net. Il finit par l'autre face du pouvoir des États : bloquer des sites,
+      voire couper internet. À chaque fois, la vraie question est la même : qui décide, sur quelle
+      loi, et quel juge peut contrôler.
+    </p>
+    <ol start="0">
+      <li><a href="#non-droit">Internet, zone de non-droit ?</a> : les lois s'appliquent-elles en ligne, et partout de la même façon ?</li>
+      <li><a href="#donnees">Tes données : le RGPD</a> : quels droits as-tu sur tes données, et comment les faire respecter ?</li>
+      <li><a href="#plateformes">Les plateformes : DSA et DMA</a> : que doivent faire les grandes plateformes, et est-ce de la censure ?</li>
+      <li><a href="#ia">L'IA : l'AI Act et les autres</a> : quelles IA sont interdites ou encadrées, et à partir de quand ?</li>
+      <li><a href="#neutralite">La neutralité du net</a> : ton fournisseur d'accès a-t-il le droit de favoriser une appli plutôt qu'une autre ?</li>
+      <li><a href="#bloquer">Bloquer</a> : comment un État bloque-t-il un site, et qu'est-ce qui distingue un blocage en démocratie ?</li>
+      <li><a href="#couper">Couper</a> : pourquoi et comment des États coupent-ils internet, et qu'en disent les juges ?</li>
+    </ol>
+  </EnBref>
+
   <div class="reglages" data-pagefind-ignore>
     <SelecteurNiveau />
     <ModeLecture />
@@ -56,6 +77,13 @@ const etapes = [
 
   <!-- Étape 0 -->
   <Etape numero={0} titre="Internet, zone de non-droit ?" ancre="non-droit">
+    <div slot="observer">
+      <p>
+        Regarde d'abord les barres : la part des pays qui ont une loi de protection des données, région
+        par région. Clique ensuite sur chaque pays pour lire sa loi et son année. Remarque la note sous
+        les barres : avoir une loi ne veut pas dire qu'elle est appliquée.
+      </p>
+    </div>
     <Monde slot="animation" />
     <p slot="decouverte">
       Non. Les lois s'appliquent en ligne comme ailleurs. Selon la CNUCED, l'agence de l'ONU pour le commerce et
@@ -85,10 +113,23 @@ const etapes = [
       de désactiver la recommandation personnalisée ; l'Inde a interdit dès 2016 les offres où certaines applis
       sont gratuites ; l'Australie interdit les réseaux sociaux aux moins de 16 ans depuis décembre 2025.
     </p>
+    <p slot="retenir">
+      Internet n'est pas une zone de non-droit : la plupart des pays ont une loi sur les données, et
+      pas seulement l'Europe. Les modèles diffèrent d'un pays à l'autre, et le vrai problème est
+      l'application de ces lois, lente et inégale.
+    </p>
   </Etape>
 
   <!-- Étape 1 -->
   <Etape numero={1} titre="Tes données : le RGPD" ancre="donnees">
+    <div slot="observer">
+      <p>
+        Deux animations. Dans la première, choisis un droit, tape le nom d'une organisation, et lis la
+        lettre qui se fabrique : elle cite l'article du RGPD et le délai d'un mois. Rien n'est envoyé.
+        Dans la seconde, avance avec « Suivant ▶ » dans le cas Meta : regarde l'autorité irlandaise
+        mener l'enquête seule, les autres autorités objecter, puis le comité européen trancher.
+      </p>
+    </div>
     <div slot="animation">
       <DemandeRgpd />
       <Guichet />
@@ -137,10 +178,22 @@ const etapes = [
       compliqués sont un choix des sites : en 2025, 21 sanctions de la CNIL portaient sur des refus de cookies
       non respectés.
     </p>
+    <p slot="retenir">
+      Le RGPD te donne le droit de savoir ce qu'une organisation sait de toi, de faire effacer ou
+      récupérer tes données, et de contester une décision prise par une machine. Elle doit répondre en
+      un mois. Mais pour les géants installés en Irlande, les enquêtes sont longues.
+    </p>
   </Etape>
 
   <!-- Étape 2 -->
   <Etape numero={2} titre="Les plateformes : DSA et DMA" ancre="plateformes">
+    <div slot="observer">
+      <p>
+        Pour chaque plateforme, essaie de deviner ce que l'Union européenne lui reproche, puis ouvre la
+        carte. Lis le vrai grief et son issue. Remarque sur quoi ils portent : la transparence, la
+        sécurité des produits, la conception du service.
+      </p>
+    </div>
     <Griefs slot="animation" />
     <p slot="decouverte">
       Le bouton « signaler » sous une publication, ce n'est pas une gentillesse de la plateforme : depuis 2024, le
@@ -187,10 +240,23 @@ const etapes = [
         minimum de 15 ans pour les services « à risque ».
       </p>
     </div>
+    <p slot="retenir">
+      Le DSA oblige les plateformes à agir contre les contenus illégaux, à expliquer leurs règles et,
+      pour les plus grandes, à évaluer leurs risques. Le DMA vise les « contrôleurs d'accès ». Certains
+      y voient de la censure ; les décisions rendues portent surtout sur la transparence et la
+      conception des services.
+    </p>
   </Etape>
 
   <!-- Étape 3 -->
   <Etape numero={3} titre="L'IA : l'AI Act et les autres" ancre="ia">
+    <div slot="observer">
+      <p>
+        Déplace le curseur « Nous sommes en » d'année en année. Regarde quelles étapes du règlement
+        s'allument, et lis la phrase en dessous : combien d'étapes s'appliquent, et laquelle vient
+        ensuite. Remarque les dates barrées : ce sont les obligations repoussées.
+      </p>
+    </div>
     <Calendrier slot="animation" />
     <p slot="decouverte">
       Une IA qui te note comme citoyen·ne, ou qui lit tes émotions pendant un examen ? En Europe, c'est interdit.
@@ -221,10 +287,23 @@ const etapes = [
       Le texte de l'AI Act, comme toutes les lois européennes, est gratuit sur eur-lex.europa.eu : la liste des
       pratiques interdites est à l'article 5, le calendrier à l'article 113.
     </p>
+    <p slot="retenir">
+      L'AI Act classe les IA selon leur risque. Certaines sont interdites, comme la notation sociale ;
+      celles « à haut risque » seront encadrées, mais plus tard que prévu. D'autres pays ont leurs
+      propres règles, avec d'autres objectifs.
+    </p>
   </Etape>
 
   <!-- Étape 4 -->
   <Etape numero={4} titre="La neutralité du net" ancre="neutralite">
+    <div slot="observer">
+      <p>
+        Pour chaque cas, réponds « Permis » ou « Interdit », puis lis l'explication avant de passer au
+        cas suivant. Remarque la frontière : favoriser ou ralentir une appli est interdit, mais gérer un
+        embouteillage sans regarder quelle appli est utilisée, ou bloquer un site sur ordre d'un juge,
+        reste permis.
+      </p>
+    </div>
     <Neutralite slot="animation" />
     <p slot="decouverte">
       Ta box n'a pas à choisir pour toi. Ton fournisseur d'accès n'a pas le droit de ralentir une appli
@@ -251,10 +330,23 @@ const etapes = [
         2027 (état au 29 novembre 2026).
       </p>
     </div>
+    <p slot="retenir">
+      En Europe, ton fournisseur d'accès n'a pas le droit de ralentir ou de favoriser une appli : c'est
+      la neutralité du net. Elle n'est pas acquise partout, et les opérateurs veulent faire payer les
+      grandes plateformes, ce qui fait débat.
+    </p>
   </Etape>
 
   <!-- Étape 5 -->
   <Etape numero={5} titre="Bloquer" ancre="bloquer">
+    <div slot="observer">
+      <p>
+        Dans la première animation, clique sur « Bloquer ici » à l'une des quatre étapes de la
+        connexion. Lis ce que voit le réseau et les effets de bord : selon l'étape, on touche plus ou
+        moins de sites innocents. Dans la seconde, devine pour chaque cas qui a ordonné le blocage, puis
+        ouvre la carte : regarde surtout la ligne « Quel contrôle ? ».
+      </p>
+    </div>
     <div slot="animation">
       <Blocage />
       <QuiBloque />
@@ -294,10 +386,22 @@ const etapes = [
         notamment vers le Myanmar, le Pakistan et l'Éthiopie.
       </p>
     </div>
+    <p slot="retenir">
+      Pour bloquer un site, un État passe par les fournisseurs d'accès, à l'une des étapes de la
+      connexion. Ces blocages ont des effets de bord et se contournent souvent. En démocratie, ce qui
+      compte, c'est une loi publique, un juge qui peut l'annuler, et un débat.
+    </p>
   </Etape>
 
   <!-- Étape 6 -->
   <Etape numero={6} titre="Couper" ancre="couper">
+    <div slot="observer">
+      <p>
+        Lis les barres année par année : le nombre de coupures recensées augmente. Puis regarde les pays
+        qui ont le plus coupé en 2025. Lis bien la note « Comment on compte » : une coupure de deux
+        heures et une de deux ans comptent pareil, donc ce chiffre ne dit pas tout.
+      </p>
+    </div>
     <Coupures slot="animation" />
     <p slot="decouverte">
       Certains États coupent internet, dans une région ou dans tout le pays : pendant des manifestations, des
@@ -339,6 +443,11 @@ const etapes = [
     <p slot="verifie">
       L'application libre OONI Probe mesure si des sites et des messageries sont bloqués là où tu es. En France,
       c'est légal ; mais l'OONI prévient lui-même que, dans certains pays, l'utiliser peut valoir des poursuites.
+    </p>
+    <p slot="retenir">
+      Des États coupent internet, dans une région ou dans tout le pays, y compris des démocraties.
+      Pour l'ONU, ce n'est jamais nécessaire. Des observatoires les mesurent, et des juges, notamment en
+      Afrique, en ont condamné.
     </p>
   </Etape>
 

@@ -9,6 +9,7 @@ import Sources from '../../components/Sources.astro';
 import MiseAJour from '../../components/MiseAJour.astro';
 import Frise from '../../components/Frise.astro';
 import ModeLecture from '../../components/ModeLecture.astro';
+import EnBref from '../../components/EnBref.astro';
 import Trajet from '../../components/animations/materialite/Trajet.astro';
 import Electricite from '../../components/animations/materialite/Electricite.astro';
 import Telephone from '../../components/animations/materialite/Telephone.astro';
@@ -39,6 +40,24 @@ const etapes = [
     chaque fois d'où vient le chiffre et ce qu'il compte.
   </p>
 
+  <EnBref>
+    <p>
+      Le numérique a l'air immatériel, mais il repose sur des objets : des câbles au fond des océans,
+      des centres de données qui consomment de l'électricité et de l'eau, des appareils fabriqués avec
+      des métaux extraits loin d'ici, et des déchets à la fin. Le module suit ce chemin, de ton message
+      jusqu'à la poubelle. Il montre aussi pourquoi les chiffres de l'empreinte du numérique varient
+      autant : chacun ne compte pas la même chose. Ce qui pèse le plus, c'est souvent la fabrication des
+      appareils : les garder longtemps est le geste qui compte le plus.
+    </p>
+    <ol start="0">
+      <li><a href="#cables">Où passe ton message ?</a> : par où voyage vraiment un message envoyé à l'autre bout du monde ?</li>
+      <li><a href="#centres">L'usine à calcul</a> : combien d'électricité et d'eau consomment les centres de données ?</li>
+      <li><a href="#telephone">Ce que pèse un téléphone avant d'être allumé</a> : pourquoi la fabrication pèse-t-elle plus que l'usage ?</li>
+      <li><a href="#combien">Une requête, combien ?</a> : pourquoi les chiffres publiés varient-ils de 1 à plus de 100 ?</li>
+      <li><a href="#apres">Et après ?</a> : que deviennent nos appareils, et que peut-on y faire ?</li>
+    </ol>
+  </EnBref>
+
   <div class="reglages" data-pagefind-ignore>
     <SelecteurNiveau />
     <ModeLecture />
@@ -49,6 +68,14 @@ const etapes = [
 
   <!-- Étape 0 -->
   <Etape numero={0} titre="Où passe ton message ?" ancre="cables">
+    <div slot="observer">
+      <p>
+        Clique sur « Suivant » pour suivre ton message, étape par étape, de Paris à Lagos. À chaque lieu,
+        lis ce qui se passe. Remarque que le message ne passe pas par l'espace : il voyage dans des fibres
+        optiques, sous les routes puis au fond de la mer, et qu'un câble coupé peut mettre des semaines à
+        être réparé.
+      </p>
+    </div>
     <Trajet slot="animation" />
     <p slot="decouverte">
       Tu envoies un message de Paris à Lagos. Il ne passe pas par l'espace : il file dans des fibres optiques,
@@ -86,10 +113,23 @@ const etapes = [
       <strong>« les requins mangent les câbles »</strong> : aucune panne due à des morsures entre 2007 et 2014,
       selon l'association internationale des câbles sous-marins.
     </p>
+    <p slot="retenir">
+      Internet passe surtout par des câbles de fibre optique, sous les routes et au fond des océans, pas
+      par les satellites. Ces câbles se cassent souvent, surtout à cause de la pêche et des ancres, et les
+      réparer prend du temps.
+    </p>
   </Etape>
 
   <!-- Étape 1 -->
   <Etape numero={1} titre="L'usine à calcul" ancre="centres">
+    <div slot="observer">
+      <p>
+        Choisis l'échelle : « le monde » ou « la France ». Compare la longueur des barres d'une année à
+        l'autre et lis la note à côté de chaque valeur : estimation pour une année passée,
+        ou scénario pour l'avenir. Remarque que la consommation des centres de données grimpe vite, et que les projections
+        dépendent beaucoup des hypothèses.
+      </p>
+    </div>
     <Electricite slot="animation" />
     <p slot="decouverte">
       Le « cloud », ce sont des <Terme id="datacenter">centres de données</Terme> : des bâtiments remplis
@@ -119,10 +159,22 @@ const etapes = [
       des Français sont hébergés dans des centres de données à l'étranger. Voir aussi la fiche <a
       href="/vrai-ou-faux/cloud-dematerialise/">« Le cloud, c'est dématérialisé »</a>.
     </p>
+    <p slot="retenir">
+      Le « cloud », ce sont des bâtiments pleins d'ordinateurs allumés jour et nuit, qui consomment de
+      l'électricité et de l'eau pour se refroidir. Leur consommation augmente vite, poussée par l'IA, et
+      pèse surtout là où ces centres sont concentrés.
+    </p>
   </Etape>
 
   <!-- Étape 2 -->
   <Etape numero={2} titre="Ce que pèse un téléphone avant d'être allumé" ancre="telephone">
+    <div slot="observer">
+      <p>
+        Clique sur les pièces du téléphone, une par une. À droite, lis la matière dont elles sont faites
+        et d'où elle vient. Remarque qu'avant même d'être allumé, ton téléphone a déjà demandé des
+        mines, des usines et des transports un peu partout dans le monde.
+      </p>
+    </div>
     <Telephone slot="animation" />
     <p slot="decouverte">
       Ton téléphone a déjà fait l'essentiel de son empreinte avant que tu l'allumes : extraire les métaux,
@@ -145,10 +197,23 @@ const etapes = [
       plus à celles des voitures électriques. Et <strong>les terres rares ne sont pas rares</strong> : ce sont
       les gisements exploitables qui le sont.
     </p>
+    <p slot="retenir">
+      L'essentiel de l'empreinte d'un téléphone vient de sa fabrication : extraire les métaux, graver les
+      puces, assembler, transporter. Un chiffre peut aussi changer parce qu'on a changé la façon de le
+      compter.
+    </p>
   </Etape>
 
   <!-- Étape 3 -->
   <Etape numero={3} titre="Une requête, combien ?" ancre="combien">
+    <div slot="observer">
+      <p>
+        Choisis une action dans la liste « Action » (une recherche, une question à un assistant, une
+        vidéo…). Compare les estimations : la barre donne l'énergie par action, sur une échelle où chaque
+        tiers de la largeur vaut dix fois plus. Lis sous chaque chiffre l'année, qui publie et le
+        périmètre. C'est là que se cache l'explication des écarts.
+      </p>
+    </div>
     <Estimations slot="animation" />
     <p slot="decouverte">
       Combien coûte une recherche, une question à un agent conversationnel, une heure de vidéo ? Les chiffres
@@ -176,10 +241,23 @@ const etapes = [
       faux</a>. Et <a href="/vrai-ou-faux/supprimer-mails/">supprimer ses vieux mails</a> change très peu de
       chose.
     </p>
+    <p slot="retenir">
+      Les chiffres sur l'empreinte d'une recherche ou d'une question à une IA varient énormément parce
+      qu'ils ne comptent pas la même chose. Avant de croire un chiffre, demande-toi : qui le publie, en
+      quelle année, et qu'est-ce qui est compté ?
+    </p>
   </Etape>
 
   <!-- Étape 4 -->
   <Etape numero={4} titre="Et après ?" ancre="apres">
+    <div slot="observer">
+      <p>
+        Regarde d'abord la bande des déchets électroniques du monde : une petite partie seulement est
+        recyclée de façon documentée. Bouge ensuite le curseur « Je garde mon téléphone » et lis la ligne en
+        dessous : plus tu gardes ton téléphone longtemps, plus l'empreinte de sa fabrication par année
+        d'usage baisse.
+      </p>
+    </div>
     <Dechets slot="animation" />
     <p slot="decouverte">
       Tout appareil finit en déchet. En 2022, le monde a produit 62 millions de tonnes de déchets électroniques :
@@ -211,6 +289,11 @@ const etapes = [
       <strong>« Ce qui n'est pas recyclé est jeté. »</strong> Les 22,3 % recyclés sont ceux qui sont
       <em>documentés</em> : une partie du reste est réparée, revendue ou recyclée hors des circuits officiels.
       Voir la fiche <a href="/vrai-ou-faux/agbogbloshie/">Agbogbloshie</a>.
+    </p>
+    <p slot="retenir">
+      Le monde produit énormément de déchets électroniques, et une petite partie seulement est recyclée de
+      façon documentée. Une part est démontée à la main, dans des conditions dangereuses, mais aussi
+      réparée. Le geste qui compte le plus est de garder ses appareils longtemps.
     </p>
   </Etape>
 

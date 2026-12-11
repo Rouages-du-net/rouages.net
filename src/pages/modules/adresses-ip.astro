@@ -13,6 +13,7 @@ import Ipv4 from '../../components/animations/ip/Ipv4.astro';
 import Ipv6 from '../../components/animations/ip/Ipv6.astro';
 import Carte1982 from '../../components/animations/ip/Carte1982.astro';
 import Masque from '../../components/animations/ip/Masque.astro';
+import EnBref from '../../components/EnBref.astro';
 
 // Faits sourcés : voir docs/sources/bases-ip.md.
 const etapes = [
@@ -36,6 +37,21 @@ const etapes = [
     binaire et l'hexadécimal : voir <a href="/modules/bases/">Compter en binaire, octal et hexadécimal</a>.
   </p>
 
+  <EnBref>
+    <p>
+      Une adresse IP, c'est un nombre que les machines lisent en binaire : 32 bits en IPv4, 128 bits en
+      IPv6. Pour que des humains puissent la lire, on l'écrit autrement : en quatre nombres de 0 à 255
+      pour IPv4, en huit groupes hexadécimaux pour IPv6. Le module suit ce fil : d'abord lire chaque
+      écriture, puis comprendre le masque, qui coupe l'adresse en deux morceaux, le réseau et la machine
+      dans ce réseau. C'est ce découpage qui permet de savoir si deux machines sont sur le même réseau.
+    </p>
+    <ol start="0">
+      <li><a href="#ipv4">Une adresse IPv4, quatre octets</a> : pourquoi quatre nombres de 0 à 255, et que cachent-ils en binaire ?</li>
+      <li><a href="#ipv6">IPv6 : huit groupes en hexadécimal</a> : comment écrire, et raccourcir, une adresse de 128 bits ?</li>
+      <li><a href="#masque">Le masque : où s'arrête le réseau</a> : comment sait-on quelle partie de l'adresse désigne le réseau, et combien de machines il peut contenir ?</li>
+    </ol>
+  </EnBref>
+
   <div class="reglages" data-pagefind-ignore>
     <SelecteurNiveau />
     <ModeLecture />
@@ -46,6 +62,14 @@ const etapes = [
 
   <!-- Étape 0 -->
   <Etape numero={0} titre="Une adresse IPv4, quatre octets" ancre="ipv4">
+    <div slot="observer">
+      <p>
+        Change un des quatre nombres, ou clique sur une adresse d'exemple. Sous chaque octet, tu vois ses
+        8 bits ; clique sur un bit pour le basculer et regarde le nombre changer. Lis les trois lignes du
+        dessous : la même adresse sur 32 bits, en hexadécimal, puis comme un seul grand nombre. La phrase
+        qui suit dit si l'adresse est privée (comme 192.168.1.10, celle d'une box) ou réservée aux exemples.
+      </p>
+    </div>
     <Ipv4 slot="animation" />
     <p slot="decouverte">
       Regarde 192.0.2.17 : quatre nombres, chacun entre 0 et 255. Pourquoi 255 ? Parce que chacun tient dans un
@@ -93,10 +117,23 @@ const etapes = [
       quand une organisation ferme, elles se revendent (ARIN parle d'un « marché des transferts »), et elles se
       partagent : une box partage une adresse publique entre tous les appareils de la maison.
     </p>
+    <p slot="retenir">
+      Une adresse IPv4, c'est un seul nombre de 32 bits, coupé en quatre octets pour être lisible :
+      voilà pourquoi chaque morceau va de 0 à 255. Cela fait environ 4,3 milliards d'adresses, trop peu
+      pour tout le monde : on les partage, et certaines plages sont réservées (réseaux privés, exemples).
+    </p>
   </Etape>
 
   <!-- Étape 1 -->
   <Etape numero={1} titre="IPv6 : huit groupes en hexadécimal" ancre="ipv6">
+    <div slot="observer">
+      <p>
+        Choisis une adresse d'exemple (ou tape la tienne), puis avance avec « Suivant ». À chaque étape,
+        lis la légende : d'abord la forme complète en 8 groupes, puis les zéros en tête effacés, puis la
+        plus longue suite de groupes nuls repérée, enfin remplacée par « :: ». Essaie « égalité » et
+        « un seul groupe nul » pour voir les cas où la règle hésite ou ne s'applique pas.
+      </p>
+    </div>
     <Ipv6 slot="animation" />
     <p slot="decouverte">
       Une adresse <Terme id="ipv6">IPv6</Terme> fait 128 bits : quatre fois plus longue qu'en IPv4. Écrite en
@@ -132,10 +169,24 @@ const etapes = [
       <strong>« On peut mettre plusieurs :: pour aller plus vite. »</strong> Non : avec deux « :: », on ne
       saurait pas combien de groupes nuls chacun remplace. Un seul par adresse.
     </p>
+    <p slot="retenir">
+      Une adresse IPv6 fait 128 bits, écrits en 8 groupes hexadécimaux. On l'abrège en effaçant les zéros
+      en tête de chaque groupe et en remplaçant une seule suite de groupes nuls par « :: ». Avec 2<sup>128</sup>
+      adresses, on n'est plus près d'en manquer.
+    </p>
   </Etape>
 
   <!-- Étape 2 -->
   <Etape numero={2} titre="Le masque : où s'arrête le réseau" ancre="masque">
+    <div slot="observer">
+      <p>
+        Bouge le curseur « Préfixe » ou clique sur /8, /16, /24… et regarde la frontière entre le vert
+        (la partie réseau) et le jaune (la partie machine) se déplacer dans les bits. La troisième ligne,
+        « ET = réseau », montre l'adresse du réseau obtenue bit à bit. Dans la liste en dessous, compare
+        le nombre d'adresses et le nombre de machines : il en manque toujours deux, sauf pour /31 et /32.
+        Tape aussi un masque faux, comme 255.0.255.0, dans le champ « Masque » pour voir pourquoi il est refusé.
+      </p>
+    </div>
     <Masque slot="animation" />
     <p slot="decouverte">
       Une adresse IP se lit comme une adresse postale : un morceau dit dans quelle rue (le réseau), l'autre à quel
@@ -177,6 +228,11 @@ const etapes = [
       gauche. Tape-le dans le champ « Masque » de l'animation, puis valide avec Entrée. Et une adresse en
       192.168 n'est pas forcément un /24 : c'est la configuration du réseau qui fixe le masque (à la maison,
       celle de ta box, qu'on peut changer).
+    </p>
+    <p slot="retenir">
+      Le masque dit où s'arrête le réseau et où commence la machine. Il s'écrit de trois façons
+      (/24, 255.255.255.0, ou des 1 puis des 0). L'adresse du réseau s'obtient par un ET logique
+      entre l'adresse et le masque, et la première et la dernière adresse du bloc ne vont pas à des machines.
     </p>
   </Etape>
 

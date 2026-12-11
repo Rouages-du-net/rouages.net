@@ -13,6 +13,7 @@ import Descente from '../../components/animations/apprendre/Descente.astro';
 import Couches from '../../components/animations/apprendre/Couches.astro';
 import SurApprentissage from '../../components/animations/apprendre/SurApprentissage.astro';
 import Biais from '../../components/animations/apprendre/Biais.astro';
+import EnBref from '../../components/EnBref.astro';
 
 // Faits sourcés : voir docs/sources/apprendre.md, ia-mecanismes.md et ia.md.
 const etapes = [
@@ -39,6 +40,24 @@ const etapes = [
     recommandent.
   </p>
 
+  <EnBref>
+    <p>
+      Pour une machine, « apprendre » veut dire ajuster des nombres, ses poids, jusqu'à se tromper le
+      moins possible sur des exemples dont on connaît la réponse. Le module part de la plus petite
+      pièce, un neurone, puis montre comment on corrige ses erreurs pas à pas, pourquoi on empile des
+      neurones en couches, et comment on vérifie qu'il a compris plutôt que récité. Il finit par ce
+      qui décide de tout : les exemples eux-mêmes. Ce que tu verras vaut pour toutes les IA qui
+      apprennent.
+    </p>
+    <ol start="0">
+      <li><a href="#neurone">Un neurone artificiel</a> : qu'est-ce que c'est, concrètement, et que veut dire « régler ses poids » ?</li>
+      <li><a href="#erreur">Apprendre en se trompant</a> : comment la machine sait-elle dans quel sens corriger ses poids ?</li>
+      <li><a href="#couches">Plusieurs couches</a> : que faire quand une ligne droite ne suffit pas à séparer les exemples ?</li>
+      <li><a href="#examen">Par cœur ou compris ?</a> : comment savoir si un modèle marchera sur des cas qu'il n'a jamais vus ?</li>
+      <li><a href="#donnees">Les données font le modèle</a> : pourquoi un même algorithme peut-il bien marcher pour un groupe et mal pour un autre ?</li>
+    </ol>
+  </EnBref>
+
   <div class="reglages" data-pagefind-ignore>
     <SelecteurNiveau />
     <ModeLecture />
@@ -49,6 +68,15 @@ const etapes = [
 
   <!-- Étape 0 -->
   <Etape numero={0} titre="Un neurone artificiel" ancre="neurone">
+    <div slot="observer">
+      <p>
+        Chaque fruit est placé selon sa couleur et sa fermeté : rond pour mûr, carré pour pas mûr. Bouge
+        les trois curseurs (les deux poids et le biais) et regarde la ligne frontière tourner et glisser ;
+        la formule se met à jour. Puis clique sur « Apprendre (une passe) » plusieurs fois : lis la
+        légende, qui compte les fruits encore mal classés, jusqu'à zéro erreur. C'est tout ce
+        qu'« apprendre » veut dire ici : changer trois nombres.
+      </p>
+    </div>
     <Neurone slot="animation" />
     <p slot="decouverte">
       La pièce de base de beaucoup d'IA s'appelle le <Terme id="neurone-artificiel">neurone
@@ -81,10 +109,23 @@ const etapes = [
       <strong>« Un réseau de neurones fonctionne comme un cerveau. »</strong> Le neurone
       artificiel est une formule très simplifiée, à peine inspirée des neurones biologiques.
     </p>
+    <p slot="retenir">
+      Un neurone artificiel est une petite formule : il multiplie chaque entrée par un poids,
+      additionne et tranche. Apprendre, c'est trouver de bons poids à partir d'exemples. Seul, il ne
+      sait séparer deux catégories que par une ligne droite.
+    </p>
   </Etape>
 
   <!-- Étape 1 -->
   <Etape numero={1} titre="Apprendre en se trompant" ancre="erreur">
+    <div slot="observer">
+      <p>
+        La courbe montre l'erreur selon la valeur d'un paramètre ; la bille part de 0. Clique sur « Un pas »
+        et lis la légende : la valeur, l'erreur et la pente. Recommence avec chaque « Taille du pas » :
+        0,1 avance lentement, 0,3 arrive au fond en une dizaine de pas, 2,1 saute par-dessus le fond et
+        sort du dessin. Le bon réglage du pas compte autant que la direction.
+      </p>
+    </div>
     <Descente slot="animation" />
     <p slot="decouverte">
       Au début, les poids sont tirés au hasard : le modèle répond n'importe quoi. On mesure
@@ -125,10 +166,23 @@ const etapes = [
       trouve le fond le plus proche, qui n'est pas forcément le plus bas : sur une erreur en
       forme de paysage vallonné, elle peut s'arrêter dans un creux. L'étape suivante le montre.
     </p>
+    <p slot="retenir">
+      La machine mesure son erreur, puis corrige un peu ses poids dans le sens qui la fait baisser, et
+      recommence : c'est la descente de gradient. La taille du pas compte : trop petit, c'est lent ;
+      trop grand, tout s'emballe.
+    </p>
   </Etape>
 
   <!-- Étape 2 -->
   <Etape numero={2} titre="Plusieurs couches" ancre="couches">
+    <div slot="observer">
+      <p>
+        Choisis les données (« ou exclusif » ou cercle) et le nombre de neurones cachés, puis clique sur
+        « Entraîner ». La couleur du fond montre la réponse du réseau en chaque endroit ; la ligne d'état
+        compte les points bien classés. Avec 1 neurone caché, la frontière reste droite et ça échoue ; avec
+        plus, elle se courbe. Si ça bloque, « Autres poids de départ » relance d'ailleurs.
+      </p>
+    </div>
     <Couches slot="animation" />
     <p slot="decouverte">
       Un neurone seul ne trace qu'une droite. Et si les points sont disposés en damier, ou en
@@ -175,10 +229,23 @@ const etapes = [
       l'ont popularisée pour les réseaux de neurones ; la méthode mathématique existait avant
       eux, découverte indépendamment par plusieurs chercheurs.
     </p>
+    <p slot="retenir">
+      Quand une droite ne suffit pas, on range plusieurs neurones en couches : chacun trace sa droite,
+      la sortie les combine en une frontière courbe. Tous les poids s'ajustent ensemble, et le réseau
+      peut rester coincé : on relance alors avec d'autres poids de départ.
+    </p>
   </Etape>
 
   <!-- Étape 3 -->
   <Etape numero={3} titre="Par cœur ou compris ?" ancre="examen">
+    <div slot="observer">
+      <p>
+        Bouge le curseur « Complexité du modèle » de 0 à 7 et compare les deux erreurs : sur les points
+        d'entraînement et sur les points d'examen, que le modèle n'a pas vus. Trop bas, les deux restent
+        élevées ; au milieu, les deux sont faibles ; tout en haut, la courbe passe par les 8 points mais
+        ondule entre eux. Clique sur « Autres mesures » pour voir si ce que tu observes tient sur un autre tirage.
+      </p>
+    </div>
     <SurApprentissage slot="animation" />
     <p slot="decouverte">
       Tu connais l'élève qui récite sa leçon sans l'avoir comprise ? Une machine peut faire
@@ -229,10 +296,23 @@ const etapes = [
       Mets le degré au maximum, puis clique plusieurs fois sur « Autres mesures » : la courbe
       change complètement d'un tirage à l'autre. Un modèle qui sur-apprend est instable.
     </p>
+    <p slot="retenir">
+      Un modèle trop simple rate la forme ; un modèle trop complexe apprend le bruit par cœur et se
+      trompe sur les nouveaux cas. Pour le savoir, on garde des exemples de côté et on lui fait passer
+      un examen dessus.
+    </p>
   </Etape>
 
   <!-- Étape 4 -->
   <Etape numero={4} titre="Les données font le modèle" ancre="donnees">
+    <div slot="observer">
+      <p>
+        Choisis les photos d'entraînement : « 60 au soleil, 4 à l'ombre », puis « 32 au soleil, 32 à
+        l'ombre ». Regarde le tableau d'examen : les fruits au soleil sont bien classés dans les deux cas,
+        mais ceux à l'ombre beaucoup moins avec le premier choix. Les croix marquent les erreurs.
+        L'algorithme ne change jamais : seules les données changent.
+      </p>
+    </div>
     <Biais slot="animation" />
     <p slot="decouverte">
       Une machine n'apprend que ce que lui montrent ses exemples. Un cas rare dans ses données ?
@@ -286,6 +366,11 @@ const etapes = [
       <strong>« Une machine est neutre : elle ne fait que calculer. »</strong> Le calcul est
       neutre, pas les exemples. Une IA reproduit les déséquilibres de ses données, y compris
       ceux que personne n'a remarqués.
+    </p>
+    <p slot="retenir">
+      Une machine n'apprend que ce que montrent ses exemples. Si un groupe est rare dans les données,
+      c'est sur lui qu'elle se trompe le plus, sans que personne l'ait voulu. Il faut donc mesurer ses
+      résultats groupe par groupe.
     </p>
   </Etape>
 

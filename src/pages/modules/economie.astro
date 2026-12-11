@@ -8,6 +8,7 @@ import SelecteurNiveau from '../../components/SelecteurNiveau.astro';
 import Sources from '../../components/Sources.astro';
 import MiseAJour from '../../components/MiseAJour.astro';
 import Frise from '../../components/Frise.astro';
+import EnBref from '../../components/EnBref.astro';
 import ModeLecture from '../../components/ModeLecture.astro';
 import Tuyaux from '../../components/animations/economie/Tuyaux.astro';
 import Enchere from '../../components/animations/economie/Enchere.astro';
@@ -38,6 +39,26 @@ const etapes = [
     l'argent : dans les câbles, dans les centres de données, dans chaque publicité affichée.
   </p>
 
+  <EnBref>
+    <p>
+      Internet n'est pas gratuit : des câbles, des réseaux et des centres de données coûtent cher,
+      et quelqu'un paie toujours, souvent un annonceur. Le module suit l'argent dans l'ordre : les
+      tuyaux, les ordinateurs loués, la publicité vendue aux enchères, puis les comptes des grandes
+      entreprises. Il montre ensuite pourquoi la gratuité et les effets de réseau avantagent les plus
+      gros, et comment des autorités, des tribunaux ou des infrastructures publiques tentent de
+      limiter ce pouvoir.
+    </p>
+    <ol start="0">
+      <li><a href="#tuyaux">Qui paie les tuyaux ?</a> : par quels chemins une vidéo arrive-t-elle chez toi, et qui paie chaque chemin ?</li>
+      <li><a href="#cloud">Le cloud, des ordinateurs à louer</a> : qu'est-ce que le cloud, et qui le contrôle ?</li>
+      <li><a href="#enchere">Une publicité vendue aux enchères en 120 millisecondes</a> : que se passe-t-il entre l'ouverture d'une page et l'affichage d'une publicité ?</li>
+      <li><a href="#argent">D'où vient l'argent ?</a> : comment Google, Meta et Amazon gagnent-ils vraiment leur argent ?</li>
+      <li><a href="#gratuit">Gratuit, vraiment ?</a> : si tu ne paies pas, qui paie, et pourquoi la formule « c'est toi le produit » est-elle trop simple ?</li>
+      <li><a href="#monopoles">Monopoles et règles</a> : que peuvent faire les autorités face à une entreprise devenue incontournable ?</li>
+      <li><a href="#normes">Quand une entreprise écrit la règle</a> : comment une entreprise dominante peut-elle imposer les règles techniques de tout internet ?</li>
+    </ol>
+  </EnBref>
+
   <div class="reglages" data-pagefind-ignore>
     <SelecteurNiveau />
     <ModeLecture />
@@ -48,6 +69,14 @@ const etapes = [
 
   <!-- Étape 0 -->
   <Etape numero={0} titre="Qui paie les tuyaux ?" ancre="tuyaux">
+    <div slot="observer">
+      <p>
+        Le schéma relie une plateforme vidéo à ton fournisseur d'accès. Clique tour à tour sur
+        « Transit », « Peering privé » et « Peering public ». Lis la ligne « Qui paie ? » : elle
+        change à chaque chemin. Regarde aussi la barre des parts : deux chemins transportent
+        presque tout le trafic, le peering public très peu.
+      </p>
+    </div>
     <Tuyaux slot="animation" />
     <p slot="decouverte">
       Une vidéo ne saute pas directement du serveur à ton écran : elle traverse plusieurs réseaux. Chacun a été
@@ -70,6 +99,11 @@ const etapes = [
     </p>
     <p slot="verifie">
       Le baromètre de l'interconnexion de l'Arcep, publié chaque été, donne ces chiffres pour la France.
+    </p>
+    <p slot="retenir">
+      Entre la plateforme et toi, plusieurs réseaux se passent le trafic. Avec le transit, le client
+      paie ; avec le peering, l'échange est souvent gratuit, sauf quand il est très déséquilibré. Qui
+      doit payer pour les réseaux est un débat ouvert.
     </p>
   </Etape>
 
@@ -97,10 +131,23 @@ const etapes = [
       <strong>« Le cloud, c'est immatériel. »</strong> Ce sont des bâtiments, des machines, de l'électricité et de
       l'eau : voir <a href="/modules/materialite/">La matérialité du numérique</a>.
     </p>
+    <p slot="retenir">
+      Le cloud, ce sont des ordinateurs loués dans les centres de données de quelques entreprises.
+      Trois entreprises américaines en détiennent plus de la moitié, et des frais de sortie ou des
+      crédits gratuits rendent difficile d'en changer.
+    </p>
   </Etape>
 
   <!-- Étape 2 -->
   <Etape numero={2} titre="Une publicité vendue aux enchères en 120 millisecondes" ancre="enchere">
+    <div slot="observer">
+      <p>
+        Avance avec « Suivant → » et suis le chronomètre en millisecondes, jusqu'à la limite de
+        120 ms. Lis à chaque étape qui parle à qui : le site, la bourse, puis trois acheteurs
+        automatiques. Remarque l'acheteur C, arrivé trop tard, et surtout la dernière étape : même
+        les perdants ont reçu la description de la page et de ton appareil.
+      </p>
+    </div>
     <Enchere slot="animation" />
     <p slot="decouverte">
       Quand une page s'ouvre, l'emplacement publicitaire est souvent encore vide. Le temps d'un clignement d'œil, des
@@ -124,10 +171,23 @@ const etapes = [
       Avec les outils de développement de ton navigateur (F12, onglet Réseau), ouvre un site d'information : tu verras
       passer des dizaines de requêtes vers des domaines publicitaires pendant le chargement.
     </p>
+    <p slot="retenir">
+      À chaque page, ton attention est mise aux enchères en une fraction de seconde. Pour cela, des
+      données sur la page et sur ton appareil sont envoyées à plusieurs acheteurs, gagnants ou non :
+      c'est pourquoi le consentement à ces échanges fait débat en Europe.
+    </p>
   </Etape>
 
   <!-- Étape 3 -->
   <Etape numero={3} titre="D'où vient l'argent ?" ancre="argent">
+    <div slot="observer">
+      <p>
+        Clique sur chaque entreprise et compare la barre colorée. Chez Alphabet et Meta, la
+        publicité occupe presque toute la place. Pour Amazon, compare les deux boutons « ventes » et
+        « résultat d'exploitation » : le cloud pèse peu dans ce qu'Amazon vend, mais beaucoup dans ce
+        qu'il gagne.
+      </p>
+    </div>
     <Argent slot="animation" />
     <p slot="decouverte">
       Google et Meta gagnent l'essentiel de leur argent avec la publicité : environ 73 % pour Google, presque tout
@@ -143,6 +203,11 @@ const etapes = [
       pour Meta, et pour Amazon 128,7 milliards de ventes d'AWS (18 % du total) pour 45,6 milliards de résultat
       d'exploitation (57 % du total). Un « résultat d'exploitation » n'est pas un bénéfice net : il ne compte ni les
       impôts ni les placements.
+    </p>
+    <p slot="retenir">
+      Google et Meta vivent surtout de la publicité, qui finance leurs services gratuits. Amazon
+      vend surtout des objets, mais gagne l'essentiel de son résultat en louant des ordinateurs.
+      Ces chiffres viennent des rapports annuels publics des entreprises.
     </p>
   </Etape>
 
@@ -178,6 +243,11 @@ const etapes = [
     <p slot="mythes">
       <strong>« Si je paie, je ne suis pas pisté·e. »</strong> Pas forcément : on peut payer un service et être suivi
       quand même. Et l'inverse existe : des services gratuits sans publicité, financés par des dons ou des impôts.
+    </p>
+    <p slot="retenir">
+      « Gratuit » veut dire « payé par quelqu'un d'autre » : un annonceur, des donateur·rices ou
+      l'argent public. Une plateforme attire deux publics à la fois, et plus un service a
+      d'utilisateur·rices, plus il vaut : cela avantage ceux qui sont déjà gros.
     </p>
   </Etape>
 
@@ -217,6 +287,11 @@ const etapes = [
       </p>
       <div class="planche"><Illustration id="lina-khan" place="planche" /><Illustration id="margrethe-vestager" place="planche" /></div>
     </div>
+    <p slot="retenir">
+      Une entreprise incontournable peut imposer ses conditions. Des autorités de la concurrence
+      peuvent la sanctionner ou lui imposer des règles, mais les entreprises contestent, et l'issue
+      se joue souvent devant les tribunaux, sur des années.
+    </p>
   </Etape>
 
   <!-- Étape 6 -->
@@ -246,6 +321,11 @@ const etapes = [
         WeChat Pay, dominent les paiements.
       </p>
     </div>
+    <p slot="retenir">
+      Une entreprise qui contrôle le navigateur le plus utilisé peut tester ses idées en grandeur
+      nature, puis les faire devenir des normes. Le résultat peut être utile à tous, mais c'est aussi
+      du pouvoir. Des infrastructures publiques montrent qu'une autre voie existe.
+    </p>
   </Etape>
 
   <section class="final" id="bilan" data-ecran aria-labelledby="titre-final">

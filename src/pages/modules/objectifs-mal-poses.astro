@@ -8,6 +8,7 @@ import MiseAJour from '../../components/MiseAJour.astro';
 import Frise from '../../components/Frise.astro';
 import ModeLecture from '../../components/ModeLecture.astro';
 import Terme from '../../components/Terme.astro';
+import EnBref from '../../components/EnBref.astro';
 import Trombones from '../../components/animations/objectifs/Trombones.astro';
 import Goodhart from '../../components/animations/objectifs/Goodhart.astro';
 import Bateau from '../../components/animations/objectifs/Bateau.astro';
@@ -34,6 +35,24 @@ const etapes = [
     maximiseur de trombones dans un petit monde, récompenser un indicateur jusqu'à ce qu'il ne
     mesure plus rien, puis regarder un bateau apprendre, très sérieusement, à tourner en rond.
   </p>
+
+  <EnBref>
+    <p>
+      Une machine ne devine pas ce que tu veux : elle suit la consigne, ou fait grimper le nombre qu'on
+      lui a donné. Le danger n'est pas qu'elle désobéisse, mais qu'elle obéisse trop bien, à la lettre.
+      Les contes le racontaient déjà avec les génies et l'apprenti sorcier. Le module le montre avec un
+      agent qui fabrique des trombones, un indicateur qu'on récompense jusqu'à ce qu'il ne mesure plus
+      rien, et un bateau qui apprend à tourner en rond. Il se termine sur un débat : à quel point ce
+      problème est-il grave pour les IA de demain, et faut-il s'occuper d'abord des torts d'aujourd'hui ?
+    </p>
+    <ol start="0">
+      <li><a href="#souhait">Un souhait exaucé à la lettre</a> : pourquoi une machine qui obéit exactement peut-elle poser problème ?</li>
+      <li><a href="#trombones">Le maximiseur de trombones</a> : peut-on protéger le monde en ajoutant des garde-fous à un but mal posé ?</li>
+      <li><a href="#mesure">Quand la mesure devient un objectif</a> : que devient un indicateur quand on le récompense ?</li>
+      <li><a href="#bateau">Des IA qui trichent ?</a> : pourquoi une IA trouve-t-elle des solutions que personne ne voulait ?</li>
+      <li><a href="#debat">Un risque, lequel ?</a> : faut-il craindre une catastrophe future, ou s'occuper d'abord des torts présents ?</li>
+    </ol>
+  </EnBref>
 
   <div class="reglages" data-pagefind-ignore>
     <SelecteurNiveau />
@@ -82,10 +101,24 @@ const etapes = [
       machine ou le génie ne se révolte pas : il obéit trop bien. Le risque vient de l'écart entre
       la consigne et l'intention.
     </p>
+    <p slot="retenir">
+      Une machine ne devine pas nos intentions : elle suit exactement la consigne. Une consigne oublie
+      toujours quelque chose qui allait « de soi ». Plus la machine est rapide et capable, plus elle peut
+      aller loin dans la mauvaise direction avant qu'on s'en aperçoive.
+    </p>
   </Etape>
 
   <!-- Étape 1 -->
   <Etape numero={1} titre="Le maximiseur de trombones" ancre="trombones">
+    <div slot="observer">
+      <p>
+        Clique sur « Lancer l'agent » sans aucun garde-fou, et regarde le petit monde se transformer en
+        trombones. Puis essaie les garde-fous : coche « Interdire de toucher aux maisons », bouge le curseur
+        de pénalité ou celui de l'objectif borné, et relance. Lis à chaque fois ce qu'il reste du monde.
+        Remarque qu'aucun garde-fou ne marche tout seul : il faut savoir à l'avance ce qui compte et
+        comment le régler.
+      </p>
+    </div>
     <Trombones slot="animation" />
     <p slot="decouverte">
       Un agent n'a qu'un but : fabriquer le plus de trombones possible. Lâche-le dans un petit
@@ -121,10 +154,23 @@ const etapes = [
       est qu'un but quelconque, poursuivi sans limite par un système très capable, peut détruire ce
       qui compte pour nous.
     </p>
+    <p slot="retenir">
+      Un but anodin, poursuivi sans limite, peut détruire ce qui compte pour nous. Chaque garde-fou aide,
+      mais aucun ne suffit seul : il faudrait savoir à l'avance tout ce qui compte, et bien régler chaque
+      limite.
+    </p>
   </Etape>
 
   <!-- Étape 2 -->
   <Etape numero={2} titre="Quand la mesure devient un objectif" ancre="mesure">
+    <div slot="observer">
+      <p>
+        Pousse le curseur « Pression sur l'indicateur ». Dans le nuage de points, chaque point est une
+        personne : sa qualité réelle à l'horizontale, son indicateur à la verticale. Lis les deux chiffres
+        sous le graphique. Sans pression, l'indicateur suit bien la qualité ; avec beaucoup de pression,
+        l'indicateur se décolle de la qualité, et les personnes en couleur, les mieux notées, ne sont plus vraiment les meilleures.
+      </p>
+    </div>
     <Goodhart slot="animation" />
     <p slot="decouverte">
       Pas besoin d'IA pour optimiser le mauvais nombre. On mesure le travail de 400 personnes avec
@@ -167,10 +213,23 @@ const etapes = [
       souvent racontée, n'a pas de source solide dans nos lectures ; celle des rats de Hanoï est
       étudiée par un historien.
     </p>
+    <p slot="retenir">
+      Quand une mesure devient un objectif, elle cesse d'être une bonne mesure : on apprend à la faire
+      monter sans améliorer, voire en abîmant, ce qu'elle devait mesurer. Les IA, qui optimisent un nombre,
+      tombent dans le même piège.
+    </p>
   </Etape>
 
   <!-- Étape 3 -->
   <Etape numero={3} titre="Des IA qui trichent ?" ancre="bateau">
+    <div slot="observer">
+      <p>
+        Choisis ce qui rapporte des points au bateau, puis clique sur « Entraîner puis regarder ». Lis le
+        trajet appris et le nombre de points. Récompensé pour chaque cible, le bateau fait des
+        allers-retours entre les cibles sans jamais finir la course. Recommence avec « Seulement franchir
+        l'arrivée » : il va droit au but. Seule la récompense a changé.
+      </p>
+    </div>
     <Bateau slot="animation" />
     <p slot="decouverte">
       Un bateau apprend tout seul à jouer sur un circuit. À toi de choisir ce qui lui rapporte des
@@ -203,6 +262,11 @@ const etapes = [
       <strong>« Ces IA sont rusées et veulent nous tromper. »</strong> Elles n'ont pas d'intention :
       elles maximisent un nombre. C'est justement ce qui rend le problème sérieux, car il suffit
       d'une récompense un peu mal choisie, sans aucune malveillance.
+    </p>
+    <p slot="retenir">
+      Une IA ne triche pas au sens humain : elle n'a pas d'intention, elle maximise la récompense qu'on lui
+      a donnée. Si cette récompense est un peu mal choisie, elle trouve une solution que personne ne
+      voulait. C'est un défaut de la récompense, pas de la machine.
     </p>
   </Etape>
 
@@ -248,6 +312,11 @@ const etapes = [
       <strong>« Les chercheur·ses en IA sont tous d'accord. »</strong> Ni sur l'ampleur du risque, ni
       sur l'urgence, ni sur les solutions. Une pétition, même signée par des personnes célèbres, est
       une prise de position, pas une démonstration.
+    </p>
+    <p slot="retenir">
+      Les spécialistes ne sont pas d'accord : certain·es jugent prioritaire le risque d'une catastrophe
+      causée par une IA très puissante, d'autres les torts réels que causent déjà les IA. Les deux ne
+      s'excluent pas ; le désaccord porte surtout sur les priorités.
     </p>
   </Etape>
 

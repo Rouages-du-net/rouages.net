@@ -8,6 +8,7 @@ import SelecteurNiveau from '../../components/SelecteurNiveau.astro';
 import Sources from '../../components/Sources.astro';
 import MiseAJour from '../../components/MiseAJour.astro';
 import Frise from '../../components/Frise.astro';
+import EnBref from '../../components/EnBref.astro';
 import ModeLecture from '../../components/ModeLecture.astro';
 import Circuit from '../../components/animations/savoirs/Circuit.astro';
 import Couleurs from '../../components/animations/savoirs/Couleurs.astro';
@@ -51,6 +52,26 @@ const PROCES = [
     qui contournent les règles ? Ce module suit un article, de l'idée à la lecture, et présente toutes les parties.
   </p>
 
+  <EnBref>
+    <p>
+      La recherche est en grande partie payée par l'argent public, mais ses résultats sont souvent
+      vendus par des éditeurs privés. L'accès ouvert cherche à rendre les articles gratuits à lire,
+      de plusieurs façons, mais quelqu'un paie toujours quelque chose. Le module suit d'abord le
+      circuit de l'argent, puis les réponses légales (déposer ses articles, les modèles du Sud),
+      les contournements illégaux (Sci-Hub, bibliothèques de l'ombre, désormais utilisées pour
+      entraîner des IA) et enfin les savoirs partagés par tout le monde, avec leurs angles morts.
+    </p>
+    <ol start="0">
+      <li><a href="#voyage">Le voyage d'un article</a> : qui travaille et qui paie, de la recherche à la lecture ?</li>
+      <li><a href="#qui-paie">Payer pour lire, payer pour publier</a> : quelles sont les façons de rendre un article gratuit à lire, et qui paie alors ?</li>
+      <li><a href="#deposer">Le droit de déposer ses articles</a> : que permet la loi française aux chercheur·ses financé·es par l'argent public ?</li>
+      <li><a href="#sud">Le savoir vu du Sud</a> : quels modèles l'Amérique latine, l'Afrique et l'Inde ont-elles construits ?</li>
+      <li><a href="#sci-hub">Sci-Hub et Alexandra Elbakyan</a> : pourquoi ce site illégal est-il si utilisé, et que décident les tribunaux ?</li>
+      <li><a href="#ombre">Bibliothèques de l'ombre et IA</a> : pourquoi des collections piratées se retrouvent-elles au cœur de procès sur l'IA ?</li>
+      <li><a href="#communs">Les communs de la connaissance</a> : qu'est-ce qu'un savoir partagé par tout le monde, et qu'est-ce qui lui manque ?</li>
+    </ol>
+  </EnBref>
+
   <div class="reglages" data-pagefind-ignore>
     <SelecteurNiveau />
     <ModeLecture />
@@ -61,6 +82,15 @@ const PROCES = [
 
   <!-- Étape 0 -->
   <Etape numero={0} titre="Le voyage d'un article" ancre="voyage">
+    <div slot="observer">
+      <p>
+        Avance avec « Suivant → » : l'article passe de main en main, de la chercheuse jusqu'à la
+        personne qui veut le lire. Lis pour chaque étape qui travaille et qui paie. Surveille le
+        compteur « Étapes payées avec de l'argent public » : il monte plusieurs fois au cours du
+        voyage. À la dernière étape, regarde ce qui reste à quelqu'un qui n'est pas à
+        l'université.
+      </p>
+    </div>
     <Circuit slot="animation" />
     <p slot="decouverte">
       Un article scientifique passe par beaucoup de mains : la chercheuse qui l'écrit, les collègues qui le relisent,
@@ -90,10 +120,23 @@ const PROCES = [
       paie ni les auteur·es ni les relecteur·rices. Elles et ils publient pour faire connaître leurs travaux et pour
       leur carrière, qui dépend beaucoup de leurs publications.
     </p>
+    <p slot="retenir">
+      L'argent public paie souvent la recherche, la relecture faite par des chercheur·ses, puis
+      l'abonnement pour lire l'article : les critiques parlent de « triple paiement ». Les
+      éditeurs, très rentables, répondent que leur travail a un coût.
+    </p>
   </Etape>
 
   <!-- Étape 1 -->
   <Etape numero={1} titre="Payer pour lire, payer pour publier" ancre="qui-paie">
+    <div slot="observer">
+      <p>
+        Clique sur chaque modèle : « Abonnement », « Voie verte », « Voie dorée », « Diamant ».
+        Regarde sur le schéma qui est marqué « payant » : l'autrice, le lecteur ou la lectrice.
+        Compare surtout la voie dorée et le diamant : les deux sont gratuits à lire, mais pas
+        forcément à publier.
+      </p>
+    </div>
     <Couleurs slot="animation" />
     <p slot="decouverte">
       L'<Terme id="acces-ouvert">accès ouvert</Terme>, c'est mettre les articles en ligne gratuitement, pour tout le
@@ -128,10 +171,24 @@ const PROCES = [
       <strong>« Accès ouvert, ça veut dire gratuit pour tout le monde. »</strong> Gratuit à lire, oui ; pas forcément à
       publier. Seul le modèle « diamant » ne fait payer ni l'un ni l'autre.
     </p>
+    <p slot="retenir">
+      L'accès ouvert rend les articles gratuits à lire, mais pas forcément gratuits à publier.
+      Dans la voie dorée, le mur de l'argent passe souvent du lecteur à l'autrice ; seul le
+      modèle diamant ne fait payer personne.
+    </p>
   </Etape>
 
   <!-- Étape 2 -->
   <Etape numero={2} titre="Le droit de déposer ses articles" ancre="deposer">
+    <div slot="observer">
+      <p>
+        Change la date de publication, le domaine et les deux cases (publié dans une revue,
+        financé au moins pour moitié par des fonds publics). Lis la réponse : la date limite à
+        partir de laquelle tu peux déposer, 6 mois après la publication en sciences, techniques et
+        médecine, 12 mois en sciences humaines et sociales. Décoche une case : le droit ne
+        s'applique plus.
+      </p>
+    </div>
     <Article30 slot="animation" />
     <p slot="decouverte">
       En France, une chercheuse financée par l'argent public a le droit de mettre en libre accès la version acceptée
@@ -155,6 +212,12 @@ const PROCES = [
       Cherche le nom d'une chercheuse ou d'un laboratoire sur hal.science : beaucoup d'articles y sont en accès libre,
       légalement.
     </p>
+    <p slot="retenir">
+      En France, depuis 2016, une chercheuse financée au moins pour moitié par l'argent public a le
+      droit de mettre en libre accès la version acceptée de son article, au plus tard 6 ou 12 mois
+      après sa publication, même si elle a signé avec un éditeur. C'est un droit, pas une
+      obligation.
+    </p>
   </Etape>
 
   <!-- Étape 3 -->
@@ -173,6 +236,11 @@ const PROCES = [
       mais publier coûte, en Europe, environ 2 400 € en moyenne par article (2024). Le modèle diamant, très présent
       en Amérique latine, évite ce nouveau mur. Les grands utilisateurs de Sci-Hub, en 2016, étaient d'ailleurs l'Iran, la Chine, l'Inde, la Russie…
       et les États-Unis : le besoin d'accès n'est pas que celui des pays pauvres.
+    </p>
+    <p slot="retenir">
+      L'accès ouvert n'est pas qu'une affaire européenne : l'Amérique latine fait vivre depuis la
+      fin des années 1990 des milliers de revues gratuites à lire et à publier. Pour les pays du
+      Sud, les frais de publication risquent de créer un nouveau mur.
     </p>
   </Etape>
 
@@ -216,6 +284,11 @@ const PROCES = [
       les cinq pays qui l'utilisaient le plus. Et <strong>« le site est gelé depuis 2020 »</strong> : c'est ce
       qu'Elbakyan s'était engagée à faire en Inde ; la Haute Cour de Delhi a constaté des ajouts postérieurs.
     </p>
+    <p slot="retenir">
+      Sci-Hub met en ligne des articles payants sans l'accord des éditeurs : c'est de la
+      contrefaçon, et des tribunaux le font bloquer pays par pays. Il est pourtant très utilisé,
+      ce qui montre un besoin réel. Pour lire un article payant, il existe des voies légales.
+    </p>
   </Etape>
 
   <!-- Étape 5 -->
@@ -243,10 +316,22 @@ const PROCES = [
       <strong>« Si une IA l'a lu, c'est que c'était légal. »</strong> Non : la légalité de l'entraînement se juge
       au cas par cas, et la façon dont les textes ont été obtenus compte, comme l'a montré l'affaire Anthropic.
     </p>
+    <p slot="retenir">
+      Les bibliothèques de l'ombre, copiées sans autorisation, servent aussi à entraîner des IA.
+      La façon dont les textes ont été obtenus compte devant la justice, et plusieurs procès sont
+      en cours.
+    </p>
   </Etape>
 
   <!-- Étape 6 -->
   <Etape numero={6} titre="Les communs de la connaissance" ancre="communs">
+    <div slot="observer">
+      <p>
+        Clique sur « Avant (2015-2016) », puis sur « Aujourd'hui (2024-2026) ». Compare la longueur
+        des barres à la marque « parité », pour Wikipédia en anglais et en français. La part des
+        biographies de femmes progresse, mais reste loin de la moitié.
+      </p>
+    </div>
     <Biographies slot="animation" />
     <p slot="decouverte">
       Certains savoirs sont construits et partagés par tout le monde, librement : Wikipédia, le Projet Gutenberg et
@@ -281,6 +366,12 @@ const PROCES = [
     <p slot="verifie">
       Sur Wikipédia, une page « liste rouge » de Women in Red recense des femmes sans article : choisis-en une et
       regarde ce qu'il faudrait de sources pour l'écrire.
+    </p>
+    <p slot="retenir">
+      Wikipédia, le Projet Gutenberg ou l'Internet Archive sont des communs : des savoirs
+      construits et partagés librement. Mais un commun reflète celles et ceux qui le font : sur
+      Wikipédia en anglais, à peine plus d'une biographie sur cinq parle d'une femme. Des
+      bénévoles s'efforcent de combler ce manque.
     </p>
   </Etape>
 

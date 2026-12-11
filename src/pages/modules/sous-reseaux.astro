@@ -7,6 +7,7 @@ import SelecteurNiveau from '../../components/SelecteurNiveau.astro';
 import Sources from '../../components/Sources.astro';
 import MiseAJour from '../../components/MiseAJour.astro';
 import Frise from '../../components/Frise.astro';
+import EnBref from '../../components/EnBref.astro';
 import ModeLecture from '../../components/ModeLecture.astro';
 import Decoupe from '../../components/animations/ip/Decoupe.astro';
 import PlanVLSM from '../../components/animations/ip/PlanVLSM.astro';
@@ -36,6 +37,23 @@ const etapes = [
     <a href="/modules/adresses-ip/">Adresses IP et masques</a>.
   </p>
 
+  <EnBref>
+    <p>
+      Un réseau reçoit un bloc d'adresses, et on le découpe en plusieurs réseaux plus petits.
+      Pour cela, on prend des bits à la partie « machine » de l'adresse et on les donne à la partie
+      « réseau » : le préfixe s'allonge et chaque part a moins d'adresses. On commence par des parts
+      égales, puis on taille chaque part à la bonne taille (le VLSM), on s'entraîne sur des
+      exercices corrigés, et on voit qu'en IPv6, découper revient simplement à numéroter ses
+      réseaux.
+    </p>
+    <ol start="0">
+      <li><a href="#parts-egales">Couper en parts égales</a> : combien de sous-réseaux obtient-on en empruntant des bits, et où commence chacun ?</li>
+      <li><a href="#vlsm">Des parts à la bonne taille</a> : comment donner à chaque réseau un bloc à sa mesure sans gaspiller d'adresses ?</li>
+      <li><a href="#exercices">Exercices corrigés</a> : sais-tu calculer une adresse de réseau, de diffusion, un masque ou un préfixe ?</li>
+      <li><a href="#ipv6">Et en IPv6 ?</a> : pourquoi n'a-t-on plus besoin de compter les machines ?</li>
+    </ol>
+  </EnBref>
+
   <div class="reglages" data-pagefind-ignore>
     <SelecteurNiveau />
     <ModeLecture />
@@ -46,6 +64,15 @@ const etapes = [
 
   <!-- Étape 0 -->
   <Etape numero={0} titre="Couper en parts égales" ancre="parts-egales">
+    <div slot="observer">
+      <p>
+        Pousse le curseur « Nouveau préfixe » de /24 vers /30. Regarde les bits : les bits violets
+        (lettre n), empruntés à la partie machine, numérotent les sous-réseaux ; les jaunes (lettre m)
+        restent aux machines. Chaque bit de plus double le nombre de sous-réseaux et divise par
+        deux leur taille. Dans la liste, vérifie que chaque sous-réseau commence à un multiple de
+        sa taille.
+      </p>
+    </div>
     <Decoupe slot="animation" />
     <p slot="decouverte">
       Tu veux couper un réseau en 2, en 4 ou en 8 parts égales ? On emprunte 1, 2 ou 3 bits à la partie « machine »
@@ -81,10 +108,23 @@ const etapes = [
       recommandation de 1985, que l'on trouve encore dans de vieux cours. Depuis 1995, on les utilise tous :
       4 sous-réseaux /26, pas 2.
     </p>
+    <p slot="retenir">
+      Découper un réseau, c'est emprunter des bits à la partie machine : avec k bits, on obtient
+      2<sup>k</sup> sous-réseaux, chacun plus petit. Chaque sous-réseau commence à un multiple de
+      sa taille, et depuis 1995 on les utilise tous.
+    </p>
   </Etape>
 
   <!-- Étape 1 -->
   <Etape numero={1} titre="Des parts à la bonne taille" ancre="vlsm">
+    <div slot="observer">
+      <p>
+        Le tableau liste les besoins : nombre de machines, et une case « Liaison » pour relier deux
+        routeurs. Avance avec « Suivant ▶ » : les besoins sont triés du plus grand au plus petit,
+        puis chacun reçoit le plus petit bloc qui lui suffit. Regarde sur la barre ce qui reste
+        libre à la fin. Change un nombre de machines, ou décoche « Liaison », et compare.
+      </p>
+    </div>
     <PlanVLSM slot="animation" />
     <p slot="decouverte">
       Dans la vraie vie, les besoins sont rarement égaux : 100 appareils sur le Wi-Fi, 50 dans une salle, 20 à
@@ -112,10 +152,22 @@ const etapes = [
       sous-réseau trop juste oblige à tout renuméroter quand on ajoute des appareils. Dans l'animation, regarde
       les adresses inutilisées et le reste du bloc.
     </p>
+    <p slot="retenir">
+      Quand les besoins ne sont pas égaux, on donne à chaque réseau un bloc à sa mesure : c'est le
+      VLSM. On range du plus grand au plus petit, comme une valise, et on prévoit de la marge pour
+      les appareils à venir.
+    </p>
   </Etape>
 
   <!-- Étape 2 -->
   <Etape numero={2} titre="Exercices corrigés" ancre="exercices">
+    <div slot="observer">
+      <p>
+        Choisis un type d'exercice ou laisse « tous les types », lis l'énoncé, écris ta réponse et
+        clique sur « Vérifier ». Ouvre « Voir la correction » pour suivre le calcul pas à pas. Le
+        numéro d'exercice permet de retrouver exactement le même énoncé, par exemple en classe.
+      </p>
+    </div>
     <Exercices slot="animation" />
     <p slot="decouverte">
       À toi de jouer ! Six types d'exercices, tirés au hasard : adresse du réseau, adresse de diffusion, nombre de
@@ -136,10 +188,22 @@ const etapes = [
       le 3ᵉ octet : 16 × 256 = 4 096 adresses. Pour /8, /16 ou /24, aucun octet n'est ni 255 ni 0 : la
       frontière tombe pile entre deux octets.
     </p>
+    <p slot="retenir">
+      Ces calculs reviennent toujours à repérer où passe la frontière du masque. L'astuce de la
+      « taille de bloc » (256 moins l'octet du masque) permet de les faire de tête.
+    </p>
   </Etape>
 
   <!-- Étape 3 -->
   <Etape numero={3} titre="Et en IPv6 ?" ancre="ipv6">
+    <div slot="observer">
+      <p>
+        Choisis ce que le fournisseur d'accès attribue : un /48, un /56 ou un /60. Pousse le curseur
+        « Numéro du réseau local » et regarde l'adresse : seule la partie violette, dans le 4ᵉ
+        groupe, change. Le préfixe du site (vert) et l'identifiant d'interface (jaune) ne bougent
+        pas. Plus le préfixe du site est court, plus il y a de réseaux locaux possibles.
+      </p>
+    </div>
     <Ipv6Sites slot="animation" />
     <p slot="decouverte">
       En IPv6, fini de compter les machines : chaque réseau local reçoit un /64, qui contient bien plus d'adresses
@@ -166,6 +230,11 @@ const etapes = [
       <strong>« En IPv6, on fait du VLSM comme en IPv4. »</strong> On peut découper finement, mais la pratique
       est un /64 par réseau local, quelle que soit sa taille (les liaisons entre routeurs mises à part) : on
       économise la réflexion, pas les adresses.
+    </p>
+    <p slot="retenir">
+      En IPv6, chaque réseau local reçoit un /64, bien plus grand qu'il n'en faut : on ne compte
+      plus les machines. Découper, c'est juste numéroter ses réseaux locaux, dans le 4ᵉ groupe
+      de l'adresse.
     </p>
   </Etape>
 

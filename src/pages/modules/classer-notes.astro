@@ -12,6 +12,7 @@ import Palmares from '../../components/animations/notes/Palmares.astro';
 import Intervalle from '../../components/animations/notes/Intervalle.astro';
 import Tendance from '../../components/animations/notes/Tendance.astro';
 import AvisJ from '../../components/animations/notes/AvisJ.astro';
+import EnBref from '../../components/EnBref.astro';
 
 // Faits sourcés : voir docs/sources/recommander-sans-ia.md (thème 2).
 const etapes = [
@@ -37,6 +38,23 @@ const etapes = [
     d'actualité… et comprendre pourquoi les avis en ligne sont si souvent excellents.
   </p>
 
+  <EnBref>
+    <p>
+      Une note affichée n'est pas une mesure de qualité : c'est le résultat d'un calcul, appliqué à
+      des avis écrits par certaines personnes. Le module démonte ce calcul. Il montre d'abord qu'une
+      moyenne sur peu d'avis ne veut presque rien dire, et comment des méthodes « prudentes » en
+      tiennent compte. Puis il ajoute le temps, qui compte sur un fil d'actualité. Il finit par les
+      avis eux-mêmes : qui les écrit, et qui les fabrique. De quoi lire une note sans se faire avoir.
+    </p>
+    <ol start="0">
+      <li><a href="#moyenne">La moyenne trompe</a> : pourquoi un produit noté 5/5 par deux personnes passe-t-il devant tout le monde ?</li>
+      <li><a href="#prudence">Combien d'avis pour être sûr ?</a> : à partir de combien d'avis une part de satisfaits devient-elle fiable ?</li>
+      <li><a href="#tendance">Ce qui est frais</a> : comment un fil d'actualité fait-il de la place aux nouvelles publications ?</li>
+      <li><a href="#j">Les avis en J</a> : pourquoi presque tout semble-t-il noté 4,5 étoiles ?</li>
+      <li><a href="#faux">Les faux avis</a> : comment triche-t-on avec les avis, et qu'est-ce qui l'interdit ?</li>
+    </ol>
+  </EnBref>
+
   <div class="reglages" data-pagefind-ignore>
     <SelecteurNiveau />
     <ModeLecture />
@@ -47,6 +65,14 @@ const etapes = [
 
   <!-- Étape 0 -->
   <Etape numero={0} titre="La moyenne trompe" ancre="moyenne">
+    <div slot="observer">
+      <p>
+        Change la façon de classer et regarde la lampe, notée par deux personnes seulement : en tête par
+        moyenne, elle recule avec les deux méthodes prudentes. Avec la moyenne bayésienne, bouge le curseur
+        des avis imaginaires. Puis clique sur « Acheter 30 faux avis ★★★★★ pour la montre » : quelle que
+        soit la méthode, la montre grimpe. Aucun calcul ne repère un faux avis.
+      </p>
+    </div>
     <Palmares slot="animation" />
     <p slot="decouverte">
       Classe ces produits par moyenne. Surprise : la lampe, notée par deux personnes
@@ -86,10 +112,23 @@ const etapes = [
       combien de personnes ont donné leur avis, et lesquelles. 4,6 sur 1 000 avis en dit plus
       que 5,0 sur 2.
     </p>
+    <p slot="retenir">
+      La moyenne ne dit pas combien de personnes ont noté : avec deux avis, un coup de chance suffit pour
+      un 5/5. Les méthodes prudentes croient davantage une note quand il y a beaucoup d'avis. Mais aucune
+      ne sait reconnaître un faux avis.
+    </p>
   </Etape>
 
   <!-- Étape 1 -->
   <Etape numero={1} titre="Combien d'avis pour être sûr ?" ancre="prudence">
+    <div slot="observer">
+      <p>
+        Règle les avis positifs et négatifs avec les deux curseurs, ou clique sur un exemple. Le repère
+        montre la part de satisfaits observée, la zone colorée tout ce qui reste plausible. Compare « 2 sur 2 »
+        et « 100 sur 101 » : avec peu d'avis, la zone s'étale ; avec beaucoup, elle se resserre. Le bord
+        gauche de cette zone est ce qui sert à classer prudemment.
+      </p>
+    </div>
     <Intervalle slot="animation" />
     <p slot="decouverte">
       Règle le nombre d'avis positifs et négatifs. Le repère montre la part de satisfaits
@@ -122,10 +161,23 @@ const etapes = [
       compatible avec un vrai taux de satisfaction d'environ 34 % seulement. Regarde toujours
       le nombre d'avis.
     </p>
+    <p slot="retenir">
+      Comme pour un sondage, peu d'avis laissent une grande incertitude : c'est l'intervalle de confiance.
+      Classer par son bord gauche, c'est se demander quelle part de gens est satisfaite « au pire,
+      raisonnablement ». 100 % sur deux avis ne prouve presque rien.
+    </p>
   </Etape>
 
   <!-- Étape 2 -->
   <Etape numero={2} titre="Ce qui est frais" ancre="tendance">
+    <div slot="observer">
+      <p>
+        Bouge le curseur « Heure » pour faire avancer le temps, et change la façon de classer. Par total
+        des votes, la publication d'hier reste en tête. Avec les deux tris « tendance », les publications
+        vieillissent : une nouvelle avec peu de votes peut passer devant une ancienne qui en a beaucoup.
+        Publications et votes sont inventés.
+      </p>
+    </div>
     <Tendance slot="animation" />
     <p slot="decouverte">
       Sur un fil d'actualité, le temps compte aussi. Une photo postée hier doit-elle écraser
@@ -157,10 +209,23 @@ const etapes = [
       les fils mélangent votes, âge, et souvent bien d'autres critères que le site ne publie
       pas.
     </p>
+    <p slot="retenir">
+      Classer par total de votes avantage ce qui est ancien. Les tris « tendance » font vieillir les
+      publications pour laisser de la place aux nouvelles, et la vitesse de ce vieillissement change
+      toute la page. En tête, c'est rarement juste ce qui a eu le plus de votes.
+    </p>
   </Etape>
 
   <!-- Étape 3 -->
   <Etape numero={3} titre="Les avis en J" ancre="j">
+    <div slot="observer">
+      <p>
+        Coche les deux biais, un par un, et compare les deux graphiques : à gauche, les notes si tout le
+        monde notait ; à droite, les avis publiés. Avec les deux biais, les avis publiés prennent la forme
+        d'un « J » : beaucoup de 5 étoiles, quelques 1 étoile, peu de notes moyennes. Lis aussi les deux
+        moyennes : celle des avis publiés est plus haute.
+      </p>
+    </div>
     <AvisJ slot="animation" />
     <p slot="decouverte">
       Tu as remarqué ? Presque tout semble noté 4,5 étoiles. Pourquoi ? Coche les deux biais,
@@ -191,6 +256,11 @@ const etapes = [
     <p slot="mythes">
       <strong>« Les avis reflètent l'opinion des client·es. »</strong> Ils reflètent l'opinion
       des client·es qui écrivent, souvent les plus enthousiastes ou les plus déçu·es.
+    </p>
+    <p slot="retenir">
+      Les avis ne sont pas un sondage : n'écrivent que des gens qui ont acheté, souvent pour dire qu'ils
+      adorent ou détestent. Les avis publiés penchent donc vers les extrêmes, et leur moyenne est plus
+      haute que l'opinion de tout le monde.
     </p>
   </Etape>
 
@@ -256,6 +326,11 @@ const etapes = [
       <strong>« Un avis “vérifié” est forcément sincère. »</strong> « Vérifié » veut souvent
       dire seulement que la personne a acheté le produit. Des vendeurs remboursent ou paient
       des acheteur·ses en échange d'un avis positif : l'achat est réel, l'avis ne l'est pas.
+    </p>
+    <p slot="retenir">
+      Quelques dizaines de faux avis suffisent à faire grimper un produit, quelle que soit la formule.
+      La parade n'est pas mathématique : les plateformes cherchent des signaux suspects, et la loi
+      interdit d'acheter ou de fabriquer de faux avis. Un avis « vérifié » n'est pas forcément sincère.
     </p>
   </Etape>
 

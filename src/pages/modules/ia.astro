@@ -8,6 +8,7 @@ import Sources from '../../components/Sources.astro';
 import MiseAJour from '../../components/MiseAJour.astro';
 import Frise from '../../components/Frise.astro';
 import ModeLecture from '../../components/ModeLecture.astro';
+import EnBref from '../../components/EnBref.astro';
 import IaOuPas from '../../components/animations/ia-intro/IaOuPas.astro';
 import ReglesOuExemples from '../../components/animations/ia-intro/ReglesOuExemples.astro';
 import KMoyennes from '../../components/animations/ia-intro/KMoyennes.astro';
@@ -71,6 +72,26 @@ const etapes = [
     chaque jour.
   </p>
 
+  <EnBref>
+    <p>
+      « IA » n'a pas de définition unique : on appelle ainsi une machine qui fait ce qu'on croyait
+      réservé à l'intelligence humaine, et la frontière bouge sans cesse. Il y a deux grandes façons
+      de faire : écrire des règles à la main, ou laisser la machine apprendre à partir d'exemples.
+      Une machine peut apprendre de trois façons : avec les bonnes réponses, sans aucune étiquette, ou
+      par essais et erreurs. Ces morceaux se rangent ensuite sur une carte des IA que tu croises chaque
+      jour, et dans une histoire faite d'emballements et de déceptions. De quoi lire les promesses sur
+      l'IA avec plus de recul.
+    </p>
+    <ol start="0">
+      <li><a href="#definir">IA ou pas ?</a> : qu'est-ce qu'on appelle « intelligence artificielle », et pourquoi la frontière est-elle floue ?</li>
+      <li><a href="#regles">Deux façons de faire : des règles ou des exemples</a> : vaut-il mieux écrire les règles à la main ou les faire apprendre ?</li>
+      <li><a href="#groupes">Apprendre sans professeur</a> : comment une machine trouve-t-elle des groupes sans qu'on lui dise lesquels ?</li>
+      <li><a href="#recompenses">Apprendre par essais et erreurs</a> : comment apprendre quand on ne reçoit que des récompenses et des punitions ?</li>
+      <li><a href="#carte">La carte des IA</a> : comment ranger toutes ces IA, selon ce qu'elles font et leur façon de faire ?</li>
+      <li><a href="#saisons">Des printemps et des hivers</a> : pourquoi l'histoire de l'IA n'est-elle pas une ligne droite ?</li>
+    </ol>
+  </EnBref>
+
   <div class="reglages" data-pagefind-ignore>
     <SelecteurNiveau />
     <ModeLecture />
@@ -81,6 +102,14 @@ const etapes = [
 
   <!-- Étape 0 -->
   <Etape numero={0} titre="IA ou pas ?" ancre="definir">
+    <div slot="observer">
+      <p>
+        Pour chaque objet, clique sur « IA » ou « Pas IA », puis lis l'explication qui s'affiche. À la
+        fin, la phrase sous les cartes compte les objets où tu es d'accord avec nous, et ceux qui se
+        discutent vraiment. Remarque qu'il n'y a pas de frontière nette : tout dépend de la définition
+        qu'on choisit.
+      </p>
+    </div>
     <IaOuPas slot="animation" objets={objets} />
     <p slot="decouverte">
       Personne n'a une définition unique de l'intelligence artificielle. En gros, on parle d'IA
@@ -131,10 +160,23 @@ const etapes = [
       cette même autorité a annulé l'une des cinq décisions (contre Rytr, un outil d'écriture
       accusé de produire de faux avis), en jugeant qu'elle freinait l'innovation.
     </p>
+    <p slot="retenir">
+      Il n'existe pas de définition unique de l'IA, et la frontière bouge : quand une machine réussit
+      une tâche, on arrête souvent de parler d'IA. Le mot fait aussi vendre, et certaines entreprises
+      le collent sur des produits qui n'en contiennent presque pas.
+    </p>
   </Etape>
 
   <!-- Étape 1 -->
   <Etape numero={1} titre="Deux façons de faire : des règles ou des exemples" ancre="regles">
+    <div slot="observer">
+      <p>
+        Coche des cases dans « Décris un animal ». À gauche, le système expert applique ses règles écrites
+        à la main et explique sa conclusion. À droite, l'arbre appris sur ses exemples répond lui aussi et
+        montre le chemin qu'il a suivi. Essaie avec peu de cases cochées : le système expert peut avouer
+        qu'il ne sait pas, alors que l'arbre tranche toujours, même à tort.
+      </p>
+    </div>
     <ReglesOuExemples slot="animation" />
     <p slot="decouverte">
       Tu veux qu'une machine reconnaisse un animal ? Tu peux lui écrire des règles : « s'il a
@@ -173,10 +215,23 @@ const etapes = [
       </p>
     </div>
     <p slot="verifie">Coche « nage » seul : le système expert avoue qu'il ne sait pas, l'arbre tranche « poisson ». Coche ensuite « a des poils » seul : l'arbre répond encore « poisson ». Il ne sait que ce que disent ses 8 exemples.</p>
+    <p slot="retenir">
+      Une IA à règles suit ce que des humains lui ont écrit : elle sait expliquer, mais se trompe dès
+      qu'on sort de ses règles. Une IA qui apprend trouve ses règles dans des exemples : elle s'adapte,
+      mais ne sait que ce que disent ses exemples.
+    </p>
   </Etape>
 
   <!-- Étape 2 -->
   <Etape numero={2} titre="Apprendre sans professeur" ancre="groupes">
+    <div slot="observer">
+      <p>
+        Clique sur « Étape suivante » plusieurs fois. À chaque étape, chaque point prend la couleur du
+        centre le plus proche, puis chaque centre (une croix) se place au milieu de ses points. Quand plus
+        rien ne bouge, trois groupes sont apparus sans que personne ne les définisse. Clique sur « Nouveaux
+        points » pour recommencer avec d'autres données.
+      </p>
+    </div>
     <KMoyennes slot="animation" />
     <p slot="decouverte">
       Et si on donnait à la machine des données sans la moindre étiquette ? On lui demande d'y
@@ -199,10 +254,23 @@ const etapes = [
       une méthode équivalente en 1957 (publiée seulement en 1982) ; Edward Forgy en présente
       une semblable en 1965. Le nom <em>k-means</em> vient de James MacQueen, en 1967.
     </p>
+    <p slot="retenir">
+      Sans aucune étiquette, une machine peut regrouper des données qui se ressemblent : c'est
+      l'apprentissage non supervisé. Mais c'est à nous de dire ce que signifient les groupes, et de
+      choisir combien en chercher.
+    </p>
   </Etape>
 
   <!-- Étape 3 -->
   <Etape numero={3} titre="Apprendre par essais et erreurs" ancre="recompenses">
+    <div slot="observer">
+      <p>
+        Clique sur « 1 partie » quelques fois, puis sur « 20 parties ». Lis la ligne de score : au début,
+        la souris erre, se perd ou tombe dans le piège. Regarde les flèches dans les cases : elles montrent
+        ce que la souris ferait à chaque endroit. Au fil des parties, elles finissent par dessiner un chemin
+        vers le fromage, que personne ne lui a montré.
+      </p>
+    </div>
     <Renforcement slot="animation" />
     <p slot="decouverte">
       Troisième façon d'apprendre : essayer, et retenir ce qui rapporte. Personne ne montre le
@@ -236,10 +304,22 @@ const etapes = [
       partout, ne figure pas telle quelle dans son article de 1959 : c'est une paraphrase
       tardive qu'on lui attribue.
     </p>
+    <p slot="retenir">
+      Dans l'apprentissage par renforcement, personne ne montre la bonne réponse : la machine essaie, reçoit
+      des récompenses ou des punitions, et retient ce qui rapporte. On s'en sert pour les jeux, les robots
+      et même pour ajuster les assistants conversationnels.
+    </p>
   </Etape>
 
   <!-- Étape 4 -->
   <Etape numero={4} titre="La carte des IA" ancre="carte">
+    <div slot="observer">
+      <p>
+        Clique sur un but (une ligne) pour voir les mécanismes qu'il utilise, ou sur un mécanisme (une
+        colonne) pour voir à quels buts il sert. Lis la phrase sous le tableau. Remarque qu'un même but
+        s'atteint de plusieurs façons, et qu'un même mécanisme sert à des buts très différents.
+      </p>
+    </div>
     <CarteIA slot="animation" />
     <p slot="decouverte">
       Comment ranger toutes ces IA ? Selon ce qu'elles font pour toi (écrire, voir, classer,
@@ -263,10 +343,22 @@ const etapes = [
       l'université de Pennsylvanie le laboratoire GRASP, consacré à la robotique et à la
       perception : des machines qui voient, touchent et agissent.
     </p>
+    <p slot="retenir">
+      On peut ranger les IA selon ce qu'elles font pour toi (écrire, voir, classer, jouer…) et selon leur
+      façon de faire (règles, probabilités, réseaux de neurones…). Les réseaux de neurones dominent
+      aujourd'hui, mais les méthodes plus anciennes restent partout.
+    </p>
   </Etape>
 
   <!-- Étape 5 -->
   <Etape numero={5} titre="Des printemps et des hivers" ancre="saisons">
+    <div slot="observer">
+      <p>
+        Utilise les boutons « Printemps » et « Hivers » pour filtrer la frise, puis « Tout » pour tout
+        revoir. Remarque que les hivers arrivent après des périodes de grandes promesses, et que les
+        progrès reprennent ensuite.
+      </p>
+    </div>
     <Saisons slot="animation" jalons={jalons} />
     <p slot="decouverte">
       L'histoire de l'IA n'a rien d'une ligne droite. Il y a des printemps, où l'on promet tout,
@@ -299,6 +391,11 @@ const etapes = [
     <p slot="mythes">
       <strong>« L'IA progresse en ligne droite. »</strong> Elle a connu des emballements et
       des reflux ; les promesses d'aujourd'hui sont à lire avec la même prudence.
+    </p>
+    <p slot="retenir">
+      L'histoire de l'IA alterne des « printemps », où l'on promet tout, et des « hivers », où les
+      déceptions font fuir l'argent. Les annonces d'aujourd'hui sont à lire avec la même prudence, dans
+      un sens comme dans l'autre.
     </p>
   </Etape>
 

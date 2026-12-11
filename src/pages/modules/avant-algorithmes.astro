@@ -9,6 +9,7 @@ import Frise from '../../components/Frise.astro';
 import ModeLecture from '../../components/ModeLecture.astro';
 import Rayonnage from '../../components/animations/avant/Rayonnage.astro';
 import HitParade from '../../components/animations/avant/HitParade.astro';
+import EnBref from '../../components/EnBref.astro';
 
 // Faits sourcés : voir docs/sources/recommander-sans-ia.md (thème 1).
 const etapes = [
@@ -32,6 +33,21 @@ const etapes = [
     la recette d'un hit-parade. Tu verras : les questions d'aujourd'hui sont déjà là.
   </p>
 
+  <EnBref>
+    <p>
+      Bien avant les plateformes, on recommandait déjà : des bibliothécaires en rangeant les livres,
+      des guides et des jurys en donnant leur avis, des hit-parades en résumant les choix de milliers
+      de gens. Le module parcourt ces trois façons de faire. À chaque fois, il pose les mêmes
+      questions : qui choisit, selon quels critères, dans quel intérêt, et comment on triche. Ce sont
+      exactement les questions qu'on pose aujourd'hui aux algorithmes de recommandation.
+    </p>
+    <ol start="0">
+      <li><a href="#ranger">Ranger, c'est recommander</a> : en quoi la place d'un livre dans une bibliothèque est-elle déjà un choix ?</li>
+      <li><a href="#guides">Guides, critiques et jurys</a> : que valent les avis d'expert·es, et qui a intérêt à les donner ?</li>
+      <li><a href="#palmares">La recette d'un hit-parade</a> : comment fabrique-t-on un classement, et comment le fausse-t-on ?</li>
+    </ol>
+  </EnBref>
+
   <div class="reglages" data-pagefind-ignore>
     <SelecteurNiveau />
     <ModeLecture />
@@ -42,6 +58,15 @@ const etapes = [
 
   <!-- Étape 0 -->
   <Etape numero={0} titre="Ranger, c'est recommander" ancre="ranger">
+    <div slot="observer">
+      <p>
+        Partie 1 : choisis un sujet dans la liste « Où ranger un livre sur… » et regarde quelle division
+        s'allume chez Dewey. La Bible ou les missions ont chacune une division entière ; le bouddhisme,
+        le judaïsme et l'islam partagent la même, la 290. Partie 2 : regroupe les livres par sujet, par
+        lieu, puis par époque, et suis « La médecine d'Ibn Sina » : ses voisins changent à chaque fois.
+        Or les voisins d'un livre, c'est ce qu'on découvre en passant.
+      </p>
+    </div>
     <Rayonnage slot="animation" />
     <p slot="decouverte">
       Dans une bibliothèque, la place d'un livre décide qui le trouvera, et à côté de quoi.
@@ -89,6 +114,11 @@ const etapes = [
       classification fait des choix : ce qui mérite beaucoup de cases, ce qui n'en a qu'une, ce qui
       voisine avec quoi. Ces choix se voient moins quand ils sont anciens.
     </p>
+    <p slot="retenir">
+      Ranger, c'est déjà recommander : la place d'un livre décide qui le trouvera et à côté de quoi.
+      Aucune classification n'est neutre : celle de Dewey donnait huit divisions sur neuf au
+      christianisme. Ranger par facettes permet de trouver un livre par plusieurs chemins.
+    </p>
   </Etape>
 
   <!-- Étape 1 -->
@@ -135,10 +165,23 @@ const etapes = [
       gratuit pour vendre des pneus. Aujourd'hui, les plateformes de recommandation sont gratuites
       pour vendre de la publicité ou garder les abonné·es : il faut toujours se demander qui paie.
     </p>
+    <p slot="retenir">
+      Guides et jurys sont des expert·es qui comparent beaucoup avant de conseiller : c'est leur
+      force. Mais on ne connaît pas toujours leurs critères, ni qui les paie : le Guide Michelin était
+      gratuit pour vendre des pneus. Il faut toujours se demander qui paie.
+    </p>
   </Etape>
 
   <!-- Étape 2 -->
   <Etape numero={2} titre="La recette d'un hit-parade" ancre="palmares">
+    <div slot="observer">
+      <p>
+        Bouge les trois curseurs (ventes, radio, juke-box) et regarde quelle chanson passe en tête : ce
+        n'est pas toujours la même. Puis clique sur « Payer une radio pour « Petite fleur des Andes » » et
+        regarde la chanson grimper, sans que rien, dans la liste, ne montre la triche. « Revenir au
+        départ » remet tout à zéro. Chansons et chiffres sont inventés : c'est le principe qui compte.
+      </p>
+    </div>
     <HitParade slot="animation" />
     <p slot="decouverte">
       Un hit-parade transforme les choix de milliers de personnes en une simple liste. Mais
@@ -182,6 +225,11 @@ const etapes = [
       de ce qu'on appelle classement : <em>Billboard</em> publiait déjà d'autres listes avant
       1940 (partitions, radio, juke-box), et la presse date son premier classement musical de
       1936. Parler de « premier » cache souvent une histoire plus longue.
+    </p>
+    <p slot="retenir">
+      Un hit-parade est une recette : selon le poids donné aux ventes, à la radio ou aux écoutes, la
+      tête change, et ce choix est éditorial. Un classement influence aussi ce qu'il mesure, et partout
+      où il compte, quelqu'un essaie de payer pour le fausser.
     </p>
   </Etape>
 

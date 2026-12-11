@@ -7,6 +7,7 @@ import SelecteurNiveau from '../../components/SelecteurNiveau.astro';
 import Sources from '../../components/Sources.astro';
 import MiseAJour from '../../components/MiseAJour.astro';
 import Frise from '../../components/Frise.astro';
+import EnBref from '../../components/EnBref.astro';
 import ModeLecture from '../../components/ModeLecture.astro';
 import Arbre from '../../components/animations/jeux/Arbre.astro';
 import Menace from '../../components/animations/jeux/Menace.astro';
@@ -36,6 +37,24 @@ const etapes = [
     parties… au hasard.
   </p>
 
+  <EnBref>
+    <p>
+      Les jeux servent de terrain d'essai à l'IA : les règles sont claires, et on sait qui a gagné.
+      Deux grandes idées s'y affrontent, puis s'y combinent. <strong>Chercher</strong> : prévoir
+      les coups et les réponses dans un arbre, ce qui devient impossible quand le jeu est trop
+      grand. <strong>Apprendre</strong> : jouer beaucoup, souvent contre soi-même, et renforcer ce
+      qui fait gagner. Le module va du morpion au go, puis au poker, où l'on ne voit pas tout. Il
+      finit sur une surprise : une IA surhumaine peut quand même se faire piéger.
+    </p>
+    <ol start="0">
+      <li><a href="#arbre">L'arbre des coups</a> : comment une IA peut-elle ne jamais perdre au morpion en prévoyant toute la partie ?</li>
+      <li><a href="#apprendre">Apprendre en jouant</a> : comment des boîtes d'allumettes apprennent-elles le morpion sans qu'on leur explique la stratégie ?</li>
+      <li><a href="#go">Le go et le hasard</a> : comment choisir un bon coup en jouant des parties au hasard, quand l'arbre est trop grand ?</li>
+      <li><a href="#cartes-cachees">Cartes cachées</a> : comment jouer quand on ne voit pas les cartes des autres ?</li>
+      <li><a href="#angles-morts">Pas invincibles</a> : comment une IA qui bat les champions peut-elle être battue par un piège simple ?</li>
+    </ol>
+  </EnBref>
+
   <div class="reglages" data-pagefind-ignore>
     <SelecteurNiveau />
     <ModeLecture />
@@ -46,6 +65,14 @@ const etapes = [
 
   <!-- Étape 0 -->
   <Etape numero={0} titre="L’arbre des coups" ancre="arbre">
+    <div slot="observer">
+      <p>
+        Lance une partie, puis clique sur une case libre : tu joues les ronds. Après chaque coup de
+        l'IA, lis combien de positions elle a examinées et ce qu'elle prévoit. Décoche « Élagage
+        alpha-bêta » et recommence : elle joue les mêmes coups, mais examine bien plus de positions.
+        Essaie de gagner : au mieux, tu feras match nul.
+      </p>
+    </div>
     <Arbre slot="animation" />
     <p slot="decouverte">
       Comment ne jamais perdre au morpion ? Tout prévoir : chaque coup, chaque réponse, jusqu'à la
@@ -88,10 +115,24 @@ const etapes = [
       un joueur caché à l'intérieur. La machine de Torres Quevedo, elle, jouait vraiment seule,
       mais une seule finale d'échecs, avec des règles fixées à l'avance.
     </p>
+    <p slot="retenir">
+      Au morpion, l'IA peut prévoir tous les coups jusqu'à la fin, dans un arbre, en supposant que
+      tu joues au mieux : c'est le minimax. L'élagage lui évite des calculs inutiles. Pour des jeux
+      plus grands, comme les échecs, l'arbre est trop énorme : il faut s'arrêter avant la fin et
+      estimer la position.
+    </p>
   </Etape>
 
   <!-- Étape 1 -->
   <Etape numero={1} titre="Apprendre en jouant" ancre="apprendre">
+    <div slot="observer">
+      <p>
+        Choisis l'adversaire de MENACE, puis clique sur « Jouer 20 parties » ou « Jouer 200
+        parties ». Chaque barre montre une série de 20 parties : victoires, nuls, défaites. Regarde
+        les défaites diminuer au fil des séries, et lis le nombre de perles dans la première boîte.
+        Personne n'a expliqué le morpion à MENACE : seules les perles ont changé.
+      </p>
+    </div>
     <Menace slot="animation" />
     <p slot="decouverte">
       Et si, au lieu de tout calculer, on apprenait en jouant ? MENACE n'est fait que de boîtes
@@ -132,10 +173,24 @@ const etapes = [
       des boîtes, des perles, et une personne pour les déplacer. L'apprentissage par renforcement
       est une idée, pas une machine.
     </p>
+    <p slot="retenir">
+      MENACE apprend en jouant : les coups qui mènent à la victoire reçoivent des perles, ceux qui
+      mènent à la défaite en perdent. Peu à peu, les bons coups deviennent les plus probables.
+      C'est l'apprentissage par renforcement : des essais, des erreurs et une récompense à la fin.
+    </p>
   </Etape>
 
   <!-- Étape 2 -->
   <Etape numero={2} titre="Le go et le hasard" ancre="go">
+    <div slot="observer">
+      <p>
+        On reste au morpion, pour pouvoir vérifier : les croix doivent jouer. Chaque case libre
+        affiche la part des parties gagnées quand on la joue puis qu'on finit au hasard. Avec peu de
+        parties, le meilleur score peut désigner un mauvais coup. Monte le curseur, clique sur
+        « Rejouer au hasard », et compare avec le verdict exact donné dans la liste des coups. Essaie aussi
+        « Autre position ».
+      </p>
+    </div>
     <MonteCarlo slot="animation" />
     <p slot="decouverte">
       Au go, l'arbre est bien trop grand, même pour voir quelques coups à l'avance. Alors voici une
@@ -177,6 +232,12 @@ const etapes = [
       parties de joueur·ses humain·es avant de jouer contre elle-même. C'est AlphaZero, en 2017,
       qui part des seules règles.
     </p>
+    <p slot="retenir">
+      Quand l'arbre est trop grand, on peut finir des centaines de parties au hasard après chaque
+      coup possible et compter les victoires : c'est la méthode de Monte-Carlo. AlphaGo l'a
+      combinée avec des réseaux de neurones qui proposent les coups à explorer et estiment qui va
+      gagner.
+    </p>
   </Etape>
 
   <!-- Étape 3 -->
@@ -214,6 +275,11 @@ const etapes = [
       mixte : miser fort avec une certaine probabilité, parce que c'est ce qui rapporte le plus en
       moyenne. Il n'y a pas d'intention de tromper au sens humain.
     </p>
+    <p slot="retenir">
+      Au poker, on ne voit pas tout, et l'adversaire peut deviner tes habitudes. L'IA cherche donc
+      une stratégie qu'on ne peut pas exploiter : elle bluffe de temps en temps, au hasard, mais
+      dans des proportions calculées.
+    </p>
   </Etape>
 
   <!-- Étape 4 -->
@@ -246,6 +312,11 @@ const etapes = [
       <strong>« Surhumain veut dire sans faille. »</strong> Surhumain veut dire meilleur que les
       meilleur·es humain·es dans les parties ordinaires. Une IA peut être à la fois imbattable par
       un champion et battue par un amateur qui connaît sa faille.
+    </p>
+    <p slot="retenir">
+      Une IA surhumaine peut cacher des angles morts : des positions qu'elle n'a jamais appris à
+      défendre. Une autre IA, entraînée seulement à la battre, peut les trouver, et des humain·es
+      peuvent ensuite reproduire le piège.
     </p>
   </Etape>
 
