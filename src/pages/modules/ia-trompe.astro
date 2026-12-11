@@ -7,6 +7,7 @@ import SelecteurNiveau from '../../components/SelecteurNiveau.astro';
 import Sources from '../../components/Sources.astro';
 import MiseAJour from '../../components/MiseAJour.astro';
 import Frise from '../../components/Frise.astro';
+import EnBref from '../../components/EnBref.astro';
 import ModeLecture from '../../components/ModeLecture.astro';
 import Pixels from '../../components/animations/trompe/Pixels.astro';
 import Injection from '../../components/animations/trompe/Injection.astro';
@@ -35,6 +36,24 @@ const etapes = [
     page web, puis glisser quelques dessins piégés dans son apprentissage.
   </p>
 
+  <EnBref>
+    <p>
+      Une IA ne comprend pas ce qu'elle voit ou lit comme toi : elle applique ce qu'elle a tiré de
+      ses exemples d'apprentissage, et elle suit le texte qu'on lui donne. Quelqu'un qui connaît
+      ces mécanismes peut s'en servir pour la tromper exprès. Il y a trois moments pour le faire :
+      quand l'IA <strong>sert</strong> (on maquille ce qu'on lui montre), quand elle
+      <strong>lit</strong> (on cache un ordre dans un texte) et quand elle <strong>apprend</strong>
+      (on glisse des exemples piégés dans ses données).
+    </p>
+    <ol start="0">
+      <li><a href="#pixels">Quelques pixels</a> : comment un changement invisible pour nous fait-il changer d'avis un modèle ?</li>
+      <li><a href="#monde-reel">Dans le monde réel</a> : est-ce que ça marche avec de vrais objets, devant une vraie caméra ?</li>
+      <li><a href="#injection">Des instructions cachées</a> : pourquoi un assistant qui lit une page web peut-il obéir à cette page plutôt qu'à toi ?</li>
+      <li><a href="#empoisonnement">Empoisonner l'apprentissage</a> : comment quelques exemples piégés installent-ils une « porte dérobée » ?</li>
+      <li><a href="#defenses">Se défendre</a> : que peut-on faire, et pourquoi aucune protection n'est-elle parfaite ?</li>
+    </ol>
+  </EnBref>
+
   <div class="reglages" data-pagefind-ignore>
     <SelecteurNiveau />
     <ModeLecture />
@@ -45,6 +64,15 @@ const etapes = [
 
   <!-- Étape 0 -->
   <Etape numero={0} titre="Quelques pixels" ancre="pixels">
+    <div slot="observer">
+      <p>
+        Trois carrés : le dessin, la perturbation qu'on lui ajoute, et le résultat. Pousse le
+        curseur vers la droite. Pour toi, le dessin de droite reste le même, juste un peu brouillé.
+        Lis la phrase sous le curseur : à partir d'une certaine force, le modèle change d'avis. Le
+        carré du milieu n'est pas un bruit au hasard : il est calculé pour viser le point faible
+        de ce modèle-là.
+      </p>
+    </div>
     <Pixels slot="animation" />
     <p slot="decouverte">
       Un petit modèle reconnaît les ronds et les croix sans jamais se tromper. Vraiment jamais ?
@@ -88,6 +116,11 @@ const etapes = [
       de neurones profonds. Tromper un système qui apprend, c'est le quotidien des spammeurs depuis
       le début des années 2000.
     </p>
+    <p slot="retenir">
+      L'IA ne regarde pas l'image comme nous : elle additionne des milliers de petits indices. En
+      poussant chacun un tout petit peu dans le mauvais sens, on obtient un grand effet, invisible
+      pour un humain. C'est un <em>exemple adverse</em>.
+    </p>
   </Etape>
 
   <!-- Étape 1 -->
@@ -129,10 +162,22 @@ const etapes = [
       Ces expériences visent un modèle précis, connu des chercheur·ses, dans des conditions
       choisies. Elles montrent une fragilité réelle, pas une recette universelle.
     </p>
+    <p slot="retenir">
+      L'attaque marche aussi hors de l'ordinateur, avec des autocollants ou des objets imprimés,
+      à condition de la rendre robuste aux angles et à la lumière. Mais elle vise un modèle précis,
+      dans des conditions choisies : c'est une fragilité réelle, pas une recette universelle.
+    </p>
   </Etape>
 
   <!-- Étape 2 -->
   <Etape numero={2} titre="Des instructions cachées" ancre="injection">
+    <div slot="observer">
+      <p>
+        Clique sur « Résume-moi cette page » et lis ce que fait l'assistant, ligne par ligne.
+        Coche « Montrer le texte caché » pour voir ce qu'il a lu et que toi tu ne voyais pas.
+        Puis essaie chaque protection, avec et sans reformulation : une seule tient vraiment.
+      </p>
+    </div>
     <Injection slot="animation" />
     <p slot="decouverte">
       Ton assistant conversationnel lit des pages web, des e-mails, des documents. Parfois, il peut
@@ -175,10 +220,23 @@ const etapes = [
       premier exemple de 2022, une consigne qui mettait en garde contre les pièges était elle-même
       contournée. Une consigne de plus reste du texte parmi d'autres textes.
     </p>
+    <p slot="retenir">
+      Pour un assistant, tout est du texte : il ne sait pas séparer sûrement les données qu'il lit
+      des ordres qu'il doit suivre. Filtrer des mots ne suffit pas ; la vraie protection est de ne
+      lui laisser aucune action sensible sans ta validation.
+    </p>
   </Etape>
 
   <!-- Étape 3 -->
   <Etape numero={3} titre="Empoisonner l’apprentissage" ancre="empoisonnement">
+    <div slot="observer">
+      <p>
+        Le curseur ajoute des dessins piégés (des croix marquées d'un petit carré, étiquetées
+        « rond ») aux 400 dessins d'apprentissage. Surveille les deux chiffres sous le curseur :
+        le premier, les dessins normaux bien classés, ne bouge presque pas ; le second, les croix
+        marquées prises pour des ronds, s'envole. C'est ce contraste qui rend l'attaque discrète.
+      </p>
+    </div>
     <Poison slot="animation" />
     <p slot="decouverte">
       Et si l'on trompait l'IA avant même qu'elle serve ? Il suffit de glisser quelques exemples
@@ -222,6 +280,11 @@ const etapes = [
       constant de documents, alors que les plus gros modèles lisaient plus de 20 fois plus de
       données propres.
     </p>
+    <p slot="retenir">
+      Une IA apprend ce qu'on lui montre, y compris les pièges. Quelques exemples truqués suffisent
+      à installer une porte dérobée, et le modèle reste parfait sur les cas normaux : on ne la
+      voit pas tant qu'on ne la cherche pas.
+    </p>
   </Etape>
 
   <!-- Étape 4 -->
@@ -255,6 +318,11 @@ const etapes = [
       <strong>« Ces attaques prouvent que l'IA est inutilisable. »</strong> Elles montrent surtout
       qu'une IA n'est pas un garde-fou : elle se conçoit comme un composant qui peut être trompé,
       entouré de vérifications, comme n'importe quel logiciel exposé à des attaquants.
+    </p>
+    <p slot="retenir">
+      On ne rend pas une IA impossible à tromper. On réduit les risques : entraîner avec des
+      attaques, vérifier d'où viennent les données, croiser plusieurs capteurs, et surtout garder
+      un humain avant toute action qui compte.
     </p>
   </Etape>
 

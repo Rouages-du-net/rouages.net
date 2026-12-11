@@ -1,0 +1,26 @@
+---
+// « En bref » : l'idée d'ensemble d'un module et le fil de ses étapes, en tête
+// de page, pour tous les niveaux de lecture. Visible seulement au début en mode
+// « une étape par écran ». Contenu : quelques phrases, puis une liste <ol> qui
+// dit, pour chaque étape, la question à laquelle elle répond.
+---
+<aside class="en-bref seulement-debut" aria-labelledby="titre-en-bref">
+  <h2 id="titre-en-bref"><span aria-hidden="true">🧭 </span>En bref</h2>
+  <slot />
+</aside>
+
+<style>
+  .en-bref {
+    max-width: var(--mesure);
+    margin: 1.5rem 0;
+    padding: 1rem 1.25rem;
+    background: var(--card);
+    border: 2px solid var(--fg);
+    border-radius: 0.9rem;
+    box-shadow: var(--ombre);
+  }
+  h2 { margin: 0 0 0.5rem; font-size: 1.2rem; }
+  .en-bref :global(p) { margin: 0 0 0.6rem; }
+  .en-bref :global(ol) { margin: 0.4rem 0 0; padding-left: 1.4rem; }
+  .en-bref :global(li) { margin-bottom: 0.3rem; }
+</style>
