@@ -1,6 +1,68 @@
 {
-  "genere_le": "2026-12-11T22:22:40.644Z",
+  "genere_le": "2026-12-12T21:00:44.386Z",
   "items": [
+    {
+      "titre": "Je soutiens l'April, j'adopte un lama !",
+      "lien": "https://linuxfr.org/news/je-soutiens-l-april-j-adopte-un-lama",
+      "date": "2026-12-12T20:01:37.000Z",
+      "extrait": "",
+      "source_id": "linuxfr",
+      "source": "LinuxFr.org",
+      "themes": [
+        "reseau"
+      ],
+      "modules": [
+        "linux"
+      ],
+      "langue": "fr",
+      "vu_le": "2026-12-12T21:00:44.386Z"
+    },
+    {
+      "titre": "☕️ Cyberattaque à la direction générale du Trésor",
+      "lien": "https://next.ink/brief-article/cyberattaque-a-la-direction-generale-du-tresor/",
+      "date": "2026-12-12T18:04:59.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-12T21:00:44.386Z"
+    },
+    {
+      "titre": "Flock : en attendant l’iapocalypse",
+      "lien": "https://next.ink/273832/flock-en-attendant-liapocalypse/",
+      "date": "2026-12-12T12:37:00.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-12T21:00:44.386Z"
+    },
+    {
+      "titre": "Sortie du noyau Linux 7.3",
+      "lien": "https://linuxfr.org/news/sortie-du-noyau-linux-7-3",
+      "date": "2026-12-12T09:57:40.000Z",
+      "extrait": "",
+      "source_id": "linuxfr",
+      "source": "LinuxFr.org",
+      "themes": [
+        "reseau"
+      ],
+      "modules": [
+        "linux"
+      ],
+      "langue": "fr",
+      "vu_le": "2026-12-12T21:00:44.386Z"
+    },
     {
       "titre": "Certbot 5.11.0, Out Now, Strengthens the Web’s Encryption",
       "lien": "https://www.eff.org/deeplinks/2026/12/certbot-5110-out-now-strengthens-webs-encryption",
