@@ -1,6 +1,22 @@
 {
-  "genere_le": "2026-12-12T21:00:44.386Z",
+  "genere_le": "2026-12-13T20:19:10.954Z",
   "items": [
+    {
+      "titre": "Agenda du Libre pour la semaine 51 de l'année 2026",
+      "lien": "https://linuxfr.org/news/agenda-du-libre-pour-la-semaine-51-de-l-annee-2026",
+      "date": "2026-12-13T10:19:06.000Z",
+      "extrait": "",
+      "source_id": "linuxfr",
+      "source": "LinuxFr.org",
+      "themes": [
+        "reseau"
+      ],
+      "modules": [
+        "linux"
+      ],
+      "langue": "fr",
+      "vu_le": "2026-12-13T20:19:10.954Z"
+    },
     {
       "titre": "Je soutiens l'April, j'adopte un lama !",
       "lien": "https://linuxfr.org/news/je-soutiens-l-april-j-adopte-un-lama",
