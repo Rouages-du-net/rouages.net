@@ -40,7 +40,7 @@ const etapes = [
 >
   <p class="tag" data-pagefind-ignore>Comment ça marche<EnConstruction /></p>
   <h1>De l'Entrée à la page</h1>
-  <MiseAJour date="2026-11-28" evolutif="blocages de sites, cookies, chiffres" />
+  <MiseAJour date="2026-12-14" evolutif="blocages de sites, cookies, chiffres" />
   <p class="chapo seulement-debut">
     Tu tapes <code>rouages.net</code> et tu appuies sur <kbd>Entrée</kbd>. Environ une seconde plus tard, la
     page est là. Entre les deux ? Des dizaines de machines, d'organisations et de règles. Suivons la page d'accueil
@@ -180,8 +180,11 @@ const etapes = [
       </p>
       <p>
         Les résolveurs publics (Google, Cloudflare…) sont visés eux aussi : en 2024, Cisco a préféré retirer son
-        résolveur OpenDNS de France. L'<Terme id="arcep">Arcep</Terme>, elle, ne bloque rien : elle veille à la
-        neutralité du net.
+        résolveur OpenDNS de France, et Quad9 l'a fait en novembre 2026. En Belgique, un tribunal ayant ordonné ce
+        blocage sous peine de 100 000 euros par jour, Cloudflare annonce couper son résolveur 1.1.1.1 aux
+        internautes belges à partir du 2 janvier 2027 ; l'entreprise a fait appel, et les diffuseurs de football
+        qui ont obtenu la décision veulent freiner les sites pirates (état au 14 décembre 2026).
+        L'<Terme id="arcep">Arcep</Terme>, elle, ne bloque rien : elle veille à la neutralité du net.
       </p>
     </div>
     <div slot="histoire">
@@ -583,7 +586,7 @@ const etapes = [
     <p class="tag" data-pagefind-ignore>Les durées indiquées sont des ordres de grandeur, qui varient selon ta connexion et la distance du serveur.</p>
 
   <Sources
-    verifie="2026-11-28"
+    verifie="2026-12-14"
     sources={[
       { auteur: 'Chromium Blog', titre: 'A safer default for navigation: HTTPS (étape 0)', url: 'https://blog.chromium.org/2021/03/a-safer-default-for-navigation-https.html', archive: 'https://web.archive.org/web/20261129195931/https://blog.chromium.org/2021/03/a-safer-default-for-navigation-https.html', type: 'primaire', annee: 2021, langue: 'en' },
       { auteur: 'RFC Editor', titre: 'RFC 6797 — HTTP Strict Transport Security (HSTS)', url: 'https://www.rfc-editor.org/rfc/rfc6797.html', type: 'primaire', annee: 2012, langue: 'en', archive: 'http://web.archive.org/web/20261002203737/https://www.rfc-editor.org/rfc/rfc6797.html' },
@@ -606,6 +609,8 @@ const etapes = [
       { auteur: 'Légifrance', titre: 'Décret n° 2015-125 du 5 février 2015 relatif au blocage des sites', url: 'https://www.legifrance.gouv.fr/loda/id/JORFTEXT000030195477', type: 'primaire', annee: 2015, archive: 'http://web.archive.org/web/20250821115047/https://www.legifrance.gouv.fr/loda/id/JORFTEXT000030195477' },
       { auteur: 'Arcom', titre: 'Pornographie en ligne : de nouvelles étapes franchies pour la protection des mineurs (loi SREN)', url: 'https://www.arcom.fr/presse/pornographie-en-ligne-de-nouvelles-etapes-franchies-pour-la-protection-des-mineurs', type: 'primaire', annee: 2025, archive: 'http://web.archive.org/web/20260716140935/https://www.arcom.fr/presse/pornographie-en-ligne-de-nouvelles-etapes-franchies-pour-la-protection-des-mineurs' },
       { auteur: 'A. Maxwell, TorrentFreak', titre: 'OpenDNS Suspends Service in France Due to Canal+ Piracy Blocking Order', url: 'https://torrentfreak.com/opendns-suspends-service-in-france-due-to-canal-piracy-blocking-order-240629/', type: 'presse', annee: 2024, langue: 'en', archive: 'http://web.archive.org/web/20261005100238/https://torrentfreak.com/opendns-suspends-service-in-france-due-to-canal-piracy-blocking-order-240629/' },
+      { auteur: 'Cloudflare (P. Nemeroff, S. Goldsmith)', titre: 'Cloudflare’s forced withdrawal of 1.1.1.1 from Belgium', url: 'https://blog.cloudflare.com/1111-withdrawal-from-belgium/', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'Next (A. Laurent)', titre: 'Cloudflare annonce le retrait de son résolveur DNS 1.1.1.1 de Belgique', url: 'https://next.ink/273515/cloudflare-annonce-le-retrait-de-son-resolveur-dns-1-1-1-1-de-belgique/', type: 'presse', annee: 2026, langue: 'fr' },
       { auteur: 'Clubic', titre: 'Piratage : Canal+ attaque Cisco, Cloudflare et Google pour qu’ils bloquent plusieurs sites', url: 'https://www.clubic.com/actualite-513589-piratage-canal-attaque-cisco-cloudflare-et-google-pour-qu-ils-bloquent-plusieurs-sites-de-streaming-illegaux.html', type: 'presse', annee: 2023, archive: 'http://web.archive.org/web/20260517235728/https://www.clubic.com/actualite-513589-piratage-canal-attaque-cisco-cloudflare-et-google-pour-qu-ils-bloquent-plusieurs-sites-de-streaming-illegaux.html' },
       { auteur: 'RFC Editor', titre: 'RFC 1918 — adresses privées', url: 'https://www.rfc-editor.org/rfc/rfc1918.html', archive: 'https://web.archive.org/web/20261119063805/https://www.rfc-editor.org/rfc/rfc1918.html', type: 'primaire', annee: 1996, langue: 'en' },
       { auteur: 'RFC Editor', titre: 'RFC 6598 — espace partagé du CGNAT (100.64.0.0/10)', url: 'https://www.rfc-editor.org/rfc/rfc6598.html', archive: 'https://web.archive.org/web/20261014195701/https://www.rfc-editor.org/rfc/rfc6598.html', type: 'primaire', annee: 2012, langue: 'en' },
