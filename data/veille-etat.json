@@ -1,110 +1,111 @@
 {
   "cnil": {
     "erreurs_consecutives": 0,
-    "dernier_succes": "2026-12-14T09:41:58.604Z",
+    "dernier_succes": "2026-12-14T23:21:14.066Z",
     "dernier_message": "10 entrées lues"
   },
   "arcom": {
     "erreurs_consecutives": 0,
-    "dernier_succes": "2026-12-14T09:41:58.604Z",
+    "dernier_succes": "2026-12-14T23:21:14.066Z",
     "dernier_message": "10 entrées lues",
     "derniere_erreur": "2026-12-09T19:24:37.351Z"
   },
   "cepd": {
     "erreurs_consecutives": 0,
-    "dernier_succes": "2026-12-14T09:41:58.604Z",
+    "dernier_succes": "2026-12-14T23:21:14.066Z",
     "dernier_message": "10 entrées lues"
   },
   "commission-numerique": {
     "erreurs_consecutives": 0,
-    "dernier_succes": "2026-12-14T09:41:58.604Z",
+    "dernier_succes": "2026-12-14T23:21:14.066Z",
     "dernier_message": "10 entrées lues"
   },
   "conseil-etat": {
     "erreurs_consecutives": 0,
-    "dernier_succes": "2026-12-14T09:41:58.604Z",
+    "dernier_succes": "2026-12-14T23:21:14.066Z",
     "dernier_message": "0 entrées lues"
   },
   "ietf": {
     "erreurs_consecutives": 0,
-    "dernier_succes": "2026-12-14T09:41:58.604Z",
+    "dernier_succes": "2026-12-14T23:21:14.066Z",
     "dernier_message": "609 entrées lues"
   },
   "isoc": {
     "erreurs_consecutives": 0,
-    "dernier_succes": "2026-12-14T09:41:58.604Z",
+    "dernier_succes": "2026-12-14T23:21:14.066Z",
     "dernier_message": "20 entrées lues"
   },
   "isoc-pulse": {
-    "erreurs_consecutives": 1,
-    "dernier_succes": "2026-12-13T20:19:10.954Z",
-    "dernier_message": "The operation was aborted due to timeout",
+    "erreurs_consecutives": 0,
+    "dernier_succes": "2026-12-14T23:21:14.066Z",
+    "dernier_message": "5 entrées lues",
     "derniere_erreur": "2026-12-14T09:41:58.604Z"
   },
   "ripe-labs": {
     "erreurs_consecutives": 0,
-    "dernier_succes": "2026-12-14T09:41:58.604Z",
+    "dernier_succes": "2026-12-14T23:21:14.066Z",
     "dernier_message": "15 entrées lues"
   },
   "apnic-blog": {
     "erreurs_consecutives": 0,
-    "dernier_succes": "2026-12-14T09:41:58.604Z",
+    "dernier_succes": "2026-12-14T23:21:14.066Z",
     "dernier_message": "30 entrées lues"
   },
   "w3c": {
     "erreurs_consecutives": 0,
-    "dernier_succes": "2026-12-14T09:41:58.604Z",
+    "dernier_succes": "2026-12-14T23:21:14.066Z",
     "dernier_message": "25 entrées lues"
   },
   "cert-fr": {
     "erreurs_consecutives": 0,
-    "dernier_succes": "2026-12-14T09:41:58.604Z",
+    "dernier_succes": "2026-12-14T23:21:14.066Z",
     "dernier_message": "40 entrées lues"
   },
   "cloudflare": {
     "erreurs_consecutives": 0,
-    "dernier_succes": "2026-12-14T09:41:58.604Z",
+    "dernier_succes": "2026-12-14T23:21:14.066Z",
     "dernier_message": "5 entrées lues"
   },
   "coalition-s": {
     "erreurs_consecutives": 0,
-    "dernier_succes": "2026-12-14T09:41:58.604Z",
+    "dernier_succes": "2026-12-14T23:21:14.066Z",
     "dernier_message": "10 entrées lues"
   },
   "internet-archive": {
     "erreurs_consecutives": 0,
-    "dernier_succes": "2026-12-14T09:41:58.604Z",
+    "dernier_succes": "2026-12-14T23:21:14.066Z",
     "dernier_message": "10 entrées lues",
     "derniere_erreur": "2026-12-05T14:40:48.332Z"
   },
   "torrentfreak": {
     "erreurs_consecutives": 0,
-    "dernier_succes": "2026-12-14T09:41:58.604Z",
+    "dernier_succes": "2026-12-14T23:21:14.066Z",
     "dernier_message": "1 entrées lues"
   },
   "algorithmwatch": {
-    "erreurs_consecutives": 0,
+    "erreurs_consecutives": 1,
     "dernier_succes": "2026-12-14T09:41:58.604Z",
-    "dernier_message": "10 entrées lues"
+    "dernier_message": "fetch failed",
+    "derniere_erreur": "2026-12-14T23:21:14.066Z"
   },
   "eff": {
     "erreurs_consecutives": 0,
-    "dernier_succes": "2026-12-14T09:41:58.604Z",
+    "dernier_succes": "2026-12-14T23:21:14.066Z",
     "dernier_message": "50 entrées lues"
   },
   "lqdn": {
     "erreurs_consecutives": 0,
-    "dernier_succes": "2026-12-14T09:41:58.604Z",
+    "dernier_succes": "2026-12-14T23:21:14.066Z",
     "dernier_message": "10 entrées lues"
   },
   "next": {
     "erreurs_consecutives": 0,
-    "dernier_succes": "2026-12-14T09:41:58.604Z",
+    "dernier_succes": "2026-12-14T23:21:14.066Z",
     "dernier_message": "50 entrées lues"
   },
   "linuxfr": {
     "erreurs_consecutives": 0,
-    "dernier_succes": "2026-12-14T09:41:58.604Z",
+    "dernier_succes": "2026-12-14T23:21:14.066Z",
     "dernier_message": "15 entrées lues"
   }
 }

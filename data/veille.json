@@ -1,6 +1,217 @@
 {
-  "genere_le": "2026-12-14T09:41:58.604Z",
+  "genere_le": "2026-12-14T23:21:14.066Z",
   "items": [
+    {
+      "titre": "Why Did the Cop Search the Flock ALPR Data? \"Because.\"",
+      "lien": "https://www.eff.org/deeplinks/2026/12/why-did-cop-search-flock-alpr-data-because",
+      "date": "2026-12-14T22:01:02.000Z",
+      "extrait": "\"BECAUSE.\" That's the one-word reason a San Joaquin County deputy sheriff cited to justify 28 searches of automated license plate reader (ALPR) data through the Flock network in 2025. The deputy ran six other searches…",
+      "source_id": "eff",
+      "source": "Electronic Frontier Foundation",
+      "themes": [
+        "libertes"
+      ],
+      "modules": [],
+      "langue": "en",
+      "vu_le": "2026-12-14T23:21:14.066Z"
+    },
+    {
+      "titre": "Coming January 1: A Culinary Classic Enters the Public Domain",
+      "lien": "https://blog.archive.org/2026/12/14/coming-january-1/",
+      "date": "2026-12-14T18:25:02.000Z",
+      "extrait": "When the clock strikes midnight on January 1, 2027, one of America’s most beloved and influential cookbooks will enter the public domain. First published in 1931, The Joy of Cooking […] The post Coming January 1: A…",
+      "source_id": "internet-archive",
+      "source": "Internet Archive",
+      "themes": [
+        "savoirs"
+      ],
+      "modules": [
+        "savoirs"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-14T23:21:14.066Z"
+    },
+    {
+      "titre": "Dario Amodei veut ralentir l’IA avant qu’elle ne nous échappe",
+      "lien": "https://next.ink/274007/dario-amodei-veut-ralentir-lia-avant-quelle-ne-nous-echappe/",
+      "date": "2026-12-14T17:03:18.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-14T23:21:14.066Z"
+    },
+    {
+      "titre": "EFF Launches Tool to Help People Take Control of AI",
+      "lien": "https://www.eff.org/press/releases/eff-launches-tool-help-people-take-control-ai",
+      "date": "2026-12-14T17:00:31.000Z",
+      "extrait": "New Browser Extension Provides the Power of Choice Over AI Search Summaries SAN FRANCISCO – The Electronic Frontier Foundation (EFF) today introduced “ Just the Links ,” a free, simple browser extension that gives…",
+      "source_id": "eff",
+      "source": "Electronic Frontier Foundation",
+      "themes": [
+        "libertes"
+      ],
+      "modules": [],
+      "langue": "en",
+      "vu_le": "2026-12-14T23:21:14.066Z"
+    },
+    {
+      "titre": "Just the Links: Giving You Control Over AI Overviews",
+      "lien": "https://www.eff.org/deeplinks/2026/12/just-links-giving-you-control-over-ai-overviews",
+      "date": "2026-12-14T17:00:00.000Z",
+      "extrait": "You deserve to use search on your own terms. Today, EFF is launching Just the Links - a free browser extension that puts you in control of your search results by blocking AI Overviews on Google and Bing. Install Now…",
+      "source_id": "eff",
+      "source": "Electronic Frontier Foundation",
+      "themes": [
+        "libertes"
+      ],
+      "modules": [],
+      "langue": "en",
+      "vu_le": "2026-12-14T23:21:14.066Z"
+    },
+    {
+      "titre": "☕️ Microsoft 365 : un « problème réseau » entraîne des difficultés d’accès à Teams ou Sharepoint",
+      "lien": "https://next.ink/brief-article/microsoft-365-un-probleme-reseau-entraine-des-difficultes-dacces-a-teams-ou-sharepoint/",
+      "date": "2026-12-14T16:40:05.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-14T23:21:14.066Z"
+    },
+    {
+      "titre": "La faille NemesIIS dans IIS est largement exploitée",
+      "lien": "https://next.ink/273973/la-faille-nemesiis-dans-iis-est-largement-exploitee/",
+      "date": "2026-12-14T16:37:00.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-14T23:21:14.066Z"
+    },
+    {
+      "titre": "☕️ Meta accusée d’avoir scanné de nombreux livres pour entrainer ses IA",
+      "lien": "https://next.ink/brief-article/meta-accusee-davoir-scanne-de-nombreux-livres-pour-entrainer-ses-ia/",
+      "date": "2026-12-14T16:18:49.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-14T23:21:14.066Z"
+    },
+    {
+      "titre": "Poutine propose aux USA d’installer des data centers dans des mines de charbon en Sibérie",
+      "lien": "https://next.ink/273905/poutine-propose-aux-usa-dinstaller-des-data-centers-dans-des-mines-de-charbon-en-siberie/",
+      "date": "2026-12-14T15:18:56.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-14T23:21:14.066Z"
+    },
+    {
+      "titre": "Internet Operator: Network Planning as Strategy Game",
+      "lien": "https://labs.ripe.net/author/alptekin-sunnetci/internet-operator-network-planning-as-strategy-game/",
+      "date": "2026-12-14T14:42:33.000Z",
+      "extrait": "Ever wondered what it's like to run your own ISP? As a network planner, I realised that many of the decisions I make at work would make for a pretty good strategy game. So I built one for fellow network operators and…",
+      "source_id": "ripe-labs",
+      "source": "RIPE Labs",
+      "themes": [
+        "reseau",
+        "gouvernance"
+      ],
+      "modules": [
+        "gouvernance-technique"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-14T23:21:14.066Z"
+    },
+    {
+      "titre": "EVE Online : une fuite de données pourrait démasquer les espions du jeu",
+      "lien": "https://next.ink/273977/eve-online-une-fuite-de-donnees-pourrait-demasquer-les-espions-du-jeu/",
+      "date": "2026-12-14T13:52:57.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-14T23:21:14.066Z"
+    },
+    {
+      "titre": "OpenAI sort GPT-6.3 Astra pour essayer de relancer sa croissance",
+      "lien": "https://next.ink/273890/openai-sort-gpt-6-3-astra-pour-essayer-de-relancer-sa-croissance/",
+      "date": "2026-12-14T13:12:14.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-14T23:21:14.066Z"
+    },
+    {
+      "titre": "☕️ La fondation Wikimedia explique avoir triplé sa facture hardware",
+      "lien": "https://next.ink/brief-article/la-fondation-wikimedia-explique-avoir-triple-sa-facture-hardware/",
+      "date": "2026-12-14T12:37:00.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-14T23:21:14.066Z"
+    },
+    {
+      "titre": "Réensauvager internet avec Framasoft - Podcasts Projets Libres",
+      "lien": "https://linuxfr.org/news/reensauvager-internet-avec-framasoft-podcasts-projets-libres",
+      "date": "2026-12-14T12:02:22.000Z",
+      "extrait": "",
+      "source_id": "linuxfr",
+      "source": "LinuxFr.org",
+      "themes": [
+        "reseau"
+      ],
+      "modules": [
+        "linux"
+      ],
+      "langue": "fr",
+      "vu_le": "2026-12-14T23:21:14.066Z"
+    },
     {
       "titre": "8 conseils de la CNIL et VIGINUM pour sensibiliser aux risques de manipulation en ligne",
       "lien": "https://www.cnil.fr/fr/conseils-risques-manipulation",
@@ -111,6 +322,22 @@
       "vu_le": "2026-12-14T09:41:58.604Z"
     },
     {
+      "titre": "Bulletin d'actualité CERTFR-2026-ACT-052 (14 décembre 2026)",
+      "lien": "https://www.cert.cyber.gouv.fr/actualite/CERTFR-2026-ACT-052/",
+      "date": "2026-12-14T00:00:00.000Z",
+      "extrait": "Ce bulletin d'actualité du CERT-FR revient sur les vulnérabilités significatives de la semaine passée pour souligner leurs criticités. Il ne remplace pas l'analyse de l'ensemble des avis et alertes publiés par le…",
+      "source_id": "cert-fr",
+      "source": "CERT-FR (ANSSI)",
+      "themes": [
+        "securite"
+      ],
+      "modules": [
+        "se-proteger"
+      ],
+      "langue": "fr",
+      "vu_le": "2026-12-14T23:21:14.066Z"
+    },
+    {
       "titre": "Agenda du Libre pour la semaine 51 de l'année 2026",
       "lien": "https://linuxfr.org/news/agenda-du-libre-pour-la-semaine-51-de-l-annee-2026",
       "date": "2026-12-13T10:19:06.000Z",
@@ -187,6 +414,20 @@
       ],
       "langue": "fr",
       "vu_le": "2026-12-12T21:00:44.386Z"
+    },
+    {
+      "titre": "Who's Watching AI? We Are. Tell Your AI: We Say Hi.",
+      "lien": "https://www.eff.org/deeplinks/2026/12/tell-your-ai-we-say-hi",
+      "date": "2026-12-11T20:27:49.000Z",
+      "extrait": "Hi. Human here. AI should serve people. We should have a say in how AI is developed, choose when to use it, and know it’s there. But it's creeping into places that people don't want it, and it’s making decisions about…",
+      "source_id": "eff",
+      "source": "Electronic Frontier Foundation",
+      "themes": [
+        "libertes"
+      ],
+      "modules": [],
+      "langue": "en",
+      "vu_le": "2026-12-14T23:21:14.066Z"
     },
     {
       "titre": "Certbot 5.11.0, Out Now, Strengthens the Web’s Encryption",
