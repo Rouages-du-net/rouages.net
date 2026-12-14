@@ -820,3 +820,29 @@ format Apache (`.htaccess`) », sans nommer le logiciel.
   « Permission granted for free use and distribution, conditioned upon
   inclusion of the above attribution and copyright notice » (page Commons
   File:Jon_Postel_(full_frame).jpg, lue le 28/11/2026).
+
+## Veille du 14 décembre 2026 : résolveurs publics et blocages
+
+Pages ouvertes le 14 décembre 2026 (User-Agent générique).
+
+- **Cloudflare**, « Cloudflare's forced withdrawal of 1.1.1.1 from Belgium »,
+  10 décembre 2026 **[lu]** : à partir du 2 janvier 2027, 1.1.1.1 répondra par
+  une erreur aux adresses IP géolocalisées en Belgique. Le tribunal de commerce
+  francophone de Bruxelles, à la demande de DAZN et de The 12th Player, ordonne
+  à Cloudflare, Google et Cisco de bloquer des sites via leurs résolveurs
+  publics, sous astreinte de 100 000 euros par jour. Cloudflare a fait appel,
+  juge le blocage par résolveur « ineffective and wildly disproportionate », et
+  reconnaît aux ayants droit « a legitimate interest in preventing online
+  piracy ». Rappelle que Quad9 a quitté la France.
+- **Next** (A. Laurent), « Cloudflare annonce le retrait de son résolveur DNS
+  1.1.1.1 de Belgique », 10 décembre 2026 **[lu]** : DAZN et The 12th Player
+  sont les diffuseurs du championnat belge de football et visent les services
+  IPTV pirates ; décision d'exécution du 7 septembre 2026 du Service de lutte
+  contre le piratage (non lue) ; Quad9 s'est retiré de France le 24 novembre
+  2026 après une procédure de beIN Sports ; en France, Cloudflare a satisfait
+  une demande comparable par son CDN (tribunal judiciaire de Paris, 7 octobre
+  2026, cité par Next).
+
+Changement : l'encart « État au… » de l'étape « Le nom » mentionne Quad9 et le
+retrait belge, avec l'objectif des ayants droit et l'appel de Cloudflare.
+Aucune adresse de site visé n'est citée.

@@ -1,6 +1,115 @@
 {
-  "genere_le": "2026-12-13T20:19:10.954Z",
+  "genere_le": "2026-12-14T09:41:58.604Z",
   "items": [
+    {
+      "titre": "8 conseils de la CNIL et VIGINUM pour sensibiliser aux risques de manipulation en ligne",
+      "lien": "https://www.cnil.fr/fr/conseils-risques-manipulation",
+      "date": "2026-12-14T12:00:00.000Z",
+      "extrait": "Sur Internet, nos traces, nos habitudes et même nos émotions peuvent être utilisées pour tenter de nous manipuler. Avant de croire, cliquer ou partager, prenons le temps de vérifier. La CNIL et VIGINUM publient 8…",
+      "source_id": "cnil",
+      "source": "CNIL",
+      "themes": [
+        "regulation"
+      ],
+      "modules": [
+        "etats-regulation",
+        "surveillance-vie-privee"
+      ],
+      "langue": "fr",
+      "vu_le": "2026-12-14T09:41:58.604Z"
+    },
+    {
+      "titre": "Le Royaume-Uni accuse la Russie d’avoir cyberattaqué son secteur énergétique",
+      "lien": "https://next.ink/273866/le-royaume-uni-accuse-la-russie-davoir-cyberattaque-son-secteur-energetique/",
+      "date": "2026-12-14T09:32:47.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-14T09:41:58.604Z"
+    },
+    {
+      "titre": "INESIA : des agents IA permettent des attaques pour des prix modiques",
+      "lien": "https://next.ink/273814/inesia-des-agents-ia-permettent-des-attaques-pour-des-prix-modiques/",
+      "date": "2026-12-14T08:11:00.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-14T09:41:58.604Z"
+    },
+    {
+      "titre": "Les SSD vont-ils enfin coûter moins cher ?",
+      "lien": "https://next.ink/273840/les-ssd-vont-ils-enfin-couter-moins-cher/",
+      "date": "2026-12-14T07:41:00.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-14T09:41:58.604Z"
+    },
+    {
+      "titre": "☕️ Une panne de la couche de stockage Azure a entraîné celle de nombreux services",
+      "lien": "https://next.ink/brief-article/une-panne-de-la-couche-de-stockage-azure-a-entraine-celle-de-nombreux-services/",
+      "date": "2026-12-14T07:18:22.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-14T09:41:58.604Z"
+    },
+    {
+      "titre": "☕️ Le Brésil taxe les géants du numérique",
+      "lien": "https://next.ink/brief-article/le-bresil-taxe-les-geants-du-numerique/",
+      "date": "2026-12-14T07:03:59.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-14T09:41:58.604Z"
+    },
+    {
+      "titre": "Big, dumb networking",
+      "lien": "https://blog.apnic.net/2026/12/14/big-dumb-networking/",
+      "date": "2026-12-14T04:27:24.000Z",
+      "extrait": "AI training networks are pushing the limits of speed and reliability by moving complexity out of network switches and into connected devices. Building big, dumb networks may work for AI training but does it suit other…",
+      "source_id": "apnic-blog",
+      "source": "APNIC",
+      "themes": [
+        "reseau"
+      ],
+      "modules": [
+        "adresses-ip",
+        "gouvernance-technique"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-14T09:41:58.604Z"
+    },
     {
       "titre": "Agenda du Libre pour la semaine 51 de l'année 2026",
       "lien": "https://linuxfr.org/news/agenda-du-libre-pour-la-semaine-51-de-l-annee-2026",
