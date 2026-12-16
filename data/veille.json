@@ -1,6 +1,281 @@
 {
-  "genere_le": "2026-12-14T23:21:14.066Z",
+  "genere_le": "2026-12-16T01:30:36.307Z",
   "items": [
+    {
+      "titre": "Seventy AS 0 ASPA objects and the networks behind them",
+      "lien": "https://blog.apnic.net/2026/12/16/seventy-as-0-aspa-objects-and-the-networks-behind-them/",
+      "date": "2026-12-15T22:41:11.000Z",
+      "extrait": "Guest Post: ASPA counts show how widely it's adopted, not how much each object matters. A closer look at 70 AS 0 ASPAs shows why a network’s position in the AS graph can matter far more than the number of objects…",
+      "source_id": "apnic-blog",
+      "source": "APNIC",
+      "themes": [
+        "reseau"
+      ],
+      "modules": [
+        "adresses-ip",
+        "gouvernance-technique"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-16T01:30:36.307Z"
+    },
+    {
+      "titre": "🏆 Meilleures contributions LinuxFr.org : les primées de novembre 2026",
+      "lien": "https://linuxfr.org/news/meilleures-contributions-linuxfr-org-les-primees-de-novembre-2026",
+      "date": "2026-12-15T17:52:38.000Z",
+      "extrait": "",
+      "source_id": "linuxfr",
+      "source": "LinuxFr.org",
+      "themes": [
+        "reseau"
+      ],
+      "modules": [
+        "linux"
+      ],
+      "langue": "fr",
+      "vu_le": "2026-12-16T01:30:36.307Z"
+    },
+    {
+      "titre": "Les OS 27.3 d’Apple sont là, Siri AI veut faire la preuve de son utilité",
+      "lien": "https://next.ink/274146/les-os-27-3-dapple-sont-la-siri-ai-veut-faire-la-preuve-de-son-utilite/",
+      "date": "2026-12-15T16:46:00.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-16T01:30:36.307Z"
+    },
+    {
+      "titre": "Fujifilm et Ricoh mettent en garde contre les firmwares d’appareils photo bricolés à l’IA",
+      "lien": "https://next.ink/274141/fujifilm-et-ricoh-mettent-en-garde-contre-les-firmwares-dappareils-photo-bricoles-a-lia/",
+      "date": "2026-12-15T16:24:24.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-16T01:30:36.307Z"
+    },
+    {
+      "titre": "☕️ Mistral emprunte 229 millions d’euros avec garantie de l’État pour son cluster des Ulis",
+      "lien": "https://next.ink/brief-article/mistral-emprunte-229-millions-deuros-avec-garantie-de-letat-pour-son-cluster-des-ulis/",
+      "date": "2026-12-15T15:35:53.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-16T01:30:36.307Z"
+    },
+    {
+      "titre": "☕️ Apple facilite la migration vers le remplaçant d’une app",
+      "lien": "https://next.ink/brief-article/apple-facilite-la-migration-vers-le-remplacant-dune-app/",
+      "date": "2026-12-15T15:19:00.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [
+        "economie",
+        "etats-regulation",
+        "pagerank"
+      ],
+      "langue": "fr",
+      "vu_le": "2026-12-16T01:30:36.307Z"
+    },
+    {
+      "titre": "Des jeux vidéo pour bloquer des agents IA attaquants ?",
+      "lien": "https://next.ink/274077/des-jeux-video-pour-bloquer-des-agents-ia-attaquants/",
+      "date": "2026-12-15T14:52:00.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-16T01:30:36.307Z"
+    },
+    {
+      "titre": "☕️ Fusion nucléaire pour Truth Social, le réseau social de Donald Trump",
+      "lien": "https://next.ink/brief-article/truth-social-va-fusionner-avec-une-entreprise-de-fusion-nucleaire/",
+      "date": "2026-12-15T14:32:27.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-16T01:30:36.307Z"
+    },
+    {
+      "titre": "La conduite assistée de Tesla obtient le feu vert des États membres de l’UE",
+      "lien": "https://next.ink/274115/la-conduite-assistee-de-tesla-obtient-le-feu-vert-des-etats-membres-de-lue/",
+      "date": "2026-12-15T14:09:23.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-16T01:30:36.307Z"
+    },
+    {
+      "titre": "Launch of the IETF Community Survey 2026",
+      "lien": "http://www.ietf.org/blog/launch-of-the-ietf-community-survey-2026/",
+      "date": "2026-12-15T14:00:00.000Z",
+      "extrait": "The 2026 IETF Community Survey is live and we want to hear from you! Please respond by 25 January 2027.",
+      "source_id": "ietf",
+      "source": "IETF",
+      "themes": [
+        "gouvernance",
+        "reseau"
+      ],
+      "modules": [
+        "gouvernance-technique"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-16T01:30:36.307Z"
+    },
+    {
+      "titre": "Happy holidays from the World Wide Web Consortium!",
+      "lien": "https://www.w3.org/news/2026/happy-holidays-from-the-world-wide-web-consortium/",
+      "date": "2026-12-15T13:15:00.000Z",
+      "extrait": "With 2026 drawing to an end we want to express our gratitude to our members, staff, and community for all you’ve done in 2026 to make the web work — for everyone, and for all we will accomplish together in 2027 in…",
+      "source_id": "w3c",
+      "source": "W3C",
+      "themes": [
+        "gouvernance"
+      ],
+      "modules": [
+        "gouvernance-technique"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-16T01:30:36.307Z"
+    },
+    {
+      "titre": "Rapport social unique",
+      "lien": "https://www.cnil.fr/fr/rapport-social-unique",
+      "date": "2026-12-15T12:00:00.000Z",
+      "extrait": "Le rapport social unique (RSU) rassemble les données essentielles sur l’emploi, la formation, les rémunérations et l’égalité professionnelle au sein de la CNIL.",
+      "source_id": "cnil",
+      "source": "CNIL",
+      "themes": [
+        "regulation"
+      ],
+      "modules": [
+        "etats-regulation",
+        "surveillance-vie-privee"
+      ],
+      "langue": "fr",
+      "vu_le": "2026-12-16T01:30:36.307Z"
+    },
+    {
+      "titre": "Medical student fined EUR 20 000 for unlawful processing of health data and failure to respond to an access request",
+      "lien": "https://www.edpb.europa.eu/news/medical-student-fined-eur-20-000-for-unlawful-processing-of-health-data-and-failure-to-respond_en",
+      "date": "2026-12-15T12:00:00.000Z",
+      "extrait": "Background information Date of final decision: 20/10/2026 National case Controller: Natural person Legal References: Article 5 (Principles relating to processing of personal data), Article 12 (Transparent information,…",
+      "source_id": "cepd",
+      "source": "Comité européen de la protection des données",
+      "themes": [
+        "regulation"
+      ],
+      "modules": [
+        "etats-regulation"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-16T01:30:36.307Z"
+    },
+    {
+      "titre": "IETF Administration LLC 2027 Budget",
+      "lien": "http://www.ietf.org/blog/ietf-administration-llc-2027-budget/",
+      "date": "2026-12-15T11:50:00.000Z",
+      "extrait": "The IETF Administration LLC has finalised its budget for 2027.",
+      "source_id": "ietf",
+      "source": "IETF",
+      "themes": [
+        "gouvernance",
+        "reseau"
+      ],
+      "modules": [
+        "gouvernance-technique"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-16T01:30:36.307Z"
+    },
+    {
+      "titre": "Au café libre - « Libre à vous ! » du 1er décembre 2026 - Podcasts et références",
+      "lien": "https://linuxfr.org/news/au-cafe-libre-libre-a-vous-du-1er-decembre-2026-podcasts-et-references",
+      "date": "2026-12-15T10:34:54.000Z",
+      "extrait": "",
+      "source_id": "linuxfr",
+      "source": "LinuxFr.org",
+      "themes": [
+        "reseau"
+      ],
+      "modules": [
+        "linux"
+      ],
+      "langue": "fr",
+      "vu_le": "2026-12-16T01:30:36.307Z"
+    },
+    {
+      "titre": "Rooting Out Incorrect RIPE Atlas Probe Geolocations",
+      "lien": "https://pulse.internetsociety.org/en/blog/2026/12/rooting-out-incorrect-ripe-atlas-probe-geolocations/",
+      "date": "2026-12-15T04:54:39.000Z",
+      "extrait": "Researchers recently discovered that more than 700 RIPE Atlas probes have reported incorrect geolocations over the past seven years.",
+      "source_id": "isoc-pulse",
+      "source": "Internet Society Pulse (coupures)",
+      "themes": [
+        "gouvernance",
+        "libertes"
+      ],
+      "modules": [
+        "etats-regulation"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-16T01:30:36.307Z"
+    },
+    {
+      "titre": "RootViz source code and daily datasets now available",
+      "lien": "https://blog.apnic.net/2026/12/15/rootviz-source-code-and-daily-datasets-now-available/",
+      "date": "2026-12-15T03:31:31.000Z",
+      "extrait": "Guest Post: SIDN Labs has released the RootViz source code and daily datasets, giving researchers and network operators new ways to analyse DNS root server reachability and latency. The release also includes API access…",
+      "source_id": "apnic-blog",
+      "source": "APNIC",
+      "themes": [
+        "reseau"
+      ],
+      "modules": [
+        "adresses-ip",
+        "gouvernance-technique"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-16T01:30:36.307Z"
+    },
     {
       "titre": "Why Did the Cop Search the Flock ALPR Data? \"Because.\"",
       "lien": "https://www.eff.org/deeplinks/2026/12/why-did-cop-search-flock-alpr-data-because",
