@@ -1,6 +1,239 @@
 {
-  "genere_le": "2026-12-16T16:17:56.607Z",
+  "genere_le": "2026-12-17T11:54:00.119Z",
   "items": [
+    {
+      "titre": "STMicroelectronics veut devenir le maitre de la lumière dans les datacenters IA",
+      "lien": "https://next.ink/274324/stmicroelectronics-veut-devenir-le-maitre-de-la-lumiere-dans-les-datacenters-ia/",
+      "date": "2026-12-17T10:27:05.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-17T11:54:00.119Z"
+    },
+    {
+      "titre": "W3C Advisory Committee Elects Technical Architecture Group",
+      "lien": "https://www.w3.org/news/2026/w3c-advisory-committee-elects-technical-architecture-group/",
+      "date": "2026-12-17T09:54:00.000Z",
+      "extrait": "The W3C Advisory Committee has elected five individuals to the W3C Technical Architecture Group (TAG).",
+      "source_id": "w3c",
+      "source": "W3C",
+      "themes": [
+        "gouvernance"
+      ],
+      "modules": [
+        "gouvernance-technique"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-17T11:54:00.119Z"
+    },
+    {
+      "titre": "Halte à l'Obsolescence Programmée : « Libre à vous ! » du 8 décembre 2026 - Podcasts et références",
+      "lien": "https://linuxfr.org/news/halte-a-l-obsolescence-programmee-libre-a-vous-du-8-decembre-2026-podcasts-et-references",
+      "date": "2026-12-17T09:27:56.000Z",
+      "extrait": "",
+      "source_id": "linuxfr",
+      "source": "LinuxFr.org",
+      "themes": [
+        "reseau"
+      ],
+      "modules": [
+        "linux"
+      ],
+      "langue": "fr",
+      "vu_le": "2026-12-17T11:54:00.119Z"
+    },
+    {
+      "titre": "La 2G est éteinte, pas les problèmes",
+      "lien": "https://next.ink/274313/la-2g-est-eteinte-pas-les-problemes/",
+      "date": "2026-12-17T09:17:29.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-17T11:54:00.119Z"
+    },
+    {
+      "titre": "Quatre États US veulent faire suspendre le développement des IA les plus dangereuses",
+      "lien": "https://next.ink/274307/quatre-etats-us-veulent-faire-suspendre-le-developpement-des-ia-les-plus-dangereuses/",
+      "date": "2026-12-17T07:57:00.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-17T11:54:00.119Z"
+    },
+    {
+      "titre": "☕️ Anna’s Archive annonce sa fermeture",
+      "lien": "https://next.ink/brief-article/annas-archive-annonce-sa-fermeture/",
+      "date": "2026-12-17T07:38:43.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-17T11:54:00.119Z"
+    },
+    {
+      "titre": "W3C invites implementations of Recognized Entities v1.0",
+      "lien": "https://www.w3.org/news/2026/w3c-invites-implementations-of-recognized-entities-v1-0/",
+      "date": "2026-12-17T07:17:00.000Z",
+      "extrait": "This specification describes a data model with which one or more recognized entities, such as one or more persons and/or organizations, can be described as known to perform specific actions, such as issuing or…",
+      "source_id": "w3c",
+      "source": "W3C",
+      "themes": [
+        "gouvernance"
+      ],
+      "modules": [
+        "gouvernance-technique"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-17T11:54:00.119Z"
+    },
+    {
+      "titre": "First Public Working Draft: CSS Spatial Layout Module Level 1",
+      "lien": "https://www.w3.org/news/2026/first-public-working-draft-css-spatial-layout-module-level-1/",
+      "date": "2026-12-17T06:59:00.000Z",
+      "extrait": "This module introduces three-dimensional layout to the CSS rendering model.",
+      "source_id": "w3c",
+      "source": "W3C",
+      "themes": [
+        "gouvernance"
+      ],
+      "modules": [
+        "gouvernance-technique"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-17T11:54:00.119Z"
+    },
+    {
+      "titre": "La recherche sans IA pour les élèves, c’est finalement possible chez Google",
+      "lien": "https://next.ink/274300/la-recherche-sans-ia-pour-les-eleves-cest-finalement-possible-chez-google/",
+      "date": "2026-12-17T06:34:32.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-17T11:54:00.119Z"
+    },
+    {
+      "titre": "Prioritizing MASQUE flows with client-relay cooperation",
+      "lien": "https://blog.apnic.net/2026/12/17/prioritizing-masque-flows-with-client-relay-cooperation/",
+      "date": "2026-12-17T04:03:56.000Z",
+      "extrait": "Guest Post: MASQUE can do more than tunnel. Researchers show how client-relay cooperation brings QUIC features to tunnelled traffic.",
+      "source_id": "apnic-blog",
+      "source": "APNIC",
+      "themes": [
+        "reseau"
+      ],
+      "modules": [
+        "adresses-ip",
+        "gouvernance-technique"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-17T11:54:00.119Z"
+    },
+    {
+      "titre": "Measuring the Impact of a OneWeb Ground Station Outage in the Canadian Arctic",
+      "lien": "https://pulse.internetsociety.org/en/blog/2026/12/measuring-the-impact-of-a-oneweb-ground-station-outage-in-the-canadian-arctic/",
+      "date": "2026-12-17T02:04:00.000Z",
+      "extrait": "On 28 September 2026, an outage at OneWeb’s Satellite Network Portal (SNP) in Yellowknife, Canada, disrupted service for approximately 14 hours.",
+      "source_id": "isoc-pulse",
+      "source": "Internet Society Pulse (coupures)",
+      "themes": [
+        "gouvernance",
+        "libertes"
+      ],
+      "modules": [
+        "etats-regulation"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-17T11:54:00.119Z"
+    },
+    {
+      "titre": "☕️ Linxo et Floa victimes de deux fuites de données aux origines bien différentes",
+      "lien": "https://next.ink/brief-article/linxo-et-floa-victimes-de-deux-fuites-de-donnees-aux-origines-bien-differentes/",
+      "date": "2026-12-16T20:52:53.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-17T11:54:00.119Z"
+    },
+    {
+      "titre": "Anna’s Archive Shuts Down Following Apparent Enforcement Action",
+      "lien": "https://torrentfreak.com/annas-archive-shuts-down-following-apparent-enforcement-action/",
+      "date": "2026-12-16T20:44:21.000Z",
+      "extrait": "",
+      "source_id": "torrentfreak",
+      "source": "TorrentFreak",
+      "themes": [
+        "savoirs"
+      ],
+      "modules": [
+        "savoirs"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-17T11:54:00.119Z"
+    },
+    {
+      "titre": "Cryptography Research Ban from OpenAI and Anthropic Doesn’t Make Us Safer",
+      "lien": "https://www.eff.org/deeplinks/2026/12/cryptography-research-ban-openai-and-anthropic-doesnt-make-us-safer",
+      "date": "2026-12-16T20:20:49.000Z",
+      "extrait": "Recently news broke about cryptographic weaknesses , discovered independently by OpenAI and Anthropic. The details of the weaknesses are still a secret, but those who secure the internet ( including EFF and Let’s…",
+      "source_id": "eff",
+      "source": "Electronic Frontier Foundation",
+      "themes": [
+        "libertes"
+      ],
+      "modules": [],
+      "langue": "en",
+      "vu_le": "2026-12-17T11:54:00.119Z"
+    },
+    {
+      "titre": "Apple s’offre pour 8,5 milliards de dollars de mémoire « made in USA »",
+      "lien": "https://next.ink/274288/apple-soffre-pour-85-milliards-de-dollars-de-memoire-made-in-usa/",
+      "date": "2026-12-16T16:28:37.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-17T11:54:00.119Z"
+    },
     {
       "titre": "L’Assurance Maladie promet un vrai chatbot IA spécialisé en santé pour le printemps 2027",
       "lien": "https://next.ink/274242/lassurance-maladie-promet-un-vrai-chatbot-ia-specialise-en-sante-pour-le-printemps-2027/",
