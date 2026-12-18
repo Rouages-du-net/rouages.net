@@ -69,6 +69,9 @@
 - [ ] **S5** · animation `DiffieHellman` : p = 23, g = 5, secrets 6 et 15, secret commun 2 (testé). Réalité : nombres minuscules ; le repli dit que les vrais font « plusieurs centaines de chiffres ». → Vérifié : rien à changer.
 - [ ] **S6** · animation `CeQueVoit` : avec HTTPS, le Wi-Fi voit « le nom du site (sauf avec le DNS chiffré et ECH, normalisé en 2026) ». Réalité : l'adresse IP du serveur reste visible même avec ECH. → À trancher : ajouter « et l'adresse du serveur » (non fait : à confirmer dans la RFC 9849).
 - [ ] **S7** · animation `Sauvegarde` : règle 3-2-1 (US-CERT 2012). → Vérifié : rien à changer.
+- [ ] **R92-1** · étape 1 « Tes comptes » scindée en deux : `comptes` (« Tes comptes : quand les mots de passe fuient », animation `Kanonymat`, 🔴 sur le k-anonymat repris du dossier § 2.2, encart « Vérifie toi-même ») et nouvelle étape 2 `double-authentification` (« Double authentification et passkeys », animation `Passkey`, 🟡 avec l'étude Google 2019 sur le SMS reprise du dossier § 3.2, encart histoire Uber/Google). Étapes suivantes renumérotées 3 à 7 (frise, « En bref », commentaires des animations). → à relire
+- [ ] **R92-2** · textes 🟢 des deux nouvelles étapes 1 et 2 réécrits pour se suffire (fuites et réutilisation ; deuxième preuve, relais d'un code sur un faux site, passkey) ; « À retenir » distincts. → à relire
+- [ ] **R92-3** · bilan : la liste de cinq conseils, qui répétait les « À retenir », est remplacée par une synthèse en quatre paragraphes qui relie les étapes (chaque geste ferme une porte que le précédent laisse ouverte : mot de passe → fuite → deuxième preuve → passkey ; arnaques ; chiffrement ; mises à jour et sauvegarde). Aucun fait nouveau. → à relire
 
 ## 4. Animations
 

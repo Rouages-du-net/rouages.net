@@ -3,6 +3,11 @@ import { describe, expect, it } from 'vitest';
 import { FICHES_PROFS, PROGRAMMES, programme } from '../../src/data/profs';
 
 const MODULES = readdirSync('src/pages/modules').filter((f) => f.endsWith('.astro')).map((f) => f.replace(/\.astro$/, ''));
+const titres = (slug: string) =>
+  new Map([...readFileSync(`src/pages/modules/${slug}.astro`, 'utf8').matchAll(/<Etape\b([^>]*)>/g)].flatMap((m) => {
+    const a = m[1].match(/ancre="([^"]+)"/); const t = m[1].match(/titre="([^"]+)"/);
+    return a && t ? [[a[1], t[1]] as [string, string]] : [];
+  }));
 const ancres = (slug: string) =>
   new Set([...readFileSync(`src/pages/modules/${slug}.astro`, 'utf8').matchAll(/<Etape[^>]*\sancre="([^"]+)"/g)].map((m) => m[1]));
 
@@ -22,6 +27,14 @@ describe('fiches pour les profs', () => {
       expect(f.questions.length, f.slug).toBeGreaterThan(0);
       for (const q of f.questions) expect(a.has(q.etape), `${f.slug}#${q.etape}`).toBe(true);
       for (const e of f.etapes) expect(a.has(e.ancre), `${f.slug}#${e.ancre}`).toBe(true);
+    }
+  });
+
+  it('les titres d’étapes recopiés suivent ceux du module', () => {
+    for (const f of FICHES_PROFS) {
+      const t = titres(f.slug);
+      for (const [ancre, titre] of [...Object.entries(f.titresEtapes), ...f.etapes.map((e) => [e.ancre, e.titre])])
+        expect(titre, `${f.slug}#${ancre}`).toBe(t.get(ancre));
     }
   });
 });

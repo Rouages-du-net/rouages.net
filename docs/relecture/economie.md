@@ -42,6 +42,7 @@
 - [ ] **S2** · étape « Monopoles et règles », 🔴 : « avec TikTok et YouTube, Meta n'a pas de monopole ». Réalité : le juge inclut TikTok (« overwhelming ») et juge YouTube « plus discutable », ajoutant que même sans YouTube il n'y a pas de monopole. À valider. → Vérifié : simplification acceptable, le sens du jugement est respecté.
 - [ ] **S3** · étape « D'où vient l'argent ? » : pourcentages calculés par le site à partir des 10-K ; la page le dit, et rappelle qu'un résultat d'exploitation n'est pas un bénéfice net. À valider. → Vérifié : rien à changer.
 - [ ] **S4** · étape « Gratuit, vraiment ? », 🟡 : « Jean-Charles Rochet et Jean Tirole l'ont formalisé en 2003 ». Réalité : d'autres travaux contemporains (Armstrong, Caillaud et Jullien) existent. À valider. → À trancher : pas de seconde source dans le dossier pour les autres auteurs ; « l'ont formalisé » peut se lire comme une attribution unique.
+- [ ] **R92-1** · Encart « Qui décide ? » sur Pix, UPI et Alipay déplacé de l'étape `normes` (où il parlait de paiements) vers l'étape `gratuit`, avec la question « Un service essentiel peut-il être public ? » (faits inchangés). L'étape `normes` n'a plus d'encart « Qui décide ? ». Phrase « des infrastructures publiques montrent une autre voie » déplacée du « À retenir » de `normes` vers celui de `gratuit`, et du point 7 au point 5 du bilan. → à relire
 
 ## 4. Animations
 

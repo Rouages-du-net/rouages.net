@@ -63,6 +63,11 @@
 - [ ] **S2** · étape « Des machines partout », 🟢 : « les premiers ordinateurs électroniques apparaissent dans les années 1940 et 1950 ». Le mythe nuance le critère. → Vérifié : rien à changer.
 - [ ] **S3** · étape « Puces et petites mains », 🟢 : « des millions de transistors » sur une puce. Réalité : des milliers en 1971 (4004), des dizaines de milliards aujourd'hui ; ordre de grandeur pour la période couverte. → Vérifié : acceptable.
 - [ ] **S4** · frise : filtres par région ; certaines affectations (Joan Clarke en « Europe de l'Ouest », Le Cap en « Afrique ») sont des choix. → Vérifié : rien à changer.
+- [ ] **R92-1** · étape « Calculer avant les machines », 🟡 : texte réorganisé autour d'un fil (« des méthodes, puis des personnes payées pour calculer ») : méthodes (Pingala, al-Khwârizmî, al-Kāshī), séquences mécaniques (Banū Mūsā, al-Jazarī), Lovelace où « les deux fils se rejoignent », puis le métier de calculatrice (Harvard, Greenwich, Langley ; Carte du Ciel, Melbourne ; Calcutta, Moscou, Tokyo). Phrases de liaison ajoutées, aucun fait nouveau ; paragraphes scindés → à relire
+- [ ] **R92-2** · étape « Calculer avant les machines », 🟢 : l'accroche devient concrète (al-Khwârizmî et le mot « algorithme », le métier de <em>computer</em>, les calculatrices de Harvard moins payées), faits repris du 🟡 → à relire
+- [ ] **R92-3** · étape « Des machines partout », 🟡 : texte découpé en trois temps annoncés (la guerre et les machines secrètes ; après-guerre, les machines construites sur place, dans l'ordre chronologique MESM, WEIZAC, FUJIC, Setun, TIFRAC, Clementina, Patinho Feio ; les machines achetées et la formation : Mexique, Turquie, Uruguay, Le Cap, Ibadan). Aucun fait nouveau → à relire
+- [ ] **R92-4** · étape « Des machines partout », 🟢 : exemples concrets repris du 🟡 (Z3 en 1941, Colossus, les six programmeuses de l'ENIAC, les machines de Kyiv à Buenos Aires) → à relire
+- [ ] **R92-5** · étapes « Programmer », « Puces et petites mains », « Des choix politiques », 🟢 : l'accroche devient concrète, avec des faits repris du 🟡 (Hopper, Hamilton et Apollo ; ARM 1985 et l'usine de Shiprock 1965-1975 ; Cybersyn 1971-1973, LOGO en wolof à Dakar, fichage de l'apartheid) → à relire
 
 ## 4. Animations
 

@@ -78,6 +78,10 @@ Consignes à donner à tout agent de recherche web :
   au-dessus de chaque animation (quoi faire, quoi remarquer), slot `retenir`
   à la fin de chaque étape (la conclusion, pas une accroche). Exigés par
   `tests/unit/reperes.test.ts`.
+- Exercice de sortie : `<TesteToi slug=… />` dans la section `#bilan`, juste
+  avant `<Sources>` ; trois questions de `src/data/profs.ts` avec leur réponse
+  `r` (tirée du module seulement, 70 mots au plus), repliées, sans score.
+  Exigé par `tests/unit/teste-toi.test.ts`.
 - Relecture humaine : le bandeau « module en construction » vient de
   `<EnConstruction />` et disparaît quand le module figure dans
   `src/data/relecture.ts`, ce qui exige une grille `docs/relecture/<slug>.md`

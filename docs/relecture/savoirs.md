@@ -44,6 +44,11 @@
 - [ ] **S1** · animation `Couleurs` et bilan : trois « couleurs » (verte, dorée, diamant) plus abonnement et hybride. Réalité : la terminologie varie (« bronze », « platine ») ; la page s'en tient aux usages des sources (BOAI, stratégie française). À valider. → Vérifié : rien à changer.
 - [ ] **S2** · étape « Le droit de déposer », 🟢 : « immédiatement si l'éditeur l'autorise, sinon au plus tard 6 ou 12 mois ». Réalité : le délai court à compter de la première publication, et la version déposée est le manuscrit accepté, pas la version mise en page. La page le dit (« version acceptée »). À valider. → Vérifié : rien à changer.
 - [ ] **S3** · étape « Sci-Hub », 🟡 : « Les deux peuvent être vrais en même temps. » Formule d'équilibre entre les parties. À valider. → Vérifié : conforme à la consigne de présenter toutes les parties.
+- [ ] **R92-1** · étape « Le savoir vu du Sud », 🟢 : ne parle plus seulement de l'Amérique latine (SciELO, Redalyc, African Journals Online, choix de l'Inde), d'après le tableau `SUD` → à relire
+- [ ] **R92-2** · étape « Le savoir vu du Sud », 🟡 : phrases de liaison avant et après la liste (trois voies : plateformes publiques latino-américaines, regroupement africain, abonnement national indien qui continue de payer les éditeurs) → à relire
+- [ ] **R92-3** · étape « Le savoir vu du Sud », 🔴 : recentré sur les frais de publication (2 400 €, diamant, Redalyc diamant depuis 2018) ; la phrase sur les pays utilisateurs de Sci-Hub en 2016 est déplacée dans le 🟡 de l'étape Sci-Hub → à relire
+- [ ] **R92-4** · étape « Sci-Hub », 🟢 : raccourci (création, contrefaçon, blocages, usage) ; la contrefaçon en France, aux États-Unis, en Inde et les « onze pays » passent au 🟡 → à relire
+- [ ] **R92-5** · bilan : la liste de sept points, qui répétait les « À retenir », devient une synthèse en trois paragraphes autour du fil « qui paie, et qui peut lire ? » (voies légales qui déplacent le mur, voies illégales qui l'abattent, communs). Classe `.questions` retirée du style → à relire
 
 ## 4. Animations
 

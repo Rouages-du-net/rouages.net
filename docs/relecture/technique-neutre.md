@@ -32,6 +32,9 @@
 - [ ] **S2** · animation `Code` : modèle inventé à quatre régulateurs (81 %, 52 %, 32 %, 3 %). Réalité : Lessig décrit les quatre régulateurs sans chiffres ; les pourcentages sont fictifs. À valider. → Vérifié : le commentaire du composant dit « Modèle inventé » ; le repli ne le dit pas explicitement. → À trancher : ajouter « (chiffres inventés) » au repli.
 - [ ] **S3** · étape « Plus efficace, plus consommé », 🔴 : énergie totale ∝ efficacité^(ε − 1) ; « l'ampleur réelle de l'effet rebond dépend des cas et fait débat ». À valider. → Vérifié : nuance présente ; rien à changer.
 - [ ] **S4** · animation `Collingridge` : courbe en S, « fenêtre » quand on sait plus de la moitié des effets pour moins de la moitié du coût ; de la 9ᵉ à la 16ᵉ année avec précautions. À valider. → Vérifié : modèle déclaré inventé ; la fenêtre annoncée par le repli n'a pas été recalculée le 29/11/2026 (`src/lib/neutre.ts` sans test unitaire).
+- [ ] **R92-1** · étape `collingridge`, 🔴 : quatre longs paragraphes réécrits en six courts ; coupés : détail des leçons tirées du plomb (contournements) et l'exemple du projet Manhattan. → à relire
+- [ ] **R92-2** · étape `collingridge`, histoire : trois longs paragraphes réécrits en quatre courts ; coupés : thèse à Aston, commission royale de 1908, procès EPA/Ethyl (1972-1975), interdictions des années 1980, Farman/Solomon/Anderson, interdiction de 1996, estimation « au moins un siècle ». Faits conservés : préface, plomb (années 1920, dizaine d'années, Algérie 2021), CFC (Molina et Rowland 1974, trou de 1985, Montréal 1987, Nobel 1995, prévision ONU 2023). Les sources des faits coupés restent dans `<Sources>` : à retirer ou non. → à relire
+- [ ] **R92-3** · étape `mcluhan`, mythe Gutenberg/Jikji réduit et relié à l'étape (l'imprimerie comme médium) ; coupés : BnF, registre Mémoire du monde. Illustration conservée. → à relire
 
 ## 4. Animations
 

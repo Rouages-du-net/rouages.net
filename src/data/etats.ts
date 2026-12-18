@@ -22,14 +22,15 @@ export const LOIS_EXEMPLES: { pays: string; loi: string; annee: string; texte: s
   { pays: 'Corée du Sud', loi: 'Loi-cadre sur l’IA', annee: '2026', texte: 'En vigueur le 22 janvier 2026 : marquage des contenus générés, obligations pour les IA « à fort impact », représentant local pour certaines entreprises étrangères.' },
 ];
 
-/** Le guichet unique, cas Meta (communiqué de la DPC du 22 mai 2023). */
+/** Le guichet unique, cas Meta : décision de la DPC du 12 mai 2023, annoncée
+ * par son communiqué du 22 mai 2023 (qui donne les deux dates). */
 export const GUICHET: { etape: string; texte: string }[] = [
   { etape: 'Une plainte', texte: 'Après l’arrêt Schrems II (2020), l’autorité irlandaise, la DPC, ouvre une enquête sur les transferts de données des Européen·nes de Facebook vers les États-Unis.' },
   { etape: 'Le chef de file', texte: 'Meta a son siège européen en Irlande : grâce au « guichet unique » du RGPD, c’est l’autorité irlandaise qui mène l’enquête pour toute l’Europe.' },
   { etape: 'Un projet de décision', texte: 'En juillet 2022, la DPC soumet son projet aux 47 autres autorités concernées. Elle ne propose pas d’amende.' },
   { etape: 'Des objections', texte: 'Quatre autorités sur 47 font objection. L’autorité irlandaise n’est pas d’accord : une amende irait au-delà de ce qui est « approprié, proportionné et nécessaire ».' },
   { etape: 'Le comité européen tranche', texte: 'Le désaccord est porté devant le comité européen de la protection des données (CEPD), qui réunit toutes les autorités. Il impose une amende à l’autorité irlandaise.' },
-  { etape: 'La décision', texte: 'Le 12 mai 2023, la DPC inflige à Meta une amende de 1,2 milliard d’euros et l’ordre de cesser ces transferts. La procédure a duré près de trois ans.' },
+  { etape: 'La décision', texte: 'Le 12 mai 2023 (annonce publique le 22 mai), la DPC inflige à Meta une amende de 1,2 milliard d’euros et l’ordre de cesser ces transferts. La procédure a duré près de trois ans.' },
 ];
 
 /** Calendrier de l'AI Act, avant et après l'« omnibus » (règlements 2024/1689 et 2026/1744). */

@@ -61,6 +61,7 @@
 - [ ] **S3** · étape « L'IA », 🟢 : « la reconnaissance faciale en temps réel par la police dans la rue ». Réalité : l'article 5 vise l'identification biométrique à distance en temps réel dans les espaces accessibles au public, à des fins répressives, avec exceptions. À valider. → Vérifié : « sauf exceptions » est dit ; `CALENDRIER_IA` dit « dans l'espace public » ; rien à changer.
 - [ ] **S4** · animation `Blocage` : quatre étapes (DNS, IP, SNI, DPI), adresse de documentation 203.0.113.10. Réalité : un blocage combine souvent plusieurs techniques ; le DNS chiffré et ECH (SNI chiffré) changent la donne. À valider. → Vérifié : la colonne « voit » mentionne le DNS chiffré ; ECH non cité, simplification acceptable.
 - [ ] **S5** · étape « Couper », qui décide : « ces études mesurent des corrélations ». À valider. → Vérifié : nuance juste et présente.
+- [ ] **R92-1** · Animation `Guichet` (étape 1), cas Meta : les deux dates étaient justes, mais pas expliquées. Communiqué de la DPC relu en ligne le 18 décembre 2026 (daté « 22nd May 2023 » ; « The DPC adopted its final decision in this inquiry on 12 May 2023 »). Dernière étape des données (`src/data/etats.ts`) : « Le 12 mai 2023 (annonce publique le 22 mai), la DPC inflige… » ; commentaires de `GUICHET` et de `Guichet.astro` : décision du 12 mai, annoncée par le communiqué du 22 mai → à relire
 
 ## 4. Animations
 

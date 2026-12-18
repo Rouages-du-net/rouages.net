@@ -13,6 +13,7 @@ import Decoupe from '../../components/animations/ip/Decoupe.astro';
 import PlanVLSM from '../../components/animations/ip/PlanVLSM.astro';
 import Exercices from '../../components/animations/ip/Exercices.astro';
 import Ipv6Sites from '../../components/animations/ip/Ipv6Sites.astro';
+import TesteToi from '../../components/TesteToi.astro';
 
 // Faits sourcés : voir docs/sources/bases-ip.md (§ 3).
 const etapes = [
@@ -175,11 +176,13 @@ const etapes = [
       correction déroule le calcul pas à pas.
     </p>
     <p slot="curieux">
-      Chaque exercice porte un numéro, et le même numéro donne toujours le même exercice : avec « tous les
-      types », le n° 42 tombe sur un type, et c'est le même exercice que le n° 42 de ce type. Pratique en
-      classe : « Faites tous l'exercice n° 42 », et tout le monde retrouve la même correction (tant que le
-      site ne change pas sa façon de tirer les exercices). Les adresses sont celles
-      réservées aux exemples (192.0.2.x, 198.51.100.x, 203.0.113.x) ou des adresses privées (10.x.x.x).
+      Chaque exercice porte un numéro, et le même numéro donne toujours le même énoncé, sur n'importe quel
+      ordinateur. Pratique en classe : « Faites tous l'exercice n° 42 », et tout le monde a la même
+      correction. Seule précaution : choisir aussi le même type. En « tous les types », c'est le numéro qui
+      tire le type : si le n° 42 tombe sur un masque, c'est exactement le n° 42 des exercices de masque.
+      Ces numéros restent valables tant que le site ne change pas sa façon de tirer les exercices. Les
+      adresses sont celles réservées aux exemples (192.0.2.x, 198.51.100.x, 203.0.113.x) ou des adresses
+      privées (10.x.x.x).
     </p>
     <p slot="ingenieur">
       Astuce de calcul mental : la « taille de bloc » vaut 256 moins l'octet du masque où passe la frontière,
@@ -240,17 +243,23 @@ const etapes = [
 
   <section class="final" id="bilan" data-ecran aria-labelledby="titre-final">
     <h2 id="titre-final">Ce qu'il faut retenir</h2>
-    <ol class="questions">
-      <li><strong>Découper, c'est emprunter des bits</strong> à la partie machine : k bits donnent 2<sup>k</sup> sous-réseaux.</li>
-      <li><strong>Chaque sous-réseau est aligné</strong> sur un multiple de sa taille.</li>
-      <li><strong>VLSM : du plus grand bloc au plus petit</strong>, chacun le plus petit bloc qui lui suffit, en comptant les appareils à venir.</li>
-      <li><strong>Tous les sous-réseaux s'utilisent</strong> depuis 1995 ; un /31 peut suffire pour relier deux routeurs.</li>
-      <li><strong>En IPv6, un /64 par réseau local</strong> ; on numérote les réseaux dans le 4ᵉ groupe.</li>
-    </ol>
+    <p>
+      Tout le module tient en un seul geste : déplacer la frontière du masque vers la droite, en prenant
+      des bits à la partie machine. En parts égales, on la déplace d'autant pour chaque sous-réseau. Avec
+      le VLSM, on la place plus ou moins loin selon la taille dont chaque réseau a besoin, en gardant
+      chaque bloc aligné sur un multiple de sa taille.
+    </p>
+    <p>
+      Les exercices le montrent : adresse du réseau, de diffusion, nombre de machines, masque ou préfixe,
+      chaque calcul revient à repérer où passe cette frontière. En IPv6, elle est fixée à /64 pour chaque
+      réseau local : les adresses ne manquent plus, il ne reste qu'à numéroter les réseaux.
+    </p>
     <p>
       Pour revoir les bases : <a href="/modules/adresses-ip/">Adresses IP et masques</a> et <a
       href="/modules/bases/">Compter en binaire, octal et hexadécimal</a>.
     </p>
+
+  <TesteToi slug="sous-reseaux" />
 
   <Sources
     verifie="2026-11-28"

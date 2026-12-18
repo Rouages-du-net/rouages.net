@@ -19,8 +19,10 @@ export const ELEC_MONDE = [
   { annee: '2024', twh: 415, note: 'estimation' },
   { annee: '2025', twh: 485, note: 'estimation' },
   { annee: '2030', twh: 950, note: 'scénario de référence' },
-  { annee: '2035', twh: 1200, note: 'scénario de référence 2025' },
 ];
+// Toutes les valeurs « monde » viennent de la même édition : AIE, Key Questions
+// on Energy and AI (avril 2026). Pour 2035, elle ne donne qu'une fourchette
+// (700 à 1 700 TWh selon les scénarios), dite en texte et non en barre.
 export const ELEC_FRANCE = [
   { annee: '2024', twh: 10, note: 'estimation de modèle (centres en France)' },
   { annee: '2035', twh: 36.7, note: 'scénario « Tendanciel », sans politique de transition' },

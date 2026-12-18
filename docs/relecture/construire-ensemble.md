@@ -47,6 +47,8 @@
 - [ ] **S2** · animation `Galaxies` : deux classes seulement, fiabilité identique pour tous ; les vrais projets pondèrent (dit au 🔴). → Vérifié : rien à changer.
 - [ ] **S3** · animation `Communs` : deux tricheur·ses fixes sans surveillance, aucune triche avec surveillance ; le modèle ne simule pas les sanctions graduées elles-mêmes. Annoncé (« Modèle inventé »). → Vérifié : rien à changer.
 - [ ] **S4** · étape « Des règles », mythe : la tragédie des communs « arrive quand il n'y a pas de règles ». Nuance déjà présente (« les communs ne s'organisent pas tout seuls »). → Vérifié : rien à changer.
+- [ ] **R92-1** · étape `ecrire` : le 🟢 nomme Wikipédia et fait le lien avec le logiciel libre (« beaucoup d'yeux ») ; 🟡 et 🔴 coupés en deux paragraphes, le 🔴 relie aussi le modèle à la relecture du code ; histoire réordonnée (Wikipédia d'abord, puis GNU et Linux comme origine plus ancienne de l'idée). → à relire
+- [ ] **R92-2** · étape `qui-participe` : 🟢 étoffé et concret (à peine plus d'une personne sur dix qui écrit Wikipédia se déclare femme ; une petite minorité fait la carte d'OpenStreetMap ; voix en kinyarwanda et swahili), d'après les chiffres déjà présents en 🟡 et en histoire. → à relire
 
 ## 4. Animations
 

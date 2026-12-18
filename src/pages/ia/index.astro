@@ -65,18 +65,22 @@ const titre = (nom: string) => `Les IA ${nom}`;
         </article>
       ))}
     </div>
-    <h3 class="sous-titre">Bientôt</h3>
-    <ul class="a-venir">
-      {aVenir.map((b) => <li><strong>{titre(b.nom)}</strong> <span>({b.exemples})</span></li>)}
-    </ul>
+    {aVenir.length > 0 && (
+      <>
+        <h3 class="sous-titre">Bientôt</h3>
+        <ul class="a-venir">
+          {aVenir.map((b) => <li><strong>{titre(b.nom)}</strong> <span>({b.exemples})</span></li>)}
+        </ul>
+      </>
+    )}
   </section>
 
   <section aria-labelledby="plus-loin">
     <h2 id="plus-loin">Pour aller plus loin</h2>
     <ul class="a-venir">
       <li><a href="/glossaire/">Le glossaire</a> : les mots de l'IA, expliqués simplement.</li>
-      <li>L'histoire de l'IA, du perceptron aux grands modèles de langage (bientôt).</li>
-      <li>Vrai ou faux ? Les idées reçues sur l'IA, vérifiées (bientôt).</li>
+      <li><a href="/modules/histoire-ia/">L'histoire de l'IA</a>, du perceptron aux grands modèles de langage.</li>
+      <li><a href="/vrai-ou-faux/">Vrai ou faux ?</a> Des idées reçues, vérifiées.</li>
     </ul>
   </section>
 

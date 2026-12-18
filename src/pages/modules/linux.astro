@@ -18,6 +18,7 @@ import QuiPeut from '../../components/animations/linux/QuiPeut.astro';
 import Sudo from '../../components/animations/linux/Sudo.astro';
 import Ssh from '../../components/animations/linux/Ssh.astro';
 import Rebonds from '../../components/animations/linux/Rebonds.astro';
+import TesteToi from '../../components/TesteToi.astro';
 
 // Faits sourcés : voir docs/sources/linux.md.
 const etapes = [
@@ -173,8 +174,8 @@ const etapes = [
       Trois raccourcis à connaître par cœur : <code>.</code> veut dire « ici », <code>..</code> « le dossier
       au-dessus », et <code>~</code> « chez moi », ton dossier personnel. Depuis <code>/home/alice</code>,
       <code>cd ../bob</code> remonte d'un cran puis vise le dossier de bob, <code>/home/bob</code>. Encore faut-il en
-      avoir le droit : sur un Ubuntu récent, chaque dossier personnel est fermé aux autres comptes (on le verra à
-      l'étape 4), et le terminal répond « Permission non accordée ». Et pour ne
+      avoir le droit : sur un Ubuntu récent, chaque dossier personnel est fermé aux autres comptes (l'étape 4
+      explique pourquoi), et le terminal répond « Permission non accordée ». Et pour ne
       jamais te perdre, l'invite du <Terme id="shell">shell</Terme> te rappelle où tu es :
       <code>alice@machine:~/cours$</code> se lit « alice, sur la machine nommée machine, dans
       <code>/home/alice/cours</code> ».
@@ -326,12 +327,20 @@ const etapes = [
       Non plus ? Ceux des autres. » Si la lettre demandée n'y est pas, la porte reste fermée : « Permission non
       accordée ».
     </p>
-    <p slot="curieux">
+    <div slot="curieux">
+    <p>
       Le détail qui piège tout le monde : le noyau s'arrête à la <strong>première</strong> catégorie qui correspond.
       Il ne cumule pas. Un propriétaire qui n'a que <code>r--</code> ne peut pas modifier son propre fichier, même si
       son groupe a <code>rw-</code>. Mais, en tant que propriétaire, il peut changer les droits avec
       <code>chmod</code>. Changer le propriétaire lui-même (<code>chown</code>), seul root le peut.
     </p>
+    <p>
+      C'est aussi ce qui arrête alice devant <code>/home/bob</code>, à l'étape 1. Sur un Ubuntu récent, chaque
+      dossier personnel est créé en <code>750</code> (<code>drwxr-x---</code>). alice n'est pas bob, ni dans le
+      groupe bob : elle tombe dans « les autres », qui n'ont aucune lettre, pas même x, le droit d'entrer dans un
+      dossier.
+    </p>
+    </div>
     <p slot="ingenieur">
       root (UID 0) passe outre les droits de lecture et d'écriture. Pour exécuter un fichier, il lui faut quand même
       qu'au moins une des trois catégories ait le droit x. Pour ouvrir <code>/srv/cours/corrige.md</code>, il faut
@@ -546,6 +555,8 @@ const etapes = [
       <a href="/modules/se-proteger/">Se protéger</a> (chiffrement, clés), <a href="/modules/bases/">Binaire, octal,
       hexadécimal</a>, et le jeu <a href="/jeux/quetes-de-sysadmin/">Quêtes de Sysadmin</a> pour pratiquer.
     </p>
+
+  <TesteToi slug="linux" />
 
   <Sources
     verifie="2026-11-28"

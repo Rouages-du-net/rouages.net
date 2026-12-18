@@ -45,6 +45,7 @@
 - [ ] **S1** · étape « Un réseau de réseaux », 🟢 : paquets « comme des lettres plutôt qu'un coup de téléphone ». Analogie juste (commutation de paquets contre commutation de circuits). → Vérifié : rien à changer.
 - [ ] **S2** · étape « Le web n'est pas internet », 🟢 : liste des autres services (courriels, visios, jeux, applis). Réalité : beaucoup d'applis passent aussi par HTTP ; acceptable. → Vérifié : rien à changer.
 - [ ] **S3** · étape « Des noms », 🔴 : « un serveur sait à qui demander pour le reste ». Simplification de la délégation DNS, détaillée dans « De l'Entrée à la page ». → Vérifié : rien à changer.
+- [ ] **R92-1** · étapes « Un réseau de réseaux », « Des noms plutôt que des numéros », « Le web n'est pas internet », « Internet ailleurs », 🟢 : l'accroche devient concrète, avec des faits repris du 🟡 (CYCLADES, Cerf et Kahn 1974 ; HOSTS.TXT tenu par l'équipe de Feinler, DNS en 1983 ; web au CERN en 1989-1990, Minitel en 1983 ; Kilnam Chon 1982, entreprise de Nii Quaynor 1993, M-Pesa 2007, câbles sous-marins) → à relire
 
 ## 4. Animations
 

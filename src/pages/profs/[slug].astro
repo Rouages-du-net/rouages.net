@@ -42,10 +42,11 @@ const sources = SOURCES_PROFS.filter((s) => [...ids].some((id) => programme(id)?
     <h2>Questions pour la classe</h2>
     <ol>
       {fiche.questions.map((q) => (
-        <li>{q.q} <span class="ou">→ étape <a href={`${module}#${q.etape}`}>{fiche.titresEtapes[q.etape]}</a></span></li>
+        <li>{q.q} <span class="ou">→ étape <a href={`${module}#${q.etape}`}>{fiche.titresEtapes[q.etape]}</a></span>
+          <br /><span class="attendu">Réponse attendue : {q.r}</span></li>
       ))}
     </ol>
-    <p class="note">Les réponses sont dans le module, parfois dans un encart 🟡 ou 🔴 : choisissez le niveau de lecture en conséquence.</p>
+    <p class="note">Les réponses sont dans le module, parfois dans un encart 🟡 ou 🔴 : choisissez le niveau de lecture en conséquence. Ces trois questions forment aussi l’exercice « Teste-toi » en fin de module, réponses repliées : les élèves peuvent s’en servir seul·es pour vérifier ce qu’ils et elles ont retenu. À l’impression du module, les réponses restent repliées.</p>
 
     <h2>Si le temps manque</h2>
     <p>Les étapes à garder en priorité :</p>
@@ -66,5 +67,6 @@ const sources = SOURCES_PROFS.filter((s) => [...ids].some((id) => programme(id)?
   .identite dd { margin: 0; font-weight: 700; }
   .texte li { margin-bottom: 0.45rem; overflow-wrap: anywhere; }
   .ou { color: var(--muted); font-size: 0.9rem; }
+  .attendu { display: inline-block; margin-top: 0.25rem; }
   .note { font-size: 0.9rem; color: var(--muted); }
 </style>

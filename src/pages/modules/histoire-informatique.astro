@@ -11,6 +11,7 @@ import EnBref from '../../components/EnBref.astro';
 import ModeLecture from '../../components/ModeLecture.astro';
 import FriseHistoire from '../../components/FriseHistoire.astro';
 import { FRISE_INFORMATIQUE } from '../../data/histoire-informatique';
+import TesteToi from '../../components/TesteToi.astro';
 
 // Faits sourcés : voir docs/sources/informatique.md.
 const etapes = [
@@ -97,47 +98,60 @@ const etapes = [
   <!-- Étape 1 -->
   <Etape numero={1} titre="Calculer avant les machines" ancre="avant">
     <p slot="decouverte">
-      Bien avant les ordinateurs, il fallait des méthodes pour calculer, et des gens pour le faire.
-      Le savais-tu ? Le mot anglais <em>computer</em> a longtemps désigné un métier : la personne qui
-      fait les calculs à la main.
+      Bien avant les ordinateurs, calculer demandait deux choses : des méthodes, et des gens pour les
+      appliquer. Les méthodes viennent de loin : au IXᵉ siècle, à Bagdad, al-Khwârizmî explique comment
+      calculer avec les chiffres venus d'Inde, et son nom a donné le mot « algorithme ». Les gens, ce
+      sont des calculatrices et des calculateurs, dont c'était le métier : le mot anglais
+      <em>computer</em> a longtemps désigné une personne. À la fin du XIXᵉ siècle, à l'observatoire de
+      Harvard, ce sont surtout des femmes, moins payées que les hommes.
     </p>
     <div slot="curieux">
+      <p>
+        Avant les machines, calculer repose sur deux choses : des méthodes écrites, et des personnes
+        payées pour les appliquer. Commençons par les méthodes.
+      </p>
       <p>
         En Inde, vers le IIᵉ siècle avant notre ère, le traité de métrique de Pingala décrit comment
         lister toutes les combinaisons de syllabes brèves et longues. Des mathématiciens indiens plus
         tardifs y liront une forme d'écriture binaire. Au IXᵉ siècle, à Bagdad, al-Khwârizmî écrit sur
         le calcul avec les chiffres indiens : son nom a donné « algorithme », et son traité
-        d'<em>al-jabr</em>, « algèbre ».
+        d'<em>al-jabr</em>, « algèbre ». En 1424, à Samarcande, al-Kāshī calcule π avec seize décimales
+        exactes, un record pendant environ 180 ans.
       </p>
       <p>
-        À la même époque, les frères Banū Mūsā décrivent un orgue dont la mélodie est codée par des
-        chevilles sur un cylindre interchangeable : une séquence enregistrée, pas encore un calcul. En
-        1206, al-Jazarī détaille cinquante machines, dont des automates musicaux. En 1424, à Samarcande,
-        al-Kāshī calcule π avec seize décimales exactes, un record pendant environ 180 ans.
+        D'autres cherchent à confier une suite d'actions à un mécanisme. Au IXᵉ siècle, les frères Banū
+        Mūsā décrivent un orgue dont la mélodie est codée par des chevilles sur un cylindre
+        interchangeable. En 1206, al-Jazarī détaille cinquante machines, dont des automates musicaux. Ce
+        sont des séquences enregistrées, pas encore des calculs.
       </p>
       <p>
-        En 1843, Ada Lovelace publie ses notes sur la machine analytique de Charles Babbage. La Note G
-        décrit pas à pas le calcul des nombres de Bernoulli par la machine : le premier algorithme
-        publié destiné à une machine. Elle imagine aussi que la machine pourrait manipuler autre chose
-        que des nombres, par exemple de la musique.
+        Les deux fils se rejoignent en 1843 : Ada Lovelace publie ses notes sur la machine analytique de
+        Charles Babbage. La Note G décrit pas à pas le calcul des nombres de Bernoulli par la machine :
+        le premier algorithme publié destiné à une machine. Elle imagine aussi que la machine pourrait
+        manipuler autre chose que des nombres, par exemple de la musique. Mais la machine ne sera jamais
+        construite.
       </p>
       <p>
-        À partir des années 1880, le métier de calculateur se féminise, surtout parce que les femmes
-        sont moins payées. À l'observatoire de Harvard, Williamina Fleming, embauchée en 1881, gagne
-        de 0,25 à 0,50 dollar de l'heure et dirige l'équipe dès 1886. Greenwich recrute ses
-        « Lady Computers » en 1890, et le laboratoire Langley de la NACA (future NASA) forme son premier
-        groupe de calculatrices en 1935.
+        Les calculs restent donc faits à la main, par des personnes dont c'est le métier. À partir des
+        années 1880, ce métier se féminise, surtout parce que les femmes sont moins payées. À
+        l'observatoire de Harvard, Williamina Fleming, embauchée en 1881, gagne de 0,25 à 0,50 dollar de
+        l'heure et dirige l'équipe dès 1886. Greenwich recrute ses « Lady Computers » en 1890, et le
+        laboratoire Langley de la NACA (future NASA) forme son premier groupe de calculatrices en 1935.
       </p>
       <p>
-        Ailleurs aussi. Pour la Carte du Ciel, lancée en 1887 par 18 observatoires, des équipes de femmes
-        mesurent au microscope la position des étoiles : à Paris, Dorothea Klumpke dirige le Bureau des
-        mesures de 1892 à 1901. À Melbourne, en 1898, six mesureuses sont payées 40 livres par an ; à partir de
-        1902, une fonctionnaire fédérale qui se marie doit démissionner. À Calcutta, l'Indian Statistical Institute de P. C. Mahalanobis
-        emploie en 1941 jusqu'à 90 calculateurs humains, des hommes semble-t-il, pour ses enquêtes par
-        sondage. À Moscou, en 1948, 30 à 40 calculateur·rices font les calculs du projet atomique
-        soviétique ; l'une d'elles, Olga Kramer, deviendra programmeuse. Et à Tokyo, en 1946, un employé
-        des Postes armé d'un boulier, Kiyoshi Matsuzaki, bat 4 à 1 un soldat américain équipé d'une
-        calculatrice électrique.
+        On retrouve ce métier partout où il y a beaucoup de calculs à faire. Pour la Carte du Ciel, lancée
+        en 1887 par 18 observatoires, des équipes de femmes mesurent au microscope la position des
+        étoiles : à Paris, Dorothea Klumpke dirige le Bureau des mesures de 1892 à 1901. À Melbourne, en
+        1898, six mesureuses sont payées 40 livres par an ; à partir de 1902, une fonctionnaire fédérale
+        qui se marie doit démissionner.
+      </p>
+      <p>
+        Les statistiques et la physique en ont besoin aussi. À Calcutta, l'Indian Statistical Institute
+        de P. C. Mahalanobis emploie en 1941 jusqu'à 90 calculateurs humains, des hommes semble-t-il,
+        pour ses enquêtes par sondage. À Moscou, en 1948, 30 à 40 calculateur·rices font les calculs du
+        projet atomique soviétique ; l'une d'elles, Olga Kramer, deviendra programmeuse. Et à Tokyo, en
+        1946, un employé des Postes armé d'un boulier, Kiyoshi Matsuzaki, bat 4 à 1 un soldat américain
+        équipé d'une calculatrice électrique.
       </p>
     </div>
     <p slot="ingenieur">
@@ -170,27 +184,37 @@ const etapes = [
   <!-- Étape 2 -->
   <Etape numero={2} titre="Des machines partout dans le monde" ancre="machines">
     <p slot="decouverte">
-      Les premiers ordinateurs électroniques apparaissent dans les années 1940 et 1950. Américains et
-      britanniques ? Pas seulement : on en construit aussi à Kyiv, à Moscou, à Tokyo, à Bombay ou à
-      Buenos Aires.
+      Les premiers ordinateurs électroniques apparaissent dans les années 1940, pendant la guerre et
+      souvent en secret. À Berlin, Konrad Zuse présente en 1941 une machine qui suit un programme. En
+      Angleterre, Colossus aide à déchiffrer les messages allemands. Aux États-Unis, six femmes
+      apprennent à programmer l'ENIAC, sans être citées lors de sa présentation. Après la guerre, on
+      en construit aussi près de Kyiv, à Moscou, à Tokyo, à Bombay ou à Buenos Aires.
     </p>
     <div slot="curieux">
       <p>
-        En 1936, Alan Turing décrit une machine abstraite capable d'imiter toute autre machine de calcul.
-        Pendant la guerre, le chiffre allemand Enigma avait déjà été cassé dès 1932 par trois
-        mathématiciens polonais, Marian Rejewski, Jerzy Różycki et Henryk Zygalski, qui transmettent
-        leurs travaux aux Britanniques et aux Français en juillet 1939. À Bletchley Park, Turing travaille
-        sur l'Enigma navale avec, entre autres, Joan Clarke, qui devient cheffe adjointe de l'équipe en
-        1944. Pour pouvoir l'augmenter, on la classe « linguiste » : « Grade: Linguist, Languages: none! »
+        Cette histoire se déroule en trois temps : la guerre, où les premières machines naissent en
+        secret ; l'après-guerre, où des équipes de plusieurs pays construisent leur propre ordinateur ;
+        puis les pays qui achètent leurs premières machines et forment leurs informaticien·nes.
+      </p>
+      <p>
+        Tout part d'une idée. En 1936, Alan Turing décrit une machine abstraite capable d'imiter toute
+        autre machine de calcul. Puis la guerre fait du calcul une arme. Le chiffre allemand Enigma avait
+        été cassé dès 1932 par trois mathématiciens polonais, Marian Rejewski, Jerzy Różycki et Henryk
+        Zygalski, qui transmettent leurs travaux aux Britanniques et aux Français en juillet 1939.
+      </p>
+      <p>
+        À Bletchley Park, Turing travaille sur l'Enigma navale avec, entre autres, Joan Clarke, qui
+        devient cheffe adjointe de l'équipe en 1944. Pour pouvoir l'augmenter, on la classe
+        « linguiste » : « Grade: Linguist, Languages: none! »
       </p>
       <Illustration id="colossus-wrns" />
       <p>
-        Les premières machines naissent en même temps, en secret ou presque. À Berlin, le 12 mai 1941,
-        Konrad Zuse montre son Z3, une machine à relais qui suit un programme lu sur un film perforé. En
-        1942, dans l'Iowa, John Atanasoff et Clifford Berry achèvent un calculateur électronique qui résout
-        des équations, sans être programmable. À Bletchley Park, le Colossus de l'ingénieur Tommy Flowers
-        déchiffre dès 1944 les messages du haut commandement allemand ; 272 femmes du service féminin de la
-        Royal Navy le font tourner jour et nuit.
+        Les premières machines naissent alors en même temps, en secret ou presque. À Berlin, le 12 mai
+        1941, Konrad Zuse montre son Z3, une machine à relais qui suit un programme lu sur un film
+        perforé. En 1942, dans l'Iowa, John Atanasoff et Clifford Berry achèvent un calculateur
+        électronique qui résout des équations, sans être programmable. À Bletchley Park, le Colossus de
+        l'ingénieur Tommy Flowers déchiffre dès 1944 les messages du haut commandement allemand ; 272
+        femmes du service féminin de la Royal Navy le font tourner jour et nuit.
       </p>
       <Illustration id="eniac-programmeuses" />
       <p>
@@ -199,32 +223,37 @@ const etapes = [
         Ruth Lichterman. Lors de la présentation publique de 1946, personne ne les mentionne.
       </p>
       <p>
-        À l'université de Moscou, l'équipe de Nikolaï Broussentsov met en service fin 1958 Setun, qui
-        calcule en ternaire (−1, 0, +1). À Bombay, l'équipe de R. Narasimhan met en service en 1960 le
-        premier ordinateur conçu et construit en Inde, baptisé TIFRAC en 1962. À Buenos Aires,
-        l'université inaugure en 1961 Clementina, son premier ordinateur scientifique : Rebeca Guber
-        coordonne son achat, et Cecilia Berdichevsky est parmi les premières à la programmer.
+        Deuxième temps : après la guerre, des équipes de plusieurs pays construisent leur propre
+        machine. Près de Kyiv, fin 1951, l'équipe de Sergueï Lebedev met en service la MESM, premier
+        ordinateur électronique à programme enregistré d'URSS ; Ekaterina Chkabara est l'une de ses deux
+        principaux adjoints. En octobre 1955, l'Institut Weizmann, en Israël, met en service WEIZAC ;
+        l'ingénieure Thelma Estrin fait partie de l'équipe.
       </p>
       <p>
-        Près de Kyiv, fin 1951, l'équipe de Sergueï Lebedev met en service la MESM, premier ordinateur
-        électronique à programme enregistré d'URSS ; Ekaterina Chkabara est l'une de ses deux principaux
-        adjoints. Au Japon, l'ingénieur Okazaki Bunji construit presque seul FUJIC (1956), et l'université
-        de Tokyo invente le paramétron, un composant bon marché qui équipera près de la moitié des
-        ordinateurs japonais vers 1959.
+        Au Japon, l'ingénieur Okazaki Bunji construit presque seul FUJIC (1956), et l'université de Tokyo
+        invente le paramétron, un composant bon marché qui équipera près de la moitié des ordinateurs
+        japonais vers 1959. À l'université de Moscou, l'équipe de Nikolaï Broussentsov met en service
+        fin 1958 Setun, qui calcule en ternaire (−1, 0, +1).
       </p>
       <p>
-        En octobre 1955, l'Institut Weizmann, en Israël, met en service WEIZAC ; l'ingénieure Thelma
-        Estrin fait partie de l'équipe. En 1958, l'université nationale du Mexique loue un IBM 650 et
-        vend du temps de calcul pour le payer ; en 1960, la Turquie reçoit le sien pour calculer ses
-        routes. Après la répression de 1966 à Buenos Aires, Manuel Sadosky fonde en Uruguay un centre
-        d'informatique qui forme des informaticien·nes dès 1967. Et en 1972, à São Paulo, une classe de
+        À Bombay, l'équipe de R. Narasimhan met en service en 1960 le premier ordinateur conçu et
+        construit en Inde, baptisé TIFRAC en 1962. À Buenos Aires, l'université inaugure en 1961
+        Clementina, son premier ordinateur scientifique : Rebeca Guber coordonne son achat, et Cecilia
+        Berdichevsky est parmi les premières à la programmer. Et en 1972, à São Paulo, une classe de
         master construit le « Patinho Feio », avec l'ingénieure Edith Ranzini.
       </p>
       <p>
-        En Afrique, les premiers ordinateurs sont importés : dès 1957, l'administration de la province du
-        Cap calcule sur un BTM 1201 la paie de 25 000 enseignant·es. En 1964, IBM ouvre à l'université
-        d'Ibadan, au Nigeria, un centre où des étudiant·es de plusieurs pays apprennent à programmer ; en
-        1989, Adenike Osofisan y devient la première Nigériane docteure en informatique.
+        Troisième temps : ailleurs, on achète ses premières machines, et il faut former celles et ceux qui
+        s'en serviront. En 1958, l'université nationale du Mexique loue un IBM 650 et vend du temps de
+        calcul pour le payer ; en 1960, la Turquie reçoit le sien pour calculer ses routes. Après la
+        répression de 1966 à Buenos Aires, Manuel Sadosky fonde en Uruguay un centre d'informatique qui
+        forme des informaticien·nes dès 1967.
+      </p>
+      <p>
+        En Afrique aussi, les premiers ordinateurs sont importés : dès 1957, l'administration de la
+        province du Cap calcule sur un BTM 1201 la paie de 25 000 enseignant·es. En 1964, IBM ouvre à
+        l'université d'Ibadan, au Nigeria, un centre où des étudiant·es de plusieurs pays apprennent à
+        programmer ; en 1989, Adenike Osofisan y devient la première Nigériane docteure en informatique.
       </p>
     </div>
     <p slot="ingenieur">
@@ -274,7 +303,10 @@ const etapes = [
   <Etape numero={3} titre="Programmer" ancre="programmer">
     <p slot="decouverte">
       Une machine ne sait rien faire sans programme. Au début, on la programme en branchant des câbles
-      ou en écrivant des nombres. Puis arrivent des langages plus proches de nos mots.
+      ou en écrivant des nombres. Dans les années 1950, Grace Hopper et son équipe créent des outils qui
+      traduisent pour la machine des programmes écrits en mots anglais. Puis les logiciels grandissent :
+      au MIT, Margaret Hamilton dirige l'équipe qui écrit celui des missions Apollo, parties sur la
+      Lune.
     </p>
     <div slot="curieux">
       <p>
@@ -338,8 +370,10 @@ const etapes = [
   <Etape numero={4} titre="Puces et petites mains" ancre="puces">
     <p slot="decouverte">
       Les ordinateurs rapetissent grâce aux puces : des millions de transistors gravés sur un morceau de
-      silicium. Il faut les concevoir. Il faut aussi les fabriquer, souvent à la main, et très loin de la
-      Silicon Valley.
+      silicium. Il faut les concevoir : en 1985, à Cambridge, Sophie Wilson et Steve Furber conçoivent
+      les premières puces ARM. Il faut aussi les assembler, souvent à la main, loin de la Silicon
+      Valley : de 1965 à 1975, plus d'un millier de personnes, surtout des femmes navajo, le font dans
+      une usine de Shiprock, en territoire navajo.
     </p>
     <div slot="curieux">
       <p>
@@ -403,8 +437,11 @@ const etapes = [
   <!-- Étape 5 -->
   <Etape numero={5} titre="Des choix politiques" ancre="choix">
     <p slot="decouverte">
-      L'informatique n'est pas qu'une affaire d'ingénieur·es. Des gouvernements ont voulu s'en servir
-      pour planifier l'économie, protéger leur industrie ou écrire leur propre langue.
+      L'informatique n'est pas qu'une affaire d'ingénieur·es. Au Chili, de 1971 à 1973, le gouvernement
+      relie les entreprises nationalisées par un réseau de télex pour les suivre. À Dakar, dans les
+      années 1980, une équipe adapte le langage de programmation LOGO en wolof, pour que l'informatique
+      parle la langue des enfants. En Afrique du Sud, le régime d'apartheid se sert au contraire de
+      l'ordinateur pour ficher la population selon des catégories raciales.
     </p>
     <div slot="curieux">
       <p>
@@ -481,6 +518,8 @@ const etapes = [
       Lamarr et le Wi-Fi, et d'autres idées reçues. Le module <a href="/modules/histoire-internet/">Histoire
       d'internet</a> prolonge cette histoire.
     </p>
+
+  <TesteToi slug="histoire-informatique" />
 
   <Sources
     verifie="2026-11-29"

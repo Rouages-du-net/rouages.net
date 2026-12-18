@@ -42,6 +42,7 @@
 - [ ] **S2** · animation `Eliza` : script français inventé de huit règles plus des relances ; le repli dit « une dizaine de règles ». → Vérifié : ordre de grandeur juste ; rien à changer.
 - [ ] **S3** · étape « La chambre chinoise », 🔴 : quatre objections sur les six de la SEP (« Intuition Reply », « Virtual Mind Reply » omises) ; réponse de Searle donnée pour la seule première. → Vérifié : sélection acceptable ; rien à changer.
 - [ ] **S4** · étape « Des perroquets ? », 🟡 : « Les grands modèles de langage font la même chose à une échelle immensément plus grande ». Réalité : réseaux de neurones et non comptage de mots ; la phrase finale renvoie au module qui l'explique. → Vérifié : acceptable ; rien à changer.
+- [ ] **R92-1** · Animation `Perroquet` (étape `perroquets`), repli sans JavaScript : « une quarantaine de phrases » devient « 38 phrases », comme le 🟢 de l'étape et la note de l'animation (compté dans `CORPUS` de `src/lib/minilm.ts` : 38 lignes). Dans la même phrase, « ce qui suit habituellement le précédent » devient « les deux mots précédents », comme la note de l'animation et le code (`NGramme(CORPUS, 2)`, repli sur le dernier mot seul) → à relire
 
 ## 4. Animations
 

@@ -42,6 +42,7 @@
 - [ ] **S1** · Données inventées (pays imaginaire, glaces, deux quartiers) ; seul l'ordre de grandeur de 2,4 GW par degré vient de RTE. → Vérifié : dit dans les notes des trois animations ; rien à changer.
 - [ ] **S2** · La méthode « corrigée » de la boucle (taux par jour de patrouille + exploration un jour sur cinq) illustre le principe d'Ensign et al. sans être leur intervention exacte. → Vérifié : le 🔴 dit « par exemple » ; dossier complété ; rien à changer.
 - [ ] **S3** · Un seul gestionnaire et une seule variable météo (température) pour la consommation. → Vérifié : simplification annoncée (« un modèle qui tient compte du jour de la semaine et de la température ») ; rien à changer.
+- [ ] **R92-1** · étape `meteo`, 🟢/🟡/🔴 : un paragraphe ajouté à chaque niveau pour annoncer le lien avec la suite (la météo, appuyée sur les lois physiques et les données du passé ; la température prévue resservira pour la consommation ; les étapes suivantes montrent ce qui se passe quand ces appuis manquent : corrélation sans mécanisme, prédiction qui modifie ses propres données). Aucun fait nouveau. → à relire
 
 ## 4. Animations
 

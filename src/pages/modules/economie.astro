@@ -13,6 +13,7 @@ import ModeLecture from '../../components/ModeLecture.astro';
 import Tuyaux from '../../components/animations/economie/Tuyaux.astro';
 import Enchere from '../../components/animations/economie/Enchere.astro';
 import Argent from '../../components/animations/economie/Argent.astro';
+import TesteToi from '../../components/TesteToi.astro';
 
 // Faits sourcés : docs/sources/economie.md.
 const etapes = [
@@ -240,6 +241,15 @@ const etapes = [
         Lewis, écrit : « Si tu ne paies pas, tu n'es pas le client ; tu es le produit que l'on vend. »
       </p>
     </div>
+    <div slot="decide">
+      <p>
+        <strong>Un service essentiel peut-il être public ?</strong> Oui : la gratuité ou les petits prix ne viennent
+        pas toujours d'une entreprise. Au Brésil, la banque centrale a lancé en 2020 le paiement instantané Pix :
+        148 millions de personnes l'utilisent, environ 86 % des adultes. En Inde, le système UPI a traité
+        25,47 milliards de paiements en octobre 2026. En Chine, à l'inverse, deux entreprises privées, Alipay et
+        WeChat Pay, dominent les paiements.
+      </p>
+    </div>
     <p slot="mythes">
       <strong>« Si je paie, je ne suis pas pisté·e. »</strong> Pas forcément : on peut payer un service et être suivi
       quand même. Et l'inverse existe : des services gratuits sans publicité, financés par des dons ou des impôts.
@@ -247,7 +257,8 @@ const etapes = [
     <p slot="retenir">
       « Gratuit » veut dire « payé par quelqu'un d'autre » : un annonceur, des donateur·rices ou
       l'argent public. Une plateforme attire deux publics à la fois, et plus un service a
-      d'utilisateur·rices, plus il vaut : cela avantage ceux qui sont déjà gros.
+      d'utilisateur·rices, plus il vaut : cela avantage ceux qui sont déjà gros. Des infrastructures
+      publiques, comme le paiement Pix au Brésil, montrent qu'une autre voie existe.
     </p>
   </Etape>
 
@@ -313,18 +324,10 @@ const etapes = [
       publicité et de pistage. Ou les cookies tiers : Google avait annoncé leur fin, y a renoncé, puis a abandonné en
       octobre 2025 la plupart des technologies censées les remplacer.
     </p>
-    <div slot="decide">
-      <p>
-        Des infrastructures peuvent aussi être publiques. Au Brésil, la banque centrale a lancé en 2020 le paiement
-        instantané Pix : 148 millions de personnes l'utilisent, environ 86 % des adultes. En Inde, le système UPI a
-        traité 25,47 milliards de paiements en octobre 2026. En Chine, à l'inverse, deux entreprises privées, Alipay et
-        WeChat Pay, dominent les paiements.
-      </p>
-    </div>
     <p slot="retenir">
       Une entreprise qui contrôle le navigateur le plus utilisé peut tester ses idées en grandeur
       nature, puis les faire devenir des normes. Le résultat peut être utile à tous, mais c'est aussi
-      du pouvoir. Des infrastructures publiques montrent qu'une autre voie existe.
+      du pouvoir.
     </p>
   </Etape>
 
@@ -335,15 +338,17 @@ const etapes = [
       <li><strong>Le cloud est concentré</strong> : trois entreprises américaines en détiennent plus de la moitié.</li>
       <li><strong>Une publicité se vend en une fraction de seconde</strong>, et des données sur toi circulent à chaque enchère.</li>
       <li><strong>La publicité finance Google et Meta</strong> ; le cloud fait l'essentiel du résultat d'Amazon.</li>
-      <li><strong>« Gratuit » veut dire « payé par quelqu'un d'autre »</strong> : annonceurs, donateur·rices ou argent public.</li>
+      <li><strong>« Gratuit » veut dire « payé par quelqu'un d'autre »</strong> : annonceurs, donateur·rices ou argent public ; des infrastructures publiques montrent une autre voie.</li>
       <li><strong>Des autorités surveillent les monopoles</strong>, avec des résultats qui se jouent souvent devant les tribunaux.</li>
-      <li><strong>Une entreprise dominante peut écrire la règle</strong> ; des infrastructures publiques montrent une autre voie.</li>
+      <li><strong>Une entreprise dominante peut écrire la règle</strong>, en testant ses idées avant d'en faire des normes.</li>
     </ol>
     <p>
       Pour aller plus loin : <a href="/institutions/">les institutions</a> et la carte des rapports de force,
       <a href="/modules/pagerank/">PageRank</a> (procès Google), <a href="/modules/etats-regulation/">États et
       régulation</a> (DSA, DMA, neutralité), <a href="/modules/materialite/">La matérialité du numérique</a>.
     </p>
+
+  <TesteToi slug="economie" />
 
   <Sources
     verifie="2026-11-29"

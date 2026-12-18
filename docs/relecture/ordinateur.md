@@ -74,6 +74,8 @@
 - [ ] **S6** · étape « Les langages », histoire : Hopper « écrit en 1952 l'un des premiers compilateurs ». Réalité (`informatique.md`) : au sens de 1952, le « compilateur » A-0 est surtout un assembleur et éditeur de liens de sous-programmes. → Corrigé le 29/11/2026 : « l'un des premiers « compilateurs » (au sens de l'époque, un assembleur de sous-programmes) ».
 - [ ] **S7** · animation `Traduction` : la ligne Python `total = 2 + 3` est « traduite par un compilateur » en RISC-V. Réalité : Python est le plus souvent interprété (CPython, bytecode). → Corrigé le 29/11/2026 : note ajoutée dans l'animation et dans le repli (« Python est le plus souvent interprété… ce que ferait un compilateur, par exemple pour la même ligne écrite en C »).
 - [ ] **S8** · bilan : « 8 cœurs : 8 processeurs dans une puce ». Réalité : les cœurs partagent caches et contrôleurs ; beaucoup de puces mêlent cœurs performants et économes. Acceptable. → Vérifié : acceptable ; rien à changer.
+- [ ] **R92-1** · étape `transistor`, 🟢 étoffé en deux paragraphes (l'interrupteur commandé par la grille ; 2 300 transistors en 1971 contre 208 milliards en 2024, loi de Moore) pour couvrir les deux parties de l'animation ; 🟡 coupé en deux paragraphes (MOS ; Moore). → à relire
+- [ ] **R92-2** · étape `transistor`, encart « Qui décide ? » : même contenu, recentré sur une question (qui fabrique les puces) et coupé en deux paragraphes (fondeurs ; restrictions d'exportation). → à relire
 
 ## 4. Animations
 

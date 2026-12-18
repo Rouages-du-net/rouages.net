@@ -38,6 +38,7 @@
 - [ ] **S1** · animation `Polis` : deux camps seulement, K = 2 au lieu de 100 puis quelques groupes ; « consensus » = plus de 60 % d'accord dans chaque groupe (critère inventé ; Polis a ses propres mesures). Annoncé (« Phrases et votes inventés »). → Vérifié : rien à changer.
 - [ ] **S2** · animation `Pont` : factorisation à un facteur, 80 évaluateur·rices, seuil 0,30 (annoncé : « 0,40 dans le vrai ») ; descente de gradient simple, sans les filtres et modèles multiples de X. → Vérifié : rien à changer.
 - [ ] **S3** · animation `Tirage` : deux critères (âge, diplôme), envie de participer inventée ; les refus des personnes tirées ne sont pas simulés (dit au 🔴). → Vérifié : rien à changer.
+- [ ] **R92-1** · étape `porto-alegre`, 🟢 : « Pas d'algorithme ici » remplacé par le lien avec les étapes précédentes (même problème, rassembler les avis ; des règles fixées à l'avance appliquées à la main, le même genre de travail que Polis ou les notes de la communauté confient à un algorithme). 🟡 : les règles d'agrégation « jouent le rôle de l'algorithme des étapes précédentes ». Aucun fait nouveau. → à relire
 
 ## 4. Animations
 

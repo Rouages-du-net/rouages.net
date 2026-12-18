@@ -18,6 +18,7 @@ import Memoire from '../../components/animations/Memoire.astro';
 import Horloge from '../../components/animations/Horloge.astro';
 import MiniProcesseur from '../../components/animations/MiniProcesseur.astro';
 import Traduction from '../../components/animations/Traduction.astro';
+import TesteToi from '../../components/TesteToi.astro';
 
 // Chiffres sourcés : voir docs/sources/ordinateur.md.
 const echelle = [
@@ -157,16 +158,23 @@ const etapes = [
     <Transistor slot="animation" echelle={echelle} />
     <p slot="decouverte">
       Un <Terme id="transistor">transistor</Terme>, c'est un interrupteur sans pièce mobile. On le commande avec de
-      l'électricité au lieu d'un doigt. La puce d'un ordinateur portable récent en contient des
-      dizaines de milliards, gravés dans du silicium.
+      l'électricité au lieu d'un doigt : une petite tension sur une de ses pattes, la <em>grille</em>, et le courant
+      passe ; pas de tension, il ne passe pas. Courant qui passe : 1. Courant bloqué : 0.
+    </p>
+    <p slot="decouverte">
+      Ces interrupteurs sont gravés par milliards dans du silicium. Le premier microprocesseur d'Intel, en 1971, en
+      comptait 2 300 ; une puce graphique de 2024 en compte 208 milliards. Pendant des décennies, ce nombre a
+      doublé environ tous les deux ans : c'est la « loi de Moore », que montre la seconde partie de l'animation.
     </p>
     <p slot="curieux">
       Presque toutes les puces utilisent des transistors MOS : une tension sur la
       <em>grille</em> ouvre un canal dans le silicium, et le courant passe entre la
-      <em>source</em> et le <em>drain</em>, comme un robinet. En 1965, Gordon Moore remarque que
-      le nombre de composants par puce double à peu près chaque année. En 1975, il corrige :
-      tous les deux ans. Une loi de la nature ? Non : un objectif que toute l'industrie s'est
-      efforcée de tenir.
+      <em>source</em> et le <em>drain</em>, comme un robinet.
+    </p>
+    <p slot="curieux">
+      En 1965, Gordon Moore remarque que le nombre de composants par puce double à peu près
+      chaque année. En 1975, il corrige : tous les deux ans. Une loi de la nature ? Non : un
+      objectif que toute l'industrie s'est efforcée de tenir.
     </p>
     <p slot="ingenieur">
       Logique CMOS : chaque porte associe des transistors N et P. Les noms de procédés
@@ -189,15 +197,20 @@ const etapes = [
         réserve navajo de Shiprock.
       </p>
     </div>
-    <p slot="decide">
-      <strong>État au 29 novembre 2026.</strong> Les fondeurs : la taïwanaise TSMC réalisait au
-      2ᵉ trimestre 2026 environ 72 % du chiffre d'affaires des dix plus grands. ASML (Pays-Bas)
-      est la seule entreprise à construire les machines de lithographie EUV. En octobre 2022,
-      les États-Unis ont commencé à restreindre l'exportation vers la Chine de puces avancées et
-      de machines pour les fabriquer, au nom de leur sécurité nationale ; les Pays-Bas ont ajouté
-      leurs propres règles en 2023. Le ministère chinois du Commerce s'y est « fermement »
-      opposé, y voyant de l'« intimidation technologique ». Ces règles changent souvent.
-    </p>
+    <div slot="decide">
+      <p>
+        <strong>État au 29 novembre 2026.</strong> Qui fabrique ces milliards de transistors ? Très peu
+        d'entreprises. La taïwanaise TSMC réalisait au 2ᵉ trimestre 2026 environ 72 % du chiffre d'affaires
+        des dix plus grands fondeurs. ASML (Pays-Bas) est la seule entreprise à construire les machines de
+        lithographie EUV.
+      </p>
+      <p>
+        En octobre 2022, les États-Unis ont commencé à restreindre l'exportation vers la Chine de puces
+        avancées et de machines pour les fabriquer, au nom de leur sécurité nationale ; les Pays-Bas ont
+        ajouté leurs propres règles en 2023. Le ministère chinois du Commerce s'y est « fermement » opposé,
+        y voyant de l'« intimidation technologique ». Ces règles changent souvent.
+      </p>
+    </div>
     <ul slot="mythes">
       <li><strong>« Une puce en 3 nm a des transistors de 3 nm. »</strong> Non : c'est un nom de génération, aucune pièce ne mesure 3 nanomètres.</li>
       <li><strong>« La loi de Moore dit que la puissance double tous les 18 mois. »</strong> Non : elle parle du nombre de composants. Et Moore lui-même l'a dit en 1997 : « Je n'ai jamais dit 18 mois. »</li>
@@ -498,6 +511,8 @@ const etapes = [
         <tr><td>Architecture x86 ou ARM</td><td><a href="#processeur">6 — Le processeur</a> : la liste des instructions qu'il comprend.</td></tr>
       </tbody>
     </table>
+
+  <TesteToi slug="ordinateur" />
 
   <Sources
     verifie="2026-11-29"

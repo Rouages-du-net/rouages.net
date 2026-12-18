@@ -43,6 +43,7 @@
 - [ ] **S2** · étape « Ce qui est frais » : les votes inventés suivent une courbe 8 × élan × (1 − e^(−âge/8)) ; votes négatifs absents (Reddit soustrait les votes contre). Acceptable ; annoncé (« Publications et votes inventés »). → Vérifié : rien à changer.
 - [ ] **S3** · étape « Les avis en J » : opinions en cloche approchée par la somme de trois tirages ; probabilités d'achat (logistique) et d'écriture (quadratique) inventées. Annoncé (« Simulation : 5 000 opinions inventées »). → Vérifié : rien à changer.
 - [ ] **S4** · bilan : « Une note n'est pas une mesure de qualité » : formulation forte mais expliquée (« c'est le résultat d'un calcul, appliqué à des avis écrits par certaines personnes »). → Vérifié : rien à changer.
+- [ ] **R92-1** · Animation `Intervalle` (étape `prudence`), repli sans JavaScript : « la vraie part pourrait tout aussi bien être de 40 % » devient « n'être que d'environ 34 % », comme le mythe de l'étape et le repli de `Palmares`. Recalculé avec `wilson()` de `src/lib/notes.ts` (z = 1,96) : 2 sur 2 → 0,342, borne basse que l'animation affiche (« de 34 % à 100 % ») ; 100 sur 101 → 0,946, donc « au moins 94 % » reste juste → à relire
 
 ## 4. Animations
 

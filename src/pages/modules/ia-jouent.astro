@@ -12,6 +12,7 @@ import ModeLecture from '../../components/ModeLecture.astro';
 import Arbre from '../../components/animations/jeux/Arbre.astro';
 import Menace from '../../components/animations/jeux/Menace.astro';
 import MonteCarlo from '../../components/animations/jeux/MonteCarlo.astro';
+import TesteToi from '../../components/TesteToi.astro';
 
 // Faits sourcés : voir docs/sources/ia-jouer.md et docs/sources/ia-intro.md.
 const etapes = [
@@ -195,14 +196,18 @@ const etapes = [
     <p slot="decouverte">
       Au go, l'arbre est bien trop grand, même pour voir quelques coups à l'avance. Alors voici une
       idée étonnante : jouer au hasard. Pour chaque coup possible, finis des parties n'importe
-      comment, et compte combien sont gagnées.
+      comment, et compte combien sont gagnées. L'animation essaie cette idée sur le morpion, pas sur
+      le go : au morpion, on connaît le meilleur coup, et tu peux donc vérifier si le hasard l'a
+      trouvé.
     </p>
     <p slot="curieux">
       Une partie jouée au hasard ne veut rien dire. Des centaines, si : après un bon coup, on gagne
       plus souvent, même quand la suite est jouée n'importe comment. C'est la méthode de
       Monte-Carlo, du nom du casino. AlphaGo l'a combinée avec deux <Terme
       id="neurone-artificiel">réseaux de neurones</Terme> : l'un propose les coups les plus
-      prometteurs à explorer, l'autre estime qui va gagner sans finir la partie.
+      prometteurs à explorer, l'autre estime qui va gagner sans finir la partie. L'animation, elle,
+      applique la méthode de Monte-Carlo seule, sur des positions de morpion, où le verdict exact est
+      connu : on voit ainsi quand le hasard se trompe.
     </p>
     <p slot="ingenieur">
       La recherche arborescente Monte-Carlo construit l'arbre petit à petit, en explorant davantage
@@ -210,7 +215,9 @@ const etapes = [
       2017, AlphaZero a supprimé les parties jouées au hasard et toute connaissance humaine : à
       partir des seules règles, en jouant contre lui-même, il atteint selon DeepMind un niveau
       surhumain en moins de 24 heures aux échecs, au shogi (les échecs japonais) et au go, grâce à
-      une puissance de calcul considérable.
+      une puissance de calcul considérable. L'animation n'en montre que la brique de base, sur des
+      positions de morpion : des parties finies au hasard pour chaque case libre, sans arbre ni
+      réseau, comparées au verdict exact du minimax.
     </p>
     <div slot="histoire">
       <p>
@@ -342,6 +349,8 @@ const etapes = [
       recherche, et l'étape « Apprendre par essais et erreurs » de <a
       href="/modules/ia/#recompenses">L'IA, c'est quoi ?</a> l'apprentissage par renforcement.
     </p>
+
+  <TesteToi slug="ia-jouent" />
 
   <Sources
     verifie="2026-11-29"

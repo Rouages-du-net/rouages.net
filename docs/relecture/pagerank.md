@@ -43,6 +43,7 @@
 - [ ] **S1** · étape « Un lien, une voix ? », 🟢 : « un lien, c'est comme une recommandation ». Réalité : beaucoup de liens sont neutres ou critiques ; le bilan pose la question (« un lien est-il vraiment un vote ? »). → Vérifié : rien à changer.
 - [ ] **S2** · animations : petit web de sept pages inventées, sans pages pendantes. La note le dit. → Vérifié : rien à changer.
 - [ ] **S3** · animation `Ferme` : TrustRank réduit à « repartir du wiki et de la mairie ». Réalité : l'article de 2004 choisit et pondère 178 sites et propage la confiance avec amortissement ; le 🔴 l'explique. → Vérifié : rien à changer.
+- [ ] **R92-1** · Sources : les deux entrées « mémoire du gouvernement » (D.C. Cir. n° 26-5023) sont fusionnées. Ce sont deux versions du même mémoire (« Response Brief and Opening Brief on Cross-Appeal for the United States », déposé le 28 juillet 2026, puis sa version finale du 21 octobre 2026 ; `recommander-sans-ia.md` n° 45, `mises-a-jour-2026-11-25.md`). Vérifié le 18 décembre 2026 : les deux adresses du DOJ (`media/1454586` et `media/1470911`) servent aujourd'hui le même PDF, « Final Response Brief… », Document #2199506, déposé le 21/10/2026, 173 pages, texte identique. Entrée gardée : `media/1454586` et son archive du 8 octobre 2026 (version de juillet, non rouverte : Wayback injoignable ce jour), titre « (déposé le 28 juillet 2026, version finale du 21 octobre 2026) » ; entrée `media/1470911` retirée → à relire
 
 ## 4. Animations
 
