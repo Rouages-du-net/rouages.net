@@ -2261,7 +2261,7 @@ export const FICHES_PROFS: FicheProf[] = [
     ],
     "titresEtapes": {
       "mot-de-passe": "Ton mot de passe",
-      "comptes": "Tes comptes : fuites, double authentification, passkeys",
+      "comptes": "Tes comptes : quand les mots de passe fuient",
       "cle-publique": "La clé publique : un secret partagé en public"
     }
   },

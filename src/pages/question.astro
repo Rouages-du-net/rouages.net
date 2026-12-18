@@ -20,7 +20,7 @@ const EXEMPLES = [
   <p class="tag">Question au cours</p>
   <h1>Pose ta question</h1>
   <p class="chapo">
-    Écris ta question comme elle te vient. Le site cherche les mots importants dans tous les modules et te montre
+    Écris ta question comme elle te vient. Le site cherche les mots importants dans toutes ses pages et te montre
     les passages qui en parlent, avec leur lien. Pas d'IA qui invente une réponse : tu lis les vrais passages, et
     leurs sources sont en bas de chaque page.
   </p>
@@ -37,7 +37,7 @@ const EXEMPLES = [
   </p>
   <p class="etat" aria-live="polite" data-etat>
     Sans JavaScript, la question au cours n'est pas disponible : le <a href="/glossaire/">glossaire</a> et
-    l'<a href="/notions/">index des notions</a> donnent accès à tous les modules.
+    l'<a href="/notions/">index des notions</a> mènent aux modules qui expliquent chaque mot.
   </p>
   <section class="definitions" aria-labelledby="t-def" data-definitions hidden>
     <h2 id="t-def">Dans le glossaire</h2>
@@ -78,7 +78,7 @@ const EXEMPLES = [
       await pagefind.options({ excerptLength: 30 });
       return pagefind;
     } catch {
-      etat.textContent = 'La question au cours n’est pas disponible pour le moment. Utilisez le glossaire ou l’index des notions.';
+      etat.textContent = 'La question au cours n’est pas disponible pour le moment. Essaie le glossaire ou l’index des notions.';
       return null;
     }
   }

@@ -59,12 +59,14 @@ const aVenir = MODULES.filter((m) => !m.lien);
     </section>
   )}
 
-  <section aria-labelledby="bientot">
-    <h2 id="bientot">{disponibles.length > 0 ? 'Bientôt' : 'Les modules prévus'}</h2>
-    <ul class="a-venir">
-      {aVenir.map((m) => <li><strong>{m.titre}</strong> <span>({m.idee})</span></li>)}
-    </ul>
-  </section>
+  {aVenir.length > 0 && (
+    <section aria-labelledby="bientot">
+      <h2 id="bientot">{disponibles.length > 0 ? 'Bientôt' : 'Les modules prévus'}</h2>
+      <ul class="a-venir">
+        {aVenir.map((m) => <li><strong>{m.titre}</strong> <span>({m.idee})</span></li>)}
+      </ul>
+    </section>
+  )}
 
   <section aria-labelledby="ailleurs">
     <h2 id="ailleurs">Déjà sur le site</h2>

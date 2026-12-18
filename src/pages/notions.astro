@@ -23,7 +23,7 @@ const modules: Module[] = Object.entries(sources).map(([chemin, texte]) => {
   const etapes = morceaux.map((m) => ({
     titre: m.match(/titre="([^"]+)"/)?.[1] ?? '',
     ancre: m.match(/ancre="([^"]+)"/)?.[1] ?? '',
-    termes: [...m.matchAll(/<Terme id="([^"]+)"/g)].map((x) => x[1]),
+    termes: [...m.matchAll(/<Terme\s+id="([^"]+)"/g)].map((x) => x[1]),
   })).filter((e) => e.ancre);
   return { slug, titre, etapes };
 }).sort((a, b) => a.titre.localeCompare(b.titre, 'fr'));
@@ -62,7 +62,7 @@ const fiches = trier(FICHES, (f) => f.idee.replace(/^[«\s]+/, ''));
   <p class="chapo">
     Toutes les notions du site, rangées de A à Z, avec les étapes des modules où elles sont expliquées ;
     puis les personnes citées dans les frises, les idées reçues et le sommaire de chaque module. Pour
-    chercher un mot partout, utilisez la <a href="/recherche/">recherche</a>.
+    chercher un mot partout, utilise la <a href="/recherche/">recherche</a>.
   </p>
 
   <nav class="sommaire" aria-label="Parties de l'index">

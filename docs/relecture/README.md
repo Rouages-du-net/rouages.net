@@ -123,3 +123,22 @@ date de relecture se remplit à la validation (`src/data/relecture.ts`).
 | Se protéger : mots de passe, hameçonnage, chiffrement, mises à jour | [se-proteger.md](se-proteger.md) | 69 | 4 | — |
 | Surveillance et vie privée | [surveillance-vie-privee.md](surveillance-vie-privee.md) | 20 | 2 | — |
 | Une machine peut-elle penser ? | [machine-pense.md](machine-pense.md) | 34 | 0 | — |
+
+### Autres pages
+
+Pages qui ne sont pas des modules : elles n’affichent pas de bandeau « en construction », mais leurs
+faits se relisent de la même façon.
+
+| Page | Grille | Cases | À trancher | Relu le |
+|---|---|---|---|---|
+| Qui décide : les institutions d’internet | [institutions.md](institutions.md) | 84 | 4 | — |
+| Vrai ou faux ? | [vrai-ou-faux.md](vrai-ou-faux.md) | 109 | 10 | — |
+| Accueil | [accueil.md](accueil.md) | 48 | 3 | — |
+| Page d’entrée : L’IA | [page-ia.md](page-ia.md) | 42 | 3 | — |
+| Page d’entrée : Recommandation | [page-recommandation.md](page-recommandation.md) | 25 | 0 | — |
+| Page d’entrée : Intelligence collective | [page-intelligence-collective.md](page-intelligence-collective.md) | 29 | 2 | — |
+| Page d’entrée : Penser la technique | [page-penser-la-technique.md](page-penser-la-technique.md) | 29 | 1 | — |
+| Index des notions | [notions.md](notions.md) | 20 | 3 | — |
+| Pose ta question | [question.md](question.md) | 25 | 2 | — |
+| Glossaire | [glossaire.md](glossaire.md) | 150 | 4 | — |
+| Coin des profs (pages, fiches et réponses de « Teste-toi ») | [profs.md](profs.md) | 138 | 4 | — |
