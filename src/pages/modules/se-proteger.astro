@@ -23,7 +23,8 @@ import Sauvegarde from '../../components/animations/proteger/Sauvegarde.astro';
 // Faits sourcés : voir docs/sources/se-proteger.md.
 const etapes = [
   { ancre: 'mot-de-passe', court: 'Ton mot de passe' },
-  { ancre: 'comptes', court: 'Tes comptes' },
+  { ancre: 'comptes', court: 'Les fuites' },
+  { ancre: 'double-authentification', court: 'Double authentification' },
   { ancre: 'arnaques', court: 'Les arnaques' },
   { ancre: 'chiffrer', court: 'Chiffrer' },
   { ancre: 'cle-publique', court: 'La clé publique' },
@@ -55,7 +56,8 @@ const etapes = [
     </p>
     <ol start="0">
       <li><a href="#mot-de-passe">Ton mot de passe</a> : qu'est-ce qui rend un mot de passe difficile à deviner ?</li>
-      <li><a href="#comptes">Tes comptes : fuites, double authentification, passkeys</a> : que faire quand des mots de passe fuient, et pourquoi une passkey résiste-t-elle aux faux sites ?</li>
+      <li><a href="#comptes">Tes comptes : quand les mots de passe fuient</a> : que deviennent les mots de passe volés, et comment savoir si le tien a fui sans le dévoiler ?</li>
+      <li><a href="#double-authentification">Double authentification et passkeys</a> : que vaut une deuxième preuve, et pourquoi une passkey résiste-t-elle aux faux sites ?</li>
       <li><a href="#arnaques">Hameçonnage et arnaques</a> : comment reconnaître un message piégé, et quel réflexe adopter ?</li>
       <li><a href="#chiffrer">Chiffrer : plus de deux mille ans d'histoire</a> : comment cache-t-on un message, et comment l'a-t-on cassé ?</li>
       <li><a href="#cle-publique">La clé publique : un secret partagé en public</a> : comment deux inconnus se mettent-ils d'accord sur un secret sous les yeux de tout le monde ?</li>
@@ -124,37 +126,90 @@ const etapes = [
   </Etape>
 
   <!-- Étape 1 -->
-  <Etape numero={1} titre="Tes comptes : fuites, double authentification, passkeys" ancre="comptes">
+  <Etape numero={1} titre="Tes comptes : quand les mots de passe fuient" ancre="comptes">
     <div slot="observer">
       <p>
-        Première animation : clique sur un mot d'exemple. Son empreinte est calculée chez toi ;
-        regarde la ligne « Envoyé au service » : seuls les 5 premiers caractères partiraient, le
-        reste est « Gardé chez toi ». On peut ainsi vérifier un mot de passe sans le dévoiler.
-        Seconde animation : avance avec « Suivant ▶ » et compare les deux colonnes face à un faux
-        site. Le mot de passe et le code sont relayés par l'escroc ; la passkey, liée au vrai
-        domaine, ne marche pas sur le faux.
+        Clique sur un mot d'exemple. Son empreinte est calculée chez toi ; regarde la ligne
+        « Envoyé au service » : seuls les 5 premiers caractères partiraient, le reste est « Gardé
+        chez toi ». On peut ainsi vérifier un mot de passe sans le dévoiler.
       </p>
     </div>
-    <div slot="animation">
-      <Kanonymat />
-      <Passkey />
-    </div>
+    <Kanonymat slot="animation" />
     <p slot="decouverte">
-      Des bases de données fuient régulièrement. Des robots essaient alors les mêmes identifiants sur d'autres
-      sites. Voilà pourquoi un mot de passe réutilisé est dangereux. La <Terme id="double-authentification">double
-      authentification</Terme> ajoute une deuxième preuve : un mot de passe volé ne suffit plus.
+      Les sites que tu utilises se font parfois voler leur base de données : adresses, mots de
+      passe, parfois plus. Des robots essaient ensuite les mêmes identifiants sur d'autres sites.
+      Voilà pourquoi un mot de passe réutilisé est dangereux : une seule fuite ouvre tous les
+      comptes où tu l'as recopié.
+    </p>
+    <p slot="decouverte">
+      Pour savoir si un mot de passe a déjà fui, il existe des services de vérification. L'astuce
+      montrée dans l'animation : ton mot de passe ne quitte jamais ton appareil.
     </p>
     <p slot="curieux">
       Le service Have I Been Pwned recense 17,9 milliards de comptes fuités dans 1 055 fuites (état au 29 novembre
-      2026), dont celles de Free Mobile et de Bouygues Telecom. La CNIL a sanctionné en janvier 2026 France Travail
-      (5 millions d'euros) et Free (42 millions) pour des protections insuffisantes. Le code par SMS vaut mieux que
-      rien, mais l'ANSSI le déconseille : un escroc peut se faire attribuer ton numéro (« SIM swap »).
+      2026), dont celles de Free Mobile et de Bouygues Telecom. Ce sont des comptes, pas des personnes : une même
+      adresse figure dans plusieurs fuites.
+    </p>
+    <p slot="curieux">
+      La CNIL a sanctionné en janvier 2026 France Travail (5 millions d'euros) et Free (42 millions) pour des
+      protections insuffisantes. Rejouer ainsi des identifiants volés s'appelle le « bourrage d'identifiants »
+      (<em lang="en">credential stuffing</em>).
     </p>
     <p slot="ingenieur">
-      Une <Terme id="passkey">passkey</Terme> est une paire de clés liée au domaine du site : elle ne fonctionne pas
-      sur un faux site. Le NIST le résume : « l'authentification par code à usage unique ne résiste pas au
-      hameçonnage », les passkeys si. Selon l'alliance FIDO, qui les promeut, 36 % des connexions chez quinze grands
-      services passaient par une passkey en 2026.
+      Pour vérifier un mot de passe, le navigateur calcule localement son empreinte SHA-1 et n'envoie que ses 5 premiers
+      caractères hexadécimaux. Le serveur renvoie tous les suffixes qui commencent ainsi (environ 800), avec leur
+      nombre d'apparitions ; la comparaison se fait chez toi. C'est le <em>k-anonymat</em> : ta requête se perd dans
+      un tiroir parmi 16⁵ = 1 048 576.
+    </p>
+    <p slot="verifie">
+      Pour savoir si ton adresse figure dans une fuite connue, le service haveibeenpwned.com la vérifie (c'est ton
+      choix : cela revient à lui donner ton adresse). Pour un mot de passe, il utilise le principe montré dans
+      l'animation : seuls 5 caractères de l'empreinte partent.
+    </p>
+    <p slot="retenir">
+      Les bases de données fuient, et des robots essaient ensuite les mêmes identifiants
+      ailleurs : un mot de passe réutilisé est dangereux. On peut vérifier s'il a fui sans
+      jamais l'envoyer, et le changer s'il figure dans une fuite.
+    </p>
+  </Etape>
+
+  <!-- Étape 2 -->
+  <Etape numero={2} titre="Double authentification et passkeys" ancre="double-authentification">
+    <div slot="observer">
+      <p>
+        Avance avec « Suivant ▶ » et compare les deux colonnes face à un faux site. Le mot de
+        passe et le code sont relayés par l'escroc ; la passkey, liée au vrai domaine, ne marche
+        pas sur le faux.
+      </p>
+    </div>
+    <Passkey slot="animation" />
+    <p slot="decouverte">
+      La <Terme id="double-authentification">double authentification</Terme> ajoute une deuxième preuve au mot de
+      passe : un code reçu par SMS, un code d'appli, une validation sur ton téléphone. Un mot de passe volé ne suffit
+      plus.
+    </p>
+    <p slot="decouverte">
+      Mais si tu tapes ce code sur un faux site, l'escroc peut le relayer aussitôt au vrai. La passkey, elle, est
+      liée à l'adresse du vrai site : sur un faux, elle ne fonctionne tout simplement pas.
+    </p>
+    <p slot="curieux">
+      Le code par SMS vaut mieux que rien : dans une étude de Google en 2019, un code envoyé au numéro de récupération a bloqué tous les robots, 96 % du
+      hameçonnage de masse et 76 % des attaques ciblées. Mais l'ANSSI le déconseille : un escroc peut se faire
+      attribuer ton numéro (« SIM swap »).
+    </p>
+    <p slot="curieux">
+      Un code d'appli ne passe pas par le réseau téléphonique, mais il se relaie aussi bien qu'un SMS sur un faux
+      site. Seules les passkeys et les clés physiques résistent à ce relais.
+    </p>
+    <p slot="ingenieur">
+      Une <Terme id="passkey">passkey</Terme> est une paire de clés : le site ne garde que la clé publique, l'appareil
+      signe un défi avec la clé privée. Chaque clé est liée au domaine du site, donc un faux site ne peut pas demander
+      la signature pour le vrai.
+    </p>
+    <p slot="ingenieur">
+      Le NIST le résume : « l'authentification par code à usage unique ne résiste pas au hameçonnage », les passkeys
+      si. Selon l'alliance FIDO, qui les promeut, 36 % des connexions chez quinze grands services passaient par une
+      passkey en 2026.
     </p>
     <div slot="histoire">
       <p>
@@ -164,20 +219,15 @@ const etapes = [
         physique.
       </p>
     </div>
-    <p slot="verifie">
-      Pour savoir si ton adresse figure dans une fuite connue, le service haveibeenpwned.com la vérifie (c'est ton
-      choix : cela revient à lui donner ton adresse). Pour un mot de passe, il utilise le principe montré dans
-      l'animation : seuls 5 caractères de l'empreinte partent.
-    </p>
     <p slot="retenir">
-      Les bases de données fuient, et des robots essaient ensuite les mêmes identifiants
-      ailleurs : un mot de passe réutilisé est dangereux. La double authentification ajoute une
-      deuxième preuve ; la passkey va plus loin, car elle ne fonctionne pas sur un faux site.
+      La double authentification ajoute une deuxième preuve : active-la partout. Un code peut
+      encore être relayé depuis un faux site ; la passkey, liée au vrai domaine, ne fonctionne
+      pas sur un faux. Préfère-la quand le site la propose.
     </p>
   </Etape>
 
-  <!-- Étape 2 -->
-  <Etape numero={2} titre="Hameçonnage et arnaques" ancre="arnaques">
+  <!-- Étape 3 -->
+  <Etape numero={3} titre="Hameçonnage et arnaques" ancre="arnaques">
     <div slot="observer">
       <p>
         Lis chaque message fictif, regarde bien l'expéditeur et le lien, puis réponds « Piège » ou
@@ -235,8 +285,8 @@ const etapes = [
     </p>
   </Etape>
 
-  <!-- Étape 3 -->
-  <Etape numero={3} titre="Chiffrer : plus de deux mille ans d'histoire" ancre="chiffrer">
+  <!-- Étape 4 -->
+  <Etape numero={4} titre="Chiffrer : plus de deux mille ans d'histoire" ancre="chiffrer">
     <div slot="observer">
       <p>
         Le message en haut est chiffré par décalage. Fais glisser le curseur « Décalage essayé » et
@@ -296,8 +346,8 @@ const etapes = [
     </p>
   </Etape>
 
-  <!-- Étape 4 -->
-  <Etape numero={4} titre="La clé publique : un secret partagé en public" ancre="cle-publique">
+  <!-- Étape 5 -->
+  <Etape numero={5} titre="La clé publique : un secret partagé en public" ancre="cle-publique">
     <div slot="observer">
       <p>
         Avance avec « Suivant ▶ ». Suis les trois colonnes, Alice, Ève qui écoute, et Bob, et les
@@ -349,8 +399,8 @@ const etapes = [
     </p>
   </Etape>
 
-  <!-- Étape 5 -->
-  <Etape numero={5} titre="Qui voit quoi ?" ancre="qui-voit">
+  <!-- Étape 6 -->
+  <Etape numero={6} titre="Qui voit quoi ?" ancre="qui-voit">
     <div slot="observer">
       <p>
         Clique sur chaque situation : « Site en HTTP », « Site en HTTPS », « Messagerie chiffrée de
@@ -407,8 +457,8 @@ const etapes = [
     </p>
   </Etape>
 
-  <!-- Étape 6 -->
-  <Etape numero={6} titre="Mettre à jour et sauvegarder" ancre="mises-a-jour">
+  <!-- Étape 7 -->
+  <Etape numero={7} titre="Mettre à jour et sauvegarder" ancre="mises-a-jour">
     <div slot="observer">
       <p>
         Première animation : avance dans la frise de 2017 avec « Suivant ▶ », puis décoche « Mon
@@ -462,13 +512,24 @@ const etapes = [
 
   <section class="final" id="bilan" data-ecran aria-labelledby="titre-final">
     <h2 id="titre-final">Ce qu'il faut retenir</h2>
-    <ol class="questions">
-      <li><strong>Long plutôt que compliqué</strong>, et un mot de passe différent par site, grâce à un gestionnaire.</li>
-      <li><strong>Active la double authentification</strong>, et les passkeys quand le site les propose : elles déjouent l'hameçonnage.</li>
-      <li><strong>Méfie-toi de l'urgence</strong> : passe par l'appli ou l'adresse que tu tapes toi-même ; aucune banque ne demande tes codes.</li>
-      <li><strong>Le chiffrement protège tout le monde</strong> ; une porte dérobée « pour les gentils » affaiblit la sécurité de tous.</li>
-      <li><strong>Mets à jour vite et sauvegarde</strong>, avec une copie débranchée ou hors de chez toi.</li>
-    </ol>
+    <p>
+      Le fil du module : la plupart des attaques sont automatiques, et chacune passe par une porte
+      précise. Chaque geste en ferme une, et chacun couvre ce que le précédent laisse ouvert.
+    </p>
+    <p>
+      Un mot de passe long et unique limite les dégâts d'une fuite : celle d'un site n'ouvre plus les
+      autres. Mais un mot de passe peut quand même être volé, d'où la deuxième preuve. Et comme un code
+      se relaie depuis un faux site, la passkey va plus loin.
+    </p>
+    <p>
+      Les arnaques, elles, visent la personne plutôt que la machine : le même réflexe, passer par
+      l'appli ou l'adresse qu'on tape soi-même, déjoue la plupart. Le chiffrement protège ensuite ce qui
+      circule, à condition qu'il ne soit pas affaibli « pour les gentils ».
+    </p>
+    <p>
+      Reste ce qu'aucun de ces gestes n'empêche : une faille connue et pas corrigée, ou un rançongiciel.
+      Les mises à jour ferment la première porte, la sauvegarde débranchée rend la seconde moins grave.
+    </p>
     <p>
       Pour aller plus loin : la fiche <a href="/vrai-ou-faux/">Vrai ou faux ?</a> sur la navigation privée,
       <a href="/modules/surveillance-vie-privee/">Surveillance et vie privée</a>, et le jeu
@@ -581,6 +642,5 @@ const etapes = [
   .reglages { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin: 2rem 0 2.5rem; }
   .reglages .tag { margin: 0; }
   .final { padding: 3.5rem 0 2rem; border-top: 1px solid var(--border); scroll-margin-top: 4.5rem; }
-  .final > p, .questions { max-width: var(--mesure); }
-  .questions li { margin-bottom: 0.5rem; }
+  .final > p { max-width: var(--mesure); }
 </style>

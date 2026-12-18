@@ -39,6 +39,7 @@
 - [ ] **S2** · étape « Ranger », 🔴 : facettes, « ancêtre des filtres des sites marchands ». Analogie, pas filiation historique démontrée. → Vérifié : acceptable au 🔴 comme image ; rien à changer.
 - [ ] **S3** · animation `Rayonnage` : dix livres inventés, trois facettes au lieu de cinq ; annoncé (« Livres inventés ; classement simplifié »). → Vérifié : rien à changer.
 - [ ] **S4** · animation `HitParade` : six chansons et chiffres inventés, normalisation par le maximum (annoncé). Les vraies méthodes de Billboard ne sont pas publiques (dossier). → Vérifié : rien à changer.
+- [ ] **R92-1** · étape « Guides, critiques et jurys », 🟢 : deux paragraphes concrets (Guide Michelin de 1900 offert par un fabricant de pneus, étoiles en 1926 ; Book-of-the-Month Club, jury, plus de 360 000 abonné·es à la fin des années 1930), faits repris du 🟡. Pas d'animation ajoutée → à relire
 
 ## 4. Animations
 

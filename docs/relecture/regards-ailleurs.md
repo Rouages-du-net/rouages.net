@@ -27,6 +27,9 @@
 
 - [ ] **S1** · étape 0, 🟢 : « Une philosophie d'Afrique subsaharienne, l'ubuntu ». Réalité : Mhlambi la présente surtout à partir de la pensée nguni d'Afrique australe (dit en histoire). À valider. → Vérifié : la nuance est donnée dans l'encart « histoire » ; rien à changer.
 - [ ] **S2** · étape 2, 🔴 : « Les grands jeux de données ramassés sur le web, au contraire, prennent les voix et les textes sans demander. » Généralisation non sourcée dans ce thème. → À trancher : vrai pour beaucoup de corpus (voir modules IA), mais à sourcer ou nuancer (« souvent »).
+- [ ] **R92-1** · étape « Je suis parce que nous sommes », 🟢 : dit qui (Sabelo Mhlambi, 2020), cite l'adage et donne l'exemple du logiciel qui classe « à risque » ; 🟡 : ajoute l'opposition raison / relation et une proposition concrète de Mhlambi (données sous licence, retirables) ; 🔴 : définit l'ubuntu en une phrase. Faits repris de l'encart histoire → à relire
+- [ ] **R92-2** · étape « Plusieurs techniques, plusieurs mondes », 🟢 : dit qui (Yuk Hui, 2017) et ce qu'est une cosmotechnique (une culture relie vision du monde, morale et outils) ; 🟡 : explication du mot et exemple de la reconnaissance vocale, renvoyant à Te Hiku Media (étape suivante) : exemple choisi par nous, pas tiré de Yuk Hui ; 🔴 : définition en une phrase. L'article d'e-flux n'a pas pu être rouvert (403) : rien d'autre ajouté sur Yuk Hui → à relire
+- [ ] **R92-3** · étape « Ce que l'IA prend », 🟢 : nomme Kate Crawford (<em>Atlas of AI</em>, 2021) et Ruha Benjamin ; 🟡 : deux paragraphes (les trois extractions selon Crawford, le « New Jim Code » de Benjamin) ; 🔴 : une phrase sur chaque autrice avant les renvois. « New Jim Code » n'est pas expliqué (origine « Jim Crow » non sourcée au dossier) → à relire
 
 ## 4. Animations
 

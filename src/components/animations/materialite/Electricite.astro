@@ -1,16 +1,16 @@
 ---
 // Animation « L'usine à calcul » (module « La matérialité du numérique »,
 // étape 1) : consommation électrique des centres de données, monde (AIE) ou
-// France (ADEME), en barres. Les projections sont des scénarios.
+// France (ADEME), en barres. Les projections sont des scénarios. Monde : une
+// seule édition de l'AIE (avril 2026), voir src/data/materialite.ts.
 import { ELEC_FRANCE, ELEC_MONDE } from '../../../data/materialite';
 ---
 <div class="anim electricite" data-electricite data-monde={JSON.stringify(ELEC_MONDE)} data-france={JSON.stringify(ELEC_FRANCE)}>
   <div class="anim-repli">
     <p>
-      Monde (Agence internationale de l'énergie) : environ 415 TWh en 2024, 485 TWh en 2025, 950 TWh en 2030 dans le scénario de référence ;
-      pour 2035, 1 200 TWh dans le scénario de référence de l'édition 2025, entre 700 et 1 700 TWh selon les scénarios
-      de l'édition 2026. France (ADEME) : environ 10 TWh en 2024, 36,7 TWh en 2035 sans
-      politique de transition.
+      Monde (Agence internationale de l'énergie, rapport d'avril 2026) : environ 415 TWh en 2024, 485 TWh en 2025,
+      950 TWh en 2030 dans le scénario de référence ; pour 2035, entre 700 et 1 700 TWh selon les scénarios.
+      France (ADEME) : environ 10 TWh en 2024, 36,7 TWh en 2035 sans politique de transition.
     </p>
   </div>
 
@@ -53,7 +53,7 @@ import { ELEC_FRANCE, ELEC_MONDE } from '../../../data/materialite';
         }),
       );
       legende.textContent = ech === 'monde'
-        ? 'En 2025, les centres de données du monde ont consommé environ 485 TWh, un peu plus de 1,5 % de l’électricité mondiale, soit plus de 15 % de plus qu’en 2024. L’AIE prévoit environ 950 TWh en 2030 dans son scénario de référence, surtout à cause de l’IA ; pour 2035, son édition 2026 donne une fourchette de 700 à 1 700 TWh selon les scénarios. Les barres hachurées sont des projections.'
+        ? 'En 2025, les centres de données du monde ont consommé environ 485 TWh, un peu plus de 1,5 % de l’électricité mondiale, soit plus de 15 % de plus qu’en 2024. L’AIE prévoit environ 950 TWh en 2030 dans son scénario de référence, surtout à cause de l’IA ; pour 2035, elle ne donne qu’une fourchette, de 700 à 1 700 TWh selon les scénarios. Les barres hachurées sont des projections.'
         : 'En France, 352 centres de données ont été recensés en 2024, soit environ 10 TWh avec les salles informatiques des entreprises (estimation de modèle). Sans politique de transition, l’ADEME prévoit 3,7 fois plus en 2035. Plus de la moitié des usages français sont hébergés à l’étranger.';
     }
 

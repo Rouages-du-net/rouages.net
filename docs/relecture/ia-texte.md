@@ -29,8 +29,8 @@
 - [ ] **F18** · étape « Les coulisses », 🔴 : RLHF, modèle de récompense ; InstructGPT 100 fois plus petit préféré à GPT-3 ; préférences d'un petit groupe. Source : Ouyang et al. 2022. → Vérifié : rien à changer.
 - [ ] **F19** · étape « Les coulisses », histoire : ImageNet (2009), Gender Shades (2018), Sweeney (2013). Source : Sweeney seul dans `<Sources>` ; Deng et al. 2009 et Buolamwini et Gebru 2018 au dossier `ia-voir.md`. → Corrigé le 29/11/2026 : les deux articles ajoutés à `<Sources>`.
 - [ ] **F20** · étape « Les coulisses », histoire : Gray et Suri (*Ghost Work*, 2019) ; Milagros Miceli (Argentine, Venezuela, DAIR) ; Kenya, 1ᵉʳ mai 2023, plus de 150 modérateur·rices. Source : Ghost Work ; Data Workers' Inquiry ; TIME 2023 ; Miceli et Posada (dossier, absent de `<Sources>`). → Corrigé le 29/11/2026 : Miceli et Posada 2022 ajouté.
-- [ ] **F21** · étape « Les coulisses », « Qui décide ? » : règlement IA (interdits depuis février 2025, usage général depuis août 2025, haut risque repoussé à 2027 et 2028 en 2026). Source : Commission européenne ; AI Act Service Desk ; Cuatrecasas (dossier, absent de `<Sources>`). → Corrigé le 29/11/2026 : voir V4.
-- [ ] **F22** · étape « Les coulisses », « Qui décide ? » : poids ouverts (Mistral 7B 2023, DeepSeek-R1 2025), Llama et l'OSI, définition d'octobre 2024. Source : Mistral AI ; DeepSeek ; OSI. → Vérifié : rien à changer ; aucun modèle n'est dit « open source au sens de l'OSI ».
+- [ ] **F21** · étape « Écrire », « Qui décide ? » : règlement IA (interdits depuis février 2025, usage général depuis août 2025, haut risque repoussé à 2027 et 2028 en 2026). Source : Commission européenne ; AI Act Service Desk ; Cuatrecasas (dossier, absent de `<Sources>`). → Corrigé le 29/11/2026 : voir V4.
+- [ ] **F22** · étape « Apprendre », « Qui décide ? » : poids ouverts (Mistral 7B 2023, DeepSeek-R1 2025), Llama et l'OSI, définition d'octobre 2024. Source : Mistral AI ; DeepSeek ; OSI. → Vérifié : rien à changer ; aucun modèle n'est dit « open source au sens de l'OSI ».
 - [ ] **F23** · étape « Les coulisses », « Qui décide ? » : AIE, 415 TWh en 2024 (1,5 %), 945 TWh en 2030 ; eau de GPT-3, environ 700 000 litres. Source : AIE 2025 (archive) ; Li et al. 2023. → Corrigé le 29/11/2026 : « dans son scénario de référence » (point d'attention du dossier) et mise à jour AIE de juin 2026 (+ 20 % en 2025), source ajoutée. → À trancher : rapport AIE d'avril 2026 non lu (seule la présentation de juin 2026 l'a été).
 - [ ] **F24** · bilan : tableau des étapes d'une conversation. Source : renvois internes. → Corrigé le 29/11/2026 : voir V1.
 
@@ -49,14 +49,16 @@
 - [ ] **S2** · Carte des plongements en 2 D « dessinée à la main ». → Vérifié : dit dans le repli et le commentaire du composant ; calculs exacts ; rien à changer.
 - [ ] **S3** · Attention sur des vecteurs de 4 dimensions choisis à la main, une seule tête, sans masque. → Vérifié : dit dans le commentaire du composant ; masque désormais signalé en 🔴 (V2).
 - [ ] **S4** · Tokeniseur BPE appris sur les lettres du petit corpus (pas sur les octets). → Vérifié : le 🔴 dit que les vrais tokeniseurs partent des octets ; rien à changer.
+- [ ] **R92-1** · Ordre des étapes : « Apprendre » (ancre `apprentissage` conservée) passe de l'étape 3 à l'étape 5, après « Écrire » et juste avant « Les coulisses » (fonctionnement d'abord, fabrication ensuite, comme dans le chapô d'`EnBref`). Attention devient 3, Écrire 4. Frise, `EnBref`, numéros du tableau du bilan et commentaires de tête d'`Attention` et `Temperature` mis à jour ; 🟢 d'« Apprendre » reformulé en transition (« Mais qui règle ces poids ? »). A4 et A5 renumérotés en conséquence. → à relire
+- [ ] **R92-2** · Encart « Qui décide ? » des « Coulisses » scindé, sans changement de fond : il ne garde que l'énergie et l'eau (« Combien d'énergie pour tout cela ? ») ; les poids ouverts vont dans un nouvel encart d'« Apprendre » (« Ces poids, qui peut les voir ? ») ; le règlement IA va dans un nouvel encart d'« Écrire » (« Doit-on savoir qu'un texte vient d'une IA ? », obligations de transparence d'abord). F21 situé dans « Écrire », F22 dans « Apprendre », F23 reste dans « Les coulisses ». → à relire
 
 ## 4. Animations
 
 - [ ] **A1** · `MotSuivant` (étape 0) : n-gramme sur `CORPUS`, prédiction et génération pas à pas. Rejoué : « le dragon » → aucune suite (encart « Vérifie » juste). Repli calculé depuis le modèle (« après « le chat »… »). → Vérifié : rien à changer.
 - [ ] **A2** · `Tokeniseur` (étape 1) : BPE à 60 fusions. Rejoué : 1ʳᵉ fusion « ▁ » + « l », 2ᵉ « ▁l » + « e » (repli juste) ; « anticonstitutionnellement » → 20 tokens (encart juste). → Vérifié : rien à changer.
 - [ ] **A3** · `Plongements` (étape 2) : roi − homme + femme → reine (distance 0) ; chat − chien + chienne → chienne, puis chatte en excluant les mots de départ (repli juste). → Vérifié : rien à changer.
-- [ ] **A4** · `Attention` (étape 4) : softmax(q·k/√4). Rejoué : « il » → chat 52 % avec « fatigué », pont 52 % avec « étroit » (repli juste). → Corrigé le 29/11/2026 : absence de masque causal signalée en 🔴 (V2).
-- [ ] **A5** · `Temperature` (étape 5) : après « le », chat 31,6 %, chien 26,3 %, boulanger 10,5 % (repli : 32, 26, 11, juste). → Corrigé le 29/11/2026 : « laissent en général une part de hasard » (V3).
+- [ ] **A4** · `Attention` (étape 3) : softmax(q·k/√4). Rejoué : « il » → chat 52 % avec « fatigué », pont 52 % avec « étroit » (repli juste). → Corrigé le 29/11/2026 : absence de masque causal signalée en 🔴 (V2).
+- [ ] **A5** · `Temperature` (étape 4) : après « le », chat 31,6 %, chien 26,3 %, boulanger 10,5 % (repli : 32, 26, 11, juste). → Corrigé le 29/11/2026 : « laissent en général une part de hasard » (V3).
 - [ ] **A6** · `Fabrication` (étape 6) : cinq maillons pas à pas ; repli = liste des cinq maillons (mêmes textes). → Vérifié : rien à changer.
 
 ## 5. Décision

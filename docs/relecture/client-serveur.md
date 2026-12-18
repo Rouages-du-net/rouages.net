@@ -105,6 +105,7 @@
 - [ ] **S13** · étape « Une conversation HTTP », vérifie : touche F12. Réalité : sur macOS, Cmd+Option+I ; Safari demande d'activer le menu Développement. Proposition éventuelle : « (F12, ou Cmd+Option+I sur Mac) ». → Corrigé le 28/11/2026 : « (souvent la touche F12) ». Raccourci Mac non ajouté faute de source ouverte.
 - [ ] **S14** · animation `Requete` : requêtes HTTP/1.1 montrées sans la ligne vide finale, sans `Content-Length`, et sans les en-têtes qu'un navigateur envoie (`User-Agent`, `Accept`…). Réalité : formes minimales valides côté requête (RFC 9112 exige `Host`, présent) ; acceptable comme illustration. → Vérifié : formes minimales acceptables ; rien à changer.
 - [ ] **S15** · animation `Transfert`, FTP : l'espion ne voit que `220`, `USER`, `PASS`, `RETR` ; les réponses (331, 230, 150, 226) et la commande `PASV`/`PORT` sont omises. Acceptable ; les lignes affichées suivent la RFC 959 (dossier). → Vérifié : acceptable ; rien à changer. En FTPS, `220`, `AUTH TLS` et `234` sont maintenant montrés en clair (voir V8).
+- [ ] **R92-1** · étapes `fichiers` et `trois-chemins` non fusionnées, mais distinguées : la première suit l'URL depuis le navigateur (« vu du navigateur »), la seconde part du disque du serveur (« vu du disque » : ce qui a une adresse web, et les autres portes SFTP/FTPS). Lignes de « En bref », 🟢 des deux étapes, 🟡 de `trois-chemins` et « À retenir » ajustés. → à relire
 
 ## 4. Animations
 

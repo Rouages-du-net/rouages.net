@@ -63,27 +63,50 @@ const etapes = [
 
   <!-- Étape 0 -->
   <Etape numero={0} titre="Prévoir le temps" ancre="meteo">
-    <p slot="decouverte">
-      L'appli météo de ton téléphone fait un pari : deviner l'atmosphère de demain à partir de celle
-      d'aujourd'hui. Pendant des décennies, ce calcul n'a utilisé que les équations de la physique.
-      Depuis peu, des IA s'y mettent aussi : elles ont appris en regardant la météo du passé.
-    </p>
-    <p slot="curieux">
-      Les deux approches ne s'opposent pas. Les modèles physiques calculent comment l'air, l'eau et la
-      chaleur se déplacent. Les IA, elles, ont vu des décennies de météo passée, et savent à quoi
-      ressemble d'habitude le lendemain. Résultat : une prévision bien plus rapide, pour beaucoup
-      moins d'énergie. Mais elles ont besoin de ces données, et donc du travail de celles et ceux qui observent le
-      temps.
-    </p>
-    <p slot="ingenieur">
-      GraphCast (publié dans <em>Science</em> en 2023) est entraîné sur des
-      « réanalyses », des archives de la météo passée. Il prévoit des centaines de variables pour les
-      dix jours suivants, sur une grille de 0,25° couvrant le globe, en moins d'une minute ; il fait
-      mieux que le meilleur système classique sur 90 % des 1 380 critères testés. Le 25 février 2025,
-      le Centre européen pour les prévisions météorologiques à moyen terme (ECMWF) met en service son
-      modèle d'IA, l'AIFS : jusqu'à 20 % de mieux sur certains critères comme la trajectoire des
-      cyclones, pour environ 1 000 fois moins d'énergie par prévision.
-    </p>
+    <div slot="decouverte">
+      <p>
+        L'appli météo de ton téléphone fait un pari : deviner l'atmosphère de demain à partir de celle
+        d'aujourd'hui. Pendant des décennies, ce calcul n'a utilisé que les équations de la physique.
+        Depuis peu, des IA s'y mettent aussi : elles ont appris en regardant la météo du passé.
+      </p>
+      <p>
+        La météo est un cas où prédire marche bien : on connaît les lois de l'atmosphère, et on a
+        des décennies d'observations. La suite du module part de là. Dès l'étape suivante, la
+        température prévue sert à deviner la consommation d'électricité. Puis on regarde ce qui se
+        passe quand ces deux appuis manquent.
+      </p>
+    </div>
+    <div slot="curieux">
+      <p>
+        Les deux approches ne s'opposent pas. Les modèles physiques calculent comment l'air, l'eau et la
+        chaleur se déplacent. Les IA, elles, ont vu des décennies de météo passée, et savent à quoi
+        ressemble d'habitude le lendemain. Résultat : une prévision bien plus rapide, pour beaucoup
+        moins d'énergie. Mais elles ont besoin de ces données, et donc du travail de celles et ceux qui observent le
+        temps.
+      </p>
+      <p>
+        Garde ces deux appuis en tête, les lois physiques et les données du passé : les étapes
+        suivantes montrent ce que devient une prédiction quand l'un d'eux manque. Et la prévision
+        météo resservira tout de suite, pour prévoir la consommation d'électricité.
+      </p>
+    </div>
+    <div slot="ingenieur">
+      <p>
+        GraphCast (publié dans <em>Science</em> en 2023) est entraîné sur des
+        « réanalyses », des archives de la météo passée. Il prévoit des centaines de variables pour les
+        dix jours suivants, sur une grille de 0,25° couvrant le globe, en moins d'une minute ; il fait
+        mieux que le meilleur système classique sur 90 % des 1 380 critères testés. Le 25 février 2025,
+        le Centre européen pour les prévisions météorologiques à moyen terme (ECMWF) met en service son
+        modèle d'IA, l'AIFS : jusqu'à 20 % de mieux sur certains critères comme la trajectoire des
+        cyclones, pour environ 1 000 fois moins d'énergie par prévision.
+      </p>
+      <p>
+        La suite du module reprend ces ingrédients. Pour la consommation d'électricité, la température
+        prévue devient une variable d'entrée. Puis on quitte le terrain des lois physiques : une
+        corrélation sans mécanisme connu, et enfin une prédiction qui modifie elle-même les données
+        dont elle apprend.
+      </p>
+    </div>
     <div slot="histoire">
       <p>
         En 1922, Lewis Fry Richardson publie <em>Weather Prediction by Numerical Process</em>. Il a

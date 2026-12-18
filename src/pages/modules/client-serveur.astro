@@ -57,8 +57,8 @@ const etapes = [
       <li><a href="#qui-demande">Qui demande, qui répond</a> : qu'est-ce qui fait d'un programme un client ou un serveur ?</li>
       <li><a href="#ports">Une adresse, plusieurs portes : les ports</a> : comment une seule machine fait-elle tourner plusieurs services ?</li>
       <li><a href="#url">Lire une URL</a> : que dit chaque morceau d'une adresse web ?</li>
-      <li><a href="#fichiers">De l'URL au fichier</a> : comment le serveur trouve-t-il le fichier qu'on lui demande ?</li>
-      <li><a href="#trois-chemins">Un fichier, trois chemins</a> : pourquoi un même fichier s'atteint-il par le web, SFTP ou FTPS ?</li>
+      <li><a href="#fichiers">De l'URL au fichier</a> : vu du navigateur, quel fichier le serveur web envoie-t-il pour une URL donnée ?</li>
+      <li><a href="#trois-chemins">Un fichier, trois chemins</a> : vu du disque du serveur, quels fichiers ont une adresse web, et par quelles autres portes les modifie-t-on ?</li>
       <li><a href="#transferts">Transférer des fichiers : FTP, FTPS, SFTP</a> : quel protocole utiliser pour déposer ses fichiers sans montrer son mot de passe ?</li>
       <li><a href="#http">Une conversation HTTP</a> : que se disent vraiment un navigateur et un serveur web ?</li>
     </ol>
@@ -221,9 +221,10 @@ const etapes = [
     </div>
     <Arborescence slot="animation" />
     <p slot="decouverte">
-      Sur un serveur web simple, un site n'est rien d'autre qu'un dossier. Le chemin de l'URL dit quel fichier y
-      prendre : <code>/reseau/ports.html</code>, c'est le fichier <code>ports.html</code> du sous-dossier
-      <code>reseau</code>. Et ce site, rouages.net, fonctionne exactement comme ça.
+      Suivons le trajet d'une demande, du navigateur vers le serveur. Sur un serveur web simple, un site n'est rien
+      d'autre qu'un dossier. Le chemin de l'URL dit quel fichier y prendre : <code>/reseau/ports.html</code>, c'est
+      le fichier <code>ports.html</code> du sous-dossier <code>reseau</code>. Et ce site, rouages.net, fonctionne
+      exactement comme ça.
     </p>
     <p slot="curieux">
       Et si l'URL désigne un dossier (elle finit par <code>/</code>) ? Le serveur envoie le fichier
@@ -246,7 +247,7 @@ const etapes = [
       </p>
     </div>
     <p slot="retenir">
-      Sur un serveur web simple, un site est un dossier, et le chemin de l'URL dit quel fichier y prendre.
+      Vu du navigateur, un site est un dossier sur le serveur, et le chemin de l'URL dit quel fichier y prendre.
       Un dossier donne son <code>index.html</code> ; si rien ne correspond, c'est la 404.
     </p>
   </Etape>
@@ -263,12 +264,18 @@ const etapes = [
     </div>
     <Acces slot="animation" />
     <p slot="decouverte">
-      Sur le serveur, le site est un dossier. Sur un hébergement comme celui de ce site, il s'appelle
-      <code>public_html</code> (aussi appelé <code>www</code>) : c'est la <strong>racine du site</strong>. La règle est simple :
-      tout fichier rangé dedans a une adresse web ; tout fichier rangé ailleurs n'en a pas.
+      Cette fois, on part du disque du serveur, pas de l'URL. Le site n'en occupe qu'un dossier. Sur un hébergement
+      comme celui de ce site, il s'appelle <code>public_html</code> (aussi appelé <code>www</code>) : c'est la
+      <strong>racine du site</strong>. La règle est simple : tout fichier rangé dedans a une adresse web ; tout
+      fichier rangé ailleurs n'en a pas.
+    </p>
+    <p slot="decouverte">
+      Et le web n'est pas la seule porte : pour déposer ou corriger ces fichiers, on passe par d'autres chemins
+      (SFTP, FTPS). Ce sont les mêmes fichiers, vus par d'autres portes.
     </p>
     <p slot="curieux">
-      HTTPS, FTPS et SFTP ? Trois portes différentes vers <strong>les mêmes fichiers</strong>, sur le même disque. Le
+      L'étape précédente suivait une URL jusqu'à un fichier ; celle-ci regarde le disque entier. HTTPS, FTPS et
+      SFTP ? Trois portes différentes vers <strong>les mêmes fichiers</strong>, sur le même disque. Le
       navigateur passe par le serveur web (port 443) et ne voit que la racine du site ; FTPS et SFTP servent à déposer
       et modifier ces fichiers. Tu corriges une page par SFTP ? Recharge le navigateur : la nouvelle version est là
       (sauf si une ancienne copie traîne encore dans un cache). Il n'y a qu'un fichier.
@@ -286,7 +293,7 @@ const etapes = [
       notes, mots de passe) se range hors de <code>public_html</code>.
     </p>
     <p slot="retenir">
-      Tout fichier rangé dans la racine du site (<code>public_html</code>) a une adresse web, même si aucun
+      Vu du disque, tout fichier rangé dans la racine du site (<code>public_html</code>) a une adresse web, même si aucun
       lien n'y mène ; ce qui est rangé ailleurs n'en a pas. HTTPS, SFTP et FTPS sont trois portes vers
       les mêmes fichiers.
     </p>

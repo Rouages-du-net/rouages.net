@@ -74,13 +74,21 @@ const etapes = [
     </div>
     <Patrouille slot="animation" />
     <p slot="decouverte">
-      Sur un wiki, n'importe qui peut modifier une page. Y compris pour la saccager. Alors
-      pourquoi ça tient ? Parce que d'autres veillent. Règle le nombre de personnes qui gardent un
-      œil sur la page, et regarde combien de temps les dégradations restent visibles.
+      Sur un wiki comme Wikipédia, n'importe qui peut modifier une page. Y compris pour la saccager.
+      Alors pourquoi ça tient ? Parce que d'autres veillent : il suffit qu'une seule personne voie la
+      dégradation pour l'annuler. Règle le nombre de personnes qui gardent un œil sur la page, et
+      regarde combien de temps les dégradations restent visibles.
+    </p>
+    <p slot="decouverte">
+      Le <Terme id="logiciel-libre">logiciel libre</Terme>, comme Linux, repose sur la même idée : son
+      code est ouvert, et beaucoup d'yeux le relisent. Plus il y a de monde pour regarder, plus une
+      erreur est vite repérée.
     </p>
     <p slot="curieux">
       Chacun·e ne regarde que rarement. Mais il suffit d'une seule personne pour voir la
       dégradation et l'annuler. Avec beaucoup de monde, quelqu'un la voit presque tout de suite.
+    </p>
+    <p slot="curieux">
       Annuler coûte un clic ; dégrader demande un effort. Cette asymétrie, plus l'historique qui
       garde toutes les versions, rend un wiki ouvert viable. Le même principe vaut pour le
       <Terme id="logiciel-libre">logiciel libre</Terme> : beaucoup d'yeux relisent le code.
@@ -89,29 +97,33 @@ const etapes = [
       Si chaque veilleur·se regarde la page avec une probabilité q par minute, la probabilité que
       personne ne regarde pendant une minute vaut (1 − q)ⁿ, et la durée moyenne de visibilité
       vaut 1/(1 − (1 − q)ⁿ) minutes, soit environ 1/(n·q) tant que n·q reste petit : dix fois
-      plus de veilleur·ses, à peu près dix fois moins de temps. Les vrais wikis ajoutent des listes de suivi, des robots qui repèrent les
-      dégradations les plus grossières et des protections de page : le modèle de l'animation
-      n'en a aucune.
+      plus de veilleur·ses, à peu près dix fois moins de temps.
+    </p>
+    <p slot="ingenieur">
+      Les vrais wikis ajoutent des listes de suivi, des robots qui repèrent les dégradations les plus
+      grossières et des protections de page : le modèle de l'animation n'en a aucune. Le même
+      raisonnement s'applique à la relecture du code d'un <Terme id="logiciel-libre">logiciel
+      libre</Terme> : plus de relecteur·rices, moins de temps avant qu'une erreur soit vue.
     </p>
     <div slot="histoire">
       <p>
-        Le 27 septembre 1983, Richard Stallman annonce le projet GNU : un système d'exploitation
-        compatible avec Unix, entièrement libre. Son message commence par « Free Unix! » et lance
-        un appel : il faut « du temps, de l'argent, des programmes et du matériel ».
+        Wikipédia applique cette idée à une encyclopédie. La Wikimedia Foundation, qui
+        l'héberge, compte près de 250 000 bénévoles dans le monde, et Wikipédia existe dans plus de 300
+        langues. État au 29 novembre 2026, la version en français compte 2 791 682 articles et
+        35 333 comptes ayant fait au moins une action dans les 30 derniers jours.
+      </p>
+      <p>
+        L'idée d'un bien commun construit à plusieurs est plus ancienne, et vient du logiciel. Le 27
+        septembre 1983, Richard Stallman annonce le projet GNU : un système d'exploitation compatible avec
+        Unix, entièrement libre. Son message commence par « Free Unix! » et lance un appel : il faut « du
+        temps, de l'argent, des programmes et du matériel ».
       </p>
       <p>
         Le 25 août 1991, Linus Torvalds, alors étudiant à Helsinki, écrit sur un forum Usenet qu'il
         fait « un système d'exploitation (libre) (juste un passe-temps, ça ne sera pas gros et
         professionnel comme gnu) ». Son <Terme id="noyau">noyau</Terme>, Linux, combiné aux outils
-        GNU, donne un système complet et libre. La Free
-        Software Foundation tient à les appeler « GNU/Linux » ; beaucoup disent simplement
-        « Linux ». Les deux usages coexistent.
-      </p>
-      <p>
-        Wikipédia applique la même idée à l'encyclopédie. La Wikimedia Foundation, qui l'héberge,
-        compte près de 250 000 bénévoles dans le monde, et Wikipédia existe dans plus de 300
-        langues. État au 29 novembre 2026, la version en français compte 2 791 682 articles et
-        35 333 comptes ayant fait au moins une action dans les 30 derniers jours.
+        GNU, donne un système complet et libre. La Free Software Foundation tient à les appeler
+        « GNU/Linux » ; beaucoup disent simplement « Linux ». Les deux usages coexistent.
       </p>
     </div>
     <p slot="mythes">
@@ -316,9 +328,14 @@ const etapes = [
   <!-- Étape 4 -->
   <Etape numero={4} titre="Qui participe ?" ancre="qui-participe">
     <p slot="decouverte">
-      « Ouvert à tous » ne veut pas dire « fait par tout le monde ». Qui écrit Wikipédia ? Qui
-      trace la carte ? Quelles langues ont des voix enregistrées ? Les réponses façonnent ce que
-      ces communs contiennent… et ce qui leur manque.
+      « Ouvert à tous » ne veut pas dire « fait par tout le monde ». Sur Wikipédia, à peine plus d'une
+      personne sur dix qui écrit se déclare femme. Sur OpenStreetMap, une toute petite minorité de
+      comptes fait l'essentiel de la carte.
+    </p>
+    <p slot="decouverte">
+      Or qui écrit pèse sur ce qui est écrit : quels sujets, quelles biographies, quelles langues.
+      Des projets bénévoles s'attaquent à ces manques, par exemple en enregistrant des voix en
+      kinyarwanda ou en swahili pour entraîner des logiciels de reconnaissance vocale.
     </p>
     <div slot="curieux">
       <p>

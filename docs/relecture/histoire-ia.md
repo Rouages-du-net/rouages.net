@@ -61,6 +61,7 @@
 - [ ] **S3** · étape « L'ère des données », 🟢 : « trois ingrédients » (données, cartes graphiques, réseaux profonds). Réalité : aussi des progrès d'algorithmes (initialisation, ReLU, dropout). → Vérifié : acceptable en 🟢 ; rien à changer.
 - [ ] **S4** · frise, Te Hiku Media datée de 2022 : c'est la date de la page de l'organisation (6 mai 2022, `penser-la-technique.md`), pas forcément celle de la licence. → Corrigé le 29/11/2026 : « En 2022, Te Hiku Media présente sa licence… » (date d'un document, pas d'une création).
 - [ ] **S5** · frise : régions attribuées par lieu du travail (Héron en « Afrique », Zadeh en « Moyen-Orient » alors qu'il travaille à Berkeley). → Vérifié : choix éditorial assumé (origine et formation) ; rien à changer.
+- [ ] **R92-1** · étapes « Deux façons de faire », « Hivers et critiques », « L'ère des données », « Qui décide ? », 🟢 : l'accroche devient concrète, avec des exemples repris du 🟡 (DENDRAL 1965 et perceptron 1958 ; rapport Lighthill 1973 et ELIZA ; ImageNet 2009, réseau profond de 2012 et travailleur·ses du clic ; Buolamwini et Gebru 2018, Masakhane, règlement européen 2024). Le perceptron « apprend à classer des formes » : formulation de vulgarisation à vérifier → à relire
 
 ## 4. Animations
 

@@ -224,18 +224,31 @@ const PROCES = [
   <Etape numero={3} titre="Le savoir vu du Sud" ancre="sud">
     <p slot="decouverte">
       L'accès ouvert n'est pas qu'une affaire européenne. En Amérique latine, des universités et des fondations
-      publiques font vivre depuis la fin des années 1990 des milliers de revues gratuites à lire et à publier.
+      publiques font vivre depuis la fin des années 1990 des milliers de revues gratuites à lire et à publier,
+      réunies sur des plateformes comme SciELO (Brésil) ou Redalyc (Mexique). En Afrique, le site African
+      Journals Online rassemble près de 1 000 revues africaines. L'Inde a fait un autre choix : l'État paie un
+      abonnement national pour que ses établissements publics lisent les revues des grands éditeurs.
     </p>
     <div slot="curieux">
+      <p>
+        Face aux abonnements chers, les pays du Sud n'ont pas tous suivi la même voie. L'Amérique latine a
+        surtout bâti ses propres plateformes publiques, gratuites à lire et souvent à publier. L'Afrique a
+        rassemblé ses revues sur un site commun. L'Inde, elle, a négocié l'accès aux revues des grands
+        éditeurs pour tout le pays. Voici ces modèles :
+      </p>
       <ul class="sud">
         {SUD.map((s) => <li><strong>{s.nom}</strong> <span class="ou">({s.ou}, {s.quand})</span> : {s.quoi}</li>)}
       </ul>
+      <p>
+        Les deux premières voies rendent le savoir du Sud lisible par tous ; la troisième ouvre aux
+        chercheur·ses indien·nes les revues des grands éditeurs, en continuant de payer ces éditeurs.
+      </p>
     </div>
     <p slot="ingenieur">
       Pour les pays du Sud, le passage aux frais de publication pose un problème nouveau : on peut lire gratuitement,
-      mais publier coûte, en Europe, environ 2 400 € en moyenne par article (2024). Le modèle diamant, très présent
-      en Amérique latine, évite ce nouveau mur. Les grands utilisateurs de Sci-Hub, en 2016, étaient d'ailleurs l'Iran, la Chine, l'Inde, la Russie…
-      et les États-Unis : le besoin d'accès n'est pas que celui des pays pauvres.
+      mais publier coûte, en Europe, environ 2 400 € en moyenne par article (2024). Une équipe aux moyens modestes
+      peut donc lire les revues en accès ouvert sans pouvoir y publier. Le modèle diamant, très présent en Amérique
+      latine (Redalyc n'accueille plus que des revues diamant depuis 2018), évite ce nouveau mur.
     </p>
     <p slot="retenir">
       L'accès ouvert n'est pas qu'une affaire européenne : l'Amérique latine fait vivre depuis la
@@ -247,15 +260,16 @@ const PROCES = [
   <!-- Étape 4 -->
   <Etape numero={4} titre="Sci-Hub et Alexandra Elbakyan" ancre="sci-hub">
     <p slot="decouverte">
-      En 2011, Alexandra Elbakyan, étudiante au Kazakhstan, crée Sci-Hub, un site qui met en ligne des articles
-      scientifiques payants, sans l'accord des éditeurs. En France, aux États-Unis ou en Inde, télécharger ou
-      diffuser ces articles protégés, c'est de la contrefaçon ; selon les éditeurs, le site est bloqué dans au moins
-      onze pays. Mais le site est très utilisé, y compris par des
-      chercheur·ses.
+      En 2011, Alexandra Elbakyan, étudiante au Kazakhstan, crée Sci-Hub : un site qui met en ligne, sans
+      l'accord des éditeurs, des articles scientifiques normalement payants. C'est de la contrefaçon, et
+      plusieurs pays le font bloquer. Mais il est très utilisé, y compris par des chercheur·ses.
     </p>
     <p slot="curieux">
-      En 2017, Sci-Hub contenait 85 % des articles des revues payantes ; en six mois de 2015-2016, 28 millions de
-      documents y ont été téléchargés. Pour ses défenseur·ses, c'est la preuve d'un besoin que le système ne
+      En France, aux États-Unis ou en Inde, télécharger ou diffuser ces articles protégés, c'est de la
+      contrefaçon ; selon les éditeurs, le site est bloqué dans au moins onze pays. En 2017, Sci-Hub contenait
+      85 % des articles des revues payantes ; en six mois de 2015-2016, 28 millions de documents y ont été
+      téléchargés. Les plus gros utilisateurs étaient alors l'Iran, la Chine, l'Inde, la Russie… et les
+      États-Unis : le besoin d'accès n'est pas que celui des pays pauvres. Pour ses défenseur·ses, c'est la preuve d'un besoin que le système ne
       satisfait pas. Pour les éditeurs, c'est du piratage à grande échelle, qui menace le financement de
       l'évaluation et de l'édition. Les deux peuvent être vrais en même temps.
     </p>
@@ -377,15 +391,23 @@ const PROCES = [
 
   <section class="final" id="bilan" data-ecran aria-labelledby="titre-final">
     <h2 id="titre-final">Ce qu'il faut retenir</h2>
-    <ol class="questions">
-      <li><strong>La recherche est souvent payée par l'argent public</strong>, la relecture faite par des chercheur·ses, et les bibliothèques paient pour lire.</li>
-      <li><strong>L'accès ouvert a plusieurs couleurs</strong> : verte (archive ouverte), dorée (revue gratuite à lire, souvent payante à publier), diamant (gratuite des deux côtés).</li>
-      <li><strong>En France, tu as le droit de déposer</strong> la version acceptée d'un article financé par l'argent public, après 6 ou 12 mois au plus.</li>
-      <li><strong>Le Sud a ses propres modèles</strong> : SciELO, Redalyc, AmeliCA, AJOL, souvent diamant.</li>
-      <li><strong>Sci-Hub est jugé illégal</strong> en France, aux États-Unis, en Inde… mais très utilisé ; il existe des voies légales.</li>
-      <li><strong>Les bibliothèques de l'ombre nourrissent aussi des IA</strong>, ce qui ouvre de nouveaux procès.</li>
-      <li><strong>Les communs ont des angles morts</strong>, que des bénévoles s'efforcent de combler.</li>
-    </ol>
+    <p>
+      Une seule question traverse tout le module : <strong>qui paie, et qui peut lire ?</strong> Le savoir
+      scientifique est produit en grande partie avec de l'argent public, mais il passe par des éditeurs qui
+      le vendent. Chaque étape montre une façon de déplacer ce mur de l'argent.
+    </p>
+    <p>
+      Les voies légales le déplacent sans le supprimer. L'accès ouvert rend la lecture gratuite, mais fait
+      souvent payer l'autrice ; le droit de déposer, en France, contourne l'abonnement avec un délai ; les
+      plateformes du Sud et le modèle diamant montrent qu'on peut ne faire payer personne, à condition
+      qu'une institution publique porte les frais.
+    </p>
+    <p>
+      Les voies illégales, Sci-Hub et les bibliothèques de l'ombre, abattent le mur d'un coup. Leur succès
+      révèle un vrai besoin, mais les tribunaux les condamnent, et les mêmes copies servent désormais à
+      entraîner des IA. Enfin, les communs, comme Wikipédia, prouvent qu'un savoir partagé par tout le
+      monde est possible, tout en reflétant les manques de celles et ceux qui l'écrivent.
+    </p>
     <p>
       Pour aller plus loin : <a href="/modules/construire-ensemble/">Construire ensemble</a> (Wikipédia, OpenStreetMap,
       Elinor Ostrom), <a href="/modules/ia-creer/">Les IA qui créent</a> (droit d'auteur et IA), et
@@ -446,8 +468,7 @@ const PROCES = [
   .reglages { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin: 2rem 0 2.5rem; }
   .reglages .tag { margin: 0; }
   .final { padding: 3.5rem 0 2rem; border-top: 2px solid var(--fg); scroll-margin-top: 4.5rem; }
-  .final > p, .questions { max-width: var(--mesure); }
-  .questions li { margin-bottom: 0.5rem; }
+  .final > p { max-width: var(--mesure); }
   .sud { padding-left: 1.1rem; }
   .sud li { margin-bottom: 0.6rem; }
   .ou { color: var(--muted); }

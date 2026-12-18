@@ -45,6 +45,7 @@
 - [ ] **S1** · Le morpion sert de modèle réduit aux échecs et au go (même arbre, en miniature). → Vérifié : le 🔴 donne les ordres de grandeur réels (Shannon) ; rien à changer.
 - [ ] **S2** · Monte-Carlo est montré sur le morpion, sans arbre ni réseaux (une seule couche de coups, parties uniformément au hasard). → Vérifié : le 🔴 décrit la vraie recherche arborescente Monte-Carlo et le repli rappelle les réseaux d'AlphaGo ; rien à changer.
 - [ ] **S3** · MENACE simulé : règles de perles de Chalkdust (source secondaire, MENACE de 1963 non ouvert), adversaire « parfait » = minimax qui prend le premier meilleur coup (toujours le même jeu). → Vérifié : dit dans la note de l'animation et le dossier ; l'adversaire déterministe explique les 30 boîtes seulement utilisées contre lui ; rien à changer.
+- [ ] **R92-1** · étape `go`, 🟢/🟡/🔴 : chaque niveau dit désormais que l'animation applique la méthode de Monte-Carlo à des positions de morpion, pas au go, parce que le verdict exact y est connu (minimax) et qu'on peut vérifier quand le hasard se trompe ; le 🔴 précise qu'elle ne montre que la brique de base (sans arbre ni réseau). → à relire
 
 ## 4. Animations
 

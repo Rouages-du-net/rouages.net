@@ -48,6 +48,7 @@
 - [ ] **S1** · Vidéos, personnes, notes et modèles de « temps » et de « satisfaction » inventés. → Vérifié : dit dans le 🔴 (« modèles inventés ») et dans les commentaires de `recommander.ts` ; rien à changer.
 - [ ] **S2** · Une carte à deux dimensions pour la factorisation. → Vérifié : le 🟡 dit désormais que les vrais systèmes en utilisent des centaines ; rien d'autre à changer.
 - [ ] **S3** · La boucle de popularité inspirée de MusicLab, sans être MusicLab (qualités fixées, 1 500 auditeurs). → Vérifié : le texte dit « MusicLab n'est pas un système de recommandation » ; rien à changer.
+- [ ] **R92-1** · Encart « Qui décide ? » de l'étape `bulle` recentré sur une question (« Peut-on obliger une plateforme à changer son algorithme ? ») : DSA art. 27, 34-35, 38 et conclusions du 6 novembre 2026 sur le fil « Pour toi » de TikTok. Le reste (DSA art. 28, conclusions de février et juillet 2026 sur la conception addictive, EU KIDS Act, loi française et censure) déplacé, sans changement de fond, dans un nouvel encart « Qui décide ? » de l'étape `objectif` (« Faut-il protéger les mineur·es des fils conçus pour retenir ? ») → à relire
 
 ## 4. Animations
 
