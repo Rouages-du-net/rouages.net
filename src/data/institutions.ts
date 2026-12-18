@@ -311,10 +311,11 @@ export const FICHES: Fiche[] = [
     fait: ['Un forum mondial chaque année, et plus de 170 forums nationaux, régionaux et de jeunes.'],
     pouvoirs: 'Aucun pouvoir contraignant.',
     controverses: ['Pour les uns, sa force est d’être ouvert à tous ; pour d’autres, un forum sans décision laisse le pouvoir aux États et aux entreprises qui décident ailleurs.'],
-    etat: 'État au 5 décembre 2026 : le forum 2026, le premier depuis qu’il est permanent, se tient à Nairobi du 14 au 18 décembre.',
+    etat: 'État au 18 décembre 2026 : le forum 2026, sa 21e réunion et la première depuis qu’il est permanent, s’est ouvert à Nairobi le 14 décembre, jusqu’au 18 décembre.',
     module: GOUV,
     sources: [
       { auteur: 'Assemblée générale des Nations unies', titre: 'Résolution A/RES/80/173 (SMSI+20)', url: 'https://digitallibrary.un.org/record/4097834/files/A_RES_80_173-EN.pdf', type: 'primaire', annee: 2025, langue: 'en' },
+      { auteur: 'Kenya News Agency', titre: 'CS Kabogo leads Kenya’s push for global digital cooperation (ouverture du FGI 2026, 14 décembre 2026)', url: 'https://www.kenyanews.go.ke/cs-kabogo-leads-kenyas-push-for-global-digital-cooperation/', type: 'presse', annee: 2026, langue: 'en' },
       { auteur: 'SMSI', titre: 'Agenda de Tunis pour la société de l’information', url: 'https://www.itu.int/net/wsis/docs2/tunis/off/6rev1.html', archive: 'https://web.archive.org/web/20261120020104/https://www.itu.int/net/wsis/docs2/tunis/off/6rev1.html', type: 'primaire', annee: 2005, langue: 'en' },
       ISOC_2025,
       { auteur: 'Nations unies', titre: 'FGI 2026, Nairobi (Indico)', url: 'https://indico.un.org/event/1024890/', archive: 'https://web.archive.org/web/20261130063518/https://indico.un.org/event/1024890/', type: 'primaire', annee: 2026, langue: 'en' },

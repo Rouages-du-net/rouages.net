@@ -1670,3 +1670,45 @@ refroidis à l'air n'en consomment presque pas. »
   la Première Commission (163 pour, 5 contre, 9 abstentions) sans vote en séance
   plénière trouvé au 3 décembre. Module ia-agir inchangé (« état au 29 novembre
   2026 ») : à revérifier dans un navigateur après le vote en plénière.
+
+## Rappel du 18 décembre 2026
+
+- **Kneschke c. LAION (BGH, I ZR 281/25)** : le 17 décembre 2026, la Cour fédérale de justice
+  suspend l'affaire et renvoie des questions préjudicielles à la CJUE. Elles portent sur
+  l'interprétation de la directive 2019/790, art. 2, 3 et 4 :
+  - le contrôle automatisé de la concordance entre une image et sa légende est-il de la fouille
+    de textes et de données ?
+  - un titulaire de simples droits d'usage (ici l'agence photo) peut-il émettre une réserve ?
+  - une réserve claire mais qui ne vise pas expressément la fouille est-elle valable ?
+  - faut-il une réserve lisible par machine, et qu'est-ce que la lisibilité par machine ?
+  - l'opération relève-t-elle de la recherche scientifique ?
+  - à partir de quand une entreprise exerce-t-elle une influence déterminante sur un organisme
+    de recherche (un membre du bureau de LAION est ingénieur dans une entreprise) ?
+
+  Source : Bundesgerichtshof, communiqué n° 255/2026 du 17/12/2026,
+  https://www.bundesgerichtshof.de/SharedDocs/Pressemitteilungen/DE/2026/2026255.html
+  — P — de — **[lu]** (texte intégral). Mis à jour : `ia-creer` (tableau, état au
+  18 décembre 2026).
+- **FGI 2026, Nairobi** : 21e réunion, la première depuis que le forum est permanent ; drapeau
+  levé et ouverture au KICC le lundi 14 décembre. Selon d'autres sources (non ouvertes), le
+  discours d'ouverture du secrétaire général aurait eu lieu le 15.
+  Sources :
+  - Kenya News Agency, 14/12/2026,
+    https://www.kenyanews.go.ke/cs-kabogo-leads-kenyas-push-for-global-digital-cooperation/
+    — presse (agence publique kényane) — en — **[lu]** ;
+  - Internet Society, 11/12/2026,
+    https://www.internetsociety.org/blog/2026/12/the-igfs-next-chapter-starts-in-nairobi/
+    — en — **[lu]**.
+
+  Mis à jour : `gouvernance-technique` et la fiche FGI de `src/data/institutions.ts`.
+- **CMA, classement équitable** : « Google has until 17 December 2026 to comply with the Conduct
+  Requirement ». Aucun report trouvé.
+  Sources :
+  - résumé de la CMA du 4/08/2026,
+    https://assets.publishing.service.gov.uk/media/6a7430cf5a472b60f4ea6c8f/Fair_ranking_CR_4_Aug_2026_2.pdf
+    — P — en — **[lu]** ;
+  - page gov.uk de la mesure, **[lu]**.
+
+  Mis à jour : `pagerank`, échéance précisée (état au 18 décembre 2026). Le point de vue de
+  Google n'a été lu qu'en résumé de recherche (« Our ranking systems are fair, transparent… ») :
+  il n'est pas publié.
