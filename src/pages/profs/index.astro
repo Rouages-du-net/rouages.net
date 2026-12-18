@@ -28,9 +28,11 @@ import { SOURCES_PROFS } from '../../data/profs-sources';
   <h2 id="programmes">Les modules, programme par programme</h2>
   <p class="texte">
     Ne figurent ici que les points que le module traite vraiment ; les intitulés sont recopiés des textes officiels.
-    <strong>État au 9 décembre 2026 :</strong> le programme de SNT est celui de 2019, mais le ministère a demandé
-    en juillet 2026 sa refonte complète pour la rentrée 2027, avec une place pour l'intelligence artificielle ; cette
-    liste sera revue quand le nouveau programme sera publié.
+    <strong>État au 18 décembre 2026 :</strong> le programme de SNT en vigueur est celui de 2019. Le Conseil
+    supérieur des programmes a publié en décembre 2026 le projet du programme qui doit lui succéder à la rentrée
+    2027, sous un nouveau nom : « intelligence artificielle et informatique ». Il suit le parcours des données en
+    cinq questions, dont deux sur l'IA (son entraînement et ses biais, puis l'IA générative). Ce n'est qu'un projet :
+    le programme définitif n'est pas encore paru au Bulletin officiel, et cette liste sera revue à sa parution.
   </p>
   {PROGRAMMES.map((p) => {
     const lignes = FICHES_PROFS.flatMap((f) => f.programme.filter((c) => c.prog === p.id).map((c) => ({ f, c })));

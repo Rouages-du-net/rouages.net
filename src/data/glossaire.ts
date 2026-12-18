@@ -193,7 +193,7 @@ export const GLOSSAIRE: Record<string, Entree> = {
   multipartite: {
     terme: 'Modèle multipartite',
     definition:
-      "Façon de gouverner internet où entreprises, techniciens, société civile et États discutent ensemble, au lieu que les États décident seuls entre eux (modèle intergouvernemental, comme à l'ONU).",
+      "Façon de gouverner internet où entreprises, communauté technique, société civile et États discutent ensemble, au lieu que les États décident seuls entre eux (modèle intergouvernemental, comme à l'ONU).",
   },
   anycast: {
     terme: 'Anycast',
