@@ -14,6 +14,7 @@ import Couches from '../../components/animations/apprendre/Couches.astro';
 import SurApprentissage from '../../components/animations/apprendre/SurApprentissage.astro';
 import Biais from '../../components/animations/apprendre/Biais.astro';
 import EnBref from '../../components/EnBref.astro';
+import TesteToi from '../../components/TesteToi.astro';
 
 // Faits sourcés : voir docs/sources/apprendre.md, ia-mecanismes.md et ia.md.
 const etapes = [
@@ -389,6 +390,8 @@ const etapes = [
         <tr><td>Auto-supervisé</td><td>Les données elles-mêmes : on cache un morceau et on le fait deviner</td><td><a href="/modules/ia-texte/#prediction">Deviner le mot suivant</a></td></tr>
       </tbody>
     </table>
+
+  <TesteToi slug="apprendre" />
 
   <Sources
     verifie="2026-11-29"

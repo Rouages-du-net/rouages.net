@@ -11,6 +11,7 @@ import EnBref from '../../components/EnBref.astro';
 import ModeLecture from '../../components/ModeLecture.astro';
 import FriseHistoire from '../../components/FriseHistoire.astro';
 import { FRISE_INTERNET } from '../../data/histoire-internet';
+import TesteToi from '../../components/TesteToi.astro';
 
 // Faits sourcés : voir docs/sources/internet.md.
 const etapes = [
@@ -290,6 +291,8 @@ const etapes = [
       Les fiches <a href="/vrai-ou-faux/">Vrai ou faux ?</a> reviennent sur l'attaque nucléaire et sur
       d'autres idées reçues.
     </p>
+
+  <TesteToi slug="histoire-internet" />
 
   <Sources
     verifie="2026-11-29"

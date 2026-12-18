@@ -18,6 +18,7 @@ import Memoire from '../../components/animations/Memoire.astro';
 import Horloge from '../../components/animations/Horloge.astro';
 import MiniProcesseur from '../../components/animations/MiniProcesseur.astro';
 import Traduction from '../../components/animations/Traduction.astro';
+import TesteToi from '../../components/TesteToi.astro';
 
 // Chiffres sourcés : voir docs/sources/ordinateur.md.
 const echelle = [
@@ -510,6 +511,8 @@ const etapes = [
         <tr><td>Architecture x86 ou ARM</td><td><a href="#processeur">6 — Le processeur</a> : la liste des instructions qu'il comprend.</td></tr>
       </tbody>
     </table>
+
+  <TesteToi slug="ordinateur" />
 
   <Sources
     verifie="2026-11-29"

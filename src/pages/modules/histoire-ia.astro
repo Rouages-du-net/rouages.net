@@ -11,6 +11,7 @@ import EnBref from '../../components/EnBref.astro';
 import ModeLecture from '../../components/ModeLecture.astro';
 import FriseHistoire from '../../components/FriseHistoire.astro';
 import { FRISE_IA } from '../../data/histoire-ia';
+import TesteToi from '../../components/TesteToi.astro';
 
 // Faits sourcés : voir docs/sources/histoire-ia.md.
 const etapes = [
@@ -327,6 +328,8 @@ const etapes = [
       Pour aller plus loin : <a href="/ia/">les modules IA</a>, et les histoires de <a
       href="/modules/histoire-informatique/">l'informatique</a> et d'<a href="/modules/histoire-internet/">internet</a>.
     </p>
+
+  <TesteToi slug="histoire-ia" />
 
   <Sources
     verifie="2026-11-29"

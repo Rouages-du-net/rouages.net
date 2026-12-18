@@ -20,6 +20,7 @@ import ServeurCasiers from '../../components/animations/ServeurCasiers.astro';
 import CompteurRequetes from '../../components/animations/CompteurRequetes.astro';
 import Affichage from '../../components/animations/Affichage.astro';
 import { AUDIENCE_ACTIVE } from '../../lib/audience';
+import TesteToi from '../../components/TesteToi.astro';
 
 const etapes = [
   { ancre: 'avant', court: 'Avant' },
@@ -584,6 +585,8 @@ const etapes = [
       </tbody>
     </table>
     <p class="tag" data-pagefind-ignore>Les durées indiquées sont des ordres de grandeur, qui varient selon ta connexion et la distance du serveur.</p>
+
+  <TesteToi slug="entree-a-la-page" />
 
   <Sources
     verifie="2026-12-14"

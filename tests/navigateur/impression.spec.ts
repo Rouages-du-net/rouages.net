@@ -13,7 +13,9 @@ test('un module s’imprime en entier, au niveau choisi', async ({ page }) => {
   const etat = await page.evaluate(() => {
     const visible = (e: Element) => getComputedStyle(e).display !== 'none';
     return {
-      fermes: document.querySelectorAll('main details:not([open])').length,
+      fermes: document.querySelectorAll('main details:not([open]):not(.reponse)').length,
+      // Les réponses de « Teste-toi » restent repliées : la feuille sert d'exercice.
+      reponses: document.querySelectorAll('main details.reponse:not([open])').length,
       scenes: [...document.querySelectorAll('.anim-scene')].filter(visible).length,
       replis: [...document.querySelectorAll('.anim-repli')].every(visible),
       ecransCaches: [...document.querySelectorAll('.ecran')].filter((e) => !visible(e)).length,
@@ -23,7 +25,7 @@ test('un module s’imprime en entier, au niveau choisi', async ({ page }) => {
       niveau: document.documentElement.dataset.niveau,
     };
   });
-  expect(etat).toMatchObject({ fermes: 0, scenes: 0, replis: true, ecransCaches: 0, entete: false, reglages: false, pied: true, niveau: '2' });
+  expect(etat).toMatchObject({ fermes: 0, reponses: 3, scenes: 0, replis: true, ecransCaches: 0, entete: false, reglages: false, pied: true, niveau: '2' });
   // Après l'impression, la page redevient telle qu'on l'avait laissée.
   await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
   await page.emulateMedia({ media: 'screen' });

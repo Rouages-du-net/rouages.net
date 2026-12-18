@@ -11,6 +11,7 @@ import EnBref from '../../components/EnBref.astro';
 import ModeLecture from '../../components/ModeLecture.astro';
 import FriseHistoire from '../../components/FriseHistoire.astro';
 import { FRISE_INFORMATIQUE } from '../../data/histoire-informatique';
+import TesteToi from '../../components/TesteToi.astro';
 
 // Faits sourcés : voir docs/sources/informatique.md.
 const etapes = [
@@ -517,6 +518,8 @@ const etapes = [
       Lamarr et le Wi-Fi, et d'autres idées reçues. Le module <a href="/modules/histoire-internet/">Histoire
       d'internet</a> prolonge cette histoire.
     </p>
+
+  <TesteToi slug="histoire-informatique" />
 
   <Sources
     verifie="2026-11-29"
