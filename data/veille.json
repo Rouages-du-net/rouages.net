@@ -1,6 +1,338 @@
 {
-  "genere_le": "2026-12-17T11:54:00.119Z",
+  "genere_le": "2026-12-18T11:36:03.261Z",
   "items": [
+    {
+      "titre": "End of year message from EDPB Chair Anu Talus",
+      "lien": "https://www.edpb.europa.eu/news/end-of-year-message-from-edpb-chair-anu-talus_en",
+      "date": "2026-12-18T12:00:00.000Z",
+      "extrait": "When I look back on the year that has just gone by, the first thing that comes to mind is how the interplay between digital innovation and fundamental rights has grown ever more critical. The rapid evolution of…",
+      "source_id": "cepd",
+      "source": "Comité européen de la protection des données",
+      "themes": [
+        "regulation"
+      ],
+      "modules": [
+        "etats-regulation"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-18T11:36:03.261Z"
+    },
+    {
+      "titre": "OpenProfalux : piloter ses volets roulants radio en local depuis Home Assistant, avec un ESP32 et un CC1101",
+      "lien": "https://linuxfr.org/news/openprofalux-piloter-ses-volets-roulants-radio-en-local-depuis-home-assistant-avec-un-esp32-et-un-cc1101",
+      "date": "2026-12-18T11:08:25.000Z",
+      "extrait": "",
+      "source_id": "linuxfr",
+      "source": "LinuxFr.org",
+      "themes": [
+        "reseau"
+      ],
+      "modules": [
+        "linux"
+      ],
+      "langue": "fr",
+      "vu_le": "2026-12-18T11:36:03.261Z"
+    },
+    {
+      "titre": "NVIDIA envisage de louer ses puces IA pour mieux en contrôler les usages",
+      "lien": "https://next.ink/274700/nvidia-envisage-de-louer-ses-puces-ia-pour-mieux-en-controler-les-usages/",
+      "date": "2026-12-18T10:30:17.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-18T11:36:03.261Z"
+    },
+    {
+      "titre": "The RIPE Chair Team Reports - December 2026",
+      "lien": "https://labs.ripe.net/author/mirjam_kuhne/the-ripe-chair-team-reports-december-2026/",
+      "date": "2026-12-18T09:59:18.000Z",
+      "extrait": "As an eventful 2026 draws to a close, the RIPE Chair Team shares a few updates on current policy proposals, community activities and preparations for RIPE 94.",
+      "source_id": "ripe-labs",
+      "source": "RIPE Labs",
+      "themes": [
+        "reseau",
+        "gouvernance"
+      ],
+      "modules": [
+        "gouvernance-technique"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-18T11:36:03.261Z"
+    },
+    {
+      "titre": "Exploration spatiale : l’Europe veut renforcer son indépendance, sans lâcher ses alliés",
+      "lien": "https://next.ink/274516/exploration-spatiale-leurope-veut-renforcer-son-independance-sans-lacher-ses-allies/",
+      "date": "2026-12-18T08:35:12.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-18T11:36:03.261Z"
+    },
+    {
+      "titre": "☕️ À cause d’une mise à jour, une réinstallation de Windows peut s’imposer",
+      "lien": "https://next.ink/brief-article/a-cause-dune-mise-a-jour-une-reinstallation-de-windows-peut-simposer/",
+      "date": "2026-12-18T07:49:33.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-18T11:36:03.261Z"
+    },
+    {
+      "titre": "Nintendo ne veut plus de n’importe quoi dans son eShop",
+      "lien": "https://next.ink/274688/nintendo-ne-veut-plus-de-nimporte-quoi-dans-son-eshop/",
+      "date": "2026-12-18T07:08:00.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-18T11:36:03.261Z"
+    },
+    {
+      "titre": "☕️ L’Arabie saoudite crée un géant du jeu vidéo autour d’Electronic Arts",
+      "lien": "https://next.ink/brief-article/larabie-saoudite-cree-un-geant-du-jeu-video-autour-delectronic-arts/",
+      "date": "2026-12-18T06:35:00.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-18T11:36:03.261Z"
+    },
+    {
+      "titre": "Avec NemoChonks, Mistral veut rivaliser avec les champions chinois de l’IA ouverte",
+      "lien": "https://next.ink/274692/avec-nemochonks-mistral-veut-rivaliser-avec-les-champions-chinois-de-lia-ouverte/",
+      "date": "2026-12-18T05:53:00.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-18T11:36:03.261Z"
+    },
+    {
+      "titre": "When does a small GPU cluster need RDMA? RoCE on a single switch",
+      "lien": "https://blog.apnic.net/2026/12/18/when-does-a-small-gpu-cluster-need-rdma-roce-on-a-single-switch/",
+      "date": "2026-12-18T04:41:16.000Z",
+      "extrait": "Guest Post: When an AI model outgrows a single GPU server, adding a high-performance network isn’t necessarily the first step. Understanding how the model is split, measuring its performance, and scaling progressively…",
+      "source_id": "apnic-blog",
+      "source": "APNIC",
+      "themes": [
+        "reseau"
+      ],
+      "modules": [
+        "adresses-ip",
+        "gouvernance-technique"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-18T11:36:03.261Z"
+    },
+    {
+      "titre": "ICANN seeks candidates for nine leadership positions in 2027",
+      "lien": "https://blog.apnic.net/2026/12/18/icann-seeks-candidates-for-nine-leadership-positions-in-2027/",
+      "date": "2026-12-18T00:30:00.000Z",
+      "extrait": "ICANN's Nominating Committee has opened applications for nine leadership positions in 2027.",
+      "source_id": "apnic-blog",
+      "source": "APNIC",
+      "themes": [
+        "reseau"
+      ],
+      "modules": [
+        "adresses-ip",
+        "gouvernance-technique"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-18T11:36:03.261Z"
+    },
+    {
+      "titre": "Google, Don’t Stop with Schools. Give Everyone a Choice Over AI in Search.",
+      "lien": "https://www.eff.org/deeplinks/2026/12/google-dont-stop-schools-give-everyone-choice-over-ai-search",
+      "date": "2026-12-17T21:52:28.000Z",
+      "extrait": "Google announced that as part of an FTC settlement , it will let schools choose a version of its search tools without AI features. This is a big win for the growing movement of parents and educators demanding more…",
+      "source_id": "eff",
+      "source": "Electronic Frontier Foundation",
+      "themes": [
+        "libertes"
+      ],
+      "modules": [
+        "economie"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-18T11:36:03.261Z"
+    },
+    {
+      "titre": "What W3C is doing on cryptographic agility and PQC transition",
+      "lien": "https://www.w3.org/news/2026/what-w3c-is-doing-on-cryptographic-agility-and-pqc-transition/",
+      "date": "2026-12-17T18:27:00.000Z",
+      "extrait": "W3C has been coordinating activities across specifications and related working groups with regards to transitioning to post-quantum cryptography.",
+      "source_id": "w3c",
+      "source": "W3C",
+      "themes": [
+        "gouvernance"
+      ],
+      "modules": [
+        "gouvernance-technique",
+        "se-proteger"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-18T11:36:03.261Z"
+    },
+    {
+      "titre": "Après avoir mis de l’IA générative partout, Adobe ajoute un bouton pour la désactiver",
+      "lien": "https://next.ink/274638/apres-avoir-mis-de-lia-generative-partout-adobe-ajoute-un-bouton-pour-la-desactiver/",
+      "date": "2026-12-17T16:40:36.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-18T11:36:03.261Z"
+    },
+    {
+      "titre": "Passer root en un clin d’œil : encore une « sale » faille dans le noyau Linux",
+      "lien": "https://next.ink/274561/passer-root-en-un-clin-doeil-encore-une-sale-faille-dans-le-noyau-linux/",
+      "date": "2026-12-17T16:13:00.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-18T11:36:03.261Z"
+    },
+    {
+      "titre": "Brazil Passes Crucial Law Stepping Up Digital Competition",
+      "lien": "https://www.eff.org/deeplinks/2026/12/brazil-passes-crucial-law-stepping-digital-competition",
+      "date": "2026-12-17T14:36:13.000Z",
+      "extrait": "Brazil has just passed a powerful new Digital Markets law to rein in Big Tech ( PL 4675/2025 ). The new law will help ensure that digital markets are competitive, with more options for consumers and more space for…",
+      "source_id": "eff",
+      "source": "Electronic Frontier Foundation",
+      "themes": [
+        "libertes"
+      ],
+      "modules": [],
+      "langue": "en",
+      "vu_le": "2026-12-18T11:36:03.261Z"
+    },
+    {
+      "titre": "Observing BGP During the November RPKI Incident",
+      "lien": "https://labs.ripe.net/author/next-hopself/observing-bgp-during-the-november-rpki-incident/",
+      "date": "2026-12-17T13:26:47.000Z",
+      "extrait": "Thousands of previously Invalid routes suddenly became visible in BGP during the RIPE NCC’s RPKI incident on 18 November. Others disappeared from view altogether. We take a closer look at what this has to tell us about…",
+      "source_id": "ripe-labs",
+      "source": "RIPE Labs",
+      "themes": [
+        "reseau",
+        "gouvernance"
+      ],
+      "modules": [
+        "gouvernance-technique"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-18T11:36:03.261Z"
+    },
+    {
+      "titre": "Ordre du jour de la séance plénière du 17 décembre 2026",
+      "lien": "https://www.cnil.fr/fr/ordre-du-jour-de-la-seance-pleniere-du-17-decembre-2026",
+      "date": "2026-12-17T12:00:00.000Z",
+      "extrait": "La Commission nationale de l'informatique et des libertés s’est réunie le jeudi 17 décembre 2026 à 9&nbsp;h&nbsp;30 avec l’ordre du jour suivant&nbsp;:",
+      "source_id": "cnil",
+      "source": "CNIL",
+      "themes": [
+        "regulation"
+      ],
+      "modules": [
+        "etats-regulation",
+        "surveillance-vie-privee"
+      ],
+      "langue": "fr",
+      "vu_le": "2026-12-18T11:36:03.261Z"
+    },
+    {
+      "titre": "Polish DPA fines courier company EUR 2 728 232 for GDPR breach",
+      "lien": "https://www.edpb.europa.eu/news/polish-dpa-fines-courier-company-eur-2-728-232-for-gdpr-breach_en",
+      "date": "2026-12-17T12:00:00.000Z",
+      "extrait": "Background information Date of final decision: 05/02/2026 National case Controller: DPD Poland Ltd. Legal References: Article 5 (Principles relating to processing of personal data), Article 28 (Processor), Article 29…",
+      "source_id": "cepd",
+      "source": "Comité européen de la protection des données",
+      "themes": [
+        "regulation"
+      ],
+      "modules": [
+        "etats-regulation"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-18T11:36:03.261Z"
+    },
+    {
+      "titre": "Polish DPA fines housing community EUR 1 155 for failing to notify data breach",
+      "lien": "https://www.edpb.europa.eu/news/polish-dpa-fines-housing-community-eur-1-155-for-failing-to-notify-data-breach_en",
+      "date": "2026-12-17T12:00:00.000Z",
+      "extrait": "Background information Date of final decision: 07/04/2026 National case Controller: Housing community Legal Reference: Article 33 (Notification of a personal data breach to the supervisory authority) Decision:…",
+      "source_id": "cepd",
+      "source": "Comité européen de la protection des données",
+      "themes": [
+        "regulation"
+      ],
+      "modules": [
+        "etats-regulation"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-18T11:36:03.261Z"
+    },
+    {
+      "titre": "Polish DPA fines food delivery platform Glovo EUR 1 404 000",
+      "lien": "https://www.edpb.europa.eu/news/polish-dpa-fines-food-delivery-platform-glovo-eur-1-404-000_en",
+      "date": "2026-12-17T12:00:00.000Z",
+      "extrait": "Background information Date of final decision: 19/02/2026 National case Controller: Restaurant Partner Polska Ltd. Legal References: Article 5 (Principles relating to processing of personal data), Article 6 (Lawfulness…",
+      "source_id": "cepd",
+      "source": "Comité européen de la protection des données",
+      "themes": [
+        "regulation"
+      ],
+      "modules": [
+        "etats-regulation"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-18T11:36:03.261Z"
+    },
     {
       "titre": "STMicroelectronics veut devenir le maitre de la lumière dans les datacenters IA",
       "lien": "https://next.ink/274324/stmicroelectronics-veut-devenir-le-maitre-de-la-lumiere-dans-les-datacenters-ia/",
@@ -62,6 +394,20 @@
       "modules": [],
       "langue": "fr",
       "vu_le": "2026-12-17T11:54:00.119Z"
+    },
+    {
+      "titre": "California’s Incarcerated Youth Need Access to Technology as Law Requires",
+      "lien": "https://www.eff.org/press/releases/californias-incarcerated-youth-need-access-technology-law-requires",
+      "date": "2026-12-17T08:00:00.000Z",
+      "extrait": "New Report Raises Serious Concerns About Juvenile Detention Facilities’ Compliance with AB 2448 SAN FRANCISCO — California county probation facilities appear to be falling short of their obligations under state law to…",
+      "source_id": "eff",
+      "source": "Electronic Frontier Foundation",
+      "themes": [
+        "libertes"
+      ],
+      "modules": [],
+      "langue": "en",
+      "vu_le": "2026-12-18T11:36:03.261Z"
     },
     {
       "titre": "Quatre États US veulent faire suspendre le développement des IA les plus dangereuses",
@@ -173,6 +519,22 @@
       ],
       "langue": "en",
       "vu_le": "2026-12-17T11:54:00.119Z"
+    },
+    {
+      "titre": "Evolution des publications vulnérabilités du CERT-FR (17 décembre 2026)",
+      "lien": "https://www.cert.cyber.gouv.fr/actualite/CERTFR-2026-ACT-053/",
+      "date": "2026-12-17T00:00:00.000Z",
+      "extrait": "Depuis plus de 26 ans, le CERT-FR publie sur son site des avis de sécurité, alertes et bulletins d’actualité destinés à informer des vulnérabilités affectant des logiciels utilisés par ses bénéficiaires. Le CERT-FR a…",
+      "source_id": "cert-fr",
+      "source": "CERT-FR (ANSSI)",
+      "themes": [
+        "securite"
+      ],
+      "modules": [
+        "se-proteger"
+      ],
+      "langue": "fr",
+      "vu_le": "2026-12-18T11:36:03.261Z"
     },
     {
       "titre": "☕️ Linxo et Floa victimes de deux fuites de données aux origines bien différentes",
@@ -296,6 +658,24 @@
       ],
       "langue": "en",
       "vu_le": "2026-12-16T16:17:56.607Z"
+    },
+    {
+      "titre": "Zukunft D",
+      "lien": "https://algorithmwatch.org/de/zukunft-d/",
+      "date": "2026-12-16T14:43:34.000Z",
+      "extrait": "Im Rahmen der dritten Förderperiode des Bundesprogramms „Demokratie leben!“ des Bundesfamilienministeriums haben fünf zivilgesellschaftliche Organisationen zwei Jahre lang daran gearbeitet, die Demokratie in einer…",
+      "source_id": "algorithmwatch",
+      "source": "AlgorithmWatch",
+      "themes": [
+        "ia",
+        "libertes"
+      ],
+      "modules": [
+        "ia-decident",
+        "ia-surveiller"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-18T11:36:03.261Z"
     },
     {
       "titre": "☕️ Nouvelle mouture pour VirtualBox, mais un avenir incertain",
