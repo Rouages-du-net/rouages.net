@@ -4,7 +4,7 @@
 // textes officiels ; les durées sont des estimations, pas des mesures en classe.
 // Fichier généré une fois puis maintenu à la main.
 
-export const VERIFIE = '2026-12-09';
+export const VERIFIE = '2026-12-18';
 
 export interface Programme { id: string; nom: string; texte: string; url: string; date: string }
 export interface Correspondance { prog: string; theme: string; intitule: string }

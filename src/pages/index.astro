@@ -2,6 +2,13 @@
 import Base from '../layouts/Base.astro';
 import Cartes from '../components/Cartes.astro';
 import Accueil from '../components/Accueil.astro';
+import { THEMES } from '../data/jeux';
+import { FICHES } from '../data/vrai-ou-faux';
+
+// Comptes calculés à partir des données, pour qu'ils suivent les ajouts.
+const nbJeux = THEMES.reduce((n, t) => n + t.jeux.length, 0);
+const dizaine = Math.floor(nbJeux / 10) * 10;
+const jeux = nbJeux === dizaine ? `${nbJeux} jeux` : `Plus de ${dizaine} jeux`;
 
 type Module = [string, string, string?];
 interface Groupe { titre: string; intro?: string; modules: Module[] }
@@ -66,14 +73,14 @@ const sections: Section[] = [
   {
     titre: 'Idées reçues',
     modules: [
-      ['Vrai ou faux ?', "« Le dark net, c'est 90 % d'internet », « l'IA comprend ce qu'elle dit », « la navigation privée rend anonyme »… Seize idées reçues vérifiées, sources à l'appui.", '/vrai-ou-faux/'],
+      ['Vrai ou faux ?', `« Le dark net, c'est 90 % d'internet », « l'IA comprend ce qu'elle dit », « la navigation privée rend anonyme »… ${FICHES.length} idées reçues vérifiées, sources à l'appui.`, '/vrai-ou-faux/'],
     ],
   },
   {
     titre: 'Jeux',
     modules: [
       ['Quêtes de Sysadmin', "Cinq histoires pour apprendre la ligne de commande et l'administration système Linux, directement dans le navigateur.", '/jeux/quetes-de-sysadmin/'],
-      ['Jeux pour apprendre', "Près de 70 jeux classés par thème (ligne de commande, programmation, réseaux, sécurité, IA, désinformation…), avec ce qu'il faut savoir avant de jouer.", '/jeux/'],
+      ['Jeux pour apprendre', `${jeux} classés par thème (ligne de commande, programmation, réseaux, sécurité, IA, désinformation…), avec ce qu'il faut savoir avant de jouer.`, '/jeux/'],
     ],
   },
 ];

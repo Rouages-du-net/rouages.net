@@ -53,7 +53,7 @@ const etapes = [
       Afficher une page web, c'est une suite d'étapes qui s'enchaînent, chacune confiée à d'autres
       machines et à d'autres règles. Il faut d'abord trouver l'adresse du site, sortir de chez toi par
       ta box, ouvrir une liaison avec le serveur et la chiffrer. Ta demande voyage alors de réseau en
-      réseau, le serveur répond, puis ton navigateur va chercher tout ce qui manque et dessine la page.
+      réseau, le serveur répond, puis ton <Terme id="navigateur">navigateur</Terme> va chercher tout ce qui manque et dessine la page.
       Connaître ces étapes aide aussi à comprendre une panne : chaque message d'erreur correspond à
       l'une d'elles.
     </p>
@@ -355,7 +355,7 @@ const etapes = [
       certificats de courte durée (90 jours, état au 28 novembre 2026), renouvelés automatiquement.
     </p>
     <p slot="decide">
-      Les autorités de certification ; les navigateurs, qui choisissent quelles autorités
+      Les <Terme id="autorite-certification">autorités de certification</Terme> ; les navigateurs, qui choisissent quelles autorités
       croire ; le CA/Browser Forum ; l'IETF pour le protocole.
     </p>
     <p slot="histoire">
@@ -409,6 +409,8 @@ const etapes = [
       Routage IP saut par saut ; TTL (IPv4) ou <i>Hop Limit</i> (IPv6) décrémenté à chaque
       routeur, avec un message ICMP <i>Time Exceeded</i> à zéro (ce qu'exploite
       <code>traceroute</code>). Systèmes autonomes et BGP-4 (RFC 4271), <i>peering</i> et transit.
+      Un point d'échange relie ses membres par un réseau de couche 2, en général Ethernet (RFC 7947) : un grand
+      <Terme id="commutateur">commutateur</Terme>, pas un routeur, qui ne baisse donc pas le TTL.
       La RPKI vérifie l'origine d'une annonce, pas tout le chemin. Adresses distribuées par
       l'IANA à cinq registres régionaux (RIPE NCC, AFRINIC, APNIC, ARIN, LACNIC).
     </p>
@@ -508,7 +510,7 @@ const etapes = [
     <CompteurRequetes slot="animation" />
     <p slot="decouverte">
       La page arrive… mais ce n'est qu'un plan. Pour la dessiner, il manque encore les styles (couleurs, mise en
-      page), les images, les scripts (de petits programmes). Le navigateur repart les chercher.
+      page), les images, les <Terme id="script">scripts</Terme> (de petits programmes). Le navigateur repart les chercher.
     </p>
     <p slot="curieux">
       En lisant le HTML, le navigateur découvre sa liste de courses : feuilles de style
@@ -637,6 +639,7 @@ const etapes = [
       { auteur: 'B. Schneier', titre: 'The Secret Story of Nonsecret Encryption', url: 'https://www.schneier.com/essays/archives/1998/04/the_secret_story_of.html', archive: 'https://web.archive.org/web/20260826205216/https://www.schneier.com/essays/archives/1998/04/the_secret_story_of.html', type: 'presse', annee: 1998, langue: 'en' },
       { auteur: 'Chromium Blog', titre: 'An Update on the Lock Icon', url: 'https://blog.chromium.org/2023/05/an-update-on-lock-icon.html', type: 'primaire', annee: 2023, langue: 'en' },
       { auteur: 'RFC Editor', titre: 'RFC 4271 — BGP-4', url: 'https://www.rfc-editor.org/rfc/rfc4271', archive: 'https://web.archive.org/web/20260415195023/https://www.rfc-editor.org/rfc/rfc4271', type: 'primaire', langue: 'en' },
+      { auteur: 'RFC Editor', titre: 'RFC 7947 — Internet Exchange BGP Route Server (points d’échange de couche 2)', url: 'https://www.rfc-editor.org/rfc/rfc7947.html', type: 'primaire', annee: 2016, langue: 'en' },
       { auteur: 'RFC Editor', titre: 'RFC 1812 — routeurs IPv4 (TTL et ICMP Time Exceeded)', url: 'https://www.rfc-editor.org/rfc/rfc1812.html', archive: 'https://web.archive.org/web/20260731221557/https://www.rfc-editor.org/rfc/rfc1812.html', type: 'primaire', annee: 1995, langue: 'en' },
       { auteur: 'RFC Editor', titre: 'RFC 6811 — validation de l’origine des annonces BGP (RPKI)', url: 'https://www.rfc-editor.org/rfc/rfc6811.html', archive: 'https://web.archive.org/web/20261125204212/https://www.rfc-editor.org/rfc/rfc6811.html', type: 'primaire', annee: 2013, langue: 'en' },
       { auteur: 'NRO', titre: 'Regional Internet Registries', url: 'https://www.nro.net/about/rirs/', archive: 'https://web.archive.org/web/20261118150449/https://www.nro.net/about/rirs/', type: 'primaire', langue: 'en' },

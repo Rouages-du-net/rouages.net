@@ -18,4 +18,18 @@ export const SOURCES_PROFS: Source[] = [
     auteur: 'Ministère de l’Éducation nationale',
     annee: 2026,
   },
+  {
+    titre: 'Lettre de saisine du Conseil supérieur des programmes sur la révision de la SNT et la formation à l’IA (2 novembre 2026)',
+    url: 'https://www.education.gouv.fr/sites/default/files/document/lettre-de-saisine-du-2-novembre-2026-snt-iapdf-522414.pdf',
+    type: 'primaire',
+    auteur: 'Ministère de l’Éducation nationale',
+    annee: 2026,
+  },
+  {
+    titre: 'Projet de programme d’intelligence artificielle et informatique, classe de seconde générale et technologique (décembre 2026)',
+    url: 'https://www.education.gouv.fr/sites/default/files/document/projet-de-revision-du-programme-de-sciences-numeriques-et-technologie-snt-de-la-classe-de-seconde.pdf',
+    type: 'primaire',
+    auteur: 'Conseil supérieur des programmes',
+    annee: 2026,
+  },
 ];
