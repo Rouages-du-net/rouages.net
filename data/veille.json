@@ -1,6 +1,224 @@
 {
-  "genere_le": "2026-12-18T11:36:03.261Z",
+  "genere_le": "2026-12-19T10:58:38.290Z",
   "items": [
+    {
+      "titre": "FADAcore, Local First Software",
+      "lien": "https://linuxfr.org/news/fadacore-local-first-software",
+      "date": "2026-12-19T09:32:46.000Z",
+      "extrait": "",
+      "source_id": "linuxfr",
+      "source": "LinuxFr.org",
+      "themes": [
+        "reseau"
+      ],
+      "modules": [
+        "linux"
+      ],
+      "langue": "fr",
+      "vu_le": "2026-12-19T10:58:38.290Z"
+    },
+    {
+      "titre": "Rachat de SFR : engagements signés, y compris avec les syndicats",
+      "lien": "https://next.ink/274965/rachat-de-sfr-engagements-signes-y-compris-avec-les-syndicats/",
+      "date": "2026-12-19T09:07:37.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-19T10:58:38.290Z"
+    },
+    {
+      "titre": "MEM Courrier 26.10 : double authentification, module RGPD et IA sur site",
+      "lien": "https://linuxfr.org/news/mem-courrier-26-10-double-authentification-module-rgpd-et-ia-sur-site",
+      "date": "2026-12-19T07:11:47.000Z",
+      "extrait": "",
+      "source_id": "linuxfr",
+      "source": "LinuxFr.org",
+      "themes": [
+        "reseau"
+      ],
+      "modules": [
+        "etats-regulation",
+        "linux"
+      ],
+      "langue": "fr",
+      "vu_le": "2026-12-19T10:58:38.290Z"
+    },
+    {
+      "titre": "The Copyright Office Belongs in a Library, Not in the President’s Hands",
+      "lien": "https://www.eff.org/deeplinks/2026/12/copyright-office-belongs-library-not-presidents-hands",
+      "date": "2026-12-18T20:11:08.000Z",
+      "extrait": "Congress has handed the president control over the U.S. Copyright Office, a change that big entertainment and publishing companies have been pushing for more than a decade, and that EFF has opposed just as long . The…",
+      "source_id": "eff",
+      "source": "Electronic Frontier Foundation",
+      "themes": [
+        "libertes"
+      ],
+      "modules": [
+        "ia-creer"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-19T10:58:38.290Z"
+    },
+    {
+      "titre": "Reclaiming Control: We’ve Launched a Zine!",
+      "lien": "https://www.eff.org/deeplinks/2026/12/reclaiming-control-weve-launched-zine",
+      "date": "2026-12-18T16:46:21.000Z",
+      "extrait": "We’ve launched a zine ! That might sound like an anachronism at a time when all our essential services are being moved online—but this is exactly why we’re doing it. The zine was first presented earlier this year in…",
+      "source_id": "eff",
+      "source": "Electronic Frontier Foundation",
+      "themes": [
+        "libertes"
+      ],
+      "modules": [],
+      "langue": "en",
+      "vu_le": "2026-12-19T10:58:38.290Z"
+    },
+    {
+      "titre": "Observing BGP during an RPKI outage",
+      "lien": "https://blog.cloudflare.com/bgp-during-rpki-outage/",
+      "date": "2026-12-18T16:45:08.000Z",
+      "extrait": "On November 18, 2026, the RIPE NCC published a renewed RPKI Trust Anchor certificate that caused an RPKI outage for some networks. Here we take a look at how this RPKI outage impacted BGP, and suggest mitigations for…",
+      "source_id": "cloudflare",
+      "source": "Cloudflare",
+      "themes": [
+        "reseau"
+      ],
+      "modules": [
+        "entree-a-la-page"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-19T10:58:38.290Z"
+    },
+    {
+      "titre": "Comparatif géant d’une centaine d’IA pour coder en local : les petits modèles jusqu’à 5B",
+      "lien": "https://next.ink/268951/comparatif-geant-de-100-ia-pour-coder-en-local-on-debute-avec-les-modeles-jusqua-5b/",
+      "date": "2026-12-18T16:24:37.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-19T10:58:38.290Z"
+    },
+    {
+      "titre": "☕️ Mozilla permet d’installer la version que l’on souhaite de Firefox sur Linux",
+      "lien": "https://next.ink/brief-article/mozilla-permet-dinstaller-la-version-que-lon-souhaite-de-firefox-sur-linux/",
+      "date": "2026-12-18T16:17:00.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-19T10:58:38.290Z"
+    },
+    {
+      "titre": "☕️ Google lance un modèle à poids ouverts en biomédecine",
+      "lien": "https://next.ink/brief-article/google-lance-un-modele-a-poids-ouverts-en-biomedecine/",
+      "date": "2026-12-18T16:02:00.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-19T10:58:38.290Z"
+    },
+    {
+      "titre": "Télécoms : le grand démantèlement de l’empire de Patrick Drahi",
+      "lien": "https://next.ink/274857/telecoms-le-grand-demantelement-de-lempire-de-patrick-drahi/",
+      "date": "2026-12-18T15:46:00.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-19T10:58:38.290Z"
+    },
+    {
+      "titre": "☕️ Le magazine Newsweek attaque en justice OpenAI pour violation du copyright",
+      "lien": "https://next.ink/brief-article/le-magazine-newsweek-attaque-en-justice-openai-pour-violation-du-copyright/",
+      "date": "2026-12-18T15:22:00.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [
+        "ia-creer"
+      ],
+      "langue": "fr",
+      "vu_le": "2026-12-19T10:58:38.290Z"
+    },
+    {
+      "titre": "Affaire NVIDIA : le ministre américain du Commerce sur le grill du Sénat",
+      "lien": "https://next.ink/274836/affaire-nvidia-le-ministre-americain-du-commerce-sur-le-grill-du-senat/",
+      "date": "2026-12-18T14:41:37.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-19T10:58:38.290Z"
+    },
+    {
+      "titre": "Anthropic promet des millions aux biologistes pour prouver les hypothèses de Claude",
+      "lien": "https://next.ink/274706/anthropic-promet-des-millions-aux-biologistes-pour-prouver-les-hypotheses-de-claude/",
+      "date": "2026-12-18T14:18:35.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-19T10:58:38.290Z"
+    },
+    {
+      "titre": "Stamps, honey, tourism ... and secure Internet domains",
+      "lien": "https://pulse.internetsociety.org/en/blog/2026/12/stamps-honey-tourism-and-secure-internet-domains/",
+      "date": "2026-12-18T13:30:29.000Z",
+      "extrait": "In 2026, 9 country-code Top Level Domains were signed with DNSSEC bringing the total to 180 (72% of the total). The latest ccTLD to be signed is .pn, the domain for the Pitcairn Islands, a group of four volcanic…",
+      "source_id": "isoc-pulse",
+      "source": "Internet Society Pulse (coupures)",
+      "themes": [
+        "gouvernance",
+        "libertes"
+      ],
+      "modules": [
+        "etats-regulation"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-19T10:58:38.290Z"
+    },
     {
       "titre": "End of year message from EDPB Chair Anu Talus",
       "lien": "https://www.edpb.europa.eu/news/end-of-year-message-from-edpb-chair-anu-talus_en",
@@ -16,6 +234,57 @@
       ],
       "langue": "en",
       "vu_le": "2026-12-18T11:36:03.261Z"
+    },
+    {
+      "titre": "Revoir le webinaire - La procédure de sanction simplifiée",
+      "lien": "https://www.cnil.fr/fr/webinaire-sanction-simplifiee",
+      "date": "2026-12-18T12:00:00.000Z",
+      "extrait": "La CNIL vous propose de décrypter un sujet ou une actualité en lien avec la protection des données à travers&nbsp;une série de webinaires. Retrouvez ce nouvel épisode consacré à la procédure de sanction simplifiée.",
+      "source_id": "cnil",
+      "source": "CNIL",
+      "themes": [
+        "regulation"
+      ],
+      "modules": [
+        "etats-regulation",
+        "surveillance-vie-privee"
+      ],
+      "langue": "fr",
+      "vu_le": "2026-12-19T10:58:38.290Z"
+    },
+    {
+      "titre": "Actualité du CEPD : avis sur les données d’infractions pénales et approbation des critères de certification « sous-traitant » de la CNIL",
+      "lien": "https://www.cnil.fr/fr/cepd-avis-donnees-infractions-penales",
+      "date": "2026-12-18T12:00:00.000Z",
+      "extrait": "Les 15 et 16 décembre 2026, le Comité européen de la protection des données (CEPD) a adopté un avis sur l’article&nbsp;10 du RGPD à la suite d’une demande adressée au CEPD par l’autorité suédoise et a approuvé les…",
+      "source_id": "cnil",
+      "source": "CNIL",
+      "themes": [
+        "regulation"
+      ],
+      "modules": [
+        "etats-regulation",
+        "surveillance-vie-privee"
+      ],
+      "langue": "fr",
+      "vu_le": "2026-12-19T10:58:38.290Z"
+    },
+    {
+      "titre": "En 2026, le chiffrement attaqué de toute part",
+      "lien": "https://www.laquadrature.net/2026/12/18/en-2026-le-chiffrement-attaque-de-toute-part/",
+      "date": "2026-12-18T11:45:18.000Z",
+      "extrait": "Dernier rempart contre la surveillance, le chiffrement de nos communications sur Internet est de plus en plus menacé. Depuis plusieurs années, nous observons dans différents pays, dont la France, des tentatives pour…",
+      "source_id": "lqdn",
+      "source": "La Quadrature du Net",
+      "themes": [
+        "libertes"
+      ],
+      "modules": [
+        "ia-surveiller",
+        "surveillance-vie-privee"
+      ],
+      "langue": "fr",
+      "vu_le": "2026-12-19T10:58:38.290Z"
     },
     {
       "titre": "OpenProfalux : piloter ses volets roulants radio en local depuis Home Assistant, avec un ESP32 et un CC1101",
