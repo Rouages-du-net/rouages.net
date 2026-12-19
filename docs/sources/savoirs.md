@@ -716,5 +716,18 @@ illégal consultée ni recopiée. La partie Sci-Hub en Inde (vérifiée le même
 - **AJOL** [lu] https://www.ajol.info/index.php/ajol : « 1 000 Journals », « 470 Open Access Journals », « 296 No
   fee Open Access Journals », « Featuring journals from 40 Countries ». Modifié (V19-2).
 - **Projet Gutenberg** [lu] https://www.gutenberg.org/ : « a library of 79,824 free eBooks ». Modifié (V19-3).
+
+### Archives (19 décembre 2026)
+
+- **Projet Gutenberg** [lu, contenu de la capture collé par l'éditeur] capture du 19 décembre 2026
+  https://web.archive.org/web/20261219064538/https://www.gutenberg.org/ : « a library of 79,824 free eBooks ».
+  Remplace la capture du 16 novembre. Bandeau du jour : « WE'RE BAAAACK!!!! […] We are not yet posting new titles »
+  (le site a été coupé un temps ; non repris dans la page).
+- **AJOL, About** [lu, même voie] capture du 14 décembre 2026 : confirme 1998 (projet pilote de l'INASP) et la gestion
+  africaine depuis 2005 ; ne contient **pas** les compteurs (elle dit encore « over 650 peer-reviewed journals from
+  31 African countries » puis « As of 2022 […] 37 African countries »). La source est donc scindée : « About AJOL
+  (historique) » avec cette capture, et « Accueil (compteurs) » https://www.ajol.info/index.php/ajol, sans archive
+  tant que la capture du 13 décembre 2026 (20261213163851) n'a pas été lue (web.archive.org inaccessible depuis
+  l'environnement de travail).
 - **Women in Red** [lu] texte source de la page du projet : « as of 12 December 2026, it had risen further to
   20.49% » (2 161 736 biographies, 442 941 de femmes). **Modifié** dans le texte et dans l'animation `Biographies.astro` (20,49 %, décembre 2026).
