@@ -1,6 +1,19 @@
 ---
 import Base from '../layouts/Base.astro';
+import MiseAJour from '../components/MiseAJour.astro';
 import { GLOSSAIRE } from '../data/glossaire';
+
+// Modules qui emploient chaque terme (balise <Terme>) : c'est là que la
+// définition est expliquée et sourcée. Même lecture que l'index des notions.
+const pages = import.meta.glob('./modules/*.astro', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const usages: Record<string, { titre: string; lien: string }[]> = {};
+for (const [chemin, texte] of Object.entries(pages)) {
+  const slug = chemin.replace('./modules/', '').replace('.astro', '');
+  const titre = texte.match(/<Base\s+title="([^"]+)"/)?.[1] ?? slug;
+  for (const id of new Set([...texte.matchAll(/<Terme\s+id="([^"]+)"/g)].map((m) => m[1])))
+    (usages[id] ??= []).push({ titre, lien: `/modules/${slug}/` });
+}
+for (const liste of Object.values(usages)) liste.sort((a, b) => a.titre.localeCompare(b.titre, 'fr'));
 
 const entrees = Object.entries(GLOSSAIRE).sort(([, a], [, b]) =>
   a.terme.localeCompare(b.terme, 'fr', { sensitivity: 'base' }),
@@ -8,7 +21,9 @@ const entrees = Object.entries(GLOSSAIRE).sort(([, a], [, b]) =>
 ---
 <Base title="Glossaire" description="Les mots d'internet, de l'informatique et de l'IA, expliqués simplement.">
   <h1>Glossaire</h1>
+  <MiseAJour date="2026-12-19" />
   <p>Les mots d'internet, de l'informatique et de l'IA, expliqués simplement. Partout sur le site, les termes soulignés en pointillé renvoient ici.</p>
+  <p>Chaque définition résume ce qu'explique un module : ses sources sont en bas du module indiqué sous la définition.</p>
 
   <dl class="glossaire">
     {entrees.map(([id, e]) => (
@@ -16,6 +31,12 @@ const entrees = Object.entries(GLOSSAIRE).sort(([, a], [, b]) =>
         <dt>{e.terme}</dt>
         <dd>
           {e.definition}
+          {usages[id]?.length ? (
+            <span class="voir">
+              Expliqué dans :{' '}
+              {usages[id].map((u, i) => <>{i > 0 && ' ; '}<a href={u.lien}>{u.titre}</a></>)}
+            </span>
+          ) : null}
           {e.voirAussi && (
             <span class="voir">
               Voir aussi :{' '}
