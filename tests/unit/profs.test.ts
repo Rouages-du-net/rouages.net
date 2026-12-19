@@ -37,4 +37,10 @@ describe('fiches pour les profs', () => {
         expect(titre, `${f.slug}#${ancre}`).toBe(t.get(ancre));
     }
   });
+
+  it('le public de chaque fiche contient chaque programme qu’elle cite', () => {
+    const libelle: Record<string, string> = { snt: 'SNT (2de)', nsi1: 'NSI 1re', nsit: 'NSI Tle', 'bts-sio': 'BTS SIO' };
+    for (const f of FICHES_PROFS)
+      for (const c of f.programme) expect(f.public, `${f.slug} : ${c.prog}`).toContain(libelle[c.prog]);
+  });
 });

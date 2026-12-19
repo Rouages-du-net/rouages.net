@@ -217,7 +217,8 @@ export const FICHES_PROFS: FicheProf[] = [
     "public": [
       "collège (cycle 4)",
       "SNT (2de)",
-      "NSI 1re"
+      "NSI 1re",
+      "BTS SIO"
     ],
     "programme": [
       {
@@ -641,6 +642,7 @@ export const FICHES_PROFS: FicheProf[] = [
     "public": [
       "SNT (2de)",
       "NSI 1re",
+      "NSI Tle",
       "BTS SIO"
     ],
     "programme": [
@@ -707,9 +709,9 @@ export const FICHES_PROFS: FicheProf[] = [
     "titre": "États et régulation : qui fait les lois du numérique ?",
     "duree": "2 × 1 h",
     "public": [
-      "EMC",
       "SNT (2de)",
-      "BTS SIO"
+      "BTS SIO",
+      "EMC"
     ],
     "programme": [
       {
@@ -862,6 +864,7 @@ export const FICHES_PROFS: FicheProf[] = [
     "public": [
       "SNT (2de)",
       "NSI 1re",
+      "NSI Tle",
       "culture générale"
     ],
     "programme": [
@@ -1024,6 +1027,7 @@ export const FICHES_PROFS: FicheProf[] = [
     "duree": "1 h",
     "public": [
       "SNT (2de)",
+      "NSI 1re",
       "EMC",
       "culture générale"
     ],
@@ -1286,8 +1290,8 @@ export const FICHES_PROFS: FicheProf[] = [
     "titre": "Les IA qui décident pour nous",
     "duree": "1 h",
     "public": [
-      "EMC",
       "NSI Tle",
+      "EMC",
       "culture générale"
     ],
     "programme": [],
@@ -1789,8 +1793,8 @@ export const FICHES_PROFS: FicheProf[] = [
     "titre": "Une machine peut-elle penser ?",
     "duree": "1 h",
     "public": [
-      "culture générale",
-      "EMC"
+      "EMC",
+      "culture générale"
     ],
     "programme": [],
     "questions": [
@@ -1893,9 +1897,9 @@ export const FICHES_PROFS: FicheProf[] = [
     "titre": "Les objectifs mal posés",
     "duree": "1 h",
     "public": [
-      "culture générale",
+      "NSI Tle",
       "EMC",
-      "NSI Tle"
+      "culture générale"
     ],
     "programme": [],
     "questions": [
@@ -2154,8 +2158,8 @@ export const FICHES_PROFS: FicheProf[] = [
     "titre": "Savoirs : à qui appartient la connaissance ?",
     "duree": "2 × 1 h",
     "public": [
-      "EMC",
       "SNT (2de)",
+      "EMC",
       "culture générale"
     ],
     "programme": [
@@ -2209,6 +2213,7 @@ export const FICHES_PROFS: FicheProf[] = [
     "public": [
       "collège (cycle 4)",
       "SNT (2de)",
+      "NSI Tle",
       "BTS SIO"
     ],
     "programme": [
@@ -2270,8 +2275,8 @@ export const FICHES_PROFS: FicheProf[] = [
     "titre": "Découper un réseau en sous-réseaux",
     "duree": "1 h 30",
     "public": [
-      "BTS SIO",
-      "NSI 1re"
+      "NSI 1re",
+      "BTS SIO"
     ],
     "programme": [
       {
@@ -2327,8 +2332,8 @@ export const FICHES_PROFS: FicheProf[] = [
     "titre": "Surveillance et vie privée",
     "duree": "1 h",
     "public": [
-      "EMC",
       "SNT (2de)",
+      "EMC",
       "culture générale"
     ],
     "programme": [
