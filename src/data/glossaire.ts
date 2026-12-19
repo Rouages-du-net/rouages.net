@@ -161,7 +161,7 @@ export const GLOSSAIRE: Record<string, Entree> = {
   ietf: {
     terme: 'IETF',
     definition:
-      "Internet Engineering Task Force : organisation ouverte où des ingénieur·es rédigent, par « consensus approximatif », des normes d'internet publiées sous forme de RFC.",
+      "Internet Engineering Task Force : communauté ouverte, sans membres ni statut juridique propre, où des ingénieur·es rédigent, par « consensus approximatif », des normes d'internet publiées sous forme de RFC.",
   },
   rfc: {
     terme: 'RFC',
