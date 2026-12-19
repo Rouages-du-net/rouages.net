@@ -619,3 +619,102 @@ pour la grille `docs/relecture/savoirs.md`.
   LibGen) et pour l'entraînement d'une IA (plainte contre Meta).
 - **Delhi** : dernière ordonnance lue (17 novembre 2026) : « List on 09.12.2026 » ; aucune audience prévue
   avant cette date. « État au 29 novembre 2026 » sans changement (portail non réinterrogé).
+
+---
+
+# Revérification du 19 décembre 2026
+
+Accords et économie de l'édition scientifique, procès des bibliothèques de l'ombre, compteurs datés.
+curl et WebSearch, User-Agent `RouagesDuNet-research/0.1 (https://rouages.net)`. Aucune adresse de site
+illégal consultée ni recopiée. La partie Sci-Hub en Inde (vérifiée le même jour, voir § 4) n'est pas reprise ici.
+
+## Accords avec les éditeurs
+
+- **Couperin-Elsevier 2024-2027 : toujours en vigueur** [lu].
+  - Page Couperin « Elsevier », « mise à jour le 01/12/2026 » : licence nationale « pour la période 2024-2027 »,
+    « marché négocié porté par l'ABES pour 241 établissements abonnés dont 44 à titre gratuit ». Au 1er décembre
+    2026, 8 485 droits de publication en accès ouvert utilisés sur un stock 2026 de 11 410.
+    https://www.couperin.org/negociations/accords-specifiques-so/elsevier/ — P. Archive :
+    https://web.archive.org/web/20261207005740/https://www.couperin.org/negociations/accords-specifiques-so/elsevier/
+  - Communiqué Couperin-Abes-MESR (2024), **ouvert cette fois** (il ne l'avait pas été en 2026) : « d'un montant
+    annuel à hauteur de 33 millions d'euros », « 4 ans (2024-2027), sans évolution tarifaire du prix de
+    l'abonnement en 2024, et avec une hausse limitée à 1% les années suivantes ».
+    https://www.couperin.org/wp-content/uploads/2024/04/ELS2024_04_30-Communique-de-presse_AccordElsevier2024-VF.pdf — P.
+    Cohérent avec Next (33,13 M€ en 2024, 34,14 M€ en 2027, 134,5 M€ au total), relu le 19/12 :
+    https://next.ink/142995/la-recherche-francaise-signe-avec-elsevier-pour-un-montant-de-134-millions-deuros-sur-4-ans/
+  - Registre ESAC (OA Forward) : « 01/01/2024 – 12/31/2027 ».
+    https://esac-initiative.org/about/transformative-agreements/agreement-registry/els2024coup/ (redirigé vers oaforward.org) — S.
+  - **Nouveau** [lu] : annonce Couperin d'un webinaire du 3 décembre 2026 : « La licence nationale Elsevier
+    2024-2027 arrive à échéance dans un an. Les négociations vont recommencer début 2027. »
+    https://www.couperin.org/evenement/bilan-licences-nationales-elsevier/ — P. Aucun nouvel accord annoncé.
+  - Résultat : la phrase de l'animation `Circuit` (« environ 33 à 34 millions d'euros par an de 2024 à 2027,
+    publication en accès ouvert comprise ») est **confirmée** ; les deux pages Couperin sont ajoutées aux sources.
+- **Autres accords** : le module ne cite ni DEAL (Allemagne) ni d'autre accord « lire et publier » nommément
+  (l'animation `Couleurs` parle seulement d'abonnements « négociés au niveau national ») : rien à vérifier.
+
+## One Nation One Subscription (Inde)
+
+- Communiqué du PIB du 25 novembre 2024, **ouvert** via le site officiel [lu] : « almost ₹ 6,000 crore […] for
+  3 calendar years, 2025, 2026 and 2027 », « 30 major international journal publishers », « nearly 13,000
+  e-journals », « more than 6,300 government Higher Education Institutions ». Confirme les chiffres de la page.
+  https://onos.gov.in/docs/Press-Release-Press-Information-Bureau.pdf — P.
+- Site officiel (INFLIBNET), 19 décembre 2026 [lu] :
+  - accueil : « 6500+ Member Institutions », « 13,000+ Journal Titles », « 30+ leading scholarly and academic
+    publishers » ; https://onos.gov.in/ — P (archive du 11/12/2026 :
+    https://web.archive.org/web/20261211023733/https://www.onos.gov.in/) ;
+  - About : « A total of 32 major international journal publishers have been included in ONOS », « ONOS
+    phase-I has been approved for the calendar years 2025, 2026 and 2027 » ; https://onos.gov.in/about — P ;
+  - Publishers : 32 éditeurs listés (compte de notre part) ; https://onos.gov.in/publishers — P ;
+  - phase II : réunion de consultation sur « the possible participation of Private Universities and Private
+    Deemed to be Universities », prévue le 16 octobre 2026 ; https://onos.gov.in/privateInstMeeting — P.
+    Aucune décision trouvée au 19 décembre (WebSearch : seulement des articles de septembre 2026, [résumé]).
+- Résultat : **modifié** (voir grille V19-1) : chiffres de 2024 gardés, ajout « État au 19 décembre 2026 : plus de
+  6 500 établissements et 32 éditeurs, deuxième phase à l'étude ». Tranche aussi V4 (30 éditeurs annoncés en 2024,
+  32 sur le site officiel).
+
+## Marges et résultats des éditeurs (depuis le 29 novembre 2026)
+
+- **RELX** : page des communiqués 2026 [lu] : dernier communiqué financier le 22 octobre 2026 (« Trading
+  Update », neuf mois, sans marge par division). Résultats annuels 2026 attendus en février 2027. Rien de plus
+  récent : 38 % (2025) inchangé. https://www.relx.com/media/press-releases/year-2026 — P.
+- **Springer Nature** : page des communiqués [lu] : résultats des neuf mois le 17 novembre 2026 (antérieurs au
+  29/11, pas un exercice complet). Rien de plus récent : 32 % (2025) inchangé.
+  https://group.springernature.com/gp/group/media/press-releases — P.
+- **Wiley** : résultats du 2e trimestre de l'exercice 2027 (publiés le 8 décembre 2026) [résumé : extraits de
+  presse financière seulement ; newsroom et site investisseurs en erreur 403] : 26 M$ de revenus IA sur le
+  trimestre, 40 M$ depuis le début de l'exercice, objectif annuel relevé à 60 M$. Ce ne sont ni des chiffres
+  lus dans une source primaire, ni un exercice complet : la page garde « 49 millions de dollars sur un an »
+  (exercice 2026, clos le 30 avril 2026), qui reste le dernier chiffre annuel publié.
+
+## Politiques d'accès ouvert
+
+- **cOAlition S** : accueil du site [lu] : dernières actualités le 22 octobre 2026 (billet sur la stratégie
+  2026-2030), le 30 juin 2026 (bilan 2025), mai 2026 (directeur, secrétariat). Rien depuis fin novembre ;
+  stratégie 2026-2030 inchangée. https://www.coalition-s.org/ — P.
+- **Stratégie française 2026-2033** : Ouvrir la science [lu] : « publiée le 16 septembre 2026 » ; plan d'action
+  2026-2029 : « 8 objectifs stratégiques en 30 actions et 75 mesures » (confirme le résumé du JST, environ 30
+  actions). Actualités du comité jusqu'au 14 décembre 2026 (guide sur l'article 28 de la LPR) : rien qui
+  modifie la page. https://www.ouvrirlascience.fr/ — P. PDF de la stratégie toujours en ligne (HTTP 200).
+- **Mémo Nelson (États-Unis)** : aucune évolution trouvée en novembre-décembre 2026 (WebSearch, [non trouvé]).
+  La page dit « demandait […] au plus tard fin 2025 » : rien à changer.
+
+## Procès (bibliothèques de l'ombre et IA)
+
+- *Elsevier et al. c. Meta et Zuckerberg* : selon un site de suivi des actions collectives [résumé, une seule
+  source secondaire, non confirmée dans le registre : API CourtListener en 401], l'affaire a été transférée en
+  Californie du Nord (ouverte le 5 octobre 2026 sous le n° 3:26-cv-11415, juge Chhabria) ; Meta a répondu le
+  13 juillet 2026 et conteste. https://openclassactions.com/lawsuits/publishers-authors-meta-llama-ai-class-action-lawsuit.php
+  Aucune décision. La page (« Meta conteste et l'affaire est en cours ») reste juste ; elle ne nomme pas le tribunal.
+- *Bartz c. Anthropic* : rien qui modifie la page (approbation de juillet 2026 confirmée ; distributions aux
+  auteur·es en cours, appel limité aux honoraires) [résumé : Authors Guild, Writer Beware, extraits de moteur].
+- Anna's Archive / LibGen : aucune décision nouvelle trouvée en novembre-décembre 2026 [non trouvé] ; « condamnés
+  par défaut aux États-Unis (2024, 2026) » reste juste. (Noté au passage : jugement par défaut de 19,5 M$ pour
+  13 éditeurs, New York, 19 mai 2026 [résumé, presse] : non ajouté, la page ne détaille pas.)
+
+## Compteurs datés
+
+- **AJOL** [lu] https://www.ajol.info/index.php/ajol : « 1 000 Journals », « 470 Open Access Journals », « 296 No
+  fee Open Access Journals », « Featuring journals from 40 Countries ». Modifié (V19-2).
+- **Projet Gutenberg** [lu] https://www.gutenberg.org/ : « a library of 79,824 free eBooks ». Modifié (V19-3).
+- **Women in Red** [lu] texte source de la page du projet : « as of 12 December 2026, it had risen further to
+  20.49% » (2 161 736 biographies, 442 941 de femmes). **Modifié** dans le texte et dans l'animation `Biographies.astro` (20,49 %, décembre 2026).

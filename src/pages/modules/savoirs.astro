@@ -31,8 +31,8 @@ const SUD = [
   { nom: 'SciELO', ou: 'Brésil, puis 16 pays', quand: '1997-1998', quoi: 'Bibliothèque en ligne de revues en accès ouvert, financée à 90 % par la fondation publique de recherche de l’État de São Paulo (FAPESP). Conçue par Rogério Meneghini et Abel Laerte Packer.' },
   { nom: 'Redalyc', ou: 'Mexique, 31 pays', quand: '2003', quoi: 'Plateforme de l’Université autonome de l’État de Mexico : 1 572 revues en 2024. Depuis 2018, elle n’accueille que des revues où ni lecteur ni auteur ne paient. Cofondée par Arianna Becerril-García : « la science doit être un bien public ».' },
   { nom: 'AmeliCA', ou: 'Amérique latine', quand: '2018', quoi: 'Infrastructure non commerciale pensée comme un commun, avec l’UNESCO et CLACSO, présidée par Arianna Becerril-García.' },
-  { nom: 'African Journals Online', ou: 'Afrique du Sud, 40 pays', quand: '1998 (gestion africaine depuis 2005)', quoi: '985 revues africaines, dont 290 en accès ouvert sans frais (novembre 2026).' },
-  { nom: 'One Nation One Subscription', ou: 'Inde', quand: '2025-2027', quoi: 'L’État paie environ 6 000 crores de roupies (60 milliards) pour que plus de 6 300 établissements publics lisent près de 13 000 revues de 30 éditeurs. Critique : il paie aussi des frais de publication, mais seulement dans les revues les mieux classées par Scopus, une base qui appartient à Elsevier, lui-même payé par le dispositif.' },
+  { nom: 'African Journals Online', ou: 'Afrique du Sud, 40 pays', quand: '1998 (gestion africaine depuis 2005)', quoi: '1 000 revues africaines, dont 296 en accès ouvert sans frais (décembre 2026).' },
+  { nom: 'One Nation One Subscription', ou: 'Inde', quand: '2025-2027', quoi: 'L’État paie environ 6 000 crores de roupies (60 milliards) pour que plus de 6 300 établissements publics lisent près de 13 000 revues de 30 éditeurs. État au 19 décembre 2026 : le site officiel annonce plus de 6 500 établissements et 32 éditeurs, et une deuxième phase, ouverte aux universités privées, est à l’étude. Critique : il paie aussi des frais de publication, mais seulement dans les revues les mieux classées par Scopus, une base qui appartient à Elsevier, lui-même payé par le dispositif.' },
 ];
 const PROCES = [
   { ou: 'États-Unis, 2017', quoi: 'Jugements par défaut (Sci-Hub ne se défend pas) : 15 millions de dollars pour Elsevier, 4,8 millions pour l’American Chemical Society. Jamais payés, semble-t-il.' },
@@ -46,7 +46,7 @@ const PROCES = [
 >
   <p class="tag" data-pagefind-ignore>Qui décide<EnConstruction /></p>
   <h1>Savoirs : à qui appartient la connaissance ?</h1>
-  <MiseAJour date="2026-11-29" evolutif="procès en cours, accords avec les éditeurs" />
+  <MiseAJour date="2026-12-19" evolutif="procès en cours, accords avec les éditeurs" />
   <p class="chapo seulement-debut">
     Tu cherches un article scientifique, tu tombes sur un mur : « Acheter cet article ». Pourtant, la recherche est en
     grande partie payée par de l'argent public. Comment en est-on arrivé là ? Qui gagne quoi ? Que font les chercheur·ses, les bibliothèques, les États… et ceux
@@ -350,14 +350,14 @@ const PROCES = [
     <Biographies slot="animation" />
     <p slot="decouverte">
       Certains savoirs sont construits et partagés par tout le monde, librement : Wikipédia, le Projet Gutenberg et
-      ses 79 577 livres du domaine public (octobre 2026), l'Internet Archive qui garde la mémoire du web. On les appelle des
+      ses 79 824 livres du domaine public (décembre 2026), l'Internet Archive qui garde la mémoire du web. On les appelle des
       « communs ». Mais un commun reflète celles et ceux qui le font : sur Wikipédia en anglais, à peine plus d'une
       biographie sur cinq parle d'une femme.
     </p>
     <p slot="curieux">
       Des bénévoles s'y attaquent : le projet Women in Red, fondé en 2015 par Rosie Stephenson-Goodknight et Roger
       Bamkin, et le collectif francophone Les sans pagEs écrivent les biographies manquantes. Sur Wikipédia en
-      anglais, la part des biographies de femmes est passée de 15,5 % en 2015 à 20,47 % en novembre 2026.
+      anglais, la part des biographies de femmes est passée de 15,5 % en 2015 à 20,49 % en décembre 2026.
     </p>
     <div slot="ingenieur">
       <Illustration id="elinor-ostrom" />
@@ -418,7 +418,7 @@ const PROCES = [
   <TesteToi slug="savoirs" />
 
   <Sources
-    verifie="2026-11-29"
+    verifie="2026-12-19"
     sources={[
       { auteur: 'Budapest Open Access Initiative', titre: 'Texte de la déclaration (14 février 2002)', url: 'https://www.budapestopenaccessinitiative.org/read/', archive: 'https://web.archive.org/web/20261129090839/https://www.budapestopenaccessinitiative.org/read/', type: 'primaire', annee: 2002, langue: 'en' },
       { auteur: 'B. Aczel, B. Szaszi, A. O. Holcombe', titre: 'A billion-dollar donation: estimating the cost of researchers’ time spent on peer review', url: 'https://link.springer.com/article/10.1186/s41073-021-00118-2', archive: 'https://web.archive.org/web/20261106063339/https://link.springer.com/article/10.1186/s41073-021-00118-2', type: 'recherche', annee: 2021, langue: 'en' },
@@ -426,6 +426,8 @@ const PROCES = [
       { auteur: 'Springer Nature', titre: 'FY 2025 results', url: 'https://group.springernature.com/de/group/media/press-releases/fy-2025-results/27849734', archive: 'https://web.archive.org/web/20260319083355/https://group.springernature.com/de/group/media/press-releases/fy-2025-results/27849734', type: 'primaire', annee: 2026, langue: 'en' },
       { auteur: 'Wiley', titre: 'Fourth Quarter and Fiscal 2026 Results', url: 'https://newsroom.wiley.com/press-releases/press-release-details/2026/Research-and-AI-Momentum-Record-Margins-and-Cash-Flow-Growth-Highlight-Wileys-Fourth-Quarter-and-Fiscal-2026-Results/default.aspx', archive: 'https://web.archive.org/web/20260801051902/https://newsroom.wiley.com/press-releases/press-release-details/2026/Research-and-AI-Momentum-Record-Margins-and-Cash-Flow-Growth-Highlight-Wileys-Fourth-Quarter-and-Fiscal-2026-Results/default.aspx', type: 'primaire', annee: 2026, langue: 'en' },
       { auteur: 'Next', titre: 'La recherche française signe avec Elsevier pour 134 millions d’euros sur 4 ans', url: 'https://next.ink/142995/la-recherche-francaise-signe-avec-elsevier-pour-un-montant-de-134-millions-deuros-sur-4-ans/', archive: 'https://web.archive.org/web/20260430200433/https://next.ink/142995/la-recherche-francaise-signe-avec-elsevier-pour-un-montant-de-134-millions-deuros-sur-4-ans/', type: 'presse', annee: 2024, langue: 'fr' },
+      { auteur: 'Couperin, Abes, MESR', titre: 'Signature d’un accord global de lecture et de publication avec l’éditeur Elsevier (communiqué, 2024)', url: 'https://www.couperin.org/wp-content/uploads/2024/04/ELS2024_04_30-Communique-de-presse_AccordElsevier2024-VF.pdf', archive: 'https://web.archive.org/web/20261204052754/https://www.couperin.org/wp-content/uploads/2024/04/ELS2024_04_30-Communique-de-presse_AccordElsevier2024-VF.pdf', type: 'primaire', annee: 2024, langue: 'fr' },
+      { auteur: 'Couperin', titre: 'Accord Elsevier 2024-2027 (page mise à jour le 1er décembre 2026)', url: 'https://www.couperin.org/negociations/accords-specifiques-so/elsevier/', archive: 'https://web.archive.org/web/20261207005740/https://www.couperin.org/negociations/accords-specifiques-so/elsevier/', type: 'primaire', annee: 2026, langue: 'fr' },
       { auteur: 'cOAlition S', titre: 'Why hybrid journals do not lead to full and immediate Open Access', url: 'https://www.coalition-s.org/?p=2617', type: 'site', annee: 2021, langue: 'en' },
       { auteur: 'cOAlition S', titre: 'Stratégie 2026-2030', url: 'https://www.coalition-s.org/coalition-s-reinforces-open-access-commitment-while-advancing-next-strategic-phase/', archive: 'https://web.archive.org/web/20260826165950/https://www.coalition-s.org/coalition-s-reinforces-open-access-commitment-while-advancing-next-strategic-phase/', type: 'primaire', annee: 2025, langue: 'en' },
       { auteur: 'Nature', titre: 'Publishing options (frais de publication)', url: 'https://www.nature.com/nature/for-authors/publishing-options', archive: 'https://web.archive.org/web/20261015180440/https://www.nature.com/nature/for-authors/publishing-options', type: 'primaire', annee: 2026, langue: 'en' },
@@ -441,8 +443,10 @@ const PROCES = [
       { auteur: 'Agência FAPESP', titre: 'SciELO completa 20 anos', url: 'https://agencia.fapesp.br/scielo-completa-20-anos-de-apoio-a-producao-cientifica/28878', archive: 'https://web.archive.org/web/20261003193322/https://agencia.fapesp.br/scielo-completa-20-anos-de-apoio-a-producao-cientifica/28878', type: 'presse', annee: 2018, langue: 'pt' },
       { auteur: 'SPARC', titre: 'Lessons from Redalyc’s Organic Rise as a Model of Diamond Open Access', url: 'https://sparcopen.org/news/2024/lessons-from-redalycs-organic-rise-as-a-model-of-diamond-open-access/', archive: 'https://web.archive.org/web/20260719181001/https://sparcopen.org/news/2024/lessons-from-redalycs-organic-rise-as-a-model-of-diamond-open-access/', type: 'site', annee: 2024, langue: 'en' },
       { auteur: 'AmeliCA', titre: 'About AmeliCA', url: 'https://amelica.org/index.php/en/about/', archive: 'https://web.archive.org/web/20260524161448/https://amelica.org/index.php/en/about/', type: 'primaire', annee: 2026, langue: 'en' },
-      { auteur: 'African Journals Online', titre: 'About AJOL et compteurs (novembre 2026)', url: 'https://www.ajol.info/index.php/ajol/about-AJOL-African-Journals-Online', archive: 'https://web.archive.org/web/20261105202711/https://www.ajol.info/index.php/ajol/about-AJOL-African-Journals-Online', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'African Journals Online', titre: 'About AJOL et compteurs (décembre 2026)', url: 'https://www.ajol.info/index.php/ajol/about-AJOL-African-Journals-Online', archive: 'https://web.archive.org/web/20261105202711/https://www.ajol.info/index.php/ajol/about-AJOL-African-Journals-Online', type: 'primaire', annee: 2026, langue: 'en' },
       { auteur: 'The Tribune', titre: 'Cabinet approves One Nation One Subscription scheme', url: 'https://www.tribuneindia.com/news/cabinet-approves-one-nation-one-subscription-scheme-for-access-to-research-articles-journals', type: 'presse', annee: 2024, langue: 'en' },
+      { auteur: 'Press Information Bureau (gouvernement indien)', titre: 'Cabinet approves One Nation One Subscription (communiqué, 25 novembre 2024)', url: 'https://onos.gov.in/docs/Press-Release-Press-Information-Bureau.pdf', type: 'primaire', annee: 2024, langue: 'en' },
+      { auteur: 'INFLIBNET (ONOS)', titre: 'One Nation One Subscription : accueil (compteurs), About et Publishers (décembre 2026)', url: 'https://onos.gov.in/', archive: 'https://web.archive.org/web/20261211023733/https://www.onos.gov.in/', type: 'primaire', annee: 2026, langue: 'en' },
       { auteur: 'H. A. Ansari (SpicyIP)', titre: 'ONOS’s APC Guidelines: Opening Access or Opening Pockets?', url: 'https://spicyip.com/2025/10/onoss-apc-guidelines-opening-access-or-opening-pockets.html', archive: 'https://web.archive.org/web/20260302153402/https://spicyip.com/2025/10/onoss-apc-guidelines-opening-access-or-opening-pockets.html', type: 'site', annee: 2025, langue: 'en' },
       { auteur: 'D. S. Himmelstein et al.', titre: 'Sci-Hub provides access to nearly all scholarly literature (eLife)', url: 'https://elifesciences.org/articles/32822', archive: 'https://web.archive.org/web/20261029182829/https://elifesciences.org/articles/32822', type: 'recherche', annee: 2018, langue: 'en' },
       { auteur: 'A. Elbakyan, J. Bohannon', titre: 'Data from: Who’s downloading pirated papers? Everyone (Dryad)', url: 'https://datadryad.org/dataset/doi:10.5061/dryad.q447c', archive: 'https://web.archive.org/web/20261016030720/https://datadryad.org/dataset/doi:10.5061/dryad.q447c', type: 'recherche', annee: 2017, langue: 'en' },
