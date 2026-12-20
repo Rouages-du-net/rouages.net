@@ -726,8 +726,11 @@ illégal consultée ni recopiée. La partie Sci-Hub en Inde (vérifiée le même
 - **AJOL, About** [lu, même voie] capture du 14 décembre 2026 : confirme 1998 (projet pilote de l'INASP) et la gestion
   africaine depuis 2005 ; ne contient **pas** les compteurs (elle dit encore « over 650 peer-reviewed journals from
   31 African countries » puis « As of 2022 […] 37 African countries »). La source est donc scindée : « About AJOL
-  (historique) » avec cette capture, et « Accueil (compteurs) » https://www.ajol.info/index.php/ajol, sans archive
-  tant que la capture du 13 décembre 2026 (20261213163851) n'a pas été lue (web.archive.org inaccessible depuis
-  l'environnement de travail).
+  (historique) » avec cette capture, et « Accueil (compteurs) » https://www.ajol.info/index.php/ajol.
+- **AJOL, accueil** [lu, contenu de la capture collé par l'éditeur] capture du 13 décembre 2026
+  https://web.archive.org/web/20261213163851/https://www.ajol.info/index.php/ajol : « 996 Journals », « 467 Open
+  Access Journals », « 295 No fee Open Access Journals », « Featuring journals from 40 Countries ». Les compteurs
+  bougent : la lecture du site en direct, plus tardive (V19-2), donnait 1 000, 470 et 296. La page garde ces derniers
+  chiffres (« près de 1 000 revues » dans le texte) ; la capture sert d'archive, avec un écart de quelques revues.
 - **Women in Red** [lu] texte source de la page du projet : « as of 12 December 2026, it had risen further to
   20.49% » (2 161 736 biographies, 442 941 de femmes). **Modifié** dans le texte et dans l'animation `Biographies.astro` (20,49 %, décembre 2026).
