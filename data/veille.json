@@ -1,6 +1,37 @@
 {
-  "genere_le": "2026-12-19T10:58:38.290Z",
+  "genere_le": "2026-12-20T11:07:04.765Z",
   "items": [
+    {
+      "titre": "Agenda du Libre pour la semaine 52 de l'année 2026",
+      "lien": "https://linuxfr.org/news/agenda-du-libre-pour-la-semaine-52-de-l-annee-2026-308fec10-ec81-4c2f-b5f6-4f4eeaefa3e0",
+      "date": "2026-12-20T11:01:46.000Z",
+      "extrait": "",
+      "source_id": "linuxfr",
+      "source": "LinuxFr.org",
+      "themes": [
+        "reseau"
+      ],
+      "modules": [
+        "linux"
+      ],
+      "langue": "fr",
+      "vu_le": "2026-12-20T11:07:04.765Z"
+    },
+    {
+      "titre": "Flock : au pied l’IA !",
+      "lien": "https://next.ink/274925/flock-au-pied-lia/",
+      "date": "2026-12-19T12:37:00.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-20T11:07:04.765Z"
+    },
     {
       "titre": "FADAcore, Local First Software",
       "lien": "https://linuxfr.org/news/fadacore-local-first-software",
