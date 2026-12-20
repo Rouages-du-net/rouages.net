@@ -294,7 +294,7 @@ export const EVENEMENTS: Evenement[] = [
   },
   {
     annee: '1989', tri: 1989, titre: 'Adenike Osofisan, docteure en informatique',
-    texte: 'Formée dans la première génération d’étudiant·es en informatique de l’université d’Ife, Adenike Osofisan devient en 1989 la première Nigériane docteure en informatique.',
+    texte: 'Formée dans la première génération d’étudiant·es en informatique de l’université d’Ife, Adenike Osofisan devient en 1989 l’une des premières Nigérianes docteures en informatique.',
     region: 'afrique', theme: 'idees', personnes: ['Adenike Osofisan'], pionniere: true,
     source: { titre: 'Université d’Ibadan, « Professor Adenike Osofisan Inducted Into the Nigeria Women Hall of Fame » (2019)', url: 'https://ui.edu.ng/node/4153' },
   },

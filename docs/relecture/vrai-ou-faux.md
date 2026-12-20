@@ -39,7 +39,7 @@ Les fiches ne sont pas des modules : elles n'ont pas de bandeau « en constructi
 - [ ] **hedy-lamarr-wifi-F1** · vrai : brevet US 2 292 387, déposé en 1941 par Hedy Kiesler Markey et George Antheil, délivré le 11 août 1942. Source : Google Patents. → Vérifié (dossier `informatique.md`, dépôt le 10 juin 1941) : rien à changer.
 - [ ] **hedy-lamarr-wifi-F2** · vrai : guidage de torpilles, bande perforée de piano mécanique, 88 fréquences. Source : brevet. → Vérifié (dossier ; eeNews Europe 2012 relu : « radio control of torpedoes », 88 fréquences) ; phrase reprise pour dire à quoi sert le saut (éviter le brouillage).
 - [ ] **hedy-lamarr-wifi-F3** · vrai : le Bluetooth utilise le saut de fréquence ; 802.11-1997 proposait une couche à saut de fréquence. Source : Bluetooth SIG ; IEEE. → Vérifié (dossier) : rien à changer.
-- [ ] **hedy-lamarr-wifi-F4** · faux : le saut de fréquence existait avant elle ; les historien·nes le situent parmi des travaux antérieurs. Source : Scholtz 1982, Price 1983 (métadonnées seulement, dossier) ; aucune dans la fiche. → Corrigé le 5/12/2026 : exemple ajouté, le manuel de Jonathan Zenneck (1908) qui consacre une section au saut de fréquence (eeNews Europe, « A short history of spread spectrum », 2012, lu) ; source ajoutée. → À trancher : une seule source lue (presse spécialisée) ; Scholtz, Price et Rothman (*American Scientist*, HTTP 503) toujours non lus.
+- [ ] **hedy-lamarr-wifi-F4** · faux : le saut de fréquence existait avant elle ; les historien·nes le situent parmi des travaux antérieurs. Source : Scholtz 1982, Price 1983 (métadonnées seulement, dossier) ; aucune dans la fiche. → Corrigé le 5/12/2026 : exemple ajouté, le manuel de Jonathan Zenneck (1908) qui consacre une section au saut de fréquence (eeNews Europe, « A short history of spread spectrum », 2012, lu) ; source ajoutée. → À trancher : une seule source lue (presse spécialisée) ; Scholtz, Price et Rothman (*American Scientist*, HTTP 503) toujours non lus. → Décidé le 20/12/2026 (D106) : gardé tel quel (recommandation acceptée).
 - [ ] **hedy-lamarr-wifi-F5** · faux : le NIHF l'a intronisée en 2014 et parle d'un développement important pour les communications sans fil, sans évoquer le Wi-Fi. Source : invent.org. → Vérifié le 5/12/2026 (« Inducted in 2014 », « an important development in the field of wireless communications », ni Wi-Fi ni Bluetooth) : rien à changer.
 
 ### premier-bug-papillon — Le premier bug informatique était un papillon de nuit
@@ -81,7 +81,7 @@ Les fiches ne sont pas des modules : elles n'ont pas de bandeau « en constructi
 
 - [ ] **correlation-cause-F1** · vrai : Messerli 2012, corrélation de 0,79, 23 pays, chocolat et Nobel. Source : NEJM 367 (lu par le dossier). → Vérifié (dossier : r = 0,791) : rien à changer.
 - [ ] **correlation-cause-F2** · faux : Messerli : « une corrélation entre X et Y ne prouve pas une causalité » ; trois explications. Source : NEJM. → Vérifié (dossier) : rien à changer.
-- [ ] **correlation-cause-F3** · faux : pour établir une cause, groupes tirés au hasard (essai contrôlé) ou inférence causale. Source : aucune. → Corrigé le 5/12/2026 : source ajoutée, P. Jaillon, « L'essai clinique contrôlé randomisé », Académie nationale de médecine, 2007 (« Seule l'attribution aléatoire… », niveau de preuve « le plus élevé et le moins discutable ») ; texte : « essai contrôlé randomisé ». → À trancher : « méthodes d'inférence causale » reste sans source.
+- [ ] **correlation-cause-F3** · faux : pour établir une cause, groupes tirés au hasard (essai contrôlé) ou inférence causale. Source : aucune. → Corrigé le 5/12/2026 : source ajoutée, P. Jaillon, « L'essai clinique contrôlé randomisé », Académie nationale de médecine, 2007 (« Seule l'attribution aléatoire… », niveau de preuve « le plus élevé et le moins discutable ») ; texte : « essai contrôlé randomisé ». → À trancher : « méthodes d'inférence causale » reste sans source. → Décidé le 20/12/2026 (D107) : gardé tel quel (recommandation acceptée).
 
 ### navigation-privee-anonyme — La navigation privée me rend anonyme
 
@@ -140,7 +140,7 @@ Les fiches ne sont pas des modules : elles n'ont pas de bandeau « en constructi
 ### tor-illegal
 
 - [ ] **tor-illegal-V1** · enBref : « comme partout ailleurs » : ambigu (on peut lire « Tor est légal partout ») alors que des États le bloquent. → Corrigé le 5/12/2026 : enBref « Ailleurs, certains États bloquent Tor » ; nouveau point vrai : « État au 5 décembre 2026 : en Russie, des fournisseurs d'accès le bloquent depuis décembre 2021, et le site du Tor Project y est officiellement bloqué » (Tor Project, billet du 7 décembre 2021, lu) ; fiche `evolutif` (« lois et blocages »).
-- [ ] **tor-illegal-V2** · nuance absente (dossier, point d'attention) : la circonstance aggravante liée à la cryptologie (art. 132-79 du Code pénal) n'était pas vérifiée. → Corrigé le 5/12/2026 : vérifiée dans l'avis de l'avocat général Valat (Cour de cassation, assemblée plénière, pourvoi n° 21-83.146, 2022, lu) : peines aggravées « d'un degré lorsqu'un moyen de cryptologie a été utilisé pour préparer ou commettre un crime ou un délit », disposition « toujours en vigueur », non appliquée systématiquement par les parquets ; refus de remettre une convention de déchiffrement : art. 434-15-2. Ajouté en « vrai ». → À trancher : le texte de l'art. 132-79 n'a pas été lu sur Légifrance (identifiant non trouvé) ; seule la description de l'avocat général l'est.
+- [ ] **tor-illegal-V2** · nuance absente (dossier, point d'attention) : la circonstance aggravante liée à la cryptologie (art. 132-79 du Code pénal) n'était pas vérifiée. → Corrigé le 5/12/2026 : vérifiée dans l'avis de l'avocat général Valat (Cour de cassation, assemblée plénière, pourvoi n° 21-83.146, 2022, lu) : peines aggravées « d'un degré lorsqu'un moyen de cryptologie a été utilisé pour préparer ou commettre un crime ou un délit », disposition « toujours en vigueur », non appliquée systématiquement par les parquets ; refus de remettre une convention de déchiffrement : art. 434-15-2. Ajouté en « vrai ». → À trancher : le texte de l'art. 132-79 n'a pas été lu sur Légifrance (identifiant non trouvé) ; seule la description de l'avocat général l'est. → Décidé le 20/12/2026 (D108) : gardé tel quel (recommandation acceptée).
 
 ### internet-attaque-nucleaire
 
@@ -149,7 +149,7 @@ Les fiches ne sont pas des modules : elles n'ont pas de bandeau « en constructi
 
 ### hedy-lamarr-wifi
 
-- [ ] **hedy-lamarr-wifi-V1** · « le saut de fréquence existait avant elle » : fait surprenant, sourcé seulement par des métadonnées. → Corrigé en partie le 5/12/2026 : voir F4. → À trancher : seconde source indépendante à trouver (Scholtz 1982 ou Rothman 2019).
+- [ ] **hedy-lamarr-wifi-V1** · « le saut de fréquence existait avant elle » : fait surprenant, sourcé seulement par des métadonnées. → Corrigé en partie le 5/12/2026 : voir F4. → À trancher : seconde source indépendante à trouver (Scholtz 1982 ou Rothman 2019). → Décidé le 20/12/2026 (D109) : gardé tel quel (recommandation acceptée).
 
 ### premier-bug-papillon
 
@@ -162,15 +162,15 @@ Les fiches ne sont pas des modules : elles n'ont pas de bandeau « en constructi
 ### rien-a-cacher
 
 - [ ] **rien-a-cacher-V1** · contresens sur Solove. → Corrigé le 5/12/2026 : voir F1.
-- [ ] **rien-a-cacher-V2** · Sweeney : chiffre américain de 1990 ; une réplique sur le recensement de 2000 (Golle, 2006) donne un taux plus bas, d'après ce que je sais. → À trancher : nuance non sourcée ici, non écrite ; la fiche dit bien « recensement américain de 1990 » et « probablement ».
+- [ ] **rien-a-cacher-V2** · Sweeney : chiffre américain de 1990 ; une réplique sur le recensement de 2000 (Golle, 2006) donne un taux plus bas, d'après ce que je sais. → À trancher : nuance non sourcée ici, non écrite ; la fiche dit bien « recensement américain de 1990 » et « probablement ». → Décidé le 20/12/2026 (D110) : gardé tel quel (recommandation acceptée).
 
 ### gutenberg-imprimerie
 
-- [ ] **gutenberg-imprimerie-V1** · la fiche ne démontait que les caractères de métal : l'impression (xylographie) et les caractères mobiles sont plus anciens ; une seule source pour un fait surprenant. → Corrigé le 5/12/2026 : ajout du Sutra du Diamant (868, planches de bois, British Library ; Linda Hall Library, 2023, lu : « oldest known dated printed book anywhere ») et de Bi Sheng (caractères en argile décrits par Shen Kuo au XIᵉ siècle ; Columbia University, Asia for Educators, lu : « how Bi Sheng first made movable type from clay ») ; enBref repris. La page de la British Library était inaccessible (attaque informatique) : non citée. → À trancher : dates de Bi Sheng (1041-1048 selon des résumés) non vérifiées dans une source ouverte : non écrites.
+- [ ] **gutenberg-imprimerie-V1** · la fiche ne démontait que les caractères de métal : l'impression (xylographie) et les caractères mobiles sont plus anciens ; une seule source pour un fait surprenant. → Corrigé le 5/12/2026 : ajout du Sutra du Diamant (868, planches de bois, British Library ; Linda Hall Library, 2023, lu : « oldest known dated printed book anywhere ») et de Bi Sheng (caractères en argile décrits par Shen Kuo au XIᵉ siècle ; Columbia University, Asia for Educators, lu : « how Bi Sheng first made movable type from clay ») ; enBref repris. La page de la British Library était inaccessible (attaque informatique) : non citée. → À trancher : dates de Bi Sheng (1041-1048 selon des résumés) non vérifiées dans une source ouverte : non écrites. → Décidé le 20/12/2026 (D111) : gardé tel quel (recommandation acceptée).
 
 ### score-social-chine
 
-- [ ] **score-social-chine-V1** · sujet qui bouge (règles de 2025) ; fiche fondée sur des analyses de 2022. → Corrigé le 5/12/2026 : « État au 5 décembre 2026 : de nouvelles orientations… en mars 2025… sans créer de note individuelle nationale » (China Briefing, 15 avril 2025, lu : *Guidelines on Improving the Social Credit System*, 31 mars 2025, 23 mesures, entreprises et individus, aucune note nationale) ; fiche `evolutif`. → À trancher : texte officiel chinois non lu (China Law Translate en 403) ; une seule source, de presse spécialisée.
+- [ ] **score-social-chine-V1** · sujet qui bouge (règles de 2025) ; fiche fondée sur des analyses de 2022. → Corrigé le 5/12/2026 : « État au 5 décembre 2026 : de nouvelles orientations… en mars 2025… sans créer de note individuelle nationale » (China Briefing, 15 avril 2025, lu : *Guidelines on Improving the Social Credit System*, 31 mars 2025, 23 mesures, entreprises et individus, aucune note nationale) ; fiche `evolutif`. → À trancher : texte officiel chinois non lu (China Law Translate en 403) ; une seule source, de presse spécialisée. → Décidé le 20/12/2026 (D112) : gardé tel quel (recommandation acceptée).
 
 ### correlation-cause
 
@@ -178,8 +178,8 @@ Les fiches ne sont pas des modules : elles n'ont pas de bandeau « en constructi
 
 ### navigation-privee-anonyme
 
-- [ ] **navigation-privee-anonyme-V1** · Brown c. Google : approbation définitive de l'accord non vérifiée (dossier). → À trancher : toujours non vérifiée le 5/12/2026 (audience prévue en juillet-août 2024 d'après les résultats de recherche ; CourtListener non ouvert). La fiche dit seulement que Google « a accepté », ce qui reste exact.
-- [ ] **navigation-privee-anonyme-V2** · source Mozilla (mythes de la navigation privée) recommandée par le dossier, jamais ouverte. → À trancher : non rouverte (anti-robot) ; non ajoutée.
+- [ ] **navigation-privee-anonyme-V1** · Brown c. Google : approbation définitive de l'accord non vérifiée (dossier). → À trancher : toujours non vérifiée le 5/12/2026 (audience prévue en juillet-août 2024 d'après les résultats de recherche ; CourtListener non ouvert). La fiche dit seulement que Google « a accepté », ce qui reste exact. → Décidé le 20/12/2026 (D113) : gardé tel quel (recommandation acceptée).
+- [ ] **navigation-privee-anonyme-V2** · source Mozilla (mythes de la navigation privée) recommandée par le dossier, jamais ouverte. → À trancher : non rouverte (anti-robot) ; non ajoutée. → Décidé le 20/12/2026 (D114) : gardé tel quel (recommandation acceptée).
 
 ### cloud-dematerialise
 
@@ -197,7 +197,7 @@ Les fiches ne sont pas des modules : elles n'ont pas de bandeau « en constructi
 ### streaming-voiture
 
 - [ ] **streaming-voiture-V1** · le dossier demande de présenter les deux positions sur l'erreur du Shift Project ; la fiche ne donnait que la correction. → Corrigé le 5/12/2026 : « il maintient que l'erreur ne change qu'à 1 % ses estimations globales » (Shift Project 2020 : « only 1% error on the total impact of online video »).
-- [ ] **streaming-voiture-V2** · le dossier propose de marquer la fiche `evolutif` (IA générative). → À trancher : non marquée (aucun chiffre récent à dater) ; à décider.
+- [ ] **streaming-voiture-V2** · le dossier propose de marquer la fiche `evolutif` (IA générative). → À trancher : non marquée (aucun chiffre récent à dater) ; à décider. → Décidé le 20/12/2026 (D115) : gardé tel quel (recommandation acceptée).
 
 ### agbogbloshie
 

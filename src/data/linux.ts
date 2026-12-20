@@ -20,7 +20,7 @@ export const ARBRE: Noeud[] = [
   { chemin: '/', role: 'La racine : tout part d’ici, même les autres disques et les clés USB, qui viennent se « monter » dans un dossier.' },
   { chemin: '/bin', lien: '/usr/bin', role: 'Les commandes de base (ls, cp, cat…). Sur les systèmes récents, c’est un simple raccourci (lien symbolique) vers /usr/bin.' },
   { chemin: '/boot', role: 'Ce qu’il faut pour démarrer : le noyau Linux et le chargeur de démarrage.' },
-  { chemin: '/boot/vmlinuz', fichier: true, role: 'Le noyau Linux lui-même, compressé.' },
+  { chemin: '/boot/vmlinuz', fichier: true, role: 'Le noyau Linux lui-même, compressé (souvent un lien vers vmlinuz-<version>).' },
   { chemin: '/dev', role: 'Les périphériques, vus comme des fichiers : disques, clavier, terminal…' },
   { chemin: '/dev/sda', fichier: true, role: 'Le premier disque SATA ou USB (un disque NVMe s’appelle plutôt /dev/nvme0n1). Écrire dedans, c’est écrire sur le disque brut : à manier avec précaution.' },
   { chemin: '/dev/null', fichier: true, role: 'Le « trou noir » : tout ce qu’on y écrit disparaît.' },

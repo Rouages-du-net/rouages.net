@@ -90,7 +90,7 @@ const etapes = [
     <p slot="decouverte">
       Imagine un arbre posé la tête en bas. Tout en haut, un seul point de départ : la <strong>racine</strong>, qu'on
       écrit <code>/</code>. De là partent toutes les branches, des dossiers qui contiennent d'autres dossiers, jusqu'aux
-      fichiers. Sous Linux, absolument tout est rangé dans cet arbre-là. Et chaque grosse branche a son métier :
+      fichiers. Sous Linux, tout est rangé dans cet arbre-là. Et chaque grosse branche a son métier :
       <code>/home</code> pour les dossiers personnels, <code>/etc</code> pour la configuration, <code>/tmp</code> pour
       les fichiers temporaires, <code>/var/log</code> pour les journaux.
     </p>
@@ -345,7 +345,8 @@ const etapes = [
       root (UID 0) passe outre les droits de lecture et d'écriture. Pour exécuter un fichier, il lui faut quand même
       qu'au moins une des trois catégories ait le droit x. Pour ouvrir <code>/srv/cours/corrige.md</code>, il faut
       aussi le droit x sur chaque dossier du chemin (<code>/</code>, <code>/srv</code>, <code>/srv/cours</code>) :
-      un dossier en <code>700</code> protège tout ce qu'il contient.
+      un dossier en <code>700</code> protège tout ce qu'il contient (sauf contre root). D'autres mécanismes
+      s'ajoutent à ce modèle propriétaire, groupe, autres : les listes de contrôle d'accès (ACL), SELinux ou AppArmor.
     </p>
     <p slot="mythes">
       <strong>« Ce fichier est à moi, donc je peux toujours le lire. »</strong> Pas si ses droits l'interdisent. En

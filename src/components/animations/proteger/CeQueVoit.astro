@@ -22,7 +22,7 @@ const VUE: Record<string, Record<string, { contenu: boolean; texte: string }>> =
     etat: { contenu: true, texte: 'Tout ce qui passe sur le réseau qu’il peut écouter, et ce qu’il obtient du site.' },
   },
   https: {
-    wifi: { contenu: false, texte: 'Le nom du site (sauf avec le DNS chiffré et ECH, normalisé en 2026), l’heure, la quantité de données. Pas le contenu.' },
+    wifi: { contenu: false, texte: 'Le nom du site (sauf avec le DNS chiffré et ECH, normalisé en 2026) et l’adresse du serveur, l’heure, la quantité de données. Pas le contenu.' },
     fai: { contenu: false, texte: 'Pareil : le nom du site, l’heure, le volume. Pas les pages ni ce que tu tapes.' },
     service: { contenu: true, texte: 'Tout : HTTPS chiffre le trajet, pas ce que le site reçoit. Un site d’hameçonnage peut avoir un cadenas.' },
     etat: { contenu: false, texte: 'Sur le réseau : comme le fournisseur d’accès. Sinon, ce qu’il obtient du site par une réquisition.' },

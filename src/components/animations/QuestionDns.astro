@@ -4,7 +4,7 @@
 //
 // Trois scénarios : mémoire vide (on passe par la racine), cas courant (le
 // résolveur connaît déjà les serveurs de .net), et réponse déjà en mémoire.
-// Sans JavaScript, le déroulé du premier scénario reste lisible en texte.
+// Sans JavaScript, le déroulé des trois scénarios reste lisible en texte.
 
 interface Message {
   de: string;
@@ -60,14 +60,21 @@ const noeuds = [
 ];
 ---
 <div class="dns" data-dns data-scenarios={JSON.stringify(scenarios)} data-noeuds={JSON.stringify(noeuds)}>
-  <ol class="texte-etapes">
-    {scenarios.vide.messages.map((m) => (
-      <li>
-        <strong>{noeuds.find((n) => n.id === m.de)!.nom} → {noeuds.find((n) => n.id === m.a)!.nom}</strong> : {m.texte}
-        {m.note && <> {m.note}</>}
-      </li>
+  <div class="texte-etapes">
+    {Object.values(scenarios).map((s) => (
+      <>
+        <p><strong>{s.nom}</strong></p>
+        <ol>
+          {s.messages.map((m) => (
+            <li>
+              <strong>{noeuds.find((n) => n.id === m.de)!.nom} → {noeuds.find((n) => n.id === m.a)!.nom}</strong> : {m.texte}
+              {m.note && <> {m.note}</>}
+            </li>
+          ))}
+        </ol>
+      </>
     ))}
-  </ol>
+  </div>
 
   <div class="scene" hidden>
     <fieldset class="scenarios">
