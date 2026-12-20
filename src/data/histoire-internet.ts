@@ -127,14 +127,14 @@ export const EVENEMENTS: Evenement[] = [
   },
   {
     annee: '1983', tri: 1983.2, titre: 'Le DNS',
-    texte: 'La table des noms tenue à la main par le centre d’information arrive « près de la limite de ce qui est gérable » : P. Mockapetris décrit le système de noms de domaine.',
-    region: 'amerique-nord', theme: 'noms', personnes: ['P. Mockapetris'],
+    texte: 'La table des noms tenue à la main par le centre d’information arrive « près de la limite de ce qui est gérable » : Paul Mockapetris décrit le système de noms de domaine.',
+    region: 'amerique-nord', theme: 'noms', personnes: ['Paul Mockapetris'],
     source: { titre: 'P. Mockapetris, RFC 882', url: 'https://www.rfc-editor.org/rfc/rfc882.txt', archive: 'https://web.archive.org/web/20261025180247/https://www.rfc-editor.org/rfc/rfc882.txt' },
   },
   {
     annee: '1984', tri: 1984, titre: '.com, .org, .edu…',
     texte: 'La RFC 920 définit les premiers domaines (.gov, .edu, .com, .mil, .org). L’Internet Hall of Fame attribue le schéma à Elizabeth Feinler et son groupe.',
-    region: 'amerique-nord', theme: 'noms', personnes: ['J. Postel', 'J. Reynolds', 'Elizabeth Feinler'], pionniere: true,
+    region: 'amerique-nord', theme: 'noms', personnes: ['Jon Postel', 'Joyce K. Reynolds', 'Elizabeth Feinler'], pionniere: true,
     source: { titre: 'J. Postel, J. Reynolds, RFC 920', url: 'https://www.rfc-editor.org/rfc/rfc920', archive: 'https://web.archive.org/web/20260430111536/https://www.rfc-editor.org/rfc/rfc920' },
   },
   {

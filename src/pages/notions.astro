@@ -53,7 +53,30 @@ for (const f of FRISES)
       if (!personnes.has(p)) personnes.set(p, []);
       personnes.get(p)!.push({ annee: e.annee, titre: e.titre, lien: `${f.lien}#frise`, frise: f.nom });
     }
-const listePersonnes = trier([...personnes.entries()], ([nom]) => nom);
+// Tri sur le nom de famille, mis en gras. Noms chinois, japonais et coréens écrits
+// dans l'ordre d'origine (nom d'abord) ; noms composés ou à particule repérés à la main ;
+// sinon le dernier mot (« al- » ignoré pour le tri).
+const FAMILLE_DABORD = new Set(['Chen Kunqiu', 'Fan Hui', 'Goto Eiichi', 'Hu Qiheng', 'Lee Sedol', 'Okazaki Bunji', 'Takahasi Hidetosi', 'Wang Xuan', 'Wang Yunfeng', 'Wu Wenjun', 'Yamamoto Kinko']);
+const NOM_COMPOSE: Record<string, string> = {
+  'Dolores Alía de Saravia': 'Alía de Saravia',
+  'Leonardo Torres Quevedo': 'Torres Quevedo',
+  'Antônio Hélio Guerra Vieira': 'Guerra Vieira',
+  'Sergio F. Beltrán López': 'Beltrán López',
+  'Karen Spärck Jones': 'Spärck Jones',
+  'Wolfgang von Kempelen': 'Kempelen',
+  'Héron d’Alexandrie': 'Héron',
+  'Ulugh Beg': 'Ulugh Beg',
+  'Banū Mūsā': 'Banū Mūsā',
+};
+/** Découpe un nom en [avant, nom de famille, après]. */
+const decouper = (nom: string): [string, string, string] => {
+  const mots = nom.split(' ');
+  if (FAMILLE_DABORD.has(nom)) return ['', mots[0], ' ' + mots.slice(1).join(' ')];
+  const cle = NOM_COMPOSE[nom] ?? mots[mots.length - 1];
+  const i = nom.indexOf(cle);
+  return [nom.slice(0, i), cle, nom.slice(i + cle.length)];
+};
+const listePersonnes = trier([...personnes.entries()], ([nom]) => `${decouper(nom)[1].replace(/^al-/, '')} ${nom}`);
 
 const fiches = trier(FICHES, (f) => f.idee.replace(/^[«\s]+/, ''));
 ---
@@ -98,7 +121,7 @@ const fiches = trier(FICHES, (f) => f.idee.replace(/^[«\s]+/, ''));
     <h2 id="titre-personnes">Personnes citées dans les frises ({listePersonnes.length})</h2>
     <ul class="personnes">
       {listePersonnes.map(([nom, ev]) => (
-        <li><strong>{nom}</strong> : {ev.map((e, i) => <>{i > 0 && ' ; '}<a href={e.lien}>{e.annee}, {e.titre}</a> <span class="frise">({e.frise})</span></>)}</li>
+        <li>{decouper(nom)[0]}<strong>{decouper(nom)[1]}</strong>{decouper(nom)[2]} : {ev.map((e, i) => <>{i > 0 && ' ; '}<a href={e.lien}>{e.annee}, {e.titre}</a> <span class="frise">({e.frise})</span></>)}</li>
       ))}
     </ul>
   </section>
