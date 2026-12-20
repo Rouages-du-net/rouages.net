@@ -13,7 +13,7 @@ export const SOURCES_PROFS: Source[] = [
   })),
   {
     titre: 'Lettre de saisine du Conseil supérieur des programmes relative à la révision du programme de SNT (20 juillet 2026)',
-    url: 'https://www.education.gouv.fr/sites/default/files/document/lettre-de-saisine-relative-la-revision-du-programme-de-snt-20-juillet-2026pdf-519177.pdf',
+    url: 'https://www.education.gouv.fr/sites/default/files/document/lettre-de-saisine-relative-la-revision-du-programme-de-snt-20-juillet-2026pdf-519177.pdf', archive: 'https://web.archive.org/web/20260926003919/https://www.education.gouv.fr/sites/default/files/document/lettre-de-saisine-relative-la-revision-du-programme-de-snt-20-juillet-2026pdf-519177.pdf',
     type: 'primaire',
     auteur: 'Ministère de l’Éducation nationale',
     annee: 2026,
@@ -27,7 +27,7 @@ export const SOURCES_PROFS: Source[] = [
   },
   {
     titre: 'Projet de programme d’intelligence artificielle et informatique, classe de seconde générale et technologique (décembre 2026)',
-    url: 'https://www.education.gouv.fr/sites/default/files/document/projet-de-revision-du-programme-de-sciences-numeriques-et-technologie-snt-de-la-classe-de-seconde.pdf',
+    url: 'https://www.education.gouv.fr/sites/default/files/document/projet-de-revision-du-programme-de-sciences-numeriques-et-technologie-snt-de-la-classe-de-seconde.pdf', archive: 'https://web.archive.org/web/20261216074901/https://www.education.gouv.fr/sites/default/files/document/projet-de-revision-du-programme-de-sciences-numeriques-et-technologie-snt-de-la-classe-de-seconde.pdf',
     type: 'primaire',
     auteur: 'Conseil supérieur des programmes',
     annee: 2026,

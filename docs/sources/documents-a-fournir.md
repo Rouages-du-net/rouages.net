@@ -13,7 +13,7 @@ Légende de la priorité :
 - **2** : consolide un fait déjà publié (seconde source, date exacte) ;
 - **3** : utile pour approfondir.
 
-Mis à jour le 6 novembre 2026 (sections « Matérialité » et « Vrai ou faux » ajoutées).
+Mis à jour le 20 décembre 2026 (section « Grilles de relecture » ajoutée).
 
 ## Histoire de l'informatique
 
@@ -137,3 +137,21 @@ Mis à jour le 6 novembre 2026 (sections « Matérialité » et « Vrai ou faux 
 | [ ] | 3 | Brown c. Google, approbation définitive de l'accord (CourtListener) | https://www.courtlistener.com/ | Date et contenu de l'approbation par la juge |
 | [ ] | 3 | Rapport ADEME de 2011 sur le courriel | (introuvable en ligne) | Origine exacte du « 19 g par mail » |
 
+## Grilles de relecture (décisions du 20 décembre 2026)
+
+Points de [`DECISIONS.md`](../relecture/DECISIONS.md) qui attendent un
+document : en attendant, les pages restent telles quelles. Les DOI sont à
+confirmer à l'ouverture.
+
+| ✓ | Prio. | Document | Lien | Ce qu'on y cherche |
+|---|---|---|---|---|
+| [ ] | 2 | M. G. Vann, « Of Rats, Rice, and Race: The Great Hanoi Rat Massacre », *French Colonial History* 4, 2003 (D37) | https://doi.org/10.1353/fch.2003.0027 | Source écrite des rats de Hanoï (le module s'appuie sur deux entretiens de l'auteur) |
+| [ ] | 2 | P. Foot, « The Problem of Abortion and the Doctrine of the Double Effect », *Oxford Review* 5, 1967 ; J. J. Thomson, *The Monist*, 1976, et *Yale Law Journal*, 1985 (D100) | — | « Deux femmes à l'origine » du dilemme du tramway ; rôle de l'article de 1976 |
+| [ ] | 3 | Y. E. Bigman et K. Gray, réponse à Moral Machine, *Nature* 579, 2020 (D101) | https://doi.org/10.1038/s41586-020-1987-4 | Argument que *Les choix moraux* devrait présenter |
+| [ ] | 2 | M. Campbell, A. J. Hoane et F. Hsu, « Deep Blue », *Artificial Intelligence* 134, 2002 (D102) | https://doi.org/10.1016/S0004-3702(01)00129-1 | Évaluation « réglée à la main » ou en partie automatique |
+| [ ] | 1 | AIE, *World Energy Outlook 2026* (D103 ; *Key Questions on Energy and AI* figure déjà plus haut) | https://www.iea.org/ | TWh des centres de données en 2025 et 2030 |
+| [ ] | 2 | S. Bikhchandani, D. Hirshleifer et I. Welch, *Journal of Political Economy* 100 (5), 1992 (D104) | https://doi.org/10.1086/261849 | Règle de départage en cas d'égalité (animation `Cascade`) |
+| [ ] | 3 | M. McLuhan, *Understanding Media*, 1964 ; R. Williams, *Television: Technology and Cultural Form*, 1974 (D105) | — | Citations de *La technique est-elle neutre ?* vérifiées sur les originaux |
+| [ ] | 3 | Exposé des motifs du projet de loi relatif au renseignement (2015) | https://www.legifrance.gouv.fr/ | Justification officielle, pour *Surveillance et vie privée* (D96) |
+| [ ] | 3 | G. Dyson, *Turing's Cathedral*, 2012 | — | p. 104 : rôle de Klára von Neumann dans les prévisions météo de 1950, pour *Les IA qui prédisent* (D35) |
+| [ ] | 3 | Huawei, contribution C-83 à l'UIT (« New IP », 2019) | https://www.itu.int/ | Texte exact de la proposition, pour *Gouvernance technique* (D95) |

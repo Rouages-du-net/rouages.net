@@ -79,9 +79,9 @@ export const FICHES: Fiche[] = [
     verifie: '2026-12-05',
     evolutif: 'lois et blocages',
     sources: [
-      { auteur: 'Légifrance', titre: 'Loi n° 2004-575 du 21 juin 2004 pour la confiance dans l’économie numérique, article 30', url: 'https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000006421577', type: 'primaire', annee: 2004 },
-      { auteur: 'M. Valat, avocat général (Cour de cassation)', titre: 'Avis, assemblée plénière, pourvoi n° 21-83.146 (arrêt n° 659 du 7 novembre 2022)', url: 'https://www.droit-technologie.org/wp-content/uploads/2022/11/avis-avocat-general-3.pdf', type: 'primaire', annee: 2022 },
-      { auteur: 'The Tor Project', titre: 'Billet sur la censure de Tor en Russie (7 décembre 2021, mis à jour)', url: 'https://blog.torproject.org/tor-censorship-in-russia/', type: 'primaire', annee: 2021, langue: 'en' },
+      { auteur: 'Légifrance', titre: 'Loi n° 2004-575 du 21 juin 2004 pour la confiance dans l’économie numérique, article 30', url: 'https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000006421577', archive: 'https://web.archive.org/web/20250225121946/https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000006421577', type: 'primaire', annee: 2004 },
+      { auteur: 'M. Valat, avocat général (Cour de cassation)', titre: 'Avis, assemblée plénière, pourvoi n° 21-83.146 (arrêt n° 659 du 7 novembre 2022)', url: 'https://www.droit-technologie.org/wp-content/uploads/2022/11/avis-avocat-general-3.pdf', archive: 'https://web.archive.org/web/20260916193301/https://droit-technologie.org/wp-content/uploads/2022/11/avis-avocat-general-3.pdf', type: 'primaire', annee: 2022 },
+      { auteur: 'The Tor Project', titre: 'Billet sur la censure de Tor en Russie (7 décembre 2021, mis à jour)', url: 'https://blog.torproject.org/tor-censorship-in-russia/', archive: 'https://web.archive.org/web/20261117180719/https://blog.torproject.org/tor-censorship-in-russia/', type: 'primaire', annee: 2021, langue: 'en' },
       { auteur: 'ANSSI', titre: 'Crypto, le webdoc – Chapitre III : Sécurité, secret et légalité', url: 'https://cyber.gouv.fr/crypto-le-webdoc/chapitre-iii-s%C3%A9curit%C3%A9-secret-et-l%C3%A9galit%C3%A9/', archive: 'https://web.archive.org/web/20260617163936/https://cyber.gouv.fr/crypto-le-webdoc/chapitre-iii-s%C3%A9curit%C3%A9-secret-et-l%C3%A9galit%C3%A9/', type: 'primaire' },
       { auteur: 'M. Rees (Next INpact)', titre: '« L’interdiction du Wi-Fi public n’est pas une piste » assure Manuel Valls', url: 'https://next.ink/15998/97646-l-interdiction-wi-fi-public-n-est-pas-piste-assure-manuel-valls/', archive: 'https://web.archive.org/web/20260518161808/https://next.ink/15998/97646-l-interdiction-wi-fi-public-n-est-pas-piste-assure-manuel-valls/', type: 'presse', annee: 2015 },
       { auteur: 'C. Baraniuk (BBC News)', titre: 'AlphaBay and Hansa dark web markets shut down', url: 'https://www.bbc.com/news/technology-40670010', archive: 'https://web.archive.org/web/20261018033318/https://www.bbc.com/news/technology-40670010', type: 'presse', annee: 2017, langue: 'en' },
@@ -108,10 +108,10 @@ export const FICHES: Fiche[] = [
     verifie: '2026-12-05',
     sources: [
       { auteur: 'P. Baran', titre: 'On Distributed Communications (RAND RM-3420)', url: 'https://www.rand.org/pubs/research_memoranda/RM3420.html', archive: 'https://web.archive.org/web/20261124062651/https://www.rand.org/pubs/research_memoranda/RM3420.html', type: 'primaire', annee: 1964, langue: 'en' },
-      { auteur: 'B. Leiner, V. Cerf, R. Kahn et al.', titre: 'A Brief History of the Internet', url: 'https://www.internetsociety.org/internet/history-internet/brief-history-internet/', type: 'primaire', annee: 1997, langue: 'en' },
+      { auteur: 'B. Leiner, V. Cerf, R. Kahn et al.', titre: 'A Brief History of the Internet', url: 'https://www.internetsociety.org/internet/history-internet/brief-history-internet/', archive: 'https://web.archive.org/web/20261218060113/https://www.internetsociety.org/internet/history-internet/brief-history-internet/', type: 'primaire', annee: 1997, langue: 'en' },
       { auteur: 'J. Pelkey', titre: 'Interview of Robert W. “Bob” Taylor (Computer History Museum)', url: 'https://archive.computerhistory.org/resources/access/text/2017/12/102738691-05-01-acc.pdf', archive: 'https://web.archive.org/web/20260309022642/https://archive.computerhistory.org/resources/access/text/2017/12/102738691-05-01-acc.pdf', type: 'primaire', annee: 1988, langue: 'en' },
-      { auteur: 'S. J. Lukasik (CircleID)', titre: 'Unpublished Autobiographical Essay of Steve Lukasik on His Accomplishments at ARPA', url: 'https://circleid.com/posts/20191006_unpublished_autobiographical_essay_of_steve_lukasik_at_arpa', type: 'primaire', annee: 2019, langue: 'en' },
-      { auteur: 'DARPA', titre: 'Defense Advanced Research Projects Agency 1958-2018 (liste des directeurs)', url: 'https://www.darpa.mil/sites/default/files/attachment/2025-02/magazine-darpa-60th-anniversary.pdf', type: 'primaire', annee: 2018, langue: 'en' },
+      { auteur: 'S. J. Lukasik (CircleID)', titre: 'Unpublished Autobiographical Essay of Steve Lukasik on His Accomplishments at ARPA', url: 'https://circleid.com/posts/20191006_unpublished_autobiographical_essay_of_steve_lukasik_at_arpa', archive: 'https://web.archive.org/web/20230424121029/https://circleid.com/posts/20191006_unpublished_autobiographical_essay_of_steve_lukasik_at_arpa/', type: 'primaire', annee: 2019, langue: 'en' },
+      { auteur: 'DARPA', titre: 'Defense Advanced Research Projects Agency 1958-2018 (liste des directeurs)', url: 'https://www.darpa.mil/sites/default/files/attachment/2025-02/magazine-darpa-60th-anniversary.pdf', archive: 'https://web.archive.org/web/20261206024451/https://www.darpa.mil/sites/default/files/attachment/2025-02/magazine-darpa-60th-anniversary.pdf', type: 'primaire', annee: 2018, langue: 'en' },
       { auteur: 'N. Shachtman (Wired, repris par l’Internet Hall of Fame)', titre: 'How Pacific Island Missile Tests Helped Launch the Internet', url: 'https://www.internethalloffame.org/2012/08/27/how-pacific-island-missile-tests-helped-launch-internet/', archive: 'https://web.archive.org/web/20260308040037/https://www.internethalloffame.org/2012/08/27/how-pacific-island-missile-tests-helped-launch-internet/', type: 'presse', annee: 2012, langue: 'en' },
       { auteur: 'RAND', titre: 'Paul Baran and the Origins of the Internet', url: 'https://www.rand.org/pubs/articles/2018/paul-baran-and-the-origins-of-the-internet.html', archive: 'https://web.archive.org/web/20261118082527/https://www.rand.org/pubs/articles/2018/paul-baran-and-the-origins-of-the-internet.html', type: 'site', annee: 2018, langue: 'en' },
     ],
@@ -141,7 +141,7 @@ export const FICHES: Fiche[] = [
       { auteur: 'National Inventors Hall of Fame', titre: 'Hedy Lamarr — Frequency Hopping Communication System', url: 'https://www.invent.org/inductees/hedy-lamarr', archive: 'https://web.archive.org/web/20261120073909/https://www.invent.org/inductees/hedy-lamarr', type: 'site', langue: 'en' },
       { auteur: 'Bluetooth SIG', titre: 'Bluetooth Technology Overview', url: 'https://www.bluetooth.com/learn-about-bluetooth/tech-overview/', archive: 'https://web.archive.org/web/20261101001524/https://www.bluetooth.com/learn-about-bluetooth/tech-overview/', type: 'primaire', langue: 'en' },
       { auteur: 'IEEE Standards Association', titre: 'IEEE 802.11-1997', url: 'https://standards.ieee.org/ieee/802.11/1163/', archive: 'https://web.archive.org/web/20261115113524/https://standards.ieee.org/ieee/802.11/1163/', type: 'primaire', annee: 1997, langue: 'en' },
-      { auteur: 'eeNews Europe', titre: 'A short history of spread spectrum', url: 'https://www.eenewseurope.com/en/a-short-history-of-spread-spectrum', type: 'presse', annee: 2012, langue: 'en' },
+      { auteur: 'eeNews Europe', titre: 'A short history of spread spectrum', url: 'https://www.eenewseurope.com/en/a-short-history-of-spread-spectrum', archive: 'https://web.archive.org/web/20251115151141/https://www.eenewseurope.com/en/a-short-history-of-spread-spectrum/', type: 'presse', annee: 2012, langue: 'en' },
     ],
   },
   {
@@ -194,7 +194,7 @@ export const FICHES: Fiche[] = [
       { auteur: 'E. M. Bender, T. Gebru et al.', titre: 'On the Dangers of Stochastic Parrots: Can Language Models Be Too Big? (FAccT ’21)', url: 'https://s10251.pcdn.co/pdf/2021-bender-parrots.pdf', archive: 'https://web.archive.org/web/20261123090330/https://s10251.pcdn.co/pdf/2021-bender-parrots.pdf', type: 'recherche', annee: 2021, langue: 'en' },
       { auteur: 'S. Bubeck et al.', titre: 'Sparks of Artificial General Intelligence: Early experiments with GPT-4', url: 'https://arxiv.org/abs/2303.12712', archive: 'https://web.archive.org/web/20261123125315/https://arxiv.org/abs/2303.12712', type: 'recherche', annee: 2023, langue: 'en' },
       { auteur: 'C. R. Jones, B. K. Bergen', titre: 'Test de Turing à trois joueurs (arXiv 2503.23674), résumé', url: 'https://arxiv.org/abs/2503.23674', archive: 'https://web.archive.org/web/20261121071328/https://arxiv.org/abs/2503.23674', type: 'recherche', annee: 2025, langue: 'en' },
-      { auteur: 'UC San Diego Today', titre: 'AI Can Seem More Human Than Real Humans in a Classic Turing Test, Study Finds (étude publiée dans PNAS)', url: 'https://today.ucsd.edu/story/ai-can-seem-more-human-than-real-humans-in-a-classic-turing-test-study-finds', type: 'site', annee: 2026, langue: 'en' },
+      { auteur: 'UC San Diego Today', titre: 'AI Can Seem More Human Than Real Humans in a Classic Turing Test, Study Finds (étude publiée dans PNAS)', url: 'https://today.ucsd.edu/story/ai-can-seem-more-human-than-real-humans-in-a-classic-turing-test-study-finds', archive: 'https://web.archive.org/web/20260904230242/https://today.ucsd.edu/story/ai-can-seem-more-human-than-real-humans-in-a-classic-turing-test-study-finds', type: 'site', annee: 2026, langue: 'en' },
       { auteur: 'Stanford Encyclopedia of Philosophy', titre: 'The Chinese Room Argument', url: 'https://plato.stanford.edu/entries/chinese-room/', type: 'recherche', annee: 2024, langue: 'en' },
     ],
   },
@@ -245,8 +245,8 @@ export const FICHES: Fiche[] = [
     verifie: '2026-12-05',
     sources: [
       { auteur: 'Bibliothèque nationale de France', titre: '« Jikji », a treasure of the world of printing', url: 'https://bnf.fr/en/jikji-treasure-world-printing', archive: 'https://web.archive.org/web/20261003224742/https://www.bnf.fr/en/jikji-treasure-world-printing', type: 'site', langue: 'en' },
-      { auteur: 'W. B. Ashworth Jr. (Linda Hall Library)', titre: 'Scientist of the Day — The Diamond Sutra', url: 'https://lindahall.org/about/news/scientist-of-the-day/the-diamond-sutra', type: 'site', annee: 2023, langue: 'en' },
-      { auteur: 'Columbia University, Asia for Educators', titre: 'Song Dynasty China — Technology and experimentation (Shen Gua)', url: 'https://afe.easia.columbia.edu/songdynasty-module/tech-experiment.html', type: 'site', langue: 'en' },
+      { auteur: 'W. B. Ashworth Jr. (Linda Hall Library)', titre: 'Scientist of the Day — The Diamond Sutra', url: 'https://lindahall.org/about/news/scientist-of-the-day/the-diamond-sutra', archive: 'https://web.archive.org/web/20260613130208/https://www.lindahall.org/about/news/scientist-of-the-day/the-diamond-sutra/', type: 'site', annee: 2023, langue: 'en' },
+      { auteur: 'Columbia University, Asia for Educators', titre: 'Song Dynasty China — Technology and experimentation (Shen Gua)', url: 'https://afe.easia.columbia.edu/songdynasty-module/tech-experiment.html', archive: 'https://web.archive.org/web/20261209105719/https://afe.easia.columbia.edu/songdynasty-module/tech-experiment.html', type: 'site', langue: 'en' },
     ],
   },
   {
@@ -274,7 +274,7 @@ export const FICHES: Fiche[] = [
     sources: [
       { auteur: 'Z. Yang (MIT Technology Review)', titre: 'China just announced a new social credit law. Here’s what it means', url: 'https://www.technologyreview.com/2022/11/22/1063605/china-announced-a-new-social-credit-law-what-does-it-mean/', archive: 'https://web.archive.org/web/20261124000521/https://www.technologyreview.com/2022/11/22/1063605/china-announced-a-new-social-credit-law-what-does-it-mean', type: 'presse', annee: 2022, langue: 'en' },
       { auteur: 'V. Brussee (MERICS)', titre: 'China’s social credit score – untangling myth from reality', url: 'https://merics.org/en/short-analysis/chinas-social-credit-score-untangling-myth-reality', archive: 'https://web.archive.org/web/20230424212239/https://merics.org/en/short-analysis/chinas-social-credit-score-untangling-myth-reality', type: 'recherche', annee: 2022, langue: 'en' },
-      { auteur: 'G. Interesse (China Briefing)', titre: 'China’s Social Credit System Raises Stakes for Dishonest Businesses', url: 'https://www.china-briefing.com/news/china-social-credit-system-dishonest-consequences-2025/', type: 'presse', annee: 2025, langue: 'en' },
+      { auteur: 'G. Interesse (China Briefing)', titre: 'China’s Social Credit System Raises Stakes for Dishonest Businesses', url: 'https://www.china-briefing.com/news/china-social-credit-system-dishonest-consequences-2025/', archive: 'https://web.archive.org/web/20260802093754/https://www.china-briefing.com/news/china-social-credit-system-dishonest-consequences-2025/', type: 'presse', annee: 2025, langue: 'en' },
     ],
   },
   {
@@ -298,7 +298,7 @@ export const FICHES: Fiche[] = [
     verifie: '2026-12-05',
     sources: [
       { auteur: 'F. H. Messerli', titre: 'Chocolate Consumption, Cognitive Function, and Nobel Laureates (NEJM 367)', url: 'https://doi.org/10.1056/NEJMon1211064', type: 'recherche', annee: 2012, langue: 'en' },
-      { auteur: 'P. Jaillon (Académie nationale de médecine)', titre: 'L’essai clinique contrôlé randomisé (Bull. Acad. Natle Méd. 191)', url: 'https://www.academie-medecine.fr/lessai-clinique-controle-randomise/', type: 'recherche', annee: 2007 },
+      { auteur: 'P. Jaillon (Académie nationale de médecine)', titre: 'L’essai clinique contrôlé randomisé (Bull. Acad. Natle Méd. 191)', url: 'https://www.academie-medecine.fr/lessai-clinique-controle-randomise/', archive: 'https://web.archive.org/web/20261029200117/https://www.academie-medecine.fr/lessai-clinique-controle-randomise/', type: 'recherche', annee: 2007 },
     ],
   },
   {
@@ -357,7 +357,7 @@ export const FICHES: Fiche[] = [
       { auteur: 'ADEME et Arcep', titre: 'Évaluation de l’impact environnemental du numérique en France, mise à jour (données 2022)', url: 'https://ecoresponsable.numerique.gouv.fr/docs/2024/etude-ademe-impacts-environnementaux-numerique.pdf', archive: 'https://web.archive.org/web/20261022142043/https://ecoresponsable.numerique.gouv.fr/docs/2024/etude-ademe-impacts-environnementaux-numerique.pdf', type: 'primaire', annee: 2025 },
       { auteur: 'Arcep', titre: 'Enquête annuelle « Pour un numérique soutenable », édition 2026', url: 'https://www.arcep.fr/cartes-et-donnees/nos-publications-chiffrees/impact-environnemental/enquete-annuelle-pour-un-numerique-soutenable-edition-2026.html', archive: 'https://web.archive.org/web/20261128080619/https://www.arcep.fr/cartes-et-donnees/nos-publications-chiffrees/impact-environnemental/enquete-annuelle-pour-un-numerique-soutenable-edition-2026.html', type: 'primaire', annee: 2026 },
       { auteur: 'TeleGeography', titre: 'Submarine Cable FAQs', url: 'https://www2.telegeography.com/submarine-cable-faqs-frequently-asked-questions', archive: 'https://web.archive.org/web/20261130104356/https://www2.telegeography.com/submarine-cable-faqs-frequently-asked-questions', type: 'site', annee: 2026, langue: 'en' },
-      { auteur: 'A. Regalado (MIT Technology Review)', titre: 'Who Coined “Cloud Computing”?', url: 'https://www.technologyreview.com/2011/10/31/257406/who-coined-cloud-computing/', type: 'presse', annee: 2011, langue: 'en' },
+      { auteur: 'A. Regalado (MIT Technology Review)', titre: 'Who Coined “Cloud Computing”?', url: 'https://www.technologyreview.com/2011/10/31/257406/who-coined-cloud-computing/', archive: 'https://web.archive.org/web/20261205100628/https://www.technologyreview.com/2011/10/31/257406/who-coined-cloud-computing/', type: 'presse', annee: 2011, langue: 'en' },
     ],
   },
   {

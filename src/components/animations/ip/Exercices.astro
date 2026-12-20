@@ -7,7 +7,9 @@
 // Sans JavaScript : six exercices fixes, avec leur correction dépliable.
 import { exercice } from '../../../lib/exercices-ip';
 
-const fixes = (['reseau', 'diffusion', 'machines', 'masque', 'prefixe', 'meme'] as const).map((t, i) => exercice(101 + i, t));
+// Numéros choisis pour varier les préfixes du repli (/27, /24, /20, /30, /21, /25) :
+// le n° 103 donnait, comme le n° 104, un /30.
+const fixes = ([[101, 'reseau'], [102, 'diffusion'], [105, 'machines'], [104, 'masque'], [105, 'prefixe'], [106, 'meme']] as const).map(([n, t]) => exercice(n, t));
 ---
 <div class="anim exercices" data-exercices>
   <div class="anim-repli">

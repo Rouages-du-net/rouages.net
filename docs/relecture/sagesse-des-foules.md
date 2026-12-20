@@ -26,14 +26,14 @@
 ## 2. Points de vigilance
 
 - [ ] **V1** · animation `Cascade` : avec une file de 20 personnes, une égalité 10-10 est fréquente quand chacun·e répond seul·e (6,7 % des files) et le bouton « 1 000 files » la comptait comme une erreur de la majorité (affichage d'environ 12 %, contre 5 % d'erreurs réelles). → Corrigé le 29/11/2026 : file de 21 personnes (impair : jamais d'égalité), grille de 7 colonnes (3 rangées) ; repli, légende et 🔴 alignés (moins d'une fois sur dix seul·e, un peu plus d'une fois sur cinq en cascade ; rejoué : 7,1 % et 21,8 % sur les 1 000 files de l'animation).
-- [ ] **V2** · étape « Galton » : `<Sources>` citait la page de presse d'UCL sans qu'elle ait jamais été lue (403) ; « forgé le mot eugénisme » sans source lue. → Corrigé le 29/11/2026 : voir F4. → À trancher : la page d'UCL elle-même reste illisible par l'outil ; la date de 1883 pour le mot « eugénisme » (vue en résumé de recherche) n'est pas publiée.
-- [ ] **V3** · étape « Galton », histoire : les citations de Galton viennent toutes de Wallis (2014) ; le scan de « Vox Populi » n'a pas été lu. → À trancher : lire le scan de *Nature* (OCR) avant validation.
+- [ ] **V2** · étape « Galton » : `<Sources>` citait la page de presse d'UCL sans qu'elle ait jamais été lue (403) ; « forgé le mot eugénisme » sans source lue. → Corrigé le 29/11/2026 : voir F4. → À trancher : la page d'UCL elle-même reste illisible par l'outil ; la date de 1883 pour le mot « eugénisme » (vue en résumé de recherche) n'est pas publiée. → Décidé le 20/12/2026 (D23) : gardé tel quel (recommandation acceptée).
+- [ ] **V3** · étape « Galton », histoire : les citations de Galton viennent toutes de Wallis (2014) ; le scan de « Vox Populi » n'a pas été lu. → À trancher : lire le scan de *Nature* (OCR) avant validation. → Décidé le 20/12/2026 (D54) : scan de Nature (1907) lu : 787, médiane 1 207, poids 1 198 ; la page cite déjà Galton directement, rien à changer.
 - [ ] **V4** · `docs/SOURCES.md`, « Liens morts » : aucun lien d'archive. → À trancher : non traité dans cette passe. → Liens d'archive ajoutés le 1/12/2026 (`scripts/sources/archiver.py`) pour toutes les sources qu'a capturées la Wayback Machine.
 
 ## 3. Simplifications à valider
 
 - [ ] **S1** · animation `Foire` : estimations gaussiennes centrées sur le vrai poids (σ = 75 livres) ; les vraies estimations de 1907 ne sont ni centrées ni gaussiennes (quartiles 1 162 et 1 236 selon le dossier). Annoncé (« Estimations simulées »). → Vérifié : rien à changer.
-- [ ] **S2** · animation `Cascade` : règle simplifiée « suivre dès deux voix d'avance » (exacte dans le modèle de 1992 quand on départage en suivant son indice, d'après le commentaire du code ; non vérifiée sur l'article, lu en résumé). → Vérifié : acceptable ; → À trancher : confirmer la règle de départage sur le texte de l'article (JSTOR).
+- [ ] **S2** · animation `Cascade` : règle simplifiée « suivre dès deux voix d'avance » (exacte dans le modèle de 1992 quand on départage en suivant son indice, d'après le commentaire du code ; non vérifiée sur l'article, lu en résumé). → Vérifié : acceptable ; → À trancher : confirmer la règle de départage sur le texte de l'article (JSTOR). → Décidé le 20/12/2026 (D104) : OK pour attendre ; document listé dans documents-a-fournir.md.
 - [ ] **S3** · étape « Condorcet » : même compétence pour tous et votes indépendants (dit au 🔴). → Vérifié : rien à changer.
 
 ## 4. Animations

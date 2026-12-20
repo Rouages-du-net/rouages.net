@@ -90,7 +90,7 @@ const etapes = [
     <p slot="decouverte">
       Imagine un arbre posé la tête en bas. Tout en haut, un seul point de départ : la <strong>racine</strong>, qu'on
       écrit <code>/</code>. De là partent toutes les branches, des dossiers qui contiennent d'autres dossiers, jusqu'aux
-      fichiers. Sous Linux, absolument tout est rangé dans cet arbre-là. Et chaque grosse branche a son métier :
+      fichiers. Sous Linux, tout est rangé dans cet arbre-là. Et chaque grosse branche a son métier :
       <code>/home</code> pour les dossiers personnels, <code>/etc</code> pour la configuration, <code>/tmp</code> pour
       les fichiers temporaires, <code>/var/log</code> pour les journaux.
     </p>
@@ -345,7 +345,8 @@ const etapes = [
       root (UID 0) passe outre les droits de lecture et d'écriture. Pour exécuter un fichier, il lui faut quand même
       qu'au moins une des trois catégories ait le droit x. Pour ouvrir <code>/srv/cours/corrige.md</code>, il faut
       aussi le droit x sur chaque dossier du chemin (<code>/</code>, <code>/srv</code>, <code>/srv/cours</code>) :
-      un dossier en <code>700</code> protège tout ce qu'il contient.
+      un dossier en <code>700</code> protège tout ce qu'il contient (sauf contre root). D'autres mécanismes
+      s'ajoutent à ce modèle propriétaire, groupe, autres : les listes de contrôle d'accès (ACL), SELinux ou AppArmor.
     </p>
     <p slot="mythes">
       <strong>« Ce fichier est à moi, donc je peux toujours le lire. »</strong> Pas si ses droits l'interdisent. En
@@ -607,7 +608,7 @@ const etapes = [
       { auteur: 'OpenSSH', titre: 'Notes de version 7.3 (ProxyJump)', url: 'https://www.openssh.com/txt/release-7.3', archive: 'https://web.archive.org/web/20250915111129/https://www.openssh.com/txt/release-7.3', type: 'primaire', annee: 2016, langue: 'en' },
       { auteur: 'OpenSSH', titre: 'Notes de version 9.5 (Ed25519 par défaut)', url: 'https://www.openssh.com/txt/release-9.5', archive: 'https://web.archive.org/web/20250723162536/https://www.openssh.com/txt/release-9.5', type: 'primaire', annee: 2023, langue: 'en' },
       { auteur: 'OpenSSH', titre: 'Histoire du projet OpenSSH', url: 'https://www.openssh.com/history.html', archive: 'https://web.archive.org/web/20250919041338/https://www.openssh.com/history.html', type: 'primaire', annee: 2026, langue: 'en' },
-      { auteur: 'T. Ylönen', titre: 'ANNOUNCEMENT: Ssh (Secure Shell) remote login program (1995)', url: 'https://seclists.org/bugtraq/1995/Jul/72', type: 'primaire', annee: 1995, langue: 'en' },
+      { auteur: 'T. Ylönen', titre: 'ANNOUNCEMENT: Ssh (Secure Shell) remote login program (1995)', url: 'https://seclists.org/bugtraq/1995/Jul/72', archive: 'https://web.archive.org/web/20161001223522/http://seclists.org/bugtraq/1995/Jul/72', type: 'primaire', annee: 1995, langue: 'en' },
       { auteur: 'SSH Communications Security', titre: 'SSH (Secure Shell) : récit des origines', url: 'https://www.ssh.com/academy/ssh', archive: 'https://web.archive.org/web/20261124151238/https://www.ssh.com/academy/ssh', type: 'site', annee: 2026, langue: 'en' },
       { auteur: 'ANSSI', titre: 'Recommandations pour un usage sécurisé d’(Open)SSH', url: 'https://messervices.cyber.gouv.fr/guides/usage-securise-dopenssh', archive: 'https://web.archive.org/web/20261108161103/https://messervices.cyber.gouv.fr/guides/usage-securise-dopenssh', type: 'primaire', annee: 2015, langue: 'fr' },
       { auteur: 'ANSSI', titre: 'Recommandations relatives à l’administration sécurisée des SI (v3.0)', url: 'https://messervices.cyber.gouv.fr/guides/recommandations-relatives-ladministration-securisee-des-si', archive: 'https://web.archive.org/web/20261108161007/https://messervices.cyber.gouv.fr/guides/recommandations-relatives-ladministration-securisee-des-si', type: 'primaire', annee: 2021, langue: 'fr' },
@@ -621,7 +622,7 @@ const etapes = [
       { auteur: 'R. Stallman', titre: 'Linux and the GNU System (« GNU/Linux »)', url: 'https://www.gnu.org/gnu/linux-and-gnu.en.html', archive: 'https://web.archive.org/web/20261115035940/https://www.gnu.org/gnu/linux-and-gnu.en.html', type: 'primaire', annee: 2026, langue: 'en' },
       { auteur: 'Canonical', titre: 'About Ubuntu', url: 'https://ubuntu.com/about', archive: 'https://web.archive.org/web/20261124205032/https://ubuntu.com/about', type: 'primaire', annee: 2026, langue: 'en' },
       { auteur: 'Pardus', titre: 'Pardus History', url: 'https://pardus.org.tr/en/pardus-history/', archive: 'https://web.archive.org/web/20260724072132/https://pardus.org.tr/en/pardus-history/', type: 'primaire', annee: 2026, langue: 'en' },
-      { auteur: 'TOP500', titre: 'Statistiques par famille de systèmes : Linux', url: 'https://www.top500.org/statistics/details/osfam/1/', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'TOP500', titre: 'Statistiques par famille de systèmes : Linux', url: 'https://www.top500.org/statistics/details/osfam/1/', archive: 'https://web.archive.org/web/20261209121913/https://www.top500.org/statistics/details/osfam/1/', type: 'primaire', annee: 2026, langue: 'en' },
     ]}
   />
   </section>

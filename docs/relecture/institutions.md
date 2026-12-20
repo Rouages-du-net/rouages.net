@@ -132,8 +132,8 @@
 
 ### arcep — Arcep
 
-- [ ] **arcep-V1** · Éric Bothorel est un député de la majorité présidentielle, comme l'était Laure de La Raudière en 2021 ; la procédure n'est pas finie au 5 décembre 2026 (auditions non trouvées). → À trancher : l'encart dit « doivent d'abord l'auditionner » ; à mettre à jour après le vote des commissions et le décret (et avant le 3 janvier 2027).
-- [ ] **arcep-V2** · débat sur la nomination au collège d'une ancienne dirigeante de SFR : présenté comme « un risque… pour les uns, une garantie… pour les autres », mais aucune critique ni défense publique n'a été trouvée (dossier : critique [non trouvé]). → À trancher : reformulé le 05/12/2026 sans attribuer d'avis (« pose la question des conflits d'intérêts ; l'argument inverse, c'est la connaissance du secteur ») ; garder, sourcer (règlement intérieur de l'Arcep sur les déports) ou retirer.
+- [ ] **arcep-V1** · Éric Bothorel est un député de la majorité présidentielle, comme l'était Laure de La Raudière en 2021 ; la procédure n'est pas finie au 5 décembre 2026 (auditions non trouvées). → À trancher : l'encart dit « doivent d'abord l'auditionner » ; à mettre à jour après le vote des commissions et le décret (et avant le 3 janvier 2027). → Décidé le 20/12/2026 (D116) : rien à décider : encart à mettre à jour après le vote des commissions et le décret.
+- [ ] **arcep-V2** · débat sur la nomination au collège d'une ancienne dirigeante de SFR : présenté comme « un risque… pour les uns, une garantie… pour les autres », mais aucune critique ni défense publique n'a été trouvée (dossier : critique [non trouvé]). → À trancher : reformulé le 05/12/2026 sans attribuer d'avis (« pose la question des conflits d'intérêts ; l'argument inverse, c'est la connaissance du secteur ») ; garder, sourcer (règlement intérieur de l'Arcep sur les déports) ou retirer. → Décidé le 20/12/2026 (D117) : gardé tel quel (recommandation acceptée).
 
 ### afnic — Afnic
 
@@ -151,11 +151,11 @@
 
 ### fgi — FGI
 
-- [ ] **fgi-S1** · « un comité de personnalités est nommé par le secrétaire général » (Leadership Panel) ; le mode de nomination du groupe consultatif (MAG) n'est pas donné. → À trancher : intgovforum.org toujours inaccessible (403) le 05/12/2026 ; formulation laissée telle quelle.
+- [ ] **fgi-S1** · « un comité de personnalités est nommé par le secrétaire général » (Leadership Panel) ; le mode de nomination du groupe consultatif (MAG) n'est pas donné. → À trancher : intgovforum.org toujours inaccessible (403) le 05/12/2026 ; formulation laissée telle quelle. → Décidé le 20/12/2026 (D118) : gardé tel quel (recommandation acceptée).
 
 ### uit — UIT
 
-- [ ] **uit-S1** · « certains de ses textes sont des traités » (Règlement des radiocommunications, RTI) : statut juridique non relu dans une source primaire (dossier). → À trancher : non revérifié le 05/12/2026 ; laissé tel quel.
+- [ ] **uit-S1** · « certains de ses textes sont des traités » (Règlement des radiocommunications, RTI) : statut juridique non relu dans une source primaire (dossier). → À trancher : non revérifié le 05/12/2026 ; laissé tel quel. → Décidé le 20/12/2026 (D119) : gardé tel quel (recommandation acceptée).
 
 ### whatwg — WHATWG
 

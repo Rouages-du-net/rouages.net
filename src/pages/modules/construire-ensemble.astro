@@ -82,7 +82,7 @@ const etapes = [
     </p>
     <p slot="decouverte">
       Le <Terme id="logiciel-libre">logiciel libre</Terme>, comme Linux, repose sur la même idée : son
-      code est ouvert, et beaucoup d'yeux le relisent. Plus il y a de monde pour regarder, plus une
+      code est ouvert, et beaucoup d'yeux peuvent le relire. Plus il y a de monde pour regarder, plus une
       erreur est vite repérée.
     </p>
     <p slot="curieux">
@@ -92,7 +92,7 @@ const etapes = [
     <p slot="curieux">
       Annuler coûte un clic ; dégrader demande un effort. Cette asymétrie, plus l'historique qui
       garde toutes les versions, rend un wiki ouvert viable. Le même principe vaut pour le
-      <Terme id="logiciel-libre">logiciel libre</Terme> : beaucoup d'yeux relisent le code.
+      <Terme id="logiciel-libre">logiciel libre</Terme> : beaucoup d'yeux peuvent relire le code.
     </p>
     <p slot="ingenieur">
       Si chaque veilleur·se regarde la page avec une probabilité q par minute, la probabilité que
@@ -355,7 +355,9 @@ const etapes = [
     <p slot="ingenieur">
       Ces chiffres viennent d'enquêtes par sondage, déclaratives, auprès de quelques milliers de
       personnes : ils donnent un ordre de grandeur, pas un recensement. D'où une règle simple :
-      citer l'enquête et sa date, plutôt qu'un chiffre de 2008 repris de site en site.
+      citer l'enquête et sa date, plutôt qu'un chiffre de 2008 repris de site en site. Ce chiffre, « moins de 13 % »
+      de femmes, a d'ailleurs été corrigé : en tenant compte de qui répond aux sondages, Benjamin Mako Hill et Aaron
+      Shaw l'estiment en 2013 à environ 16 %.
     </p>
     <div slot="histoire">
       <p>
@@ -423,7 +425,7 @@ const etapes = [
       { auteur: 'OpenStreetMap', titre: 'About', url: 'https://www.openstreetmap.org/about', archive: 'https://web.archive.org/web/20261129092056/https://www.openstreetmap.org/about', type: 'primaire', langue: 'en' },
       { auteur: 'R. Soden (Banque mondiale)', titre: '4 Years On, Looking Back at OpenStreetMap Response to the Haiti Earthquake', url: 'https://blogs.worldbank.org/en/latinamerica/4-years-looking-back-openstreetmap-response-haiti-earthquake', archive: 'https://web.archive.org/web/20261115223026/https://blogs.worldbank.org/en/latinamerica/4-years-looking-back-openstreetmap-response-haiti-earthquake', type: 'site', annee: 2014, langue: 'en' },
       { auteur: 'Humanitarian OpenStreetMap Team', titre: 'Page d’accueil', url: 'https://www.hotosm.org/', archive: 'https://web.archive.org/web/20251211134940/https://www.hotosm.org/', type: 'primaire', langue: 'en' },
-      { auteur: 'O. Okolloh', titre: 'Ushahidi, or ‘testimony’: Web 2.0 tools for crowdsourcing crisis information (Participatory Learning and Action 59, IIED)', url: 'https://pubs.iied.org/g02842', type: 'primaire', annee: 2009, langue: 'en' },
+      { auteur: 'O. Okolloh', titre: 'Ushahidi, or ‘testimony’: Web 2.0 tools for crowdsourcing crisis information (Participatory Learning and Action 59, IIED)', url: 'https://pubs.iied.org/g02842', archive: 'https://web.archive.org/web/20220208090156/https://pubs.iied.org/g02842', type: 'primaire', annee: 2009, langue: 'en' },
       { auteur: 'T. Ajao (SSRC, Kujenga Amani)', titre: 'Ushahidi crowdsourcing platform: a people-centered approach to conflict transformation in Kenya', url: 'https://kujenga-amani.ssrc.org/2014/09/26/ushahidi-crowdsourcing-platform-a-people-centered-approach-to-conflict-transformation-in-kenya/', archive: 'https://web.archive.org/web/20260814210505/https://kujenga-amani.ssrc.org/2014/09/26/ushahidi-crowdsourcing-platform-a-people-centered-approach-to-conflict-transformation-in-kenya/', type: 'recherche', annee: 2014, langue: 'en' },
       { auteur: 'C. Lintott et al.', titre: 'Galaxy Zoo: morphologies derived from visual inspection of galaxies (MNRAS 389), résumé', url: 'https://arxiv.org/abs/0804.4483', archive: 'https://web.archive.org/web/20261025164323/https://arxiv.org/abs/0804.4483', type: 'recherche', annee: 2008, langue: 'en' },
       { auteur: 'C. Lintott, K. Schawinski, W. Keel, H. van Arkel et al.', titre: 'Galaxy Zoo: Hanny’s Voorwerp, a quasar light echo? (MNRAS 399), résumé', url: 'https://uhra.herts.ac.uk/id/eprint/1944/', archive: 'https://web.archive.org/web/20260815032818/https://uhra.herts.ac.uk/id/eprint/1944/', type: 'recherche', annee: 2009, langue: 'en' },
@@ -437,6 +439,7 @@ const etapes = [
       { auteur: 'Mozilla Foundation', titre: 'Latest Common Voice dataset surpasses 20,000 hours of open source speech data', url: 'https://www.mozillafoundation.org/en/blog/latest-common-voice-dataset-surpasses-20000-hours-of-open-source-speech-data/', archive: 'https://web.archive.org/web/20250719075506/https://www.mozillafoundation.org/en/blog/latest-common-voice-dataset-surpasses-20000-hours-of-open-source-speech-data/', type: 'primaire', annee: 2022, langue: 'en' },
       { auteur: 'Masakhane', titre: 'Page d’accueil', url: 'https://www.masakhane.io/', archive: 'https://web.archive.org/web/20261125084807/https://www.masakhane.io/', type: 'primaire', langue: 'en' },
       { auteur: 'W. Nekoto et al.', titre: 'Participatory Research for Low-resourced Machine Translation: A Case Study in African Languages (Findings of EMNLP 2020), résumé', url: 'https://arxiv.org/abs/2010.02353', archive: 'https://web.archive.org/web/20261111002819/https://arxiv.org/abs/2010.02353', type: 'recherche', annee: 2020, langue: 'en' },
+      { auteur: 'B. M. Hill, A. Shaw', titre: 'The Wikipedia Gender Gap Revisited: Characterizing Survey Response Bias with Propensity Score Estimation (PLOS ONE 8(6))', url: 'https://doi.org/10.1371/journal.pone.0065782', type: 'recherche', annee: 2013, langue: 'en' },
     ]}
   />
   </section>

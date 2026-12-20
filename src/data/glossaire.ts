@@ -11,7 +11,7 @@ export const GLOSSAIRE: Record<string, Entree> = {
   'adresse-ip': {
     terme: 'Adresse IP',
     definition:
-      "Numéro qui identifie une machine sur internet, comme une adresse postale. En IPv4 : quatre nombres (ex. 203.0.113.42) ; en IPv6 : une adresse beaucoup plus longue.",
+      "Numéro qui identifie un appareil sur internet (plus exactement une de ses connexions au réseau), comme une adresse postale. En IPv4 : quatre nombres (ex. 203.0.113.42) ; en IPv6 : une adresse beaucoup plus longue.",
     voirAussi: ['ipv6', 'nat'],
   },
   ipv6: {
@@ -630,6 +630,12 @@ export const GLOSSAIRE: Record<string, Entree> = {
     definition:
       "Suite de 32 bits (en IPv4) dont les 1, tous à gauche, indiquent la partie « réseau » d'une adresse IP ; les 0 numérotent les machines. Exemple : 255.255.255.0, soit /24.",
     voirAussi: ['adresse-ip', 'cidr'],
+  },
+  'adresse-diffusion': {
+    terme: 'Adresse de diffusion',
+    definition:
+      "Dernière adresse d'un réseau IPv4 (tous les bits « machine » à 1) : un paquet envoyé à cette adresse s'adresse à toutes les machines du réseau, et on ne la donne à aucun appareil. Exemple : 192.0.2.255 pour le réseau 192.0.2.0/24.",
+    voirAussi: ['masque-reseau', 'adresse-ip'],
   },
   cidr: {
     terme: 'Notation CIDR',

@@ -78,50 +78,50 @@ date de relecture se remplit à la validation (`src/data/relecture.ts`).
 
 | Module | Grille | Cases | À trancher | Relu le |
 |---|---|---|---|---|
-| Adresses IP et masques | [adresses-ip.md](adresses-ip.md) | 60 | 1 | — |
-| Avant les algorithmes | [avant-algorithmes.md](avant-algorithmes.md) | 30 | 2 | — |
-| Classer par les notes | [classer-notes.md](classer-notes.md) | 36 | 3 | — |
-| Client et serveur : protocoles, ports, URL | [client-serveur.md](client-serveur.md) | 102 | 10 | — |
-| Comment apprend une machine | [apprendre.md](apprendre.md) | 47 | 2 | — |
-| Comment marche un ordinateur | [ordinateur.md](ordinateur.md) | 72 | 4 | — |
+| Adresses IP et masques | [adresses-ip.md](adresses-ip.md) | 60 | 0 | — |
+| Avant les algorithmes | [avant-algorithmes.md](avant-algorithmes.md) | 30 | 1 | — |
+| Classer par les notes | [classer-notes.md](classer-notes.md) | 36 | 1 | — |
+| Client et serveur : protocoles, ports, URL | [client-serveur.md](client-serveur.md) | 102 | 1 | — |
+| Comment apprend une machine | [apprendre.md](apprendre.md) | 47 | 1 | — |
+| Comment marche un ordinateur | [ordinateur.md](ordinateur.md) | 72 | 1 | — |
 | Compter en binaire, octal et hexadécimal | [bases.md](bases.md) | 43 | 1 | — |
-| Construire ensemble | [construire-ensemble.md](construire-ensemble.md) | 40 | 3 | — |
-| De l'Entrée à la page | [entree-a-la-page.md](entree-a-la-page.md) | 144 | 10 | — |
-| Découper un réseau en sous-réseaux | [sous-reseaux.md](sous-reseaux.md) | 60 | 3 | — |
-| Délibérer avec des algorithmes | [deliberer.md](deliberer.md) | 30 | 3 | — |
-| Des regards venus d'ailleurs | [regards-ailleurs.md](regards-ailleurs.md) | 19 | 3 | — |
-| Entreprises et économie du net | [economie.md](economie.md) | 34 | 4 | — |
-| États et régulation : qui fait les lois du numérique ? | [etats-regulation.md](etats-regulation.md) | 59 | 2 | — |
-| Gouvernance technique : qui écrit les règles du réseau ? | [gouvernance-technique.md](gouvernance-technique.md) | 59 | 2 | — |
+| Construire ensemble | [construire-ensemble.md](construire-ensemble.md) | 40 | 1 | — |
+| De l'Entrée à la page | [entree-a-la-page.md](entree-a-la-page.md) | 144 | 0 | — |
+| Découper un réseau en sous-réseaux | [sous-reseaux.md](sous-reseaux.md) | 60 | 0 | — |
+| Délibérer avec des algorithmes | [deliberer.md](deliberer.md) | 30 | 1 | — |
+| Des regards venus d'ailleurs | [regards-ailleurs.md](regards-ailleurs.md) | 19 | 0 | — |
+| Entreprises et économie du net | [economie.md](economie.md) | 34 | 0 | — |
+| États et régulation : qui fait les lois du numérique ? | [etats-regulation.md](etats-regulation.md) | 59 | 0 | — |
+| Gouvernance technique : qui écrit les règles du réseau ? | [gouvernance-technique.md](gouvernance-technique.md) | 59 | 0 | — |
 | Histoire de l’IA | [histoire-ia.md](histoire-ia.md) | 51 | 0 | — |
-| Histoire de l’informatique | [histoire-informatique.md](histoire-informatique.md) | 57 | 3 | — |
-| Histoire d’internet | [histoire-internet.md](histoire-internet.md) | 35 | 2 | — |
-| L'IA, c'est quoi ? | [ia.md](ia.md) | 66 | 2 | — |
-| L'IA, fruit d'une intelligence collective | [ia-collective.md](ia-collective.md) | 33 | 3 | — |
-| La matérialité du numérique | [materialite.md](materialite.md) | 52 | 6 | — |
-| La sagesse des foules | [sagesse-des-foules.md](sagesse-des-foules.md) | 26 | 4 | — |
-| La technique est-elle neutre ? | [technique-neutre.md](technique-neutre.md) | 27 | 3 | — |
-| Le dark net, sans fantasme | [dark-net.md](dark-net.md) | 35 | 5 | — |
-| Les choix moraux | [choix-moraux.md](choix-moraux.md) | 22 | 3 | — |
-| Les IA qu'on trompe exprès | [ia-trompe.md](ia-trompe.md) | 32 | 1 | — |
+| Histoire de l’informatique | [histoire-informatique.md](histoire-informatique.md) | 57 | 1 | — |
+| Histoire d’internet | [histoire-internet.md](histoire-internet.md) | 35 | 1 | — |
+| L'IA, c'est quoi ? | [ia.md](ia.md) | 66 | 0 | — |
+| L'IA, fruit d'une intelligence collective | [ia-collective.md](ia-collective.md) | 33 | 1 | — |
+| La matérialité du numérique | [materialite.md](materialite.md) | 52 | 1 | — |
+| La sagesse des foules | [sagesse-des-foules.md](sagesse-des-foules.md) | 26 | 1 | — |
+| La technique est-elle neutre ? | [technique-neutre.md](technique-neutre.md) | 27 | 0 | — |
+| Le dark net, sans fantasme | [dark-net.md](dark-net.md) | 35 | 1 | — |
+| Les choix moraux | [choix-moraux.md](choix-moraux.md) | 22 | 0 | — |
+| Les IA qu'on trompe exprès | [ia-trompe.md](ia-trompe.md) | 32 | 0 | — |
 | Les IA qui agissent | [ia-agir.md](ia-agir.md) | 35 | 0 | — |
 | Les IA qui cherchent et optimisent | [ia-chercher.md](ia-chercher.md) | 38 | 0 | — |
 | Les IA qui classent | [ia-classer.md](ia-classer.md) | 39 | 0 | — |
 | Les IA qui créent | [ia-creer.md](ia-creer.md) | 37 | 0 | — |
 | Les IA qui décident pour nous | [ia-decident.md](ia-decident.md) | 30 | 0 | — |
-| Les IA qui écrivent | [ia-texte.md](ia-texte.md) | 45 | 2 | — |
-| Les IA qui entendent et parlent | [ia-entendre.md](ia-entendre.md) | 47 | 2 | — |
-| Les IA qui jouent | [ia-jouent.md](ia-jouent.md) | 37 | 2 | — |
-| Les IA qui prédisent | [ia-predire.md](ia-predire.md) | 34 | 2 | — |
-| Les IA qui recommandent | [ia-recommander.md](ia-recommander.md) | 41 | 2 | — |
-| Les IA qui surveillent | [ia-surveiller.md](ia-surveiller.md) | 33 | 2 | — |
+| Les IA qui écrivent | [ia-texte.md](ia-texte.md) | 45 | 0 | — |
+| Les IA qui entendent et parlent | [ia-entendre.md](ia-entendre.md) | 47 | 0 | — |
+| Les IA qui jouent | [ia-jouent.md](ia-jouent.md) | 37 | 0 | — |
+| Les IA qui prédisent | [ia-predire.md](ia-predire.md) | 34 | 0 | — |
+| Les IA qui recommandent | [ia-recommander.md](ia-recommander.md) | 41 | 0 | — |
+| Les IA qui surveillent | [ia-surveiller.md](ia-surveiller.md) | 33 | 0 | — |
 | Les IA qui voient | [ia-voir.md](ia-voir.md) | 30 | 0 | — |
-| Les objectifs mal posés | [objectifs-mal-poses.md](objectifs-mal-poses.md) | 30 | 2 | — |
-| Linux : fichiers, droits, comptes et SSH | [linux.md](linux.md) | 144 | 24 | — |
-| PageRank : les liens comme des votes | [pagerank.md](pagerank.md) | 35 | 2 | — |
-| Savoirs : à qui appartient la connaissance ? | [savoirs.md](savoirs.md) | 41 | 2 | — |
-| Se protéger : mots de passe, hameçonnage, chiffrement, mises à jour | [se-proteger.md](se-proteger.md) | 69 | 4 | — |
-| Surveillance et vie privée | [surveillance-vie-privee.md](surveillance-vie-privee.md) | 20 | 2 | — |
+| Les objectifs mal posés | [objectifs-mal-poses.md](objectifs-mal-poses.md) | 30 | 1 | — |
+| Linux : fichiers, droits, comptes et SSH | [linux.md](linux.md) | 144 | 0 | — |
+| PageRank : les liens comme des votes | [pagerank.md](pagerank.md) | 35 | 1 | — |
+| Savoirs : à qui appartient la connaissance ? | [savoirs.md](savoirs.md) | 41 | 0 | — |
+| Se protéger : mots de passe, hameçonnage, chiffrement, mises à jour | [se-proteger.md](se-proteger.md) | 69 | 1 | — |
+| Surveillance et vie privée | [surveillance-vie-privee.md](surveillance-vie-privee.md) | 20 | 0 | — |
 | Une machine peut-elle penser ? | [machine-pense.md](machine-pense.md) | 34 | 0 | — |
 
 ### Autres pages
@@ -131,8 +131,8 @@ faits se relisent de la même façon.
 
 | Page | Grille | Cases | À trancher | Relu le |
 |---|---|---|---|---|
-| Qui décide : les institutions d’internet | [institutions.md](institutions.md) | 84 | 4 | — |
-| Vrai ou faux ? | [vrai-ou-faux.md](vrai-ou-faux.md) | 109 | 10 | — |
+| Qui décide : les institutions d’internet | [institutions.md](institutions.md) | 84 | 0 | — |
+| Vrai ou faux ? | [vrai-ou-faux.md](vrai-ou-faux.md) | 109 | 0 | — |
 | Accueil | [accueil.md](accueil.md) | 48 | 3 | — |
 | Page d’entrée : L’IA | [page-ia.md](page-ia.md) | 42 | 3 | — |
 | Page d’entrée : Recommandation | [page-recommandation.md](page-recommandation.md) | 25 | 0 | — |
