@@ -141,7 +141,7 @@ export const EVENEMENTS: Evenement[] = [
     annee: '1985', tri: 1985, titre: 'L’arbre couvrant',
     texte: 'Radia Perlman publie l’algorithme de l’arbre couvrant (spanning tree), qui permet d’étendre les réseaux Ethernet sans boucles.',
     region: 'amerique-nord', theme: 'reseaux', personnes: ['Radia Perlman'], pionniere: true,
-    source: { titre: 'R. Perlman, SIGCOMM ’85 (copie PDF)', url: 'https://prl.khoury.northeastern.edu/img/p-sigcomm-1985.pdf' },
+    source: { titre: 'R. Perlman, SIGCOMM ’85 (copie PDF)', url: 'https://prl.khoury.northeastern.edu/img/p-sigcomm-1985.pdf', archive: 'https://web.archive.org/web/20250328115152/https://prl.khoury.northeastern.edu/img/p-sigcomm-1985.pdf' },
   },
   {
     annee: '1988', tri: 1988, titre: 'La fibre traverse l’Atlantique',
@@ -171,7 +171,7 @@ export const EVENEMENTS: Evenement[] = [
     annee: '1993', tri: 1993.3, titre: 'Le logiciel du web dans le domaine public',
     texte: 'Le 30 avril, le CERN place dans le domaine public le navigateur en mode ligne, le serveur et la bibliothèque de code.',
     region: 'europe', theme: 'web',
-    source: { titre: 'CERN, « Licensing the Web »', url: 'https://home.cern/science/computing/the-birth-of-the-web/licensing-web/' },
+    source: { titre: 'CERN, « Licensing the Web »', url: 'https://home.cern/science/computing/the-birth-of-the-web/licensing-web/', archive: 'https://web.archive.org/web/20261113081919/https://home.cern/science/computing/the-birth-of-the-web/licensing-web/' },
   },
   {
     annee: '1993-1995', tri: 1993.5, titre: 'Le Ghana se connecte',
@@ -213,7 +213,7 @@ export const EVENEMENTS: Evenement[] = [
     annee: '2025', tri: 2025, titre: 'Le cœur de 2Africa',
     texte: 'Le 19 novembre, le cœur du câble 2Africa (45 000 km, plus de 33 pays) est achevé ; des extensions restent en cours.',
     region: 'afrique', theme: 'infra',
-    source: { titre: 'Telecom Egypt, « The Completion of 2Africa »', url: 'https://ir.te.eg/en/CorporateNews/PressRelease/232/The-Completion-of-2Africa-A-Consortium-Milestone-for-Global-Connectivity' },
+    source: { titre: 'Telecom Egypt, « The Completion of 2Africa »', url: 'https://ir.te.eg/en/CorporateNews/PressRelease/232/The-Completion-of-2Africa-A-Consortium-Milestone-for-Global-Connectivity', archive: 'https://web.archive.org/web/20260516131309/https://ir.te.eg/en/CorporateNews/PressRelease/232/The-Completion-of-2Africa-A-Consortium-Milestone-for-Global-Connectivity' },
   },
 ];
 

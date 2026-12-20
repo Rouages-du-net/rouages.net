@@ -64,7 +64,7 @@ export const EVENEMENTS: Evenement[] = [
     annee: '1939', tri: 1939, titre: 'Le Voder et ses opératrices',
     texte: 'Aux Expositions universelles de New York et San Francisco, le Voder des Bell Labs produit une voix électrique « jouée » au clavier par des opératrices formées pendant environ un an, dont Helen Harper.',
     region: 'amerique-nord', theme: 'machines', personnes: ['Homer Dudley', 'Helen Harper'], pionniere: true,
-    source: { titre: 'MIT Technology Review, « Vocal codes » (2003)', url: 'https://www.technologyreview.com/2003/11/01/274977/vocal-codes' },
+    source: { titre: 'MIT Technology Review, « Vocal codes » (2003)', url: 'https://www.technologyreview.com/2003/11/01/274977/vocal-codes', archive: 'https://web.archive.org/web/20240528003901/https://www.technologyreview.com/2003/11/01/274977/vocal-codes/' },
   },
   {
     annee: '1943', tri: 1943, titre: 'Le neurone formel',
@@ -178,7 +178,7 @@ export const EVENEMENTS: Evenement[] = [
     annee: '1971-1976', tri: 1971.5, titre: 'Comprendre la parole',
     texte: 'Un programme américain finance la reconnaissance de la parole. À Carnegie Mellon, l’équipe de Raj Reddy, formé en Inde, construit Harpy, qui reconnaît 1 011 mots, et Hearsay-II, l’un des premiers systèmes « à tableau noir » où plusieurs modules coopèrent.',
     region: 'amerique-nord', theme: 'machines', personnes: ['Raj Reddy', 'Bruce Lowerre'],
-    source: { titre: 'Computer History Museum, « Raj Reddy »', url: 'https://computerhistory.org/profile/raj-reddy/' },
+    source: { titre: 'Computer History Museum, « Raj Reddy »', url: 'https://computerhistory.org/profile/raj-reddy/', archive: 'https://web.archive.org/web/20260817023349/https://computerhistory.org/profile/raj-reddy/' },
   },
   {
     annee: '1972', tri: 1972, titre: 'Peser les mots rares',
@@ -298,7 +298,7 @@ export const EVENEMENTS: Evenement[] = [
     annee: '2017', tri: 2017, titre: 'Le Transformeur',
     texte: 'Huit chercheur·ses de Google, dont Niki Parmar, proposent le Transformeur, une architecture fondée uniquement sur le mécanisme d’« attention ». Elle devient la base des grands modèles de langage.',
     region: 'amerique-nord', theme: 'apprentissage', personnes: ['Ashish Vaswani', 'Noam Shazeer', 'Niki Parmar', 'Jakob Uszkoreit', 'Llion Jones', 'Aidan N. Gomez', 'Łukasz Kaiser', 'Illia Polosukhin'], pionniere: true,
-    source: { titre: 'A. Vaswani et al., « Attention Is All You Need » (2017)', url: 'https://arxiv.org/abs/1706.03762' },
+    source: { titre: 'A. Vaswani et al., « Attention Is All You Need » (2017)', url: 'https://arxiv.org/abs/1706.03762', archive: 'https://web.archive.org/web/20261216233210/https://arxiv.org/abs/1706.03762' },
   },
   {
     annee: '2017', tri: 2017.3, titre: 'Un plan chinois pour 2030',

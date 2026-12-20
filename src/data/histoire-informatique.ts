@@ -200,13 +200,13 @@ export const EVENEMENTS: Evenement[] = [
     annee: '1984', tri: 1984, titre: 'TRON au Japon',
     texte: 'Ken Sakamura lance TRON, une architecture ouverte de systèmes temps réel. Sa branche ITRON devient un standard de fait de l’électronique embarquée japonaise.',
     region: 'asie', theme: 'logiciel', personnes: ['Ken Sakamura'],
-    source: { titre: 'IEEE / ETHW, « The Pioneering TRON Intelligent House, 1989 »', url: 'https://ethw.org/Milestones:The_Pioneering_TRON_Intelligent_House,_1989' },
+    source: { titre: 'IEEE / ETHW, « The Pioneering TRON Intelligent House, 1989 »', url: 'https://ethw.org/Milestones:The_Pioneering_TRON_Intelligent_House,_1989', archive: 'https://web.archive.org/web/20261003051223/https://ethw.org/Milestones:The_Pioneering_TRON_Intelligent_House,_1989' },
   },
   {
     annee: '1985', tri: 1985, titre: 'Le premier processeur ARM',
     texte: 'Chez Acorn, à Cambridge, les premières puces ARM arrivent le 26 avril. Sophie Wilson en a conçu le jeu d’instructions, Steve Furber l’architecture matérielle.',
     region: 'europe', theme: 'machines', personnes: ['Sophie Wilson', 'Steve Furber'], pionniere: true,
-    source: { titre: 'Computer History Museum, « Sophie Wilson — 2012 Fellow »', url: 'https://computerhistory.org/profile/sophie-wilson/' },
+    source: { titre: 'Computer History Museum, « Sophie Wilson — 2012 Fellow »', url: 'https://computerhistory.org/profile/sophie-wilson/', archive: 'https://web.archive.org/web/20260930121840/https://computerhistory.org/profile/sophie-wilson/' },
   },
   {
     annee: '1892', tri: 1892, titre: 'Les « dames de la Carte du Ciel »',
