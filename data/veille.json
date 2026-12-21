@@ -1,6 +1,68 @@
 {
-  "genere_le": "2026-12-21T09:41:45.202Z",
+  "genere_le": "2026-12-21T13:29:41.266Z",
   "items": [
+    {
+      "titre": "Anthropic critiquée après l’annonce de restrictions sur l’utilisation de ses modèles en IA",
+      "lien": "https://next.ink/275053/anthropic-critiquee-apres-lannonce-de-restrictions-sur-lutilisation-de-ses-modeles-en-ia/",
+      "date": "2026-12-21T13:14:28.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-21T13:29:41.266Z"
+    },
+    {
+      "titre": "Approbation de la certification européenne « Sous-traitant RGPD », le futur label de confiance fondé sur un référentiel commun",
+      "lien": "https://www.cnil.fr/fr/approbation-certification-sous-traitant-rgpd",
+      "date": "2026-12-21T12:00:00.000Z",
+      "extrait": "Le Comité européen de la protection des données (CEPD) vient d’approuver une certification destinée aux sous-traitants établis en Europe. Cette certification, initiée par la CNIL, a vocation à devenir une marque de…",
+      "source_id": "cnil",
+      "source": "CNIL",
+      "themes": [
+        "regulation"
+      ],
+      "modules": [
+        "etats-regulation",
+        "surveillance-vie-privee"
+      ],
+      "langue": "fr",
+      "vu_le": "2026-12-21T13:29:41.266Z"
+    },
+    {
+      "titre": "Intrusion chez l’hébergeur français alwaysdata, des secrets exposés",
+      "lien": "https://next.ink/275038/intrusion-chez-lhebergeur-francais-alwaysdata-des-secrets-exposes/",
+      "date": "2026-12-21T10:42:00.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-21T13:29:41.266Z"
+    },
+    {
+      "titre": "☕️ Gain sur Polymarket de 430 000 $ : le soldat US reconnu coupable de fraude électronique",
+      "lien": "https://next.ink/brief-article/gain-sur-polymarket-de-430-000-le-soldat-us-reconnu-coupable-de-fraude-electronique/",
+      "date": "2026-12-21T10:15:30.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-21T13:29:41.266Z"
+    },
     {
       "titre": "Leclerc, Carrefour Belgique, Yotpo : vague d’attaques sur les données des comptes fidélité",
       "lien": "https://next.ink/275003/leclerc-carrefour-belgique-yotpo-vague-dattaques-sur-les-donnees-des-comptes-fidelite/",
