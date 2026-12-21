@@ -1,6 +1,130 @@
 {
-  "genere_le": "2026-12-20T11:07:04.765Z",
+  "genere_le": "2026-12-21T09:41:45.202Z",
   "items": [
+    {
+      "titre": "Leclerc, Carrefour Belgique, Yotpo : vague d’attaques sur les données des comptes fidélité",
+      "lien": "https://next.ink/275003/leclerc-carrefour-belgique-yotpo-vague-dattaques-sur-les-donnees-des-comptes-fidelite/",
+      "date": "2026-12-21T09:28:00.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-21T09:41:45.202Z"
+    },
+    {
+      "titre": "☕️ Cyberattaque d’Arkéa : 9 personnes mises en examen, un vol réévalué à 220 millions d’euros",
+      "lien": "https://next.ink/brief-article/cyberattaque-darkea-9-personnes-mises-en-examen-un-vol-reevalue-a-220-millions-deuros/",
+      "date": "2026-12-21T09:05:19.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-21T09:41:45.202Z"
+    },
+    {
+      "titre": "Pour Meredith Whittaker (Signal), les agents sont un danger pour la vie privée",
+      "lien": "https://next.ink/274881/pour-meredith-whittaker-signal-les-agents-sont-un-danger-pour-la-vie-privee/",
+      "date": "2026-12-21T08:42:00.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-21T09:41:45.202Z"
+    },
+    {
+      "titre": "☕️ [Màj] L’Afrinic retourne sous tutelle, après l’appel de Cloud Innovation",
+      "lien": "https://next.ink/brief-article/lafrinic-nest-plus-sous-tutelle/",
+      "date": "2026-12-21T08:02:00.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [
+        "gouvernance-technique"
+      ],
+      "langue": "fr",
+      "vu_le": "2026-12-21T09:41:45.202Z"
+    },
+    {
+      "titre": "Google serre la vis sur son moteur de recherche et sur les concurrents de Gemini",
+      "lien": "https://next.ink/274918/google-serre-la-vis-sur-son-moteur-de-recherche-et-sur-les-concurrents-de-gemini/",
+      "date": "2026-12-21T07:38:00.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-21T09:41:45.202Z"
+    },
+    {
+      "titre": "☕️ TP-Link Systems change de nom pour se distinguer de son homonyme chinois",
+      "lien": "https://next.ink/brief-article/tp-link-systems-change-de-nom-pour-se-distinguer-de-son-homonyme-chinois/",
+      "date": "2026-12-21T07:14:00.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-21T09:41:45.202Z"
+    },
+    {
+      "titre": "☕️ Chez Google, Helium chasse déjà Hydrogen",
+      "lien": "https://next.ink/brief-article/chez-google-helium-chasse-deja-hydrogen/",
+      "date": "2026-12-21T06:46:30.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-21T09:41:45.202Z"
+    },
+    {
+      "titre": "Does your Internet speed depend on who you are?",
+      "lien": "https://blog.apnic.net/2026/12/21/does-your-internet-speed-depend-on-who-you-are/",
+      "date": "2026-12-21T00:01:02.000Z",
+      "extrait": "Guest Post: The Internet now underpins how people communicate, work, learn, and access basic services, which is exactly why it matters when broadband quality falls short. Yet most conversations about the digital divide…",
+      "source_id": "apnic-blog",
+      "source": "APNIC",
+      "themes": [
+        "reseau"
+      ],
+      "modules": [
+        "adresses-ip",
+        "gouvernance-technique"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-21T09:41:45.202Z"
+    },
     {
       "titre": "Agenda du Libre pour la semaine 52 de l'année 2026",
       "lien": "https://linuxfr.org/news/agenda-du-libre-pour-la-semaine-52-de-l-annee-2026-308fec10-ec81-4c2f-b5f6-4f4eeaefa3e0",

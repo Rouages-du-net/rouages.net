@@ -1178,3 +1178,26 @@ pour la grille `docs/relecture/gouvernance-technique.md`.
   hybride. Inchangé.
 - **Serveurs racine** : root-servers.org [lu] : « As of 2026-11-29T10:50:13Z, the root server system
   consists of 2046 operational instances ». Inchangé.
+
+## Veille du 21 décembre 2026 : AFRINIC, jugement et appel
+
+Pages ouvertes le 21 décembre 2026 (User-Agent générique).
+
+- **AFRINIC**, communiqué du 14 décembre 2026 **[lu]** : la Cour suprême de
+  Maurice confirme la validité du conseil d'administration élu en septembre
+  2025, décharge l'administrateur judiciaire (Gowtamsingh Dabee) « with
+  immediate effect », demande au conseil de nommer un directeur général et
+  précise que l'administration judiciaire n'était pas une mesure d'insolvabilité.
+- **AFRINIC**, communiqué du 16 décembre 2026 **[lu]** : appel de Cloud
+  Innovation Ltd ; en droit mauricien, l'appel suspend l'exécution du jugement ;
+  « the governance arrangements in place immediately before the judgment […]
+  will remain in effect, including the role of the Court-appointed Receiver ».
+- **Next** (M. Clavey), « L'Afrinic retourne sous tutelle, après l'appel de
+  Cloud Innovation », 15 décembre 2026, mis à jour le 21 **[lu]** : même récit ;
+  Cloud Innovation conteste l'élection de septembre 2025, dont les règles
+  écrites par l'administrateur auraient interdit le vote par procuration que
+  l'article 12.12 des statuts autoriserait.
+- Jugement du 14 décembre (PDF publié par AFRINIC) : **non lu**.
+
+Changement : encart « AFRINIC dans la tourmente », passé à « état au
+21 décembre 2026 ».
