@@ -734,3 +734,24 @@ illégal consultée ni recopiée. La partie Sci-Hub en Inde (vérifiée le même
   chiffres (« près de 1 000 revues » dans le texte) ; la capture sert d'archive, avec un écart de quelques revues.
 - **Women in Red** [lu] texte source de la page du projet : « as of 12 December 2026, it had risen further to
   20.49% » (2 161 736 biographies, 442 941 de femmes). **Modifié** dans le texte et dans l'animation `Biographies.astro` (20,49 %, décembre 2026).
+
+## Veille du 21 décembre 2026 : fermeture d'Anna's Archive
+
+Pages ouvertes le 21 décembre 2026 (User-Agent générique). Aucune adresse du
+site n'est citée.
+
+- **TorrentFreak**, « Anna's Archive Shuts Down Following Apparent
+  Enforcement Action », 16 décembre 2026 **[lu]** : message d'adieu signé
+  « Anna and the team » : « Due to what appears to be an enforcement action,
+  we are locked out of our servers […] This will likely be the end of Anna's
+  Archive » ; aucun ayant droit ni service de police n'a revendiqué l'action ;
+  données en grande partie sauvegardées par des bénévoles ; rappel des
+  jugements par défaut de 2026 (Spotify et maisons de disques, 322 millions de
+  dollars ; éditeurs).
+- **Engadget**, 17 décembre 2026 **[lu]** : mêmes citations du message ;
+  jugements par défaut de 322 millions (avril) et 19,5 millions de dollars
+  (mai, 13 éditeurs).
+- Message du site lui-même : **non ouvert** (site de copies non autorisées).
+
+Changement : une phrase « état au 21 décembre 2026 » dans l'étape
+« Bibliothèques de l'ombre et IA » (🔴).
