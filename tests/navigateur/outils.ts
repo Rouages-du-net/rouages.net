@@ -15,7 +15,7 @@ export function pages(): string[] {
   };
   parcourir(racine);
   // Le jeu Quêtes de Sysadmin est chargé depuis son propre site : testé dans son dépôt.
-  return liste.filter((u) => !u.includes('quetes-de-sysadmin')).sort();
+  return [...liste].sort();
 }
 
 /** Lecture « tout sur une page » : toutes les étapes sont affichées, donc mesurées. */

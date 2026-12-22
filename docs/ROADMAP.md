@@ -26,7 +26,7 @@ Principe : **sortir un module phare complet avant d'élargir.**
 - [x] Encarts « Histoire » à chaque étape (CYCLADES, Feinler, Perlman…)
 - [x] Glossaire : 34 premiers termes, page `/glossaire/`
 - [ ] Relecture humaine finale (technique et grand public), une fois le site en ligne sur rouages.net
-- [ ] Relever les exemples réels (`dig`, certificat, `curl -I`, protocole HTTP/2 ou HTTP/3, `traceroute`) sur le site en ligne *(premier relevé le 24/11/2026 dans [`sources/entree-a-la-page.md`](sources/entree-a-la-page.md) : site derrière Cloudflare, temporairement ; à refaire après son retrait, avec `traceroute` et le certificat vu d'un navigateur)*
+- [ ] Relever les exemples réels (`dig`, certificat, `curl -I`, protocole HTTP/2 ou HTTP/3, `traceroute`) sur le site en ligne *(premier relevé le 24/11/2026 dans [`sources/entree-a-la-page.md`](sources/entree-a-la-page.md) : site derrière Cloudflare, temporairement ; refait après son retrait les 25-26 novembre et le 22 décembre 2026 ; restent `traceroute` et le certificat vu d'un navigateur, impossibles depuis le conteneur)*
 - [ ] **Lancement public**
 
 ## Phase 2 — Comment marche un ordinateur
@@ -159,7 +159,7 @@ vérifier lors de la recherche.
 - [x] ~~Terminus : suites possibles~~ — déplacé dans le dépôt de Quêtes de Sysadmin (feuille de route du jeu)
 - [x] Idées reçues : 16 fiches « Vrai ou faux ? » *(`/vrai-ou-faux/`, relecture humaine à faire ; ajoutées le 6 novembre 2026 : navigation privée, cloud dématérialisé, fichier supprimé, mails, streaming, Agbogbloshie)*
 - [x] Page `/jeux/` : jeux pour apprendre, classés par thème (74 jeux vérifiés les 17, 24 et 25 octobre 2026, filtres « en français », « gratuits », « sans compte ») ; à revérifier régulièrement
-- [x] Terminus devient un projet séparé, « Quêtes de Sysadmin » (dépôt `Rouages-du-net/quetes-de-sysadmin`, site sysadmin.rouages.net) ; la page `/jeux/quetes-de-sysadmin/` l'intègre sans copier son code, `/jeux/terminus/` y redirige, et la progression des joueur·ses est gardée (clé `rouages-terminus`)
+- [x] Terminus devient un projet séparé, « Quêtes de Sysadmin » (dépôt `Rouages-du-net/quetes-de-sysadmin`, site sysadmin.rouages.net) ; la page `/jeux/quetes-de-sysadmin/` l'intégrait sans copier son code (depuis le 22/12/2026, elle renvoie vers le site du jeu), `/jeux/terminus/` y redirige, et la progression des joueur·ses est gardée (clé `rouages-terminus`)
 
 ## Ensuite
 
