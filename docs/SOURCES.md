@@ -115,6 +115,7 @@ Wikipédia, points d'attention) sont rangées par thème dans `docs/sources/` :
 - [Section « Recommander » (classifications de bibliothèque, guides, palmarès, payola, tri par les notes, faux avis, PageRank, antitrust)](sources/recommander-sans-ia.md)
 - [Section « L'intelligence collective » (Galton, Condorcet, cascades, communs numériques, sciences participatives, Polis, Community Notes, travail des données)](sources/intelligence-collective.md)
 - [Page « Jeux » (jeux pour apprendre, par thème : vérification des liens, langues, prix, comptes, pisteurs)](sources/jeux.md)
+- [Jeux maison « Le routeur », « Casse le code », « Entraîne ton neurone » (RFC du routage, Vigenère et indice de coïncidence, AES, perceptron et XOR)](sources/jeux-maison.md)
 
 ## Dater ce qui bouge vite
 

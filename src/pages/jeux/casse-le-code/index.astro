@@ -1,0 +1,123 @@
+---
+// Jeu maison « Casse le code ». Logique : src/lib/casse-le-code.ts ; jeu :
+// src/components/jeux/JeuCasseLeCode.astro. Histoire : docs/sources/se-proteger.md.
+import Base from '../../../layouts/Base.astro';
+import Sources from '../../../components/Sources.astro';
+import MiseAJour from '../../../components/MiseAJour.astro';
+import Terme from '../../../components/Terme.astro';
+import JeuCasseLeCode from '../../../components/jeux/JeuCasseLeCode.astro';
+import { dureeForceBrute, dureeLisible } from '../../../lib/securite';
+
+const ESSAIS = 1e18; // un milliard de milliards d'essais par seconde
+const duree = dureeLisible(dureeForceBrute(128, ESSAIS));
+---
+<Base
+  title="Casse le code"
+  description="Un jeu pour casser des messages secrets : le chiffre de César par l'analyse des fréquences, le chiffre de Vigenère par l'indice de coïncidence, puis comprendre pourquoi AES résiste."
+>
+  <p class="tag" data-pagefind-ignore><a href="/jeux/">Jeux</a> › Casse le code · jeu en construction</p>
+  <h1>Casse le code</h1>
+  <MiseAJour date="2026-12-22" />
+  <div class="intro">
+    <p>
+      Tu as intercepté des messages chiffrés. Pas de clé, seulement le message et un peu de méthode. Trois niveaux, trois
+      époques : un chiffre romain, un chiffre de la Renaissance dont la première attaque publiée a attendu trois siècles, et le
+      <Terme id="chiffrement">chiffrement</Terme> qui protège aujourd'hui ta connexion. Les deux premiers tombent. Le
+      troisième, non : le jeu montre pourquoi.
+    </p>
+    <p>
+      L'histoire complète, de Suétone aux code talkers navajos en passant par Bletchley Park, est dans le module
+      <a href="/modules/se-proteger/#chiffrer">Se protéger, étape « Chiffrer »</a>.
+    </p>
+  </div>
+
+  <JeuCasseLeCode />
+
+  <section class="suite" aria-labelledby="pourquoi">
+    <h2 id="pourquoi">Pourquoi AES résiste</h2>
+    <p>
+      <strong>Plus rien à compter.</strong> César et Vigenère laissent passer la structure de la langue : un E reste
+      repérable, seul ou par colonnes. AES transforme un bloc entier d'un coup, et la moindre différence dans le message
+      ou dans la clé change environ la moitié des bits du résultat. En pratique, on ne l'utilise jamais bloc par bloc
+      avec la même clé et rien d'autre : les modes de chiffrement modernes ajoutent un nombre à usage unique, pour qu'un
+      même message chiffré deux fois ne donne jamais deux fois le même résultat.
+    </p>
+    <p>
+      <strong>Il reste la force brute.</strong> Avec une clé de 128 bits, il y a 2<sup>128</sup> clés, environ
+      340 milliards de milliards de milliards de milliards. À un milliard de milliards d'essais par seconde, il faudrait
+      en moyenne {duree} pour tomber sur la bonne. En 1998, une machine construite par l'Electronic Frontier Foundation
+      avait cassé en 56 heures son prédécesseur, DES, qui n'avait que 56 bits de clé : chaque bit en plus double le
+      travail.
+    </p>
+    <p>
+      <strong>Pas d'algorithme secret.</strong> Le fonctionnement d'AES est public, détaillé dans la norme FIPS 197. C'est
+      voulu : dès 1883, Auguste Kerckhoffs demandait qu'un système de chiffrement puisse « sans inconvénient tomber entre
+      les mains de l'ennemi ». Seule la clé est secrète. Et depuis plus de vingt ans, des cryptographes du monde entier
+      cherchent la faille. La meilleure attaque connue contre AES-128 complet, publiée en 2011, demande encore environ
+      2<sup>126</sup> opérations : à peine mieux que d'essayer toutes les clés, et hors de portée. Ce n'est pas une
+      preuve qu'AES est incassable, seulement le constat que personne n'a trouvé.
+    </p>
+    <p>
+      <strong>Et la clé, comment la partager ?</strong> César et Vigenère supposent qu'on s'est mis d'accord sur la clé à
+      l'avance. Sur internet, ton navigateur et un site ne se sont jamais rencontrés. Depuis 1976, l'échange de clés
+      <Terme id="diffie-hellman">Diffie-Hellman</Terme> leur permet de fabriquer un secret commun en ne s'envoyant que des
+      nombres publics : à l'étape <a href="/modules/se-proteger/#cle-publique">« La clé publique »</a> du module, tu peux
+      le faire à la main. Ce secret sert ensuite de clé à AES.
+    </p>
+    <p>
+      <strong>Alors, comment casse-t-on vraiment ?</strong> Rarement par les mathématiques. On vole la clé, on devine un
+      mot de passe trop faible, on exploite un logiciel mal écrit ou on trompe une personne. La cryptographie tient ;
+      ce qui l'entoure, moins.
+    </p>
+  </section>
+
+  <section class="suite" aria-labelledby="histoire">
+    <h2 id="histoire">Qui a fait quoi</h2>
+    <ul>
+      <li>
+        <strong>Al-Kindi</strong>, savant du monde arabe, écrit vers 850 le plus ancien texte connu sur l'analyse des fréquences.
+        Le plus ancien connu, pas forcément le premier à l'avoir pratiquée.
+      </li>
+      <li>
+        <strong>Giovan Battista Bellaso</strong> publie en 1553 à Venise le chiffre à clé répétée qu'on attribue à
+        tort à Blaise de Vigenère (dont le traité date de 1586).
+      </li>
+      <li>
+        <strong>Friedrich Kasiski</strong> publie en 1863 une méthode pour trouver la longueur de la clé (les répétitions
+        du message chiffré) ; Charles Babbage en avait trouvé une semblable sans la publier.
+      </li>
+      <li>
+        <strong>William F. Friedman</strong> invente l'indice de coïncidence en 1922. À la même époque, <strong>Elizebeth
+        Smith Friedman</strong>, déchiffre avec un assistant plus de 12 000 messages de contrebandiers pour les
+        garde-côtes américains entre 1928 et 1930.
+      </li>
+      <li>
+        <strong>Joan Daemen et Vincent Rijmen</strong> conçoivent Rijndael, devenu AES en 2001. Ils ont renoncé aux
+        redevances : tout le monde peut l'utiliser librement.
+      </li>
+    </ul>
+  </section>
+
+  <Sources
+    verifie="2026-12-22"
+    sources={[
+      { auteur: 'M. I. Al-Suwaiyel (Muslim Heritage)', titre: 'Arab Origins of Cryptology', url: 'https://muslimheritage.com/arab-origins-of-cryptology/', archive: 'https://web.archive.org/web/20260711045702/https://muslimheritage.com/arab-origins-of-cryptology/', type: 'recherche', annee: 2018, langue: 'en' },
+      { auteur: 'P. Bonavoglia', titre: 'Trithemius, Bellaso, Vigenère: Origins of the Polyalphabetic Ciphers (HistoCrypt 2020)', url: 'https://ep.liu.se/ecp/171/007/ecp2020_171_007.pdf', archive: 'https://web.archive.org/web/20260208214431/https://ep.liu.se/ecp/171/007/ecp2020_171_007.pdf', type: 'recherche', annee: 2020, langue: 'en' },
+      { auteur: 'C.-K. Shene (Michigan Technological University)', titre: 'Kasiski’s Method', url: 'https://pages.mtu.edu/~shene/NSF-4/Tutorial/VIG/Vig-Kasiski.html', type: 'recherche', langue: 'en' },
+      { auteur: 'C.-K. Shene (Michigan Technological University)', titre: 'Index of Coincidence', url: 'https://pages.mtu.edu/~shene/NSF-4/Tutorial/VIG/Vig-IOC.html', type: 'recherche', langue: 'en' },
+      { auteur: 'W. F. Friedman', titre: 'The Index of Coincidence and Its Applications in Cryptanalysis (Riverbank n° 22, 1922 ; réédition Aegean Park Press, 1987)', url: 'https://cryptomuseum.com/people/friedman/files/TIOC_Aegean_1987.pdf', type: 'primaire', annee: 1922, langue: 'en' },
+      { auteur: 'NIST', titre: 'FIPS 197 : Advanced Encryption Standard (AES), mise à jour de 2023', url: 'https://csrc.nist.gov/pubs/fips/197/final', type: 'primaire', annee: 2001, langue: 'en' },
+      { auteur: 'NIST', titre: 'Commerce Secretary announces new standard for global information security (AES)', url: 'https://www.nist.gov/news-events/news/2001/12/commerce-secretary-announces-new-standard-global-information-security', archive: 'https://web.archive.org/web/20261118203827/https://www.nist.gov/news-events/news/2001/12/commerce-secretary-announces-new-standard-global-information-security', type: 'primaire', annee: 2001, langue: 'en' },
+      { auteur: 'A. Bogdanov, D. Khovratovich, C. Rechberger', titre: 'Biclique Cryptanalysis of the Full AES (Cryptology ePrint Archive 2011/449)', url: 'https://eprint.iacr.org/2011/449', type: 'recherche', annee: 2011, langue: 'en' },
+      { auteur: 'EFF', titre: 'DES Cracker FAQ', url: 'https://w2.eff.org/Privacy/Crypto/Crypto_misc/DESCracker/HTML/19980716_eff_des_faq.html', archive: 'https://web.archive.org/web/20261104003205/https://w2.eff.org/Privacy/Crypto/Crypto_misc/DESCracker/HTML/19980716_eff_des_faq.html', type: 'primaire', annee: 1998, langue: 'en' },
+      { auteur: 'Ph. Guillot (BibNum)', titre: 'Auguste Kerckhoffs et la cryptographie militaire', url: 'https://journals.openedition.org/bibnum/555', archive: 'https://web.archive.org/web/20250811041030/https://journals.openedition.org/bibnum/555', type: 'recherche', annee: 2013 },
+      { auteur: 'W. Diffie, M. Hellman', titre: 'New Directions in Cryptography', url: 'https://ee.stanford.edu/~hellman/publications/24.pdf', archive: 'https://web.archive.org/web/20261002105324/https://ee.stanford.edu/%7Ehellman/publications/24.pdf', type: 'primaire', annee: 1976, langue: 'en' },
+      { auteur: 'George C. Marshall Foundation', titre: 'Elizebeth Smith Friedman and Prohibition', url: 'https://www.marshallfoundation.org/articles-and-features/elizebeth-smith-friedman-and-prohibition/', archive: 'https://web.archive.org/web/20260606230500/https://www.marshallfoundation.org/articles-and-features/elizebeth-smith-friedman-and-prohibition/', type: 'site', langue: 'en' },
+    ]}
+  />
+</Base>
+
+<style>
+  .intro, .suite p, .suite ul { max-width: var(--mesure); }
+  .suite { margin-top: 3rem; }
+</style>
