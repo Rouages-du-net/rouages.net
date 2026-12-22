@@ -1,0 +1,17 @@
+---
+// Fichier généré par scripts/labos/generer.mjs depuis src/pages/modules/ia-jouent.astro :
+// ne pas modifier à la main (relancer le script).
+import Labo from '../../components/Labo.astro';
+import { cheminsLabos, type Labo as DonneesLabo } from '../../lib/labos';
+import Arbre from '../../components/animations/jeux/Arbre.astro';
+import Menace from '../../components/animations/jeux/Menace.astro';
+import MonteCarlo from '../../components/animations/jeux/MonteCarlo.astro';
+
+export const getStaticPaths = () => cheminsLabos('ia-jouent');
+const { labo } = Astro.props as { labo: DonneesLabo };
+---
+<Labo labo={labo}>
+  {labo.cle === 'arbre' && <Arbre />}
+  {labo.cle === 'apprendre' && <Menace />}
+  {labo.cle === 'go' && <MonteCarlo />}
+</Labo>

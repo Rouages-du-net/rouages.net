@@ -5,6 +5,7 @@ import MiseAJour from '../../components/MiseAJour.astro';
 import Sources from '../../components/Sources.astro';
 import { FICHES_PROFS, VERIFIE, programme, type FicheProf } from '../../data/profs';
 import { SOURCES_PROFS } from '../../data/profs-sources';
+import { labosDuModule, lienLabo } from '../../lib/labos';
 
 export function getStaticPaths() {
   return FICHES_PROFS.map((f) => ({ params: { slug: f.slug }, props: { fiche: f } }));
@@ -13,6 +14,7 @@ export function getStaticPaths() {
 const { fiche } = Astro.props as { fiche: FicheProf };
 const module = `/modules/${fiche.slug}/`;
 const ids = new Set(fiche.programme.map((c) => c.prog));
+const labos = labosDuModule(fiche.slug);
 const sources = SOURCES_PROFS.filter((s) => [...ids].some((id) => programme(id)?.url === s.url));
 ---
 <Base title={`${fiche.titre} : fiche pour les profs`} description={`Le module « ${fiche.titre} » en classe : durée, public, points des programmes officiels traités, questions pour la classe.`}>
@@ -53,6 +55,16 @@ const sources = SOURCES_PROFS.filter((s) => [...ids].some((id) => programme(id)?
     <ul>
       {fiche.etapes.map((e) => <li><a href={`${module}#${e.ancre}`}>{e.titre}</a></li>)}
     </ul>
+
+    {labos.length > 0 && (
+      <>
+        <h2>Les animations seules</h2>
+        <p>Chaque animation du module a son <a href="/labos/">labo</a> : une page avec la seule animation et sa consigne, à projeter en plein écran.</p>
+        <ul>
+          {labos.map((l) => <li><a href={lienLabo(l)}>{l.titre}</a> <span class="ou">(étape {l.numero})</span></li>)}
+        </ul>
+      </>
+    )}
   </section>
 
   <p class="texte"><a href="/profs/#reutiliser">Réutiliser ce module</a> : licence CC BY-SA 4.0, formule de citation.</p>

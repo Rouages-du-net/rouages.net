@@ -1,0 +1,62 @@
+---
+// Index des labos : chaque animation des modules, seule sur sa page, rangée
+// par module. Données générées : src/data/labos.ts (scripts/labos/generer.mjs).
+import Base from '../../layouts/Base.astro';
+import { LABOS, consigneCourte, labosDuModule, lienLabo, modulesAvecLabos, titreModule } from '../../lib/labos';
+import { ficheProf } from '../../data/profs';
+
+const modules = modulesAvecLabos();
+---
+<Base title="Labos" description={`Les ${LABOS.length} animations des modules, chacune seule sur sa page : à manipuler en classe ou au vidéoprojecteur, avec sa consigne.`}>
+  <p class="tag" data-pagefind-ignore><a href="/profs/">Coin des profs</a> · Labos</p>
+  <h1>Labos</h1>
+  <p class="chapo">
+    Chaque animation des modules, seule sur sa page : {LABOS.length} labos à manipuler en classe ou à projeter.
+    Chacun reprend la consigne « À observer » de son étape et renvoie au module pour les explications.
+  </p>
+  <ul class="texte">
+    <li><strong>Au vidéoprojecteur.</strong> Le bouton « Plein écran » affiche la consigne et l'animation seules ; Échap en sort.</li>
+    <li><strong>Au clavier.</strong> Les animations se pilotent avec Tab, Entrée et Espace, comme dans les modules.</li>
+    <li><strong>Sans JavaScript.</strong> Chaque labo affiche à la place la description de l'animation en texte.</li>
+  </ul>
+
+  <nav aria-labelledby="sommaire-titre" class="sommaire">
+    <h2 id="sommaire-titre">Modules</h2>
+    <ul>
+      {modules.map((m) => <li><a href={`#${m}`}>{titreModule(m)}</a></li>)}
+    </ul>
+  </nav>
+
+  {modules.map((m) => {
+    const fiche = ficheProf(m);
+    return (
+      <section class="module" id={m} aria-labelledby={`titre-${m}`}>
+        <h2 id={`titre-${m}`}>{titreModule(m)}</h2>
+        <p class="liens-module">
+          <a href={`/modules/${m}/`}>Ouvrir le module</a>
+          {fiche && <> · <a href={`/profs/${fiche.slug}/`}>fiche pour les profs</a></>}
+        </p>
+        <ol class="labos">
+          {labosDuModule(m).map((l) => (
+            <li><a href={lienLabo(l)}>{l.titre}</a> <span class="consigne">{consigneCourte(l)}</span></li>
+          ))}
+        </ol>
+      </section>
+    );
+  })}
+</Base>
+
+<style>
+  .chapo { font-size: 1.15rem; max-width: var(--mesure); }
+  .texte, .module, .sommaire { max-width: var(--mesure); }
+  .texte li { margin-bottom: 0.4rem; }
+  .sommaire ul { columns: 2 14rem; padding-left: 1.2rem; }
+  .sommaire li { margin-bottom: 0.25rem; break-inside: avoid; }
+  .module { margin-top: 2rem; scroll-margin-top: 4.5rem; }
+  .module h2 { margin-bottom: 0.25rem; }
+  .liens-module { margin: 0 0 0.75rem; font-size: 0.95rem; }
+  .labos { padding-left: 1.4rem; }
+  .labos li { margin-bottom: 0.6rem; overflow-wrap: anywhere; }
+  .labos a { font-weight: 700; }
+  .consigne { display: block; color: var(--muted); font-size: 0.95rem; }
+</style>

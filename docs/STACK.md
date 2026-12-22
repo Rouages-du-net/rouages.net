@@ -117,6 +117,13 @@ des fichiers versionnés d'Astro (`/_astro/`), et la page 404.
   des scènes) ; plus les animations qui calculent (frises, bases, masques,
   sous-réseaux, recherche, index). Le site est servi par `scripts/servir.mjs`
   (`astro preview` passe en arrière-plan sans terminal).
+  Les labos (`/labos/<id>/`, environ 180 pages qui reprennent les animations
+  des modules) passent tous une fois dans `labos.spec.ts` (375 px : pas
+  d'erreur, scène affichée, pas d'identifiant en double, ancre de l'étape
+  existante) ; seul un échantillon (`LABOS_ECHANTILLON` dans
+  `tests/navigateur/outils.ts`) passe dans toutes les suites (axe-core, sans
+  JavaScript, 1000 px), pour ne pas doubler la durée des tests avec des
+  composants déjà audités dans leurs modules.
 - **CI** : `.github/workflows/tests.yml` sur chaque PR ; `deploy.yml` relance les
   tests avant l'envoi FTP ; `liens.yml` vérifie les liens le 3 de chaque mois
   (rapport dans le résumé de la tâche).

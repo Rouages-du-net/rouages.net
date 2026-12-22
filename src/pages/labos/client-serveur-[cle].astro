@@ -1,0 +1,25 @@
+---
+// Fichier généré par scripts/labos/generer.mjs depuis src/pages/modules/client-serveur.astro :
+// ne pas modifier à la main (relancer le script).
+import Labo from '../../components/Labo.astro';
+import { cheminsLabos, type Labo as DonneesLabo } from '../../lib/labos';
+import Dialogue from '../../components/animations/client-serveur/Dialogue.astro';
+import Ports from '../../components/animations/client-serveur/Ports.astro';
+import LireUrl from '../../components/animations/client-serveur/LireUrl.astro';
+import Arborescence from '../../components/animations/client-serveur/Arborescence.astro';
+import Acces from '../../components/animations/client-serveur/Acces.astro';
+import Transfert from '../../components/animations/client-serveur/Transfert.astro';
+import Requete from '../../components/animations/client-serveur/Requete.astro';
+
+export const getStaticPaths = () => cheminsLabos('client-serveur');
+const { labo } = Astro.props as { labo: DonneesLabo };
+---
+<Labo labo={labo}>
+  {labo.cle === 'qui-demande' && <Dialogue />}
+  {labo.cle === 'ports' && <Ports />}
+  {labo.cle === 'url' && <LireUrl />}
+  {labo.cle === 'fichiers' && <Arborescence />}
+  {labo.cle === 'trois-chemins' && <Acces />}
+  {labo.cle === 'transferts' && <Transfert />}
+  {labo.cle === 'http' && <Requete />}
+</Labo>

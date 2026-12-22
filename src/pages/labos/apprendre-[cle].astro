@@ -1,0 +1,21 @@
+---
+// Fichier généré par scripts/labos/generer.mjs depuis src/pages/modules/apprendre.astro :
+// ne pas modifier à la main (relancer le script).
+import Labo from '../../components/Labo.astro';
+import { cheminsLabos, type Labo as DonneesLabo } from '../../lib/labos';
+import Neurone from '../../components/animations/apprendre/Neurone.astro';
+import Descente from '../../components/animations/apprendre/Descente.astro';
+import Couches from '../../components/animations/apprendre/Couches.astro';
+import SurApprentissage from '../../components/animations/apprendre/SurApprentissage.astro';
+import Biais from '../../components/animations/apprendre/Biais.astro';
+
+export const getStaticPaths = () => cheminsLabos('apprendre');
+const { labo } = Astro.props as { labo: DonneesLabo };
+---
+<Labo labo={labo}>
+  {labo.cle === 'neurone' && <Neurone />}
+  {labo.cle === 'erreur' && <Descente />}
+  {labo.cle === 'couches' && <Couches />}
+  {labo.cle === 'examen' && <SurApprentissage />}
+  {labo.cle === 'donnees' && <Biais />}
+</Labo>

@@ -139,7 +139,8 @@ français avec son propre univers et son propre code.
 - **Fil conducteur** : une même requête (ou un personnage) suit le visiteur de
   module en module.
 - **Labos** : les pièces interactives sont aussi accessibles seules, pour
-  l'enseignement.
+  l'enseignement (fait : `/labos/`, une page par animation, avec sa consigne
+  et un mode plein écran).
 
 ## Pièges à éviter
 

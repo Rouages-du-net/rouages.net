@@ -2,8 +2,32 @@ import { readdirSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import type { Page } from '@playwright/test';
 
-// Toutes les pages du site compilé (fichiers index.html de dist), sauf le jeu intégré.
+/**
+ * Labos audités avec toutes les pages (axe-core, sans JavaScript…) : un
+ * échantillon qui couvre chaque cas de la page de labo (deux animations,
+ * animation d'un encart, props venues des données, frise). Les ~180 labos
+ * affichent les mêmes composants que les modules, déjà audités : les passer
+ * tous dans chaque suite doublerait sa durée pour rien. Tous les labos sont
+ * en revanche chargés une fois par tests/navigateur/labos.spec.ts.
+ */
+export const LABOS_ECHANTILLON = [
+  '/labos/ordinateur-binaire/',
+  '/labos/ordinateur-transistor/',
+  '/labos/etats-regulation-donnees/',
+  '/labos/adresses-ip-masque-carte-1982/',
+  '/labos/histoire-ia-frise/',
+];
+
+/** Toutes les pages de labo du site compilé (/labos/<id>/). */
+export const pagesLabos = (): string[] => toutesLesPages().filter((u) => /^\/labos\/[^/]+\/$/.test(u));
+
+// Toutes les pages du site compilé (fichiers index.html de dist), sauf les
+// labos hors échantillon (voir LABOS_ECHANTILLON).
 export function pages(): string[] {
+  return toutesLesPages().filter((u) => !/^\/labos\/[^/]+\/$/.test(u) || LABOS_ECHANTILLON.includes(u));
+}
+
+function toutesLesPages(): string[] {
   const racine = 'dist';
   const liste: string[] = [];
   const parcourir = (dossier: string) => {

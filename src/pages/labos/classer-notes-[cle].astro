@@ -1,0 +1,19 @@
+---
+// Fichier généré par scripts/labos/generer.mjs depuis src/pages/modules/classer-notes.astro :
+// ne pas modifier à la main (relancer le script).
+import Labo from '../../components/Labo.astro';
+import { cheminsLabos, type Labo as DonneesLabo } from '../../lib/labos';
+import Palmares from '../../components/animations/notes/Palmares.astro';
+import Intervalle from '../../components/animations/notes/Intervalle.astro';
+import Tendance from '../../components/animations/notes/Tendance.astro';
+import AvisJ from '../../components/animations/notes/AvisJ.astro';
+
+export const getStaticPaths = () => cheminsLabos('classer-notes');
+const { labo } = Astro.props as { labo: DonneesLabo };
+---
+<Labo labo={labo}>
+  {labo.cle === 'moyenne' && <Palmares />}
+  {labo.cle === 'prudence' && <Intervalle />}
+  {labo.cle === 'tendance' && <Tendance />}
+  {labo.cle === 'j' && <AvisJ />}
+</Labo>

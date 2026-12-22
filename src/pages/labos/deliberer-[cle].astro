@@ -1,0 +1,17 @@
+---
+// Fichier généré par scripts/labos/generer.mjs depuis src/pages/modules/deliberer.astro :
+// ne pas modifier à la main (relancer le script).
+import Labo from '../../components/Labo.astro';
+import { cheminsLabos, type Labo as DonneesLabo } from '../../lib/labos';
+import Polis from '../../components/animations/deliberer/Polis.astro';
+import Pont from '../../components/animations/deliberer/Pont.astro';
+import Tirage from '../../components/animations/deliberer/Tirage.astro';
+
+export const getStaticPaths = () => cheminsLabos('deliberer');
+const { labo } = Astro.props as { labo: DonneesLabo };
+---
+<Labo labo={labo}>
+  {labo.cle === 'polis' && <Polis />}
+  {labo.cle === 'notes' && <Pont />}
+  {labo.cle === 'tirage' && <Tirage />}
+</Labo>

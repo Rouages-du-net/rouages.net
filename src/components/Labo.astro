@@ -1,0 +1,133 @@
+---
+// Page d'un labo : une animation de module, seule, pour la classe ou le
+// vidéoprojecteur (voir src/lib/labos.ts). L'animation arrive par le slot ;
+// la consigne est le texte « À observer » de l'étape, recopié du module.
+// Bouton « Plein écran » : ajouté par le script seulement si le navigateur
+// le permet ; sans JavaScript, la page reste complète (repli des animations).
+import Base from '../layouts/Base.astro';
+import { estRelu } from '../data/relecture';
+import { ficheProf } from '../data/profs';
+import { labosDuModule, lienLabo, lienModule, titreModule, type Labo } from '../lib/labos';
+
+interface Props { labo: Labo }
+const { labo } = Astro.props;
+const module = titreModule(labo.module);
+const relu = estRelu(`/modules/${labo.module}/`);
+const fiche = ficheProf(labo.module);
+const freres = labosDuModule(labo.module);
+const rang = freres.findIndex((l) => l.id === labo.id);
+const precedent = freres[rang - 1];
+const suivant = freres[rang + 1];
+const ou = labo.horsSlot ? `dans l'étape ${labo.numero}` : `étape ${labo.numero}`;
+---
+<Base
+  title={`${labo.titre} : labo`}
+  description={`Labo du module « ${module} » (${ou}) : l'animation seule, à manipuler en classe ou au vidéoprojecteur.`}
+  indexer={false}
+>
+  <p class="tag" data-pagefind-ignore><a href="/labos/">Labos</a> · {module}{!relu && <> · module en construction</>}</p>
+
+  <div class="plateau" data-labo>
+    <div class="entete">
+      <h1>{labo.titre}</h1>
+      <button type="button" class="plein-ecran" data-plein-ecran hidden>Plein écran</button>
+    </div>
+    <p class="provenance">Module « <a href={`/modules/${labo.module}/`}>{module}</a> », {ou}.</p>
+
+    <div class="consigne">
+      <p class="etiquette"><span aria-hidden="true">👀 </span>À observer</p>
+      <Fragment set:html={labo.consigne} />
+    </div>
+
+    <div class="animation">
+      <slot />
+    </div>
+  </div>
+
+  <ul class="liens">
+    <li><a href={lienModule(labo)}>Retrouver ce labo dans son module</a>, avec les explications aux trois niveaux de lecture.</li>
+    {fiche && <li><a href={`/profs/${fiche.slug}/`}>Fiche pour les profs</a> du module : durée, programmes, questions pour la classe.</li>}
+  </ul>
+
+  <nav class="voisins" aria-label="Labos du même module">
+    {precedent ? <a href={lienLabo(precedent)} rel="prev">← {precedent.titre}</a> : <span></span>}
+    <a href="/labos/">Tous les labos</a>
+    {suivant ? <a href={lienLabo(suivant)} rel="next">{suivant.titre} →</a> : <span></span>}
+  </nav>
+</Base>
+
+<script>
+  // Plein écran : la consigne et l'animation occupent tout l'écran
+  // (vidéoprojecteur). Échap, ou le même bouton, en sort.
+  const plateau = document.querySelector<HTMLElement>('[data-labo]');
+  const bouton = plateau?.querySelector<HTMLButtonElement>('[data-plein-ecran]');
+  if (plateau && bouton && document.fullscreenEnabled) {
+    bouton.hidden = false;
+    bouton.addEventListener('click', () => {
+      if (document.fullscreenElement) document.exitFullscreen();
+      else plateau.requestFullscreen().catch(() => { /* refusé par le navigateur : rien à faire */ });
+    });
+    document.addEventListener('fullscreenchange', () => {
+      bouton.textContent = document.fullscreenElement === plateau ? 'Quitter le plein écran' : 'Plein écran';
+    });
+  }
+</script>
+
+<style>
+  .plateau { max-width: var(--mesure); }
+  .entete { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; }
+  h1 { margin: 0.25rem 0; }
+  .provenance { margin: 0.25rem 0 1rem; color: var(--muted); }
+  .plein-ecran {
+    font: inherit;
+    min-height: 44px;
+    padding: 0.3rem 0.9rem;
+    background: var(--soleil);
+    color: var(--sur-soleil);
+    border: 2px solid var(--fg);
+    border-radius: 0.5rem;
+    box-shadow: 3px 3px 0 var(--fg);
+    cursor: pointer;
+  }
+  .plein-ecran[hidden] { display: none; }
+  .consigne {
+    margin: 0 0 1.25rem;
+    padding: 0.6rem 0.9rem;
+    border-left: 4px solid var(--accent);
+    background: var(--card);
+    border-radius: 0 0.6rem 0.6rem 0;
+    overflow-wrap: anywhere;
+  }
+  .etiquette { margin: 0 0 0.25rem; font-weight: 700; font-size: 0.9rem; }
+  .consigne :global(p) { margin: 0 0 0.5rem; }
+  .consigne :global(p:last-child) { margin-bottom: 0; }
+  .animation { margin: 0 0 2rem; }
+  .liens { max-width: var(--mesure); padding-left: 1.2rem; }
+  .liens li { margin-bottom: 0.4rem; }
+  .voisins {
+    max-width: var(--mesure);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    margin: 1.5rem 0 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+  }
+  .voisins a { display: inline-block; min-height: 24px; }
+
+  /* Au vidéoprojecteur : fond plein, défilement si l'animation est haute,
+     texte un peu plus grand ; la largeur de lecture reste bornée. */
+  .plateau:fullscreen {
+    max-width: none;
+    overflow-y: auto;
+    padding: 1.5rem max(1.5rem, calc((100vw - 64rem) / 2));
+    background-color: var(--bg);
+    font-size: 1.15rem;
+  }
+  .plateau:fullscreen::backdrop { background: var(--bg); }
+
+  @media print {
+    .plein-ecran, .voisins { display: none; }
+  }
+</style>

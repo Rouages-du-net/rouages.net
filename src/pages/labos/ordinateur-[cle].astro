@@ -1,0 +1,28 @@
+---
+// Fichier généré par scripts/labos/generer.mjs depuis src/pages/modules/ordinateur.astro :
+// ne pas modifier à la main (relancer le script).
+import Labo from '../../components/Labo.astro';
+import { cheminsLabos, type Labo as DonneesLabo } from '../../lib/labos';
+import Octet from '../../components/animations/Octet.astro';
+import Transistor from '../../components/animations/Transistor.astro';
+import { ECHELLE_TRANSISTORS } from '../../data/ordinateur';
+import PortesLogiques from '../../components/animations/PortesLogiques.astro';
+import Additionneur from '../../components/animations/Additionneur.astro';
+import Memoire from '../../components/animations/Memoire.astro';
+import Horloge from '../../components/animations/Horloge.astro';
+import MiniProcesseur from '../../components/animations/MiniProcesseur.astro';
+import Traduction from '../../components/animations/Traduction.astro';
+
+export const getStaticPaths = () => cheminsLabos('ordinateur');
+const { labo } = Astro.props as { labo: DonneesLabo };
+---
+<Labo labo={labo}>
+  {labo.cle === 'binaire' && <Octet />}
+  {labo.cle === 'transistor' && <Transistor echelle={ECHELLE_TRANSISTORS} />}
+  {labo.cle === 'portes' && <PortesLogiques />}
+  {labo.cle === 'calcul' && <Additionneur />}
+  {labo.cle === 'memoire' && <Memoire />}
+  {labo.cle === 'horloge' && <Horloge ghz={3} />}
+  {labo.cle === 'processeur' && <MiniProcesseur />}
+  {labo.cle === 'langages' && <Traduction />}
+</Labo>

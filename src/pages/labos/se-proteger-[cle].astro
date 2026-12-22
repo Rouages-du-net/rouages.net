@@ -1,0 +1,28 @@
+---
+// Fichier généré par scripts/labos/generer.mjs depuis src/pages/modules/se-proteger.astro :
+// ne pas modifier à la main (relancer le script).
+import Labo from '../../components/Labo.astro';
+import { cheminsLabos, type Labo as DonneesLabo } from '../../lib/labos';
+import PhraseDePasse from '../../components/animations/proteger/PhraseDePasse.astro';
+import Kanonymat from '../../components/animations/proteger/Kanonymat.astro';
+import Passkey from '../../components/animations/proteger/Passkey.astro';
+import Hameconnage from '../../components/animations/proteger/Hameconnage.astro';
+import AlKindi from '../../components/animations/proteger/AlKindi.astro';
+import DiffieHellman from '../../components/animations/proteger/DiffieHellman.astro';
+import CeQueVoit from '../../components/animations/proteger/CeQueVoit.astro';
+import VieFaille from '../../components/animations/proteger/VieFaille.astro';
+import Sauvegarde from '../../components/animations/proteger/Sauvegarde.astro';
+
+export const getStaticPaths = () => cheminsLabos('se-proteger');
+const { labo } = Astro.props as { labo: DonneesLabo };
+---
+<Labo labo={labo}>
+  {labo.cle === 'mot-de-passe' && <PhraseDePasse />}
+  {labo.cle === 'comptes' && <Kanonymat />}
+  {labo.cle === 'double-authentification' && <Passkey />}
+  {labo.cle === 'arnaques' && <Hameconnage />}
+  {labo.cle === 'chiffrer' && <AlKindi />}
+  {labo.cle === 'cle-publique' && <DiffieHellman />}
+  {labo.cle === 'qui-voit' && <CeQueVoit />}
+  {labo.cle === 'mises-a-jour' && <><VieFaille /><Sauvegarde /></>}
+</Labo>
