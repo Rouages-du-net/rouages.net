@@ -766,6 +766,18 @@ l'adresse `109.234.166.10`, relevée le 25-26 novembre 2026 (ci-dessus). À mett
 
 Non relevé depuis le conteneur : le certificat (le proxy du conteneur
 présente le sien) et `traceroute` (pas d'ICMP ni de datagrammes sortants).
+**`traceroute`, relevé par l'équipe le 22 décembre 2026** depuis une box d'un
+fournisseur d'accès français (`tracert` sous Windows, et `traceroute` sous WSL ;
+adresses et noms des premiers sauts non reproduits, car ils situent l'abonné·e) :
+la box, puis six routeurs de l'opérateur (noms en `…rbci.<opérateur>.net`, dont
+les abréviations évoquent des villes), puis uniquement des étoiles jusqu'au 30ᵉ
+saut (Windows) ou au-delà du 34ᵉ (Linux), alors que le site répond. Les sondes
+ICMP (Windows) comme UDP (Linux) ne reçoivent plus de réponse après le réseau de
+l'opérateur. Destination : `109.234.166.10`, annoncée par l'AS 50474
+(O2SWITCH SAS) d'après RIPEstat (`prefix-overview`, consulté le 22/12/2026).
+Phrase ajoutée à l'encart « Vérifie toi-même » de l'étape « Le voyage ». Reste à
+essayer `traceroute -T -p 443` (sondes TCP).
+
 À faire depuis une connexion ordinaire : certificat vu dans un navigateur
 (émetteur, dates : le certificat Let's Encrypt du 25 novembre expire le
 23 février 2027 et doit avoir été renouvelé avant) et `traceroute rouages.net`.
