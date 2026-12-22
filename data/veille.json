@@ -1,6 +1,270 @@
 {
-  "genere_le": "2026-12-21T13:29:41.266Z",
+  "genere_le": "2026-12-22T12:57:02.005Z",
   "items": [
+    {
+      "titre": "Epic Games s’explique sur l’interdiction d’entraîner des IA sur Fortnite",
+      "lien": "https://next.ink/275123/epic-games-sexplique-sur-linterdiction-dentrainer-des-ia-sur-fortnite/",
+      "date": "2026-12-22T12:37:00.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-22T12:57:02.005Z"
+    },
+    {
+      "titre": "Jolla tente une tablette avec écran e-ink optionnel",
+      "lien": "https://next.ink/275214/jolla-tente-une-tablette-avec-ecran-e-ink-optionnel/",
+      "date": "2026-12-22T11:41:08.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-22T12:57:02.005Z"
+    },
+    {
+      "titre": "La genèse du 64 bits et de la chaîne de compilation moderne au sein de SliTaz",
+      "lien": "https://linuxfr.org/news/la-genese-du-64-bits-et-de-la-chaine-de-compilation-moderne-au-sein-de-slitaz",
+      "date": "2026-12-22T11:20:17.000Z",
+      "extrait": "",
+      "source_id": "linuxfr",
+      "source": "LinuxFr.org",
+      "themes": [
+        "reseau"
+      ],
+      "modules": [
+        "linux"
+      ],
+      "langue": "fr",
+      "vu_le": "2026-12-22T12:57:02.005Z"
+    },
+    {
+      "titre": "Les « mesures élémentaires » pour se parer des cyberattaques d’essaims d’agents IA",
+      "lien": "https://next.ink/275216/les-mesures-elementaires-pour-se-parer-des-cyberattaques-dessaims-dagents-ia/",
+      "date": "2026-12-22T11:13:49.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-22T12:57:02.005Z"
+    },
+    {
+      "titre": "Les US adoptent la loi sur le contrôle des puces à l’export, l’Europe et ASML grincent des dents",
+      "lien": "https://next.ink/275197/les-us-adoptent-la-loi-sur-le-controle-des-puces-a-lexport-leurope-et-asml-grincent-des-dents/",
+      "date": "2026-12-22T10:06:29.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-22T12:57:02.005Z"
+    },
+    {
+      "titre": "Passer de Windows à Linux Mint : ce que la version 27 change quand on accompagne des débutants",
+      "lien": "https://linuxfr.org/news/passer-de-windows-a-linux-mint-ce-que-la-version-27-change-quand-on-accompagne-des-debutants",
+      "date": "2026-12-22T08:36:22.000Z",
+      "extrait": "",
+      "source_id": "linuxfr",
+      "source": "LinuxFr.org",
+      "themes": [
+        "reseau"
+      ],
+      "modules": [
+        "linux"
+      ],
+      "langue": "fr",
+      "vu_le": "2026-12-22T12:57:02.005Z"
+    },
+    {
+      "titre": "Google contredit Google sur les conséquences des aperçus IA pour le trafic web",
+      "lien": "https://next.ink/275177/google-contredit-google-sur-les-consequences-des-apercus-ia-pour-le-trafic-web/",
+      "date": "2026-12-22T08:09:00.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-22T12:57:02.005Z"
+    },
+    {
+      "titre": "In This Challenge, We All Win",
+      "lien": "https://www.eff.org/deeplinks/2026/12/challenge-we-all-win",
+      "date": "2026-12-22T08:06:07.000Z",
+      "extrait": "We are at an inflection point of extraordinary technological possibility and peril— exactly what EFF was purpose-built to tackle. All we need is you on our side. Donate TODAY Join THE MOVEMENT FOR PRIVACY & FREE…",
+      "source_id": "eff",
+      "source": "Electronic Frontier Foundation",
+      "themes": [
+        "libertes"
+      ],
+      "modules": [],
+      "langue": "en",
+      "vu_le": "2026-12-22T12:57:02.005Z"
+    },
+    {
+      "titre": "ITU PP-26: Outcomes for the Internet technical community",
+      "lien": "https://blog.apnic.net/2026/12/22/itu-pp-26-outcomes-for-the-internet-technical-community/",
+      "date": "2026-12-22T07:35:16.000Z",
+      "extrait": "PP-26 recognized RIRs and multistakeholder participation more strongly. APNIC helped shape the IPv6 negotiations, keeping current technical roles in place while building closer ties with governments.",
+      "source_id": "apnic-blog",
+      "source": "APNIC",
+      "themes": [
+        "reseau"
+      ],
+      "modules": [
+        "adresses-ip",
+        "gouvernance-technique"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-22T12:57:02.005Z"
+    },
+    {
+      "titre": "De nouveaux modèles d’IA chez Anthropic et OpenAI, avec toujours plus de restrictions",
+      "lien": "https://next.ink/275183/de-nouveaux-modeles-dia-chez-anthropic-et-openai-avec-toujours-plus-de-restrictions/",
+      "date": "2026-12-22T07:34:00.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-22T12:57:02.005Z"
+    },
+    {
+      "titre": "☕️ Proton lance son alternative à Google Traduction, la confidentialité en prime",
+      "lien": "https://next.ink/brief-article/proton-lance-son-alternative-a-google-traduction-la-confidentialite-en-prime/",
+      "date": "2026-12-22T07:09:00.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-22T12:57:02.005Z"
+    },
+    {
+      "titre": "Une proposition de loi propose d’étendre le « plaider coupable » à la cybercriminalité",
+      "lien": "https://next.ink/275128/une-proposition-de-loi-propose-detendre-le-plaider-coupable-a-la-cybercriminalite/",
+      "date": "2026-12-22T07:06:00.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-22T12:57:02.005Z"
+    },
+    {
+      "titre": "Visualizaing Why the Internet Goes Dark",
+      "lien": "https://pulse.internetsociety.org/en/blog/2026/12/visualizaing-why-the-internet-goes-dark/",
+      "date": "2026-12-22T05:30:22.000Z",
+      "extrait": "How do you visualize an infrastructure that spans undersea cables, autonomous systems, and cloud backbones, yet often feels invisible until something breaks?",
+      "source_id": "isoc-pulse",
+      "source": "Internet Society Pulse (coupures)",
+      "themes": [
+        "gouvernance",
+        "libertes"
+      ],
+      "modules": [
+        "etats-regulation"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-22T12:57:02.005Z"
+    },
+    {
+      "titre": "Internet Archive Welcomes Governor Hochul’s Veto of Stealth Crawler Legislation",
+      "lien": "https://blog.archive.org/2026/12/21/internet-archive-welcomes-governor-hochuls-veto-of-stealth-crawler-legislation/",
+      "date": "2026-12-21T22:24:15.000Z",
+      "extrait": "As the director of the Internet Archive’s Wayback Machine, I welcome Governor Kathy Hochul’s decision to veto New York’s Stealth Crawler Prohibition Act. This is an important step toward protecting […] The post…",
+      "source_id": "internet-archive",
+      "source": "Internet Archive",
+      "themes": [
+        "savoirs"
+      ],
+      "modules": [
+        "savoirs"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-22T12:57:02.005Z"
+    },
+    {
+      "titre": "Victory! New York Governor Vetoes Threat to the Open Web",
+      "lien": "https://www.eff.org/deeplinks/2026/12/victory-ny-gov-hochul-vetoes-threat-open-web",
+      "date": "2026-12-21T18:54:10.000Z",
+      "extrait": "New York’s Stealth Crawler Protection Act , a bill that would have made it impossible for automated tools to gather information from the public web without disclosing the identity and purpose of the people behind the…",
+      "source_id": "eff",
+      "source": "Electronic Frontier Foundation",
+      "themes": [
+        "libertes"
+      ],
+      "modules": [],
+      "langue": "en",
+      "vu_le": "2026-12-22T12:57:02.005Z"
+    },
+    {
+      "titre": "LISTEN: Legal Risks in Web Preservation",
+      "lien": "https://blog.archive.org/2026/12/21/listen-legal-risks-in-web-preservation/",
+      "date": "2026-12-21T18:24:46.000Z",
+      "extrait": "The web was built to be open, but that openness is increasingly under pressure. As websites adopt new restrictions to defend against aggressive AI scraping and control how their content […] The post LISTEN: Legal Risks…",
+      "source_id": "internet-archive",
+      "source": "Internet Archive",
+      "themes": [
+        "savoirs"
+      ],
+      "modules": [
+        "savoirs"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-22T12:57:02.005Z"
+    },
+    {
+      "titre": "Zukunft D fragt: Was brauchen Aktive vor Ort?",
+      "lien": "https://algorithmwatch.org/de/zukunftd-was-brauchen-aktive/",
+      "date": "2026-12-21T13:50:57.000Z",
+      "extrait": "Die Nutzendenforschung von „Zukunft D“ hat Reichweite, Formate und Strukturen untersucht: neun Erkenntnisse",
+      "source_id": "algorithmwatch",
+      "source": "AlgorithmWatch",
+      "themes": [
+        "ia",
+        "libertes"
+      ],
+      "modules": [
+        "ia-decident",
+        "ia-surveiller"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-22T12:57:02.005Z"
+    },
     {
       "titre": "Anthropic critiquée après l’annonce de restrictions sur l’utilisation de ses modèles en IA",
       "lien": "https://next.ink/275053/anthropic-critiquee-apres-lannonce-de-restrictions-sur-lutilisation-de-ses-modeles-en-ia/",
@@ -92,6 +356,23 @@
       "modules": [],
       "langue": "fr",
       "vu_le": "2026-12-21T09:41:45.202Z"
+    },
+    {
+      "titre": "IETF 127 post-meeting survey: what we heard",
+      "lien": "http://www.ietf.org/blog/ietf127-survey/",
+      "date": "2026-12-21T09:00:00.000Z",
+      "extrait": "The IETF 127 meeting, hosted by Verisign, took place in San Francisco and online from 14 to 20 November 2026. As we do after every meeting, we asked participants to tell us what worked well, what could have gone…",
+      "source_id": "ietf",
+      "source": "IETF",
+      "themes": [
+        "gouvernance",
+        "reseau"
+      ],
+      "modules": [
+        "gouvernance-technique"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-22T12:57:02.005Z"
     },
     {
       "titre": "Pour Meredith Whittaker (Signal), les agents sont un danger pour la vie privée",
