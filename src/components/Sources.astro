@@ -1,5 +1,9 @@
 ---
 // Encart « Sources » affiché en bas des pages. Voir docs/SOURCES.md.
+// Sur une page anglaise, les libellés sont en anglais et la langue d'une source
+// est signalée quand ce n'est pas l'anglais (« in French » pour une source sans
+// `langue`, donc en français).
+import { dateLisible, langueDe, textes } from '../i18n';
 
 type TypeSource = 'primaire' | 'recherche' | 'presse' | 'wikipedia' | 'site';
 
@@ -9,7 +13,7 @@ export interface Source {
   type: TypeSource;
   auteur?: string;
   annee?: string | number;
-  langue?: string; // code langue si ce n'est pas le français, ex. 'en'
+  langue?: string; // code langue si ce n'est pas le français, ex. 'en' (absent : français)
   archive?: string; // lien d'archive, utilisé si le lien d'origine est mort
 }
 
@@ -20,19 +24,15 @@ interface Props {
 
 const { sources, verifie } = Astro.props;
 
-const LIBELLES: Record<TypeSource, string> = {
-  primaire: 'Source primaire',
-  recherche: 'Recherche',
-  presse: 'Presse',
-  wikipedia: 'Wikipédia',
-  site: 'Site',
-};
-const LANGUES: Record<string, string> = { en: 'en anglais', es: 'en espagnol', de: 'en allemand', ru: 'en russe', ja: 'en japonais', pt: 'en portugais', fi: 'en finnois', zh: 'en chinois', tr: 'en turc' };
+const langue = langueDe(Astro.url);
+const t = textes(langue);
+const LIBELLES: Record<TypeSource, string> = t.typesSource;
+const LANGUES = t.languesSource;
 
-const date = new Date(verifie).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const date = dateLisible(verifie, langue);
 ---
 <aside class="sources" aria-labelledby="titre-sources" data-pagefind-ignore>
-  <h2 id="titre-sources">Sources</h2>
+  <h2 id="titre-sources">{t.sources}</h2>
   <ul>
     {sources.map((s) => (
       <li>
@@ -40,12 +40,12 @@ const date = new Date(verifie).toLocaleDateString('fr-FR', { day: 'numeric', mon
         {s.auteur && <>{s.auteur}, </>}
         <a href={s.url}>{s.titre}</a>
         {s.annee && <>, {s.annee}</>}
-        {s.langue && s.langue !== 'fr' && <> <em>({LANGUES[s.langue] ?? s.langue})</em></>}
-        {s.archive && <> · <a href={s.archive}>archive</a></>}
+        {(s.langue ?? 'fr') !== langue && <> <em>({LANGUES[s.langue ?? 'fr'] ?? s.langue})</em></>}
+        {s.archive && <> · <a href={s.archive}>{t.lienArchive}</a></>}
       </li>
     ))}
   </ul>
-  <p class="verifie">Dernière vérification : <time datetime={verifie}>{date}</time></p>
+  <p class="verifie">{t.derniereVerification} <time datetime={verifie}>{date}</time></p>
 </aside>
 
 <style>

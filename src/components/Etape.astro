@@ -9,6 +9,7 @@
 // mythes. Les encarts absents ne sont pas affichés ; les autres sont repliés
 // (<details>) pour ne pas surcharger l'écran : on les ouvre à la demande.
 import Niveaux from './Niveaux.astro';
+import { langueDe, textes } from '../i18n';
 
 interface Props {
   numero: number;
@@ -19,23 +20,24 @@ interface Props {
 
 const { numero, titre, ancre, duree } = Astro.props;
 const s = Astro.slots;
+const t = textes(langueDe(Astro.url));
 const encarts = [
-  { slot: 'histoire', titre: "Un peu d'histoire", icone: '📜' },
-  { slot: 'decide', titre: 'Qui décide ?', icone: '🏛️' },
-  { slot: 'verifie', titre: 'Vérifie toi-même', icone: '🔎' },
+  { slot: 'histoire', titre: t.encartHistoire, icone: '📜' },
+  { slot: 'decide', titre: t.encartDecide, icone: '🏛️' },
+  { slot: 'verifie', titre: t.encartVerifie, icone: '🔎' },
 ].filter((e) => s.has(e.slot));
 const rendus = await Promise.all(encarts.map((e) => s.render(e.slot)));
 ---
 <section class="etape" id={ancre} aria-labelledby={`titre-${ancre}`} data-etape={numero}>
   <header>
     <span class="numero" aria-hidden="true">{numero}</span>
-    <h2 id={`titre-${ancre}`}><span class="visuellement-cache">Étape {numero} : </span>{titre}</h2>
-    {duree && <span class="duree" title="Ordre de grandeur indicatif">⏱ {duree}</span>}
+    <h2 id={`titre-${ancre}`}><span class="visuellement-cache">{t.etapeN(numero)}</span>{titre}</h2>
+    {duree && <span class="duree" title={t.ordreDeGrandeur}>⏱ {duree}</span>}
   </header>
 
   {s.has('observer') && (
     <div class="reperes observer">
-      <p class="etiquette-repere"><span aria-hidden="true">👀 </span>À observer</p>
+      <p class="etiquette-repere"><span aria-hidden="true">👀 </span>{t.aObserver}</p>
       <slot name="observer" />
     </div>
   )}
@@ -47,7 +49,7 @@ const rendus = await Promise.all(encarts.map((e) => s.render(e.slot)));
   ) : s.has('scene') && (
     <figure class="scene">
       <slot name="scene" />
-      <figcaption>Animation à venir</figcaption>
+      <figcaption>{t.animationAVenir}</figcaption>
     </figure>
   )}
 
@@ -59,7 +61,7 @@ const rendus = await Promise.all(encarts.map((e) => s.render(e.slot)));
 
   {s.has('retenir') && (
     <div class="reperes retenir">
-      <p class="etiquette-repere"><span aria-hidden="true">📌 </span>À retenir</p>
+      <p class="etiquette-repere"><span aria-hidden="true">📌 </span>{t.aRetenir}</p>
       <slot name="retenir" />
     </div>
   )}
@@ -74,7 +76,7 @@ const rendus = await Promise.all(encarts.map((e) => s.render(e.slot)));
       ))}
       {s.has('mythes') && (
         <details class="encart mythes">
-          <summary><span aria-hidden="true">🤔</span> Idées reçues</summary>
+          <summary><span aria-hidden="true">🤔</span> {t.encartMythes}</summary>
           <div class="contenu"><slot name="mythes" /></div>
         </details>
       )}

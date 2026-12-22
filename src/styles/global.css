@@ -122,6 +122,8 @@ header.site a { color: var(--fg); text-decoration: none; font-weight: 700; }
 .entete nav { display: flex; gap: 0.4rem; flex-wrap: wrap; }
 .entete nav a { font-family: var(--police-pixel); font-weight: 400; font-size: 0.85rem; color: var(--fg); padding: 0.15rem 0.5rem; border: 2px solid transparent; border-radius: 0.4rem; }
 .entete nav a:hover { border-color: var(--fg); background: var(--card); }
+/* Lien vers la même page dans l'autre langue (src/i18n/traductions.ts). */
+.entete nav a.autre-langue { border-color: var(--border); }
 .recherche-entete { display: flex; gap: 0.25rem; }
 .recherche-entete input {
   font: inherit; font-size: 0.9rem; width: 11rem; max-width: 100%; padding: 0.3rem 0.6rem;

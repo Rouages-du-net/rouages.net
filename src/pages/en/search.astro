@@ -1,0 +1,10 @@
+---
+// Recherche dans les pages anglaises (Pagefind indexe chaque langue à part,
+// d'après <html lang> ; voir docs/TRADUCTION.md). Traduction de /recherche/.
+import Base from '../../layouts/Base.astro';
+import Recherche from '../../components/Recherche.astro';
+---
+<Base title="Search" description="Search for a concept, a person or a word in the English pages of the site." indexer={false}>
+  <h1>Search</h1>
+  <Recherche />
+</Base>

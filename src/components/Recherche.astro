@@ -1,0 +1,63 @@
+---
+// Formulaire et résultats de la recherche plein texte (Pagefind), en français
+// sur /recherche/ et en anglais sur /en/search/. Le script est dans
+// src/scripts/recherche.ts. Sans JavaScript, un message renvoie vers l'index
+// des notions et le glossaire.
+import { langueDe } from '../i18n';
+const en = langueDe(Astro.url) === 'en';
+---
+{en ? (
+  <>
+  <form class="recherche" action="/en/search/" method="get" role="search" data-recherche>
+    <label for="q">A concept, a person, a word</label>
+    <div class="ligne">
+      <input id="q" type="search" name="q" autocomplete="off" spellcheck="false" data-champ />
+      <button type="submit" class="anim-bouton principal">Search</button>
+    </div>
+  </form>
+
+  <p class="etat" aria-live="polite" data-etat>
+    Search needs JavaScript: the <a href="/en/glossary/">glossary</a> and the
+    <a href="/en/">home page</a> lead to everything in English.
+  </p>
+  <ol class="resultats" data-resultats></ol>
+  <p class="anim-note">Only the English pages are searched here. The full site, in French, has its own
+  <a href="/recherche/" hreflang="fr">search page</a>.</p>
+  </>
+) : (
+  <>
+  <form class="recherche" action="/recherche/" method="get" role="search" data-recherche>
+    <label for="q">Une notion, une personne, un mot</label>
+    <div class="ligne">
+      <input id="q" type="search" name="q" autocomplete="off" spellcheck="false" data-champ />
+      <button type="submit" class="anim-bouton principal">Rechercher</button>
+    </div>
+  </form>
+
+  <p class="etat" aria-live="polite" data-etat>
+    Sans JavaScript, la recherche n'est pas disponible : l'<a href="/notions/">index des notions</a> et le
+    <a href="/glossaire/">glossaire</a> donnent accès à tous les modules.
+  </p>
+  <ol class="resultats" data-resultats></ol>
+  <p class="anim-note">Vous ne trouvez pas ? Parcourez l'<a href="/notions/">index des notions</a>, rangé de A à Z, ou
+  <a href="/question/">posez votre question</a> avec vos mots.</p>
+  </>
+)}
+
+<script>
+  import '../scripts/recherche';
+</script>
+
+<style>
+  .recherche { max-width: var(--mesure); margin: 1rem 0; }
+  .recherche label { display: block; font-weight: 600; margin-bottom: 0.35rem; }
+  .ligne { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .ligne input { flex: 1 1 14rem; font: inherit; font-size: 1.1rem; padding: 0.45rem 0.7rem; border: 1px solid var(--border); border-radius: 0.5rem; background: var(--card); color: var(--fg); }
+  .etat { color: var(--muted); max-width: var(--mesure); }
+  .resultats { list-style: none; padding: 0; margin: 1rem 0; max-width: var(--mesure); display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
+  :global(.resultats li) { overflow-wrap: anywhere; }
+  :global(.resultats .titre) { font-weight: 700; font-size: 1.1rem; }
+  :global(.resultats .extrait) { margin: 0.25rem 0 0; color: var(--fg); }
+  :global(.resultats mark) { background: none; color: var(--accent); font-weight: 700; text-decoration: underline; text-underline-offset: 0.15em; }
+  :global(.resultats .etapes) { margin: 0.3rem 0 0; padding-left: 1.2rem; font-size: 0.95rem; }
+</style>

@@ -1,7 +1,10 @@
 ---
 // Fin du bandeau d'un module : « · module en construction » tant que le module
 // n'a pas eu sa relecture humaine complète (src/data/relecture.ts).
+// Une traduction suit l'état du module français (voir docs/TRADUCTION.md).
 import { estRelu } from '../data/relecture';
+import { langueDe, textes } from '../i18n';
 const relu = estRelu(Astro.url.pathname);
+const t = textes(langueDe(Astro.url));
 ---
-{!relu && <> · module en construction</>}
+{!relu && <>{t.enConstruction}</>}

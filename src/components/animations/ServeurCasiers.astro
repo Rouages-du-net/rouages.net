@@ -4,6 +4,10 @@
 // le serveur choisit le bon « casier » grâce au nom demandé, cherche le
 // fichier et répond 200 ou 404. Les deux autres sites sont fictifs
 // (domaines réservés .example, RFC 2606).
+// Bilingue (src/i18n) : textes du balisage selon l'adresse de la page, textes
+// du script selon <html lang>. Noms de sites et chemins restent les mêmes.
+import { langueDe, traduire } from '../../i18n';
+const t = traduire(langueDe(Astro.url));
 const sites = [
   { hote: 'rouages.net', fichiers: { '/': 'index.html', '/glossaire/': 'glossaire/index.html', '/jeux/': 'jeux/index.html' } },
   { hote: 'boulangerie.example', fichiers: { '/': 'index.html', '/horaires/': 'horaires/index.html' } },
@@ -13,28 +17,36 @@ const chemins = ['/', '/glossaire/', '/horaires/', '/tournois/', '/page-inexista
 ---
 <div class="anim casiers" data-casiers data-sites={JSON.stringify(sites)}>
   <div class="anim-repli">
+    {t(
     <p>
       Un même serveur héberge plusieurs sites, chacun dans son dossier. Quand la requête
       demande <code>:authority: rouages.net</code> et <code>:path: /</code>, le serveur ouvre le
       dossier de rouages.net, trouve <code>index.html</code> et répond <code>200</code>. Si la
       page n'existe pas dans ce dossier, il répond <code>404</code>.
-    </p>
+    </p>,
+    <p>
+      A single server hosts several sites, each in its own folder. When the request
+      asks for <code>:authority: rouages.net</code> and <code>:path: /</code>, the server opens
+      rouages.net’s folder, finds <code>index.html</code> and answers <code>200</code>. If the
+      page doesn’t exist in that folder, it answers <code>404</code>.
+    </p>,
+    )}
   </div>
 
   <div class="anim-scene" hidden>
     <form class="requete anim-cadre">
-      <p class="titre">Ta requête HTTP/2</p>
+      <p class="titre">{t('Ta requête HTTP/2', 'Your HTTP/2 request')}</p>
       <label><span>Site (<code>:authority</code>)</span>
         <select name="hote">{sites.map((s) => <option>{s.hote}</option>)}</select>
       </label>
       <label><span>Page (<code>:path</code>)</span>
         <select name="chemin">{chemins.map((c) => <option>{c}</option>)}</select>
       </label>
-      <button type="submit" class="anim-bouton principal">Envoyer la requête ▶</button>
+      <button type="submit" class="anim-bouton principal">{t('Envoyer la requête ▶', 'Send the request ▶')}</button>
     </form>
 
     <div class="serveur anim-cadre">
-      <p class="titre">Le serveur (hébergement mutualisé)</p>
+      <p class="titre">{t('Le serveur (hébergement mutualisé)', 'The server (shared hosting)')}</p>
       <div class="rangee">
         {sites.map((s) => (
           <section class="casier" data-hote={s.hote}>
@@ -54,6 +66,9 @@ const chemins = ['/', '/glossaire/', '/horaires/', '/tournois/', '/page-inexista
 
 <script>
   import { activerScene, pause } from '../../lib/pasapas';
+  import { langueDocument, traduire } from '../../i18n/navigateur';
+
+  const t = traduire(langueDocument());
 
   interface Site { hote: string; fichiers: Record<string, string> }
 
@@ -78,12 +93,15 @@ const chemins = ['/', '/glossaire/', '/horaires/', '/tournois/', '/page-inexista
       const site = sites.find((s) => s.hote === hote)!;
 
       reponse.textContent = `:method: GET\n:scheme: https\n:authority: ${hote}\n:path: ${chemin}\naccept-encoding: gzip, br`;
-      legende.textContent = 'La requête arrive au serveur…';
+      legende.textContent = t('La requête arrive au serveur…', 'The request reaches the server…');
       await pause(700);
 
       const casier = racine.querySelector<HTMLElement>(`.casier[data-hote="${hote}"]`)!;
       casier.classList.add('ouvert');
-      legende.textContent = `Le serveur lit le nom demandé (${hote}) et ouvre le dossier de ce site parmi tous ceux qu'il héberge.`;
+      legende.textContent = t(
+        `Le serveur lit le nom demandé (${hote}) et ouvre le dossier de ce site parmi tous ceux qu'il héberge.`,
+        `The server reads the requested name (${hote}) and opens that site’s folder among all the ones it hosts.`,
+      );
       await pause(900);
 
       const fichier = site.fichiers[chemin];
@@ -91,10 +109,16 @@ const chemins = ['/', '/glossaire/', '/horaires/', '/tournois/', '/page-inexista
         casier.querySelector(`[data-fichier="${fichier}"]`)!.classList.add('trouve');
         reponse.textContent =
           `:status: 200\ncontent-type: text/html; charset=utf-8\ncontent-encoding: gzip\ncache-control: no-cache\n\n<!doctype html>…  (${fichier})`;
-        legende.textContent = `Il trouve ${fichier}, le compresse et le renvoie avec le code 200 : « tout va bien ».`;
+        legende.textContent = t(
+          `Il trouve ${fichier}, le compresse et le renvoie avec le code 200 : « tout va bien ».`,
+          `It finds ${fichier}, compresses it and sends it back with code 200: “all good”.`,
+        );
       } else {
-        reponse.textContent = `:status: 404\ncontent-type: text/html; charset=utf-8\n\n<!doctype html>…  (page d'erreur du site)`;
-        legende.textContent = `Le dossier de ${hote} ne contient pas ${chemin} : le serveur répond 404, « introuvable ». Sur un autre site du même serveur, la page existe peut-être !`;
+        reponse.textContent = `:status: 404\ncontent-type: text/html; charset=utf-8\n\n<!doctype html>…  ${t("(page d'erreur du site)", '(the site’s error page)')}`;
+        legende.textContent = t(
+          `Le dossier de ${hote} ne contient pas ${chemin} : le serveur répond 404, « introuvable ». Sur un autre site du même serveur, la page existe peut-être !`,
+          `${hote}’s folder doesn’t contain ${chemin}: the server answers 404, “not found”. On another site on the same server, the page might exist!`,
+        );
       }
       bouton.disabled = false;
     });

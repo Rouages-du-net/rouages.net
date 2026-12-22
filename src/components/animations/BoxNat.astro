@@ -4,10 +4,14 @@
 // Adresses : plages privées (192.168.0.0/16) et plages réservées à la
 // documentation (203.0.113.0/24, 198.51.100.0/24, 2001:db8::/32 ; RFC 5737
 // et 3849) : aucune n'est une vraie adresse publique.
+// Bilingue (src/i18n) : textes du balisage selon l'adresse de la page, textes
+// du script selon <html lang>.
+import { langueDe, traduire } from '../../i18n';
+const t = traduire(langueDe(Astro.url));
 const appareils = [
-  { id: 'ordi', nom: 'Ordinateur', sujet: "L'ordinateur", vers: "à l'ordinateur", ip4: '192.168.1.10', port: 51234, ip6: '2001:db8:42::10' },
-  { id: 'tel', nom: 'Téléphone', sujet: 'Le téléphone', vers: 'au téléphone', ip4: '192.168.1.11', port: 49200, ip6: '2001:db8:42::11' },
-  { id: 'tele', nom: 'Télévision', sujet: 'La télévision', vers: 'à la télévision', ip4: '192.168.1.12', port: 50510, ip6: '2001:db8:42::12' },
+  { id: 'ordi', nom: t('Ordinateur', 'Computer'), sujet: t("L'ordinateur", 'The computer'), vers: t("à l'ordinateur", 'at the computer'), ip4: '192.168.1.10', port: 51234, ip6: '2001:db8:42::10' },
+  { id: 'tel', nom: t('Téléphone', 'Phone'), sujet: t('Le téléphone', 'The phone'), vers: t('au téléphone', 'at the phone'), ip4: '192.168.1.11', port: 49200, ip6: '2001:db8:42::11' },
+  { id: 'tele', nom: t('Télévision', 'Television'), sujet: t('La télévision', 'The television'), vers: t('à la télévision', 'at the television'), ip4: '192.168.1.12', port: 50510, ip6: '2001:db8:42::12' },
 ];
 const BOX_PUB = '203.0.113.7';
 const SERVEUR4 = '198.51.100.20';
@@ -20,33 +24,42 @@ const SERVEUR6 = '2001:db8:beef::20';
   data-ip={JSON.stringify({ BOX_PUB, SERVEUR4, SERVEUR6 })}
 >
   <div class="anim-repli">
+    {t(
     <p>
       L'ordinateur (adresse privée 192.168.1.10) envoie un paquet au serveur. La box remplace
       l'adresse d'expéditeur par son adresse publique ({BOX_PUB}) et un numéro de port, et
       note la correspondance dans sa table. Quand la réponse revient, elle consulte sa table et
       la renvoie à l'ordinateur. En IPv6, chaque appareil a sa propre adresse publique : pas de
       traduction.
-    </p>
+    </p>,
+    <p>
+      The computer (private address 192.168.1.10) sends a packet to the server. The box replaces
+      the sender’s address with its own public address ({BOX_PUB}) and a port number, and
+      writes down the match in its table. When the answer comes back, it looks up its table and
+      passes the answer on to the computer. In IPv6, every device has its own public address: no
+      translation.
+    </p>,
+    )}
   </div>
 
   <div class="anim-scene" hidden>
     <div class="reglages">
       <fieldset>
-        <legend>Appareil</legend>
+        <legend>{t('Appareil', 'Device')}</legend>
         {appareils.map((a, i) => (
           <label><input type="radio" name="box-appareil" value={a.id} checked={i === 0} /> {a.nom}</label>
         ))}
       </fieldset>
       <fieldset>
-        <legend>Version d'IP</legend>
-        <label><input type="radio" name="box-ip" value="4" checked /> IPv4 (avec NAT)</label>
+        <legend>{t("Version d'IP", 'IP version')}</legend>
+        <label><input type="radio" name="box-ip" value="4" checked /> {t('IPv4 (avec NAT)', 'IPv4 (with NAT)')}</label>
         <label><input type="radio" name="box-ip" value="6" /> IPv6</label>
       </fieldset>
     </div>
 
     <div class="plan">
       <section class="zone maison">
-        <h4>Chez toi</h4>
+        <h4>{t('Chez toi', 'At home')}</h4>
         <ul class="appareils">
           {appareils.map((a) => (
             <li data-appareil={a.id}><strong>{a.nom}</strong><span class="ip" data-ip4={a.ip4} data-ip6={a.ip6}>{a.ip4}</span></li>
@@ -54,40 +67,43 @@ const SERVEUR6 = '2001:db8:beef::20';
         </ul>
       </section>
       <section class="zone box">
-        <h4>Ta box</h4>
+        <h4>{t('Ta box', 'Your box')}</h4>
         <p class="ip-box"></p>
         <table class="table-nat">
-          <caption>Table de traduction (NAT)</caption>
-          <thead><tr><th scope="col">Dehors</th><th scope="col">Dedans</th></tr></thead>
+          <caption>{t('Table de traduction (NAT)', 'Translation table (NAT)')}</caption>
+          <thead><tr><th scope="col">{t('Dehors', 'Outside')}</th><th scope="col">{t('Dedans', 'Inside')}</th></tr></thead>
           <tbody></tbody>
         </table>
       </section>
       <section class="zone dehors">
         <h4>Internet</h4>
-        <p><strong>Serveur</strong><span class="ip ip-serveur"></span></p>
+        <p><strong>{t('Serveur', 'Server')}</strong><span class="ip ip-serveur"></span></p>
       </section>
     </div>
 
     <div class="enveloppe" data-ou="maison">
-      <p class="titre-env">✉ Paquet</p>
+      <p class="titre-env">{t('✉ Paquet', '✉ Packet')}</p>
       <dl>
-        <dt>De</dt><dd class="de"></dd>
-        <dt>À</dt><dd class="a"></dd>
+        <dt>{t('De', 'From')}</dt><dd class="de"></dd>
+        <dt>{t('À', 'To')}</dt><dd class="a"></dd>
       </dl>
     </div>
 
     <p class="anim-legende" aria-live="polite"></p>
     <div class="anim-commandes">
-      <button type="button" data-action="precedent">◀ Précédent</button>
+      <button type="button" data-action="precedent">{t('◀ Précédent', '◀ Previous')}</button>
       <span class="anim-compteur"></span>
-      <button type="button" data-action="suivant">Suivant ▶</button>
-      <button type="button" data-action="recommencer">↺ Recommencer</button>
+      <button type="button" data-action="suivant">{t('Suivant ▶', 'Next ▶')}</button>
+      <button type="button" data-action="recommencer">{t('↺ Recommencer', '↺ Start again')}</button>
     </div>
   </div>
 </div>
 
 <script>
   import { activerScene, pasAPas } from '../../lib/pasapas';
+  import { langueDocument, traduire } from '../../i18n/navigateur';
+
+  const t = traduire(langueDocument());
 
   interface Appareil { id: string; nom: string; sujet: string; vers: string; ip4: string; port: number; ip6: string }
 
@@ -108,8 +124,8 @@ const SERVEUR6 = '2001:db8:beef::20';
 
     function contexte() {
       racine.querySelector<HTMLElement>('.ip-box')!.textContent = v6
-        ? 'Pas de traduction en IPv6 : la box route et filtre.'
-        : `Dedans : 192.168.1.1 · Dehors : ${BOX_PUB}`;
+        ? t('Pas de traduction en IPv6 : la box route et filtre.', 'No translation in IPv6: the box routes and filters.')
+        : t(`Dedans : 192.168.1.1 · Dehors : ${BOX_PUB}`, `Inside: 192.168.1.1 · Outside: ${BOX_PUB}`);
       racine.querySelector<HTMLElement>('.ip-serveur')!.textContent = v6 ? SERVEUR6 : SERVEUR4;
       racine.querySelectorAll<HTMLElement>('.appareils .ip').forEach((s) => {
         s.textContent = v6 ? s.dataset.ip6! : s.dataset.ip4!;
@@ -141,10 +157,10 @@ const SERVEUR6 = '2001:db8:beef::20';
 
       if (v6) {
         const textes = [
-          [moi6, srv6, `${appareil.sujet} envoie un paquet avec sa propre adresse IPv6, déjà publique.`],
-          [moi6, srv6, 'La box le laisse passer sans rien réécrire : elle se contente de router (et de filtrer, comme un pare-feu).'],
-          [srv6, moi6, "Le serveur répond directement à l'adresse de l'appareil."],
-          [srv6, moi6, 'La box reconnaît une réponse à une connexion ouverte de l’intérieur et la laisse entrer.'],
+          [moi6, srv6, t(`${appareil.sujet} envoie un paquet avec sa propre adresse IPv6, déjà publique.`, `${appareil.sujet} sends a packet with its own IPv6 address, which is already public.`)],
+          [moi6, srv6, t('La box le laisse passer sans rien réécrire : elle se contente de router (et de filtrer, comme un pare-feu).', 'The box lets it through without rewriting anything: it just routes it (and filters, like a firewall).')],
+          [srv6, moi6, t("Le serveur répond directement à l'adresse de l'appareil.", 'The server answers the device’s address directly.')],
+          [srv6, moi6, t('La box reconnaît une réponse à une connexion ouverte de l’intérieur et la laisse entrer.', 'The box recognises an answer to a connection opened from inside and lets it in.')],
         ][etape - 1];
         de.textContent = textes[0];
         a.textContent = textes[1];
@@ -154,21 +170,33 @@ const SERVEUR6 = '2001:db8:beef::20';
         case 1:
           de.textContent = moi4;
           a.textContent = srv4;
-          return `${appareil.sujet} envoie un paquet. Son adresse ${appareil.ip4} est privée : elle n'a aucun sens hors de la maison.`;
+          return t(
+            `${appareil.sujet} envoie un paquet. Son adresse ${appareil.ip4} est privée : elle n'a aucun sens hors de la maison.`,
+            `${appareil.sujet} sends a packet. Its address ${appareil.ip4} is private: it means nothing outside the home.`,
+          );
         case 2:
           de.textContent = pub4;
           a.textContent = srv4;
           env.classList.add('reecrit');
-          return `La box réécrit l'expéditeur : son adresse publique ${BOX_PUB} et un port libre (${portPublic(appareil)}). Elle note la correspondance dans sa table.`;
+          return t(
+            `La box réécrit l'expéditeur : son adresse publique ${BOX_PUB} et un port libre (${portPublic(appareil)}). Elle note la correspondance dans sa table.`,
+            `The box rewrites the sender: its own public address ${BOX_PUB} and a free port (${portPublic(appareil)}). It writes down the match in its table.`,
+          );
         case 3:
           de.textContent = srv4;
           a.textContent = pub4;
-          return `Le serveur répond à l'adresse qu'il a vue : celle de la box. Il ne sait rien de l'appareil qui est derrière.`;
+          return t(
+            `Le serveur répond à l'adresse qu'il a vue : celle de la box. Il ne sait rien de l'appareil qui est derrière.`,
+            'The server answers the address it saw: the box’s. It knows nothing about the device behind it.',
+          );
         default:
           de.textContent = srv4;
           a.textContent = moi4;
           env.classList.add('reecrit');
-          return `La box retrouve le port ${portPublic(appareil)} dans sa table et réécrit le destinataire : le paquet arrive ${appareil.vers}.`;
+          return t(
+            `La box retrouve le port ${portPublic(appareil)} dans sa table et réécrit le destinataire : le paquet arrive ${appareil.vers}.`,
+            `The box finds port ${portPublic(appareil)} in its table and rewrites the recipient: the packet arrives ${appareil.vers}.`,
+          );
       }
     }
 

@@ -9,6 +9,8 @@ import Rouage from '../components/Rouage.astro';
 import { AUDIENCE_ACTIVE, UMAMI_SRC, UMAMI_WEBSITE_ID } from '../lib/audience';
 import { existsSync } from 'node:fs';
 import { ficheProf } from '../data/profs';
+import { langueDe, textes } from '../i18n';
+import { versions } from '../i18n/traductions';
 
 interface Props {
   title?: string;
@@ -16,15 +18,23 @@ interface Props {
   indexer?: boolean; // false : page exclue de la recherche (Pagefind)
 }
 
+// Langue de la page d'après son adresse (/en/… : anglais), voir docs/TRADUCTION.md.
+const langue = langueDe(Astro.url);
+const en = langue === 'en';
+const t = textes(langue);
 const {
   title,
-  description = "Internet, l'informatique et l'IA expliqués de manière animée, sans masquer la vraie technologie.",
+  description = t.descriptionSite,
   indexer = true,
 } = Astro.props;
 const fullTitle = title ? `${title} · Les rouages du net` : 'Les rouages du net';
 const canonique = new URL(Astro.url.pathname, Astro.site).href;
+// Versions de la page dans les deux langues (src/i18n/traductions.ts), si elle est traduite.
+const traduite = versions(Astro.url.pathname);
+const autreVersion = traduite ? traduite[en ? 'fr' : 'en'] : null;
 // La page 404 est servie à toutes les adresses inconnues : pas d'adresse canonique.
-const fichePourProfs = ficheProf(Astro.url.pathname.match(/^\/modules\/([^/]+)\/?$/)?.[1] ?? '');
+// La fiche pour les profs (en français) vaut aussi pour la traduction anglaise du module.
+const fichePourProfs = ficheProf(Astro.url.pathname.match(/^(?:\/en)?\/modules\/([^/]+)\/?$/)?.[1] ?? '');
 const pageErreur = /^\/404\/?$/.test(Astro.url.pathname);
 // Image d'aperçu propre à la page (scripts/og/pages.mjs), sinon celle du site.
 const nomImage = Astro.url.pathname.split('/').filter(Boolean).join('-');
@@ -32,7 +42,9 @@ const imagePage = nomImage && existsSync(`public/og/pages/${nomImage}.png`) ? `/
 const imageOg = new URL(imagePage ?? '/og.png', Astro.site).href;
 const altOg = imagePage
   ? `${title ?? 'Les rouages du net'} : titre sur papier millimétré, avec les rouages du site.`
-  : 'Les rouages du net : un ordinateur, des rouages et un serveur reliés par un fil, sur papier millimétré.';
+  : en
+    ? 'Les rouages du net: a computer, gears and a server joined by a wire, on graph paper.'
+    : 'Les rouages du net : un ordinateur, des rouages et un serveur reliés par un fil, sur papier millimétré.';
 // Données structurées (schema.org) : le site, son éditeur, sa licence.
 const donnees = {
   '@context': 'https://schema.org',
@@ -40,23 +52,31 @@ const donnees = {
   name: title ?? 'Les rouages du net',
   description,
   url: pageErreur ? undefined : canonique,
-  inLanguage: 'fr',
+  inLanguage: langue,
   isPartOf: { '@type': 'WebSite', name: 'Les rouages du net', url: 'https://rouages.net/' },
   publisher: { '@type': 'Organization', name: 'MayetCo', url: 'https://www.mayetco.fr/' },
   license: 'https://creativecommons.org/licenses/by-sa/4.0/',
 };
 ---
 <!doctype html>
-<html lang="fr">
+<html lang={langue}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     {!pageErreur && <link rel="canonical" href={canonique} />}
+    {traduite && (
+      <>
+        <link rel="alternate" hreflang="fr" href={new URL(traduite.fr, Astro.site).href} />
+        <link rel="alternate" hreflang="en" href={new URL(traduite.en, Astro.site).href} />
+        <link rel="alternate" hreflang="x-default" href={new URL(traduite.fr, Astro.site).href} />
+      </>
+    )}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Les rouages du net" />
-    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:locale" content={t.ogLocale} />
+    {traduite && <meta property="og:locale:alternate" content={en ? 'fr_FR' : 'en_GB'} />}
     <meta property="og:title" content={title ?? 'Les rouages du net'} />
     <meta property="og:description" content={description} />
     {!pageErreur && <meta property="og:url" content={canonique} />}
@@ -81,7 +101,7 @@ const donnees = {
     {AUDIENCE_ACTIVE && (
       <script defer is:inline src={UMAMI_SRC} data-website-id={UMAMI_WEBSITE_ID} data-domains="rouages.net,www.rouages.net" data-do-not-track="true"></script>
     )}
-    <link rel="alternate" type="application/atom+xml" title="Les rouages du net · Revues de veille" href="/veille/revues.xml" />
+    {!en && <link rel="alternate" type="application/atom+xml" title="Les rouages du net · Revues de veille" href="/veille/revues.xml" />}
     <script is:inline>
       // Mode de lecture des modules (src/lib/ecrans.ts), posé avant l'affichage.
       try {
@@ -94,18 +114,27 @@ const donnees = {
   <body>
     <header class="site">
       <div class="wrap entete">
-        <a href="/" class="logo" data-logo><Rouage />Les rouages du net<span class="curseur" aria-hidden="true"></span></a>
-        <nav aria-label="Navigation principale"><a href="/ia/">L'IA</a> <a href="/notions/">Notions</a> <a href="/glossaire/">Glossaire</a> <a href="/jeux/">Jeux</a> <a href="/veille/">Veille</a></nav>
-        <form class="recherche-entete" action="/recherche/" method="get" role="search">
-          <label for="recherche-entete" class="visuellement-cache">Rechercher sur le site</label>
-          <input id="recherche-entete" type="search" name="q" placeholder="Rechercher…" autocomplete="off" />
-          <button type="submit" aria-label="Lancer la recherche">🔍</button>
+        <a href={t.accueil} class="logo" data-logo><Rouage />Les rouages du net<span class="curseur" aria-hidden="true"></span></a>
+        <nav aria-label={t.navigation}>{t.liensNav.map((l, i) => <>{i > 0 && ' '}<a href={l.href}>{l.texte}</a></>)}{autreVersion && <> <a href={autreVersion} hreflang={en ? 'fr' : 'en'} lang={en ? 'fr' : 'en'} class="autre-langue" title={t.autreLangueTitre}>{t.autreLangue}</a></>}</nav>
+        <form class="recherche-entete" action={t.recherche} method="get" role="search">
+          <label for="recherche-entete" class="visuellement-cache">{t.rechercherLabel}</label>
+          <input id="recherche-entete" type="search" name="q" placeholder={t.rechercherPlaceholder} autocomplete="off" />
+          <button type="submit" aria-label={t.rechercherBouton}>🔍</button>
         </form>
       </div>
     </header>
     <main class="wrap" data-pagefind-body={indexer ? '' : undefined}>
       <slot />
-      {fichePourProfs && (
+      {fichePourProfs && en && (
+        <aside class="pour-profs" aria-label="For teachers" data-pagefind-ignore>
+          <p>
+            <strong>Do you teach?</strong> <a href={`/profs/${fichePourProfs.slug}/`} hreflang="fr">Classroom sheet</a> (in French: duration, French curricula, questions)
+            · <a href="/profs/#reutiliser" hreflang="fr">reusing this module</a> (in French)
+            <button type="button" class="bouton-imprimer" data-imprimer hidden>Print this module</button>
+          </p>
+        </aside>
+      )}
+      {fichePourProfs && !en && (
         <aside class="pour-profs" aria-label="Pour les profs" data-pagefind-ignore>
           <p>
             <strong>Vous enseignez ?</strong> <a href={`/profs/${fichePourProfs.slug}/`}>Fiche pour la classe</a> (durée, programmes, questions)
@@ -114,13 +143,22 @@ const donnees = {
           </p>
         </aside>
       )}
-      {!pageErreur && <p class="pied-impression" data-pagefind-ignore>Imprimé depuis {canonique} — Les rouages du net, contenus sous licence CC BY-SA 4.0 : vous pouvez copier, distribuer et adapter ce document en citant la source.</p>}
+      {!pageErreur && (en
+        ? <p class="pied-impression" data-pagefind-ignore>Printed from {canonique} — Les rouages du net, content under the CC BY-SA 4.0 licence: you may copy, share and adapt this document as long as you credit the source.</p>
+        : <p class="pied-impression" data-pagefind-ignore>Imprimé depuis {canonique} — Les rouages du net, contenus sous licence CC BY-SA 4.0 : vous pouvez copier, distribuer et adapter ce document en citant la source.</p>)}
     </main>
     <footer class="site">
+      {en ? (
+      <div class="wrap">
+        <p>Les rouages du net — content under the CC BY-SA 4.0 licence. No ads, no cookies{AUDIENCE_ACTIVE ? <>, with <a href="/a-propos/#confidentialite" hreflang="fr">anonymous audience measurement</a> (page in French)</> : ', no audience measurement'}. This English version is just beginning: the rest of the site is <a href="/" hreflang="fr" lang="fr">en français</a>. <a href="/a-propos/" hreflang="fr">About</a> (in French) · <a href="https://github.com/Rouages-du-net/rouages.net">Source code</a> · <a href="/mentions-legales/" hreflang="fr">Legal notice</a> (in French)</p>
+        <p class="clin">Made with gears, RFCs and a lot of curiosity. Rumour has it that secrets are hidden here and there… ↑ ↑ ↓ ↓</p>
+      </div>
+      ) : (
       <div class="wrap">
         <p>Les rouages du net — contenus sous licence CC BY-SA 4.0. Sans publicité, sans cookie{AUDIENCE_ACTIVE ? <>, avec une <a href="/a-propos/#confidentialite">mesure d'audience anonyme</a></> : ', sans mesure d’audience'}. <a href="/a-propos/">À propos</a> · <a href="https://github.com/Rouages-du-net/rouages.net">Code source</a> · <a href="/mentions-legales/">Mentions légales</a> · <a href="/profs/">Coin des profs</a> · <a href="/labos/">Labos</a> · <a href="/veille/">Veille</a> · <a href="/veille/revues.xml">Flux Atom</a></p>
         <p class="clin">Fabriqué avec des rouages, des RFC et beaucoup de curiosité. Il paraît que des secrets se cachent ici et là… ↑ ↑ ↓ ↓</p>
       </div>
+      )}
     </footer>
     <p class="clin-bulle" role="status" aria-live="polite" data-clin hidden></p>
     <script>

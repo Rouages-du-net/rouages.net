@@ -6,7 +6,7 @@ import { erreurs, pages } from './outils';
 // chaque écran n'a qu'une seule barre Précédent / Suivant. Un élément
 // d'animation qui porterait la classe .etape ou l'attribut data-ecran serait
 // pris pour une étape : c'est ce que ce test attrape.
-for (const url of pages().filter((u) => /^\/modules\/[^/]+\/$/.test(u))) {
+for (const url of pages().filter((u) => /^(\/en)?\/modules\/[^/]+\/$/.test(u))) {
   test(`${url} : Étape suivante, d'un bout à l'autre`, async ({ page }) => {
     await page.addInitScript(() => {
       try { localStorage.setItem('rouages-lecture', 'ecrans'); } catch { /* stockage indisponible */ }

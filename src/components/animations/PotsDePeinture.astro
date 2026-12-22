@@ -11,6 +11,11 @@
 // une autre teinte.
 //
 // Sans JavaScript, la liste ordonnée des étapes (texte) reste lisible.
+// Bilingue (src/i18n) : textes du balisage selon l'adresse de la page, textes
+// du script selon <html lang>.
+import { langueDe, textes, traduire } from '../../i18n';
+const langue = langueDe(Astro.url);
+const t = traduire(langue);
 
 // Petit exemple numérique pour le niveau 🔴, calculé à la construction.
 const p = 23;
@@ -29,23 +34,33 @@ const sSrv = puissanceMod(A, b, p);
 if (sNav !== sSrv) throw new Error('Exemple Diffie-Hellman incohérent');
 
 const choix = [
-  { id: 'secret-a', nom: 'violet' },
-  { id: 'secret-b', nom: 'vert' },
-  { id: 'client', nom: 'sarcelle' },
-  { id: 'paquet', nom: 'cuivre' },
-  { id: 'serveur', nom: 'bronze' },
+  { id: 'secret-a', nom: t('violet', 'violet') },
+  { id: 'secret-b', nom: t('vert', 'green') },
+  { id: 'client', nom: t('sarcelle', 'teal') },
+  { id: 'paquet', nom: t('cuivre', 'copper') },
+  { id: 'serveur', nom: t('bronze', 'bronze') },
 ];
 
-const etapes = [
-  "Ton navigateur et le serveur se mettent d'accord sur une couleur commune. Elle passe sur le réseau : l'espion la voit.",
-  "Chacun choisit une couleur secrète, qu'il garde pour lui. Elle ne voyagera jamais.",
-  'Chacun mélange la couleur commune avec sa couleur secrète.',
-  "Ils s'échangent leurs mélanges sur le réseau. L'espion les voit passer.",
-  'Chacun ajoute sa couleur secrète au mélange reçu : les deux obtiennent la même couleur finale, qui servira de clé.',
-  "L'espion, lui, n'a que la couleur commune et les deux mélanges. En les combinant, il n'obtient pas la bonne teinte : il lui manque un secret.",
-];
+const etapes = t(
+  [
+    "Ton navigateur et le serveur se mettent d'accord sur une couleur commune. Elle passe sur le réseau : l'espion la voit.",
+    "Chacun choisit une couleur secrète, qu'il garde pour lui. Elle ne voyagera jamais.",
+    'Chacun mélange la couleur commune avec sa couleur secrète.',
+    "Ils s'échangent leurs mélanges sur le réseau. L'espion les voit passer.",
+    'Chacun ajoute sa couleur secrète au mélange reçu : les deux obtiennent la même couleur finale, qui servira de clé.',
+    "L'espion, lui, n'a que la couleur commune et les deux mélanges. En les combinant, il n'obtient pas la bonne teinte : il lui manque un secret.",
+  ],
+  [
+    'Your browser and the server agree on a common colour. It travels over the network: the eavesdropper sees it.',
+    'Each one picks a secret colour and keeps it to itself. It will never travel.',
+    'Each one mixes the common colour with its secret colour.',
+    'They swap their mixtures over the network. The eavesdropper sees them go by.',
+    'Each one adds its secret colour to the mixture it received: both end up with the same final colour, which will serve as the key.',
+    'The eavesdropper only has the common colour and the two mixtures. By combining them, it doesn’t get the right shade: it is missing a secret.',
+  ],
+);
 ---
-<div class="pots" data-pots>
+<div class="pots" data-pots data-etape-sur={textes(langue).etapeSur('{n}', '{total}')}>
   <ol class="texte-etapes">
     {etapes.map((t) => <li>{t}</li>)}
   </ol>
@@ -53,44 +68,44 @@ const etapes = [
   <div class="scene" hidden>
     <div class="colonnes">
       <section class="colonne nav" aria-labelledby="pots-nav">
-        <h4 id="pots-nav">Ton navigateur</h4>
+        <h4 id="pots-nav">{t('Ton navigateur', 'Your browser')}</h4>
         <div class="choix" data-choix="nav" data-des="2">
-          <p class="legende">Ta couleur secrète (choisis-la à l'étape 2) :</p>
-          <div class="pastilles" role="radiogroup" aria-label="Couleur secrète du navigateur">
+          <p class="legende">{t("Ta couleur secrète (choisis-la à l'étape 2) :", 'Your secret colour (pick it at step 2):')}</p>
+          <div class="pastilles" role="radiogroup" aria-label={t('Couleur secrète du navigateur', 'Browser’s secret colour')}>
             {choix.map((c, i) => (
               <button type="button" role="radio" aria-checked={i === 0 ? 'true' : 'false'} data-couleur={c.id} style={`--c: var(--ill-${c.id})`} aria-label={c.nom} />
             ))}
           </div>
         </div>
         <div class="pot" data-pot="nav-secret" data-des="2"><span></span><p>Secret</p></div>
-        <div class="pot" data-pot="nav-melange" data-des="3"><span></span><p>Commun + secret</p></div>
-        <div class="pot final" data-pot="nav-final" data-des="5"><span></span><p>Couleur finale</p></div>
+        <div class="pot" data-pot="nav-melange" data-des="3"><span></span><p>{t('Commun + secret', 'Common + secret')}</p></div>
+        <div class="pot final" data-pot="nav-final" data-des="5"><span></span><p>{t('Couleur finale', 'Final colour')}</p></div>
       </section>
 
       <section class="colonne reseau" aria-labelledby="pots-reseau">
-        <h4 id="pots-reseau">Le réseau <small>(et l'espion 👀)</small></h4>
-        <div class="pot" data-pot="commun" data-des="1"><span></span><p>Couleur commune</p></div>
-        <div class="pot echange" data-pot="vu-nav" data-des="4"><span></span><p>→ mélange du navigateur</p></div>
-        <div class="pot echange" data-pot="vu-srv" data-des="4"><span></span><p>← mélange du serveur</p></div>
+        <h4 id="pots-reseau">{t('Le réseau', 'The network')} <small>{t("(et l'espion 👀)", '(and the eavesdropper 👀)')}</small></h4>
+        <div class="pot" data-pot="commun" data-des="1"><span></span><p>{t('Couleur commune', 'Common colour')}</p></div>
+        <div class="pot echange" data-pot="vu-nav" data-des="4"><span></span><p>{t('→ mélange du navigateur', '→ browser’s mixture')}</p></div>
+        <div class="pot echange" data-pot="vu-srv" data-des="4"><span></span><p>{t('← mélange du serveur', '← server’s mixture')}</p></div>
         <div class="comparaison">
-          <div class="pot espion" data-pot="espion" data-des="6"><span></span><p>Essai de l'espion</p></div>
-          <div class="pot" data-pot="reference" data-des="6"><span></span><p>Vraie couleur finale</p></div>
+          <div class="pot espion" data-pot="espion" data-des="6"><span></span><p>{t("Essai de l'espion", 'Eavesdropper’s attempt')}</p></div>
+          <div class="pot" data-pot="reference" data-des="6"><span></span><p>{t('Vraie couleur finale', 'Real final colour')}</p></div>
         </div>
       </section>
 
       <section class="colonne srv" aria-labelledby="pots-srv">
-        <h4 id="pots-srv">Le serveur</h4>
+        <h4 id="pots-srv">{t('Le serveur', 'The server')}</h4>
         <div class="choix" data-choix="srv" data-des="2">
-          <p class="legende">Sa couleur secrète (choisis-la à l'étape 2) :</p>
-          <div class="pastilles" role="radiogroup" aria-label="Couleur secrète du serveur">
+          <p class="legende">{t("Sa couleur secrète (choisis-la à l'étape 2) :", 'Its secret colour (pick it at step 2):')}</p>
+          <div class="pastilles" role="radiogroup" aria-label={t('Couleur secrète du serveur', 'Server’s secret colour')}>
             {choix.map((c, i) => (
               <button type="button" role="radio" aria-checked={i === 1 ? 'true' : 'false'} data-couleur={c.id} style={`--c: var(--ill-${c.id})`} aria-label={c.nom} />
             ))}
           </div>
         </div>
         <div class="pot" data-pot="srv-secret" data-des="2"><span></span><p>Secret</p></div>
-        <div class="pot" data-pot="srv-melange" data-des="3"><span></span><p>Commun + secret</p></div>
-        <div class="pot final" data-pot="srv-final" data-des="5"><span></span><p>Couleur finale</p></div>
+        <div class="pot" data-pot="srv-melange" data-des="3"><span></span><p>{t('Commun + secret', 'Common + secret')}</p></div>
+        <div class="pot final" data-pot="srv-final" data-des="5"><span></span><p>{t('Couleur finale', 'Final colour')}</p></div>
       </section>
     </div>
 
@@ -98,13 +113,14 @@ const etapes = [
     <p class="verdict" aria-live="polite"></p>
 
     <div class="commandes">
-      <button type="button" data-action="precedent">◀ Précédent</button>
+      <button type="button" data-action="precedent">{t('◀ Précédent', '◀ Previous')}</button>
       <span class="compteur"></span>
-      <button type="button" data-action="suivant">Suivant ▶</button>
-      <button type="button" data-action="recommencer">↺ Recommencer</button>
+      <button type="button" data-action="suivant">{t('Suivant ▶', 'Next ▶')}</button>
+      <button type="button" data-action="recommencer">{t('↺ Recommencer', '↺ Start again')}</button>
     </div>
   </div>
 
+  {t(
   <details class="en-vrai">
     <summary>Et en vrai, avec des nombres ?</summary>
     <p>
@@ -122,8 +138,28 @@ const etapes = [
       devrait résoudre un « logarithme discret », hors de portée avec de grands nombres.
       Aujourd'hui, TLS utilise surtout la même idée sur des courbes elliptiques (X25519).
     </p>
-  </details>
+  </details>,
+  <details class="en-vrai">
+    <summary>And for real, with numbers?</summary>
+    <p>
+      The “colours” are numbers, and the “mixing” is a calculation that is easy one way
+      but very hard to undo. A tiny example (real numbers have hundreds of digits):
+      public numbers <var>p</var> = {p} and <var>g</var> = {g}.
+    </p>
+    <ul>
+      <li>Browser’s secret <var>a</var> = {a}; it sends <var>g</var><sup><var>a</var></sup> mod {p} = <strong>{A}</strong>.</li>
+      <li>Server’s secret <var>b</var> = {b}; it sends <var>g</var><sup><var>b</var></sup> mod {p} = <strong>{B}</strong>.</li>
+      <li>The browser computes {B}<sup>{a}</sup> mod {p} = <strong>{sNav}</strong>; the server computes {A}<sup>{b}</sup> mod {p} = <strong>{sSrv}</strong>. Same secret.</li>
+    </ul>
+    <p>
+      The eavesdropper sees {p}, {g}, {A} and {B}, but to find <var>a</var> or <var>b</var> it
+      would have to solve a “discrete logarithm”, out of reach with large numbers.
+      Today, TLS mostly uses the same idea on elliptic curves (X25519).
+    </p>
+  </details>,
+  )}
 
+  {t(
   <p class="inspiration">
     L'analogie des pots de peinture n'est pas de nous : elle circule largement pour
     expliquer Diffie-Hellman, et nous n'avons pas pu établir qui l'a imaginée en premier.
@@ -132,8 +168,17 @@ const etapes = [
     <a href="https://commons.wikimedia.org/wiki/File:Diffie-Hellman_Key_Exchange.svg">Wikimedia Commons</a>,
     et dans la vidéo d'<a href="https://www.youtube.com/watch?v=3QnD2c4Xovk">Art of the Problem</a>
     (en anglais).
-  </p>
+  </p>,
+  <p class="inspiration">
+    The paint-pot analogy isn’t ours: it is widely used to explain Diffie-Hellman, and we
+    couldn’t establish who came up with it first. It appears, for instance, in a diagram
+    attributed to A. J. Han Vinck (University of Duisburg-Essen), shared on
+    <a href="https://commons.wikimedia.org/wiki/File:Diffie-Hellman_Key_Exchange.svg">Wikimedia Commons</a>,
+    and in the <a href="https://www.youtube.com/watch?v=3QnD2c4Xovk">Art of the Problem</a> video.
+  </p>,
+  )}
 
+  {t(
   <aside class="nuances">
     <p>
       <strong>Deux nuances.</strong> En vrai, la difficulté à « démélanger » est
@@ -141,10 +186,25 @@ const etapes = [
       pas{' '}<em>avec qui</em> on parle : un imposteur pourrait jouer le rôle du serveur. C'est
       pour cela que le serveur présente aussi un <strong>certificat</strong>.
     </p>
-  </aside>
+  </aside>,
+  <aside class="nuances">
+    <p>
+      <strong>Two caveats.</strong> In reality, what makes “unmixing” hard is
+      mathematics, not paint. And this mixing alone doesn’t tell you <em>who</em>
+      you are talking to: an impostor could play the part of the server. That is
+      why the server also presents a <strong>certificate</strong>.
+    </p>
+  </aside>,
+  )}
 </div>
 
 <script>
+  // Pas d'import de src/i18n/ (voir src/lib/ecrans.ts) : le choix de la langue
+  // tient en une ligne, comme traduire(), et le modèle de légende « Étape n
+  // sur total : » vient de l'attribut data-etape-sur.
+  const enAnglais = document.documentElement.lang === 'en';
+  const t = <T,>(fr: T, en: T): T => (enAnglais ? en : fr);
+
   // --- Conversions sRGB ↔ OKLab (Björn Ottosson, 2020) ---
   type Lab = [number, number, number];
   const versLineaire = (c: number) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
@@ -244,14 +304,14 @@ const etapes = [
         bt.disabled = etape !== 2;
       });
 
-      legende.textContent = `Étape ${etape} sur ${etapes.length}\u00a0: ${etapes[etape - 1]}`;
+      legende.textContent = `${(racine.dataset.etapeSur ?? '').replace('{n}', String(etape)).replace('{total}', String(etapes.length))}${etapes[etape - 1]}`;
       verdict.textContent =
         etape === 5
           ? finNav === finSrv
-            ? '✔ Les deux couleurs finales sont identiques.'
+            ? t('✔ Les deux couleurs finales sont identiques.', '✔ The two final colours are identical.')
             : ''
           : etape === 6
-            ? "✘ La couleur de l'espion est différente de la couleur finale."
+            ? t("✘ La couleur de l'espion est différente de la couleur finale.", '✘ The eavesdropper’s colour is different from the final colour.')
             : '';
       compteur.textContent = `${etape} / ${etapes.length}`;
       precedent.disabled = etape === 1;

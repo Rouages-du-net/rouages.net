@@ -5,10 +5,15 @@
 // Simplification assumée : TCP numérote en réalité des octets, pas des
 // morceaux ; les numéros de séquence initiaux sont en réalité tirés au
 // hasard sur 32 bits (RFC 9293, RFC 6528) : 1000 et 5000 sont pédagogiques.
-const morceaux = ['Voi', 'ci la ', 'page ', 'de rou', 'ages.', 'net'];
+// Bilingue (src/i18n) : textes du balisage selon l'adresse de la page, textes
+// du script selon <html lang>.
+import { langueDe, traduire } from '../../i18n';
+const t = traduire(langueDe(Astro.url));
+const morceaux = t(['Voi', 'ci la ', 'page ', 'de rou', 'ages.', 'net'], ['Here', ' is the', ' page ', 'of rou', 'ages.', 'net']);
 ---
 <div class="anim tcp" data-tcp data-morceaux={JSON.stringify(morceaux)}>
   <div class="anim-repli">
+    {t(
     <ol>
       <li>Navigateur → serveur : SYN (« bonjour, je commence à compter à 1000 »).</li>
       <li>Serveur → navigateur : SYN-ACK (« bonjour, moi à 5000 ; j'attends ton 1001 »).</li>
@@ -16,17 +21,26 @@ const morceaux = ['Voi', 'ci la ', 'page ', 'de rou', 'ages.', 'net'];
       <li>Le serveur envoie la page en 6 morceaux ; ils arrivent dans le désordre et le n° 4 se perd.</li>
       <li>Le navigateur range les morceaux et répète « j'ai tout jusqu'au 3, j'attends le 4 ».</li>
       <li>Le serveur renvoie le n° 4 ; la page est complète et dans l'ordre.</li>
-    </ol>
+    </ol>,
+    <ol>
+      <li>Browser → server: SYN (“hello, I’m starting to count at 1000”).</li>
+      <li>Server → browser: SYN-ACK (“hello, I start at 5000; I’m expecting your 1001”).</li>
+      <li>Browser → server: ACK (“got it”). The connection is open.</li>
+      <li>The server sends the page in 6 pieces; they arrive out of order and no. 4 gets lost.</li>
+      <li>The browser puts the pieces in order and keeps repeating “I have everything up to 3, I’m waiting for 4”.</li>
+      <li>The server resends no. 4; the page is complete and in order.</li>
+    </ol>,
+    )}
   </div>
 
   <div class="anim-scene" hidden>
     <div class="anim-cadre echanges">
-      <div class="entetes"><span>Ton navigateur</span><span>Serveur</span></div>
-      <ol class="messages" aria-label="Messages échangés"></ol>
+      <div class="entetes"><span>{t('Ton navigateur', 'Your browser')}</span><span>{t('Serveur', 'Server')}</span></div>
+      <ol class="messages" aria-label={t('Messages échangés', 'Messages exchanged')}></ol>
     </div>
 
     <div class="anim-cadre reception">
-      <p class="titre">Mémoire de réception du navigateur</p>
+      <p class="titre">{t('Mémoire de réception du navigateur', 'Browser’s receive buffer')}</p>
       <ol class="cases">
         {morceaux.map((_, i) => <li data-case={i + 1}><span class="num">{i + 1}</span><span class="contenu"></span></li>)}
       </ol>
@@ -34,18 +48,21 @@ const morceaux = ['Voi', 'ci la ', 'page ', 'de rou', 'ages.', 'net'];
     </div>
 
     <p class="anim-legende" aria-live="polite"></p>
-    <p class="anim-note">Simplification : TCP numérote en réalité chaque octet, pas des morceaux.</p>
+    <p class="anim-note">{t('Simplification : TCP numérote en réalité chaque octet, pas des morceaux.', 'Simplification: TCP actually numbers every byte, not pieces.')}</p>
     <div class="anim-commandes">
-      <button type="button" data-action="precedent">◀ Précédent</button>
+      <button type="button" data-action="precedent">{t('◀ Précédent', '◀ Previous')}</button>
       <span class="anim-compteur"></span>
-      <button type="button" data-action="suivant">Suivant ▶</button>
-      <button type="button" data-action="recommencer">↺ Recommencer</button>
+      <button type="button" data-action="suivant">{t('Suivant ▶', 'Next ▶')}</button>
+      <button type="button" data-action="recommencer">{t('↺ Recommencer', '↺ Start again')}</button>
     </div>
   </div>
 </div>
 
 <script>
   import { activerScene, pasAPas } from '../../lib/pasapas';
+  import { langueDocument, traduire } from '../../i18n/navigateur';
+
+  const t = traduire(langueDocument());
 
   type Sens = 'aller' | 'retour';
   interface Msg { sens: Sens; texte: string; detail: string; perdu?: boolean }
@@ -63,38 +80,56 @@ const morceaux = ['Voi', 'ci la ', 'page ', 'de rou', 'ages.', 'net'];
       {
         msgs: [{ sens: 'aller', texte: 'SYN', detail: 'seq = 1000' }],
         recus: [],
-        legende: "Le navigateur dit bonjour (SYN) et annonce qu'il commencera à compter ses octets à partir de 1000 (en vrai, un grand nombre tiré au hasard, pour qu'un intrus ne puisse pas le deviner).",
+        legende: t(
+          "Le navigateur dit bonjour (SYN) et annonce qu'il commencera à compter ses octets à partir de 1000 (en vrai, un grand nombre tiré au hasard, pour qu'un intrus ne puisse pas le deviner).",
+          'The browser says hello (SYN) and announces that it will start counting its bytes from 1000 (in reality, a large random number, so that an intruder can’t guess it).',
+        ),
       },
       {
         msgs: [{ sens: 'retour', texte: 'SYN-ACK', detail: 'seq = 5000, ack = 1001' }],
         recus: [],
-        legende: 'Le serveur répond bonjour (SYN), annonce son propre point de départ (5000) et accuse réception (ACK) : « j’attends ton 1001 ».',
+        legende: t(
+          'Le serveur répond bonjour (SYN), annonce son propre point de départ (5000) et accuse réception (ACK) : « j’attends ton 1001 ».',
+          'The server says hello back (SYN), announces its own starting point (5000) and acknowledges receipt (ACK): “I’m expecting your 1001”.',
+        ),
       },
       {
         msgs: [{ sens: 'aller', texte: 'ACK', detail: 'seq = 1001, ack = 5001' }],
         recus: [],
-        legende: 'Le navigateur accuse réception à son tour. La connexion est ouverte : il a fallu un aller-retour complet avant que le navigateur puisse envoyer sa demande (elle part avec ce dernier ACK ou juste après).',
+        legende: t(
+          'Le navigateur accuse réception à son tour. La connexion est ouverte : il a fallu un aller-retour complet avant que le navigateur puisse envoyer sa demande (elle part avec ce dernier ACK ou juste après).',
+          'The browser acknowledges in turn. The connection is open: it took a full round trip before the browser could send its request (it leaves with this last ACK or just after).',
+        ),
       },
       {
         msgs: [
-          ...arrivee.map((n) => ({ sens: 'retour' as Sens, texte: `Morceau ${n}`, detail: `« ${morceaux[n - 1].trim() || morceaux[n - 1]} »` })),
-          { sens: 'retour', texte: 'Morceau 4', detail: 'perdu en route', perdu: true },
+          ...arrivee.map((n) => ({ sens: 'retour' as Sens, texte: `${t('Morceau', 'Piece')} ${n}`, detail: t(`« ${morceaux[n - 1].trim() || morceaux[n - 1]} »`, `“${morceaux[n - 1].trim() || morceaux[n - 1]}”`) })),
+          { sens: 'retour', texte: t('Morceau 4', 'Piece 4'), detail: t('perdu en route', 'lost on the way'), perdu: true },
         ],
         recus: arrivee,
-        legende: 'Plus tard (une fois la connexion chiffrée et la page demandée, étapes 4 à 6), le serveur envoie la page en 6 morceaux. Ils arrivent dans le désordre (3 avant 2) et le morceau 4 se perd en route.',
+        legende: t(
+          'Plus tard (une fois la connexion chiffrée et la page demandée, étapes 4 à 6), le serveur envoie la page en 6 morceaux. Ils arrivent dans le désordre (3 avant 2) et le morceau 4 se perd en route.',
+          'Later (once the connection is encrypted and the page requested, steps 4 to 6), the server sends the page in 6 pieces. They arrive out of order (3 before 2) and piece 4 gets lost on the way.',
+        ),
       },
       {
-        msgs: [{ sens: 'aller', texte: 'ACK', detail: "« j'ai tout jusqu'au 3, j'attends le 4 » (répété)" }],
+        msgs: [{ sens: 'aller', texte: 'ACK', detail: t("« j'ai tout jusqu'au 3, j'attends le 4 » (répété)", '“I have everything up to 3, I’m waiting for 4” (repeated)') }],
         recus: arrivee,
-        legende: 'Le navigateur range 1, 2 et 3 dans l’ordre, met 5 et 6 de côté, et répète au serveur qu’il attend le morceau 4.',
+        legende: t(
+          'Le navigateur range 1, 2 et 3 dans l’ordre, met 5 et 6 de côté, et répète au serveur qu’il attend le morceau 4.',
+          'The browser puts 1, 2 and 3 in order, sets 5 and 6 aside, and keeps telling the server it is waiting for piece 4.',
+        ),
       },
       {
         msgs: [
-          { sens: 'retour', texte: 'Morceau 4', detail: '« de rou » (renvoyé)' },
-          { sens: 'aller', texte: 'ACK', detail: "« j'ai tout jusqu'au 6 »" },
+          { sens: 'retour', texte: t('Morceau 4', 'Piece 4'), detail: t(`« ${morceaux[3]} » (renvoyé)`, `“${morceaux[3]}” (resent)`) },
+          { sens: 'aller', texte: 'ACK', detail: t("« j'ai tout jusqu'au 6 »", '“I have everything up to 6”') },
         ],
         recus: [...arrivee, 4],
-        legende: 'Le serveur renvoie le morceau 4. Tout est là, dans l’ordre : le navigateur peut lire la page.',
+        legende: t(
+          'Le serveur renvoie le morceau 4. Tout est là, dans l’ordre : le navigateur peut lire la page.',
+          'The server resends piece 4. Everything is there, in order: the browser can read the page.',
+        ),
       },
     ];
 
@@ -104,15 +139,15 @@ const morceaux = ['Voi', 'ci la ', 'page ', 'de rou', 'ages.', 'net'];
       const fleche = document.createElement('span');
       fleche.className = 'fleche';
       fleche.setAttribute('aria-hidden', 'true');
-      const t = document.createElement('strong');
-      t.textContent = m.texte;
+      const nomMsg = document.createElement('strong');
+      nomMsg.textContent = m.texte;
       const d = document.createElement('span');
       d.className = 'detail';
       d.textContent = m.detail;
       const lu = document.createElement('span');
       lu.className = 'visuellement-cache';
-      lu.textContent = m.sens === 'aller' ? 'Navigateur vers serveur : ' : 'Serveur vers navigateur : ';
-      li.append(lu, t, ' ', d, fleche);
+      lu.textContent = m.sens === 'aller' ? t('Navigateur vers serveur : ', 'Browser to server: ') : t('Serveur vers navigateur : ', 'Server to browser: ');
+      li.append(lu, nomMsg, ' ', d, fleche);
       liste.append(li);
     }
 
@@ -132,7 +167,7 @@ const morceaux = ['Voi', 'ci la ', 'page ', 'de rou', 'ages.', 'net'];
       });
       let lisible = '';
       for (let k = 1; k <= morceaux.length && recus.has(k); k++) lisible += morceaux[k - 1];
-      texteRecu.textContent = recus.size ? `Lisible pour l'instant : « ${lisible || '…'} »` : '';
+      texteRecu.textContent = recus.size ? t(`Lisible pour l'instant : « ${lisible || '…'} »`, `Readable so far: “${lisible || '…'}”`) : '';
       return etapes[etape - 1].legende;
     }
 

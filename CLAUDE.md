@@ -114,6 +114,10 @@ Consignes à donner à tout agent de recherche web :
 - Animations : réutiliser `src/lib/pasapas.ts` (pas à pas, légende annoncée,
   repli `.anim-repli` sans JavaScript) et `src/lib/anim.ts` ; styles communs
   `.anim-*` dans `global.css`. Jamais de boucle infinie.
+- **Version anglaise** sous `/en/` (`langueDe(Astro.url)`, textes dans
+  `src/i18n/`) : une page traduite est déclarée dans `src/i18n/traductions.ts`,
+  ses termes dans `src/data/en/glossaire.ts` ; tout changement d'un module
+  traduit se reporte dans sa traduction. Méthode : `docs/TRADUCTION.md`.
 - `compressHTML` est désactivé dans `astro.config.mjs` : il collait les mots
   aux balises placées en début de ligne. Ne pas le réactiver.
 

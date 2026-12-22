@@ -1,0 +1,66 @@
+---
+// Glossaire anglais : entrées de src/data/en/glossaire.ts, traduction des
+// entrées françaises employées par les pages anglaises. Traduction de /glossaire/.
+import Base from '../../layouts/Base.astro';
+import MiseAJour from '../../components/MiseAJour.astro';
+import { GLOSSAIRE_EN } from '../../data/en/glossaire';
+
+// Modules anglais qui emploient chaque terme (balise <Terme>), comme sur la page française.
+const pages = import.meta.glob('./modules/*.astro', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const usages: Record<string, { titre: string; lien: string }[]> = {};
+for (const [chemin, texte] of Object.entries(pages)) {
+  const slug = chemin.replace('./modules/', '').replace('.astro', '');
+  const titre = texte.match(/<Base\s+title="([^"]+)"/)?.[1] ?? slug;
+  for (const id of new Set([...texte.matchAll(/<Terme\s+id="([^"]+)"/g)].map((m) => m[1])))
+    (usages[id] ??= []).push({ titre, lien: `/en/modules/${slug}/` });
+}
+for (const liste of Object.values(usages)) liste.sort((a, b) => a.titre.localeCompare(b.titre, 'en'));
+
+const entrees = Object.entries(GLOSSAIRE_EN).sort(([, a], [, b]) =>
+  a.terme.localeCompare(b.terme, 'en', { sensitivity: 'base' }),
+);
+---
+<Base title="Glossary" description="The words of the internet, explained simply.">
+  <h1>Glossary</h1>
+  <MiseAJour date="2026-12-22" />
+  <p>The words of the internet, explained simply. On the English pages, terms underlined with dots link here.</p>
+  <p>
+    Each definition sums up what a module explains: its sources are at the bottom of the module named under the
+    definition. This English glossary only covers the terms used by the pages already translated; the
+    <a href="/glossaire/" hreflang="fr">full glossary</a> is in French.
+  </p>
+
+  <dl class="glossaire">
+    {entrees.map(([id, e]) => (
+      <div id={id} class="entree">
+        <dt>{e.terme}</dt>
+        <dd>
+          {e.definition}
+          {usages[id]?.length ? (
+            <span class="voir">
+              Explained in:{' '}
+              {usages[id].map((u, i) => <>{i > 0 && '; '}<a href={u.lien}>{u.titre}</a></>)}
+            </span>
+          ) : null}
+          {e.voirAussi && (
+            <span class="voir">
+              See also:{' '}
+              {e.voirAussi.map((v, i) => (
+                <>{i > 0 && ', '}<a href={`#${v}`}>{GLOSSAIRE_EN[v].terme}</a></>
+              ))}
+            </span>
+          )}
+        </dd>
+      </div>
+    ))}
+  </dl>
+</Base>
+
+<style>
+  .glossaire { margin: 2rem 0; }
+  .entree { padding: 0.75rem 0; border-bottom: 1px solid var(--border); scroll-margin-top: 1rem; }
+  .entree:target { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+  dt { font-weight: 700; }
+  dd { margin: 0.25rem 0 0; }
+  .voir { display: block; color: var(--muted); font-size: 0.9rem; margin-top: 0.25rem; }
+</style>

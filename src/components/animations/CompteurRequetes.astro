@@ -7,38 +7,57 @@ const MEDIANE_REQUETES_MOBILE = 66;
 const PART_PAGES_TIERS = 92; // % de pages avec au moins un tiers
 const MEDIANE_TIERS = 27; // tiers différents, médiane du premier million de sites
 import { AUDIENCE_ACTIVE } from '../../lib/audience';
+// Bilingue (src/i18n) : textes du balisage selon l'adresse de la page, textes
+// du script selon <html lang>.
+import { langueDe, traduire } from '../../i18n';
+const t = traduire(langueDe(Astro.url));
 ---
 <div class="anim compteur" data-compteur data-mediane={MEDIANE_REQUETES}>
   <div class="anim-repli">
+    {t(
     <p>
       Une page web médiane fait {MEDIANE_REQUETES} requêtes sur ordinateur
       ({MEDIANE_REQUETES_MOBILE} sur mobile), et {PART_PAGES_TIERS} % des pages font appel à au
       moins un service tiers (Web Almanac 2024). Cette page-ci ne contacte que son propre
       serveur{AUDIENCE_ACTIVE ? ', plus sa propre mesure d’audience (Umami, sans cookie).' : ' : aucun service tiers.'}
-    </p>
+    </p>,
+    <p>
+      A median web page makes {MEDIANE_REQUETES} requests on desktop
+      ({MEDIANE_REQUETES_MOBILE} on mobile), and {PART_PAGES_TIERS}% of pages call on at
+      least one third-party service (Web Almanac 2024). This page only contacts its own
+      server{AUDIENCE_ACTIVE ? ', plus its own audience measurement (Umami, no cookies).' : ': no third-party service.'}
+    </p>,
+    )}
   </div>
 
   <div class="anim-scene" hidden>
-    <button type="button" class="anim-bouton principal" data-action="mesurer">Mesurer cette page maintenant ▶</button>
+    <button type="button" class="anim-bouton principal" data-action="mesurer">{t('Mesurer cette page maintenant ▶', 'Measure this page now ▶')}</button>
 
     <div class="comparaison">
       <section class="anim-cadre colonne ici">
-        <h4>Cette page, mesurée dans ton navigateur</h4>
-        <p class="total"><span class="nombre">—</span> requêtes</p>
+        <h4>{t('Cette page, mesurée dans ton navigateur', 'This page, measured in your browser')}</h4>
+        <p class="total"><span class="nombre">—</span> {t('requêtes', 'requests')}</p>
         <div class="carres" aria-hidden="true"></div>
         <ul class="domaines"></ul>
       </section>
       <section class="anim-cadre colonne mediane">
-        <h4>Une page web typique (médiane 2024)</h4>
-        <p class="total"><span class="nombre">{MEDIANE_REQUETES}</span> requêtes</p>
+        <h4>{t('Une page web typique (médiane 2024)', 'A typical web page (2024 median)')}</h4>
+        <p class="total"><span class="nombre">{MEDIANE_REQUETES}</span> {t('requêtes', 'requests')}</p>
         <div class="carres" aria-hidden="true">
           {Array.from({ length: MEDIANE_REQUETES }, () => <span class="carre" />)}
         </div>
+        {t(
         <p class="anim-note">
           La moitié des pages en font plus, l'autre moitié moins.
           {PART_PAGES_TIERS} % des pages appellent au moins un service tiers ; la médiane est de
           {MEDIANE_TIERS} tiers différents par page parmi le premier million de sites.
-        </p>
+        </p>,
+        <p class="anim-note">
+          Half of all pages make more, the other half fewer.
+          {PART_PAGES_TIERS}% of pages call at least one third-party service; the median is
+          {MEDIANE_TIERS} different third parties per page among the top million sites.
+        </p>,
+        )}
       </section>
     </div>
     <p class="anim-legende" aria-live="polite"></p>
@@ -47,6 +66,9 @@ import { AUDIENCE_ACTIVE } from '../../lib/audience';
 
 <script>
   import { activerScene, pause } from '../../lib/pasapas';
+  import { langueDocument, traduire } from '../../i18n/navigateur';
+
+  const t = traduire(langueDocument());
 
   document.querySelectorAll<HTMLElement>('[data-compteur]').forEach((racine) => {
     activerScene(racine);
@@ -89,19 +111,27 @@ import { AUDIENCE_ACTIVE } from '../../lib/audience';
         const li = document.createElement('li');
         const audience = hote === hoteAudience;
         const tiers = hote !== location.host && !audience;
-        li.textContent = `${hote} : ${n} ${n > 1 ? 'requêtes' : 'requête'}${audience ? ' (mesure d’audience de ce site)' : tiers ? ' (tiers)' : ' (ce site)'}`;
+        li.textContent = t(
+          `${hote} : ${n} ${n > 1 ? 'requêtes' : 'requête'}${audience ? ' (mesure d’audience de ce site)' : tiers ? ' (tiers)' : ' (ce site)'}`,
+          `${hote}: ${n} ${n > 1 ? 'requests' : 'request'}${audience ? ' (this site’s audience measurement)' : tiers ? ' (third party)' : ' (this site)'}`,
+        );
         if (tiers) li.classList.add('tiers');
         domaines.append(li);
       });
       const nbTiers = [...parDomaine.keys()].filter((h) => h !== location.host && h !== hoteAudience).length;
       const avecAudience = parDomaine.has(hoteAudience);
-      legende.textContent =
+      legende.textContent = t(
         `Mesuré à l'instant : ${entrees.length} requêtes, vers ${parDomaine.size} ${parDomaine.size > 1 ? 'domaines' : 'domaine'}` +
-        (avecAudience ? ' (dont celui de la mesure d’audience de ce site)' : '') +
-        (nbTiers ? `, dont ${nbTiers} tiers.` : ', aucun service tiers : ni publicité, ni pisteur, ni réseau social.') +
-        ' Recharge la page et mesure à nouveau : les fichiers repris du cache restent comptés, mais ils ne sont pas retéléchargés.';
+          (avecAudience ? ' (dont celui de la mesure d’audience de ce site)' : '') +
+          (nbTiers ? `, dont ${nbTiers} tiers.` : ', aucun service tiers : ni publicité, ni pisteur, ni réseau social.') +
+          ' Recharge la page et mesure à nouveau : les fichiers repris du cache restent comptés, mais ils ne sont pas retéléchargés.',
+        `Measured just now: ${entrees.length} requests, to ${parDomaine.size} ${parDomaine.size > 1 ? 'domains' : 'domain'}` +
+          (avecAudience ? ' (including this site’s audience measurement)' : '') +
+          (nbTiers ? `, including ${nbTiers} third ${nbTiers > 1 ? 'parties' : 'party'}.` : ', no third-party service: no ads, no tracker, no social network.') +
+          ' Reload the page and measure again: files taken from the cache are still counted, but they are not downloaded again.',
+      );
       bouton.disabled = false;
-      bouton.textContent = '↺ Mesurer à nouveau';
+      bouton.textContent = t('↺ Mesurer à nouveau', '↺ Measure again');
     });
   });
 </script>

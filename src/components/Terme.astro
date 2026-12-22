@@ -2,17 +2,24 @@
 // Terme du glossaire, cliquable partout : <Terme id="dns">DNS</Terme>.
 // Le lien mène à la page Glossaire ; la définition s'affiche au survol
 // ou au focus clavier. Un id inconnu fait échouer la construction du site.
+// Sur une page anglaise, la définition vient du glossaire anglais
+// (src/data/en/glossaire.ts) et le lien mène à /en/glossary/ : un terme sans
+// traduction fait aussi échouer la construction.
 import { entree } from '../data/glossaire';
+import { entreeEn } from '../data/en/glossaire';
+import { langueDe } from '../i18n';
 
 interface Props {
   id: string;
 }
 
 const { id } = Astro.props;
-const e = entree(id);
+const en = langueDe(Astro.url) === 'en';
+const e = en ? entreeEn(id) : entree(id);
+const page = en ? '/en/glossary/' : '/glossaire/';
 const idBulle = `def-${id}-${Math.random().toString(36).slice(2, 8)}`;
 ---
-<span class="terme"><a href={`/glossaire/#${id}`} aria-describedby={idBulle}><slot>{e.terme}</slot></a><span class="bulle" role="tooltip" id={idBulle} data-pagefind-ignore><strong>{e.terme}</strong> — {e.definition}</span></span>
+<span class="terme"><a href={`${page}#${id}`} aria-describedby={idBulle}><slot>{e.terme}</slot></a><span class="bulle" role="tooltip" id={idBulle} data-pagefind-ignore><strong>{e.terme}</strong> — {e.definition}</span></span>
 
 <style>
   .terme { position: relative; }

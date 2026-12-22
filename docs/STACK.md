@@ -17,7 +17,7 @@ Un hébergement cPanel mutualisé sert très bien des **fichiers statiques**
 | Schémas | **Mermaid** | Diagrammes en texte, faciles à maintenir |
 | IA dans le navigateur | **Transformers.js** ou modèle maison minuscule | Démonstrations sans serveur |
 | Recherche | **[Pagefind](https://pagefind.app)** (index fabriqué après `astro build`, servi dans `/pagefind/`) | Recherche plein texte sans serveur ni service tiers ; ce qui est indexé : le `<main>` des pages (`data-pagefind-body`), sauf les sources, réglages, bulles du glossaire (`data-pagefind-ignore`) ; une page s'exclut avec `<Base indexer={false}>` |
-| Langues | i18n d'Astro (FR d'abord, EN ensuite) | Prévu dès le départ, ajouté plus tard |
+| Langues | i18n d'Astro : français sans préfixe, anglais sous `/en/` ; textes d'interface et aides dans `src/i18n/`, pages traduites déclarées dans `src/i18n/traductions.ts` (liens `hreflang`) | Version anglaise commencée en décembre 2026 avec un module pilote : voir [`TRADUCTION.md`](TRADUCTION.md) |
 | Mesure d'audience | **Umami** auto-hébergé, sans cookie, `data-do-not-track`, limité aux domaines `rouages.net` (`src/lib/audience.ts`) ; ajouté seulement à la version de production si `PUBLIC_UMAMI_SRC` et `PUBLIC_UMAMI_WEBSITE_ID` sont définies dans les Variables (ou les Secrets) du dépôt ; le journal du déploiement dit si la mesure est active (les tests tournent sans) | Cohérent avec le propos : des totaux, pas de suivi des personnes |
 
 ### Mesure d'audience et CNIL

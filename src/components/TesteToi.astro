@@ -4,26 +4,28 @@
 // avec sa réponse repliée et un lien vers l'étape qui l'explique. Pas de score :
 // l'élève vérifie seul·e ce qu'il ou elle a retenu. À l'impression, les réponses
 // restent repliées (la feuille sert d'exercice).
+// Sur une page anglaise, les questions viennent de src/data/en/questions.ts.
 import { ficheProf } from '../data/profs';
+import { QUESTIONS_EN } from '../data/en/questions';
+import { langueDe, textes } from '../i18n';
 
 interface Props { slug: string }
 const { slug } = Astro.props;
-const fiche = ficheProf(slug);
-if (!fiche) throw new Error(`TesteToi : pas de questions pour « ${slug} » dans src/data/profs.ts`);
+const langue = langueDe(Astro.url);
+const t = textes(langue);
+const fiche = langue === 'en' ? QUESTIONS_EN[slug] : ficheProf(slug);
+if (!fiche) throw new Error(`TesteToi : pas de questions pour « ${slug} » dans ${langue === 'en' ? 'src/data/en/questions.ts' : 'src/data/profs.ts'}`);
 ---
 <aside class="teste-toi" aria-labelledby="titre-teste-toi">
-  <h3 id="titre-teste-toi"><span aria-hidden="true">✍️ </span>Teste-toi</h3>
-  <p>
-    Trois questions pour vérifier ce que tu as retenu. Réponds de tête ou par écrit,
-    puis déplie la réponse pour comparer. Pas de note : c'est pour toi.
-  </p>
+  <h3 id="titre-teste-toi"><span aria-hidden="true">✍️ </span>{t.testeToi}</h3>
+  <p>{t.testeToiIntro}</p>
   <ol>
     {fiche.questions.map((q) => (
       <li>
         <details class="reponse">
-          <summary><span class="question">{q.q}</span> <span class="voir">Voir la réponse</span></summary>
+          <summary><span class="question">{q.q}</span> <span class="voir">{t.voirReponse}</span></summary>
           <p>{q.r}</p>
-          <p class="revoir">Pour revoir : <a href={`#${q.etape}`}>{fiche.titresEtapes[q.etape]}</a></p>
+          <p class="revoir">{t.pourRevoir} <a href={`#${q.etape}`}>{fiche.titresEtapes[q.etape]}</a></p>
         </details>
       </li>
     ))}

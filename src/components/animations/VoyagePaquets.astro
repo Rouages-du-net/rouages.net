@@ -19,6 +19,12 @@
 // « n ≈ 1,47 » : Antesberger et al., 2023, voir docs/sources/entree-a-la-page.md ;
 // pour le délai, c'est l'indice de groupe qui compte, du même ordre).
 // Les vrais câbles sont plus longs.
+//
+// Bilingue (src/i18n) : textes du balisage selon l'adresse de la page, textes
+// du script selon <html lang>.
+import { langueDe, nombreLisible, traduire } from '../../i18n';
+const langue = langueDe(Astro.url);
+const t = traduire(langue);
 
 const C_VIDE = 299792.458; // km/s, valeur exacte (définition du mètre, SI)
 const INDICE_FIBRE = 1.47;
@@ -28,21 +34,21 @@ const retourMs = Math.round(((2 * DISTANCE_PARIS_NY) / (C_VIDE / INDICE_FIBRE)) 
 const vitesseFibre = Math.round(C_VIDE / INDICE_FIBRE / 1000) * 1000;
 
 const noeuds = [
-  { id: 'box', nom: 'Ta box', sous: 'chez toi', x: 70, y: 170, role: 'client' },
-  { id: 'fai1', nom: 'Ton fournisseur', sous: 'routeur, Lyon', x: 225, y: 85, role: 'reseau' },
-  { id: 'fai2', nom: 'Ton fournisseur', sous: 'routeur, Marseille', x: 225, y: 255, role: 'reseau' },
+  { id: 'box', nom: t('Ta box', 'Your box'), sous: t('chez toi', 'at home'), x: 70, y: 170, role: 'client' },
+  { id: 'fai1', nom: t('Ton fournisseur', 'Your provider'), sous: t('routeur, Lyon', 'router, Lyon'), x: 225, y: 85, role: 'reseau' },
+  { id: 'fai2', nom: t('Ton fournisseur', 'Your provider'), sous: t('routeur, Marseille', 'router, Marseille'), x: 225, y: 255, role: 'reseau' },
   // Un point d'échange est un grand commutateur (couche 2) : il ne
   // décrémente pas le TTL et n'apparaît pas comme un saut de traceroute.
-  { id: 'ixp', nom: "Point d'échange", sous: 'Paris', x: 400, y: 85, role: 'reseau', commutateur: true },
-  { id: 'transit', nom: 'Opérateur de transit', sous: 'liaison payante', x: 400, y: 255, role: 'reseau' },
-  { id: 'heb', nom: 'Hébergeur', sous: 'routeur du datacenter', x: 565, y: 170, role: 'reseau', mode: 'fr' },
-  { id: 'srv', nom: 'Serveur', sous: 'rouages.net', x: 720, y: 170, role: 'serveur', mode: 'fr' },
+  { id: 'ixp', nom: t("Point d'échange", 'Exchange point'), sous: 'Paris', x: 400, y: 85, role: 'reseau', commutateur: true },
+  { id: 'transit', nom: t('Opérateur de transit', 'Transit operator'), sous: t('liaison payante', 'paid link'), x: 400, y: 255, role: 'reseau' },
+  { id: 'heb', nom: t('Hébergeur', 'Web host'), sous: t('routeur du datacenter', 'data centre router'), x: 565, y: 170, role: 'reseau', mode: 'fr' },
+  { id: 'srv', nom: t('Serveur', 'Server'), sous: 'rouages.net', x: 720, y: 170, role: 'serveur', mode: 'fr' },
   // Variante lointaine. Un câble n'est pas un routeur : la lumière le
   // traverse (amplifiée en chemin) sans que le TTL change.
-  { id: 'ca', nom: 'Câble sous-marin', sous: 'Atlantique, route A', x: 565, y: 85, role: 'cable', mode: 'ny', transparent: 'pas un routeur, TTL inchangé' },
-  { id: 'cb', nom: 'Câble sous-marin', sous: 'Atlantique, route B', x: 565, y: 255, role: 'cable', mode: 'ny', transparent: 'pas un routeur, TTL inchangé' },
-  { id: 'nyr', nom: 'Routeur', sous: 'New York', x: 720, y: 110, role: 'reseau', mode: 'ny' },
-  { id: 'srvny', nom: 'Serveur', sous: 'à New York', x: 720, y: 235, role: 'serveur', mode: 'ny' },
+  { id: 'ca', nom: t('Câble sous-marin', 'Submarine cable'), sous: t('Atlantique, route A', 'Atlantic, route A'), x: 565, y: 85, role: 'cable', mode: 'ny', transparent: t('pas un routeur, TTL inchangé', 'not a router, TTL unchanged') },
+  { id: 'cb', nom: t('Câble sous-marin', 'Submarine cable'), sous: t('Atlantique, route B', 'Atlantic, route B'), x: 565, y: 255, role: 'cable', mode: 'ny', transparent: t('pas un routeur, TTL inchangé', 'not a router, TTL unchanged') },
+  { id: 'nyr', nom: t('Routeur', 'Router'), sous: 'New York', x: 720, y: 110, role: 'reseau', mode: 'ny' },
+  { id: 'srvny', nom: t('Serveur', 'Server'), sous: t('à New York', 'in New York'), x: 720, y: 235, role: 'serveur', mode: 'ny' },
 ];
 
 const liens: [string, string][] = [
@@ -69,6 +75,7 @@ const nom = (id: string) => {
 const etiquetteLien = ([a, b]: [string, string]) => `${nom(a)} – ${nom(b)}`;
 ---
 <div class="voyage" data-voyage data-noeuds={JSON.stringify(noeuds)} data-liens={JSON.stringify(liens)} data-delai={JSON.stringify({ allerMs, retourMs, vitesseFibre })}>
+  {t(
   <div class="texte-etapes">
     <p>
       Sans coupure, le paquet quitte ton ordinateur avec un TTL de 64 (le nombre de routeurs qu'il a encore le droit de traverser ; la valeur de départ dépend du système, 64 est fréquent), passe par ta
@@ -85,17 +92,35 @@ const etiquetteLien = ([a, b]: [string, string]) => `${nom(a)} – ${nom(b)}`;
       {vitesseFibre.toLocaleString('fr-FR')} km/s), les quelque 5 800 km en ligne droite
       demandent au moins {allerMs} ms à l'aller et {retourMs} ms pour l'aller-retour.
     </p>
-  </div>
+  </div>,
+  <div class="texte-etapes">
+    <p>
+      With no cut, the packet leaves your computer with a TTL of 64 (the number of routers it is still allowed to cross; the starting value depends on the system, 64 is common), goes through your
+      box, your internet provider’s router in Lyon, the exchange point in
+      Paris, enters the web host’s network and reaches the server. Every router it crosses, box
+      included, lowers its TTL by 1; the exchange point, though, is a big switch
+      that doesn’t count as a hop. The packet arrives with a TTL of 61. If the
+      Lyon – Paris link is cut, the routers find another route, for example through
+      Marseille and a transit operator.
+    </p>
+    <p>
+      If the server is in New York, the packet crosses the Atlantic through a submarine
+      cable. Even at the speed of light in fibre (about
+      {nombreLisible(vitesseFibre, 'en')} km/s), the 5,800 or so kilometres as the crow flies
+      take at least {allerMs} ms one way and {retourMs} ms for the round trip.
+    </p>
+  </div>,
+  )}
 
   <div class="scene" hidden>
     <fieldset class="destination">
-      <legend>Où est le serveur ?</legend>
-      <label><input type="radio" name="voyage-dest" value="fr" checked /> En France</label>
-      <label><input type="radio" name="voyage-dest" value="ny" /> À New York (de l'autre côté de l'Atlantique)</label>
+      <legend>{t('Où est le serveur ?', 'Where is the server?')}</legend>
+      <label><input type="radio" name="voyage-dest" value="fr" checked /> {t('En France', 'In France')}</label>
+      <label><input type="radio" name="voyage-dest" value="ny" /> {t("À New York (de l'autre côté de l'Atlantique)", 'In New York (across the Atlantic)')}</label>
     </fieldset>
     <div class="cadre">
       <svg viewBox="0 0 790 330" role="img" aria-labelledby="voyage-titre">
-        <title id="voyage-titre">Réseau simplifié entre ta box et le serveur, avec plusieurs routes possibles.</title>
+        <title id="voyage-titre">{t('Réseau simplifié entre ta box et le serveur, avec plusieurs routes possibles.', 'Simplified network between your box and the server, with several possible routes.')}</title>
         <g class="liens">
           {liens.map(([a, b], i) => {
             const na = noeuds.find((n) => n.id === a)!;
@@ -104,7 +129,7 @@ const etiquetteLien = ([a, b]: [string, string]) => `${nom(a)} – ${nom(b)}`;
               <g class="lien" data-lien={i} data-mode={[na, nb].find((n) => 'mode' in n)?.mode}>
                 <line class="trait" x1={na.x} y1={na.y} x2={nb.x} y2={nb.y} />
                 <line class="zone" x1={na.x} y1={na.y} x2={nb.x} y2={nb.y}>
-                  <title>Couper ou rétablir : {etiquetteLien([a, b])}</title>
+                  <title>{t('Couper ou rétablir : ', 'Cut or restore: ')}{etiquetteLien([a, b])}</title>
                 </line>
                 <text class="coupure" x={(na.x + nb.x) / 2} y={(na.y + nb.y) / 2 + 6}>✕</text>
               </g>
@@ -128,12 +153,12 @@ const etiquetteLien = ([a, b]: [string, string]) => `${nom(a)} – ${nom(b)}`;
     <p class="route" aria-live="polite"></p>
 
     <div class="commandes">
-      <button type="button" data-action="envoyer" class="principal">Envoyer un paquet ▶</button>
-      <button type="button" data-action="retablir">↺ Rétablir tous les liens</button>
+      <button type="button" data-action="envoyer" class="principal">{t('Envoyer un paquet ▶', 'Send a packet ▶')}</button>
+      <button type="button" data-action="retablir">{t('↺ Rétablir tous les liens', '↺ Restore all links')}</button>
     </div>
 
     <details class="couper">
-      <summary>Coupe un lien (ou clique sur un trait du schéma)</summary>
+      <summary>{t('Coupe un lien (ou clique sur un trait du schéma)', 'Cut a link (or click a line in the diagram)')}</summary>
       <ul>
         {liens.map((l, i) => (
           <li data-mode={noeuds.find((n) => (n.id === l[0] || n.id === l[1]) && 'mode' in n)?.mode}>
@@ -144,7 +169,7 @@ const etiquetteLien = ([a, b]: [string, string]) => `${nom(a)} – ${nom(b)}`;
     </details>
 
     <div class="traceroute">
-      <p class="titre-trace">Ce que verrait <code>traceroute</code> :</p>
+      <p class="titre-trace">{t('Ce que verrait', 'What')} <code>traceroute</code> {t(':', 'would see:')}</p>
       <ol class="sauts"></ol>
     </div>
   </div>
@@ -152,6 +177,11 @@ const etiquetteLien = ([a, b]: [string, string]) => `${nom(a)} – ${nom(b)}`;
 
 <script>
   import { deplacer, mouvementReduit } from '../../lib/anim';
+  // Pas d'import de src/i18n/ : ce script n'utilise pas pasapas, un import
+  // ajouterait une requête (voir src/i18n/navigateur.ts).
+  const enAnglais = document.documentElement.lang === 'en';
+  const t = <T,>(fr: T, en: T): T => (enAnglais ? en : fr);
+  const nombreLisible = (n: number, l: 'fr' | 'en') => n.toLocaleString(l === 'en' ? 'en-GB' : 'fr-FR');
 
   interface Noeud {
     id: string; nom: string; sous: string; x: number; y: number;
@@ -231,8 +261,11 @@ const etiquetteLien = ([a, b]: [string, string]) => `${nom(a)} – ${nom(b)}`;
         cb.checked = coupes.has(Number(cb.dataset.lienCase));
       });
       route.textContent = c
-        ? `Route actuelle : ${c.map(nom).join(' → ')}.`
-        : "Plus aucune route : le serveur est injoignable. Ton navigateur finira par abandonner (Chrome affiche « … a mis trop de temps à répondre »).";
+        ? `${t('Route actuelle : ', 'Current route: ')}${c.map(nom).join(' → ')}.`
+        : t(
+            'Plus aucune route : le serveur est injoignable. Ton navigateur finira par abandonner (Chrome affiche « … a mis trop de temps à répondre »).',
+            'No route left: the server can’t be reached. Your browser will eventually give up (Chrome shows “… took too long to respond”).',
+          );
       envoyer.disabled = !c || enCours;
     }
 
@@ -258,7 +291,7 @@ const etiquetteLien = ([a, b]: [string, string]) => `${nom(a)} – ${nom(b)}`;
       let numero = 1;
       const premier = document.createElement('li');
       premier.value = numero;
-      premier.textContent = `${nom('box')} — TTL ramené de 64 à 63`;
+      premier.textContent = `${nom('box')} — ${t('TTL ramené de 64 à 63', 'TTL lowered from 64 to 63')}`;
       sauts.append(premier);
       for (let i = 1; i < c.length; i++) {
         await deplacer(paquet, ancre(c[i - 1]), ancre(c[i]), 650);
@@ -273,11 +306,13 @@ const etiquetteLien = ([a, b]: [string, string]) => `${nom(a)} – ${nom(b)}`;
           // Invisible pour traceroute : on l'indique à part, sans numéro.
           li.className = 'hors-saut';
           li.textContent = n.commutateur
-            ? `(${nom(c[i])} : grand commutateur, ne compte pas comme un saut, TTL inchangé)`
-            : `(${nom(c[i])} : ${n.transparent})`;
+            ? t(`(${nom(c[i])} : grand commutateur, ne compte pas comme un saut, TTL inchangé)`, `(${nom(c[i])}: a big switch, doesn’t count as a hop, TTL unchanged)`)
+            : `(${nom(c[i])}${t(' : ', ': ')}${n.transparent})`;
         } else {
           li.value = ++numero;
-          li.textContent = arrive ? `${nom(c[i])} : arrivé avec un TTL de ${ttl} !` : `${nom(c[i])} — TTL ramené à ${ttl}`;
+          li.textContent = arrive
+            ? t(`${nom(c[i])} : arrivé avec un TTL de ${ttl} !`, `${nom(c[i])}: arrived with a TTL of ${ttl}!`)
+            : `${nom(c[i])} — ${t('TTL ramené à', 'TTL lowered to')} ${ttl}`;
         }
         sauts.append(li);
         if (!mouvementReduit()) await new Promise((r) => setTimeout(r, 200));
@@ -285,10 +320,14 @@ const etiquetteLien = ([a, b]: [string, string]) => `${nom(a)} – ${nom(b)}`;
       enCours = false;
       dessiner();
       if (dest === 'ny') {
-        route.textContent =
+        route.textContent = t(
           `Traversée de l'Atlantique : environ 5 800 km en ligne droite. Même à la vitesse de la lumière dans la fibre ` +
-          `(environ ${delai.vitesseFibre.toLocaleString('fr-FR')} km/s), il faut au moins ${delai.allerMs} ms pour l'aller ` +
-          `et ${delai.retourMs} ms pour l'aller-retour. Les vrais câbles, plus longs que la ligne droite, en ajoutent encore.`;
+            `(environ ${nombreLisible(delai.vitesseFibre, 'fr')} km/s), il faut au moins ${delai.allerMs} ms pour l'aller ` +
+            `et ${delai.retourMs} ms pour l'aller-retour. Les vrais câbles, plus longs que la ligne droite, en ajoutent encore.`,
+          `Crossing the Atlantic: about 5,800 km as the crow flies. Even at the speed of light in fibre ` +
+            `(about ${nombreLisible(delai.vitesseFibre, 'en')} km/s), it takes at least ${delai.allerMs} ms one way ` +
+            `and ${delai.retourMs} ms for the round trip. Real cables, longer than the straight line, add even more.`,
+        );
       }
     }
 

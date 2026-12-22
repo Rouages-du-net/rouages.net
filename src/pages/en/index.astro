@@ -1,0 +1,66 @@
+---
+// Accueil de la version anglaise : ce qu'est le site, ce qui est déjà traduit,
+// et le lien vers le site français. Traduction (courte) de la page d'accueil.
+import Base from '../../layouts/Base.astro';
+import MiseAJour from '../../components/MiseAJour.astro';
+import Rouage from '../../components/Rouage.astro';
+---
+<Base
+  title="The internet, computing and AI, gear by gear"
+  description="The internet, computing and AI explained with animations, without hiding the real technology. The English version starts with one module: what happens between pressing Enter and seeing a page."
+>
+  <p class="tag" data-pagefind-ignore>English version · just beginning</p>
+  <h1>Les rouages du net <span class="sous-titre">(“the gears of the net”)</span></h1>
+  <MiseAJour date="2026-12-22" />
+
+  <p class="chapo">
+    What happens between your click and the page? Who decides the rules of the internet? Here, we take the machine
+    apart <strong>gear by gear</strong>, with the real commands, the real sources, and animations you can play with.
+  </p>
+
+  <section class="carte" aria-labelledby="titre-module">
+    <Rouage class="rouage-carte" />
+    <h2 id="titre-module"><a href="/en/modules/entree-a-la-page/">From Enter to the page</a></h2>
+    <p>
+      You type <code>rouages.net</code> and press <kbd>Enter</kbd>. About a second later, the page is there. In between:
+      the DNS, your box, TCP, TLS, routers and submarine cables, a server, and the browser drawing pixels. Nine
+      steps, three reading levels (🟢 discovery, 🟡 curious, 🔴 engineer) and an animation at every step.
+    </p>
+  </section>
+
+  <h2>What is this site?</h2>
+  <p>
+    <em>Les rouages du net</em> is a French, non-commercial educational site about the internet, computing and AI.
+    It explains things with animations you can control, but never hides the real technology: the engineer level
+    shows the actual protocols, RFC numbers and commands. Every fact is sourced and every page shows the date it
+    was last checked. No ads, no cookies, no third-party resources.
+  </p>
+  <p>
+    The English version is just beginning, with this first module and a <a href="/en/glossary/">glossary</a> of the
+    words it uses. Its examples stay those of the French original: some details (French regulators, site blocking
+    in France) are about France, and say so.
+  </p>
+  <p>
+    Everything else (more than forty modules, games, timelines, a teachers’ corner) is in French:
+    <a href="/" hreflang="fr" lang="fr">Les rouages du net, en français</a>.
+  </p>
+</Base>
+
+<style>
+  h1 .sous-titre { display: block; font-size: 1.1rem; font-weight: 400; color: var(--muted); margin-top: 0.25rem; }
+  .chapo { font-size: 1.15rem; max-width: var(--mesure); }
+  main > p:not(.chapo) { max-width: var(--mesure); }
+  .carte {
+    position: relative;
+    max-width: var(--mesure);
+    margin: 2rem 0;
+    padding: 1rem 1.25rem;
+    background: var(--card);
+    border: 2px solid var(--fg);
+    border-radius: 0.9rem;
+    box-shadow: var(--ombre);
+  }
+  .carte h2 { margin: 0 0 0.5rem; font-size: 1.35rem; }
+  .carte p { margin: 0; }
+  .carte :global(.rouage-carte) { float: right; width: 2.5rem; height: 2.5rem; color: var(--accent); margin-left: 0.75rem; }
+</style>

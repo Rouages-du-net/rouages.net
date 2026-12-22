@@ -2,17 +2,31 @@
 // Choix du mode de lecture d'un module : une étape par écran (par défaut) ou
 // tout sur une seule page. Mémorisé dans le navigateur. Sans JavaScript, le
 // sélecteur reste caché et la page se lit d'un bloc. Voir src/lib/ecrans.ts.
+import { langueDe, textes } from '../i18n';
+const t = textes(langueDe(Astro.url));
 ---
-<fieldset class="mode-lecture" hidden>
-  <legend>Mode de lecture</legend>
-  <label><input type="radio" name="lecture" value="ecrans" /> <span>Une étape par écran</span></label>
-  <label><input type="radio" name="lecture" value="continu" /> <span>Tout sur une page</span></label>
+<fieldset
+  class="mode-lecture"
+  hidden
+  data-changer-etape={t.changerEtape}
+  data-etape-precedente={t.etapePrecedente}
+  data-etape-suivante={t.etapeSuivante}
+>
+  <legend>{t.modeLecture}</legend>
+  <label><input type="radio" name="lecture" value="ecrans" /> <span>{t.uneEtapeParEcran}</span></label>
+  <label><input type="radio" name="lecture" value="continu" /> <span>{t.toutSurUnePage}</span></label>
 </fieldset>
 
 <script>
   import { initialiserEcrans, modeLecture, type ModeLecture } from '../lib/ecrans';
 
-  const changer = initialiserEcrans();
+  // Libellés dans la langue de la page (voir src/lib/ecrans.ts).
+  const d = document.querySelector<HTMLFieldSetElement>('.mode-lecture')?.dataset ?? {};
+  const changer = initialiserEcrans({
+    changerEtape: d.changerEtape ?? '',
+    etapePrecedente: d.etapePrecedente ?? '',
+    etapeSuivante: d.etapeSuivante ?? '',
+  });
   document.querySelectorAll<HTMLFieldSetElement>('.mode-lecture').forEach((f) => {
     f.hidden = false;
     f.querySelectorAll<HTMLInputElement>('input').forEach((i) => {

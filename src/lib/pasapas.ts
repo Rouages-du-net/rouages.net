@@ -10,6 +10,8 @@
 // renvoie le texte de la légende. Il peut être asynchrone (animation) :
 // les boutons sont désactivés pendant ce temps.
 
+import { ETAPE_SUR, langueDocument } from '../i18n/navigateur';
+
 export interface PasAPas {
   aller(etape: number): Promise<void>;
   etape(): number;
@@ -41,7 +43,7 @@ export function pasAPas(
     occupe = true;
     majBoutons();
     const texte = await rendre(courante, avance);
-    if (legende) legende.textContent = `Étape ${courante} sur ${total()}\u00a0: ${texte}`;
+    if (legende) legende.textContent = `${ETAPE_SUR[langueDocument()](courante, total())}${texte}`;
     occupe = false;
     majBoutons();
   }

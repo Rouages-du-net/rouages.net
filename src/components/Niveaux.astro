@@ -7,10 +7,12 @@
 //   </Niveaux>
 // Seul le niveau choisi par <SelecteurNiveau> est affiché ; un bouton
 // permet de voir les trois niveaux du bloc. Sans JavaScript, tout est visible.
+import { langueDe, textes } from '../i18n';
+const t = textes(langueDe(Astro.url));
 const niveaux = [
-  { n: 1, slot: 'decouverte', label: '🟢 Découverte' },
-  { n: 2, slot: 'curieux', label: '🟡 Curieux' },
-  { n: 3, slot: 'ingenieur', label: '🔴 Ingénieur' },
+  { n: 1, slot: 'decouverte', label: t.niveaux[0] },
+  { n: 2, slot: 'curieux', label: t.niveaux[1] },
+  { n: 3, slot: 'ingenieur', label: t.niveaux[2] },
 ].filter((niv) => Astro.slots.has(niv.slot));
 
 const rendus = await Promise.all(niveaux.map((niv) => Astro.slots.render(niv.slot)));
@@ -22,17 +24,21 @@ const rendus = await Promise.all(niveaux.map((niv) => Astro.slots.render(niv.slo
       <Fragment set:html={rendus[i]} />
     </section>
   ))}
-  <button type="button" class="tout-voir" hidden aria-expanded="false">Voir les trois niveaux</button>
+  <button type="button" class="tout-voir" hidden aria-expanded="false" data-revenir={t.revenirMonNiveau}>{t.voirTroisNiveaux}</button>
 </div>
 
 <script>
+  // Les deux libellés viennent du bouton (langue de la page) : pas d'import,
+  // le script reste intégré à la page.
   document.querySelectorAll<HTMLButtonElement>('.niveaux .tout-voir').forEach((b) => {
+    const voir = b.textContent ?? '';
+    const revenir = b.dataset.revenir ?? voir;
     b.hidden = false;
     b.addEventListener('click', () => {
       const bloc = b.closest('.niveaux')!;
       const ouvert = bloc.classList.toggle('ouvert');
       b.setAttribute('aria-expanded', String(ouvert));
-      b.textContent = ouvert ? 'Revenir à mon niveau' : 'Voir les trois niveaux';
+      b.textContent = ouvert ? revenir : voir;
     });
   });
 </script>
