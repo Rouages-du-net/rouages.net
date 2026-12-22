@@ -2,6 +2,10 @@
 // d'écran par la bulle `[data-clin]` (role="status"), ignorés quand on écrit
 // dans un champ, sans animation si l'utilisateur réduit les mouvements.
 
+// Pas d'import de src/i18n/ (voir src/lib/ecrans.ts) : le choix de la langue
+// tient en une ligne, comme traduire() dans src/i18n/index.ts.
+const enAnglais = document.documentElement.lang === 'en';
+const tr = <T,>(fr: T, en: T): T => (enAnglais ? en : fr);
 const bulle = () => document.querySelector<HTMLElement>('[data-clin]');
 let minuterie: number | undefined;
 
@@ -32,8 +36,8 @@ function basculerPhosphore(actif?: boolean) {
   if (on) html.setAttribute('data-phosphore', ''); else html.removeAttribute('data-phosphore');
   try { if (on) sessionStorage.setItem('rouages-phosphore', '1'); else sessionStorage.removeItem('rouages-phosphore'); } catch { /* stockage indisponible */ }
   clin(on
-    ? 'Mode phosphore activé : bienvenue en 1983. Échap ou le même code pour revenir.'
-    : 'Retour au XXIᵉ siècle.');
+    ? tr('Mode phosphore activé : bienvenue en 1983. Échap ou le même code pour revenir.', 'Phosphor mode on: welcome to 1983. Escape or the same code to go back.')
+    : tr('Retour au XXIᵉ siècle.', 'Back to the 21st century.'));
 }
 
 document.addEventListener('keydown', (e) => {
@@ -46,7 +50,7 @@ document.addEventListener('keydown', (e) => {
     tape = (tape + e.key.toLowerCase()).slice(-4);
     if (tape === 'sudo') {
       tape = '';
-      clin('[sudo] Mot de passe de visiteur·se : … visiteur·se n’est pas dans le fichier sudoers. (Promis, on ne le dira à personne.)');
+      clin(tr('[sudo] Mot de passe de visiteur·se : … visiteur·se n’est pas dans le fichier sudoers. (Promis, on ne le dira à personne.)', '[sudo] password for visitor: … visitor is not in the sudoers file. (Don’t worry, we won’t tell anyone.)'));
     }
   }
 });
@@ -57,7 +61,10 @@ try { if (sessionStorage.getItem('rouages-phosphore')) document.documentElement.
 // s'emballent. Le logo est un lien vers l'accueil : sur l'accueil, il ne
 // recharge plus la page ; ailleurs, le premier clic y ramène et le compte est
 // gardé quelques secondes (sessionStorage), pour que les clics suivants comptent.
-const SECRET_RFC = 'Rouage secret débloqué ☕ Le 1ᵉʳ avril 1998, la RFC 2324 décrit un protocole pour piloter des cafetières par internet. Une théière à qui l’on demande du café doit répondre « 418 I’m a teapot ».';
+const SECRET_RFC = tr(
+  'Rouage secret débloqué ☕ Le 1ᵉʳ avril 1998, la RFC 2324 décrit un protocole pour piloter des cafetières par internet. Une théière à qui l’on demande du café doit répondre « 418 I’m a teapot ».',
+  'Secret gear unlocked ☕ On 1 April 1998, RFC 2324 described a protocol for controlling coffee pots over the internet. A teapot asked to brew coffee must answer “418 I’m a teapot”.',
+);
 const CLE_CLICS = 'rouages-clics';
 const lireClics = () => {
   try {
@@ -87,7 +94,7 @@ function clicRouage() {
 }
 document.querySelectorAll<HTMLElement>('[data-rouages-secrets]').forEach((scene) => scene.addEventListener('click', clicRouage));
 document.querySelectorAll<HTMLAnchorElement>('[data-logo]').forEach((logo) => logo.addEventListener('click', (e) => {
-  if (location.pathname === '/') {
+  if (location.pathname === '/' || location.pathname === '/en/') {
     e.preventDefault(); // déjà sur l'accueil : pas de rechargement
     clicRouage();
   } else {
@@ -97,7 +104,10 @@ document.querySelectorAll<HTMLAnchorElement>('[data-logo]').forEach((logo) => lo
 
 // 6. Pour les curieux·ses qui ouvrent la console.
 console.info(
-  '%c⚙ Les rouages du net %c\nTu lis la console ? Tu es des nôtres.\nEssaie ↑ ↑ ↓ ↓ ← → ← → B A sur n’importe quelle page.',
+  tr(
+    '%c⚙ Les rouages du net %c\nTu lis la console ? Tu es des nôtres.\nEssaie ↑ ↑ ↓ ↓ ← → ← → B A sur n’importe quelle page.',
+    '%c⚙ Les rouages du net %c\nReading the console? You’re one of us.\nTry ↑ ↑ ↓ ↓ ← → ← → B A on any page.',
+  ),
   'font: 700 16px sans-serif',
   'font: 13px monospace',
 );

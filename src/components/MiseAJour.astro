@@ -7,12 +7,15 @@ interface Props {
   date: string; // ISO, ex. '2026-10-16'
   evolutif?: string | boolean; // ex. 'procès en cours, règles européennes', ou seulement `evolutif`
 }
+import { dateLisible, langueDe, textes } from '../i18n';
 const { date, evolutif } = Astro.props;
-const lisible = new Date(date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const langue = langueDe(Astro.url);
+const t = textes(langue);
+const lisible = dateLisible(date, langue);
 ---
 <p class={`maj${evolutif ? ' evolutif' : ''}`} data-pagefind-ignore>
-  {evolutif && <span aria-hidden="true">⏳ </span>}Mis à jour le <time datetime={date}>{lisible}</time>.
-  {evolutif && <>Ce sujet évolue vite{typeof evolutif === 'string' && ` (${evolutif})`} : vérifie s'il y a du nouveau depuis cette date.</>}
+  {evolutif && <span aria-hidden="true">⏳ </span>}{t.misAJour} <time datetime={date}>{lisible}</time>.
+  {evolutif && <>{t.evolutif(typeof evolutif === 'string' ? ` (${evolutif})` : '')}</>}
 </p>
 
 <style>

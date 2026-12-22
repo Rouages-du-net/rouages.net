@@ -1,5 +1,6 @@
 // Jeux pour apprendre, rangés par thème, pour la page /jeux/. Chaque lien a
-// été ouvert le 17 octobre 2026 (quatre ajouts le 24 octobre 2026) ; détails et sources dans
+// été ouvert le 17 octobre 2026 (quatre ajouts le 24 octobre 2026 ; trois jeux
+// maison ajoutés le 22 décembre 2026) ; détails et sources dans
 // docs/sources/jeux.md. Les jeux changent souvent de nom, de modèle ou
 // disparaissent : revérifier régulièrement.
 
@@ -96,9 +97,10 @@ export const THEMES: Theme[] = [
   {
     id: 'reseaux',
     titre: 'Réseaux et internet',
-    intro: 'Paquets, adresses, routeurs : peu de vrais jeux, surtout des activités et des simulateurs.',
+    intro: 'Paquets, adresses, routeurs : peu de vrais jeux en dehors du nôtre, surtout des activités et des simulateurs.',
     module: { titre: 'De l’Entrée à la page', lien: '/modules/entree-a-la-page/' },
     jeux: [
+      { nom: 'Le routeur', lien: '/jeux/routeur/', par: 'Les rouages du net', desc: 'Faire suivre un paquet routeur par routeur avec un TTL serré, remplir des tables de routage sans créer de boucle, puis survivre à une panne de lien, à la main ou comme un protocole à état de liens (OSPF).', fr: true, prix: 'gratuit', compte: false, forme: 'navigateur', maison: true },
       { nom: 'CS Unplugged (L’informatique sans ordinateur)', lien: 'https://www.csunplugged.org/fr/', par: 'Université de Canterbury (Nouvelle-Zélande), CC BY-SA', desc: 'Binaire, tris, détection d’erreurs… avec des cartes, des cordes et des craies. Dès 5 ans.', fr: true, prix: 'gratuit', compte: false, forme: 'débranché', attention: 'Une partie des activités n’est pas traduite.' },
       { nom: 'Le routage des paquets (fiche SNT)', lien: 'https://ressources.forge.apps.education.fr/snt/Internet/a_telecharger/05/05.%20Routage%20des%20paquets%20-%20INTERNET.pdf', par: 'Forge des communs numériques éducatifs (Éducation nationale), d’après Class’Code', desc: 'Une activité d’une heure pour jouer les switchs et les routeurs et acheminer des paquets.', fr: true, prix: 'gratuit', compte: false, forme: 'débranché' },
       { nom: 'Filius', lien: 'https://www.lernsoftware-filius.de/', par: 'logiciel éducatif (Allemagne)', desc: 'Monter un réseau (ordinateurs, switch, routeur, DNS, serveur web) et regarder passer les paquets. Version web en test : Filius II.', fr: false, prix: 'gratuit', compte: false, forme: 'à installer, navigateur', attention: 'Simulateur plutôt que jeu ; en allemand et en anglais.' },
@@ -130,6 +132,7 @@ export const THEMES: Theme[] = [
     intro: 'Surtout des expériences : jouer avec une IA pour voir comment elle apprend, se trompe… ou se fait tromper.',
     module: { titre: 'L’IA', lien: '/ia/' },
     jeux: [
+      { nom: 'Entraîne ton neurone', lien: '/jeux/neurone/', par: 'Les rouages du net', desc: 'Régler à la main les poids et le biais d’un perceptron, regarder la règle d’apprentissage le faire exemple par exemple, puis découvrir pourquoi un seul neurone ne sait pas faire le « ou exclusif ».', fr: true, prix: 'gratuit', compte: false, forme: 'navigateur', maison: true },
       { nom: 'Quick, Draw!', lien: 'https://quickdraw.withgoogle.com/', par: 'Google Creative Lab', desc: 'Dessiner en 20 secondes pendant qu’un réseau de neurones devine ; voir ce qui le trompe.', fr: true, prix: 'gratuit', compte: false, forme: 'navigateur', attention: 'Tes dessins rejoignent un jeu de données public. Cookies Google.' },
       { nom: 'Survival of the Best Fit', lien: 'https://www.survivalofthebestfit.com/', par: 'G. Csapo, J. Kim, M. Klasinc, A. ElKattan (prix de la Fondation Mozilla)', desc: 'En six minutes, voir un algorithme d’embauche apprendre les biais des recrutements passés.', fr: false, prix: 'gratuit', compte: false, forme: 'navigateur', attention: 'Google Analytics et pixel Facebook.' },
       { nom: 'Agent Breaker (ex-Gandalf)', lien: 'https://play.lakera.ai/agent-breaker', par: 'Lakera (entreprise de sécurité de l’IA)', desc: 'Pirater des applications d’IA générative par injection d’instructions cachées.', fr: false, prix: 'gratuit', compte: false, forme: 'navigateur', attention: 'Remplace le jeu Gandalf. Outils marketing (HubSpot) ; ce que tu tapes sert probablement à l’entreprise.' },
@@ -158,7 +161,9 @@ export const THEMES: Theme[] = [
     id: 'crypto',
     titre: 'Cryptographie',
     intro: 'Chiffrer, déchiffrer, et casser les mauvaises mises en œuvre.',
+    module: { titre: 'Se protéger', lien: '/modules/se-proteger/#chiffrer' },
     jeux: [
+      { nom: 'Casse le code', lien: '/jeux/casse-le-code/', par: 'Les rouages du net', desc: 'Casser le chiffre de César par l’analyse des fréquences, puis le chiffre de Vigenère grâce à l’indice de coïncidence, et voir pourquoi AES ne laisse plus aucune prise.', fr: true, prix: 'gratuit', compte: false, forme: 'navigateur', maison: true },
       { nom: 'Cryptris', lien: 'https://inriamecsci.github.io/cryptris/', par: 'Inria (France)', desc: 'Le principe de la cryptographie à clé publique, dans un jeu façon Tetris.', fr: true, prix: 'gratuit', compte: false, forme: 'navigateur' },
       { nom: 'MysteryTwister', lien: 'https://mysterytwister.org/', par: 'projet CrypTool (Allemagne)', desc: 'Des centaines d’énigmes de chiffrement, du classique au moderne.', fr: false, prix: 'gratuit', compte: true, forme: 'navigateur', attention: 'Compte pour soumettre ses réponses.' },
       { nom: 'CryptoHack', lien: 'https://cryptohack.org/', desc: 'Casser de mauvaises mises en œuvre d’AES, RSA ou des courbes elliptiques, en Python.', fr: false, prix: 'gratuit', compte: true, forme: 'navigateur' },

@@ -106,14 +106,18 @@ Consignes à donner à tout agent de recherche web :
   sans cookie, respectant Do Not Track, chargée seulement en production si les
   variables `PUBLIC_UMAMI_SRC` et `PUBLIC_UMAMI_WEBSITE_ID` sont définies
   (`src/lib/audience.ts`) ; tout texte qui décrit les requêtes du site dépend de
-  `AUDIENCE_ACTIVE`. Autre exception : le jeu **Quêtes de Sysadmin**, projet frère
-  et indépendant (dépôt `Rouages-du-net/quetes-de-sysadmin`), intégré depuis
-  son propre site `https://sysadmin.rouages.net/integration/quetes-de-sysadmin.js`
-  sur `/jeux/quetes-de-sysadmin/`. Son code n'est jamais copié ici : les
+  `AUDIENCE_ACTIVE`. Le jeu **Quêtes de Sysadmin**, projet frère et
+  indépendant (dépôt `Rouages-du-net/quetes-de-sysadmin`), n'est plus intégré :
+  `/jeux/quetes-de-sysadmin/` le présente et renvoie vers
+  `https://sysadmin.rouages.net/fr/`. Son code n'est jamais copié ici : les
   changements du jeu se font dans son dépôt.
 - Animations : réutiliser `src/lib/pasapas.ts` (pas à pas, légende annoncée,
   repli `.anim-repli` sans JavaScript) et `src/lib/anim.ts` ; styles communs
   `.anim-*` dans `global.css`. Jamais de boucle infinie.
+- **Version anglaise** sous `/en/` (`langueDe(Astro.url)`, textes dans
+  `src/i18n/`) : une page traduite est déclarée dans `src/i18n/traductions.ts`,
+  ses termes dans `src/data/en/glossaire.ts` ; tout changement d'un module
+  traduit se reporte dans sa traduction. Méthode : `docs/TRADUCTION.md`.
 - `compressHTML` est désactivé dans `astro.config.mjs` : il collait les mots
   aux balises placées en début de ligne. Ne pas le réactiver.
 

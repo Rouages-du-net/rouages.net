@@ -1,0 +1,13 @@
+---
+// Fichier généré par scripts/labos/generer.mjs depuis src/pages/modules/dark-net.astro :
+// ne pas modifier à la main (relancer le script).
+import Labo from '../../components/Labo.astro';
+import { cheminsLabos, type Labo as DonneesLabo } from '../../lib/labos';
+import Oignon from '../../components/animations/darknet/Oignon.astro';
+
+export const getStaticPaths = () => cheminsLabos('dark-net');
+const { labo } = Astro.props as { labo: DonneesLabo };
+---
+<Labo labo={labo}>
+  {labo.cle === 'oignon' && <Oignon />}
+</Labo>

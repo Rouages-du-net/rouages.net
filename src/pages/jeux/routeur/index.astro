@@ -1,0 +1,84 @@
+---
+// Jeu maison « Le routeur ». Logique : src/lib/routeur.ts ; jeu :
+// src/components/jeux/JeuRouteur.astro. Faits : RFC 791, 792, 1812, 2328, 2453.
+import Base from '../../../layouts/Base.astro';
+import Sources from '../../../components/Sources.astro';
+import MiseAJour from '../../../components/MiseAJour.astro';
+import Terme from '../../../components/Terme.astro';
+import JeuRouteur from '../../../components/jeux/JeuRouteur.astro';
+---
+<Base
+  title="Le routeur"
+  description="Un jeu pour comprendre le routage sur internet : faire suivre un paquet routeur par routeur, remplir des tables de routage, survivre à une panne de lien. TTL, boucles et chemin alternatif, comme dans un vrai réseau."
+>
+  <p class="tag" data-pagefind-ignore><a href="/jeux/">Jeux</a> › Le routeur · jeu en construction</p>
+  <h1>Le routeur</h1>
+  <MiseAJour date="2026-12-22" />
+  <div class="intro">
+    <p>
+      Sur internet, aucune machine ne connaît la route entière. Chaque <Terme id="routeur">routeur</Terme> reçoit un
+      <Terme id="paquet">paquet</Terme>, lit son adresse de destination et le passe au voisin qui lui semble le mieux
+      placé. Puis il oublie. À toi de jouer les routeurs : d'abord à la main, ensuite avec de vraies tables de routage,
+      enfin pendant une panne.
+    </p>
+    <p>
+      Le réseau est petit et inventé, mais les règles sont celles des normes d'internet : le <Terme id="ttl">TTL</Terme>
+      qui baisse à chaque routeur, le paquet détruit quand il tombe à 0, le calcul des plus courts chemins des protocoles
+      à état de liens. Pour voir un paquet traverser de vrais types de réseaux (box, point d'échange, câble sous-marin),
+      va voir l'étape <a href="/modules/entree-a-la-page/#voyage">« Le voyage des paquets »</a> du module
+      <em>De l'Entrée à la page</em>.
+    </p>
+  </div>
+
+  <JeuRouteur />
+
+  <section class="vrai" aria-labelledby="vrai">
+    <h2 id="vrai">Ce que font les vrais routeurs</h2>
+    <p>
+      <strong>Le TTL.</strong> Chaque paquet IP porte un compteur de 8 bits. La norme IP de 1981 l'exprimait en secondes,
+      mais impose de le baisser d'au moins 1 à chaque passage : en pratique, c'est un nombre de sauts. Un routeur qui le
+      ramène à 0 doit détruire le paquet et renvoyer un message ICMP « Time Exceeded » à l'expéditeur (RFC 791, 792 et 1812).
+      Sans ce garde-fou, une erreur de table, comme celles du niveau 2, ferait tourner des paquets en rond pour toujours.
+      En IPv6, le même champ s'appelle franchement <em>Hop Limit</em>, la limite de sauts (RFC 8200).
+    </p>
+    <p>
+      <strong>Les tables.</strong> Un vrai routeur ne range pas des noms de routeurs, mais des blocs d'adresses
+      (préfixes). Pour une adresse donnée, il choisit l'entrée la plus précise qui la contient, la « plus longue
+      correspondance » (RFC 1812). Le jeu ne garde qu'une destination, le serveur.
+    </p>
+    <p>
+      <strong>Le protocole à état de liens.</strong> Au niveau 3, c'est le principe d'OSPF (RFC 2328) : chaque routeur
+      décrit ses liens et leur coût, cette description est recopiée à tous (l'« inondation »), si bien que chacun possède
+      la même carte. Chacun calcule alors l'arbre des plus courts chemins dont il est la racine, avec l'algorithme
+      publié par Edsger Dijkstra en 1959, et en tire sa table. Une panne se détecte quand un voisin cesse d'envoyer ses
+      messages « Hello » ; la norme suggère d'attendre quatre fois l'intervalle entre deux messages avant de le déclarer
+      perdu. Pendant ce temps et le recalcul, la « convergence », des paquets peuvent se perdre, comme dans le jeu.
+    </p>
+    <p>
+      <strong>L'autre grande famille</strong>, celle des protocoles à vecteur de distance comme RIP (RFC 2453), ne
+      distribue pas la carte : chaque routeur dit seulement à ses voisins à quelle distance il se trouve de chaque
+      destination. C'est plus simple, mais après une panne les routeurs peuvent se tromper mutuellement et « compter
+      jusqu'à l'infini » ; RIP fixe donc l'infini à 16 sauts. Entre les grands réseaux qui forment internet, un troisième
+      protocole, <Terme id="bgp">BGP</Terme>, choisit les routes selon des accords commerciaux et des politiques, pas
+      seulement selon un coût.
+    </p>
+  </section>
+
+  <Sources
+    verifie="2026-12-22"
+    sources={[
+      { auteur: 'IETF (J. Postel)', titre: 'RFC 791 : Internet Protocol (champ Time to Live)', url: 'https://www.rfc-editor.org/rfc/rfc791', type: 'primaire', annee: 1981, langue: 'en' },
+      { auteur: 'IETF (J. Postel)', titre: 'RFC 792 : Internet Control Message Protocol (message Time Exceeded)', url: 'https://www.rfc-editor.org/rfc/rfc792', type: 'primaire', annee: 1981, langue: 'en' },
+      { auteur: 'IETF (F. Baker, dir.)', titre: 'RFC 1812 : Requirements for IP Version 4 Routers (§ 5.3.1 TTL, plus longue correspondance)', url: 'https://www.rfc-editor.org/rfc/rfc1812', type: 'primaire', annee: 1995, langue: 'en' },
+      { auteur: 'IETF (J. Moy)', titre: 'RFC 2328 : OSPF Version 2 (état de liens, arbre des plus courts chemins, Hello)', url: 'https://www.rfc-editor.org/rfc/rfc2328', type: 'primaire', annee: 1998, langue: 'en' },
+      { auteur: 'IETF (G. Malkin)', titre: 'RFC 2453 : RIP Version 2 (vecteur de distance, « counting to infinity »)', url: 'https://www.rfc-editor.org/rfc/rfc2453', type: 'primaire', annee: 1998, langue: 'en' },
+      { auteur: 'IETF (S. Deering, R. Hinden)', titre: 'RFC 8200 : Internet Protocol, Version 6 (champ Hop Limit)', url: 'https://www.rfc-editor.org/rfc/rfc8200', type: 'primaire', annee: 2017, langue: 'en' },
+      { auteur: 'E. W. Dijkstra', titre: 'A note on two problems in connexion with graphs (Numerische Mathematik)', url: 'https://doi.org/10.1007/BF01386390', type: 'primaire', annee: 1959, langue: 'en' },
+    ]}
+  />
+</Base>
+
+<style>
+  .intro, .vrai p { max-width: var(--mesure); }
+  .vrai { margin-top: 3rem; }
+</style>

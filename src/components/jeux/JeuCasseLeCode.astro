@@ -1,0 +1,364 @@
+---
+// Jeu « Casse le code » (/jeux/casse-le-code/). Logique :
+// src/lib/casse-le-code.ts (Vigenère, indice de coïncidence, AES) et
+// src/lib/securite.ts (César, fréquences du français).
+//   1. César : retrouver le décalage en comparant les fréquences (al-Kindi) ;
+//   2. Vigenère (Bellaso, 1553) : trouver la longueur de la clé avec l'indice
+//      de coïncidence (Friedman, 1922), puis casser chaque colonne ;
+//   3. AES : constater qu'il n'y a plus de prise (effet d'avalanche).
+import { cesar } from '../../lib/securite';
+import {
+  CLAIR_CESAR, CLAIR_VIGENERE, CLE_CESAR, CLE_VIGENERE, IC_FRANCAIS, IC_HASARD, bitsDifferents, bloc16, blocAES, depuisHex, hex, icMoyen, vigenere,
+} from '../../lib/casse-le-code';
+
+const CHIFFRE_CESAR = cesar(CLAIR_CESAR, CLE_CESAR);
+const CHIFFRE_VIG = vigenere(CLAIR_VIGENERE, CLE_VIGENERE);
+const MAX_LONGUEUR = 10;
+const fr = (x: number, d = 3) => x.toLocaleString('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d });
+const ics = Array.from({ length: MAX_LONGUEUR }, (_, i) => icMoyen(CHIFFRE_VIG, i + 1));
+const icMax = Math.max(...ics, IC_FRANCAIS);
+// Les barres partent d'un peu sous le hasard, pour que l'écart se voie.
+const BASE = 0.03;
+
+// Repli sans JavaScript : un exemple d'avalanche calculé à la construction.
+const CLE_EXEMPLE = depuisHex('2b7e151628aed2a6abf7158809cf4f3c');
+const M1 = 'ATTAQUE A L AUBE';
+const M2 = 'ATTAQUE A L AUBF';
+const c1 = await blocAES(CLE_EXEMPLE, bloc16(M1));
+const c2 = await blocAES(CLE_EXEMPLE, bloc16(M2));
+const avalanche = bitsDifferents(c1, c2);
+---
+<div class="anim jeu-code" data-jeu-code data-cesar={CHIFFRE_CESAR} data-vigenere={CHIFFRE_VIG} data-cle-cesar={CLE_CESAR} data-cle-vig={CLE_VIGENERE}>
+  <!-- Niveau 1 -->
+  <section class="niveau" aria-labelledby="code-n1">
+    <h2 id="code-n1">Niveau 1 : le chiffre de César</h2>
+    <p>
+      Chaque lettre a été décalée du même nombre de rangs dans l'alphabet. Il n'y a que 25 décalages possibles : tu
+      pourrais tous les essayer. Mais il y a plus malin. En français, le E est de loin la lettre la plus fréquente. Un
+      décalage ne change pas les fréquences, il les fait seulement glisser : cherche le décalage qui fait coïncider les
+      pics.
+    </p>
+    <p class="message"><span class="etiq">Message intercepté :</span> <code>{CHIFFRE_CESAR}</code></p>
+    <div class="anim-repli">
+      <p>
+        Solution : la lettre la plus fréquente du message est P. De E à P, il y a {CLE_CESAR} rangs. En reculant chaque
+        lettre de {CLE_CESAR} rangs, on lit : « {cesar(CLAIR_CESAR, 0)} »
+      </p>
+    </div>
+    <div class="anim-scene" hidden>
+      <div class="anim-cadre">
+        <label class="curseur">Décalage essayé : <output data-cle1>0</output>
+          <input type="range" min="0" max="25" value="0" data-curseur1 />
+        </label>
+        <p class="essai"><span class="etiq">Déchiffré avec ce décalage :</span> <code data-essai1></code></p>
+        <div class="histos" aria-hidden="true">
+          <div class="histo" data-histo1></div>
+          <div class="histo ref" data-ref1></div>
+        </div>
+        <p class="anim-note">En haut : les lettres du texte déchiffré avec ce décalage. En bas : les lettres du français (comptées sur <em>Les Misérables</em>).</p>
+        <p class="anim-legende" aria-live="polite" data-etat1></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Niveau 2 -->
+  <section class="niveau" aria-labelledby="code-n2">
+    <h2 id="code-n2">Niveau 2 : la clé qui se répète</h2>
+    <p>
+      Cette fois, la clé est un mot. Sa première lettre décale la première lettre du message, la deuxième la suivante,
+      et ainsi de suite ; arrivée au bout du mot, la clé recommence. On l'appelle chiffre de Vigenère, mais Giovan Battista
+      Bellaso l'a publié en 1553, plus de trente ans avant Blaise de Vigenère. Le même E devient tantôt une lettre, tantôt
+      une autre : les pics de fréquence s'aplatissent.
+    </p>
+    <p class="message"><span class="etiq">Message intercepté :</span> <code>{CHIFFRE_VIG}</code></p>
+    <div class="anim-repli">
+      <p>
+        Solution : en rangeant les lettres en 7 colonnes, chaque colonne retrouve des fréquences de français (indice de
+        coïncidence {fr(ics[6])}, contre {fr(IC_FRANCAIS)} pour le français et {fr(IC_HASARD)} pour des lettres au hasard).
+        La clé a donc 7 lettres. Chaque colonne est un simple César ; l'analyse des fréquences donne la clé
+        {CLE_VIGENERE}. Le message dit : « {vigenere(CLAIR_VIGENERE, '')} »
+      </p>
+    </div>
+    <div class="anim-scene" hidden>
+      <div class="anim-cadre">
+        <h3>Étape A : combien de lettres dans la clé ?</h3>
+        <p>
+          Essaie une longueur : on range les lettres en autant de colonnes. Si c'est la bonne, chaque colonne a été
+          décalée d'un seul et même nombre, et elle « ressemble » de nouveau à du français. On le mesure avec l'<strong>indice
+          de coïncidence</strong> : la probabilité que deux lettres tirées au hasard dans une colonne soient identiques.
+          Français : environ {fr(IC_FRANCAIS)}. Lettres au hasard : {fr(IC_HASARD)}.
+        </p>
+        <div class="longueurs" role="group" aria-label="Longueur de clé à essayer">
+          {ics.map((ic, i) => (
+            <button type="button" class="barre" data-longueur={i + 1} style={`--h: ${Math.round(((ic - BASE) / (icMax - BASE)) * 100)}%`}>
+              <span class="b" aria-hidden="true"></span>
+              <span class="n">{i + 1}</span>
+              <span class="visuellement-cache"> lettre{i ? 's' : ''} : indice {fr(ic)}</span>
+            </button>
+          ))}
+        </div>
+        <p class="anim-note">Hauteur de chaque barre : l'indice de coïncidence moyen des colonnes pour cette longueur (l'échelle part de 0,03).</p>
+        <p class="anim-legende" aria-live="polite" data-etat2a></p>
+
+        <div data-etape-b hidden>
+          <h3>Étape B : casse chaque colonne</h3>
+          <p>
+            Chaque colonne est un César. Règle le décalage de chaque lettre de la clé : l'histogramme montre la colonne
+            que tu règles, comparée au français.
+          </p>
+          <p class="cle-trouvee">Clé : <output data-cle2></output></p>
+          <div class="colonnes" data-curseurs2></div>
+          <div class="histos" aria-hidden="true">
+            <div class="histo" data-histo2></div>
+            <div class="histo ref" data-ref2></div>
+          </div>
+          <p class="essai"><span class="etiq">Déchiffré avec cette clé :</span> <code data-essai2></code></p>
+          <p class="anim-legende" aria-live="polite" data-etat2b></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Niveau 3 -->
+  <section class="niveau" aria-labelledby="code-n3">
+    <h2 id="code-n3">Niveau 3 : et AES, alors ?</h2>
+    <p>
+      Aujourd'hui, ton navigateur chiffre presque tout avec AES, la norme américaine adoptée en 2001 après un concours
+      international (des équipes de douze pays) remporté par deux Belges, Joan Daemen et Vincent Rijmen. Essaie de lui appliquer les
+      attaques précédentes. AES ne chiffre pas lettre par lettre : il brasse des blocs de 16 octets, en dix tours (pour
+      une clé de 128 bits), si bien que chaque bit du résultat dépend de tous les bits du message et de la clé.
+    </p>
+    <div class="anim-repli">
+      <p>
+        Exemple calculé avec AES-128 : « {M1} » donne <code>{hex(c1)}</code> ; « {M2} », une seule lettre changée,
+        donne <code>{hex(c2)}</code>. {avalanche} bits sur 128 ont changé. Avec César, une lettre changée ne change
+        qu'une lettre du message chiffré.
+      </p>
+    </div>
+    <div class="anim-scene" hidden>
+      <div class="anim-cadre">
+        <p>Un bloc de 16 caractères au plus. Change une seule lettre du second message et compare.</p>
+        <div class="paire">
+          <label>Message 1 <input type="text" maxlength="16" value={M1} data-m1 spellcheck="false" /></label>
+          <label>Message 2 <input type="text" maxlength="16" value={M2} data-m2 spellcheck="false" /></label>
+        </div>
+        <p class="cle-aes">Clé AES de 128 bits, tirée au hasard dans ton navigateur : <code data-cle3></code></p>
+        <div class="anim-commandes"><button type="button" data-nouvelle-cle>Tirer une autre clé</button></div>
+        <dl class="sorties">
+          <dt>César (décalage 3), message 1</dt><dd><code data-cesar1></code></dd>
+          <dt>César (décalage 3), message 2</dt><dd><code data-cesar2></code></dd>
+          <dt>AES, message 1</dt><dd><code data-aes1></code></dd>
+          <dt>AES, message 2</dt><dd><code data-aes2></code></dd>
+        </dl>
+        <div class="bits" aria-hidden="true" data-bits></div>
+        <p class="anim-note">Les 128 bits du bloc chiffré : en couleur, ceux qui diffèrent entre les deux messages.</p>
+        <p class="anim-legende" aria-live="polite" data-etat3></p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  import { activerScene } from '../../lib/pasapas';
+  import { cesar, FREQ_FR, frequences } from '../../lib/securite';
+  import { bitsDifferents, bloc16, blocAES, colonnes, decalageProbable, hex, icMoyen, IC_FRANCAIS, IC_HASARD, vigenere } from '../../lib/casse-le-code';
+
+  const lettre = (k: number) => String.fromCharCode(65 + k);
+  const fr = (x: number) => x.toLocaleString('fr-FR', { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+
+  function barres(zone: HTMLElement, vals: number[]) {
+    const max = Math.max(...vals) || 1;
+    zone.replaceChildren(
+      ...vals.map((v, i) => {
+        const col = document.createElement('span');
+        col.className = 'col';
+        const b = document.createElement('span');
+        b.className = 'b';
+        b.style.height = `${(v / max) * 100}%`;
+        const l = document.createElement('span');
+        l.className = 'l';
+        l.textContent = lettre(i);
+        col.append(b, l);
+        return col;
+      }),
+    );
+  }
+  const lettreMax = (t: string) => {
+    const f = frequences(t);
+    return lettre(f.indexOf(Math.max(...f)));
+  };
+
+  document.querySelectorAll<HTMLElement>('[data-jeu-code]').forEach((racine) => {
+    activerScene(racine);
+    const q = <T extends Element = HTMLElement>(s: string) => racine.querySelector<T>(s)!;
+
+    // ——— Niveau 1 ———
+    const chiffre1 = racine.dataset.cesar!;
+    const cle1 = Number(racine.dataset.cleCesar);
+    const curseur1 = q<HTMLInputElement>('[data-curseur1]');
+    barres(q('[data-ref1]'), FREQ_FR);
+    function rendre1() {
+      const k = Number(curseur1.value);
+      const essai = cesar(chiffre1, -k);
+      q('[data-cle1]').textContent = String(k);
+      q('[data-essai1]').textContent = essai;
+      barres(q('[data-histo1]'), frequences(essai));
+      q('[data-etat1]').textContent =
+        k === cle1
+          ? `Gagné ! Avec un décalage de ${k}, les pics coïncident et le message devient lisible. C'est la méthode décrite par al-Kindi au IXe siècle. Passe au niveau 2.`
+          : `Décalage ${k} : la lettre la plus fréquente du texte obtenu est ${lettreMax(essai)}, alors qu'en français c'est E. Continue.`;
+    }
+    curseur1.addEventListener('input', rendre1);
+    rendre1();
+
+    // ——— Niveau 2 ———
+    const chiffre2 = racine.dataset.vigenere!;
+    const cleVig = racine.dataset.cleVig!;
+    const bonneLongueur = cleVig.length;
+    const zoneCurseurs = q('[data-curseurs2]');
+    let curseurs2: HTMLInputElement[] = [];
+    let colonneActive = 0;
+    barres(q('[data-ref2]'), FREQ_FR);
+
+    function rendre2() {
+      const cle = curseurs2.map((c) => lettre(Number(c.value))).join('');
+      q('[data-cle2]').textContent = cle;
+      curseurs2.forEach((c, i) => (zoneCurseurs.querySelector(`[data-sortie="${i}"]`)!.textContent = lettre(Number(c.value))));
+      const essai = vigenere(chiffre2, cle, -1);
+      q('[data-essai2]').textContent = essai;
+      const col = colonnes(chiffre2, curseurs2.length)[colonneActive];
+      const decale = cesar(col, -Number(curseurs2[colonneActive].value));
+      barres(q('[data-histo2]'), frequences(decale));
+      const justes = curseurs2.filter((c, i) => lettre(Number(c.value)) === cleVig[i]).length;
+      q('[data-etat2b]').textContent =
+        justes === bonneLongueur
+          ? `Gagné ! La clé est ${cle}, en hommage à Bellaso. Charles Babbage avait trouvé une méthode voisine sans la publier ; Friedrich Kasiski l'a publiée en 1863, et William Friedman a inventé l'indice de coïncidence en 1922. Passe au niveau 3.`
+          : `Colonne ${colonneActive + 1} : lettre la plus fréquente après décalage, ${lettreMax(decale)}. ${justes} lettre${justes > 1 ? 's' : ''} de la clé sur ${bonneLongueur} donne${justes > 1 ? 'nt' : ''} déjà du français.`;
+    }
+
+    function etapeB(n: number) {
+      q('[data-etape-b]').hidden = false;
+      zoneCurseurs.replaceChildren(
+        ...Array.from({ length: n }, (_, i) => {
+          const label = document.createElement('label');
+          label.textContent = `Lettre ${i + 1} de la clé : `;
+          const out = document.createElement('output');
+          out.dataset.sortie = String(i);
+          const input = document.createElement('input');
+          input.type = 'range';
+          input.min = '0';
+          input.max = '25';
+          input.value = '0';
+          const choisir = () => {
+            colonneActive = i;
+            rendre2();
+          };
+          input.addEventListener('input', choisir);
+          input.addEventListener('focus', choisir);
+          label.append(out, input);
+          return label;
+        }),
+      );
+      curseurs2 = [...zoneCurseurs.querySelectorAll('input')];
+      colonneActive = 0;
+      rendre2();
+    }
+
+    racine.querySelectorAll<HTMLButtonElement>('[data-longueur]').forEach((b) =>
+      b.addEventListener('click', () => {
+        const n = Number(b.dataset.longueur);
+        const ic = icMoyen(chiffre2, n);
+        racine.querySelectorAll('[data-longueur]').forEach((x) => x.removeAttribute('aria-current'));
+        b.setAttribute('aria-current', 'true');
+        if (n === bonneLongueur) {
+          q('[data-etat2a]').textContent = `Bien vu : avec ${n} colonnes, l'indice monte à ${fr(ic)}, comme du français (${fr(IC_FRANCAIS)}). La clé a ${n} lettres. Passe à l'étape B.`;
+          etapeB(n);
+        } else {
+          q('[data-etat2a]').textContent = `Avec ${n} colonne${n > 1 ? 's' : ''}, l'indice reste à ${fr(ic)}, proche du hasard (${fr(IC_HASARD)}) : les lettres de chaque colonne ont été décalées de plusieurs façons. Essaie une autre longueur.`;
+          q('[data-etape-b]').hidden = true;
+        }
+      }),
+    );
+
+    // ——— Niveau 3 ———
+    const m1 = q<HTMLInputElement>('[data-m1]');
+    const m2 = q<HTMLInputElement>('[data-m2]');
+    const grille = q('[data-bits]');
+    let cle3 = crypto.getRandomValues(new Uint8Array(16));
+    async function rendre3() {
+      q('[data-cle3]').textContent = hex(cle3);
+      const t1 = m1.value;
+      const t2 = m2.value;
+      const c1 = cesar(t1, 3);
+      const c2 = cesar(t2, 3);
+      q('[data-cesar1]').textContent = c1;
+      q('[data-cesar2]').textContent = c2;
+      const lettresChangees = [...c1.padEnd(16)].filter((c, i) => c !== c2.padEnd(16)[i]).length;
+      const [a1, a2] = await Promise.all([blocAES(cle3, bloc16(t1)), blocAES(cle3, bloc16(t2))]);
+      q('[data-aes1]').textContent = hex(a1);
+      q('[data-aes2]').textContent = hex(a2);
+      const n = bitsDifferents(a1, a2);
+      grille.replaceChildren(
+        ...Array.from({ length: 128 }, (_, i) => {
+          const s = document.createElement('span');
+          const octet = i >> 3;
+          const masque = 0x80 >> (i & 7);
+          if ((a1[octet] ^ a2[octet]) & masque) s.className = 'diff';
+          return s;
+        }),
+      );
+      q('[data-etat3]').textContent =
+        t1 === t2
+          ? 'Les deux messages sont identiques : même clé, même bloc chiffré. Change une lettre du second.'
+          : `César : ${lettresChangees} caractère${lettresChangees > 1 ? 's' : ''} différent${lettresChangees > 1 ? 's' : ''}, au même endroit, et le E reste toujours la même lettre. AES : ${n} bits sur 128 ont changé, partout dans le bloc. Plus de fréquences à compter, plus de colonnes : il ne reste qu'à essayer les clés une à une.`;
+    }
+    m1.addEventListener('input', rendre3);
+    m2.addEventListener('input', rendre3);
+    q('[data-nouvelle-cle]').addEventListener('click', () => {
+      cle3 = crypto.getRandomValues(new Uint8Array(16));
+      rendre3();
+    });
+    rendre3();
+  });
+</script>
+
+<style>
+  .niveau { margin-top: 2.5rem; }
+  .niveau > p, .niveau .anim-cadre > p, .anim-repli { max-width: var(--mesure); }
+  .niveau h2 { font-size: 1.3rem; }
+  .niveau h3 { font-size: 1.05rem; margin-top: 0; }
+  .message, .essai { display: grid; gap: 0.2rem; }
+  .etiq { font-weight: 600; }
+  .message code, .essai code, .sorties code, .cle-aes code { font-family: var(--police-mono); overflow-wrap: anywhere; }
+  .curseur { display: grid; gap: 0.25rem; font-weight: 600; max-width: 22rem; margin-bottom: 0.6rem; }
+  input[type='range'] { accent-color: var(--accent); min-height: 24px; width: 100%; }
+  .histos { display: grid; gap: 0.4rem; margin-top: 0.6rem; }
+  .histo { display: grid; grid-template-columns: repeat(26, minmax(0, 1fr)); gap: 1px; height: 5rem; align-items: end; }
+  .histo :global(.col) { display: grid; grid-template-rows: 1fr auto; height: 100%; }
+  .histo :global(.b) { align-self: end; background: var(--ill-client); border-radius: 2px 2px 0 0; }
+  .ref :global(.b) { background: var(--ill-reseau); }
+  .histo :global(.l) { font-size: 0.6rem; text-align: center; font-family: var(--police-mono); color: var(--muted); }
+  .longueurs { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 0.3rem; height: 9rem; align-items: end; }
+  .barre {
+    display: grid; grid-template-rows: 1fr auto; height: 100%; min-width: 24px; padding: 0.2rem; font: inherit;
+    border: 2px solid var(--border); border-radius: 0.4rem; background: var(--card); color: var(--fg); cursor: pointer;
+  }
+  .barre .b { align-self: end; height: var(--h); background: var(--ill-secret-a); border-radius: 3px 3px 0 0; }
+  .barre .n { font-weight: 700; text-align: center; }
+  .barre[aria-current='true'] { border-color: var(--accent); box-shadow: 2px 2px 0 var(--fg); }
+  .barre:hover, .barre:focus-visible { border-color: var(--fg); }
+  .colonnes { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 0.4rem 1rem; }
+  .colonnes :global(label) { display: grid; grid-template-columns: 1fr auto; gap: 0 0.4rem; font-size: 0.9rem; }
+  .colonnes :global(input) { grid-column: 1 / -1; }
+  .colonnes :global(output) { font-family: var(--police-mono); font-weight: 700; }
+  .cle-trouvee output { font-family: var(--police-mono); font-weight: 700; letter-spacing: 0.15em; }
+  .paire { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0.6rem 1rem; }
+  .paire label { display: grid; gap: 0.2rem; font-weight: 600; }
+  .paire input { font: inherit; font-family: var(--police-mono); padding: 0.3rem 0.5rem; border: 2px solid var(--fg); border-radius: 0.4rem; background: var(--card); color: var(--fg); min-width: 0; }
+  .sorties { display: grid; grid-template-columns: minmax(9rem, auto) 1fr; gap: 0.2rem 0.8rem; margin: 0.8rem 0; font-size: 0.9rem; }
+  .sorties dd { margin: 0; min-width: 0; }
+  @media (max-width: 30rem) { .sorties { grid-template-columns: 1fr; } .sorties dd { margin-bottom: 0.4rem; } }
+  .bits { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 2px; max-width: 24rem; }
+  .bits :global(span) { aspect-ratio: 1; background: var(--border); border-radius: 2px; }
+  .bits :global(span.diff) { background: var(--ill-paquet); }
+</style>

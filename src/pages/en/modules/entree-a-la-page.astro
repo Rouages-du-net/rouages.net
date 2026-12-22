@@ -1,0 +1,687 @@
+---
+// Traduction anglaise du module « De l'Entrée à la page »
+// (src/pages/modules/entree-a-la-page.astro). Mêmes faits, mêmes sources et
+// mêmes dates que l'original : à mettre à jour en même temps que lui.
+// Voir docs/TRADUCTION.md.
+import Illustration from '../../../components/Illustration.astro';
+import EnConstruction from '../../../components/EnConstruction.astro';
+import Base from '../../../layouts/Base.astro';
+import Etape from '../../../components/Etape.astro';
+import Terme from '../../../components/Terme.astro';
+import SelecteurNiveau from '../../../components/SelecteurNiveau.astro';
+import Sources from '../../../components/Sources.astro';
+import MiseAJour from '../../../components/MiseAJour.astro';
+import Frise from '../../../components/Frise.astro';
+import EnBref from '../../../components/EnBref.astro';
+import ModeLecture from '../../../components/ModeLecture.astro';
+import PotsDePeinture from '../../../components/animations/PotsDePeinture.astro';
+import QuestionDns from '../../../components/animations/QuestionDns.astro';
+import VoyagePaquets from '../../../components/animations/VoyagePaquets.astro';
+import BarreAdresse from '../../../components/animations/BarreAdresse.astro';
+import BoxNat from '../../../components/animations/BoxNat.astro';
+import PoigneeTcp from '../../../components/animations/PoigneeTcp.astro';
+import ServeurCasiers from '../../../components/animations/ServeurCasiers.astro';
+import CompteurRequetes from '../../../components/animations/CompteurRequetes.astro';
+import Affichage from '../../../components/animations/Affichage.astro';
+import { AUDIENCE_ACTIVE } from '../../../lib/audience';
+import TesteToi from '../../../components/TesteToi.astro';
+
+const etapes = [
+  { ancre: 'avant', court: 'Before' },
+  { ancre: 'nom', court: 'The name' },
+  { ancre: 'box', court: 'The box' },
+  { ancre: 'liaison', court: 'The connection' },
+  { ancre: 'cadenas', court: 'The padlock' },
+  { ancre: 'voyage', court: 'The journey' },
+  { ancre: 'serveur', court: 'The server' },
+  { ancre: 'retour', court: 'The way back' },
+  { ancre: 'affichage', court: 'The display' },
+  { ancre: 'bilan', court: 'If it breaks', pastille: '✓' },
+];
+---
+<Base
+  title="From Enter to the page"
+  description="What happens, step by step, between pressing Enter and seeing a web page."
+>
+  <p class="tag" data-pagefind-ignore>How it works<EnConstruction /></p>
+  <h1>From Enter to the page</h1>
+  <MiseAJour date="2026-12-14" evolutif="site blocking, cookies, figures" />
+  <p class="chapo seulement-debut">
+    You type <code>rouages.net</code> and press <kbd>Enter</kbd>. About a second later, the page is there. In
+    between? Dozens of machines, organisations and rules. Let’s follow this site’s home page, from your keyboard
+    to your screen.
+  </p>
+
+  <EnBref>
+    <p>
+      Showing a web page is a chain of steps, each one handed to other machines and other rules. First the
+      site’s address has to be found, then you leave your home through your box, open a connection with the
+      server and encrypt it. Your request then travels from network to network, the server answers, and your
+      <Terme id="navigateur">browser</Terme> fetches everything that is still missing and draws the page.
+      Knowing these steps also helps you understand a breakdown: every error message matches one of them.
+    </p>
+    <ol start="0">
+      <li><a href="#avant">Before you even press Enter</a>: how does the browser know whether you want to go to a site or run a search?</li>
+      <li><a href="#nom">The name becomes an address</a>: how does “rouages.net” become a number the computer understands?</li>
+      <li><a href="#box">Your box and your home network</a>: how do several devices share a single address to the outside world?</li>
+      <li><a href="#liaison">Opening the connection</a>: how do two machines make sure they hear each other, even if packets get lost?</li>
+      <li><a href="#cadenas">The padlock</a>: how do you make a secret key without sending it, and check you are talking to the right server?</li>
+      <li><a href="#voyage">The packets’ journey</a>: how does your request find its way when nobody knows the whole route?</li>
+      <li><a href="#serveur">The server answers</a>: how does a server that hosts several sites know which page to send you?</li>
+      <li><a href="#retour">The way back, and everything still missing</a>: why does a single page need dozens of files?</li>
+      <li><a href="#affichage">The display</a>: how does text become pixels on the screen?</li>
+    </ol>
+  </EnBref>
+
+  <div class="reglages" data-pagefind-ignore>
+    <SelecteurNiveau />
+    <ModeLecture />
+    <p class="tag" data-pagefind-ignore>Choose your level and how you want to read: you can change at any time.</p>
+  </div>
+
+  <Frise etapes={etapes} />
+
+  <!-- Étape 0 -->
+  <Etape numero={0} titre="Before you even press Enter" ancre="avant">
+    <div slot="observer">
+      <p>
+        Type something in the bar, or click one of the examples. Look at the verdict: “Address” or “Search”.
+        For an address, read how it is split into scheme, host and path, and notice when the browser adds
+        <code>https</code> by itself. Try “sleeping cat”: the spaces are enough to make it a search.
+      </p>
+    </div>
+    <BarreAdresse slot="animation" />
+    <p slot="decouverte">
+      You haven’t even finished typing and your browser is already at work. It tries to guess where you are going,
+      and checks whether it has kept, somewhere in its memory, a recent copy of the page.
+    </p>
+    <p slot="curieux">
+      The address bar is also a search bar. So how does the browser know you want to go to a site, and not search
+      for the words “rouages.net”? <code>rouages.net</code> looks like a
+      <Terme id="nom-de-domaine">domain name</Terme>: so it goes there. And it knocks first at the encrypted door,
+      <code>https://</code> (more on that in step 4). Some browsers, such as Chrome, only fall back to
+      <code>http://</code> if that fails, unless the site enforces HTTPS.
+    </p>
+    <p slot="ingenieur">
+      URL parsing (scheme, host, path). If the domain is on the HSTS preload list, or has already sent a
+      <code>Strict-Transport-Security</code> header (RFC 6797), the browser forces HTTPS without ever trying HTTP
+      (as of 20 December 2026: <code>rouages.net</code> sends this header with a short duration, one day, to begin
+      with, and is not on the preload list). Some browsers resolve the name, open a connection, or even prerender
+      the page before Enter is pressed (prediction, <i>prerender</i>).
+    </p>
+    <p slot="mythes">
+      <strong>“The browser is the internet.”</strong> No: the web is only one of the internet’s services. Your
+      email program, for instance, sends and fetches your mail with its own protocols (SMTP, IMAP), without going
+      through the web.
+    </p>
+    <p slot="retenir">
+      Even before you press Enter, the browser decides whether you are typing an address or a search. For an
+      address, it tries the encrypted door first, <code>https://</code>. And the web is only one of the
+      internet’s services.
+    </p>
+  </Etape>
+
+  <!-- Étape 1 -->
+  <Etape numero={1} titre="The name becomes an address" ancre="nom" duree="~0 to 200 ms">
+    <div slot="observer">
+      <p>
+        First choose “Empty memory”, then step forward with “Next ▶” and follow the arrow: the resolver asks the
+        root, then the <code>.net</code> registry, then the domain’s servers. Each one only knows part of the
+        answer. Then try “Usual case” and “Already in memory”: count the questions, fewer and fewer are needed
+        thanks to memory.
+      </p>
+    </div>
+    <QuestionDns slot="animation" />
+    <div slot="decouverte">
+      <p>
+        Your computer can’t read “rouages.net”. All it understands is numbers, like
+        <code>109.234.166.10</code>: {' '}<Terme id="adresse-ip">IP addresses</Terme>. So, before anything else,
+        it has to find the right number. It asks the <Terme id="dns">DNS</Terme>, the internet’s directory. Except
+        that this directory doesn’t exist in one piece anywhere: you look it up bit by bit, the way you ask for
+        directions in an unfamiliar city, from one passer-by to the next.
+      </p>
+    </div>
+    <div slot="curieux">
+      <p>
+        First, your browser searches its memory: “Didn’t I already ask for this a moment ago?” (that’s the
+        <Terme id="cache">cache</Terme>, its own and the system’s). No luck? It asks a
+        <Terme id="resolveur">DNS resolver</Terme>: the one your box gave your device, often your
+        {' '}<Terme id="fai">internet provider’s</Terme>.
+        And if the resolver doesn’t know either, it goes off to investigate, with three questions:
+      </p>
+      <ol>
+        <li>to the <Terme id="serveur-racine">root server</Terme>: “Who handles <code>.net</code>?”</li>
+        <li>to the <code>.net</code> {' '}<Terme id="registre">registry</Terme>, the organisation that runs this extension: “And <code>rouages.net</code>, who knows it?”</li>
+        <li>to the domain’s servers: “So, what’s the address?” — “<code>109.234.166.10</code>.”</li>
+      </ol>
+      <p>
+        Every answer is kept for a while (that’s the <Terme id="ttl">TTL</Terme>), so in practice the resolver
+        almost always skips the first questions: it already knows the <code>.net</code> servers by heart.
+      </p>
+    </div>
+    <p slot="ingenieur">
+      <code>A</code>, <code>AAAA</code> and <code>HTTPS</code> queries (RFC 9460), over UDP or TCP on port 53, or
+      encrypted: DNS over TLS (port 853), DNS over HTTPS. Iterative resolution by the resolver; with query name
+      minimisation (RFC 9156), the root only sees <code>net.</code>. 13 root identities (<code>a</code> to
+      <code>m.root-servers.net</code>), 12 organisations, 2,046 instances in <i>anycast</i> (as of 28 November
+      2026). DNSSEC authenticates answers (signature) but doesn’t encrypt them.
+    </p>
+    <div slot="decide">
+      <p>
+        IANA (a function performed by a subsidiary of <Terme id="icann">ICANN</Terme>) for the content of the root
+        zone, and twelve organisations that operate the root servers; Verisign, under contract with ICANN, for
+        <code>.net</code>; the registrar; the domain’s host or DNS service; your internet provider.
+      </p>
+      <p>
+        <strong>As of 28 November 2026.</strong> In France, internet providers most often apply site blocking on
+        their DNS resolvers. Who orders it? A judge, for instance against sports piracy; the
+        <Terme id="arcom">Arcom</Terme> (the French broadcasting and digital regulator) then has the decision
+        extended to mirror sites. The police, for terrorist or child sexual abuse content, under the oversight of
+        a qualified person at Arcom. And, since the 2024 SREN law, Arcom itself, for pornographic sites without
+        age verification.
+      </p>
+      <p>
+        Public resolvers (Google, Cloudflare…) are targeted too: in 2024, Cisco chose to withdraw its OpenDNS
+        resolver from France, and Quad9 did the same in November 2026. In Belgium, after a court ordered this
+        blocking on pain of 100,000 euros a day, Cloudflare announced it would cut off its 1.1.1.1 resolver for
+        users in Belgium from 2 January 2027; the company has appealed, and the football broadcasters who
+        obtained the ruling want to rein in pirate sites (as of 14 December 2026).
+        The <Terme id="arcep">Arcep</Terme>, the French telecoms regulator, blocks nothing: it oversees net
+        neutrality.
+      </p>
+    </div>
+    <div slot="histoire">
+      <Illustration id="elizabeth-feinler" />
+      <p>
+        Before the DNS, the whole network fitted in a single list of computer names, the <code>HOSTS.TXT</code>
+        file, kept by <strong>Elizabeth Feinler</strong>’s team at SRI, in California. Every new computer had to be
+        added to it. As the network grew, the list became unmanageable: in 1983, Paul Mockapetris published the
+        first description of the DNS (RFC 882), which spreads the directory across many servers.
+      </p>
+      <Illustration id="jon-postel-carte-domaines" />
+      <p>
+        In October 1984, <strong>Jon Postel and Joyce K. Reynolds</strong>, at ISI, set out in RFC 920 the first
+        domains at the very “top” of the tree: <code>.gov</code>, <code>.edu</code>, <code>.com</code>,
+        <code>.mil</code>, <code>.org</code>, and a two-letter domain for each country.
+      </p>
+    </div>
+    <p slot="verifie">
+      <code>dig rouages.net</code> or <code>dig +trace rouages.net</code> (Linux, macOS);
+      <code>nslookup rouages.net</code> (Windows).
+    </p>
+    <ul slot="mythes">
+      <li><strong>“Changing your DNS makes you anonymous.”</strong> No: your internet provider still sees the address you contact, and often the site’s name.</li>
+      <li><strong>“A blocked site has disappeared.”</strong> No: it still exists. Some resolvers just refuse to give its address, or give a false one (sometimes that of a warning page).</li>
+    </ul>
+    <p slot="retenir">
+      The computer only knows numbers, IP addresses. The DNS, a directory spread across many servers, translates
+      the name into an address, and every answer is kept in memory for a while. It is also where sites are often
+      blocked in France.
+    </p>
+  </Etape>
+
+  <!-- Étape 2 -->
+  <Etape numero={2} titre="Your box and your home network" ancre="box" duree="~1 to 10 ms">
+    <div slot="observer">
+      <p>
+        Choose a device and “IPv4 (with NAT)”, then step forward with “Next ▶”. Look at the packet’s “From” and
+        “To” lines: on the way out, the box replaces the private address with its own and writes down the match
+        in its table. On the way back, it uses that table to find the right device. Try again with “IPv6”: no
+        more table, each device keeps its own address.
+      </p>
+    </div>
+    <BoxNat slot="animation" />
+    <p slot="decouverte">
+      Your request leaves your computer over Wi-Fi or a cable and heads for your
+      {' '}<Terme id="box">box</Terme>, the home router your provider gave you (or, on your phone with 4G or 5G,
+      for your operator’s cell tower). The box is the front door of the house: everything going out or coming in
+      passes through it.
+    </p>
+    <p slot="curieux">
+      At home, each device has its own private address (often <code>192.168.x.x</code>). But seen from outside,
+      the whole house shows only one: a single public IPv4 address, which the box shares among all your devices,
+      and more and more often with other subscribers too. This sleight of hand is called
+      <Terme id="nat">NAT</Terme>. With {' '}<Terme id="ipv6">IPv6</Terme>, switched on for the vast majority of
+      subscribers in France, there is no need to share: each device can have its own public address.
+    </p>
+    <p slot="ingenieur">
+      DHCP (address assignment), ARP or NDP (finding the box’s hardware address), Ethernet or Wi-Fi frames
+      (IEEE 802.11), NAT with port translation; address sharing by the operator (CGNAT, often in
+      <code>100.64.0.0/10</code>, RFC 6598), on mobile and, increasingly, on fixed lines.
+    </p>
+    <p slot="decide">The IEEE (Wi-Fi standards, IEEE 802.11, and Ethernet, IEEE 802.3); your internet provider; in France, the Arcep, which regulates operators.</p>
+    <div slot="histoire">
+      <Illustration id="radia-perlman" />
+      <p>
+        In 1985, <strong>Radia Perlman</strong> published the spanning tree algorithm, which lets many Ethernet
+        segments be joined by bridges without messages going round in circles.
+      </p>
+    </div>
+    <p slot="verifie">
+      <code>ip addr</code> or <code>ipconfig</code> (private address), then a “what is my IP” site (public
+      address). In IPv4 they differ; in IPv6, they can be the same.
+    </p>
+    <p slot="retenir">
+      At home, each device has a private address. In IPv4, the box hides them behind a single public address and
+      notes who asked for what: that’s NAT. In IPv6, each device can have its own public address.
+    </p>
+  </Etape>
+
+  <!-- Étape 3 -->
+  <Etape numero={3} titre="Opening the connection" ancre="liaison" duree="~10 to 100 ms">
+    <div slot="observer">
+      <p>
+        Step forward with “Next ▶”. The first three messages (SYN, SYN-ACK, ACK) make up the handshake. Then
+        watch the “Browser’s receive buffer”: the pieces arrive out of order and no. 4 gets lost. Read the
+        “Readable so far” line: it stays stuck until the missing piece is sent again.
+      </p>
+    </div>
+    <PoigneeTcp slot="animation" />
+    <p slot="decouverte">
+      Before talking, you say hello. Your browser and the {' '}<Terme id="serveur">server</Terme> check that they
+      can hear each other: “Can you hear me?” “Yes, and you?” “Yes!” Only then can the page travel.
+    </p>
+    <p slot="curieux">
+      The internet doesn’t carry long messages, but independent <Terme id="paquet">packets</Terme>, which can get
+      lost on the way or arrive out of order. <Terme id="tcp">TCP</Terme> restores order: it numbers each packet,
+      acknowledges receipt, and resends whatever is missing. It all starts with this three-way handshake. When the
+      server offers it, browsers prefer <Terme id="quic">QUIC</Terme> (HTTP/3), which saves a round trip. This
+      site doesn’t offer HTTP/3 (as of 28 November 2026): it reaches you over TCP, with HTTP/2. Check it with the
+      “Protocol” column below.
+    </p>
+    <p slot="ingenieur">
+      TCP (RFC 9293): <code>SYN</code> → <code>SYN-ACK</code> → <code>ACK</code> to port 443, sequence numbers,
+      congestion control. QUIC (RFC 9000): encrypted transport over {' '}<Terme id="udp">UDP</Terme> that merges
+      connection setup and the TLS handshake; HTTP/3 is advertised by the <code>Alt-Svc</code> header or the
+      <code>HTTPS</code> DNS record.
+    </p>
+    <p slot="decide">
+      The <Terme id="ietf">IETF</Terme>, which works by “rough consensus” and publishes the
+      {' '}<Terme id="rfc">RFCs</Terme>.
+    </p>
+    <div slot="histoire">
+      <Illustration id="louis-pouzin" />
+      <p>
+        <strong>Louis Pouzin</strong>’s CYCLADES network (first demonstrated in 1973), built on the datagram: it
+        is the computers, not the network, that guarantee delivery. Then TCP, by <strong>Vint Cerf and Bob
+        Kahn</strong> (1974), whose paper cites CYCLADES.
+      </p>
+    </div>
+    <p slot="verifie">
+      Developer tools → Network tab → right-click the table header to show the “Protocol” column
+      (<code>h2</code>, <code>h3</code>…).
+    </p>
+    <p slot="retenir">
+      The internet carries packets that can get lost or arrive out of order. TCP starts with a three-way
+      handshake, then numbers, reorders and has missing pieces sent again. QUIC does the same job while saving a
+      round trip.
+    </p>
+  </Etape>
+
+  <!-- Étape 4 -->
+  <Etape numero={4} titre="The padlock" ancre="cadenas" duree="~10 to 100 ms">
+    <div slot="observer">
+      <p>
+        Step forward with “Next ▶”. At step 2, choose a secret colour on each side. Look at the middle column:
+        it is everything the eavesdropper sees go by, the common colour and the two mixtures. At the end, compare
+        the eavesdropper’s attempt with the real final colour: the browser and the server have the same one, the
+        eavesdropper doesn’t, because it is missing a secret.
+      </p>
+    </div>
+    <PotsDePeinture slot="animation" />
+    <p slot="decouverte">
+      Before sending anything, two questions. Am I talking to the <strong>right</strong> server, and not an
+      impostor? And can someone listen in? So the conversation has to be encrypted: scrambled with a secret key,
+      so that nobody along the way can read it. And the server’s identity has to be checked.
+    </p>
+    <p slot="curieux">
+      The magic trick: the two machines make a secret key together… without ever sending it over the network
+      (<Terme id="diffie-hellman">Diffie-Hellman</Terme>; the animation shows it with paint pots). Then the server
+      presents, already encrypted, its <Terme id="certificat">certificate</Terme>: a kind of identity card saying
+      it is entitled to speak for <code>rouages.net</code>. It signs the exchange with its private key, the one
+      that goes with the certificate and that it never shows: an impostor could copy the certificate, but not this
+      signature. Careful, though: the certificate vouches for the site’s name, not for its owner’s honesty.
+    </p>
+    <p slot="ingenieur">
+      {' '}<Terme id="tls">TLS</Terme> 1.3 (RFC 8446): <code>ClientHello</code> (site name in clear text in the
+      SNI, unless the site supports ECH, RFC 9849; key share), <code>ServerHello</code>, then encrypted:
+      <code>EncryptedExtensions</code>, <code>Certificate</code>, <code>CertificateVerify</code>,
+      <code>Finished</code>. Key exchange often X25519, increasingly hybrid post-quantum (X25519MLKEM768).
+      Certificates are logged (<i>Certificate Transparency</i>, RFC 6962) and can be looked up on crt.sh. On
+      cPanel, Let’s Encrypt is the default AutoSSL provider for new installations: short-lived certificates
+      (90 days, as of 28 November 2026), renewed automatically.
+    </p>
+    <p slot="decide">
+      The <Terme id="autorite-certification">certificate authorities</Terme>; the browsers, which choose which
+      authorities to trust; the CA/Browser Forum; the IETF for the protocol.
+    </p>
+    <p slot="histoire">
+      Whitfield Diffie and Martin Hellman published key exchange in 1976; Ralph Merkle had independently had a
+      similar idea. In the United Kingdom, mathematicians at GCHQ, including Malcolm Williamson, had found a
+      similar method, which stayed secret until 1997.
+    </p>
+    <p slot="verifie">
+      Click the icon to the left of the address (a padlock, or a settings icon in Chrome) → certificate: who
+      issued it, and until when it is valid.
+    </p>
+    <ul slot="mythes">
+      <li><strong>“Padlock = safe site.”</strong> No: a fake site imitating your bank to steal your password ({' '}<Terme id="hameconnage">phishing</Terme>) can perfectly well have a padlock.</li>
+      <li><strong>“HTTPS hides everything.”</strong> No: the site’s name often stays visible, and your internet provider sees which server you connect to.</li>
+    </ul>
+    <p slot="retenir">
+      The two machines make a secret key together without ever sending it, then encrypt the conversation. The
+      certificate proves that the server is entitled to speak for the site, but not that its owner is honest.
+    </p>
+  </Etape>
+
+  <!-- Étape 5 -->
+  <Etape numero={5} titre="The packets’ journey" ancre="voyage" duree="~5 to 150 ms">
+    <div slot="observer">
+      <p>
+        Click “Send a packet ▶” and follow it hop by hop: its TTL drops by 1 at each router, and the list “What
+        traceroute would see” fills up. Then cut a link, by clicking a line or in the list, and send another
+        packet: another route is found. Finally choose “In New York”: even at the speed of light, crossing the
+        Atlantic takes time.
+      </p>
+    </div>
+    <VoyagePaquets slot="animation" />
+    <p slot="decouverte">
+      Your request travels in small pieces, {' '}<Terme id="paquet">packets</Terme>. They hop from
+      <Terme id="routeur">router</Terme> to router, like a letter passed from sorting office to sorting office.
+      The most surprising part? Nobody knows the whole way, router by router. Each router only knows whom to pass
+      the packet to next.
+    </p>
+    <p slot="curieux">
+      From your box, the packets enter your internet provider’s network, then pass from one network to another:
+      at <Terme id="point-echange">exchange points</Terme> (France-IX, in Paris, Marseille, Lyon…) or over direct
+      links. If the server is on another continent, they dive into a
+      <Terme id="cable-sous-marin">submarine cable</Terme>. But how does each network know which way to go?
+      Networks announce to one another the addresses they can reach: that’s {' '}<Terme id="bgp">BGP</Terme>, the
+      protocol that holds the internet together. And this journey doesn’t happen just once: every round trip in
+      steps 3, 4, 6 and 7 makes it again (and the DNS, in step 1, makes its own to other servers). That’s why the
+      server’s distance matters so much.
+    </p>
+    <p slot="ingenieur">
+      Hop-by-hop IP routing; TTL (IPv4) or <i>Hop Limit</i> (IPv6) decremented at each router, with an ICMP
+      <i>Time Exceeded</i> message when it reaches zero (which is what <code>traceroute</code> relies on).
+      Autonomous systems and BGP-4 (RFC 4271), <i>peering</i> and transit. An exchange point connects its members
+      over a layer 2 network, usually Ethernet (RFC 7947): a big <Terme id="commutateur">switch</Terme>, not a
+      router, which therefore doesn’t lower the TTL. RPKI checks the origin of an announcement, not the whole
+      path. Addresses handed out by IANA to five regional registries (RIPE NCC, AFRINIC, APNIC, ARIN, LACNIC).
+    </p>
+    <p slot="decide">
+      Operators (exchange agreements); regional registries (addresses); net neutrality (EU Regulation 2015/2120,
+      enforced in France by the Arcep); governments (shutdowns, censorship).
+    </p>
+    <div slot="histoire">
+      <p>
+        Submarine cables: the first transatlantic cable, in 1858, only worked for about three weeks; the first
+        lasting link dates from 1866.
+      </p>
+      <p><strong>Kilnam Chon</strong> and the first TCP/IP network in Asia, in South Korea (1982).</p>
+      <p><strong>Nii Quaynor</strong> and connecting Ghana (1993-1995).</p>
+      <div class="planche">
+        <Illustration id="cable-transatlantique-1858" place="planche" />
+        <Illustration id="kilnam-chon" place="planche" />
+        <Illustration id="nii-quaynor" place="planche" />
+      </div>
+    </div>
+    <p slot="verifie"><code>traceroute rouages.net</code> (<code>tracert</code> on Windows).</p>
+    <ul slot="mythes">
+      <li><strong>“The internet goes through satellites.”</strong> No: the vast majority of intercontinental traffic goes through cables.</li>
+      <li><strong>“The cloud is immaterial.”</strong> No: it is very real servers, in buildings, connected by cables.</li>
+    </ul>
+    <p slot="retenir">
+      Your request travels in packets, from router to router, and each router only knows whom to pass it to next.
+      Networks announce what they can reach with BGP. This journey is made again on every round trip: that’s why
+      the server’s distance matters.
+    </p>
+  </Etape>
+
+  <!-- Étape 6 -->
+  <Etape numero={6} titre="The server answers" ancre="serveur" duree="~1 to 50 ms">
+    <div slot="observer">
+      <p>
+        Choose a site and a page, then click “Send the request ▶”. Watch which locker opens: the server picks the
+        folder from the name of the site requested. Read the answer: code <code>200</code> if the page exists in
+        that folder, <code>404</code> if not. Try <code>/horaires/</code> (“opening hours”) on rouages.net, then
+        on the bakery’s site.
+      </p>
+    </div>
+    <ServeurCasiers slot="animation" />
+    <p slot="decouverte">
+      At the end of the journey, the <Terme id="serveur">server</Terme>: a computer switched on day and night in a
+      <Terme id="datacenter">data centre</Terme>. It reads your request, finds the right file and sends it back to
+      you.
+    </p>
+    <p slot="curieux">
+      Your browser sends an <Terme id="http">HTTP</Terme> request, which essentially says: “Give me the home page of
+      <code>rouages.net</code>.” At the <Terme id="hebergeur">web host</Terme>, a single server houses many sites:
+      it looks at the requested name to know which one to serve. The server software applies the site’s rules,
+      written in a <code>.htaccess</code> file (force HTTPS, compress), finds <code>index.html</code> and sends it
+      back with status <Terme id="code-http">code</Terme> 200: “all good”. Nothing is computed on the fly: this
+      site is static, the page was built in advance.
+    </p>
+    <p slot="ingenieur">
+      In HTTP/2, there is no <code>GET / HTTP/1.1</code> line but pseudo-headers <code>:method</code>,
+      <code>:path</code>, <code>:scheme</code>, <code>:authority</code>. Virtual hosts chosen from the SNI and the
+      requested host; site rules in Apache format (<code>.htaccess</code>). <code>200</code> response with
+      <code>content-type</code>, <code>content-encoding: gzip</code>, <code>cache-control</code>.
+    </p>
+    <p slot="decide">
+      The web host; the law, including the European <Terme id="rgpd">GDPR</Terme> (even your IP address counts as
+      personal data); the WHATWG, which writes {' '}<Terme id="html">HTML</Terme>; the IETF for HTTP.
+    </p>
+    <p slot="histoire">
+      The first web server ran at CERN in late 1990 (<strong>Tim Berners-Lee</strong>); <strong>Nicola
+      Pellow</strong> wrote the first browser that could be used on any terminal.
+      <a href="/en/a-page-that-does-not-exist">Try a page that doesn’t exist</a>: error 404.
+    </p>
+    <p slot="verifie">
+      <code>curl -I https://rouages.net</code> shows the response headers. The <code>server:</code> line gives the
+      name the web host chooses to display: for this site, <code>o2switch-PowerBoost-v3</code> (as of 28 November
+      2026).
+    </p>
+    <p slot="retenir">
+      A single server often houses many sites: it looks at the requested name to pick the right one. It finds the
+      file and sends it back with a code, 200 if all is well, 404 if the page doesn’t exist. Here, the page was
+      built in advance.
+    </p>
+  </Etape>
+
+  <!-- Étape 7 -->
+  <Etape numero={7} titre="The way back, and everything still missing" ancre="retour" duree="~10 to 500 ms">
+    <div slot="observer">
+      <p>
+        Click “Measure this page now ▶”: your browser counts the requests this page actually made, domain by
+        domain. Compare with the right-hand column, a typical web page. Look above all for “third-party”
+        services, meaning servers other than the site’s own.
+      </p>
+    </div>
+    <CompteurRequetes slot="animation" />
+    <p slot="decouverte">
+      The page arrives… but it’s only a plan. To draw it, the styles (colours, layout), the images and the
+      <Terme id="script">scripts</Terme> (small programs) are still missing. The browser goes off to fetch them.
+    </p>
+    <p slot="curieux">
+      Reading the HTML, the browser discovers its shopping list: style sheets (<Terme id="css">CSS</Terme>),
+      images, fonts, scripts. With HTTP/2 or HTTP/3, it asks for them in parallel, over the same connection, and
+      doesn’t ask again for what it already has in its cache. On many sites, some of these files come from other
+      servers: advertising, analytics, social networks. {AUDIENCE_ACTIVE
+        ? 'This one calls only one: its own audience measurement, with no cookies. Count for yourself with the animation.'
+        : 'This one uses none; count for yourself with the animation.'}
+    </p>
+    <p slot="ingenieur">
+      HTTP/2 multiplexing; versioned files <code>/_astro/…</code> cached for a year (<code>immutable</code>);
+      render-blocking resources; third-party requests.
+    </p>
+    <p slot="decide">
+      The site’s publisher (which third-party services it includes); the European ePrivacy directive and the GDPR
+      (consent to <Terme id="cookie">cookies</Terme>), enforced in France by the CNIL, the data protection
+      authority; the browsers, which block or isolate third-party cookies to a greater or lesser extent.
+    </p>
+    <p slot="verifie">Developer tools → Network tab: number of requests and domains contacted.</p>
+    <p slot="retenir">
+      The HTML is only a plan: the browser then fetches the styles, images, fonts and scripts, often in parallel.
+      On many sites, some of them come from other servers: advertising, analytics, social networks.
+    </p>
+  </Etape>
+
+  <!-- Étape 8 -->
+  <Etape numero={8} titre="The display" ancre="affichage" duree="~10 to 200 ms">
+    <div slot="observer">
+      <p>
+        Step forward with “Next ▶” and look at the highlighted part on the left, then at what appears on the
+        right: the DOM tree, then the page preview. At the “Layout” step, the sizes shown are measured right now
+        in your browser: they change with the width of your screen.
+      </p>
+    </div>
+    <Affichage slot="animation" />
+    <p slot="decouverte">
+      Last step: the browser puts the pieces together like a jigsaw. It reads the plan, applies the style, places
+      each element… then paints the screen. The page is there.
+    </p>
+    <p slot="curieux">
+      The HTML becomes a tree of elements, the <Terme id="dom">DOM</Terme>; the CSS says what each one looks like;
+      the browser works out where each block goes, then draws the pixels. And it isn’t over: scripts can still
+      change the page while you are looking at it.
+    </p>
+    <p slot="ingenieur">
+      HTML → DOM; CSS → CSSOM; render tree; <i>layout</i>; <i>paint</i>; compositing (often on the graphics
+      card). Metrics (W3C working drafts): First Contentful Paint, Largest Contentful Paint (Google recommends an
+      LCP of 2.5 s at most, measured over 75% of page loads).
+    </p>
+    <p slot="retenir">
+      The browser turns the HTML into a tree of elements, applies the CSS, works out where each box goes, then
+      paints the pixels. Even once displayed, the page can still change, because of scripts.
+    </p>
+  </Etape>
+
+  <section class="pannes" id="bilan" data-ecran aria-labelledby="titre-pannes">
+    <h2 id="titre-pannes">And if it doesn’t work?</h2>
+    <p>Every error message matches a step you now know. The messages below are Chrome’s: other browsers have
+      their own wording.</p>
+    <table>
+      <thead><tr><th scope="col">Message</th><th scope="col">Step at fault</th></tr></thead>
+      <tbody>
+        <tr><td>“This site can’t be reached”, <code>DNS_PROBE_FINISHED_NXDOMAIN</code></td><td><a href="#nom">1 — The name</a></td></tr>
+        <tr><td>No Wi-Fi, no internet</td><td><a href="#box">2 — The box</a></td></tr>
+        <tr><td>“… took too long to respond”, <code>ERR_CONNECTION_TIMED_OUT</code></td><td><a href="#liaison">3 — The connection</a> or <a href="#voyage">5 — The journey</a></td></tr>
+        <tr><td>“Your connection is not private”</td><td><a href="#cadenas">4 — The padlock</a> (certificate rejected, or your device’s clock is wrong)</td></tr>
+        <tr><td>Error 404</td><td><a href="#serveur">6 — The server can’t find the page</a></td></tr>
+        <tr><td>Error 500</td><td><a href="#serveur">6 — Internal server error</a></td></tr>
+        <tr><td>Error 503</td><td><a href="#serveur">6 — Service unavailable (overload or maintenance)</a></td></tr>
+      </tbody>
+    </table>
+    <p class="tag" data-pagefind-ignore>The durations shown are orders of magnitude, which vary with your connection and the server’s distance.</p>
+
+  <TesteToi slug="entree-a-la-page" />
+
+  <Sources
+    verifie="2026-12-14"
+    sources={[
+      { auteur: 'Chromium Blog', titre: 'A safer default for navigation: HTTPS (step 0)', url: 'https://blog.chromium.org/2021/03/a-safer-default-for-navigation-https.html', archive: 'https://web.archive.org/web/20261129195931/https://blog.chromium.org/2021/03/a-safer-default-for-navigation-https.html', type: 'primaire', annee: 2021, langue: 'en' },
+      { auteur: 'RFC Editor', titre: 'RFC 6797 — HTTP Strict Transport Security (HSTS)', url: 'https://www.rfc-editor.org/rfc/rfc6797.html', type: 'primaire', annee: 2012, langue: 'en', archive: 'http://web.archive.org/web/20261002203737/https://www.rfc-editor.org/rfc/rfc6797.html' },
+      { auteur: 'Chromium', titre: 'HSTS Preload List Submission', url: 'https://hstspreload.org/', archive: 'https://web.archive.org/web/20261127140959/https://hstspreload.org/', type: 'primaire', langue: 'en' },
+      { auteur: 'RFC Editor', titre: 'RFC 5321 — SMTP (sending email)', url: 'https://www.rfc-editor.org/rfc/rfc5321.html', archive: 'https://web.archive.org/web/20261126080455/https://www.rfc-editor.org/rfc/rfc5321.html', type: 'primaire', annee: 2008, langue: 'en' },
+      { auteur: 'RFC Editor', titre: 'RFC 9051 — IMAP (fetching email)', url: 'https://www.rfc-editor.org/rfc/rfc9051.html', archive: 'https://web.archive.org/web/20261128200923/https://www.rfc-editor.org/rfc/rfc9051.html', type: 'primaire', annee: 2021, langue: 'en' },
+      { auteur: 'RFC Editor', titre: 'RFC 2132 — DHCP “Domain Name Server” option (resolver given by the box)', url: 'https://www.rfc-editor.org/rfc/rfc2132.html', archive: 'https://web.archive.org/web/20261121181443/https://www.rfc-editor.org/rfc/rfc2132.html', type: 'primaire', annee: 1997, langue: 'en' },
+      { auteur: 'RFC Editor', titre: 'RFC 1034 — Domain Names, Concepts and Facilities', url: 'https://www.rfc-editor.org/rfc/rfc1034.html', type: 'primaire', annee: 1987, langue: 'en', archive: 'http://web.archive.org/web/20261009220506/https://www.rfc-editor.org/rfc/rfc1034.html' },
+      { auteur: 'RFC Editor', titre: 'RFC 9460 — SVCB and HTTPS records', url: 'https://www.rfc-editor.org/rfc/rfc9460.html', type: 'primaire', annee: 2023, langue: 'en', archive: 'http://web.archive.org/web/20261010082031/https://www.rfc-editor.org/rfc/rfc9460.html' },
+      { auteur: 'RFC Editor', titre: 'RFC 9156 — DNS query name minimisation', url: 'https://www.rfc-editor.org/rfc/rfc9156.html', archive: 'https://web.archive.org/web/20261118171116/https://www.rfc-editor.org/rfc/rfc9156.html', type: 'primaire', annee: 2021, langue: 'en' },
+      { auteur: 'RFC Editor', titre: 'RFC 9364 — DNSSEC', url: 'https://www.rfc-editor.org/rfc/rfc9364.html', type: 'primaire', annee: 2023, langue: 'en', archive: 'http://web.archive.org/web/20261009164341/https://www.rfc-editor.org/rfc/rfc9364.html' },
+      { auteur: 'RFC Editor', titre: 'RFC 7858 — DNS over TLS', url: 'https://www.rfc-editor.org/rfc/rfc7858.html', archive: 'https://web.archive.org/web/20261115050653/https://www.rfc-editor.org/rfc/rfc7858.html', type: 'primaire', annee: 2016, langue: 'en' },
+      { auteur: 'RFC Editor', titre: 'RFC 8484 — DNS over HTTPS', url: 'https://www.rfc-editor.org/rfc/rfc8484.html', archive: 'https://web.archive.org/web/20261118182413/https://www.rfc-editor.org/rfc/rfc8484.html', type: 'primaire', annee: 2018, langue: 'en' },
+      { titre: 'Root Server Technical Operations (2,046 instances as of 28 November 2026)', url: 'https://root-servers.org/', archive: 'https://web.archive.org/web/20261128160004/https://root-servers.org/', type: 'primaire', langue: 'en' },
+      { auteur: 'IANA', titre: 'Root Zone Management', url: 'https://www.iana.org/domains/root', archive: 'https://web.archive.org/web/20261129200349/https://www.iana.org/domains/root', type: 'primaire', langue: 'en' },
+      { auteur: 'IANA', titre: 'Root zone file (.net servers kept for 2 days)', url: 'https://www.internic.net/domain/root.zone', archive: 'https://web.archive.org/web/20261129200718/https://www.internic.net/domain/root.zone', type: 'primaire', langue: 'en' },
+      { auteur: 'ICANN', titre: '.net Registry Agreement (Verisign)', url: 'https://www.icann.org/en/registry-agreements/details/net', type: 'primaire', langue: 'en', archive: 'http://web.archive.org/web/20261003050320/https://www.icann.org/en/registry-agreements/details/net' },
+      { auteur: 'Arcom', titre: 'Lutte contre le piratage des retransmissions sportives (fighting sports broadcast piracy)', url: 'https://www.arcom.fr/nous-connaitre-nos-missions/promouvoir-et-proteger-la-creation/lutte-contre-le-piratage-des-retransmissions-sportives', archive: 'https://web.archive.org/web/20260825131555/https://www.arcom.fr/nous-connaitre-nos-missions/promouvoir-et-proteger-la-creation/lutte-contre-le-piratage-des-retransmissions-sportives', type: 'primaire' },
+      { auteur: 'Arcom', titre: "Rapport d'activité 2022 de la personnalité qualifiée (2022 activity report of the qualified person, administrative blocking)", url: 'https://www.arcom.fr/sites/default/files/2023-04/Rapport%20activit%C3%A9%202022%20de%20la%20personnalite%20qualifiee%20-%20Arcom.pdf', archive: 'https://web.archive.org/web/20260927061244/https://www.arcom.fr/sites/default/files/2023-04/Rapport%20activit%C3%A9%202022%20de%20la%20personnalite%20qualifiee%20-%20Arcom.pdf', type: 'primaire', annee: 2023 },
+      { auteur: 'Légifrance', titre: 'Décret n° 2015-125 du 5 février 2015 relatif au blocage des sites (decree on site blocking)', url: 'https://www.legifrance.gouv.fr/loda/id/JORFTEXT000030195477', type: 'primaire', annee: 2015, archive: 'http://web.archive.org/web/20250821115047/https://www.legifrance.gouv.fr/loda/id/JORFTEXT000030195477' },
+      { auteur: 'Arcom', titre: 'Pornographie en ligne : de nouvelles étapes franchies pour la protection des mineurs (SREN law, age verification)', url: 'https://www.arcom.fr/presse/pornographie-en-ligne-de-nouvelles-etapes-franchies-pour-la-protection-des-mineurs', type: 'primaire', annee: 2025, archive: 'http://web.archive.org/web/20260716140935/https://www.arcom.fr/presse/pornographie-en-ligne-de-nouvelles-etapes-franchies-pour-la-protection-des-mineurs' },
+      { auteur: 'A. Maxwell, TorrentFreak', titre: 'OpenDNS Suspends Service in France Due to Canal+ Piracy Blocking Order', url: 'https://torrentfreak.com/opendns-suspends-service-in-france-due-to-canal-piracy-blocking-order-240629/', type: 'presse', annee: 2024, langue: 'en', archive: 'http://web.archive.org/web/20261005100238/https://torrentfreak.com/opendns-suspends-service-in-france-due-to-canal-piracy-blocking-order-240629/' },
+      { auteur: 'Cloudflare (P. Nemeroff, S. Goldsmith)', titre: 'Cloudflare’s forced withdrawal of 1.1.1.1 from Belgium', url: 'https://blog.cloudflare.com/1111-withdrawal-from-belgium/', archive: 'https://web.archive.org/web/20261218152550/https://blog.cloudflare.com/1111-withdrawal-from-belgium/', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'Next (A. Laurent)', titre: 'Cloudflare annonce le retrait de son résolveur DNS 1.1.1.1 de Belgique', url: 'https://next.ink/273515/cloudflare-annonce-le-retrait-de-son-resolveur-dns-1-1-1-1-de-belgique/', archive: 'https://web.archive.org/web/20261213070022/https://next.ink/273515/cloudflare-annonce-le-retrait-de-son-resolveur-dns-1-1-1-1-de-belgique/', type: 'presse', annee: 2026, langue: 'fr' },
+      { auteur: 'Clubic', titre: 'Piratage : Canal+ attaque Cisco, Cloudflare et Google pour qu’ils bloquent plusieurs sites', url: 'https://www.clubic.com/actualite-513589-piratage-canal-attaque-cisco-cloudflare-et-google-pour-qu-ils-bloquent-plusieurs-sites-de-streaming-illegaux.html', type: 'presse', annee: 2023, archive: 'http://web.archive.org/web/20260517235728/https://www.clubic.com/actualite-513589-piratage-canal-attaque-cisco-cloudflare-et-google-pour-qu-ils-bloquent-plusieurs-sites-de-streaming-illegaux.html' },
+      { auteur: 'RFC Editor', titre: 'RFC 1918 — private addresses', url: 'https://www.rfc-editor.org/rfc/rfc1918.html', archive: 'https://web.archive.org/web/20261119063805/https://www.rfc-editor.org/rfc/rfc1918.html', type: 'primaire', annee: 1996, langue: 'en' },
+      { auteur: 'RFC Editor', titre: 'RFC 6598 — CGNAT shared address space (100.64.0.0/10)', url: 'https://www.rfc-editor.org/rfc/rfc6598.html', archive: 'https://web.archive.org/web/20261014195701/https://www.rfc-editor.org/rfc/rfc6598.html', type: 'primaire', annee: 2012, langue: 'en' },
+      { auteur: 'Arcep', titre: 'Baromètre annuel de la transition vers IPv6 en France (annual barometer of the IPv6 transition in France)', url: 'https://www.arcep.fr/cartes-et-donnees/nos-publications-chiffrees/transition-ipv6/barometre-annuel-de-la-transition-vers-ipv6-en-france.html', type: 'primaire', archive: 'http://web.archive.org/web/20260825190226/https://www.arcep.fr/cartes-et-donnees/nos-publications-chiffrees/transition-ipv6/barometre-annuel-de-la-transition-vers-ipv6-en-france.html' },
+      { auteur: 'IEEE', titre: '802.11 Working Group (Wi-Fi)', url: 'https://www.ieee802.org/11/', archive: 'https://web.archive.org/web/20261120004433/https://www.ieee802.org/11/', type: 'primaire', langue: 'en' },
+      { auteur: 'IEEE', titre: '802.3 Ethernet Working Group', url: 'https://www.ieee802.org/3/', archive: 'https://web.archive.org/web/20261115033124/https://www.ieee802.org/3/', type: 'primaire', langue: 'en' },
+      { auteur: 'RFC Editor', titre: 'RFC 9293 — TCP', url: 'https://www.rfc-editor.org/rfc/rfc9293', archive: 'https://web.archive.org/web/20260518050629/https://www.rfc-editor.org/rfc/rfc9293', type: 'primaire', langue: 'en' },
+      { auteur: 'RFC Editor', titre: 'RFC 9000 — QUIC', url: 'https://www.rfc-editor.org/rfc/rfc9000', archive: 'https://web.archive.org/web/20260520194653/https://www.rfc-editor.org/rfc/rfc9000', type: 'primaire', langue: 'en' },
+      { auteur: 'RFC Editor', titre: 'RFC 9114 — HTTP/3', url: 'https://www.rfc-editor.org/rfc/rfc9114.html', archive: 'https://web.archive.org/web/20261115205854/https://www.rfc-editor.org/rfc/rfc9114.html', type: 'primaire', annee: 2022, langue: 'en' },
+      { auteur: 'RFC Editor', titre: 'RFC 7282 — rough consensus at the IETF', url: 'https://www.rfc-editor.org/rfc/rfc7282.html', archive: 'https://web.archive.org/web/20261126200130/https://www.rfc-editor.org/rfc/rfc7282.html', type: 'primaire', annee: 2014, langue: 'en' },
+      { auteur: 'RFC Editor', titre: 'RFC 8446 — TLS 1.3', url: 'https://www.rfc-editor.org/rfc/rfc8446', archive: 'https://web.archive.org/web/20260515074752/https://www.rfc-editor.org/rfc/rfc8446', type: 'primaire', langue: 'en' },
+      { auteur: 'RFC Editor', titre: 'RFC 6066 — SNI extension', url: 'https://www.rfc-editor.org/rfc/rfc6066.html', archive: 'https://web.archive.org/web/20261114173952/https://www.rfc-editor.org/rfc/rfc6066.html', type: 'primaire', annee: 2011, langue: 'en' },
+      { auteur: 'RFC Editor', titre: 'RFC 9849 — TLS Encrypted Client Hello', url: 'https://www.rfc-editor.org/rfc/rfc9849.html', archive: 'https://web.archive.org/web/20261114173949/https://www.rfc-editor.org/rfc/rfc9849.html', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'RFC Editor', titre: 'RFC 6962 — Certificate Transparency', url: 'https://www.rfc-editor.org/rfc/rfc6962.html', archive: 'https://web.archive.org/web/20261118203353/https://www.rfc-editor.org/rfc/rfc6962.html', type: 'primaire', annee: 2013, langue: 'en' },
+      { auteur: 'Google Security Blog', titre: 'A new path for Kyber on the web (X25519MLKEM768)', url: 'https://security.googleblog.com/2024/09/a-new-path-for-kyber-on-web.html', archive: 'https://web.archive.org/web/20261128192317/https://security.googleblog.com/2024/09/a-new-path-for-kyber-on-web.html', type: 'primaire', annee: 2024, langue: 'en' },
+      { auteur: 'cPanel', titre: 'Manage AutoSSL', url: 'https://docs.cpanel.net/whm/ssl-tls/manage-autossl/', type: 'primaire', langue: 'en', archive: 'http://web.archive.org/web/20260622203903/https://docs.cpanel.net/whm/ssl-tls/manage-autossl/' },
+      { auteur: "Let's Encrypt", titre: 'FAQ (90-day certificates, domain validation)', url: 'https://letsencrypt.org/docs/faq/', archive: 'https://web.archive.org/web/20261129204900/https://letsencrypt.org/docs/faq/', type: 'primaire', langue: 'en' },
+      { auteur: 'CA/Browser Forum', titre: 'Home page', url: 'https://cabforum.org/', archive: 'https://web.archive.org/web/20261129214212/https://cabforum.org/', type: 'primaire', langue: 'en' },
+      { auteur: 'W. Diffie and M. Hellman', titre: 'New Directions in Cryptography', url: 'https://ee.stanford.edu/~hellman/publications/24.pdf', archive: 'https://web.archive.org/web/20261129053928/https://ee.stanford.edu/~hellman/publications/24.pdf', type: 'primaire', annee: 1976, langue: 'en' },
+      { auteur: 'GCHQ', titre: 'James Ellis (public-key cryptography at GCHQ)', url: 'https://www.gchq.gov.uk/person/james-ellis', archive: 'https://web.archive.org/web/20261110142402/https://www.gchq.gov.uk/person/james-ellis', type: 'primaire', langue: 'en' },
+      { auteur: 'B. Schneier', titre: 'The Secret Story of Nonsecret Encryption', url: 'https://www.schneier.com/essays/archives/1998/04/the_secret_story_of.html', archive: 'https://web.archive.org/web/20260826205216/https://www.schneier.com/essays/archives/1998/04/the_secret_story_of.html', type: 'presse', annee: 1998, langue: 'en' },
+      { auteur: 'Chromium Blog', titre: 'An Update on the Lock Icon', url: 'https://blog.chromium.org/2023/05/an-update-on-lock-icon.html', archive: 'https://web.archive.org/web/20261218192340/https://blog.chromium.org/2023/05/an-update-on-lock-icon.html', type: 'primaire', annee: 2023, langue: 'en' },
+      { auteur: 'RFC Editor', titre: 'RFC 4271 — BGP-4', url: 'https://www.rfc-editor.org/rfc/rfc4271', archive: 'https://web.archive.org/web/20260415195023/https://www.rfc-editor.org/rfc/rfc4271', type: 'primaire', langue: 'en' },
+      { auteur: 'RFC Editor', titre: 'RFC 7947 — Internet Exchange BGP Route Server (layer 2 exchange points)', url: 'https://www.rfc-editor.org/rfc/rfc7947.html', archive: 'https://web.archive.org/web/20261212075149/https://www.rfc-editor.org/rfc/rfc7947.html', type: 'primaire', annee: 2016, langue: 'en' },
+      { auteur: 'RFC Editor', titre: 'RFC 1812 — IPv4 routers (TTL and ICMP Time Exceeded)', url: 'https://www.rfc-editor.org/rfc/rfc1812.html', archive: 'https://web.archive.org/web/20260731221557/https://www.rfc-editor.org/rfc/rfc1812.html', type: 'primaire', annee: 1995, langue: 'en' },
+      { auteur: 'RFC Editor', titre: 'RFC 6811 — BGP origin validation (RPKI)', url: 'https://www.rfc-editor.org/rfc/rfc6811.html', archive: 'https://web.archive.org/web/20261125204212/https://www.rfc-editor.org/rfc/rfc6811.html', type: 'primaire', annee: 2013, langue: 'en' },
+      { auteur: 'NRO', titre: 'Regional Internet Registries', url: 'https://www.nro.net/about/rirs/', archive: 'https://web.archive.org/web/20261118150449/https://www.nro.net/about/rirs/', type: 'primaire', langue: 'en' },
+      { auteur: 'France-IX', titre: 'Official website', url: 'https://www.franceix.net/en/', archive: 'https://web.archive.org/web/20261012072637/https://www.franceix.net/en/', type: 'primaire', langue: 'en' },
+      { auteur: 'European Union', titre: 'Règlement (UE) 2015/2120 (Regulation (EU) 2015/2120, net neutrality; French version)', url: 'https://publications.europa.eu/resource/cellar/8fdf5d08-93fc-11e5-983e-01aa75ed71a1.0009.01/DOC_1', type: 'primaire', annee: 2015 },
+      { auteur: 'Arcep', titre: 'La neutralité du net (net neutrality)', url: 'https://www.arcep.fr/nos-sujets/la-neutralite-du-net.html', archive: 'https://web.archive.org/web/20261012042120/https://www.arcep.fr/nos-sujets/la-neutralite-du-net.html', type: 'primaire' },
+      { auteur: 'TeleGeography', titre: 'Do Submarine Cables Account For Over 99% of Intercontinental Data Traffic?', url: 'https://resources.telegeography.com/2023-mythbusting-part-3', archive: 'https://web.archive.org/web/20261122110145/https://resources.telegeography.com/2023-mythbusting-part-3', type: 'primaire', annee: 2023, langue: 'en' },
+      { auteur: 'RFC Editor', titre: 'RFC 9110 — HTTP Semantics (codes 200, 404, 500, 503)', url: 'https://www.rfc-editor.org/rfc/rfc9110.html', archive: 'https://web.archive.org/web/20261128184647/https://www.rfc-editor.org/rfc/rfc9110.html', type: 'primaire', annee: 2022, langue: 'en' },
+      { auteur: 'RFC Editor', titre: 'RFC 9113 — HTTP/2', url: 'https://www.rfc-editor.org/rfc/rfc9113.html', archive: 'https://web.archive.org/web/20261130035307/https://www.rfc-editor.org/rfc/rfc9113.html', type: 'primaire', annee: 2022, langue: 'en' },
+      { auteur: 'Apache Software Foundation', titre: 'Name-based Virtual Host Support', url: 'https://httpd.apache.org/docs/2.4/vhosts/name-based.html', archive: 'https://web.archive.org/web/20261027175740/https://httpd.apache.org/docs/2.4/vhosts/name-based.html', type: 'primaire', langue: 'en' },
+      { auteur: 'WHATWG', titre: 'HTML Living Standard', url: 'https://html.spec.whatwg.org/multipage/', archive: 'https://web.archive.org/web/20261130000332/https://html.spec.whatwg.org/multipage/', type: 'primaire', langue: 'en' },
+      { auteur: 'CNIL', titre: 'Le règlement général sur la protection des données (the GDPR; recital 30: IP addresses)', url: 'https://www.cnil.fr/fr/reglement-europeen-protection-donnees', archive: 'https://web.archive.org/web/20261124225129/https://www.cnil.fr/fr/reglement-europeen-protection-donnees', type: 'primaire', annee: 2016 },
+      { auteur: 'RFC Editor', titre: 'RFC 8246 — HTTP Immutable Responses', url: 'https://www.rfc-editor.org/rfc/rfc8246.html', archive: 'https://web.archive.org/web/20261210190526/https://www.rfc-editor.org/rfc/rfc8246.html', type: 'primaire', annee: 2017, langue: 'en' },
+      { auteur: 'CNIL', titre: 'Cookies et autres traceurs : que dit la loi ? (cookies and other trackers: what the law says)', url: 'https://www.cnil.fr/fr/cookies-et-autres-traceurs/que-dit-la-loi', archive: 'https://web.archive.org/web/20261128150730/https://www.cnil.fr/fr/cookies-et-autres-traceurs/que-dit-la-loi', type: 'primaire' },
+      { auteur: 'WebKit', titre: 'Full Third-Party Cookie Blocking and More', url: 'https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/', archive: 'https://web.archive.org/web/20261127233446/https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/', type: 'primaire', annee: 2020, langue: 'en' },
+      { auteur: 'Mozilla', titre: 'Firefox rolls out Total Cookie Protection by default', url: 'https://blog.mozilla.org/en/mozilla/firefox-rolls-out-total-cookie-protection-by-default-to-all-users-worldwide/', archive: 'https://web.archive.org/web/20261128141121/https://blog.mozilla.org/en/mozilla/firefox-rolls-out-total-cookie-protection-by-default-to-all-users-worldwide/', type: 'primaire', annee: 2022, langue: 'en' },
+      { auteur: 'Google', titre: 'Next steps for Privacy Sandbox and tracking protections in Chrome', url: 'https://privacysandbox.com/news/privacy-sandbox-next-steps/', archive: 'https://web.archive.org/web/20251126095844/https://privacysandbox.com/news/privacy-sandbox-next-steps/', type: 'primaire', annee: 2025, langue: 'en' },
+      { auteur: 'HTTP Archive', titre: 'Web Almanac 2024 — Page Weight (median number of requests)', url: 'https://almanac.httparchive.org/en/2024/page-weight', archive: 'https://web.archive.org/web/20260718202624/https://almanac.httparchive.org/en/2024/page-weight', type: 'primaire', annee: 2024, langue: 'en' },
+      { auteur: 'HTTP Archive', titre: 'Web Almanac 2024 — Third Parties', url: 'https://almanac.httparchive.org/en/2024/third-parties', archive: 'https://web.archive.org/web/20260716081738/https://almanac.httparchive.org/en/2024/third-parties', type: 'primaire', annee: 2024, langue: 'en' },
+      { auteur: 'W3C', titre: 'CSS Object Model (CSSOM)', url: 'https://www.w3.org/TR/cssom-1/', archive: 'https://web.archive.org/web/20261129213012/https://www.w3.org/TR/cssom-1/', type: 'primaire', langue: 'en' },
+      { auteur: 'W3C', titre: 'Paint Timing', url: 'https://www.w3.org/TR/paint-timing/', archive: 'https://web.archive.org/web/20261126202042/https://www.w3.org/TR/paint-timing/', type: 'primaire', langue: 'en' },
+      { auteur: 'W3C', titre: 'Largest Contentful Paint', url: 'https://www.w3.org/TR/largest-contentful-paint/', archive: 'https://web.archive.org/web/20261126151207/https://www.w3.org/TR/largest-contentful-paint/', type: 'primaire', langue: 'en' },
+      { auteur: 'Google, web.dev', titre: 'Largest Contentful Paint (2.5 s threshold, 75th percentile)', url: 'https://web.dev/articles/lcp', archive: 'https://web.archive.org/web/20261130000357/https://web.dev/articles/lcp', type: 'site', langue: 'en' },
+      { auteur: 'MDN', titre: 'How browsers work', url: 'https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/How_browsers_work', archive: 'https://web.archive.org/web/20261123075503/https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/How_browsers_work', type: 'site', langue: 'en' },
+      { auteur: 'Chromium', titre: 'Error page strings (“This site can’t be reached”, “… took too long to respond”)', url: 'https://raw.githubusercontent.com/chromium/chromium/main/components/error_page_strings.grdp', type: 'primaire', langue: 'en' },
+      { auteur: 'Chromium', titre: 'Security interstitial strings (“Your connection is not private”)', url: 'https://raw.githubusercontent.com/chromium/chromium/main/components/security_interstitials_strings.grdp', type: 'primaire', langue: 'en' },
+      { auteur: 'Chromium', titre: 'Traductions françaises des pages d’erreur (French translations of the error pages, used by the French version of this module)', url: 'https://raw.githubusercontent.com/chromium/chromium/main/components/strings/components_strings_fr.xtb', type: 'primaire' },
+      { auteur: 'RFC Editor', titre: 'RFC 5280 — X.509 certificates (validity period)', url: 'https://www.rfc-editor.org/rfc/rfc5280.html', archive: 'https://web.archive.org/web/20261117053232/https://www.rfc-editor.org/rfc/rfc5280.html', type: 'primaire', annee: 2008, langue: 'en' },
+      { auteur: 'J. Postel, J. Reynolds (ISI)', titre: 'RFC 920: Domain Requirements', url: 'https://www.rfc-editor.org/rfc/rfc920', archive: 'https://web.archive.org/web/20260430111536/https://www.rfc-editor.org/rfc/rfc920', type: 'primaire', annee: 1984, langue: 'en' },
+      { auteur: 'RFC Editor', titre: 'RFC 882 — Domain Names, Concepts and Facilities (Mockapetris)', url: 'https://www.rfc-editor.org/rfc/rfc882.html', archive: 'https://web.archive.org/web/20261028174545/https://www.rfc-editor.org/rfc/rfc882.html', type: 'primaire', annee: 1983, langue: 'en' },
+      { auteur: 'Internet Hall of Fame', titre: 'Elizabeth Feinler', url: 'https://www.internethalloffame.org/inductee/elizabeth-feinler/', archive: 'https://web.archive.org/web/20261111052854/https://www.internethalloffame.org/inductee/elizabeth-feinler/', type: 'site', langue: 'en' },
+      { auteur: 'R. Perlman', titre: 'An Algorithm for Distributed Computation of a Spanning Tree in an Extended LAN', url: 'https://prl.khoury.northeastern.edu/img/p-sigcomm-1985.pdf', type: 'primaire', annee: 1985, langue: 'en', archive: 'http://web.archive.org/web/20250328115152/https://prl.khoury.northeastern.edu/img/p-sigcomm-1985.pdf' },
+      { auteur: 'C. Marinica and M. Shapiro', titre: 'Du datagramme à la gouvernance de l’Internet. Entretien avec Louis Pouzin (interview with Louis Pouzin)', url: 'https://1024.socinfo.fr/2015/07/1024_6_2015_59.pdf', type: 'primaire', annee: 2015, archive: 'http://web.archive.org/web/20251119033909/https://1024.socinfo.fr/2015/07/1024_6_2015_59.pdf' },
+      { auteur: 'V. Cerf and R. Kahn', titre: 'A Protocol for Packet Network Intercommunication', url: 'https://www.cs.princeton.edu/courses/archive/fall06/cos561/papers/cerf74.pdf', archive: 'https://web.archive.org/web/20261118175035/https://www.cs.princeton.edu/courses/archive/fall06/cos561/papers/cerf74.pdf', type: 'primaire', annee: 1974, langue: 'en' },
+      { auteur: 'atlantic-cable.com', titre: 'Cable Timeline: Atlantic (1858, 1866)', url: 'https://atlantic-cable.com/Cables/CableTimeLine/atlantic.htm', type: 'site', langue: 'en', archive: 'http://web.archive.org/web/20261006195808/https://atlantic-cable.com/Cables/CableTimeLine/atlantic.htm' },
+      { auteur: 'IEEE / ETHW', titre: 'Milestones: Landing of the Transatlantic Cable, 1866', url: 'https://ethw.org/Milestones:Landing_of_the_Transatlantic_Cable,_1866', archive: 'https://web.archive.org/web/20260228102638/https://ethw.org/Milestones:Landing_of_the_Transatlantic_Cable,_1866', type: 'site', langue: 'en' },
+      { auteur: 'Internet Hall of Fame', titre: 'Kilnam Chon', url: 'https://www.internethalloffame.org/inductee/kilnam-chon/', archive: 'https://web.archive.org/web/20261111052842/https://www.internethalloffame.org/inductee/kilnam-chon/', type: 'site', langue: 'en' },
+      { auteur: 'Internet Hall of Fame', titre: 'Nii Quaynor', url: 'https://www.internethalloffame.org/inductee/nii-quaynor/', archive: 'https://web.archive.org/web/20261111052944/https://www.internethalloffame.org/inductee/nii-quaynor/', type: 'site', langue: 'en' },
+      { auteur: 'W3C', titre: 'A Little History of the World Wide Web', url: 'https://www.w3.org/History.html', archive: 'https://web.archive.org/web/20261129211922/https://www.w3.org/History.html', type: 'site', langue: 'en' },
+      { auteur: 'WWW project (CERN)', titre: 'Nicola Pellow', url: 'https://www.w3.org/History/19921103-hypertext/hypertext/WWW/People/Pellow.html', archive: 'https://web.archive.org/web/20261022211706/https://www.w3.org/History/19921103-hypertext/hypertext/WWW/People/Pellow.html', type: 'primaire', annee: 1992, langue: 'en' },
+      { auteur: 'A. J. Han Vinck (attributed diagram), Wikimedia Commons', titre: 'Diffie-Hellman Key Exchange (the paint-pot analogy)', url: 'https://commons.wikimedia.org/wiki/File:Diffie-Hellman_Key_Exchange.svg', archive: 'https://web.archive.org/web/20260921134720/https://commons.wikimedia.org/wiki/File:Diffie-Hellman_Key_Exchange.svg', type: 'site', langue: 'en' },
+      { auteur: 'Art of the Problem', titre: 'Diffie-Hellman Key Exchange (video)', url: 'https://www.youtube.com/watch?v=3QnD2c4Xovk', archive: 'https://web.archive.org/web/20260521094958/https://www.youtube.com/watch?v=3QnD2c4Xovk', type: 'site', langue: 'en' },
+      { auteur: 'M. Antesberger et al.', titre: 'Distribution of Telecom Entangled Photons through a 7.7 km Antiresonant Hollow-Core Fiber (standard fibre index ≈ 1.47)', url: 'https://arxiv.org/abs/2308.01337', archive: 'https://web.archive.org/web/20250831134807/https://arxiv.org/abs/2308.01337', type: 'recherche', annee: 2023, langue: 'en' },
+    ]}
+  />
+  </section>
+</Base>
+
+<style>
+  .chapo { font-size: 1.15rem; max-width: var(--mesure); }
+  .reglages { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin: 2rem 0 2.5rem; }
+  .reglages .tag { margin: 0; }
+  .pannes { padding: 3.5rem 0 2rem; border-top: 1px solid var(--border); scroll-margin-top: 4.5rem; }
+  .pannes > p { max-width: var(--mesure); }
+  table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+  th, td { text-align: left; padding: 0.5rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+  td code { overflow-wrap: anywhere; }
+</style>

@@ -1,0 +1,67 @@
+---
+// Jeu maison « Entraîne ton neurone ». Logique : src/lib/neurone.ts ; jeu :
+// src/components/jeux/JeuNeurone.astro. Faits : docs/sources/apprendre.md et ia.md.
+import Base from '../../../layouts/Base.astro';
+import Sources from '../../../components/Sources.astro';
+import MiseAJour from '../../../components/MiseAJour.astro';
+import Terme from '../../../components/Terme.astro';
+import JeuNeurone from '../../../components/jeux/JeuNeurone.astro';
+---
+<Base
+  title="Entraîne ton neurone"
+  description="Un jeu pour comprendre ce qu'apprend un neurone artificiel : régler ses poids et son biais à la main, regarder la règle d'apprentissage du perceptron le faire, et découvrir pourquoi un seul neurone ne sait pas faire le « ou exclusif »."
+>
+  <p class="tag" data-pagefind-ignore><a href="/jeux/">Jeux</a> › Entraîne ton neurone · jeu en construction</p>
+  <h1>Entraîne ton neurone</h1>
+  <MiseAJour date="2026-12-22" />
+  <div class="intro">
+    <p>
+      Les grands réseaux d'IA comptent des milliards de réglages. Ici, il n'y en a que trois. C'est un seul
+      <Terme id="neurone-artificiel">neurone artificiel</Terme>, du type que Frank Rosenblatt a présenté en 1958 sous le
+      nom de perceptron. Sa mission : trier des messages en pourriels et messages normaux, à partir de deux indices. Tu
+      vas d'abord le régler toi-même, puis le regarder apprendre, puis le coincer.
+    </p>
+    <p>
+      Les messages sont inventés et les deux indices bien trop simples pour un vrai filtre. Le calcul, lui, est le vrai :
+      il tourne dans ton navigateur. Pour aller plus loin (descente de gradient, couches, sur-apprentissage), suis le module
+      <a href="/modules/apprendre/">Comment apprend une machine</a>.
+    </p>
+  </div>
+
+  <JeuNeurone />
+
+  <section class="suite" aria-labelledby="histoire">
+    <h2 id="histoire">Un peu d'histoire</h2>
+    <p>
+      Le neurone formel date de 1943 (Warren McCulloch et Walter Pitts) ; l'apport de Rosenblatt, à Cornell, est
+      l'<strong>apprentissage</strong> des poids à partir d'exemples. Sa règle a une propriété remarquable : si une droite
+      (ou, avec plus d'entrées, un plan) peut séparer les exemples, elle finit toujours par en trouver une, en un nombre
+      fini de corrections. C'est le théorème de convergence du perceptron. Si aucune droite ne convient, comme pour le
+      « ou exclusif », rien ne l'arrête : il faut lui fixer une limite.
+    </p>
+    <p>
+      En 1969, Marvin Minsky et Seymour Papert publient <em>Perceptrons</em>, une analyse mathématique de ce que peut et
+      ne peut pas calculer un perceptron à une couche. On raconte souvent que ce livre a « tué » les réseaux de neurones.
+      Le sociologue Mikel Olazaran a montré que c'est plus compliqué : les chercheur·ses savaient déjà qu'une couche
+      cachée résolvait le « ou exclusif », mais personne ne savait comment l'entraîner, et les financements s'étaient
+      déjà tournés vers d'autres approches de l'IA. La méthode qui manquait, la rétropropagation du gradient, ne s'est
+      imposée que dans les années 1980.
+    </p>
+  </section>
+
+  <Sources
+    verifie="2026-12-22"
+    sources={[
+      { auteur: 'F. Rosenblatt (Psychological Review)', titre: 'The perceptron: A probabilistic model for information storage and organization in the brain', url: 'https://doi.org/10.1037/h0042519', type: 'primaire', annee: 1958, langue: 'en' },
+      { auteur: 'W. S. McCulloch, W. Pitts', titre: 'A logical calculus of the ideas immanent in nervous activity', url: 'https://doi.org/10.1007/BF02478259', type: 'primaire', annee: 1943, langue: 'en' },
+      { auteur: 'A. B. J. Novikoff', titre: 'On convergence proofs on perceptrons (Symposium on the Mathematical Theory of Automata, 1962)', url: 'https://cs.uwaterloo.ca/~y328yu/classics/novikoff.pdf', type: 'primaire', annee: 1962, langue: 'en' },
+      { auteur: 'M. Olazaran', titre: 'A Sociological History of the Neural Network Controversy (Advances in Computers, vol. 37)', url: 'https://gwern.net/doc/ai/nn/1993-olazaran.pdf', type: 'recherche', annee: 1993, langue: 'en' },
+      { auteur: 'I. Goodfellow, Y. Bengio, A. Courville', titre: 'Deep Learning, chapitre 6 (§ 6.1 « Example: Learning XOR »)', url: 'https://www.deeplearningbook.org/contents/mlp.html', type: 'recherche', annee: 2016, langue: 'en' },
+    ]}
+  />
+</Base>
+
+<style>
+  .intro, .suite p { max-width: var(--mesure); }
+  .suite { margin-top: 3rem; }
+</style>

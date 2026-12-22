@@ -9,6 +9,18 @@
 // Sans JavaScript, data-lecture n'est jamais posé : lecture continue.
 // Le mode est posé tôt sur <html> par un script du <head> (Base.astro), pour
 // éviter d'afficher toute la page puis de la replier.
+//
+// Les libellés (Précédent, Suivant…) viennent du sélecteur de mode
+// (ModeLecture.astro, attributs data-*), écrits dans la langue de la page :
+// ce script n'importe pas le dictionnaire de src/i18n/, ce qui le garde assez
+// petit pour être intégré à la page au lieu d'être une requête de plus.
+
+/** Libellés de la navigation entre écrans, dans la langue de la page. */
+export interface LibellesEcrans {
+  changerEtape: string;
+  etapePrecedente: string;
+  etapeSuivante: string;
+}
 
 export type ModeLecture = 'ecrans' | 'continu';
 export const CLE_LECTURE = 'rouages-lecture';
@@ -30,7 +42,7 @@ export function trouverEcrans(): HTMLElement[] {
   return toutes.filter((e) => !toutes.some((autre) => autre !== e && autre.contains(e)));
 }
 
-export function initialiserEcrans(): (mode: ModeLecture) => void {
+export function initialiserEcrans(libelles: LibellesEcrans): (mode: ModeLecture) => void {
   const ecrans = trouverEcrans();
   if (ecrans.length < 2) return () => {};
   let courant = 0;
@@ -38,7 +50,9 @@ export function initialiserEcrans(): (mode: ModeLecture) => void {
   const titreDe = (e: HTMLElement) => {
     const h = e.querySelector<HTMLElement>('h2');
     const n = e.dataset.etape;
-    const texte = (h?.textContent ?? '').replace(/^Étape \d+ : /, '').trim();
+    // Le titre sans son préfixe caché « Étape 3 : » (ou « Step 3: »).
+    const prefixe = h?.querySelector('.visuellement-cache')?.textContent ?? '';
+    const texte = (h?.textContent ?? '').replace(prefixe, '').trim();
     return { h, texte, n };
   };
 
@@ -47,7 +61,7 @@ export function initialiserEcrans(): (mode: ModeLecture) => void {
     e.classList.add('ecran');
     const nav = document.createElement('nav');
     nav.className = 'ecran-nav';
-    nav.setAttribute('aria-label', 'Changer d’étape');
+    nav.setAttribute('aria-label', libelles.changerEtape);
     const lien = (j: number, classe: string, sens: string) => {
       const cible = ecrans[j];
       const { texte, n } = titreDe(cible);
@@ -63,8 +77,8 @@ export function initialiserEcrans(): (mode: ModeLecture) => void {
       a.append(s, t);
       nav.append(a);
     };
-    if (i > 0) lien(i - 1, 'precedent', '← Étape précédente');
-    if (i < ecrans.length - 1) lien(i + 1, 'suivant', 'Étape suivante →');
+    if (i > 0) lien(i - 1, 'precedent', libelles.etapePrecedente);
+    if (i < ecrans.length - 1) lien(i + 1, 'suivant', libelles.etapeSuivante);
     e.append(nav);
   });
 

@@ -1,0 +1,19 @@
+---
+// Fichier généré par scripts/labos/generer.mjs depuis src/pages/modules/adresses-ip.astro :
+// ne pas modifier à la main (relancer le script).
+import Labo from '../../components/Labo.astro';
+import { cheminsLabos, type Labo as DonneesLabo } from '../../lib/labos';
+import Ipv4 from '../../components/animations/ip/Ipv4.astro';
+import Ipv6 from '../../components/animations/ip/Ipv6.astro';
+import Masque from '../../components/animations/ip/Masque.astro';
+import Carte1982 from '../../components/animations/ip/Carte1982.astro';
+
+export const getStaticPaths = () => cheminsLabos('adresses-ip');
+const { labo } = Astro.props as { labo: DonneesLabo };
+---
+<Labo labo={labo}>
+  {labo.cle === 'ipv4' && <Ipv4 />}
+  {labo.cle === 'ipv6' && <Ipv6 />}
+  {labo.cle === 'masque' && <Masque />}
+  {labo.cle === 'masque-carte-1982' && <Carte1982 />}
+</Labo>

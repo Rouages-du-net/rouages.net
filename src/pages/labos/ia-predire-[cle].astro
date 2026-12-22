@@ -1,0 +1,17 @@
+---
+// Fichier généré par scripts/labos/generer.mjs depuis src/pages/modules/ia-predire.astro :
+// ne pas modifier à la main (relancer le script).
+import Labo from '../../components/Labo.astro';
+import { cheminsLabos, type Labo as DonneesLabo } from '../../lib/labos';
+import Serie from '../../components/animations/predire/Serie.astro';
+import Correlation from '../../components/animations/predire/Correlation.astro';
+import Boucle from '../../components/animations/predire/Boucle.astro';
+
+export const getStaticPaths = () => cheminsLabos('ia-predire');
+const { labo } = Astro.props as { labo: DonneesLabo };
+---
+<Labo labo={labo}>
+  {labo.cle === 'consommation' && <Serie />}
+  {labo.cle === 'correlation' && <Correlation />}
+  {labo.cle === 'police' && <Boucle />}
+</Labo>

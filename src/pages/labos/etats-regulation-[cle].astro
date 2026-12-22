@@ -1,0 +1,27 @@
+---
+// Fichier généré par scripts/labos/generer.mjs depuis src/pages/modules/etats-regulation.astro :
+// ne pas modifier à la main (relancer le script).
+import Labo from '../../components/Labo.astro';
+import { cheminsLabos, type Labo as DonneesLabo } from '../../lib/labos';
+import Monde from '../../components/animations/etats/Monde.astro';
+import DemandeRgpd from '../../components/animations/etats/DemandeRgpd.astro';
+import Guichet from '../../components/animations/etats/Guichet.astro';
+import Griefs from '../../components/animations/etats/Griefs.astro';
+import Calendrier from '../../components/animations/etats/Calendrier.astro';
+import Neutralite from '../../components/animations/etats/Neutralite.astro';
+import Blocage from '../../components/animations/etats/Blocage.astro';
+import QuiBloque from '../../components/animations/etats/QuiBloque.astro';
+import Coupures from '../../components/animations/etats/Coupures.astro';
+
+export const getStaticPaths = () => cheminsLabos('etats-regulation');
+const { labo } = Astro.props as { labo: DonneesLabo };
+---
+<Labo labo={labo}>
+  {labo.cle === 'non-droit' && <Monde />}
+  {labo.cle === 'donnees' && <><DemandeRgpd /><Guichet /></>}
+  {labo.cle === 'plateformes' && <Griefs />}
+  {labo.cle === 'ia' && <Calendrier />}
+  {labo.cle === 'neutralite' && <Neutralite />}
+  {labo.cle === 'bloquer' && <><Blocage /><QuiBloque /></>}
+  {labo.cle === 'couper' && <Coupures />}
+</Labo>

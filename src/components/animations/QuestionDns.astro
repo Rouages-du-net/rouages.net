@@ -5,6 +5,10 @@
 // Trois scénarios : mémoire vide (on passe par la racine), cas courant (le
 // résolveur connaît déjà les serveurs de .net), et réponse déjà en mémoire.
 // Sans JavaScript, le déroulé des trois scénarios reste lisible en texte.
+// Bilingue (src/i18n) : textes du balisage selon l'adresse de la page, textes
+// du script selon <html lang>.
+import { langueDe, traduire } from '../../i18n';
+const t = traduire(langueDe(Astro.url));
 
 interface Message {
   de: string;
@@ -19,44 +23,44 @@ const IP = '109.234.166.10';
 
 const scenarios: Record<string, { nom: string; messages: Message[] }> = {
   vide: {
-    nom: 'Mémoire vide',
+    nom: t('Mémoire vide', 'Empty memory'),
     messages: [
-      { de: 'nav', a: 'res', texte: "« Quelle est l'adresse de rouages.net ? »", note: 'Ton appareil demande au résolveur de ton fournisseur d’accès.' },
-      { de: 'res', a: 'racine', texte: '« Qui gère .net ? »', note: 'Les résolveurs récents ne demandent à la racine que ce dont elle a besoin (minimisation, RFC 9156) : elle ne voit que « net. ».' },
-      { de: 'racine', a: 'res', texte: '« Voici les serveurs de .net. »', note: 'La racine ne connaît pas rouages.net : elle indique seulement à qui demander ensuite.' },
-      { de: 'res', a: 'tld', texte: '« Qui gère rouages.net ? »' },
-      { de: 'tld', a: 'res', texte: '« Voici les serveurs DNS de rouages.net. »', note: 'Le registre de .net (Verisign) sait quels serveurs font autorité pour le domaine.' },
-      { de: 'res', a: 'dom', texte: "« Quelle est l'adresse de rouages.net ? »" },
-      { de: 'dom', a: 'res', texte: `« ${IP}, valable cinq minutes. »`, note: 'La réponse porte une durée de vie (TTL), choisie par le gestionnaire du domaine (de quelques minutes à plusieurs jours) : le résolveur la garde en mémoire jusque-là.' },
-      { de: 'res', a: 'nav', texte: `« ${IP} »`, note: 'Ton navigateur peut maintenant contacter le serveur. Tout cela prend en général une fraction de seconde ; quand la réponse est déjà en mémoire, c\u2019est presque instantané.' },
+      { de: 'nav', a: 'res', texte: t("« Quelle est l'adresse de rouages.net ? »", '“What is the address of rouages.net?”'), note: t('Ton appareil demande au résolveur de ton fournisseur d’accès.', 'Your device asks your internet provider’s resolver.') },
+      { de: 'res', a: 'racine', texte: t('« Qui gère .net ? »', '“Who handles .net?”'), note: t('Les résolveurs récents ne demandent à la racine que ce dont elle a besoin (minimisation, RFC 9156) : elle ne voit que « net. ».', 'Recent resolvers only ask the root what it needs to know (minimisation, RFC 9156): it only sees “net.”.') },
+      { de: 'racine', a: 'res', texte: t('« Voici les serveurs de .net. »', '“Here are the .net servers.”'), note: t('La racine ne connaît pas rouages.net : elle indique seulement à qui demander ensuite.', 'The root doesn’t know rouages.net: it only says whom to ask next.') },
+      { de: 'res', a: 'tld', texte: t('« Qui gère rouages.net ? »', '“Who handles rouages.net?”') },
+      { de: 'tld', a: 'res', texte: t('« Voici les serveurs DNS de rouages.net. »', '“Here are the DNS servers for rouages.net.”'), note: t('Le registre de .net (Verisign) sait quels serveurs font autorité pour le domaine.', 'The .net registry (Verisign) knows which servers are authoritative for the domain.') },
+      { de: 'res', a: 'dom', texte: t("« Quelle est l'adresse de rouages.net ? »", '“What is the address of rouages.net?”') },
+      { de: 'dom', a: 'res', texte: t(`« ${IP}, valable cinq minutes. »`, `“${IP}, valid for five minutes.”`), note: t('La réponse porte une durée de vie (TTL), choisie par le gestionnaire du domaine (de quelques minutes à plusieurs jours) : le résolveur la garde en mémoire jusque-là.', 'The answer carries a lifetime (TTL), chosen by whoever manages the domain (from a few minutes to several days): the resolver keeps it in memory until then.') },
+      { de: 'res', a: 'nav', texte: t(`« ${IP} »`, `“${IP}”`), note: t('Ton navigateur peut maintenant contacter le serveur. Tout cela prend en général une fraction de seconde ; quand la réponse est déjà en mémoire, c\u2019est presque instantané.', 'Your browser can now contact the server. All this usually takes a fraction of a second; when the answer is already in memory, it is almost instant.') },
     ],
   },
   courant: {
-    nom: 'Cas courant',
+    nom: t('Cas courant', 'Usual case'),
     messages: [
-      { de: 'nav', a: 'res', texte: "« Quelle est l'adresse de rouages.net ? »" },
-      { de: 'res', a: 'tld', texte: '« Qui gère rouages.net ? »', note: 'Le résolveur connaît déjà les serveurs de .net (il les garde deux jours) : pas besoin de la racine.' },
-      { de: 'tld', a: 'res', texte: '« Voici les serveurs DNS de rouages.net. »' },
-      { de: 'res', a: 'dom', texte: "« Quelle est l'adresse de rouages.net ? »" },
-      { de: 'dom', a: 'res', texte: `« ${IP}, valable cinq minutes. »` },
-      { de: 'res', a: 'nav', texte: `« ${IP} »` },
+      { de: 'nav', a: 'res', texte: t("« Quelle est l'adresse de rouages.net ? »", '“What is the address of rouages.net?”') },
+      { de: 'res', a: 'tld', texte: t('« Qui gère rouages.net ? »', '“Who handles rouages.net?”'), note: t('Le résolveur connaît déjà les serveurs de .net (il les garde deux jours) : pas besoin de la racine.', 'The resolver already knows the .net servers (it keeps them for two days): no need for the root.') },
+      { de: 'tld', a: 'res', texte: t('« Voici les serveurs DNS de rouages.net. »', '“Here are the DNS servers for rouages.net.”') },
+      { de: 'res', a: 'dom', texte: t("« Quelle est l'adresse de rouages.net ? »", '“What is the address of rouages.net?”') },
+      { de: 'dom', a: 'res', texte: t(`« ${IP}, valable cinq minutes. »`, `“${IP}, valid for five minutes.”`) },
+      { de: 'res', a: 'nav', texte: t(`« ${IP} »`, `“${IP}”`) },
     ],
   },
   memoire: {
-    nom: 'Déjà en mémoire',
+    nom: t('Déjà en mémoire', 'Already in memory'),
     messages: [
-      { de: 'nav', a: 'res', texte: "« Quelle est l'adresse de rouages.net ? »" },
-      { de: 'res', a: 'nav', texte: `« ${IP} »`, note: 'Quelqu’un a déjà demandé il y a moins de cinq minutes (la durée de vie de la réponse) : le résolveur répond aussitôt, de mémoire.' },
+      { de: 'nav', a: 'res', texte: t("« Quelle est l'adresse de rouages.net ? »", '“What is the address of rouages.net?”') },
+      { de: 'res', a: 'nav', texte: t(`« ${IP} »`, `“${IP}”`), note: t('Quelqu’un a déjà demandé il y a moins de cinq minutes (la durée de vie de la réponse) : le résolveur répond aussitôt, de mémoire.', 'Someone already asked less than five minutes ago (the lifetime of the answer): the resolver answers straight away, from memory.') },
     ],
   },
 };
 
 const noeuds = [
-  { id: 'nav', nom: 'Ton navigateur', sous: 'ton appareil', x: 90, y: 150, role: 'client' },
-  { id: 'res', nom: 'Résolveur DNS', sous: 'chez ton fournisseur', x: 330, y: 150, role: 'reseau' },
-  { id: 'racine', nom: 'Serveur racine', sous: '13 identités, 2 000+ instances', x: 610, y: 50, role: 'serveur' },
-  { id: 'tld', nom: 'Registre de .net', sous: 'Verisign', x: 610, y: 150, role: 'serveur' },
-  { id: 'dom', nom: 'Serveurs du domaine', sous: 'service DNS du domaine', x: 610, y: 250, role: 'serveur' },
+  { id: 'nav', nom: t('Ton navigateur', 'Your browser'), sous: t('ton appareil', 'your device'), x: 90, y: 150, role: 'client' },
+  { id: 'res', nom: t('Résolveur DNS', 'DNS resolver'), sous: t('chez ton fournisseur', 'at your provider'), x: 330, y: 150, role: 'reseau' },
+  { id: 'racine', nom: t('Serveur racine', 'Root server'), sous: t('13 identités, 2 000+ instances', '13 identities, 2,000+ instances'), x: 610, y: 50, role: 'serveur' },
+  { id: 'tld', nom: t('Registre de .net', '.net registry'), sous: 'Verisign', x: 610, y: 150, role: 'serveur' },
+  { id: 'dom', nom: t('Serveurs du domaine', 'Domain’s servers'), sous: t('service DNS du domaine', 'the domain’s DNS service'), x: 610, y: 250, role: 'serveur' },
 ];
 ---
 <div class="dns" data-dns data-scenarios={JSON.stringify(scenarios)} data-noeuds={JSON.stringify(noeuds)}>
@@ -67,7 +71,7 @@ const noeuds = [
         <ol>
           {s.messages.map((m) => (
             <li>
-              <strong>{noeuds.find((n) => n.id === m.de)!.nom} → {noeuds.find((n) => n.id === m.a)!.nom}</strong> : {m.texte}
+              <strong>{noeuds.find((n) => n.id === m.de)!.nom} → {noeuds.find((n) => n.id === m.a)!.nom}</strong>{t(' : ', ': ')}{m.texte}
               {m.note && <> {m.note}</>}
             </li>
           ))}
@@ -78,7 +82,7 @@ const noeuds = [
 
   <div class="scene" hidden>
     <fieldset class="scenarios">
-      <legend>Choisis une situation</legend>
+      <legend>{t('Choisis une situation', 'Pick a situation')}</legend>
       {Object.entries(scenarios).map(([id, s], i) => (
         <label><input type="radio" name="dns-scenario" value={id} checked={i === 0} /> {s.nom}</label>
       ))}
@@ -86,7 +90,7 @@ const noeuds = [
 
     <div class="cadre">
       <svg viewBox="0 0 720 300" role="img" aria-labelledby="dns-titre">
-        <title id="dns-titre">Schéma : ton navigateur, le résolveur DNS, et les trois niveaux de serveurs DNS (racine, .net, domaine).</title>
+        <title id="dns-titre">{t('Schéma : ton navigateur, le résolveur DNS, et les trois niveaux de serveurs DNS (racine, .net, domaine).', 'Diagram: your browser, the DNS resolver, and the three levels of DNS servers (root, .net, domain).')}</title>
         <defs>
           <marker id="dns-fleche" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
             <path d="M0 0 L10 5 L0 10 z" fill="var(--ill-paquet)" />
@@ -117,17 +121,21 @@ const noeuds = [
     <p class="note"></p>
 
     <div class="commandes">
-      <button type="button" data-action="precedent">◀ Précédent</button>
+      <button type="button" data-action="precedent">{t('◀ Précédent', '◀ Previous')}</button>
       <span class="compteur"></span>
-      <button type="button" data-action="suivant">Suivant ▶</button>
-      <button type="button" data-action="tout">▶▶ Tout jouer</button>
-      <button type="button" data-action="recommencer">↺ Recommencer</button>
+      <button type="button" data-action="suivant">{t('Suivant ▶', 'Next ▶')}</button>
+      <button type="button" data-action="tout">{t('▶▶ Tout jouer', '▶▶ Play all')}</button>
+      <button type="button" data-action="recommencer">{t('↺ Recommencer', '↺ Start again')}</button>
     </div>
   </div>
 </div>
 
 <script>
   import { deplacer, bord, mouvementReduit } from '../../lib/anim';
+  // Pas d'import de src/i18n/ : ce script n'utilise pas pasapas, un import
+  // ajouterait une requête (voir src/i18n/navigateur.ts).
+  const enAnglais = document.documentElement.lang === 'en';
+  const t = <T,>(fr: T, en: T): T => (enAnglais ? en : fr);
 
   interface Message { de: string; a: string; texte: string; note?: string }
   interface Noeud { id: string; nom: string; x: number; y: number }
@@ -184,8 +192,8 @@ const noeuds = [
         g.classList.toggle('inutile', !ms.some((x) => x.de === id || x.a === id));
       });
       message.textContent = m
-        ? `${etape}/${ms.length} — ${pos(m.de).nom} → ${pos(m.a).nom}\u00a0: ${m.texte}`
-        : 'Appuie sur « Suivant » pour envoyer la question.';
+        ? `${etape}/${ms.length} — ${pos(m.de).nom} → ${pos(m.a).nom}${t('\u00a0: ', ': ')}${m.texte}`
+        : t('Appuie sur « Suivant » pour envoyer la question.', 'Press “Next” to send the question.');
       note.textContent = m?.note ?? '';
       compteur.textContent = `${etape} / ${ms.length}`;
       precedent.disabled = etape === 0 || occupe;

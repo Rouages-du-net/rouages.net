@@ -1,0 +1,19 @@
+---
+// Fichier généré par scripts/labos/generer.mjs depuis src/pages/modules/ia-voir.astro :
+// ne pas modifier à la main (relancer le script).
+import Labo from '../../components/Labo.astro';
+import { cheminsLabos, type Labo as DonneesLabo } from '../../lib/labos';
+import Pixels from '../../components/animations/voir/Pixels.astro';
+import Convolution from '../../components/animations/voir/Convolution.astro';
+import Formes from '../../components/animations/voir/Formes.astro';
+import Visages from '../../components/animations/voir/Visages.astro';
+
+export const getStaticPaths = () => cheminsLabos('ia-voir');
+const { labo } = Astro.props as { labo: DonneesLabo };
+---
+<Labo labo={labo}>
+  {labo.cle === 'pixels' && <Pixels />}
+  {labo.cle === 'filtres' && <Convolution />}
+  {labo.cle === 'reseau' && <Formes />}
+  {labo.cle === 'visages' && <Visages />}
+</Labo>

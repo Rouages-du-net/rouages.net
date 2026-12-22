@@ -1,0 +1,19 @@
+---
+// Fichier généré par scripts/labos/generer.mjs depuis src/pages/modules/technique-neutre.astro :
+// ne pas modifier à la main (relancer le script).
+import Labo from '../../components/Labo.astro';
+import { cheminsLabos, type Labo as DonneesLabo } from '../../lib/labos';
+import Pont from '../../components/animations/neutre/Pont.astro';
+import Code from '../../components/animations/neutre/Code.astro';
+import Jevons from '../../components/animations/neutre/Jevons.astro';
+import Collingridge from '../../components/animations/neutre/Collingridge.astro';
+
+export const getStaticPaths = () => cheminsLabos('technique-neutre');
+const { labo } = Astro.props as { labo: DonneesLabo };
+---
+<Labo labo={labo}>
+  {labo.cle === 'artefacts' && <Pont />}
+  {labo.cle === 'code' && <Code />}
+  {labo.cle === 'jevons' && <Jevons />}
+  {labo.cle === 'collingridge' && <Collingridge />}
+</Labo>

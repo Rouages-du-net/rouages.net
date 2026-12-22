@@ -1,0 +1,26 @@
+---
+// Fichier généré par scripts/labos/generer.mjs depuis src/pages/modules/gouvernance-technique.astro :
+// ne pas modifier à la main (relancer le script).
+import Labo from '../../components/Labo.astro';
+import { cheminsLabos, type Labo as DonneesLabo } from '../../lib/labos';
+import Couches from '../../components/animations/gouvernance/Couches.astro';
+import ParcoursRfc from '../../components/animations/gouvernance/ParcoursRfc.astro';
+import TriRfc from '../../components/animations/gouvernance/TriRfc.astro';
+import Hum from '../../components/animations/gouvernance/Hum.astro';
+import Salle from '../../components/animations/gouvernance/Salle.astro';
+import Adresse from '../../components/animations/gouvernance/Adresse.astro';
+import Racine from '../../components/animations/gouvernance/Racine.astro';
+import Couper from '../../components/animations/gouvernance/Couper.astro';
+
+export const getStaticPaths = () => cheminsLabos('gouvernance-technique');
+const { labo } = Astro.props as { labo: DonneesLabo };
+---
+<Labo labo={labo}>
+  {labo.cle === 'couches' && <Couches />}
+  {labo.cle === 'rfc' && <><ParcoursRfc /><TriRfc /></>}
+  {labo.cle === 'consensus' && <Hum />}
+  {labo.cle === 'salle' && <Salle />}
+  {labo.cle === 'adresses' && <Adresse />}
+  {labo.cle === 'racine' && <Racine />}
+  {labo.cle === 'etats' && <Couper />}
+</Labo>

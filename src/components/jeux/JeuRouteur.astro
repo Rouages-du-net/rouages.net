@@ -1,0 +1,459 @@
+---
+// Jeu « Le routeur » (/jeux/routeur/). Logique : src/lib/routeur.ts.
+// Trois niveaux sur le même petit réseau :
+//   1. faire suivre le paquet à la main, routeur par routeur, avec un TTL serré ;
+//   2. remplir la table de routage de chaque routeur (prochain saut vers le serveur) ;
+//   3. un lien tombe en panne : réparer les tables, ou laisser un protocole à
+//      état de liens (comme OSPF) recalculer avec l'algorithme de Dijkstra.
+// Le schéma a un équivalent texte complet (liste des liens) ; sans JavaScript,
+// le repli explique chaque niveau et donne la solution.
+import { ARRIVEE, DEPART, PANNE_NIVEAU_3, RESEAU, coutMinimal, prochainsSauts, routeursMinimum } from '../../lib/routeur';
+
+const POS: Record<string, { x: number; y: number }> = {
+  toi: { x: 38, y: 140 },
+  A: { x: 135, y: 140 },
+  B: { x: 245, y: 222 },
+  C: { x: 245, y: 58 },
+  D: { x: 385, y: 222 },
+  E: { x: 385, y: 58 },
+  F: { x: 480, y: 140 },
+  srv: { x: 560, y: 140 },
+};
+const TTL_NIVEAU_1 = 5;
+const optimal = coutMinimal(RESEAU, DEPART, ARRIVEE);
+const minimum = routeursMinimum(RESEAU, DEPART, ARRIVEE);
+const panne = new Set([PANNE_NIVEAU_3]);
+const optimalPanne = coutMinimal(RESEAU, DEPART, ARRIVEE, panne);
+const solution = prochainsSauts(RESEAU, ARRIVEE);
+const solutionPanne = prochainsSauts(RESEAU, ARRIVEE, panne);
+const lienPanne = RESEAU.liens[PANNE_NIVEAU_3];
+const routeursTable = RESEAU.routeurs.filter((r) => r !== ARRIVEE);
+const voisinsDe = (r: string) => RESEAU.liens.flatMap((l) => (l.a === r ? [l.b] : l.b === r ? [l.a] : [])).sort();
+const donnees = { pos: POS, ttl1: TTL_NIVEAU_1 };
+---
+<div class="anim jeu-routeur" data-jeu-routeur data-config={JSON.stringify(donnees)}>
+  <div class="reseau-texte">
+    <p><strong>Le réseau, en texte.</strong> Ton ordinateur est relié au routeur A ; le serveur, au routeur F. Entre les deux, six routeurs et huit liens. Chaque lien a un coût (plus il est élevé, moins on a envie de l'emprunter : liaison lente, chère ou chargée) :</p>
+    <ul class="liste-liens">
+      {RESEAU.liens.map((l) => <li>{l.a} – {l.b} : coût {l.cout}</li>)}
+    </ul>
+  </div>
+
+  <div class="anim-repli">
+    <p>
+      <strong>Niveau 1, à la main.</strong> Ton ordinateur envoie le paquet avec un TTL de {TTL_NIVEAU_1}. Chaque routeur qui le
+      reçoit baisse le TTL de 1 ; s'il tombe à 0, le paquet est détruit. Il faut donc passer par {minimum} routeurs au
+      plus, par exemple A, C, E, F ou A, B, D, F. Le chemin A, B, D, E, F, pourtant le moins coûteux, compte un routeur de
+      trop : le paquet meurt en F.
+    </p>
+    <p>
+      <strong>Niveau 2, les tables.</strong> Chaque routeur ne connaît que le prochain saut vers le serveur. La meilleure
+      route (coût {optimal}) s'obtient avec : {routeursTable.map((r) => `${r} → ${solution[r]}`).join(', ')}. Deux
+      routeurs qui se renvoient le paquet l'un à l'autre créent une boucle : le TTL finit par le tuer.
+    </p>
+    <p>
+      <strong>Niveau 3, la panne.</strong> Le lien {lienPanne.a} – {lienPanne.b} casse. Après recalcul, la meilleure route
+      coûte {optimalPanne} : {routeursTable.map((r) => `${r} → ${solutionPanne[r]}`).join(', ')}.
+    </p>
+  </div>
+
+  <div class="anim-scene" hidden>
+    <div class="niveaux" role="group" aria-label="Choisir un niveau">
+      <button type="button" class="anim-bouton" data-niveau="1" aria-pressed="true">Niveau 1 : à la main</button>
+      <button type="button" class="anim-bouton" data-niveau="2" aria-pressed="false">Niveau 2 : les tables</button>
+      <button type="button" class="anim-bouton" data-niveau="3" aria-pressed="false">Niveau 3 : la panne</button>
+    </div>
+
+    <div class="anim-cadre">
+      <svg viewBox="0 0 600 280" role="img" aria-labelledby="routeur-titre">
+        <title id="routeur-titre">Le réseau du jeu : ton ordinateur, les routeurs A à F, le serveur. La liste des liens et de leurs coûts est donnée en texte au-dessus.</title>
+        <line class="acces" x1={POS.toi.x} y1={POS.toi.y} x2={POS.A.x} y2={POS.A.y} />
+        <line class="acces" x1={POS.F.x} y1={POS.F.y} x2={POS.srv.x} y2={POS.srv.y} />
+        {RESEAU.liens.map((l, i) => {
+          const a = POS[l.a];
+          const b = POS[l.b];
+          const mx = (a.x + b.x) / 2;
+          const my = (a.y + b.y) / 2;
+          return (
+            <g class="lien" data-lien={i}>
+              <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} />
+              <circle class="pastille-cout" cx={mx} cy={my} r="12" />
+              <text class="cout" x={mx} y={my + 5}>{l.cout}</text>
+              <text class="croix" x={mx + 18} y={my - 10}>✕</text>
+            </g>
+          );
+        })}
+        <g class="hote" transform={`translate(${POS.toi.x} ${POS.toi.y})`}>
+          <rect x="-32" y="-18" width="64" height="36" rx="8" />
+          <text y="5">Toi</text>
+        </g>
+        <g class="hote serveur" transform={`translate(${POS.srv.x} ${POS.srv.y})`}>
+          <rect x="-38" y="-18" width="76" height="36" rx="8" />
+          <text y="5">Serveur</text>
+        </g>
+        {RESEAU.routeurs.map((r) => (
+          <g class="noeud" data-noeud={r} transform={`translate(${POS[r].x} ${POS[r].y})`}>
+            <circle r="24" />
+            <text y="8">{r}</text>
+          </g>
+        ))}
+        <g class="paquet" visibility="hidden">
+          <rect x="-30" y="-13" width="60" height="26" rx="6" />
+          <text y="5" data-paquet-ttl>TTL</text>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Niveau 1 -->
+    <section class="panneau" data-panneau="1" aria-labelledby="routeur-n1">
+      <h2 id="routeur-n1">Niveau 1 : fais suivre le paquet</h2>
+      <p>
+        Tu joues chaque routeur à tour de rôle. Un routeur ne voit pas la route entière : il choisit seulement à quel
+        voisin passer le paquet. Ton ordinateur l'envoie avec un TTL (<em>time to live</em>) de {TTL_NIVEAU_1}, au lieu
+        du 64 habituel, pour corser le jeu. Chaque routeur le baisse de 1. Oublie les coûts pour l'instant.
+      </p>
+      <p class="anim-legende" aria-live="polite" data-etat1></p>
+      <div class="anim-commandes" data-choix1></div>
+      <ol class="journal" data-journal1></ol>
+    </section>
+
+    <!-- Niveau 2 -->
+    <section class="panneau" data-panneau="2" aria-labelledby="routeur-n2" hidden>
+      <h2 id="routeur-n2">Niveau 2 : remplis les tables de routage</h2>
+      <p>
+        Dans un vrai réseau, personne ne choisit à la main paquet par paquet : chaque routeur consulte sa <strong>table de
+        routage</strong>, qui donne, pour chaque destination, le <strong>prochain saut</strong>. Remplis la ligne « vers le
+        serveur » de chaque table, puis envoie un paquet avec un TTL normal de 64. Objectif : arriver, et par la route la
+        moins coûteuse (additionne les coûts des liens).
+      </p>
+      <div class="tables" data-tables="2">
+        {routeursTable.map((r) => (
+          <label>Table du routeur {r} : vers le serveur, envoyer à
+            <select data-routeur={r}>
+              <option value="">(aucune route)</option>
+              {voisinsDe(r).map((v) => <option value={v}>{v}</option>)}
+            </select>
+          </label>
+        ))}
+        <p class="direct">Table du routeur {ARRIVEE} : le serveur est branché directement dessus.</p>
+      </div>
+      <div class="anim-commandes">
+        <button type="button" class="principal" data-envoyer="2">Envoyer un paquet (TTL 64) ▶</button>
+      </div>
+      <p class="anim-legende" aria-live="polite" data-etat2></p>
+      <ol class="journal" data-journal2></ol>
+    </section>
+
+    <!-- Niveau 3 -->
+    <section class="panneau" data-panneau="3" aria-labelledby="routeur-n3" hidden>
+      <h2 id="routeur-n3">Niveau 3 : panne !</h2>
+      <p>
+        Le réseau tournait bien : chaque routeur avait la meilleure table. Soudain, le lien {lienPanne.a} – {lienPanne.b}
+        casse (une pelleteuse, un câble arraché, une carte réseau grillée). Les tables, elles, n'ont pas encore changé.
+        Envoie un paquet pour voir, puis répare les tables toi-même, ou laisse faire le protocole de routage.
+      </p>
+      <fieldset class="pannes">
+        <legend>Liens en panne (tu peux en casser d'autres)</legend>
+        {RESEAU.liens.map((l, i) => (
+          <label><input type="checkbox" data-panne={i} checked={i === PANNE_NIVEAU_3} /> {l.a} – {l.b}</label>
+        ))}
+      </fieldset>
+      <div class="tables" data-tables="3">
+        {routeursTable.map((r) => (
+          <label>Table du routeur {r} : vers le serveur, envoyer à
+            <select data-routeur={r}>
+              <option value="">(aucune route)</option>
+              {voisinsDe(r).map((v) => <option value={v} selected={solution[r] === v}>{v}</option>)}
+            </select>
+          </label>
+        ))}
+        <p class="direct">Table du routeur {ARRIVEE} : le serveur est branché directement dessus.</p>
+      </div>
+      <div class="anim-commandes">
+        <button type="button" class="principal" data-envoyer="3">Envoyer un paquet (TTL 64) ▶</button>
+        <button type="button" data-protocole>Laisser le protocole recalculer</button>
+      </div>
+      <p class="anim-legende" aria-live="polite" data-etat3></p>
+      <ol class="journal" data-journal3></ol>
+      <div class="table-a" data-table-a hidden>
+        <table>
+          <caption>Table de routage complète du routeur A, calculée par le protocole</caption>
+          <thead><tr><th scope="col">Destination</th><th scope="col">Prochain saut</th><th scope="col">Coût total</th></tr></thead>
+          <tbody data-lignes-a></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+  import { activerScene } from '../../lib/pasapas';
+  import { deplacer, mouvementReduit } from '../../lib/anim';
+  import {
+    ARRIVEE, DEPART, RESEAU, acheminer, coutMinimal, lienEntre, prochainsSauts, recevoir, tableRoutage, voisins, type Trajet,
+  } from '../../lib/routeur';
+
+  document.querySelectorAll<HTMLElement>('[data-jeu-routeur]').forEach((racine) => {
+    activerScene(racine);
+    const { pos, ttl1 } = JSON.parse(racine.dataset.config!) as { pos: Record<string, { x: number; y: number }>; ttl1: number };
+    const q = <T extends Element = HTMLElement>(s: string) => racine.querySelector<T>(s)!;
+    const paquet = q<SVGGElement>('.paquet');
+    const paquetTtl = q<SVGTextElement>('[data-paquet-ttl]');
+    const ancre = (r: string) => ({ x: pos[r].x, y: pos[r].y - 40 });
+    let niveau = 1;
+    let occupe = false;
+
+    // ——— Dessin commun ———
+    function dessiner(pannes: ReadonlySet<number>, chemin: string[] = [], courant?: string) {
+      const surRoute = new Set(chemin.slice(1).map((r, i) => lienEntre(RESEAU, chemin[i], r)));
+      racine.querySelectorAll<SVGGElement>('[data-lien]').forEach((g) => {
+        const i = Number(g.dataset.lien);
+        g.classList.toggle('coupe', pannes.has(i));
+        g.classList.toggle('actif', surRoute.has(i));
+      });
+      racine.querySelectorAll<SVGGElement>('[data-noeud]').forEach((g) => g.classList.toggle('courant', g.dataset.noeud === courant));
+    }
+    function montrerPaquet(r: string | null, ttl?: number) {
+      if (!r) return paquet.setAttribute('visibility', 'hidden');
+      paquet.setAttribute('visibility', 'visible');
+      paquet.setAttribute('transform', `translate(${ancre(r).x} ${ancre(r).y})`);
+      if (ttl !== undefined) paquetTtl.textContent = `TTL ${ttl}`;
+    }
+    async function animer(chemin: string[], ttls: number[]) {
+      // Au-delà de quelques sauts (boucle), on n'anime pas : on montre le résultat.
+      if (mouvementReduit() || chemin.length > 8) return montrerPaquet(chemin.at(-1)!, ttls.at(-1));
+      montrerPaquet(chemin[0], ttls[0]);
+      for (let i = 1; i < chemin.length; i++) {
+        await deplacer(paquet, ancre(chemin[i - 1]), ancre(chemin[i]), 450);
+        paquetTtl.textContent = `TTL ${ttls[i]}`;
+      }
+    }
+    const li = (texte: string, classe = '') => {
+      const e = document.createElement('li');
+      e.textContent = texte;
+      if (classe) e.className = classe;
+      return e;
+    };
+
+    // ——— Niveau 1 ———
+    const etat1 = q('[data-etat1]');
+    const choix1 = q('[data-choix1]');
+    const journal1 = q<HTMLOListElement>('[data-journal1]');
+    let chemin1: string[] = [];
+    let ttl = ttl1;
+
+    function arriveeA(r: string, focus = true) {
+      const res = recevoir(r, ttl, ARRIVEE);
+      const avant = ttl;
+      ttl = res.ttl;
+      chemin1.push(r);
+      dessiner(new Set(), chemin1, r);
+      montrerPaquet(r, ttl);
+      choix1.replaceChildren();
+      if (res.issue === 'ttl') {
+        journal1.append(li(`${r} : TTL ${avant} → 0. Paquet détruit.`, 'mort'));
+        etat1.textContent = `Perdu ! Le routeur ${r} a ramené le TTL à 0 : il détruit le paquet et renvoie à ton ordinateur un message ICMP « Time Exceeded » (délai dépassé). C'est ce message qu'exploite traceroute. Ton paquet est passé par ${chemin1.length} routeurs : avec un TTL de ${ttl1}, il ne pouvait en traverser que ${ttl1 - 1}.`;
+        choix1.append(boutonRejouer());
+        if (focus) choix1.querySelector('button')?.focus();
+      } else if (res.issue === 'arrive') {
+        journal1.append(li(`${r} : TTL ${avant} → ${ttl}, remis au serveur.`, 'ok'));
+        etat1.textContent = `Gagné ! Le paquet arrive au serveur avec un TTL de ${ttl}, après ${chemin1.length} routeurs. Passe au niveau 2 : dans la vraie vie, personne ne choisit à la main.`;
+        choix1.append(boutonRejouer());
+        if (focus) choix1.querySelector('button')?.focus();
+      } else {
+        journal1.append(li(`${r} : TTL ${avant} → ${ttl}.`));
+        etat1.textContent = `Tu es le routeur ${r}. Le paquet a un TTL de ${ttl}. À quel voisin le passes-tu ?`;
+        for (const { voisin } of voisins(RESEAU, r).sort((a, b) => a.voisin.localeCompare(b.voisin))) {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.textContent = `Vers ${voisin}`;
+          b.addEventListener('click', () => sauter(r, voisin));
+          choix1.append(b);
+        }
+        if (focus) choix1.querySelector('button')?.focus();
+      }
+    }
+    async function sauter(de: string, vers: string) {
+      if (occupe) return;
+      occupe = true;
+      choix1.querySelectorAll('button').forEach((b) => (b.disabled = true));
+      await deplacer(paquet, ancre(de), ancre(vers), 450);
+      occupe = false;
+      arriveeA(vers);
+    }
+    function boutonRejouer() {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'principal';
+      b.textContent = 'Renvoyer un paquet';
+      b.addEventListener('click', () => demarrer1(true));
+      return b;
+    }
+    function demarrer1(focus = false) {
+      chemin1 = [];
+      ttl = ttl1;
+      journal1.replaceChildren(li(`Ton ordinateur envoie le paquet à A avec un TTL de ${ttl1}.`));
+      arriveeA(DEPART, focus);
+    }
+
+    // ——— Niveaux 2 et 3 : tables ———
+    const pannes3 = new Set<number>();
+    racine.querySelectorAll<HTMLInputElement>('[data-panne]').forEach((c) => {
+      if (c.checked) pannes3.add(Number(c.dataset.panne));
+      c.addEventListener('change', () => {
+        const i = Number(c.dataset.panne);
+        c.checked ? pannes3.add(i) : pannes3.delete(i);
+        q('[data-journal3]').replaceChildren();
+        q('[data-etat3]').textContent = `Lien ${RESEAU.liens[i].a} – ${RESEAU.liens[i].b} ${c.checked ? 'coupé' : 'rétabli'}. Les tables n'ont pas encore changé.`;
+        montrerPaquet(null);
+        dessiner(pannes3);
+        majTableA();
+      });
+    });
+    const tablesDe = (n: 2 | 3) => {
+      const t: Record<string, string | null> = {};
+      racine.querySelectorAll<HTMLSelectElement>(`[data-tables="${n}"] select`).forEach((s) => (t[s.dataset.routeur!] = s.value || null));
+      return t;
+    };
+
+    function raconter(t: Trajet, journal: HTMLOListElement) {
+      journal.replaceChildren(li(`Ton ordinateur envoie le paquet à A avec un TTL de 64.`));
+      const boucle = t.chemin.length > 8;
+      t.chemin.forEach((r, i) => {
+        if (boucle && i >= 6 && i < t.chemin.length - 2) {
+          if (i === 6) journal.append(li(`… ${t.chemin.length - 8} sauts de plus dans la boucle …`, 'mort'));
+          return;
+        }
+        journal.append(li(`${r} : TTL ramené à ${t.ttls[i]}.`));
+      });
+    }
+
+    function verdict(t: Trajet, optimal: number, pannes: ReadonlySet<number>, tables: Record<string, string | null>): { texte: string; gagne: boolean } {
+      const dernier = t.chemin.at(-1)!;
+      switch (t.issue) {
+        case 'arrive':
+          return t.cout === optimal
+            ? { texte: `Gagné ! Arrivé au serveur par ${t.chemin.join(' → ')}, coût ${t.cout} : c'est la route la moins coûteuse. TTL restant : ${t.ttls.at(-1)}.`, gagne: true }
+            : { texte: `Arrivé par ${t.chemin.join(' → ')}, mais pour un coût de ${t.cout}. On peut faire mieux : la meilleure route coûte ${optimal}.`, gagne: false };
+        case 'ttl':
+          return { texte: `Boucle ! Le paquet a tourné entre ${[...new Set(t.chemin.slice(-4))].join(' et ')} jusqu'à ce que son TTL tombe à 0. Sans TTL, il tournerait pour toujours et encombrerait le réseau. Corrige les tables.`, gagne: false };
+        case 'sans-route':
+          return { texte: `Le routeur ${dernier} n'a aucune route vers le serveur : il jette le paquet et prévient l'expéditeur (message ICMP « Destination Unreachable »).`, gagne: false };
+        case 'lien-coupe': {
+          const suivant = tables[dernier];
+          return { texte: `Le routeur ${dernier} envoie le paquet vers ${suivant}… mais le lien ${dernier} – ${suivant} est coupé : paquet perdu. ${pannes.size ? 'Les tables ne sont plus à jour.' : ''}`, gagne: false };
+        }
+      }
+    }
+
+    async function envoyer(n: 2 | 3) {
+      if (occupe) return;
+      occupe = true;
+      const pannes = n === 3 ? pannes3 : new Set<number>();
+      const tables = tablesDe(n);
+      const t = acheminer(RESEAU, tables, DEPART, ARRIVEE, 64, pannes);
+      const journal = q<HTMLOListElement>(`[data-journal${n}]`);
+      const etat = q(`[data-etat${n}]`);
+      etat.textContent = 'Le paquet voyage…';
+      dessiner(pannes, t.chemin);
+      await animer(t.chemin, t.ttls);
+      raconter(t, journal);
+      const optimal = coutMinimal(RESEAU, DEPART, ARRIVEE, pannes);
+      if (optimal === Infinity) {
+        etat.textContent = `Plus aucune route possible : le serveur est coupé du reste du réseau. Aucune table ne peut le joindre. Rétablis un lien.`;
+      } else {
+        const v = verdict(t, optimal, pannes, tables);
+        etat.textContent = v.texte + (v.gagne && n === 2 ? ' Passe au niveau 3.' : '');
+      }
+      occupe = false;
+    }
+
+    function majTableA() {
+      const corps = q('[data-lignes-a]');
+      const noms: Record<string, string> = { A: 'A (lui-même)' };
+      corps.replaceChildren(
+        ...tableRoutage(RESEAU, 'A', pannes3).map((e) => {
+          const tr = document.createElement('tr');
+          const cellules = [
+            e.destination === ARRIVEE ? `${e.destination} (et le serveur)` : noms[e.destination] ?? e.destination,
+            e.destination === 'A' ? '—' : e.suivant ?? 'injoignable',
+            e.cout === Infinity ? '—' : String(e.cout),
+          ];
+          for (const c of cellules) {
+            const td = document.createElement('td');
+            td.textContent = c;
+            tr.append(td);
+          }
+          return tr;
+        }),
+      );
+    }
+
+    q('[data-protocole]').addEventListener('click', () => {
+      const s = prochainsSauts(RESEAU, ARRIVEE, pannes3);
+      racine.querySelectorAll<HTMLSelectElement>('[data-tables="3"] select').forEach((sel) => (sel.value = s[sel.dataset.routeur!] ?? ''));
+      majTableA();
+      q('[data-table-a]').hidden = false;
+      q('[data-etat3]').textContent =
+        'Les routeurs voisins de la panne l’ont détectée et l’ont annoncée à tous (inondation). Chaque routeur a maintenant la même carte du réseau, refait le calcul des plus courts chemins (algorithme de Dijkstra) et met sa table à jour. Envoie un paquet pour vérifier.';
+    });
+    racine.querySelectorAll<HTMLButtonElement>('[data-envoyer]').forEach((b) => b.addEventListener('click', () => envoyer(Number(b.dataset.envoyer) as 2 | 3)));
+
+    // ——— Choix du niveau ———
+    const boutons = [...racine.querySelectorAll<HTMLButtonElement>('[data-niveau]')];
+    function choisir(n: number) {
+      if (occupe) return;
+      niveau = n;
+      boutons.forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.niveau) === n)));
+      racine.querySelectorAll<HTMLElement>('[data-panneau]').forEach((p) => (p.hidden = Number(p.dataset.panneau) !== n));
+      montrerPaquet(null);
+      if (n === 1) demarrer1();
+      else dessiner(n === 3 ? pannes3 : new Set());
+      if (n === 3) majTableA();
+    }
+    boutons.forEach((b) => b.addEventListener('click', () => choisir(Number(b.dataset.niveau))));
+    choisir(niveau);
+  });
+</script>
+
+<style>
+  .reseau-texte { max-width: var(--mesure); }
+  .liste-liens { columns: 2 10rem; margin: 0.25rem 0 1rem; }
+  .niveaux { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; }
+  .niveaux [aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+  svg { display: block; width: 100%; height: auto; max-width: 44rem; margin: 0 auto; }
+  .lien line { stroke: var(--ill-reseau); stroke-width: 3; stroke-linecap: round; }
+  .lien.actif line { stroke: var(--ill-paquet); stroke-width: 6; }
+  .lien.coupe line { stroke: var(--ill-reseau); stroke-dasharray: 4 9; stroke-width: 2; }
+  .acces { stroke: var(--ill-client); stroke-width: 3; }
+  .pastille-cout { fill: var(--card); stroke: var(--ill-reseau); stroke-width: 2; }
+  .cout { fill: var(--fg); font: 700 14px var(--police); text-anchor: middle; }
+  .croix { display: none; fill: var(--accent-2); font: 700 20px var(--police); text-anchor: middle; }
+  .lien.coupe .croix { display: inline; }
+  .noeud circle { fill: var(--card); stroke: var(--ill-reseau); stroke-width: 3; }
+  .noeud.courant circle { stroke: var(--ill-paquet); stroke-width: 5; }
+  .noeud text { fill: var(--fg); font: 700 22px var(--police-titre, var(--police)); text-anchor: middle; }
+  .hote rect { fill: var(--card); stroke: var(--ill-client); stroke-width: 3; }
+  .hote.serveur rect { stroke: var(--ill-serveur); }
+  .hote text { fill: var(--fg); font: 700 15px var(--police); text-anchor: middle; }
+  .paquet rect { fill: var(--ill-paquet); }
+  .paquet text { fill: var(--bg); font: 700 13px var(--police-mono); text-anchor: middle; }
+  .panneau { margin-top: 1.25rem; }
+  .panneau > p { max-width: var(--mesure); }
+  .panneau h2 { font-size: 1.3rem; }
+  .tables { display: grid; gap: 0.5rem; margin: 1rem 0; max-width: var(--mesure); }
+  .tables label { display: flex; flex-wrap: wrap; gap: 0.25rem 0.6rem; align-items: center; }
+  .tables select, .pannes input { font: inherit; min-height: 1.75rem; }
+  .tables select { padding: 0.2rem 0.4rem; border: 2px solid var(--fg); border-radius: 0.4rem; background: var(--card); color: var(--fg); }
+  .direct { margin: 0; color: var(--muted); }
+  .pannes { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; border: 1px solid var(--border); border-radius: 0.75rem; padding: 0.5rem 1rem; }
+  .pannes legend { font-weight: 600; padding: 0 0.3rem; }
+  .pannes label { display: inline-flex; gap: 0.35rem; align-items: center; }
+  .pannes input { width: 1.25rem; height: 1.25rem; accent-color: var(--accent); }
+  .journal { font-family: var(--police-mono); font-size: 0.85rem; max-width: var(--mesure); }
+  .journal :global(.mort) { color: var(--accent-2); }
+  .table-a { overflow-x: auto; margin-top: 1rem; }
+  .table-a table { border-collapse: collapse; font-size: 0.9rem; }
+  .table-a caption { text-align: left; font-weight: 600; margin-bottom: 0.4rem; }
+  .table-a th, .table-a td { border: 1px solid var(--border); padding: 0.3rem 0.6rem; text-align: left; }
+</style>

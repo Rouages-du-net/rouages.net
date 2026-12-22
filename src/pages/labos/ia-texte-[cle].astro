@@ -1,0 +1,24 @@
+---
+// Fichier généré par scripts/labos/generer.mjs depuis src/pages/modules/ia-texte.astro :
+// ne pas modifier à la main (relancer le script).
+import Labo from '../../components/Labo.astro';
+import { cheminsLabos, type Labo as DonneesLabo } from '../../lib/labos';
+import MotSuivant from '../../components/animations/ia/MotSuivant.astro';
+import Tokeniseur from '../../components/animations/ia/Tokeniseur.astro';
+import Plongements from '../../components/animations/ia/Plongements.astro';
+import Attention from '../../components/animations/ia/Attention.astro';
+import Temperature from '../../components/animations/ia/Temperature.astro';
+import Fabrication from '../../components/animations/ia/Fabrication.astro';
+import { MAILLONS_LLM } from '../../data/ia-texte';
+
+export const getStaticPaths = () => cheminsLabos('ia-texte');
+const { labo } = Astro.props as { labo: DonneesLabo };
+---
+<Labo labo={labo}>
+  {labo.cle === 'prediction' && <MotSuivant />}
+  {labo.cle === 'tokens' && <Tokeniseur />}
+  {labo.cle === 'plongements' && <Plongements />}
+  {labo.cle === 'attention' && <Attention />}
+  {labo.cle === 'generation' && <Temperature />}
+  {labo.cle === 'fabrication' && <Fabrication maillons={MAILLONS_LLM} />}
+</Labo>

@@ -49,7 +49,7 @@ function pages() {
     }
   };
   parcourir(DIST);
-  return liste.filter((p) => RETENUE.test(p) && !p.includes('quetes-de-sysadmin'));
+  return liste.filter((p) => RETENUE.test(p));
 }
 
 function infos(chemin) {

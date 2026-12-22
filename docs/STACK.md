@@ -17,7 +17,7 @@ Un hébergement cPanel mutualisé sert très bien des **fichiers statiques**
 | Schémas | **Mermaid** | Diagrammes en texte, faciles à maintenir |
 | IA dans le navigateur | **Transformers.js** ou modèle maison minuscule | Démonstrations sans serveur |
 | Recherche | **[Pagefind](https://pagefind.app)** (index fabriqué après `astro build`, servi dans `/pagefind/`) | Recherche plein texte sans serveur ni service tiers ; ce qui est indexé : le `<main>` des pages (`data-pagefind-body`), sauf les sources, réglages, bulles du glossaire (`data-pagefind-ignore`) ; une page s'exclut avec `<Base indexer={false}>` |
-| Langues | i18n d'Astro (FR d'abord, EN ensuite) | Prévu dès le départ, ajouté plus tard |
+| Langues | i18n d'Astro : français sans préfixe, anglais sous `/en/` ; textes d'interface et aides dans `src/i18n/`, pages traduites déclarées dans `src/i18n/traductions.ts` (liens `hreflang`) | Version anglaise commencée en décembre 2026 avec un module pilote : voir [`TRADUCTION.md`](TRADUCTION.md) |
 | Mesure d'audience | **Umami** auto-hébergé, sans cookie, `data-do-not-track`, limité aux domaines `rouages.net` (`src/lib/audience.ts`) ; ajouté seulement à la version de production si `PUBLIC_UMAMI_SRC` et `PUBLIC_UMAMI_WEBSITE_ID` sont définies dans les Variables (ou les Secrets) du dépôt ; le journal du déploiement dit si la mesure est active (les tests tournent sans) | Cohérent avec le propos : des totaux, pas de suivi des personnes |
 
 ### Mesure d'audience et CNIL
@@ -117,6 +117,13 @@ des fichiers versionnés d'Astro (`/_astro/`), et la page 404.
   des scènes) ; plus les animations qui calculent (frises, bases, masques,
   sous-réseaux, recherche, index). Le site est servi par `scripts/servir.mjs`
   (`astro preview` passe en arrière-plan sans terminal).
+  Les labos (`/labos/<id>/`, environ 180 pages qui reprennent les animations
+  des modules) passent tous une fois dans `labos.spec.ts` (375 px : pas
+  d'erreur, scène affichée, pas d'identifiant en double, ancre de l'étape
+  existante) ; seul un échantillon (`LABOS_ECHANTILLON` dans
+  `tests/navigateur/outils.ts`) passe dans toutes les suites (axe-core, sans
+  JavaScript, 1000 px), pour ne pas doubler la durée des tests avec des
+  composants déjà audités dans leurs modules.
 - **CI** : `.github/workflows/tests.yml` sur chaque PR ; `deploy.yml` relance les
   tests avant l'envoi FTP ; `liens.yml` vérifie les liens le 3 de chaque mois
   (rapport dans le résumé de la tâche).

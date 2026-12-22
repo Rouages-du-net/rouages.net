@@ -7,6 +7,8 @@
 import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
 import { FICHES, inclinaison } from '../lib/illustrations';
+import { ILLUSTRATIONS_EN } from '../data/en/illustrations';
+import { langueDe } from '../i18n';
 
 interface Props {
   id: string;
@@ -22,6 +24,11 @@ interface Props {
 const { id, legende, place = 'droite' } = Astro.props;
 const fiche = FICHES[id];
 if (!fiche) throw new Error(`Illustration inconnue : « ${id} » (voir src/data/illustrations.json).`);
+// Page anglaise : texte de remplacement et légende traduits (src/data/en/illustrations.ts).
+const en = langueDe(Astro.url) === 'en';
+const traduction = en ? ILLUSTRATIONS_EN[id] : undefined;
+if (en && !traduction) throw new Error(`Illustration sans traduction anglaise : « ${id} » (voir src/data/en/illustrations.ts).`);
+const alt = traduction?.alt ?? fiche.alt;
 const images = import.meta.glob<{ default: ImageMetadata }>('../assets/illustrations/*', { eager: true });
 const image = images[`../assets/illustrations/${fiche.fichier}`]?.default;
 if (!image) throw new Error(`Fichier manquant : src/assets/illustrations/${fiche.fichier}`);
@@ -29,14 +36,14 @@ const angle = inclinaison(id);
 // Nom de la licence en français : « Attribution » (modèle de Commons, usage libre
 // à condition de citer l'auteur) et domaine public.
 const nomLicence = /^attribution$/i.test(fiche.licence)
-  ? 'libre avec attribution'
-  : /^(public domain|pd\b)/i.test(fiche.licence) ? 'domaine public' : fiche.licence;
+  ? en ? 'free with attribution' : 'libre avec attribution'
+  : /^(public domain|pd\b)/i.test(fiche.licence) ? en ? 'public domain' : 'domaine public' : fiche.licence;
 ---
 <figure class:list={['photo', place]} style={`--angle: ${angle}deg`}>
   <span class="agrafe" aria-hidden="true"></span>
-  <Image src={image} alt={fiche.alt} widths={[320, 480, 720]} sizes="(max-width: 46rem) 90vw, 20rem" loading="lazy" decoding="async" />
+  <Image src={image} alt={alt} widths={[320, 480, 720]} sizes="(max-width: 46rem) 90vw, 20rem" loading="lazy" decoding="async" />
   <figcaption>
-    <span class="legende">{legende ?? fiche.legende}</span>
+    <span class="legende">{legende ?? traduction?.legende ?? fiche.legende}</span>
     <span class="credit">
       <a href={fiche.source}>{fiche.auteur}</a>,
       {fiche.licenceUrl ? <a href={fiche.licenceUrl}>{nomLicence}</a> : nomLicence}, via Wikimedia Commons

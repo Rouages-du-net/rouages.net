@@ -1,0 +1,349 @@
+---
+// Jeu « Entraîne ton neurone » (/jeux/neurone/). Logique : src/lib/neurone.ts
+// (qui reprend le neurone et la passe d'apprentissage de src/lib/minilm.ts).
+//   1. régler à la main les deux poids et le biais d'un perceptron ;
+//   2. regarder la règle d'apprentissage de Rosenblatt le faire, exemple par exemple ;
+//   3. constater qu'un seul neurone ne sait pas faire le « ou exclusif » (XOR).
+import { MESSAGES, XOR, xorDeuxCouches } from '../../lib/neurone';
+
+const X = (x: number) => 40 + x * 220;
+const Y = (y: number) => 240 - y * 210;
+const PAS = 0.1;
+const MAX_PASSES = 100;
+const niveaux = [
+  { n: 1, points: MESSAGES, axeX: 'mots en MAJUSCULES : peu → beaucoup', axeY: 'liens : peu → beaucoup', titre: 'Messages placés selon la part de mots en majuscules (horizontal) et le nombre de liens (vertical), et la frontière du neurone.' },
+  { n: 2, points: MESSAGES, axeX: 'mots en MAJUSCULES : peu → beaucoup', axeY: 'liens : peu → beaucoup', titre: 'Les mêmes messages, et la frontière que le neurone apprend.' },
+  { n: 3, points: XOR, axeX: 'entrée 1 : 0 → 1', axeY: 'entrée 2 : 0 → 1', titre: 'Les quatre cas du « ou exclusif » : (0,0) et (1,1) valent 0, (0,1) et (1,0) valent 1.' },
+];
+const fr = (v: number) => v.toLocaleString('fr-FR');
+---
+<div class="anim jeu-neurone" data-jeu-neurone data-config={JSON.stringify({ messages: MESSAGES, xor: XOR, pas: PAS, max: MAX_PASSES })}>
+  <div class="formule-texte">
+    <p>
+      <strong>Le neurone.</strong> Il reçoit deux nombres <var>x</var> et <var>y</var>, les multiplie par ses deux poids
+      <var>w1</var> et <var>w2</var>, ajoute son biais <var>b</var>, et répond 1 si le total est positif, 0 sinon :
+      réponse = 1 si <var>w1</var> × <var>x</var> + <var>w2</var> × <var>y</var> + <var>b</var> &gt; 0. Sur le dessin, les
+      points où le total vaut exactement 0 forment une droite : la frontière.
+    </p>
+  </div>
+
+  {niveaux.map((niv) => (
+    <section class="niveau" data-niveau={niv.n} aria-labelledby={`neurone-n${niv.n}`}>
+      {niv.n === 1 && (
+        <>
+          <h2 id="neurone-n1">Niveau 1 : règle-le à la main</h2>
+          <p>
+            Voici des messages. Les ronds sont des pourriels (réponse attendue : 1), les carrés des messages normaux
+            (réponse attendue : 0). Règle les deux poids et le biais pour que la frontière laisse tous les ronds dans la
+            zone colorée, et tous les carrés dehors.
+          </p>
+          <div class="anim-repli">
+            <p>
+              Solution possible : poids 1 pour les majuscules, 1 pour les liens, biais −1. Le neurone répond « pourriel »
+              quand majuscules + liens dépasse 1 : la frontière est la diagonale qui va du coin en haut à gauche au coin
+              en bas à droite, et elle sépare bien les deux nuages.
+            </p>
+          </div>
+        </>
+      )}
+      {niv.n === 2 && (
+        <>
+          <h2 id="neurone-n2">Niveau 2 : laisse-le apprendre</h2>
+          <p>
+            Même problème, mais cette fois tu ne touches à rien. Le neurone part de poids nuls et applique la règle
+            d'apprentissage du perceptron, exemple après exemple : s'il répond juste, rien ne change ; s'il se trompe, il
+            pousse chaque poids d'un petit pas ({fr(PAS)}) dans le sens qui aurait corrigé l'erreur.
+          </p>
+          <div class="anim-repli">
+            <p>
+              En partant de poids nuls, avec un pas de {fr(PAS)}, la règle trouve une frontière sans erreur en quelques
+              passes sur les 18 messages. Pour chaque exemple mal classé : erreur = attendu − réponse (+1 ou −1), puis
+              w1 ← w1 + pas × erreur × x, w2 ← w2 + pas × erreur × y, b ← b + pas × erreur.
+            </p>
+          </div>
+        </>
+      )}
+      {niv.n === 3 && (
+        <>
+          <h2 id="neurone-n3">Niveau 3 : le piège du « ou exclusif »</h2>
+          <p>
+            Quatre points seulement. Le neurone doit répondre 1 quand exactement une des deux entrées vaut 1 : c'est le
+            « ou exclusif », XOR en anglais. Essaie à la main, puis laisse la règle essayer.
+          </p>
+          <div class="anim-repli">
+            <p>
+              C'est impossible : les deux ronds sont sur une diagonale, les deux carrés sur l'autre. Aucune droite ne
+              peut mettre les deux ronds d'un côté et les deux carrés de l'autre. La règle d'apprentissage tourne alors
+              sans fin ; ici, on l'arrête après {MAX_PASSES} passes.
+            </p>
+          </div>
+        </>
+      )}
+
+      <div class="anim-scene" hidden>
+        <div class="anim-cadre grille">
+          <svg viewBox="0 0 280 280" role="img" aria-labelledby={`neurone-titre-${niv.n}`}>
+            <title id={`neurone-titre-${niv.n}`}>{niv.titre}</title>
+            <polygon class="zone" data-zone points="" />
+            <rect x={X(0)} y={Y(1)} width={X(1) - X(0)} height={Y(0) - Y(1)} class="cadre" />
+            <line class="frontiere" data-frontiere x1="0" y1="0" x2="0" y2="0" />
+            {niv.points.map((p, i) => (
+              <g class={`point c${p.classe}`} data-point={i}>
+                <circle class="anneau" cx={X(p.x)} cy={Y(p.y)} r="13" />
+                {p.classe ? <circle cx={X(p.x)} cy={Y(p.y)} r="7" /> : <rect x={X(p.x) - 6} y={Y(p.y) - 6} width="12" height="12" />}
+              </g>
+            ))}
+            <text x="150" y="272" class="axe">{niv.axeX}</text>
+            <text x="14" y="135" class="axe" transform="rotate(-90 14 135)">{niv.axeY}</text>
+          </svg>
+          <div class="reglages">
+            <p class="formule" data-formule></p>
+            {niv.n !== 2 ? (
+              <>
+                <label>Poids w1 (horizontal) <output data-sortie="w1"></output><input type="range" min="-3" max="3" step="0.1" value="0.5" data-w="w1" /></label>
+                <label>Poids w2 (vertical) <output data-sortie="w2"></output><input type="range" min="-3" max="3" step="0.1" value="-0.5" data-w="w2" /></label>
+                <label>Biais b <output data-sortie="b"></output><input type="range" min="-3" max="3" step="0.1" value="0" data-w="b" /></label>
+              </>
+            ) : (
+              <p class="poids" data-poids aria-live="off"></p>
+            )}
+            <div class="anim-commandes">
+              {niv.n === 2 && (
+                <>
+                  <button type="button" class="principal" data-action="exemple">Un exemple ▶</button>
+                  <button type="button" data-action="passe">Une passe entière</button>
+                  <button type="button" data-action="tout">Jusqu'au bout</button>
+                </>
+              )}
+              {niv.n === 3 && <button type="button" class="principal" data-action="tout">Laisser la règle essayer ({MAX_PASSES} passes)</button>}
+              <button type="button" data-action="recommencer">↺ Recommencer</button>
+            </div>
+            <p class="cles"><span class="cle c1" aria-hidden="true">●</span> {niv.n === 3 ? 'réponse 1' : 'pourriel (1)'} <span class="cle c0" aria-hidden="true">■</span> {niv.n === 3 ? 'réponse 0' : 'message normal (0)'}</p>
+          </div>
+        </div>
+        {niv.n === 2 && <p class="calcul" data-calcul></p>}
+        <p class="anim-legende" aria-live="polite" data-legende></p>
+      </div>
+
+      {niv.n === 3 && (
+        <div class="solution-xor">
+          <h3>La solution : deux couches</h3>
+          <p>
+            Avec un neurone de plus, ça marche. Une première couche de deux neurones calcule « au moins une entrée vaut 1 »
+            (un OU) et « les deux valent 1 » (un ET). Le neurone de sortie répond 1 pour « OU mais pas ET ». Chaque neurone
+            trace sa droite ; ensemble, elles découpent le plan en bandes.
+          </p>
+          <table>
+            <caption>Le « ou exclusif » calculé par trois neurones</caption>
+            <thead><tr><th scope="col">Entrée 1</th><th scope="col">Entrée 2</th><th scope="col">Neurone OU</th><th scope="col">Neurone ET</th><th scope="col">Sortie</th></tr></thead>
+            <tbody>
+              {XOR.map((p) => {
+                const r = xorDeuxCouches(p.x, p.y);
+                return <tr><td>{p.x}</td><td>{p.y}</td><td>{r.ou}</td><td>{r.et}</td><td><strong>{r.sortie}</strong></td></tr>;
+              })}
+            </tbody>
+          </table>
+          <p>
+            Reste un problème, et il a occupé les chercheur·ses pendant des années : la règle du perceptron ne dit pas comment
+            régler les poids d'une couche cachée. La réponse, la rétropropagation du gradient, est expliquée dans le module
+            <a href="/modules/apprendre/#couches">Comment apprend une machine, étape « Plusieurs couches »</a>.
+          </p>
+        </div>
+      )}
+    </section>
+  ))}
+</div>
+
+<script>
+  import { activerScene } from '../../lib/pasapas';
+  import { entrainer, frontiere, nombreErreurs, pasApprentissage, sortie, zonePositive, type Poids, type Point } from '../../lib/neurone';
+
+  const X = (x: number) => 40 + x * 220;
+  const Y = (y: number) => 240 - y * 210;
+  const nf = (v: number, d = 2) => (Math.abs(v) < 0.005 ? 0 : v).toLocaleString('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const terme = (v: number, d = 1) => (v < 0 ? ` − ${nf(-v, d)}` : ` + ${nf(v, d)}`);
+
+  document.querySelectorAll<HTMLElement>('[data-jeu-neurone]').forEach((racine) => {
+    const cfg = JSON.parse(racine.dataset.config!) as { messages: Point[]; xor: Point[]; pas: number; max: number };
+
+    racine.querySelectorAll<HTMLElement>('[data-niveau]').forEach((section) => {
+      activerScene(section);
+      const n = Number(section.dataset.niveau);
+      const points = n === 3 ? cfg.xor : cfg.messages;
+      const q = <T extends Element = HTMLElement>(s: string) => section.querySelector<T>(s)!;
+      const legende = q('[data-legende]');
+      const curseurs = [...section.querySelectorAll<HTMLInputElement>('[data-w]')];
+      const depart: Poids = n === 2 ? { w1: 0, w2: 0, b: 0 } : { w1: 0.5, w2: -0.5, b: 0 };
+      let poids: Poids = { ...depart };
+      // Niveau 2 : position dans la passe en cours, nombre de passes, erreurs de la passe.
+      let indice = 0;
+      let passes = 0;
+      let erreursPasse = 0;
+      let actif = -1;
+
+      const lireCurseurs = () => {
+        if (curseurs.length) poids = { w1: Number(curseurs[0].value), w2: Number(curseurs[1].value), b: Number(curseurs[2].value) };
+      };
+      const ecrireCurseurs = () => {
+        const borne = (v: number) => String(Math.max(-3, Math.min(3, Math.round(v * 10) / 10)));
+        if (curseurs.length) [poids.w1, poids.w2, poids.b].forEach((v, i) => (curseurs[i].value = borne(v)));
+        lireCurseurs();
+      };
+
+      function dessiner(): number {
+        const d = n === 2 ? 2 : 1;
+        curseurs.forEach((c) => (q(`[data-sortie="${c.dataset.w}"]`).textContent = nf(Number(c.value), 1)));
+        q('[data-formule]').textContent = `réponse = 1 si ${nf(poids.w1, d)} × x${terme(poids.w2, d)} × y${terme(poids.b, d)} > 0`;
+        if (n === 2) q('[data-poids]').textContent = `w1 = ${nf(poids.w1)}, w2 = ${nf(poids.w2)}, b = ${nf(poids.b)}`;
+        let erreurs = 0;
+        section.querySelectorAll<SVGGElement>('[data-point]').forEach((g) => {
+          const i = Number(g.dataset.point);
+          const p = points[i];
+          const faux = sortie(poids, p.x, p.y) !== p.classe;
+          g.classList.toggle('faux', faux);
+          g.classList.toggle('actif', i === actif);
+          if (faux) erreurs++;
+        });
+        const f = frontiere(poids);
+        const ligne = q<SVGLineElement>('[data-frontiere]');
+        ligne.style.display = f ? '' : 'none';
+        if (f) {
+          ligne.setAttribute('x1', String(X(f[0][0])));
+          ligne.setAttribute('y1', String(Y(f[0][1])));
+          ligne.setAttribute('x2', String(X(f[1][0])));
+          ligne.setAttribute('y2', String(Y(f[1][1])));
+        }
+        q('[data-zone]').setAttribute('points', zonePositive(poids).map(([x, y]) => `${X(x)},${Y(y)}`).join(' '));
+        return erreurs;
+      }
+
+      const pluriel = (k: number, mot: string) => `${k} ${mot}${k > 1 ? 's' : ''}`;
+
+      function legendeManuelle() {
+        const e = dessiner();
+        if (n === 1) {
+          legende.textContent = e === 0
+            ? 'Gagné ! Plus aucune erreur : tous les pourriels sont dans la zone colorée, tous les messages normaux dehors. Passe au niveau 2 pour voir la machine le faire seule.'
+            : `${pluriel(e, 'point')} mal ${e > 1 ? 'classés' : 'classé'} (entouré${e > 1 ? 's' : ''}). Astuce : le biais déplace la frontière sans la tourner, les poids la font pivoter.`;
+        } else {
+          legende.textContent = e === 0
+            ? 'Aucune erreur ? Vérifie… (cela ne devrait pas arriver).'
+            : `${pluriel(e, 'point')} mal ${e > 1 ? 'classés' : 'classé'}. Tu peux tourner et déplacer la droite autant que tu veux : il en reste toujours au moins un. Les ronds sont sur une diagonale, les carrés sur l'autre.`;
+        }
+      }
+
+      // ——— Niveau 2 : un exemple à la fois ———
+      function unExemple(): string {
+        const p = points[indice];
+        const total = poids.w1 * p.x + poids.w2 * p.y + poids.b;
+        const r = pasApprentissage(poids, p, cfg.pas);
+        actif = indice;
+        const attendu = p.classe ? 'pourriel (1)' : 'normal (0)';
+        let texte = `Exemple ${indice + 1} sur ${points.length} (passe ${passes + 1}) : x = ${nf(p.x)}, y = ${nf(p.y)}, attendu ${attendu}. Total : ${nf(poids.w1)} × ${nf(p.x)}${terme(poids.w2, 2)} × ${nf(p.y)}${terme(poids.b, 2)} = ${nf(total)}, donc réponse ${r.sortie}. `;
+        if (r.erreur === 0) texte += 'Juste : les poids ne bougent pas.';
+        else {
+          erreursPasse++;
+          texte += `Erreur ${r.erreur > 0 ? '+1' : '−1'} : w1 ${r.erreur > 0 ? '+' : '−'}= ${nf(cfg.pas)} × ${nf(p.x)}, w2 ${r.erreur > 0 ? '+' : '−'}= ${nf(cfg.pas)} × ${nf(p.y)}, b ${r.erreur > 0 ? '+' : '−'}= ${nf(cfg.pas)}.`;
+        }
+        poids = r.poids;
+        indice++;
+        if (indice === points.length) {
+          passes++;
+          const fin = erreursPasse;
+          indice = 0;
+          erreursPasse = 0;
+          return `${texte} Fin de la passe ${passes} : ${pluriel(fin, 'erreur')}.`;
+        }
+        return texte;
+      }
+
+      function legendeApprentissage(prefixe = '') {
+        const e = dessiner();
+        legende.textContent = e === 0
+          ? `${prefixe}Plus aucune erreur après ${pluriel(passes, 'passe')} complète${passes > 1 ? 's' : ''}${indice ? ' (et une passe entamée)' : ''} : le neurone a trouvé tout seul une frontière. Il n'a rien « compris » : il a ajusté trois nombres jusqu'à ne plus se tromper sur ces exemples.`
+          : `${prefixe}${pluriel(e, 'erreur')} pour l'instant, après ${pluriel(passes, 'passe')} complète${passes > 1 ? 's' : ''}.`;
+      }
+
+      section.querySelector('[data-action="exemple"]')?.addEventListener('click', () => {
+        q('[data-calcul]').textContent = unExemple();
+        legendeApprentissage();
+      });
+      section.querySelector('[data-action="passe"]')?.addEventListener('click', () => {
+        const avant = passes;
+        let dernier = '';
+        do dernier = unExemple();
+        while (passes === avant);
+        q('[data-calcul]').textContent = dernier;
+        actif = -1;
+        legendeApprentissage();
+      });
+      section.querySelector('[data-action="tout"]')?.addEventListener('click', () => {
+        lireCurseurs();
+        // Finir la passe entamée, puis des passes entières, au plus cfg.max.
+        if (n === 2) while (indice !== 0) unExemple();
+        const r = entrainer(poids, points, cfg.pas, cfg.max);
+        poids = r.poids;
+        passes += r.passes;
+        actif = -1;
+        if (n === 2) {
+          q('[data-calcul]').textContent = '';
+          legendeApprentissage(r.converge ? '' : `Arrêt après ${cfg.max} passes. `);
+        } else {
+          ecrireCurseurs();
+          const e = dessiner();
+          const debut = r.erreurs.slice(0, 12).join(', ');
+          legende.textContent = `${cfg.max} passes, et toujours ${pluriel(e, 'erreur')}. Erreurs à chaque passe : ${debut}… La règle corrige un point, en casse un autre, et recommence : sur des données qu'aucune droite ne sépare, elle ne s'arrête jamais d'elle-même. Marvin Minsky et Seymour Papert ont analysé en détail, en 1969, ce genre de limite des perceptrons à une seule couche.`;
+        }
+      });
+      section.querySelector('[data-action="recommencer"]')?.addEventListener('click', () => {
+        poids = { ...depart };
+        indice = passes = erreursPasse = 0;
+        actif = -1;
+        ecrireCurseurs();
+        if (n === 2) {
+          q('[data-calcul]').textContent = '';
+          legendeApprentissage();
+        } else legendeManuelle();
+      });
+      curseurs.forEach((c) =>
+        c.addEventListener('input', () => {
+          lireCurseurs();
+          legendeManuelle();
+        }),
+      );
+
+      ecrireCurseurs();
+      if (n === 2) legendeApprentissage();
+      else legendeManuelle();
+    });
+  });
+</script>
+
+<style>
+  .formule-texte, .niveau > p, .anim-repli, .solution-xor p { max-width: var(--mesure); }
+  .niveau { margin-top: 2.5rem; }
+  .niveau h2 { font-size: 1.3rem; }
+  .grille { display: grid; grid-template-columns: minmax(14rem, 1.2fr) minmax(13rem, 1fr); gap: 1rem; align-items: center; }
+  @media (max-width: 40rem) { .grille { grid-template-columns: 1fr; } }
+  svg { width: 100%; height: auto; max-width: 26rem; }
+  .cadre { fill: none; stroke: var(--border); stroke-width: 1.5; }
+  .zone { fill: color-mix(in oklab, var(--ill-paquet) 16%, transparent); }
+  .frontiere { stroke: var(--fg); stroke-width: 2; stroke-dasharray: 6 4; }
+  .point.c1 circle:not(.anneau), .cle.c1 { fill: var(--ill-paquet); color: var(--ill-paquet); }
+  .point.c0 rect, .cle.c0 { fill: var(--ill-secret-b); color: var(--ill-secret-b); }
+  .anneau { fill: none; stroke: none; }
+  .point.faux .anneau { stroke: var(--fg); stroke-width: 2; }
+  .point.actif .anneau { stroke: var(--accent); stroke-width: 4; }
+  .axe { fill: var(--muted); font: 11px var(--police); text-anchor: middle; }
+  .reglages label { display: grid; grid-template-columns: 1fr auto; gap: 0.1rem 0.5rem; font-size: 0.9rem; margin-bottom: 0.5rem; }
+  .reglages input { grid-column: 1 / -1; width: 100%; min-height: 24px; accent-color: var(--accent); }
+  .reglages output, .poids { font-family: var(--police-mono); }
+  .formule { font-family: var(--police-mono); font-size: 0.85rem; margin: 0 0 0.75rem; overflow-wrap: anywhere; }
+  .cles { font-size: 0.85rem; color: var(--muted); }
+  .calcul { font-family: var(--police-mono); font-size: 0.85rem; max-width: var(--mesure); min-height: 4.5em; margin: 0.75rem 0 0; }
+  .solution-xor { margin-top: 1.5rem; }
+  .solution-xor h3 { font-size: 1.1rem; }
+  .solution-xor table { border-collapse: collapse; font-size: 0.9rem; }
+  .solution-xor caption { text-align: left; font-weight: 600; margin-bottom: 0.4rem; }
+  .solution-xor th, .solution-xor td { border: 1px solid var(--border); padding: 0.3rem 0.6rem; text-align: center; }
+</style>

@@ -1,0 +1,19 @@
+---
+// Fichier généré par scripts/labos/generer.mjs depuis src/pages/modules/bases.astro :
+// ne pas modifier à la main (relancer le script).
+import Labo from '../../components/Labo.astro';
+import { cheminsLabos, type Labo as DonneesLabo } from '../../lib/labos';
+import Paquets from '../../components/animations/bases/Paquets.astro';
+import CompteurRouages from '../../components/animations/bases/CompteurRouages.astro';
+import Conversion from '../../components/animations/bases/Conversion.astro';
+import GroupesBits from '../../components/animations/bases/GroupesBits.astro';
+
+export const getStaticPaths = () => cheminsLabos('bases');
+const { labo } = Astro.props as { labo: DonneesLabo };
+---
+<Labo labo={labo}>
+  {labo.cle === 'paquets' && <Paquets />}
+  {labo.cle === 'rouages' && <CompteurRouages />}
+  {labo.cle === 'conversion' && <Conversion />}
+  {labo.cle === 'raccourcis' && <GroupesBits />}
+</Labo>

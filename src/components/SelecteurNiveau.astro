@@ -2,14 +2,16 @@
 // Curseur global de niveau de lecture : 🟢 découverte, 🟡 curieux, 🔴 ingénieur.
 // Il pose data-niveau sur <html> ; les blocs <Niveaux> n'affichent alors que
 // le niveau choisi. Sans JavaScript, tous les niveaux restent visibles.
+import { langueDe, textes } from '../i18n';
+const t = textes(langueDe(Astro.url));
 const niveaux = [
-  { n: '1', label: '🟢 Découverte' },
-  { n: '2', label: '🟡 Curieux' },
-  { n: '3', label: '🔴 Ingénieur' },
+  { n: '1', label: t.niveaux[0] },
+  { n: '2', label: t.niveaux[1] },
+  { n: '3', label: t.niveaux[2] },
 ];
 ---
 <fieldset class="selecteur-niveau" hidden>
-  <legend>Niveau de lecture</legend>
+  <legend>{t.niveauDeLecture}</legend>
   {niveaux.map(({ n, label }) => (
     <label>
       <input type="radio" name="niveau" value={n} checked={n === '1'} />

@@ -1,0 +1,19 @@
+---
+// Fichier généré par scripts/labos/generer.mjs depuis src/pages/modules/ia-recommander.astro :
+// ne pas modifier à la main (relancer le script).
+import Labo from '../../components/Labo.astro';
+import { cheminsLabos, type Labo as DonneesLabo } from '../../lib/labos';
+import Voisins from '../../components/animations/recommander/Voisins.astro';
+import GoutsCaches from '../../components/animations/recommander/GoutsCaches.astro';
+import Fil from '../../components/animations/recommander/Fil.astro';
+import Boucle from '../../components/animations/recommander/Boucle.astro';
+
+export const getStaticPaths = () => cheminsLabos('ia-recommander');
+const { labo } = Astro.props as { labo: DonneesLabo };
+---
+<Labo labo={labo}>
+  {labo.cle === 'voisins' && <Voisins />}
+  {labo.cle === 'gouts' && <GoutsCaches />}
+  {labo.cle === 'objectif' && <Fil />}
+  {labo.cle === 'boucle' && <Boucle />}
+</Labo>

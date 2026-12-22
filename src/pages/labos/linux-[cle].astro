@@ -1,0 +1,27 @@
+---
+// Fichier généré par scripts/labos/generer.mjs depuis src/pages/modules/linux.astro :
+// ne pas modifier à la main (relancer le script).
+import Labo from '../../components/Labo.astro';
+import { cheminsLabos, type Labo as DonneesLabo } from '../../lib/labos';
+import Arborescence from '../../components/animations/linux/Arborescence.astro';
+import Terminal from '../../components/animations/linux/Terminal.astro';
+import Passwd from '../../components/animations/linux/Passwd.astro';
+import Droits from '../../components/animations/linux/Droits.astro';
+import QuiPeut from '../../components/animations/linux/QuiPeut.astro';
+import Sudo from '../../components/animations/linux/Sudo.astro';
+import Ssh from '../../components/animations/linux/Ssh.astro';
+import Rebonds from '../../components/animations/linux/Rebonds.astro';
+
+export const getStaticPaths = () => cheminsLabos('linux');
+const { labo } = Astro.props as { labo: DonneesLabo };
+---
+<Labo labo={labo}>
+  {labo.cle === 'racine' && <Arborescence />}
+  {labo.cle === 'chemins' && <Terminal />}
+  {labo.cle === 'comptes' && <Passwd />}
+  {labo.cle === 'droits' && <Droits />}
+  {labo.cle === 'qui-peut' && <QuiPeut />}
+  {labo.cle === 'root-sudo' && <Sudo />}
+  {labo.cle === 'ssh' && <Ssh />}
+  {labo.cle === 'rebonds' && <Rebonds />}
+</Labo>

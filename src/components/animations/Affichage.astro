@@ -2,10 +2,16 @@
 // Animation « Du code aux pixels » (étape 8) : le pipeline de rendu d'un
 // navigateur sur une mini-page : HTML → DOM → styles (CSSOM) → mise en page
 // → peinture → composition.
+// Bilingue (src/i18n) : textes du balisage selon l'adresse de la page, textes
+// du script selon <html lang>.
+import { langueDe, traduire } from '../../i18n';
+const t = traduire(langueDe(Astro.url));
+const question = t('Comment marche internet ?', 'How does the internet work?');
+const bouton = t('Commencer', 'Start');
 const html = `<article>
   <h1>Les rouages du net</h1>
-  <p>Comment marche internet ?</p>
-  <button>Commencer</button>
+  <p>${question}</p>
+  <button>${bouton}</button>
 </article>`;
 // Du vrai CSS : les variables sont celles de la charte, donc l'aperçu peint
 // exactement ces couleurs (en thème clair comme sombre).
@@ -15,19 +21,28 @@ button { background: var(--accent); color: var(--bg); }`;
 ---
 <div class="anim rendu" data-rendu>
   <div class="anim-repli">
+    {t(
     <ol>
       <li>Le navigateur lit le HTML et construit un arbre d'éléments : le DOM.</li>
       <li>Il lit le CSS et calcule le style de chaque élément.</li>
       <li>Il calcule la place et la taille de chaque boîte : la mise en page.</li>
       <li>Il remplit les pixels : la peinture.</li>
       <li>Il assemble les calques, souvent avec la carte graphique : la composition.</li>
-    </ol>
+    </ol>,
+    <ol>
+      <li>The browser reads the HTML and builds a tree of elements: the DOM.</li>
+      <li>It reads the CSS and works out the style of each element.</li>
+      <li>It works out the position and size of each box: the layout.</li>
+      <li>It fills in the pixels: the paint.</li>
+      <li>It puts the layers together, often with the graphics card: compositing.</li>
+    </ol>,
+    )}
   </div>
 
   <div class="anim-scene" hidden>
     <div class="grille">
       <div class="anim-cadre code">
-        <p class="titre">Ce que reçoit le navigateur</p>
+        <p class="titre">{t('Ce que reçoit le navigateur', 'What the browser receives')}</p>
         <pre class="source html" data-source="1"><code>{html}</code></pre>
         <pre class="source css" data-source="3"><code>{css}</code></pre>
       </div>
@@ -38,9 +53,9 @@ button { background: var(--accent); color: var(--bg); }`;
           <ul>
             <li>article
               <ul>
-                <li>h1 <span class="txt">« Les rouages du net »</span></li>
-                <li>p <span class="txt">« Comment marche internet ? »</span></li>
-                <li>button <span class="txt">« Commencer »</span></li>
+                <li>h1 <span class="txt">{t('« Les rouages du net »', '“Les rouages du net”')}</span></li>
+                <li>p <span class="txt">{t(`« ${question} »`, `“${question}”`)}</span></li>
+                <li>button <span class="txt">{t(`« ${bouton} »`, `“${bouton}”`)}</span></li>
               </ul>
             </li>
           </ul>
@@ -51,8 +66,8 @@ button { background: var(--accent); color: var(--bg); }`;
           <div class="mini-page">
             <div class="b article" data-balise="article"><span class="cote"></span>
               <div class="b h1" data-balise="h1">Les rouages du net<span class="cote"></span></div>
-              <div class="b p" data-balise="p">Comment marche internet ?<span class="cote"></span></div>
-              <div class="b bouton" data-balise="button">Commencer<span class="cote"></span></div>
+              <div class="b p" data-balise="p">{question}<span class="cote"></span></div>
+              <div class="b bouton" data-balise="button" data-calque={t('calque séparé', 'separate layer')}>{bouton}<span class="cote"></span></div>
             </div>
           </div>
         </div>
@@ -61,30 +76,35 @@ button { background: var(--accent); color: var(--bg); }`;
 
     <p class="anim-legende" aria-live="polite"></p>
     <div class="anim-commandes">
-      <button type="button" data-action="precedent">◀ Précédent</button>
+      <button type="button" data-action="precedent">{t('◀ Précédent', '◀ Previous')}</button>
       <span class="anim-compteur"></span>
-      <button type="button" data-action="suivant">Suivant ▶</button>
-      <button type="button" data-action="recommencer">↺ Recommencer</button>
+      <button type="button" data-action="suivant">{t('Suivant ▶', 'Next ▶')}</button>
+      <button type="button" data-action="recommencer">{t('↺ Recommencer', '↺ Start again')}</button>
     </div>
   </div>
 </div>
 
 <script>
   import { activerScene, pasAPas } from '../../lib/pasapas';
+  import { langueDocument, traduire } from '../../i18n/navigateur';
 
+  const t = traduire(langueDocument());
   const etapes = [
-    { phase: 'html', legende: 'Le navigateur reçoit du texte : le HTML. Pour lui, ce ne sont encore que des caractères.' },
-    { phase: 'dom', legende: "Il découpe ce texte et construit un arbre d'éléments, le DOM : un article qui contient un titre, un paragraphe et un bouton." },
-    { phase: 'css', legende: "Il lit le CSS, qu'il range dans un arbre de règles (le CSSOM), puis calcule le style de chaque élément (couleur, taille de police, marges)." },
-    { phase: 'layout', legende: 'Mise en page : il calcule la position et la taille de chaque boîte, au pixel près, selon la largeur de l’écran. Les dimensions affichées sont mesurées à l’instant dans ton navigateur.' },
-    { phase: 'paint', legende: 'Peinture : il remplit les pixels de chaque boîte avec ses couleurs, son texte, ses bordures.' },
-    { phase: 'composite', legende: 'Composition : certains éléments sont peints sur des calques séparés, que la carte graphique superpose. Bouger un calque ne demande pas de tout repeindre : un bouton animé par déplacement ou transparence (transform, opacity) s’anime sans effort.' },
+    { phase: 'html', legende: t('Le navigateur reçoit du texte : le HTML. Pour lui, ce ne sont encore que des caractères.', 'The browser receives text: the HTML. To it, this is still just characters.') },
+    { phase: 'dom', legende: t("Il découpe ce texte et construit un arbre d'éléments, le DOM : un article qui contient un titre, un paragraphe et un bouton.", 'It cuts this text up and builds a tree of elements, the DOM: an article that contains a heading, a paragraph and a button.') },
+    { phase: 'css', legende: t("Il lit le CSS, qu'il range dans un arbre de règles (le CSSOM), puis calcule le style de chaque élément (couleur, taille de police, marges).", 'It reads the CSS, which it stores in a tree of rules (the CSSOM), then works out the style of each element (colour, font size, margins).') },
+    { phase: 'layout', legende: t('Mise en page : il calcule la position et la taille de chaque boîte, au pixel près, selon la largeur de l’écran. Les dimensions affichées sont mesurées à l’instant dans ton navigateur.', 'Layout: it works out the position and size of each box, to the pixel, according to the width of the screen. The sizes shown are measured right now in your browser.') },
+    { phase: 'paint', legende: t('Peinture : il remplit les pixels de chaque boîte avec ses couleurs, son texte, ses bordures.', 'Paint: it fills in the pixels of each box with its colours, its text, its borders.') },
+    { phase: 'composite', legende: t('Composition : certains éléments sont peints sur des calques séparés, que la carte graphique superpose. Bouger un calque ne demande pas de tout repeindre : un bouton animé par déplacement ou transparence (transform, opacity) s’anime sans effort.', 'Compositing: some elements are painted on separate layers, which the graphics card stacks up. Moving a layer doesn’t require repainting everything: a button animated by movement or transparency (transform, opacity) moves effortlessly.') },
   ];
 
   document.querySelectorAll<HTMLElement>('[data-rendu]').forEach((racine) => {
     activerScene(racine);
     const etiquette = racine.querySelector<HTMLElement>('.etiquette-apercu')!;
-    const noms: Record<string, string> = { layout: 'Mise en page (boîtes)', paint: 'Peinture', composite: 'Composition (calques)' };
+    const noms: Record<string, string> = t(
+      { layout: 'Mise en page (boîtes)', paint: 'Peinture', composite: 'Composition (calques)' },
+      { layout: 'Layout (boxes)', paint: 'Paint', composite: 'Compositing (layers)' },
+    );
 
     pasAPas(racine, () => etapes.length, (n) => {
       const e = etapes[n - 1];
@@ -150,7 +170,7 @@ button { background: var(--accent); color: var(--bg); }`;
     animation: calque 0.8s ease-in-out 4 alternate; /* jamais de boucle infinie (charte) */
   }
   [data-phase='composite'] .bouton::after {
-    content: 'calque séparé';
+    content: attr(data-calque); /* « calque séparé », traduit : voir data-calque */
     position: absolute;
     left: 105%;
     top: 0.4rem;

@@ -1,0 +1,29 @@
+---
+// Fichier généré par scripts/labos/generer.mjs depuis src/pages/modules/entree-a-la-page.astro :
+// ne pas modifier à la main (relancer le script).
+import Labo from '../../components/Labo.astro';
+import { cheminsLabos, type Labo as DonneesLabo } from '../../lib/labos';
+import BarreAdresse from '../../components/animations/BarreAdresse.astro';
+import QuestionDns from '../../components/animations/QuestionDns.astro';
+import BoxNat from '../../components/animations/BoxNat.astro';
+import PoigneeTcp from '../../components/animations/PoigneeTcp.astro';
+import PotsDePeinture from '../../components/animations/PotsDePeinture.astro';
+import VoyagePaquets from '../../components/animations/VoyagePaquets.astro';
+import ServeurCasiers from '../../components/animations/ServeurCasiers.astro';
+import CompteurRequetes from '../../components/animations/CompteurRequetes.astro';
+import Affichage from '../../components/animations/Affichage.astro';
+
+export const getStaticPaths = () => cheminsLabos('entree-a-la-page');
+const { labo } = Astro.props as { labo: DonneesLabo };
+---
+<Labo labo={labo}>
+  {labo.cle === 'avant' && <BarreAdresse />}
+  {labo.cle === 'nom' && <QuestionDns />}
+  {labo.cle === 'box' && <BoxNat />}
+  {labo.cle === 'liaison' && <PoigneeTcp />}
+  {labo.cle === 'cadenas' && <PotsDePeinture />}
+  {labo.cle === 'voyage' && <VoyagePaquets />}
+  {labo.cle === 'serveur' && <ServeurCasiers />}
+  {labo.cle === 'retour' && <CompteurRequetes />}
+  {labo.cle === 'affichage' && <Affichage />}
+</Labo>

@@ -754,6 +754,22 @@ fois Cloudflare retiré) :
 **Exemple dans le texte (27 novembre 2026)** : les niveaux « découverte » et « curieux » de l'étape DNS citent
 l'adresse `109.234.166.10`, relevée le 25-26 novembre 2026 (ci-dessus). À mettre à jour si l'hébergement change.
 
+## Troisième relevé (22 décembre 2026)
+
+| Mesure | Source | Résultat |
+|---|---|---|
+| Adresse IPv4 | `https://dns.google/resolve?name=rouages.net&type=A` | inchangée : `109.234.166.10` (TTL 300 s) ; l'exemple du module reste juste |
+| Adresse IPv6 | idem, `type=AAAA` | toujours aucune |
+| Serveurs DNS faisant autorité | idem, `type=NS` | toujours `cass`/`jason.ns.cloudflare.com` |
+| `www.rouages.net` | `type=A` | alias vers l'hôte technique de l'hébergement (nom non reproduit), puis `109.234.166.10` |
+| En-têtes | `curl -I https://rouages.net/` | `HTTP/2 200`, `server: o2switch-PowerBoost-v3` (l'exemple du module reste juste), `strict-transport-security: max-age=86400` (HSTS d'un jour, décision D88), `x-content-type-options: nosniff`, `referrer-policy: strict-origin-when-cross-origin` |
+
+Non relevé depuis le conteneur : le certificat (le proxy du conteneur
+présente le sien) et `traceroute` (pas d'ICMP ni de datagrammes sortants).
+À faire depuis une connexion ordinaire : certificat vu dans un navigateur
+(émetteur, dates : le certificat Let's Encrypt du 25 novembre expire le
+23 février 2027 et doit avoir été renouvelé avant) et `traceroute rouages.net`.
+
 ## Relecture du 28 novembre 2026 (première passe de correction)
 
 Mesures et lectures faites le 28 novembre 2026 pour traiter la grille

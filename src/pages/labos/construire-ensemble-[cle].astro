@@ -1,0 +1,17 @@
+---
+// Fichier généré par scripts/labos/generer.mjs depuis src/pages/modules/construire-ensemble.astro :
+// ne pas modifier à la main (relancer le script).
+import Labo from '../../components/Labo.astro';
+import { cheminsLabos, type Labo as DonneesLabo } from '../../lib/labos';
+import Patrouille from '../../components/animations/construire/Patrouille.astro';
+import Galaxies from '../../components/animations/construire/Galaxies.astro';
+import Communs from '../../components/animations/construire/Communs.astro';
+
+export const getStaticPaths = () => cheminsLabos('construire-ensemble');
+const { labo } = Astro.props as { labo: DonneesLabo };
+---
+<Labo labo={labo}>
+  {labo.cle === 'ecrire' && <Patrouille />}
+  {labo.cle === 'galaxies' && <Galaxies />}
+  {labo.cle === 'communs' && <Communs />}
+</Labo>

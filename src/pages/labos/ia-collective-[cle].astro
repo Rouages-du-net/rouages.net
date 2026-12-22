@@ -1,0 +1,17 @@
+---
+// Fichier généré par scripts/labos/generer.mjs depuis src/pages/modules/ia-collective.astro :
+// ne pas modifier à la main (relancer le script).
+import Labo from '../../components/Labo.astro';
+import { cheminsLabos, type Labo as DonneesLabo } from '../../lib/labos';
+import Melange from '../../components/animations/ia-collective/Melange.astro';
+import Recaptcha from '../../components/animations/ia-collective/Recaptcha.astro';
+import Recompense from '../../components/animations/ia-collective/Recompense.astro';
+
+export const getStaticPaths = () => cheminsLabos('ia-collective');
+const { labo } = Astro.props as { labo: DonneesLabo };
+---
+<Labo labo={labo}>
+  {labo.cle === 'donnees' && <Melange />}
+  {labo.cle === 'recaptcha' && <Recaptcha />}
+  {labo.cle === 'preferer' && <Recompense />}
+</Labo>

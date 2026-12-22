@@ -1,0 +1,21 @@
+---
+// Fichier généré par scripts/labos/generer.mjs depuis src/pages/modules/ia-classer.astro :
+// ne pas modifier à la main (relancer le script).
+import Labo from '../../components/Labo.astro';
+import { cheminsLabos, type Labo as DonneesLabo } from '../../lib/labos';
+import Trier from '../../components/animations/classer/Trier.astro';
+import FiltreSpam from '../../components/animations/classer/FiltreSpam.astro';
+import Seuil from '../../components/animations/classer/Seuil.astro';
+import ArbreCourriel from '../../components/animations/classer/ArbreCourriel.astro';
+import TriCV from '../../components/animations/classer/TriCV.astro';
+
+export const getStaticPaths = () => cheminsLabos('ia-classer');
+const { labo } = Astro.props as { labo: DonneesLabo };
+---
+<Labo labo={labo}>
+  {labo.cle === 'trier' && <Trier />}
+  {labo.cle === 'bayes' && <FiltreSpam />}
+  {labo.cle === 'seuil' && <Seuil />}
+  {labo.cle === 'arbre' && <ArbreCourriel />}
+  {labo.cle === 'personnes' && <TriCV />}
+</Labo>

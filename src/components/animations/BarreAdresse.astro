@@ -3,25 +3,36 @@
 // barre d'adresse et l'on voit, en direct, comment un navigateur interprète
 // la saisie, puis comment il découpe l'adresse (schéma, hôte, chemin).
 // Règle volontairement simplifiée : chaque navigateur a la sienne.
-const exemples = ['rouages.net', 'rouages.net/glossaire/', 'chat qui dort', 'http://example.com', 'localhost:4321'];
+// Bilingue (src/i18n) : textes du balisage selon l'adresse de la page, textes
+// du script selon <html lang>.
+import { langueDe, traduire } from '../../i18n';
+const t = traduire(langueDe(Astro.url));
+const exemples = ['rouages.net', t('rouages.net/glossaire/', 'rouages.net/en/glossary/'), t('chat qui dort', 'sleeping cat'), 'http://example.com', 'localhost:4321'];
 ---
 <div class="anim barre" data-barre>
   <div class="anim-repli">
-    <p>
-      Quand tu tapes <code>rouages.net</code>, le navigateur reconnaît un nom de domaine
-      (pas d'espace, un point, une extension) et va à <code>https://rouages.net/</code>.
-      Quand tu tapes <code>chat qui dort</code>, il y a des espaces : il lance une recherche.
-    </p>
+    {t(
+      <p>
+        Quand tu tapes <code>rouages.net</code>, le navigateur reconnaît un nom de domaine
+        (pas d'espace, un point, une extension) et va à <code>https://rouages.net/</code>.
+        Quand tu tapes <code>chat qui dort</code>, il y a des espaces : il lance une recherche.
+      </p>,
+      <p>
+        When you type <code>rouages.net</code>, the browser recognises a domain name
+        (no spaces, a dot, an extension) and goes to <code>https://rouages.net/</code>.
+        When you type <code>sleeping cat</code>, there are spaces: it runs a search.
+      </p>,
+    )}
   </div>
 
   <div class="anim-scene" hidden>
     <label class="champ">
-      <span class="visuellement-cache">Saisie dans la barre d'adresse</span>
+      <span class="visuellement-cache">{t("Saisie dans la barre d'adresse", 'What you type in the address bar')}</span>
       <span class="cadenas" aria-hidden="true">⌕</span>
       <input type="text" value="rouages.net" spellcheck="false" autocapitalize="off" autocomplete="off" />
     </label>
     <p class="exemples">
-      Essaie :
+      {t('Essaie :', 'Try:')}
       {exemples.map((e) => <button type="button" class="anim-bouton" data-exemple={e}>{e}</button>)}
     </p>
 
@@ -30,12 +41,15 @@ const exemples = ['rouages.net', 'rouages.net/glossaire/', 'chat qui dort', 'htt
       <dl class="parties"></dl>
       <p class="anim-note explication"></p>
     </div>
-    <p class="anim-note">Règle simplifiée : chaque navigateur a ses propres heuristiques (et ton moteur de recherche par défaut).</p>
+    <p class="anim-note">{t('Règle simplifiée : chaque navigateur a ses propres heuristiques (et ton moteur de recherche par défaut).', 'Simplified rule: every browser has its own heuristics (and your default search engine).')}</p>
   </div>
 </div>
 
 <script>
   import { activerScene } from '../../lib/pasapas';
+  import { langueDocument, traduire } from '../../i18n/navigateur';
+
+  const t = traduire(langueDocument());
 
   // Une suite de « mots » séparés par des points, la dernière partie en lettres
   // (une extension), éventuellement un port et un chemin.
@@ -50,18 +64,18 @@ const exemples = ['rouages.net', 'rouages.net/glossaire/', 'chat qui dort', 'htt
     const explication = racine.querySelector<HTMLElement>('.explication')!;
 
     const ligne = (dt: string, dd: string) => {
-      const t = document.createElement('dt');
-      t.textContent = dt;
+      const terme = document.createElement('dt');
+      terme.textContent = dt;
       const d = document.createElement('dd');
       d.textContent = dd;
-      parties.append(t, d);
+      parties.append(terme, d);
     };
 
     function analyser() {
       const saisie = champ.value.trim();
       parties.replaceChildren();
       if (!saisie) {
-        decision.textContent = 'Tape quelque chose…';
+        decision.textContent = t('Tape quelque chose…', 'Type something…');
         explication.textContent = '';
         return;
       }
@@ -69,14 +83,14 @@ const exemples = ['rouages.net', 'rouages.net/glossaire/', 'chat qui dort', 'htt
       const ressembleAdresse = aSchema || (!/\s/.test(saisie) && (RE_DOMAINE.test(saisie) || RE_LOCAL.test(saisie)));
 
       if (!ressembleAdresse) {
-        decision.textContent = '🔎 Recherche';
+        decision.textContent = t('🔎 Recherche', '🔎 Search');
         const url = new URL('https://moteur-de-recherche.example/search');
         url.searchParams.set('q', saisie);
-        ligne('Envoyé à', 'ton moteur de recherche par défaut');
-        ligne('Adresse demandée', url.href);
+        ligne(t('Envoyé à', 'Sent to'), t('ton moteur de recherche par défaut', 'your default search engine'));
+        ligne(t('Adresse demandée', 'Address requested'), url.href);
         explication.textContent = /\s/.test(saisie)
-          ? 'Il y a des espaces : ce ne peut pas être un nom de domaine.'
-          : "Pas d'extension reconnue (.net, .fr…) : le navigateur préfère chercher.";
+          ? t('Il y a des espaces : ce ne peut pas être un nom de domaine.', 'There are spaces: it can’t be a domain name.')
+          : t("Pas d'extension reconnue (.net, .fr…) : le navigateur préfère chercher.", 'No recognised extension (.net, .fr…): the browser prefers to search.');
         return;
       }
 
@@ -87,21 +101,24 @@ const exemples = ['rouages.net', 'rouages.net/glossaire/', 'chat qui dort', 'htt
       try {
         url = new URL(avecSchema);
       } catch {
-        decision.textContent = '🔎 Recherche';
-        explication.textContent = "Adresse invalide : le navigateur lance une recherche.";
+        decision.textContent = t('🔎 Recherche', '🔎 Search');
+        explication.textContent = t('Adresse invalide : le navigateur lance une recherche.', 'Invalid address: the browser runs a search.');
         return;
       }
-      decision.textContent = '🌐 Adresse';
-      ligne('Schéma', `${url.protocol.replace(':', '')}${aSchema ? '' : ' (ajouté par le navigateur)'}`);
-      ligne('Hôte', url.hostname + (url.port ? ` (port ${url.port})` : ''));
-      ligne('Chemin', url.pathname + url.search + url.hash);
-      ligne('Adresse complète', url.href);
+      decision.textContent = t('🌐 Adresse', '🌐 Address');
+      ligne(t('Schéma', 'Scheme'), `${url.protocol.replace(':', '')}${aSchema ? '' : t(' (ajouté par le navigateur)', ' (added by the browser)')}`);
+      ligne(t('Hôte', 'Host'), url.hostname + (url.port ? ` (port ${url.port})` : ''));
+      ligne(t('Chemin', 'Path'), url.pathname + url.search + url.hash);
+      ligne(t('Adresse complète', 'Full address'), url.href);
       explication.textContent =
         url.protocol === 'http:' && !local
-          ? "Tu as demandé HTTP, sans chiffrement. Des navigateurs comme Chrome essaient quand même HTTPS d'abord ; si le site ne répond qu'en HTTP, la page s'affiche avec la mention « Non sécurisé ». Avec HSTS, le site impose HTTPS sans retour possible."
+          ? t(
+              "Tu as demandé HTTP, sans chiffrement. Des navigateurs comme Chrome essaient quand même HTTPS d'abord ; si le site ne répond qu'en HTTP, la page s'affiche avec la mention « Non sécurisé ». Avec HSTS, le site impose HTTPS sans retour possible.",
+              'You asked for HTTP, without encryption. Browsers such as Chrome still try HTTPS first; if the site only answers over HTTP, the page is shown marked “Not secure”. With HSTS, the site enforces HTTPS with no way back.',
+            )
           : local
-            ? '« localhost », c’est ta propre machine : pratique pour développer un site.'
-            : "Prochaine étape : trouver l'adresse IP de « " + url.hostname + ' » grâce au DNS.';
+            ? t('« localhost », c’est ta propre machine : pratique pour développer un site.', '“localhost” is your own machine: handy for building a website.')
+            : t("Prochaine étape : trouver l'adresse IP de « " + url.hostname + ' » grâce au DNS.', `Next step: find the IP address of “${url.hostname}” using the DNS.`);
     }
 
     champ.addEventListener('input', analyser);
