@@ -1,6 +1,254 @@
 {
-  "genere_le": "2026-12-22T12:57:02.005Z",
+  "genere_le": "2026-12-23T12:39:42.197Z",
   "items": [
+    {
+      "titre": "INTERNET 2027, celui de l’interopérabilité ?",
+      "lien": "https://www.laquadrature.net/2026/12/23/internet-2027-celui-de-linteroperabilite/",
+      "date": "2026-12-23T12:33:58.000Z",
+      "extrait": "Tout au long de notre campagne de dons, nous avons tenté d’expliquer les enjeux actuels liés à ce qu’INTERNET est devenu : contenus générés par intelligence artificielle, volonté des opérateurs télécoms de faire un web…",
+      "source_id": "lqdn",
+      "source": "La Quadrature du Net",
+      "themes": [
+        "libertes"
+      ],
+      "modules": [
+        "ia-surveiller",
+        "surveillance-vie-privee"
+      ],
+      "langue": "fr",
+      "vu_le": "2026-12-23T12:39:42.197Z"
+    },
+    {
+      "titre": "Mistral 5 Nano pour coder : notre comparatif maison face à Opus 5.5 et GPT-6.1 Terra",
+      "lien": "https://next.ink/275296/mistral-5-nano-pour-coder-notre-comparatif-maison-face-a-opus-5-5-et-gpt-6-1-terra/",
+      "date": "2026-12-23T09:44:08.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-23T12:39:42.197Z"
+    },
+    {
+      "titre": "L’Allemagne adopte la conservation des adresses IP pendant trois mois",
+      "lien": "https://next.ink/274855/lallemagne-adopte-la-conservation-des-adresses-ip-pendant-trois-mois/",
+      "date": "2026-12-23T08:15:49.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-23T12:39:42.197Z"
+    },
+    {
+      "titre": "☕️ GPT-Ada, le nouveau modèle IA d’OpenAI très VIP",
+      "lien": "https://next.ink/brief-article/gpt-ada-le-nouveau-modele-ia-dopenai-tres-vip/",
+      "date": "2026-12-23T07:18:00.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-23T12:39:42.197Z"
+    },
+    {
+      "titre": "Meta aurait partagé 90 To de livres piratés sur BitTorrent",
+      "lien": "https://next.ink/275292/meta-aurait-partage-90-to-de-livres-pirates-sur-bittorrent/",
+      "date": "2026-12-23T06:42:00.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-23T12:39:42.197Z"
+    },
+    {
+      "titre": "Three of the best: ‘How to…’",
+      "lien": "https://blog.apnic.net/2026/12/23/three-of-the-best-how-to-9/",
+      "date": "2026-12-22T22:45:00.000Z",
+      "extrait": "Not every post needs to change how you think about the Internet. Some just help you get the job done. These three are practical guides worth keeping close at hand.",
+      "source_id": "apnic-blog",
+      "source": "APNIC",
+      "themes": [
+        "reseau"
+      ],
+      "modules": [
+        "adresses-ip",
+        "gouvernance-technique"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-23T12:39:42.197Z"
+    },
+    {
+      "titre": "EFF to 8th Circuit: South Dakota Law Criminalizing Online Abortion Speech is Unlawful and Unconstitutional",
+      "lien": "https://www.eff.org/deeplinks/2026/12/eff-8th-circuit-south-dakota-law-criminalizing-online-abortion-speech-unlawful-and",
+      "date": "2026-12-22T22:04:26.000Z",
+      "extrait": "In a world where access to abortion is under attack, the internet has become one of the last places many people can turn for safe, accurate information about reproductive healthcare. This month, EFF joined the Digital…",
+      "source_id": "eff",
+      "source": "Electronic Frontier Foundation",
+      "themes": [
+        "libertes"
+      ],
+      "modules": [],
+      "langue": "en",
+      "vu_le": "2026-12-23T12:39:42.197Z"
+    },
+    {
+      "titre": "Section 702: Reauthorized But Still Needs a Warrant Requirement",
+      "lien": "https://www.eff.org/deeplinks/2026/12/section-702-reauthorized-still-needs-warrant-requirement",
+      "date": "2026-12-22T21:32:12.000Z",
+      "extrait": "Days before it adjourned for the year, Congress passed a short-term reauthorization of Section 702 of the Foreign Intelligence Surveillance Act (FISA) , the invasive spying program that sweeps up the emails, texts, and…",
+      "source_id": "eff",
+      "source": "Electronic Frontier Foundation",
+      "themes": [
+        "libertes"
+      ],
+      "modules": [],
+      "langue": "en",
+      "vu_le": "2026-12-23T12:39:42.197Z"
+    },
+    {
+      "titre": "☕️ AlphaTango, le portail officiel des utilisateurs de drones, est victime d’une cyberattaque",
+      "lien": "https://next.ink/brief-article/alphatango-le-portail-officiel-des-utilisateurs-de-drones-est-victime-dune-cyberattaque/",
+      "date": "2026-12-22T16:40:49.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-23T12:39:42.197Z"
+    },
+    {
+      "titre": "☕️ L’Italie s’attaque aux modifications unilatérales des abonnements de Google et Microsoft",
+      "lien": "https://next.ink/brief-article/litalie-sattaque-aux-modifications-unilaterales-des-abonnements-de-google-et-microsoft/",
+      "date": "2026-12-22T15:59:15.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [
+        "economie"
+      ],
+      "langue": "fr",
+      "vu_le": "2026-12-23T12:39:42.197Z"
+    },
+    {
+      "titre": "PP-26: What Doha Means for the Internet",
+      "lien": "https://www.internetsociety.org/blog/2026/12/pp-26-what-doha-means-for-the-internet/",
+      "date": "2026-12-22T15:21:08.000Z",
+      "extrait": "Comparing the conference outcomes with the advocacy priorities we produced ahead of PP-26 showed encouraging results. The post PP-26: What Doha Means for the Internet appeared first on Internet Society .",
+      "source_id": "isoc",
+      "source": "Internet Society",
+      "themes": [
+        "gouvernance"
+      ],
+      "modules": [
+        "gouvernance-technique"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-23T12:39:42.197Z"
+    },
+    {
+      "titre": "☕️ Kimi K3.2 Flash, moins puissant mais beaucoup moins cher",
+      "lien": "https://next.ink/brief-article/kimi-k3-2-flash-moins-puissant-mais-beaucoup-moins-cher/",
+      "date": "2026-12-22T15:16:30.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-23T12:39:42.197Z"
+    },
+    {
+      "titre": "Muse Network : les agents IA de Meta peuvent maintenant discuter entre eux",
+      "lien": "https://next.ink/275256/muse-network-les-agents-ia-de-meta-peuvent-maintenant-discuter-entre-eux/",
+      "date": "2026-12-22T14:19:56.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-23T12:39:42.197Z"
+    },
+    {
+      "titre": "Proposal to endorse Web Sustainability Guidelines (WSG) as a W3C Statement",
+      "lien": "https://www.w3.org/news/2026/proposal-to-endorse-web-sustainability-guidelines-wsg-as-a-w3c-statement/",
+      "date": "2026-12-22T13:49:00.000Z",
+      "extrait": "Web Sustainability Guidelines (WSG) provide actionable recommendations to help digital teams make informed, sustainable decisions.",
+      "source_id": "w3c",
+      "source": "W3C",
+      "themes": [
+        "gouvernance"
+      ],
+      "modules": [
+        "gouvernance-technique"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-23T12:39:42.197Z"
+    },
+    {
+      "titre": "W3C invites implementations of RDF 1.2 N-Triples",
+      "lien": "https://www.w3.org/news/2026/w3c-invites-implementations-of-rdf-1-2-n-triples/",
+      "date": "2026-12-22T13:48:00.000Z",
+      "extrait": "RDF 1.2 N-Triples introduces triple terms as a fourth kind of RDF term which can be used as the object of another triple, making it possible to make statements about other statements.",
+      "source_id": "w3c",
+      "source": "W3C",
+      "themes": [
+        "gouvernance"
+      ],
+      "modules": [
+        "gouvernance-technique"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-23T12:39:42.197Z"
+    },
+    {
+      "titre": "Group Note Draft: YAML-LD Extended Profile",
+      "lien": "https://www.w3.org/news/2026/group-note-draft-yaml-ld-extended-profile/",
+      "date": "2026-12-22T13:47:00.000Z",
+      "extrait": "This document collects Extended YAML-LD Profile ideas: possible uses of additional [YAML] features together with [JSON-LD11] and the JSON-LD 1.1 Processing Algorithms and API [JSON-LD11-API] when serializing Linked…",
+      "source_id": "w3c",
+      "source": "W3C",
+      "themes": [
+        "gouvernance"
+      ],
+      "modules": [
+        "gouvernance-technique"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-23T12:39:42.197Z"
+    },
     {
       "titre": "Epic Games s’explique sur l’interdiction d’entraîner des IA sur Fortnite",
       "lien": "https://next.ink/275123/epic-games-sexplique-sur-linterdiction-dentrainer-des-ia-sur-fortnite/",
@@ -200,6 +448,23 @@
       ],
       "langue": "en",
       "vu_le": "2026-12-22T12:57:02.005Z"
+    },
+    {
+      "titre": "Visualizing Why the Internet Goes Dark",
+      "lien": "https://pulse.internetsociety.org/en/blog/2026/12/visualizing-why-the-internet-goes-dark/",
+      "date": "2026-12-22T05:30:00.000Z",
+      "extrait": "How do you visualize an infrastructure that spans undersea cables, autonomous systems, and cloud backbones, yet often feels invisible until something breaks?",
+      "source_id": "isoc-pulse",
+      "source": "Internet Society Pulse (coupures)",
+      "themes": [
+        "gouvernance",
+        "libertes"
+      ],
+      "modules": [
+        "etats-regulation"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-23T12:39:42.197Z"
     },
     {
       "titre": "Internet Archive Welcomes Governor Hochul’s Veto of Stealth Crawler Legislation",
