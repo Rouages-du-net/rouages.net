@@ -426,7 +426,15 @@ const etapes = [
         <Illustration id="nii-quaynor" place="planche" />
       </div>
     </div>
-    <p slot="verifie"><code>traceroute rouages.net</code> (<code>tracert</code> on Windows).</p>
+    <div slot="verifie">
+      <p><code>traceroute rouages.net</code> (<code>tracert</code> on Windows). Each line is a router: your box, then
+        your provider's routers, whose names sometimes give away the city.</p>
+      <p>Lines of stars (<code>* * *</code>) do not mean the path is broken: many routers and servers do not answer
+        <code>traceroute</code>'s probes, or their answers are filtered. On 22 December 2026, from a home box in France,
+        we saw six of the provider's routers, then only stars to the end, while the site loaded perfectly well. On Linux,
+        <code>traceroute -T -p 443 rouages.net</code> sends TCP probes to the HTTPS port, which the server has to accept:
+        they often get further.</p>
+    </div>
     <ul slot="mythes">
       <li><strong>“The internet goes through satellites.”</strong> No: the vast majority of intercontinental traffic goes through cables.</li>
       <li><strong>“The cloud is immaterial.”</strong> No: it is very real servers, in buildings, connected by cables.</li>
