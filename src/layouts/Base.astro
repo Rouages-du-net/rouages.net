@@ -16,6 +16,7 @@ interface Props {
   title?: string;
   description?: string;
   indexer?: boolean; // false : page exclue de la recherche (Pagefind)
+  interne?: boolean; // true : page de travail, non indexée par les moteurs (noindex)
 }
 
 // Langue de la page d'après son adresse (/en/… : anglais), voir docs/TRADUCTION.md.
@@ -26,6 +27,7 @@ const {
   title,
   description = t.descriptionSite,
   indexer = true,
+  interne = false,
 } = Astro.props;
 const fullTitle = title ? `${title} · Les rouages du net` : 'Les rouages du net';
 const canonique = new URL(Astro.url.pathname, Astro.site).href;
@@ -65,6 +67,7 @@ const donnees = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    {interne && <meta name="robots" content="noindex" />}
     {!pageErreur && <link rel="canonical" href={canonique} />}
     {traduite && (
       <>

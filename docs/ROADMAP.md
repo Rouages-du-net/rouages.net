@@ -25,6 +25,7 @@ Principe : **sortir un module phare complet avant d'élargir.**
 - [x] Encarts « Qui décide ? » à chaque étape (ICANN, IETF, opérateurs…)
 - [x] Encarts « Histoire » à chaque étape (CYCLADES, Feinler, Perlman…)
 - [x] Glossaire : 34 premiers termes, page `/glossaire/`
+- [x] Outils de relecture (24/12/2026) : ordre de priorité et temps estimé par module dans [`relecture/README.md`](relecture/README.md) (`npm run relecture:etat`), version à annoter aux paragraphes numérotés (`npm run relecture:texte`), page interne d'avancement `/relecture/`
 - [ ] Relecture humaine finale (technique et grand public), une fois le site en ligne sur rouages.net
 - [ ] Relever les exemples réels (`dig`, certificat, `curl -I`, protocole HTTP/2 ou HTTP/3, `traceroute`) sur le site en ligne *(premier relevé le 24/11/2026 dans [`sources/entree-a-la-page.md`](sources/entree-a-la-page.md) : site derrière Cloudflare, temporairement ; refait après son retrait les 25-26 novembre et le 22 décembre 2026 ; restent `traceroute` et le certificat vu d'un navigateur, impossibles depuis le conteneur)*
 - [ ] **Lancement public**

@@ -11,8 +11,9 @@ export default defineConfig({
   // Apache (cPanel) sert /page/index.html pour /page/
   build: { format: 'directory' },
   // Plan du site pour les moteurs de recherche (sitemap-index.xml), annoncé
-  // dans public/robots.txt. La page 404 et la recherche n'y figurent pas.
-  integrations: [sitemap({ filter: (page) => !/\/(404|recherche)\/?$/.test(page) })],
+  // dans public/robots.txt. La page 404, la recherche et
+  // l'avancement de la relecture (page interne) n'y figurent pas.
+  integrations: [sitemap({ filter: (page) => !/\/(404|recherche|relecture)\/?$/.test(page) })],
   i18n: {
     defaultLocale: 'fr',
     locales: ['fr', 'en'],

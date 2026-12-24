@@ -1,0 +1,125 @@
+---
+// Avancement de la relecture humaine des modules (page interne : non indexée,
+// hors recherche, hors plan du site, sans image d'aperçu, absente du menu).
+// Cases lues dans les grilles docs/relecture/<slug>.md à chaque construction ;
+// mots, animations et sources mesurés par scripts/relecture/etat.mjs
+// (src/data/relecture-etat.json). Calculs : src/lib/relecture-etat.ts.
+// Méthode : docs/relecture/README.md.
+import Base from '../layouts/Base.astro';
+import etat from '../data/relecture-etat.json';
+import { FICHES_PROFS } from '../data/profs';
+import { MODULES_RELUS } from '../data/relecture';
+import { LIBELLES_STATUT, RANGS, duree, lignesRelecture, rang, statut } from '../lib/relecture-etat';
+
+const fichiers = import.meta.glob<string>('/docs/relecture/*.md', { query: '?raw', import: 'default', eager: true });
+const grilles = Object.fromEntries(
+  Object.entries(fichiers).map(([chemin, texte]) => [chemin.replace(/^.*\/([^/]+)\.md$/, '$1'), texte]),
+);
+const lignes = lignesRelecture(etat.modules, grilles, FICHES_PROFS).map((l, i) => ({
+  ...l,
+  ordre: i + 1,
+  statut: statut(l.cases ?? { cochees: 0, total: 0, aTrancher: 0 }, l.slug in MODULES_RELUS),
+}));
+const valides = lignes.filter((l) => l.statut === 'valide').length;
+const enCours = lignes.filter((l) => l.statut === 'en-cours').length;
+const cochees = lignes.reduce((s, l) => s + (l.cases?.cochees ?? 0), 0);
+const total = lignes.reduce((s, l) => s + (l.cases?.total ?? 0), 0);
+const restant = lignes.filter((l) => l.statut !== 'valide').reduce((s, l) => s + l.minutes, 0);
+const pourcent = (a: number, b: number) => (b === 0 ? 0 : Math.round((100 * a) / b));
+const DEPOT = 'https://github.com/Rouages-du-net/rouages.net/blob/main/docs/relecture';
+---
+<Base
+  title="Avancement de la relecture"
+  description="Page interne : où en est la relecture humaine des modules, case par case, dans l’ordre conseillé."
+  indexer={false}
+  interne
+>
+  <p class="tag">Page interne</p>
+  <h1>Avancement de la relecture</h1>
+  <p class="chapo">
+    Chaque module reste « en construction » tant qu'une personne n'a pas coché toutes les cases de sa grille.
+    Cette page, mise à jour à chaque déploiement, montre où en est chaque grille, dans l'ordre de relecture conseillé.
+  </p>
+
+  <div class="bilan">
+    <p><strong>{valides}</strong> module{valides > 1 ? 's' : ''} validé{valides > 1 ? 's' : ''} sur {lignes.length}, {enCours} en cours.</p>
+    <p>
+      <strong>{cochees}</strong> cases cochées sur {total} ({pourcent(cochees, total)} %).
+      Temps de relecture restant estimé : {duree(restant)}.
+    </p>
+    <progress max={total} value={cochees} aria-label="Cases cochées, tous modules">{pourcent(cochees, total)} %</progress>
+  </div>
+
+  <p class="texte">
+    Méthode et version à annoter : <a href={`${DEPOT}/README.md`}>docs/relecture/README.md</a>. Temps estimé : le texte de
+    tous les niveaux à 200 mots par minute, plus 2 minutes par animation ; ouvrir les sources prend plus de temps.
+  </p>
+
+  {RANGS.map((r) => {
+    const groupe = lignes.filter((l) => rang(l).numero === r.numero);
+    return groupe.length > 0 && (
+      <section class="rang" aria-labelledby={`rang-${r.numero}`}>
+        <h2 id={`rang-${r.numero}`}>{r.numero}. {r.titre}</h2>
+        <p class="raison">{r.raison}</p>
+        <ol class="modules" start={groupe[0].ordre}>
+          {groupe.map((l) => (
+            <li class={`module ${l.statut}`}>
+              <p class="nom">
+                <a href={`/modules/${l.slug}/`}>{l.titre}</a>
+                <span class="statut">{LIBELLES_STATUT[l.statut]}</span>
+              </p>
+              {l.cases ? (
+                <>
+                  <progress max={l.cases.total} value={l.cases.cochees} aria-label={`${l.titre} : cases cochées`}>{pourcent(l.cases.cochees, l.cases.total)} %</progress>
+                  <p class="details">
+                    {l.cases.cochees} / {l.cases.total} cases
+                    {l.cases.aTrancher > 0 && <> · {l.cases.aTrancher} à trancher</>}
+                    {' '}· {duree(l.minutes)} · {l.sources} sources ·{' '}
+                    <a href={`${DEPOT}/${l.slug}.md`}>grille<span class="visuellement-cache"> de {l.titre}</span></a>
+                    {MODULES_RELUS[l.slug] && <> · validé le <time datetime={MODULES_RELUS[l.slug]}>{MODULES_RELUS[l.slug]}</time></>}
+                  </p>
+                </>
+              ) : (
+                <p class="details">Pas encore de grille · {duree(l.minutes)}</p>
+              )}
+            </li>
+          ))}
+        </ol>
+      </section>
+    );
+  })}
+</Base>
+
+<style>
+  .chapo { font-size: 1.15rem; max-width: var(--mesure); }
+  .texte, .raison, .bilan, .modules { max-width: var(--mesure); }
+  .bilan {
+    padding: 0.8rem 1rem;
+    border: 2px solid var(--fg);
+    border-radius: 0.75rem;
+    background: var(--card);
+  }
+  .bilan p { margin: 0 0 0.4rem; }
+  progress {
+    display: block;
+    width: 100%;
+    height: 0.8rem;
+    accent-color: var(--accent);
+  }
+  .rang { margin-top: 2.5rem; }
+  .raison { color: var(--muted); }
+  .modules { padding-left: 2rem; }
+  .module { margin-bottom: 1.1rem; }
+  .nom { margin: 0 0 0.3rem; display: flex; flex-wrap: wrap; gap: 0.3rem 0.6rem; align-items: baseline; }
+  .nom a { font-weight: 700; }
+  .statut {
+    font-size: 0.8rem;
+    padding: 0 0.45rem;
+    border: 1px solid var(--border);
+    border-radius: 0.4rem;
+    color: var(--muted);
+  }
+  .en-cours .statut { border-color: var(--accent); color: var(--fg); }
+  .valide .statut { background: var(--soleil); color: var(--sur-soleil); border-color: var(--fg); }
+  .details { margin: 0.3rem 0 0; font-size: 0.9rem; color: var(--muted); }
+</style>

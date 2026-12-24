@@ -132,4 +132,5 @@ npm test                  # tests unitaires (Vitest, tests/unit/)
 npm run test:navigateur   # toutes les pages dans Chromium (Playwright, tests/navigateur/)
 npm run liens             # vérifie les liens externes de dist/ (aussi chaque mois en CI)
 npm run og                # images d'aperçu de partage par page (après npm run build ; à relancer si un titre change)
+npm run relecture:etat    # ordre et temps de relecture (après npm run build ; à relancer quand un module est ajouté)
 ```

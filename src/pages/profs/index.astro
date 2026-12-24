@@ -81,6 +81,10 @@ import { SOURCES_PROFS } from '../../data/profs-sources';
       Vous utilisez un module en classe ? Une coquille, une question d'élève restée sans réponse ? Écrivez-nous à
       <a href="mailto:contact@rouages.net">contact@rouages.net</a> : c'est ainsi que nous savons ce qui sert.
     </p>
+    <p class="discret">
+      Les modules marqués « en construction » attendent leur relecture humaine : voir
+      <a href="/relecture/">l'avancement de la relecture</a>.
+    </p>
   </div>
 
   <Sources sources={SOURCES_PROFS} verifie={VERIFIE} />
@@ -90,6 +94,7 @@ import { SOURCES_PROFS } from '../../data/profs-sources';
   .chapo { font-size: 1.15rem; max-width: var(--mesure); }
   .texte, .programme { max-width: var(--mesure); }
   .texte li { margin-bottom: 0.4rem; }
+  .discret { font-size: 0.9rem; color: var(--muted); }
   .programme { margin-top: 1.5rem; }
   .texte-officiel { font-size: 0.9rem; color: var(--muted); }
   .correspondances li { margin-bottom: 0.4rem; overflow-wrap: anywhere; }

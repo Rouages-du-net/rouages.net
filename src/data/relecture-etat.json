@@ -1,0 +1,274 @@
+{
+  "modules": {
+    "adresses-ip": {
+      "titre": "Adresses IP et masques",
+      "mots": 2465,
+      "animations": 4,
+      "sources": 28
+    },
+    "apprendre": {
+      "titre": "Comment apprend une machine",
+      "mots": 3284,
+      "animations": 5,
+      "sources": 34
+    },
+    "avant-algorithmes": {
+      "titre": "Avant les algorithmes",
+      "mots": 2141,
+      "animations": 2,
+      "sources": 15
+    },
+    "bases": {
+      "titre": "Compter en binaire, octal et hexadécimal",
+      "mots": 2308,
+      "animations": 4,
+      "sources": 9
+    },
+    "choix-moraux": {
+      "titre": "Les choix moraux",
+      "mots": 2110,
+      "animations": 3,
+      "sources": 7
+    },
+    "classer-notes": {
+      "titre": "Classer par les notes",
+      "mots": 2995,
+      "animations": 4,
+      "sources": 19
+    },
+    "client-serveur": {
+      "titre": "Client et serveur : protocoles, ports, URL",
+      "mots": 4551,
+      "animations": 7,
+      "sources": 36
+    },
+    "construire-ensemble": {
+      "titre": "Construire ensemble",
+      "mots": 3310,
+      "animations": 3,
+      "sources": 25
+    },
+    "dark-net": {
+      "titre": "Le dark net, sans fantasme",
+      "mots": 2400,
+      "animations": 1,
+      "sources": 25
+    },
+    "deliberer": {
+      "titre": "Délibérer avec des algorithmes",
+      "mots": 2824,
+      "animations": 3,
+      "sources": 13
+    },
+    "economie": {
+      "titre": "Entreprises et économie du net",
+      "mots": 3303,
+      "animations": 3,
+      "sources": 45
+    },
+    "entree-a-la-page": {
+      "titre": "De l'Entrée à la page",
+      "mots": 5652,
+      "animations": 9,
+      "sources": 88
+    },
+    "etats-regulation": {
+      "titre": "États et régulation : qui fait les lois du numérique ?",
+      "mots": 5632,
+      "animations": 7,
+      "sources": 99
+    },
+    "gouvernance-technique": {
+      "titre": "Gouvernance technique : qui écrit les règles du réseau ?",
+      "mots": 5711,
+      "animations": 7,
+      "sources": 111
+    },
+    "histoire-ia": {
+      "titre": "Histoire de l’IA",
+      "mots": 6005,
+      "animations": 1,
+      "sources": 60
+    },
+    "histoire-informatique": {
+      "titre": "Histoire de l’informatique",
+      "mots": 8557,
+      "animations": 1,
+      "sources": 112
+    },
+    "histoire-internet": {
+      "titre": "Histoire d’internet",
+      "mots": 3837,
+      "animations": 1,
+      "sources": 37
+    },
+    "ia": {
+      "titre": "L'IA, c'est quoi ?",
+      "mots": 3566,
+      "animations": 6,
+      "sources": 33
+    },
+    "ia-agir": {
+      "titre": "Les IA qui agissent",
+      "mots": 2347,
+      "animations": 2,
+      "sources": 16
+    },
+    "ia-chercher": {
+      "titre": "Les IA qui cherchent et optimisent",
+      "mots": 3412,
+      "animations": 5,
+      "sources": 34
+    },
+    "ia-classer": {
+      "titre": "Les IA qui classent",
+      "mots": 3371,
+      "animations": 5,
+      "sources": 35
+    },
+    "ia-collective": {
+      "titre": "L'IA, fruit d'une intelligence collective",
+      "mots": 3053,
+      "animations": 3,
+      "sources": 13
+    },
+    "ia-creer": {
+      "titre": "Les IA qui créent",
+      "mots": 2979,
+      "animations": 3,
+      "sources": 58
+    },
+    "ia-decident": {
+      "titre": "Les IA qui décident pour nous",
+      "mots": 2646,
+      "animations": 3,
+      "sources": 14
+    },
+    "ia-entendre": {
+      "titre": "Les IA qui entendent et parlent",
+      "mots": 3242,
+      "animations": 4,
+      "sources": 49
+    },
+    "ia-jouent": {
+      "titre": "Les IA qui jouent",
+      "mots": 2890,
+      "animations": 3,
+      "sources": 18
+    },
+    "ia-predire": {
+      "titre": "Les IA qui prédisent",
+      "mots": 2825,
+      "animations": 3,
+      "sources": 17
+    },
+    "ia-recommander": {
+      "titre": "Les IA qui recommandent",
+      "mots": 3955,
+      "animations": 4,
+      "sources": 50
+    },
+    "ia-surveiller": {
+      "titre": "Les IA qui surveillent",
+      "mots": 2354,
+      "animations": 2,
+      "sources": 18
+    },
+    "ia-texte": {
+      "titre": "Les IA qui écrivent",
+      "mots": 4295,
+      "animations": 6,
+      "sources": 38
+    },
+    "ia-trompe": {
+      "titre": "Les IA qu'on trompe exprès",
+      "mots": 2856,
+      "animations": 3,
+      "sources": 15
+    },
+    "ia-voir": {
+      "titre": "Les IA qui voient",
+      "mots": 2816,
+      "animations": 4,
+      "sources": 33
+    },
+    "linux": {
+      "titre": "Linux : fichiers, droits, comptes et SSH",
+      "mots": 6511,
+      "animations": 8,
+      "sources": 61
+    },
+    "machine-pense": {
+      "titre": "Une machine peut-elle penser ?",
+      "mots": 2338,
+      "animations": 3,
+      "sources": 9
+    },
+    "materialite": {
+      "titre": "La matérialité du numérique",
+      "mots": 3002,
+      "animations": 5,
+      "sources": 38
+    },
+    "objectifs-mal-poses": {
+      "titre": "Les objectifs mal posés",
+      "mots": 2752,
+      "animations": 3,
+      "sources": 10
+    },
+    "ordinateur": {
+      "titre": "Comment marche un ordinateur",
+      "mots": 4152,
+      "animations": 8,
+      "sources": 31
+    },
+    "pagerank": {
+      "titre": "PageRank : les liens comme des votes",
+      "mots": 3025,
+      "animations": 3,
+      "sources": 24
+    },
+    "regards-ailleurs": {
+      "titre": "Des regards venus d'ailleurs",
+      "mots": 2487,
+      "animations": 1,
+      "sources": 9
+    },
+    "sagesse-des-foules": {
+      "titre": "La sagesse des foules",
+      "mots": 2421,
+      "animations": 4,
+      "sources": 8
+    },
+    "savoirs": {
+      "titre": "Savoirs : à qui appartient la connaissance ?",
+      "mots": 4174,
+      "animations": 4,
+      "sources": 48
+    },
+    "se-proteger": {
+      "titre": "Se protéger : mots de passe, hameçonnage, chiffrement, mises à jour",
+      "mots": 5569,
+      "animations": 8,
+      "sources": 96
+    },
+    "sous-reseaux": {
+      "titre": "Découper un réseau en sous-réseaux",
+      "mots": 2497,
+      "animations": 4,
+      "sources": 14
+    },
+    "surveillance-vie-privee": {
+      "titre": "Surveillance et vie privée",
+      "mots": 2270,
+      "animations": 3,
+      "sources": 8
+    },
+    "technique-neutre": {
+      "titre": "La technique est-elle neutre ?",
+      "mots": 3671,
+      "animations": 4,
+      "sources": 15
+    }
+  }
+}

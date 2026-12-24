@@ -11,3 +11,6 @@ playwright-report/
 __pycache__/
 .*.part
 .archives-cache.json
+
+# Versions à annoter des modules (npm run relecture:texte)
+relecture-texte/
