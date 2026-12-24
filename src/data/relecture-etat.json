@@ -48,6 +48,12 @@
       "animations": 3,
       "sources": 25
     },
+    "courriel": {
+      "titre": "Le voyage d'un e-mail",
+      "mots": 5207,
+      "animations": 4,
+      "sources": 38
+    },
     "dark-net": {
       "titre": "Le dark net, sans fantasme",
       "mots": 2400,
@@ -104,7 +110,7 @@
     },
     "ia": {
       "titre": "L'IA, c'est quoi ?",
-      "mots": 3566,
+      "mots": 3549,
       "animations": 6,
       "sources": 33
     },

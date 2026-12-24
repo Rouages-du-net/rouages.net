@@ -61,12 +61,12 @@ plus de temps.
 - **4. NSI, BTS SIO.** Le Coin des profs le relie au programme de NSI ou du BTS SIO.
 - **5. Le reste.** Aucun programme scolaire : du plus court au plus long, pour valider vite le plus de modules.
 
-Temps total estimé : 19 h 34 pour 45 modules.
+Temps total estimé : 20 h 09 pour 46 modules.
 
 | Ordre | Module | Rang | Temps estimé | Mots | Animations | Cases | Sources | Relu le |
 |---|---|---|---|---|---|---|---|---|
 | 1 | [De l'Entrée à la page](entree-a-la-page.md) | 1. Lancement | 47 min | 5652 | 9 | 145 | 88 | — |
-| 2 | [L'IA, c'est quoi ?](ia.md) | 2. Accueil | 30 min | 3566 | 6 | 66 | 33 | — |
+| 2 | [L'IA, c'est quoi ?](ia.md) | 2. Accueil | 30 min | 3549 | 6 | 66 | 33 | — |
 | 3 | [Client et serveur : protocoles, ports, URL](client-serveur.md) | 3. SNT | 37 min | 4551 | 7 | 102 | 36 | — |
 | 4 | [La matérialité du numérique](materialite.md) | 3. SNT | 26 min | 3002 | 5 | 52 | 38 | — |
 | 5 | [Les IA qui agissent](ia-agir.md) | 3. SNT | 16 min | 2347 | 2 | 35 | 16 | — |
@@ -81,35 +81,36 @@ Temps total estimé : 19 h 34 pour 45 modules.
 | 14 | [Les IA qui cherchent et optimisent](ia-chercher.md) | 3. SNT | 28 min | 3412 | 5 | 38 | 34 | — |
 | 15 | [Les IA qui recommandent](ia-recommander.md) | 3. SNT | 28 min | 3955 | 4 | 41 | 50 | — |
 | 16 | [Savoirs : à qui appartient la connaissance ?](savoirs.md) | 3. SNT | 29 min | 4174 | 4 | 48 | 48 | — |
-| 17 | [Se protéger : mots de passe, hameçonnage, chiffrement, mises à jour](se-proteger.md) | 3. SNT | 44 min | 5569 | 8 | 69 | 96 | — |
-| 18 | [Adresses IP et masques](adresses-ip.md) | 4. NSI, BTS SIO | 21 min | 2465 | 4 | 60 | 28 | — |
-| 19 | [Comment marche un ordinateur](ordinateur.md) | 4. NSI, BTS SIO | 37 min | 4152 | 8 | 72 | 31 | — |
-| 20 | [Linux : fichiers, droits, comptes et SSH](linux.md) | 4. NSI, BTS SIO | 49 min | 6511 | 8 | 144 | 61 | — |
-| 21 | [Compter en binaire, octal et hexadécimal](bases.md) | 4. NSI, BTS SIO | 20 min | 2308 | 4 | 43 | 9 | — |
-| 22 | [Découper un réseau en sous-réseaux](sous-reseaux.md) | 4. NSI, BTS SIO | 21 min | 2497 | 4 | 60 | 14 | — |
-| 23 | [Histoire de l’informatique](histoire-informatique.md) | 4. NSI, BTS SIO | 45 min | 8557 | 1 | 57 | 112 | — |
-| 24 | [Les IA qui jouent](ia-jouent.md) | 4. NSI, BTS SIO | 21 min | 2890 | 3 | 37 | 18 | — |
-| 25 | [Comment apprend une machine](apprendre.md) | 4. NSI, BTS SIO | 27 min | 3284 | 5 | 47 | 34 | — |
-| 26 | [Histoire de l’IA](histoire-ia.md) | 4. NSI, BTS SIO | 33 min | 6005 | 1 | 51 | 60 | — |
-| 27 | [États et régulation : qui fait les lois du numérique ?](etats-regulation.md) | 4. NSI, BTS SIO | 43 min | 5632 | 7 | 59 | 99 | — |
-| 28 | [Le dark net, sans fantasme](dark-net.md) | 5. Le reste | 14 min | 2400 | 1 | 35 | 25 | — |
-| 29 | [Avant les algorithmes](avant-algorithmes.md) | 5. Le reste | 15 min | 2141 | 2 | 30 | 15 | — |
-| 30 | [Des regards venus d'ailleurs](regards-ailleurs.md) | 5. Le reste | 15 min | 2487 | 1 | 19 | 9 | — |
-| 31 | [Les IA qui surveillent](ia-surveiller.md) | 5. Le reste | 16 min | 2354 | 2 | 33 | 18 | — |
-| 32 | [Les choix moraux](choix-moraux.md) | 5. Le reste | 17 min | 2110 | 3 | 22 | 7 | — |
-| 33 | [Une machine peut-elle penser ?](machine-pense.md) | 5. Le reste | 18 min | 2338 | 3 | 34 | 9 | — |
-| 34 | [Les IA qui décident pour nous](ia-decident.md) | 5. Le reste | 20 min | 2646 | 3 | 30 | 14 | — |
-| 35 | [Les objectifs mal posés](objectifs-mal-poses.md) | 5. Le reste | 20 min | 2752 | 3 | 30 | 10 | — |
-| 36 | [Délibérer avec des algorithmes](deliberer.md) | 5. Le reste | 21 min | 2824 | 3 | 30 | 13 | — |
-| 37 | [Les IA qui prédisent](ia-predire.md) | 5. Le reste | 21 min | 2825 | 3 | 34 | 17 | — |
-| 38 | [Les IA qu'on trompe exprès](ia-trompe.md) | 5. Le reste | 21 min | 2856 | 3 | 32 | 15 | — |
-| 39 | [La sagesse des foules](sagesse-des-foules.md) | 5. Le reste | 21 min | 2421 | 4 | 26 | 8 | — |
-| 40 | [L'IA, fruit d'une intelligence collective](ia-collective.md) | 5. Le reste | 22 min | 3053 | 3 | 33 | 13 | — |
-| 41 | [Les IA qui entendent et parlent](ia-entendre.md) | 5. Le reste | 25 min | 3242 | 4 | 47 | 49 | — |
-| 42 | [Les IA qui classent](ia-classer.md) | 5. Le reste | 27 min | 3371 | 5 | 39 | 35 | — |
-| 43 | [La technique est-elle neutre ?](technique-neutre.md) | 5. Le reste | 27 min | 3671 | 4 | 27 | 15 | — |
-| 44 | [Les IA qui écrivent](ia-texte.md) | 5. Le reste | 34 min | 4295 | 6 | 45 | 38 | — |
-| 45 | [Gouvernance technique : qui écrit les règles du réseau ?](gouvernance-technique.md) | 5. Le reste | 43 min | 5711 | 7 | 60 | 111 | — |
+| 17 | [Le voyage d'un e-mail](courriel.md) | 3. SNT | 35 min | 5207 | 4 | 38 | 38 | — |
+| 18 | [Se protéger : mots de passe, hameçonnage, chiffrement, mises à jour](se-proteger.md) | 3. SNT | 44 min | 5569 | 8 | 69 | 96 | — |
+| 19 | [Adresses IP et masques](adresses-ip.md) | 4. NSI, BTS SIO | 21 min | 2465 | 4 | 60 | 28 | — |
+| 20 | [Comment marche un ordinateur](ordinateur.md) | 4. NSI, BTS SIO | 37 min | 4152 | 8 | 72 | 31 | — |
+| 21 | [Linux : fichiers, droits, comptes et SSH](linux.md) | 4. NSI, BTS SIO | 49 min | 6511 | 8 | 144 | 61 | — |
+| 22 | [Compter en binaire, octal et hexadécimal](bases.md) | 4. NSI, BTS SIO | 20 min | 2308 | 4 | 43 | 9 | — |
+| 23 | [Découper un réseau en sous-réseaux](sous-reseaux.md) | 4. NSI, BTS SIO | 21 min | 2497 | 4 | 60 | 14 | — |
+| 24 | [Histoire de l’informatique](histoire-informatique.md) | 4. NSI, BTS SIO | 45 min | 8557 | 1 | 57 | 112 | — |
+| 25 | [Les IA qui jouent](ia-jouent.md) | 4. NSI, BTS SIO | 21 min | 2890 | 3 | 37 | 18 | — |
+| 26 | [Comment apprend une machine](apprendre.md) | 4. NSI, BTS SIO | 27 min | 3284 | 5 | 47 | 34 | — |
+| 27 | [Histoire de l’IA](histoire-ia.md) | 4. NSI, BTS SIO | 33 min | 6005 | 1 | 51 | 60 | — |
+| 28 | [États et régulation : qui fait les lois du numérique ?](etats-regulation.md) | 4. NSI, BTS SIO | 43 min | 5632 | 7 | 59 | 99 | — |
+| 29 | [Le dark net, sans fantasme](dark-net.md) | 5. Le reste | 14 min | 2400 | 1 | 35 | 25 | — |
+| 30 | [Avant les algorithmes](avant-algorithmes.md) | 5. Le reste | 15 min | 2141 | 2 | 30 | 15 | — |
+| 31 | [Des regards venus d'ailleurs](regards-ailleurs.md) | 5. Le reste | 15 min | 2487 | 1 | 19 | 9 | — |
+| 32 | [Les IA qui surveillent](ia-surveiller.md) | 5. Le reste | 16 min | 2354 | 2 | 33 | 18 | — |
+| 33 | [Les choix moraux](choix-moraux.md) | 5. Le reste | 17 min | 2110 | 3 | 22 | 7 | — |
+| 34 | [Une machine peut-elle penser ?](machine-pense.md) | 5. Le reste | 18 min | 2338 | 3 | 34 | 9 | — |
+| 35 | [Les IA qui décident pour nous](ia-decident.md) | 5. Le reste | 20 min | 2646 | 3 | 30 | 14 | — |
+| 36 | [Les objectifs mal posés](objectifs-mal-poses.md) | 5. Le reste | 20 min | 2752 | 3 | 30 | 10 | — |
+| 37 | [Délibérer avec des algorithmes](deliberer.md) | 5. Le reste | 21 min | 2824 | 3 | 30 | 13 | — |
+| 38 | [Les IA qui prédisent](ia-predire.md) | 5. Le reste | 21 min | 2825 | 3 | 34 | 17 | — |
+| 39 | [Les IA qu'on trompe exprès](ia-trompe.md) | 5. Le reste | 21 min | 2856 | 3 | 32 | 15 | — |
+| 40 | [La sagesse des foules](sagesse-des-foules.md) | 5. Le reste | 21 min | 2421 | 4 | 26 | 8 | — |
+| 41 | [L'IA, fruit d'une intelligence collective](ia-collective.md) | 5. Le reste | 22 min | 3053 | 3 | 33 | 13 | — |
+| 42 | [Les IA qui entendent et parlent](ia-entendre.md) | 5. Le reste | 25 min | 3242 | 4 | 47 | 49 | — |
+| 43 | [Les IA qui classent](ia-classer.md) | 5. Le reste | 27 min | 3371 | 5 | 39 | 35 | — |
+| 44 | [La technique est-elle neutre ?](technique-neutre.md) | 5. Le reste | 27 min | 3671 | 4 | 27 | 15 | — |
+| 45 | [Les IA qui écrivent](ia-texte.md) | 5. Le reste | 34 min | 4295 | 6 | 45 | 38 | — |
+| 46 | [Gouvernance technique : qui écrit les règles du réseau ?](gouvernance-technique.md) | 5. Le reste | 43 min | 5711 | 7 | 60 | 111 | — |
 <!-- relecture:ordre:fin -->
 
 ## Les sections d'une grille
