@@ -367,6 +367,36 @@ test('courriel : dialogue SMTP, MX en panne, Received:, contrôle DMARC', async 
   expect(err).toEqual([]);
 });
 
+test('compression : plages, LZ77, Huffman, pigeonnier, JPEG, vidéo', async ({ page }) => {
+  const err = erreurs(page);
+  await page.goto('/modules/compression/');
+  const p = page.locator('[data-plages]');
+  await p.locator('[data-fin]').click();
+  await expect(p.locator('[data-code]')).toHaveText('10B 4N 12B 2N 8B');
+  await p.locator('[data-texte]').fill('banane');
+  await p.locator('[data-fin]').click();
+  await expect(p.locator('.anim-legende')).toContainText('soit 12 cases');
+  const d = page.locator('[data-dictionnaire]');
+  await d.locator('[data-fin]').click();
+  await expect(d.locator('.anim-legende')).toContainText('35 octets au lieu de 55');
+  await expect(d.locator('.jeton.ref')).toHaveCount(5);
+  const h = page.locator('[data-huffman]');
+  await h.locator('[data-fin]').click();
+  await expect(h.locator('.anim-legende')).toContainText('23 bits au lieu de 88');
+  await expect(h.locator('table.codes tbody tr')).toHaveCount(5);
+  const g = page.locator('[data-pigeonnier]');
+  await jusquAuBout(g);
+  await expect(g.locator('.puce.sans-case')).toHaveCount(1);
+  const j = page.locator('[data-jpeg]');
+  await expect(j.locator('.anim-legende')).toContainText('Qualité 50');
+  await j.locator('[data-qualite]').fill('10');
+  await expect(j.locator('.anim-legende')).toContainText('Qualité 10');
+  const v = page.locator('[data-video]');
+  await jusquAuBout(v);
+  await expect(v.locator('.anim-legende')).toContainText('296 pixels au lieu de 1920');
+  expect(err).toEqual([]);
+});
+
 test('question au cours : définition du glossaire et passages des modules', async ({ page }) => {
   const err = erreurs(page);
   await page.goto('/question/?q=' + encodeURIComponent('Pourquoi mon adresse IP change-t-elle ?'));

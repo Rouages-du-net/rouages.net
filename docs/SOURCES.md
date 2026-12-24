@@ -116,6 +116,7 @@ Wikipédia, points d'attention) sont rangées par thème dans `docs/sources/` :
 - [Section « L'intelligence collective » (Galton, Condorcet, cascades, communs numériques, sciences participatives, Polis, Community Notes, travail des données)](sources/intelligence-collective.md)
 - [Page « Jeux » (jeux pour apprendre, par thème : vérification des liens, langues, prix, comptes, pisteurs)](sources/jeux.md)
 - [Jeux maison « Le routeur », « Casse le code », « Entraîne ton neurone » (RFC du routage, Vigenère et indice de coïncidence, AES, perceptron et XOR)](sources/jeux-maison.md)
+- [Module « Faire tenir plus dans moins : la compression » (RLE et fax, Lempel-Ziv, Huffman, entropie de Shannon, JPEG et DCT, MP3, vidéo MPEG, gzip et Brotli)](sources/compression.md)
 
 ## Dater ce qui bouge vite
 

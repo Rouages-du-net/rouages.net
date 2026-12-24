@@ -1,0 +1,25 @@
+---
+// Fichier généré par scripts/labos/generer.mjs depuis src/pages/modules/compression.astro :
+// ne pas modifier à la main (relancer le script).
+import Labo from '../../components/Labo.astro';
+import { cheminsLabos, type Labo as DonneesLabo } from '../../lib/labos';
+import Tailles from '../../components/animations/compression/Tailles.astro';
+import Plages from '../../components/animations/compression/Plages.astro';
+import Dictionnaire from '../../components/animations/compression/Dictionnaire.astro';
+import Huffman from '../../components/animations/compression/Huffman.astro';
+import Pigeonnier from '../../components/animations/compression/Pigeonnier.astro';
+import Jpeg from '../../components/animations/compression/Jpeg.astro';
+import Video from '../../components/animations/compression/Video.astro';
+
+export const getStaticPaths = () => cheminsLabos('compression');
+const { labo } = Astro.props as { labo: DonneesLabo };
+---
+<Labo labo={labo}>
+  {labo.cle === 'pourquoi' && <Tailles />}
+  {labo.cle === 'repetitions' && <Plages />}
+  {labo.cle === 'dictionnaire' && <Dictionnaire />}
+  {labo.cle === 'huffman' && <Huffman />}
+  {labo.cle === 'limite' && <Pigeonnier />}
+  {labo.cle === 'perte' && <Jpeg />}
+  {labo.cle === 'son-video' && <Video />}
+</Labo>

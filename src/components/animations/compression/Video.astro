@@ -1,0 +1,85 @@
+---
+// Animation « La vidéo : une image clé, puis des différences » (module
+// Compression, étape 6) : huit images d'une balle qui roule devant un décor
+// fixe. La première est envoyée entière (image clé) ; pour les suivantes, on
+// n'envoie que les pixels qui changent. Calculs : src/lib/compression.ts.
+import { scene } from '../../../lib/compression';
+const IMAGES = scene();
+---
+<div class="anim video" data-video data-images={JSON.stringify(IMAGES)}>
+  <div class="anim-repli">
+    <p>
+      Huit images de 20 × 12 = 240 pixels : une balle roule devant une maison, le décor ne bouge pas.
+      Envoyées entières, elles font 8 × 240 = 1 920 pixels. Avec une image clé, puis seulement les pixels
+      qui changent (8 par image : 4 que la balle quitte, 4 où elle arrive), on envoie 240 + 7 × 8 = 296
+      pixels, six fois moins.
+    </p>
+  </div>
+
+  <div class="anim-scene" hidden>
+    <div class="anim-cadre">
+      <div class="ecran-video" data-grille aria-hidden="true"></div>
+      <ul class="cles" aria-hidden="true">
+        <li><span class="pastille c0"></span> ciel</li>
+        <li><span class="pastille c1"></span> sol</li>
+        <li><span class="pastille c2"></span> maison</li>
+        <li><span class="pastille c3"></span> balle</li>
+        <li><span class="pastille change"></span> pixel envoyé</li>
+      </ul>
+      <p class="compteurs"><span data-sans></span> · <span data-avec></span></p>
+      <p class="anim-legende" aria-live="polite"></p>
+      <div class="anim-commandes">
+        <button type="button" data-action="precedent">◀ Image précédente</button>
+        <span class="anim-compteur"></span>
+        <button type="button" data-action="suivant">Image suivante ▶</button>
+        <button type="button" data-action="recommencer">↺ Recommencer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { activerScene, pasAPas } from '../../../lib/pasapas';
+  import { differences } from '../../../lib/compression';
+
+  document.querySelectorAll<HTMLElement>('[data-video]').forEach((racine) => {
+    activerScene(racine);
+    const images: number[][] = JSON.parse(racine.dataset.images!);
+    const grille = racine.querySelector<HTMLElement>('[data-grille]')!;
+    const taille = images[0].length;
+    const cellules = Array.from({ length: taille }, () => document.createElement('span'));
+    grille.replaceChildren(...cellules);
+    const envoyes = (k: number) => taille + images.slice(1, k + 1).reduce((t, img, i) => t + differences(images[i], img).length, 0);
+
+    pasAPas(racine, () => images.length, (etape) => {
+      const k = etape - 1;
+      const change = new Set(k === 0 ? images[0].map((_, i) => i) : differences(images[k - 1], images[k]));
+      images[k].forEach((v, i) => { cellules[i].className = `px c${v}${change.has(i) && k > 0 ? ' change' : ''}`; });
+      racine.querySelector('[data-sans]')!.textContent = `Images entières : ${(etape * taille).toLocaleString('fr-FR')} pixels`;
+      racine.querySelector('[data-avec]')!.textContent = `Image clé + différences : ${envoyes(k).toLocaleString('fr-FR')} pixels`;
+      if (k === 0) return `Image clé : on envoie les ${taille} pixels, comme une photo. Elle sert de point de départ, et l’on peut commencer la vidéo ici.`;
+      const fin = k === images.length - 1
+        ? ` Au total : ${envoyes(k)} pixels au lieu de ${images.length * taille}, ${(images.length * taille / envoyes(k)).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} fois moins.`
+        : '';
+      return `Image ${k + 1} : seuls ${change.size} pixels changent (la balle quitte 4 pixels et en recouvre 4). On n’envoie qu’eux ; le reste est recopié de l’image précédente.${fin}`;
+    }).aller(1);
+  });
+</script>
+
+<style>
+  .ecran-video { display: grid; grid-template-columns: repeat(20, 1fr); gap: 1px; max-width: 24rem; border: 2px solid var(--fg); border-radius: 0.3rem; overflow: hidden; background: var(--border); }
+  :global(.video .px) { aspect-ratio: 1; display: block; }
+  :global(.video .c0) { background: var(--card); }
+  :global(.video .c1) { background: var(--ill-secret-b); }
+  :global(.video .c2) { background: var(--ill-serveur); }
+  :global(.video .c3) { background: var(--ill-paquet); border-radius: 50%; }
+  :global(.video .px.change) { outline: 2px solid var(--fg); outline-offset: -2px; }
+  .cles { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; list-style: none; padding: 0; margin: 0.6rem 0 0; font-size: 0.9rem; }
+  .pastille { display: inline-block; width: 0.9rem; height: 0.9rem; vertical-align: -0.1rem; border: 1px solid var(--fg); }
+  .pastille.c0 { background: var(--card); }
+  .pastille.c1 { background: var(--ill-secret-b); }
+  .pastille.c2 { background: var(--ill-serveur); }
+  .pastille.c3 { background: var(--ill-paquet); border-radius: 50%; }
+  .pastille.change { background: var(--card); outline: 2px solid var(--fg); outline-offset: -3px; }
+  .compteurs { font-family: var(--police-mono); font-size: 0.9rem; margin: 0.5rem 0 0; }
+</style>

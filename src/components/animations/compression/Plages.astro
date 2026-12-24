@@ -1,0 +1,104 @@
+---
+// Animation « Les répétitions » (module Compression, étape 1) : codage par
+// plages (RLE) d'un texte tapé ou d'une ligne de fax, plage par plage, avec la
+// taille avant et après. Calculs : src/lib/compression.ts.
+const EXEMPLES = [
+  { nom: 'Ligne de fax (B blanc, N noir)', texte: 'BBBBBBBBBBNNNNBBBBBBBBBBBBNNBBBBBBBB' },
+  { nom: 'Cri', texte: 'AAAAAAAAAAAAH !!!!!!' },
+  { nom: 'Mot ordinaire', texte: 'banane' },
+];
+---
+<div class="anim plages" data-plages data-exemples={JSON.stringify(EXEMPLES)}>
+  <div class="anim-repli">
+    <p>
+      Une ligne de fax de 36 points : 10 blancs, 4 noirs, 12 blancs, 2 noirs, 8 blancs. Au lieu d'envoyer les
+      36 points, on envoie 5 plages : « 10 blancs, 4 noirs, 12 blancs, 2 noirs, 8 blancs », soit 10 cases au
+      lieu de 36 (une case pour le compte, une pour le caractère). Le mot « banane », lui, n'a aucune
+      répétition : 6 plages d'une lettre, 12 cases au lieu de 6. Le codage par plages a doublé sa taille.
+    </p>
+  </div>
+
+  <div class="anim-scene" hidden>
+    <div class="anim-cadre">
+      <label class="saisie">Ton texte (40 caractères au plus)
+        <input type="text" maxlength="40" spellcheck="false" autocomplete="off" data-texte value={EXEMPLES[0].texte} />
+      </label>
+      <div class="exemples" role="group" aria-label="Exemples">
+        {EXEMPLES.map((e) => <button type="button" class="anim-bouton" data-exemple={e.texte}>{e.nom}</button>)}
+      </div>
+      <div class="cases" data-cases aria-hidden="true"></div>
+      <p class="sortie"><span class="etiquette">Codé :</span> <code data-code></code></p>
+      <p class="anim-legende" aria-live="polite"></p>
+      <div class="anim-commandes">
+        <button type="button" data-action="precedent">◀ Précédent</button>
+        <span class="anim-compteur"></span>
+        <button type="button" data-action="suivant">Suivant ▶</button>
+        <button type="button" data-action="recommencer">↺ Recommencer</button>
+        <button type="button" data-fin>Aller à la fin ⏭</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { activerScene, pasAPas } from '../../../lib/pasapas';
+  import { plages, tailleRle } from '../../../lib/compression';
+
+  const nomCar = (c: string) => (c === ' ' ? '␣' : c);
+  // Ligne de fax : un texte fait seulement de B (blanc) et de N (noir).
+  const dire = (c: string, fax: boolean) => (fax && c === 'B' ? 'blanc (B)' : fax && c === 'N' ? 'noir (N)' : c === ' ' ? 'espace' : `« ${c} »`);
+
+  document.querySelectorAll<HTMLElement>('[data-plages]').forEach((racine) => {
+    activerScene(racine);
+    const champ = racine.querySelector<HTMLInputElement>('[data-texte]')!;
+    const cases = racine.querySelector<HTMLElement>('[data-cases]')!;
+    const code = racine.querySelector<HTMLElement>('[data-code]')!;
+    const p = () => plages(champ.value);
+    const nb = () => [...champ.value].length;
+
+    const anim = pasAPas(racine, () => p().length + 1, (etape) => {
+      const liste = p();
+      const fini = etape - 1; // nombre de plages déjà codées
+      cases.replaceChildren();
+      liste.forEach((x, k) => {
+        const groupe = document.createElement('span');
+        groupe.className = 'groupe' + (k < fini ? ' fait' : '') + (k === fini ? ' actif' : '') + (k % 2 ? ' impair' : '');
+        for (let i = 0; i < x.n; i++) groupe.append(Object.assign(document.createElement('span'), { className: 'case', textContent: nomCar(x.c) }));
+        const compte = Object.assign(document.createElement('span'), { className: 'compte', textContent: `×${x.n}` });
+        groupe.append(compte);
+        cases.append(groupe);
+      });
+      code.textContent = liste.slice(0, fini).map((x) => `${x.n}${nomCar(x.c)}`).join(' ') || '…';
+      if (!liste.length) return 'Tape un texte pour le coder.';
+      if (fini < liste.length) {
+        const x = liste[fini];
+        const fax = /^[BN]+$/.test(champ.value);
+        return `Plage ${fini + 1} sur ${liste.length} : ${x.n} fois ${dire(x.c, fax)}. On écrit « ${x.n}${nomCar(x.c)} » : le compte, puis le caractère.`;
+      }
+      const avant = nb(), apres = tailleRle(liste);
+      const verdict = apres < avant ? `C’est ${(avant / apres).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} fois plus petit.`
+        : apres === avant ? 'Aucun gain.' : `C’est plus gros qu’avant : sans répétitions, le codage par plages ne sert à rien.`;
+      return `Fini : ${liste.length} plage${liste.length > 1 ? 's' : ''}, soit ${apres} cases (une pour le compte, une pour le caractère) au lieu de ${avant}. ${verdict}`;
+    });
+
+    champ.addEventListener('input', () => anim.aller(1));
+    racine.querySelectorAll<HTMLButtonElement>('[data-exemple]').forEach((b) => b.addEventListener('click', () => { champ.value = b.dataset.exemple!; anim.aller(1); }));
+    racine.querySelector('[data-fin]')!.addEventListener('click', () => anim.aller(p().length + 1));
+    anim.aller(1);
+  });
+</script>
+
+<style>
+  .saisie { display: grid; gap: 0.3rem; font-weight: 600; }
+  .saisie input { font: inherit; font-family: var(--police-mono); font-weight: 400; padding: 0.35rem 0.5rem; border: 2px solid var(--fg); border-radius: 0.5rem; background: var(--bg); color: var(--fg); max-width: 100%; }
+  .exemples { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.6rem 0; }
+  .cases { display: flex; flex-wrap: wrap; gap: 0.6rem 0.3rem; margin: 0.75rem 0; min-height: 3rem; }
+  :global(.plages .groupe) { display: inline-flex; flex-wrap: wrap; align-items: flex-end; gap: 1px; padding: 2px 2px 1.3rem; border: 2px dashed var(--border); border-radius: 0.4rem; position: relative; }
+  :global(.plages .case) { display: inline-grid; place-items: center; width: 1.3rem; height: 1.6rem; font-family: var(--police-mono); background: var(--bg); color: var(--fg); border-radius: 0.2rem; }
+  :global(.plages .compte) { position: absolute; left: 0.2rem; bottom: 0.05rem; font-family: var(--police-mono); font-size: 0.8rem; color: var(--muted); }
+  :global(.plages .groupe.fait) { border-style: solid; border-color: var(--ill-client); }
+  :global(.plages .groupe.actif) { border: 2px solid var(--fg); box-shadow: 2px 2px 0 var(--fg); }
+  :global(.plages .groupe.actif .compte) { color: var(--fg); font-weight: 700; }
+  .sortie { font-size: 1.05rem; margin: 0.5rem 0 0; overflow-wrap: anywhere; }
+  .sortie .etiquette { font-weight: 600; }
+</style>

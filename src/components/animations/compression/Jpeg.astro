@@ -1,0 +1,156 @@
+---
+// Animation « Ce que l'œil ne remarque pas » (module Compression, étape 5) :
+// un curseur de qualité JPEG sur une image dessinée dans la page. L'image est
+// réellement compressée par l'encodeur JPEG du navigateur (canvas.toBlob) :
+// taille obtenue et image décompressée. Un bloc 8 × 8 est passé « à la loupe »
+// avec notre propre DCT et la table de quantification de la norme (T.81,
+// annexe K), mise à l'échelle comme dans libjpeg. Calculs : src/lib/compression.ts.
+---
+<div class="anim jpeg" data-jpeg>
+  <div class="anim-repli">
+    <p>
+      Une image de 160 × 112 pixels pèse 53 760 octets brute (3 octets par pixel). Compressée en JPEG,
+      elle ne pèse plus que quelques kilo-octets : plus la qualité baisse, plus le fichier rétrécit, et
+      plus des défauts apparaissent, surtout des carrés de 8 × 8 pixels et des bavures le long des bords
+      nets. Dans un bloc de 8 × 8 pixels, la transformée en cosinus discrète donne 64 coefficients ; à
+      qualité 50, avec la table de la norme, la plupart sont arrondis à zéro et seuls quelques-uns
+      sont gardés.
+    </p>
+  </div>
+
+  <div class="anim-scene" hidden>
+    <div class="anim-cadre">
+      <label class="qualite">Qualité JPEG
+        <input type="range" min="1" max="100" value="50" data-qualite />
+        <output data-qualite-sortie>50</output>
+      </label>
+      <div class="images" aria-hidden="true">
+        <figure>
+          <div class="porte"><canvas width="160" height="112" data-original></canvas></div>
+          <figcaption>Original (brut)</figcaption>
+        </figure>
+        <figure>
+          <img data-compresse alt="" width="160" height="112" />
+          <figcaption>Après JPEG : <span data-taille>…</span></figcaption>
+        </figure>
+      </div>
+      <div class="loupe" aria-hidden="true">
+        <div>
+          <p class="titre-loupe">Le bloc encadré, à la loupe</p>
+          <div class="blocs"><canvas width="8" height="8" data-bloc-avant></canvas><canvas width="8" height="8" data-bloc-apres></canvas></div>
+          <p class="note-loupe">avant · après</p>
+        </div>
+        <div>
+          <p class="titre-loupe">Ses 64 coefficients après quantification</p>
+          <div class="coefs" data-coefs></div>
+        </div>
+      </div>
+      <p class="anim-legende" aria-live="polite"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { activerScene } from '../../../lib/pasapas';
+  import { lisible, passerEnJpeg } from '../../../lib/compression';
+
+  const L = 160, H = 112, BX = 40, BY = 64; // bloc à la loupe : le mur de la maison (aligné sur la grille 8 × 8 de JPEG)
+
+  function dessiner(ctx: CanvasRenderingContext2D) {
+    const v = (nom: string) => getComputedStyle(document.documentElement).getPropertyValue(nom).trim() || '#888';
+    const ciel = ctx.createLinearGradient(0, 0, 0, 80);
+    ciel.addColorStop(0, v('--ill-client'));
+    ciel.addColorStop(1, v('--bg'));
+    ctx.fillStyle = ciel;
+    ctx.fillRect(0, 0, L, H);
+    ctx.fillStyle = v('--ill-commun');
+    ctx.beginPath(); ctx.arc(64, 30, 16, 0, 2 * Math.PI); ctx.fill();
+    ctx.fillStyle = v('--ill-secret-b');
+    ctx.beginPath(); ctx.moveTo(0, 86); ctx.quadraticCurveTo(50, 60, 100, 84); ctx.quadraticCurveTo(130, 70, 160, 80); ctx.lineTo(160, 112); ctx.lineTo(0, 112); ctx.fill();
+    // Une palissade : des détails fins, que JPEG abîme en premier.
+    ctx.fillStyle = v('--ill-serveur');
+    for (let x = 104; x < 156; x += 4) ctx.fillRect(x, 88, 2, 18);
+    ctx.fillRect(102, 92, 56, 2);
+    ctx.strokeStyle = v('--fg');
+    ctx.lineWidth = 2;
+    ctx.strokeRect(14, 62, 30, 30);
+    ctx.beginPath(); ctx.moveTo(10, 64); ctx.lineTo(29, 46); ctx.lineTo(48, 64); ctx.stroke();
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-jpeg]').forEach((racine) => {
+    activerScene(racine);
+    const curseur = racine.querySelector<HTMLInputElement>('[data-qualite]')!;
+    const sortie = racine.querySelector<HTMLOutputElement>('[data-qualite-sortie]')!;
+    const original = racine.querySelector<HTMLCanvasElement>('[data-original]')!;
+    const img = racine.querySelector<HTMLImageElement>('[data-compresse]')!;
+    const taille = racine.querySelector<HTMLElement>('[data-taille]')!;
+    const legende = racine.querySelector<HTMLElement>('.anim-legende')!;
+    const ctx = original.getContext('2d')!;
+    let png = 0, jeton = 0, url = '';
+
+    function preparer() {
+      dessiner(ctx);
+      // Luminance du bloc à la loupe (Y de JFIF : 0,299 R + 0,587 G + 0,114 B).
+      const d = ctx.getImageData(BX, BY, 8, 8).data;
+      return Array.from({ length: 64 }, (_, i) => Math.round(0.299 * d[4 * i] + 0.587 * d[4 * i + 1] + 0.114 * d[4 * i + 2]));
+    }
+    let bloc = preparer();
+
+    function peindreBloc(c: HTMLCanvasElement, valeurs: number[]) {
+      const g = c.getContext('2d')!;
+      const im = g.createImageData(8, 8);
+      valeurs.forEach((y, i) => { im.data.set([y, y, y, 255], 4 * i); });
+      g.putImageData(im, 0, 0);
+    }
+
+    async function rendre() {
+      const q = Number(curseur.value);
+      sortie.textContent = String(q);
+      const mien = ++jeton;
+      const { q: coefs, retour, gardes } = passerEnJpeg(bloc, q);
+      peindreBloc(racine.querySelector('[data-bloc-avant]')!, bloc);
+      peindreBloc(racine.querySelector('[data-bloc-apres]')!, retour);
+      racine.querySelector('[data-coefs]')!.replaceChildren(...coefs.map((c) =>
+        Object.assign(document.createElement('span'), { className: c ? 'coef garde' : 'coef', textContent: String(c) })));
+      const blob = await new Promise<Blob | null>((r) => original.toBlob(r, 'image/jpeg', q / 100));
+      if (mien !== jeton || !blob) return;
+      if (url) URL.revokeObjectURL(url);
+      url = URL.createObjectURL(blob);
+      img.src = url;
+      const brut = L * H * 3;
+      taille.textContent = lisible(blob.size);
+      legende.textContent = `Qualité ${q} : l’encodeur JPEG de ton navigateur produit ${lisible(blob.size)}, au lieu de ${lisible(brut)} brut (${Math.round(brut / blob.size)} fois moins)` +
+        `${png ? ` ; en PNG, sans perte, la même image pèse ${lisible(png)}` : ''}. Dans le bloc encadré, ${gardes} coefficient${gardes > 1 ? 's' : ''} sur 64 ${gardes > 1 ? 'sont gardés' : 'est gardé'}, les autres sont arrondis à zéro.` +
+        (q <= 20 ? ' Regarde les carrés de 8 × 8 pixels et la palissade qui bave : ce sont les défauts typiques du JPEG.' : q >= 90 ? ' À l’œil, presque aucune différence.' : '');
+    }
+
+    // Repère du bloc à la loupe : un cadre CSS par-dessus l'image, qui ne fausse pas la mesure.
+    const figure = original.parentElement!; // .porte
+    figure.style.setProperty('--bx', `${(100 * BX) / L}%`);
+    figure.style.setProperty('--by', `${(100 * BY) / H}%`);
+    original.toBlob((b) => { png = b?.size ?? 0; rendre(); }, 'image/png');
+    curseur.addEventListener('input', rendre);
+    // Changement de thème (clair / sombre) : on redessine l'image.
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { bloc = preparer(); rendre(); });
+  });
+</script>
+
+<style>
+  .qualite { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem; }
+  .qualite input { width: 12rem; max-width: 100%; accent-color: var(--accent); }
+  .qualite output { font-family: var(--police-mono); font-weight: 700; min-width: 3ch; }
+  .images { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0.75rem; }
+  .images figure { margin: 0; position: relative; }
+  .images canvas, .images img { display: block; width: 100%; height: auto; aspect-ratio: 160 / 112; image-rendering: pixelated; border: 2px solid var(--fg); border-radius: 0.3rem; background: var(--bg); }
+  .images figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 0.2rem; }
+  .porte { position: relative; }
+  .porte::after { content: ''; position: absolute; left: calc(var(--bx, 45%) + 2px); top: calc(var(--by, 21%) + 2px); width: 5%; aspect-ratio: 1; outline: 2px solid var(--ill-paquet); pointer-events: none; }
+  .loupe { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; margin-top: 0.75rem; }
+  .titre-loupe { margin: 0 0 0.3rem; font-size: 0.95rem; font-weight: 600; }
+  .note-loupe { margin: 0.2rem 0 0; font-size: 0.85rem; color: var(--muted); }
+  .blocs { display: flex; gap: 0.5rem; }
+  .blocs canvas { width: 5.5rem; height: 5.5rem; image-rendering: pixelated; border: 2px solid var(--fg); }
+  .coefs { display: grid; grid-template-columns: repeat(8, 2.1rem); gap: 2px; font-family: var(--police-mono); font-size: 0.8rem; }
+  :global(.jpeg .coef) { text-align: center; padding: 0.1rem 0; border: 1px solid var(--border); border-radius: 0.2rem; color: var(--muted); }
+  :global(.jpeg .coef.garde) { border: 2px solid var(--ill-paquet); color: var(--fg); font-weight: 700; }
+</style>

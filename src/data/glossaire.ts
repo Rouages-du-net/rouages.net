@@ -743,6 +743,41 @@ export const GLOSSAIRE: Record<string, Entree> = {
     definition:
       "Message non sollicité envoyé en masse : publicité, arnaque, logiciel malveillant. Près de la moitié des e-mails envoyés dans le monde en 2025, selon l'éditeur de sécurité Kaspersky.",
     voirAussi: ['hameconnage', 'faux-positif'],
+  compression: {
+    terme: 'Compression',
+    definition:
+      "Écrire la même information avec moins de bits. Sans perte (ZIP, PNG, pages web), on retrouve exactement l'original ; avec perte (JPEG, MP3, vidéo), on jette ce que l'œil ou l'oreille remarquent le moins.",
+    voirAussi: ['lz77', 'codage-huffman', 'entropie', 'dct'],
+  },
+  entropie: {
+    terme: 'Entropie (de Shannon)',
+    definition:
+      "Mesure, en bits par symbole, de l'imprévisibilité d'une source de messages (Claude Shannon, 1948). Aucune compression sans perte ne descend en moyenne sous cette limite.",
+    voirAussi: ['compression', 'bit'],
+  },
+  'codage-huffman': {
+    terme: 'Codage de Huffman',
+    definition:
+      "Méthode (David Huffman, 1952) qui donne des codes binaires courts aux symboles fréquents et longs aux symboles rares, en réunissant toujours les deux plus rares dans un arbre. Aucun code n'est le début d'un autre.",
+    voirAussi: ['compression', 'entropie'],
+  },
+  lz77: {
+    terme: 'LZ77, DEFLATE',
+    definition:
+      "LZ77 (Abraham Lempel et Jacob Ziv, 1977) remplace un morceau déjà écrit par un renvoi « recule de tant, recopie tant ». DEFLATE, le format de ZIP, gzip et PNG, combine LZ77 et le codage de Huffman.",
+    voirAussi: ['compression', 'codage-huffman'],
+  },
+  dct: {
+    terme: 'DCT (transformée en cosinus discrète)',
+    definition:
+      "Calcul qui réécrit un bloc de pixels (8 × 8 en JPEG) comme un mélange de motifs, du plus uni au plus finement rayé. Publiée en 1974 par N. Ahmed, T. Natarajan et K. R. Rao, elle est au cœur du JPEG et de la vidéo.",
+    voirAussi: ['compression'],
+  },
+  codec: {
+    terme: 'Codec',
+    definition:
+      "Contraction de « codeur-décodeur » : logiciel ou circuit qui compresse et décompresse un son ou une vidéo selon une norme (MP3, AAC, H.264…).",
+    voirAussi: ['compression'],
   },
 };
 

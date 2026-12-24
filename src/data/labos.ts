@@ -11,6 +11,7 @@ export const TITRES_MODULES: Record<string, string> = {
   "choix-moraux": "Les choix moraux",
   "classer-notes": "Classer par les notes",
   "client-serveur": "Client et serveur : protocoles, ports, URL",
+  "compression": "Faire tenir plus dans moins : la compression",
   "construire-ensemble": "Construire ensemble",
   "courriel": "Le voyage d'un e-mail",
   "dark-net": "Le dark net, sans fantasme",
@@ -400,6 +401,90 @@ export const LABOS: Labo[] = [
     "consigne": "<p> Clique sur chacun des quatre échanges : une page qui existe, une qui n'existe pas, un dossier sans barre finale, un programme qui plante. Lis la requête du client (la première ligne et la ligne <code>Host</code>) et la réponse du serveur, surtout son code : 200, 404, 301 ou 500. Le premier chiffre du code suffit à savoir qui a un problème. </p>",
     "composants": [
       "Requete"
+    ]
+  },
+  {
+    "id": "compression-pourquoi",
+    "module": "compression",
+    "cle": "pourquoi",
+    "ancre": "pourquoi",
+    "numero": 0,
+    "titre": "Pourquoi compresser ?",
+    "consigne": "<p> Choisis un objet (une photo, une chanson, une page de ce site), puis fais glisser le débit de ta connexion. Compare les deux barres : en haut la taille brute, en bas la taille compressée. Lis la légende : à faible débit, la différence se compte en secondes, voire en minutes. </p>",
+    "composants": [
+      "Tailles"
+    ]
+  },
+  {
+    "id": "compression-repetitions",
+    "module": "compression",
+    "cle": "repetitions",
+    "ancre": "repetitions",
+    "numero": 1,
+    "titre": "Les répétitions",
+    "consigne": "<p> Tape un texte ou choisis un exemple, puis avance avec « Suivant ». Chaque plage de caractères identiques devient un nombre suivi du caractère. Compare à la fin la taille avant et après. Essaie ensuite « Mot ordinaire » : sans répétitions, le résultat est deux fois plus long. </p>",
+    "composants": [
+      "Plages"
+    ]
+  },
+  {
+    "id": "compression-dictionnaire",
+    "module": "compression",
+    "cle": "dictionnaire",
+    "ancre": "dictionnaire",
+    "numero": 2,
+    "titre": "Le dictionnaire : réutiliser ce qui est déjà écrit",
+    "consigne": "<p> Avance jeton par jeton avec « Suivant ». Quand un morceau a déjà été écrit plus tôt, il est encadré en pointillés et remplacé par une référence ‹recul,longueur› : « recule de tant, recopie tant de caractères ». Essaie « Tic tac » : une seule référence recopie presque tout le texte, parce qu'elle a le droit de recopier ce qu'elle est en train d'écrire. </p>",
+    "composants": [
+      "Dictionnaire"
+    ]
+  },
+  {
+    "id": "compression-huffman",
+    "module": "compression",
+    "cle": "huffman",
+    "ancre": "huffman",
+    "numero": 3,
+    "titre": "Des codes courts pour les lettres fréquentes",
+    "consigne": "<p> Avance avec « Suivant » : à chaque pas, les deux arbres les plus légers (entourés en couleur) sont réunis sous un nouveau nœud. À la fin, lis le code de chaque lettre en descendant de la racine : 0 à gauche, 1 à droite. Remarque que la lettre la plus fréquente a le code le plus court. Compare le total à 8 bits par lettre, puis essaie « 8 lettres différentes », où toutes sont aussi fréquentes. </p>",
+    "composants": [
+      "Huffman"
+    ]
+  },
+  {
+    "id": "compression-limite",
+    "module": "compression",
+    "cle": "limite",
+    "ancre": "limite",
+    "numero": 4,
+    "titre": "On ne peut pas tout compresser",
+    "consigne": "<p> Choisis une longueur de message, puis avance avec « Suivant ». Compte les messages à compresser (en haut) et les messages plus courts disponibles (en bas). Au dernier pas, chaque message cherche sa propre case : regarde celui qui reste sans case, entouré en couleur. </p>",
+    "composants": [
+      "Pigeonnier"
+    ]
+  },
+  {
+    "id": "compression-perte",
+    "module": "compression",
+    "cle": "perte",
+    "ancre": "perte",
+    "numero": 5,
+    "titre": "Avec perte : ce que l'œil ne remarque pas",
+    "consigne": "<p> Fais glisser le curseur de qualité. À droite, l'image vient d'être vraiment compressée par ton navigateur : lis sa taille. Descends sous 20 et regarde apparaître des carrés de 8 × 8 pixels et des bavures autour de la palissade. En bas, le bloc encadré en couleur à la loupe : compte ses coefficients gardés (entourés) quand la qualité baisse. </p>",
+    "composants": [
+      "Jpeg"
+    ]
+  },
+  {
+    "id": "compression-son-video",
+    "module": "compression",
+    "cle": "son-video",
+    "ancre": "son-video",
+    "numero": 6,
+    "titre": "Le son et la vidéo",
+    "consigne": "<p> Avance image par image avec « Image suivante ». La première image est envoyée entière ; ensuite, seuls les pixels encadrés sont envoyés. Compare les deux compteurs : images entières d'un côté, image clé et différences de l'autre. L'écart grandit à chaque image. </p>",
+    "composants": [
+      "Video"
     ]
   },
   {

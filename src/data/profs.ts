@@ -437,6 +437,73 @@ export const FICHES_PROFS: FicheProf[] = [
     }
   },
   {
+    "slug": "compression",
+    "titre": "Faire tenir plus dans moins : la compression",
+    "duree": "1 h 30",
+    "public": [
+      "SNT (2de)",
+      "NSI 1re",
+      "NSI Tle"
+    ],
+    "programme": [
+      {
+        "prog": "snt",
+        "theme": "La photographie numérique",
+        "intitule": "Identifier les étapes de la construction de l’image finale."
+      },
+      {
+        "prog": "nsi1",
+        "theme": "Algorithmique",
+        "intitule": "Résoudre un problème grâce à un algorithme glouton."
+      },
+      {
+        "prog": "nsit",
+        "theme": "Structures de données",
+        "intitule": "Identifier des situations nécessitant une structure de données arborescente."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Comment LZ77 compresse-t-il « un chasseur sachant chasser » sans dictionnaire préparé à l'avance ?",
+        "etape": "dictionnaire",
+        "r": "Quand un morceau a déjà été écrit plus tôt, il le remplace par un renvoi « recule de tant, recopie tant de caractères ». Son dictionnaire, c'est le texte déjà lu : la méthode marche donc sur n'importe quelles données. Celui qui décompresse suit les renvois et retrouve le texte exact."
+      },
+      {
+        "q": "Pourquoi aucun logiciel ne peut-il compresser sans perte tous les fichiers ?",
+        "etape": "limite",
+        "r": "Parce qu'il y a plus de messages longs que de messages courts : 8 messages de 3 bits, mais seulement 7 messages plus courts. Chaque message devrait avoir son propre message court, donc au moins un ne peut pas rétrécir. Si une méthode raccourcit certains fichiers, elle en allonge d'autres ; un fichier déjà compressé ne rétrécit plus."
+      },
+      {
+        "q": "Que jette une photo JPEG, et à quelle étape l'information est-elle perdue ?",
+        "etape": "perte",
+        "r": "JPEG réécrit chaque carré de 8 × 8 pixels en 64 motifs (la DCT), puis divise chaque coefficient par un pas, plus grand pour les motifs fins que l'œil remarque mal, et arrondit. La plupart deviennent zéro. C'est cet arrondi, et lui seul, qui perd de l'information, pour toujours."
+      }
+    ],
+    "etapes": [
+      {
+        "ancre": "repetitions",
+        "titre": "Les répétitions"
+      },
+      {
+        "ancre": "huffman",
+        "titre": "Des codes courts pour les lettres fréquentes"
+      },
+      {
+        "ancre": "limite",
+        "titre": "On ne peut pas tout compresser"
+      },
+      {
+        "ancre": "perte",
+        "titre": "Avec perte : ce que l'œil ne remarque pas"
+      }
+    ],
+    "titresEtapes": {
+      "dictionnaire": "Le dictionnaire : réutiliser ce qui est déjà écrit",
+      "limite": "On ne peut pas tout compresser",
+      "perte": "Avec perte : ce que l'œil ne remarque pas"
+    }
+  },
+  {
     "slug": "construire-ensemble",
     "titre": "Construire ensemble",
     "duree": "1 h 30",

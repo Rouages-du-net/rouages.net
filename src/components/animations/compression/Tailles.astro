@@ -1,0 +1,103 @@
+---
+// Animation « Pourquoi compresser ? » (module Compression, étape 0) : taille
+// brute et taille compressée de trois objets du quotidien, et durée de
+// transfert selon le débit. Tailles brutes calculées ; tailles compressées :
+// photo à 2 bits par pixel (Wallace 1992, « souvent indiscernable »), chanson
+// dix fois plus petite (Fraunhofer IIS), page mesurée sur rouages.net le
+// 24 décembre 2026 (Brotli). Voir docs/sources/compression.md.
+import { lisible } from '../../../lib/compression';
+
+const OBJETS = [
+  { cle: 'photo', nom: 'Une photo de 12 mégapixels', brut: 12e6 * 3, compresse: 12e6 * 2 / 8, comment: 'JPEG, environ 2 bits par pixel',
+    calcul: '12 millions de pixels × 3 octets (rouge, vert, bleu)' },
+  { cle: 'chanson', nom: 'Une chanson de 3 minutes', brut: 44100 * 2 * 2 * 180, compresse: (44100 * 2 * 2 * 180) / 10, comment: 'MP3, environ dix fois plus petit',
+    calcul: '44 100 mesures par seconde × 2 canaux × 2 octets × 180 secondes' },
+  { cle: 'page', nom: 'La page du module « Binaire, octal, hexadécimal »', brut: 99186, compresse: 20823, comment: 'compressée par le serveur avec Brotli',
+    calcul: 'fichier HTML mesuré le 24 décembre 2026' },
+];
+const DEBITS = [1, 8, 30, 100, 1000];
+---
+<div class="anim tailles" data-tailles data-objets={JSON.stringify(OBJETS)} data-debits={JSON.stringify(DEBITS)}>
+  <div class="anim-repli">
+    <ul>
+      {OBJETS.map((o) => (
+        <li><strong>{o.nom}</strong> : {lisible(o.brut)} brute ({o.calcul}), environ {lisible(o.compresse)} {o.comment}.</li>
+      ))}
+    </ul>
+    <p>
+      À 8 mégabits par seconde, la chanson brute met environ 32 secondes à arriver, la version compressée
+      environ 3 secondes.
+    </p>
+  </div>
+
+  <div class="anim-scene" hidden>
+    <div class="anim-cadre">
+      <fieldset class="choix-objet">
+        <legend>Objet</legend>
+        {OBJETS.map((o, i) => (
+          <label><input type="radio" name="tailles-objet" value={o.cle} checked={i === 1} /> {o.nom}</label>
+        ))}
+      </fieldset>
+      <label class="debit">Débit de ta connexion
+        <input type="range" min="0" max={DEBITS.length - 1} value="1" step="1" data-debit />
+        <output data-debit-sortie>8 Mbit/s</output>
+      </label>
+      <div class="barres" aria-hidden="true">
+        <p class="etiquette">Brut <span data-brut></span></p>
+        <div class="barre"><span class="plein brut" data-barre-brut></span></div>
+        <p class="etiquette">Compressé <span data-compresse></span></p>
+        <div class="barre"><span class="plein compresse" data-barre-compresse></span></div>
+      </div>
+      <p class="anim-legende" aria-live="polite"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { activerScene } from '../../../lib/pasapas';
+  import { duree, lisible, lisibleDuree } from '../../../lib/compression';
+
+  interface Objet { cle: string; nom: string; brut: number; compresse: number; comment: string; calcul: string }
+
+  document.querySelectorAll<HTMLElement>('[data-tailles]').forEach((racine) => {
+    activerScene(racine);
+    const objets: Objet[] = JSON.parse(racine.dataset.objets!);
+    const debits: number[] = JSON.parse(racine.dataset.debits!);
+    const curseur = racine.querySelector<HTMLInputElement>('[data-debit]')!;
+    const sortie = racine.querySelector<HTMLOutputElement>('[data-debit-sortie]')!;
+    const legende = racine.querySelector<HTMLElement>('.anim-legende')!;
+    const nomDebit = (d: number) => (d >= 1000 ? `${d / 1000} Gbit/s` : `${d} Mbit/s`);
+
+    function rendre() {
+      const o = objets.find((x) => x.cle === racine.querySelector<HTMLInputElement>('input[name="tailles-objet"]:checked')!.value)!;
+      const d = debits[Number(curseur.value)];
+      sortie.textContent = nomDebit(d);
+      const tb = duree(o.brut, d), tc = duree(o.compresse, d);
+      racine.querySelector('[data-brut]')!.textContent = `${lisible(o.brut)} · ${lisibleDuree(tb)}`;
+      racine.querySelector('[data-compresse]')!.textContent = `${lisible(o.compresse)} · ${lisibleDuree(tc)}`;
+      racine.querySelector<HTMLElement>('[data-barre-brut]')!.style.width = '100%';
+      racine.querySelector<HTMLElement>('[data-barre-compresse]')!.style.width = `${Math.max(0.5, (100 * o.compresse) / o.brut)}%`;
+      const facteur = o.brut / o.compresse;
+      legende.textContent = `${o.nom} : ${lisible(o.brut)} brute (${o.calcul}). À ${nomDebit(d)}, il faut ${lisibleDuree(tb)} pour l’envoyer. ` +
+        `Compressée (${o.comment}) : ${lisible(o.compresse)}, ${facteur.toLocaleString('fr-FR', { maximumFractionDigits: 1 })} fois moins, soit ${lisibleDuree(tc)}.`;
+    }
+    curseur.addEventListener('input', rendre);
+    racine.querySelectorAll('input[name="tailles-objet"]').forEach((r) => r.addEventListener('change', rendre));
+    rendre();
+  });
+</script>
+
+<style>
+  .choix-objet { border: none; padding: 0; margin: 0 0 0.75rem; display: grid; gap: 0.25rem; }
+  .choix-objet legend { font-weight: 600; margin-bottom: 0.25rem; }
+  .choix-objet input, .debit input { accent-color: var(--accent); }
+  .debit { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem; }
+  .debit input { width: 10rem; max-width: 100%; }
+  .debit output { font-family: var(--police-mono); font-weight: 700; }
+  .barres .etiquette { margin: 0.5rem 0 0.2rem; font-size: 0.95rem; }
+  .barres .etiquette span { font-family: var(--police-mono); }
+  .barre { height: 1.2rem; border: 2px solid var(--fg); border-radius: 0.4rem; overflow: hidden; background: var(--bg); }
+  .plein { display: block; height: 100%; transition: width 0.3s ease-out; }
+  .plein.brut { background: var(--ill-serveur); }
+  .plein.compresse { background: var(--ill-client); }
+</style>
