@@ -32,7 +32,7 @@
 ## 2. Points de vigilance
 
 - [ ] **V1** · étape « Qui a inventé l'e-mail ? » : date du programme d'Ayyadurai : 1978 selon lui, 1980 selon Haigh. La page attribue 1978 à Ayyadurai (« affirme ») et ne donne pas la date de Haigh. → à relire
-- [ ] **V2** · étape « Qui a inventé l'e-mail ? » : la page résume « le *Washington Post* … a publié les excuses de son service de médiation » d'après Haigh seulement (« an apology from the newspaper's Ombudsman ») ; la chronique du médiateur n'a pas été lue. → à relire
+- [ ] **V2** · étape « Qui a inventé l'e-mail ? » : la page dit « Selon Haigh, le *Washington Post* … a ensuite publié une mise au point de son service de médiation » (attribution ajoutée à l'intégration, une seule source) (« an apology from the newspaper's Ombudsman ») ; la chronique du médiateur n'a pas été lue. → à relire
 - [ ] **V3** · étape « Spam et hameçonnage », histoire : le spam de DEC repose sur une seule source secondaire (Templeton). La page évite « le premier spam » (« on le cite souvent comme… »). → à relire
 - [ ] **V4** · chiffres et règles de Kaspersky et de Google lus à travers un outil de résumé ([résumé]) : relire les deux pages avant validation. → à relire
 - [ ] **V5** · étape « Prouver qui envoie » : RFC 9989 publiée en mai 2026, trouvée par la redirection du Datatracker ; vérifier sa page d'information sur rfc-editor.org (statut, date). → à relire
