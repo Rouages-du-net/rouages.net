@@ -1,6 +1,285 @@
 {
-  "genere_le": "2026-12-23T12:39:42.197Z",
+  "genere_le": "2026-12-24T12:45:56.991Z",
   "items": [
+    {
+      "titre": "BiblioGenius : cataloguez et faites circuler vos livres librement",
+      "lien": "https://linuxfr.org/news/bibliogenius-cataloguez-et-faites-circuler-vos-livres-librement",
+      "date": "2026-12-24T12:13:48.000Z",
+      "extrait": "",
+      "source_id": "linuxfr",
+      "source": "LinuxFr.org",
+      "themes": [
+        "reseau"
+      ],
+      "modules": [
+        "linux"
+      ],
+      "langue": "fr",
+      "vu_le": "2026-12-24T12:45:56.991Z"
+    },
+    {
+      "titre": "Mistral AI lance Discovery, un laboratoire de recherche scientifique inspiré des Bell Labs",
+      "lien": "https://next.ink/275393/mistral-ai-lance-discovery-un-laboratoire-de-recherche-scientifique-inspire-des-bell-labs/",
+      "date": "2026-12-24T11:26:10.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-24T12:45:56.991Z"
+    },
+    {
+      "titre": "Au cœur de l'April - « Libre à vous ! » du 15 décembre 2026 - Podcasts et références",
+      "lien": "https://linuxfr.org/news/au-coeur-de-l-april-libre-a-vous-du-15-decembre-2026-podcasts-et-references",
+      "date": "2026-12-24T09:55:11.000Z",
+      "extrait": "",
+      "source_id": "linuxfr",
+      "source": "LinuxFr.org",
+      "themes": [
+        "reseau"
+      ],
+      "modules": [
+        "linux"
+      ],
+      "langue": "fr",
+      "vu_le": "2026-12-24T12:45:56.991Z"
+    },
+    {
+      "titre": "IA générative : la quantification des LLM expliquée simplement, avec Qwen4-35B-A3B",
+      "lien": "https://next.ink/275480/ia-generative-la-quantification-des-llm-expliquee-simplement-avec-qwen4-35b-a3b/",
+      "date": "2026-12-24T09:26:05.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-24T12:45:56.991Z"
+    },
+    {
+      "titre": "Hijacked Wikipedia Accounts Push Fake Anna’s Archive on Dozens of Pages",
+      "lien": "https://torrentfreak.com/hijacked-wikipedia-accounts-push-fake-annas-archive-on-dozens-of-pages/",
+      "date": "2026-12-24T08:38:10.000Z",
+      "extrait": "",
+      "source_id": "torrentfreak",
+      "source": "TorrentFreak",
+      "themes": [
+        "savoirs"
+      ],
+      "modules": [
+        "savoirs"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-24T12:45:56.991Z"
+    },
+    {
+      "titre": "Un Mac Classic passe deux ans sur un toit au Canada et il fonctionne toujours",
+      "lien": "https://next.ink/275476/un-mac-classic-passe-deux-ans-sur-un-toit-au-canada-et-il-fonctionne-toujours/",
+      "date": "2026-12-24T07:42:00.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-24T12:45:56.991Z"
+    },
+    {
+      "titre": "☕️ #LIDD : la meilleure manière de jouer à GTA VI",
+      "lien": "https://next.ink/brief-article/lidd-la-meilleure-maniere-de-jouer-a-gta-vi/",
+      "date": "2026-12-24T06:50:22.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-24T12:45:56.991Z"
+    },
+    {
+      "titre": "DNSSEC with ECDSA P-384",
+      "lien": "https://blog.apnic.net/2026/12/24/dnssec-with-ecdsa-p-384/",
+      "date": "2026-12-23T23:17:48.000Z",
+      "extrait": "We conducted tests in parallel of end-user support of DNSSEC using ECDSA P-256 and P-384. The pool of users who use DNS infrastructure that can validate digital signatures signed using ECDSA P-384 is large enough to…",
+      "source_id": "apnic-blog",
+      "source": "APNIC",
+      "themes": [
+        "reseau"
+      ],
+      "modules": [
+        "adresses-ip",
+        "gouvernance-technique"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-24T12:45:56.991Z"
+    },
+    {
+      "titre": "Three of the best: Security",
+      "lien": "https://blog.apnic.net/2026/12/24/three-of-the-best-security-7/",
+      "date": "2026-12-23T22:45:00.000Z",
+      "extrait": "Security advice is everywhere. Evidence is harder to find. These three posts bring data: One measures attacks against APNIC's own sensors; one finds a new amplification vector; and one shows how far an attacker can get…",
+      "source_id": "apnic-blog",
+      "source": "APNIC",
+      "themes": [
+        "reseau"
+      ],
+      "modules": [
+        "adresses-ip",
+        "gouvernance-technique"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-24T12:45:56.991Z"
+    },
+    {
+      "titre": "Building the agentic AI framework",
+      "lien": "http://www.ietf.org/blog/agentproto-wg/",
+      "date": "2026-12-23T20:49:00.000Z",
+      "extrait": "AI agents are increasingly working together, and several of us at IETF are trying to build the standards that will let them do that safely. One of the key efforts is the recently formed agentproto working group, which…",
+      "source_id": "ietf",
+      "source": "IETF",
+      "themes": [
+        "gouvernance",
+        "reseau"
+      ],
+      "modules": [
+        "gouvernance-technique"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-24T12:45:56.991Z"
+    },
+    {
+      "titre": "SliTaz 5.1 : le retour d'une version stable, bureau complet en moins de 100 Mo",
+      "lien": "https://linuxfr.org/news/slitaz-5-1-le-retour-d-une-version-stable-bureau-complet-en-moins-de-100-mo",
+      "date": "2026-12-23T19:20:05.000Z",
+      "extrait": "",
+      "source_id": "linuxfr",
+      "source": "LinuxFr.org",
+      "themes": [
+        "reseau"
+      ],
+      "modules": [
+        "linux"
+      ],
+      "langue": "fr",
+      "vu_le": "2026-12-24T12:45:56.991Z"
+    },
+    {
+      "titre": "Meeting the Moment: A Secure Internet Is a Free Internet",
+      "lien": "https://www.eff.org/deeplinks/2026/12/meeting-moment-secure-internet-free-internet",
+      "date": "2026-12-23T17:50:27.000Z",
+      "extrait": "Even if you’ve only been half-paying attention, you know this has been a landmark year in computer security. We’ve seen days-long outages , the discovery of more critical security bugs than anyone knows what to do…",
+      "source_id": "eff",
+      "source": "Electronic Frontier Foundation",
+      "themes": [
+        "libertes"
+      ],
+      "modules": [],
+      "langue": "en",
+      "vu_le": "2026-12-24T12:45:56.991Z"
+    },
+    {
+      "titre": "Des centaines de fuites de données en 2026, annus horribilis de la cybersécurité",
+      "lien": "https://next.ink/275357/des-centaines-de-fuites-de-donnees-en-2026-annus-horribilis-de-la-cybersecurite/",
+      "date": "2026-12-23T17:05:08.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-24T12:45:56.991Z"
+    },
+    {
+      "titre": "Les vrais experts de Grammarly obtiennent réparation pour leurs doubles IA",
+      "lien": "https://next.ink/275453/les-vrais-experts-de-grammarly-obtiennent-reparation-pour-leurs-doubles-ia/",
+      "date": "2026-12-23T16:34:09.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-24T12:45:56.991Z"
+    },
+    {
+      "titre": "Keeping the EPA’s Public Record Online: Introducing EPA Archive Search",
+      "lien": "https://blog.archive.org/2026/12/23/keeping-the-epas-public-record-online-introducing-epa-archive-search/",
+      "date": "2026-12-23T16:26:41.000Z",
+      "extrait": "The EPA plans to remove online records; the Internet Archive has preserved this valuable scientific and public-interest content and made it available via the Wayback Machine. The new EPA Archive […] The post Keeping…",
+      "source_id": "internet-archive",
+      "source": "Internet Archive",
+      "themes": [
+        "savoirs"
+      ],
+      "modules": [
+        "savoirs"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-24T12:45:56.991Z"
+    },
+    {
+      "titre": "🐱 No AI Overview, Just the Links, Please | EFFector 38.23",
+      "lien": "https://www.eff.org/deeplinks/2026/12/no-ai-overview-just-links-please-effector-3823",
+      "date": "2026-12-23T16:12:15.000Z",
+      "extrait": "Do you ever feel like you're no longer in control of your search bar? These days, when you submit a web search using Google or Bing, you're first shown an AI summary, whether you want one or not. It would be great if…",
+      "source_id": "eff",
+      "source": "Electronic Frontier Foundation",
+      "themes": [
+        "libertes"
+      ],
+      "modules": [],
+      "langue": "en",
+      "vu_le": "2026-12-24T12:45:56.991Z"
+    },
+    {
+      "titre": "Le Portugal passe en « mode alerte » face aux cyberattaques et pointe l’IA du doigt",
+      "lien": "https://next.ink/275365/le-portugal-passe-en-mode-alerte-face-aux-cyberattaques-et-pointe-lia-du-doigt/",
+      "date": "2026-12-23T15:04:12.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-24T12:45:56.991Z"
+    },
+    {
+      "titre": "☕️ Le rachat de Hugging Face sera examiné par Bruxelles à la demande de NVIDIA",
+      "lien": "https://next.ink/brief-article/le-rachat-de-hugging-face-sera-examine-par-bruxelles-a-la-demande-de-nvidia/",
+      "date": "2026-12-23T14:20:11.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-24T12:45:56.991Z"
+    },
     {
       "titre": "INTERNET 2027, celui de l’interopérabilité ?",
       "lien": "https://www.laquadrature.net/2026/12/23/internet-2027-celui-de-linteroperabilite/",
