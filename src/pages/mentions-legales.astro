@@ -56,7 +56,10 @@ import { AUDIENCE_ACTIVE } from '../lib/audience';
   <section aria-labelledby="t-donnees">
     <h2 id="t-donnees">Données personnelles et cookies</h2>
     <p>
-      Ce site ne dépose aucun cookie et ne comporte aucun formulaire. Tes réglages (niveau de lecture, mode « une étape
+      Ce site ne dépose aucun cookie. Son seul formulaire est celui de la recherche : elle se fait dans ton
+      navigateur, mais les mots tapés dans le champ de recherche en haut de page font partie de l'adresse demandée au
+      serveur (<code>/recherche/?q=…</code>) et peuvent figurer, comme toute adresse demandée,
+      dans les journaux techniques de l'hébergeur. Tes réglages (niveau de lecture, mode « une étape
       par écran ») sont gardés dans ton navigateur et ne nous sont jamais envoyés.
       {AUDIENCE_ACTIVE
         ? ' Les visites sont comptées de façon anonyme avec Umami, un logiciel libre que nous hébergeons nous-mêmes : pas de cookie, pas de suivi d’un site à l’autre, et rien n’est compté si ton navigateur demande à ne pas être suivi (« Do Not Track ») ; les données sont conservées 25 mois au plus. Voir la page À propos.'

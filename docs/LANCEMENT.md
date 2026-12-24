@@ -178,12 +178,9 @@ du conteneur) : accueil 97 (LCP 1,0 s, 127 Ko transférés), module phare 94
 - [x] Mentions légales : éditeur (société, siège, RCS, SIRET, TVA, contact,
   directeur de la publication), hébergeur (o2switch, adresse, téléphone,
   site), licences, données personnelles, mesure d'audience. Coordonnées non
-  revérifiées auprès de sources externes pendant cet audit. Détail à
-  corriger par l'éditeur s'il le juge utile : la section « Données
-  personnelles » dit que le site « ne comporte aucun formulaire », alors que
-  l'en-tête a un champ de recherche : la recherche se fait dans le
-  navigateur, mais le formulaire ouvre `/recherche/?q=…`, donc les mots
-  cherchés figurent dans l'adresse demandée au serveur (et dans ses journaux
-  d'accès, comme toute adresse).
+  revérifiées auprès de sources externes pendant cet audit. La section
+  « Données personnelles » ne dit plus « aucun formulaire » : elle signale que
+  les mots cherchés depuis l'en-tête figurent dans l'adresse demandée au
+  serveur (`/recherche/?q=…`), donc dans ses journaux d'accès.
 - [ ] Liens externes : lancer `npm run liens` (la CI le fait le 3 de chaque
   mois) juste avant l'annonce.
