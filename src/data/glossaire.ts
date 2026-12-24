@@ -743,6 +743,7 @@ export const GLOSSAIRE: Record<string, Entree> = {
     definition:
       "Message non sollicité envoyé en masse : publicité, arnaque, logiciel malveillant. Près de la moitié des e-mails envoyés dans le monde en 2025, selon l'éditeur de sécurité Kaspersky.",
     voirAussi: ['hameconnage', 'faux-positif'],
+  },
   compression: {
     terme: 'Compression',
     definition:
