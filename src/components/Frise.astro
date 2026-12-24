@@ -71,8 +71,12 @@ const t = textes(langueDe(Astro.url));
     border: 1px solid currentColor;
     font-size: 0.8rem;
   }
+  /* En petit écran, seul l'intitulé de l'étape courante s'affiche ; les autres
+     restent lus par les lecteurs d'écran (nom du lien, indispensable pour le
+     « ✓ » du bilan dont la pastille est masquée). */
   @media (max-width: 40rem) {
-    .court { display: none; }
-    a[aria-current='step'] .court { display: inline; }
+    a { position: relative; }
+    .court { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    a[aria-current='step'] .court { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
   }
 </style>

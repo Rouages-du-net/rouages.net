@@ -5,6 +5,13 @@ import '@fontsource-variable/bricolage-grotesque';
 import '@fontsource/silkscreen';
 import '../styles/global.css';
 import '../styles/impression.css';
+// Polices du texte, des titres et du menu (sous-ensemble latin) préchargées :
+// sans cela, la page s'affiche d'abord avec la police de secours puis se décale
+// quand elles arrivent (le menu en Silkscreen change la hauteur de l'en-tête :
+// décalage de mise en page de 0,31 mesuré par Lighthouse sur /jeux/).
+import policeTitres from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url';
+import policeMenu from '@fontsource/silkscreen/files/silkscreen-latin-400-normal.woff2?url';
+import policeTexte from '@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2?url';
 import Rouage from '../components/Rouage.astro';
 import { AUDIENCE_ACTIVE, UMAMI_SRC, UMAMI_WEBSITE_ID } from '../lib/audience';
 import { existsSync } from 'node:fs';
@@ -43,7 +50,9 @@ const nomImage = Astro.url.pathname.split('/').filter(Boolean).join('-');
 const imagePage = nomImage && existsSync(`public/og/pages/${nomImage}.png`) ? `/og/pages/${nomImage}.png` : null;
 const imageOg = new URL(imagePage ?? '/og.png', Astro.site).href;
 const altOg = imagePage
-  ? `${title ?? 'Les rouages du net'} : titre sur papier millimétré, avec les rouages du site.`
+  ? en
+    ? `${title ?? 'Les rouages du net'}: title on graph paper, with the site's gears.`
+    : `${title ?? 'Les rouages du net'} : titre sur papier millimétré, avec les rouages du site.`
   : en
     ? 'Les rouages du net: a computer, gears and a server joined by a wire, on graph paper.'
     : 'Les rouages du net : un ordinateur, des rouages et un serveur reliés par un fil, sur papier millimétré.';
@@ -69,6 +78,7 @@ const donnees = {
     <meta name="description" content={description} />
     {interne && <meta name="robots" content="noindex" />}
     {!pageErreur && <link rel="canonical" href={canonique} />}
+    {pageErreur && <meta name="robots" content="noindex" />}
     {traduite && (
       <>
         <link rel="alternate" hreflang="fr" href={new URL(traduite.fr, Astro.site).href} />
@@ -96,6 +106,9 @@ const donnees = {
     {/* Couleur de la barre du navigateur : valeurs de --bg (global.css), une balise meta ne lit pas les variables CSS. */}
     <meta name="theme-color" content="#f5f7ff" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0d1230" media="(prefers-color-scheme: dark)" />
+    <link rel="preload" href={policeTexte} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={policeTitres} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={policeMenu} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

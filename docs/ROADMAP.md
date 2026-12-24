@@ -27,8 +27,8 @@ Principe : **sortir un module phare complet avant d'élargir.**
 - [x] Glossaire : 34 premiers termes, page `/glossaire/`
 - [x] Outils de relecture (24/12/2026) : ordre de priorité et temps estimé par module dans [`relecture/README.md`](relecture/README.md) (`npm run relecture:etat`), version à annoter aux paragraphes numérotés (`npm run relecture:texte`), page interne d'avancement `/relecture/`
 - [ ] Relecture humaine finale (technique et grand public), une fois le site en ligne sur rouages.net
-- [ ] Relever les exemples réels (`dig`, certificat, `curl -I`, protocole HTTP/2 ou HTTP/3, `traceroute`) sur le site en ligne *(premier relevé le 24/11/2026 dans [`sources/entree-a-la-page.md`](sources/entree-a-la-page.md) : site derrière Cloudflare, temporairement ; refait après son retrait les 25-26 novembre et le 22 décembre 2026 ; restent `traceroute` et le certificat vu d'un navigateur, impossibles depuis le conteneur)*
-- [ ] **Lancement public**
+- [ ] Relever le dernier exemple réel : le certificat vu d'un navigateur (émetteur, dates ; impossible depuis le conteneur, dont le proxy présente son propre certificat). *Fait : `dig`, `curl -I`, protocole HTTP/2, `traceroute` (relevés du 24/11, des 25-26/11 et du 22/12/2026 ; `traceroute` relevé par l'équipe les 22 et 24 décembre 2026, voir [`sources/entree-a-la-page.md`](sources/entree-a-la-page.md))*
+- [ ] **Lancement public** (liste de contrôle : [`LANCEMENT.md`](LANCEMENT.md))
 
 ## Phase 2 — Comment marche un ordinateur
 

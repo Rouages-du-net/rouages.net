@@ -23,8 +23,9 @@ import sharp from 'sharp';
 const racine = fileURLToPath(new URL('../../', import.meta.url));
 const DIST = join(racine, 'dist');
 const SORTIE = join(racine, 'public/og/pages');
-// Pages qui ont leur propre image ; l'accueil garde public/og.png.
-const RETENUE = /^\/(modules|vrai-ou-faux|institutions|ia|intelligence-collective|penser-la-technique|notions|glossaire|jeux|veille|recommandation|a-propos|profs)\//;
+// Pages qui ont leur propre image, en français et en anglais (/en/) ; les
+// accueils gardent public/og.png.
+const RETENUE = /^\/(?:en\/)?(modules|vrai-ou-faux|institutions|ia|intelligence-collective|penser-la-technique|notions|glossaire|glossary|jeux|veille|recommandation|a-propos|profs)\//;
 
 export const nomImage = (chemin) => chemin.split('/').filter(Boolean).join('-') || 'accueil';
 
