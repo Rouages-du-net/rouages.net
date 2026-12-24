@@ -3,6 +3,10 @@
 // un ordinateur ») : une horloge très lente (au plus 2 tics par seconde, pour
 // ne pas faire clignoter l'écran) et un calcul : combien de temps faudrait-il
 // pour compter autant de tics qu'un processeur en une seconde ?
+// Bilingue (src/i18n) : textes du balisage selon l'adresse de la page, textes
+// du script selon <html lang>.
+import { langueDe, traduire } from '../../i18n';
+const t = traduire(langueDe(Astro.url));
 interface Props {
   ghz: number; // fréquence d'exemple, sourcée par la page
 }
@@ -11,24 +15,31 @@ const annees = Math.round((ghz * 1e9) / (3600 * 24 * 365.25));
 ---
 <div class="anim horloge" data-horloge data-ghz={ghz}>
   <div class="anim-repli">
+    {t(
     <p>
       Un processeur à {String(ghz).replace('.', ',')} GHz bat {ghz} milliards de tics par
       seconde. Si tu comptais un tic par seconde, sans jamais t'arrêter, il te faudrait environ
       {annees} ans pour compter ce qu'il fait en une seule seconde.
-    </p>
+    </p>,
+    <p>
+      A {ghz} GHz processor beats {ghz} billion ticks per second. If you counted one tick per
+      second, without ever stopping, it would take you about {annees} years to count what it does
+      in a single second.
+    </p>,
+    )}
   </div>
 
   <div class="anim-scene" hidden>
     <div class="anim-cadre ligne">
       <div class="metronome" data-metronome aria-hidden="true"></div>
       <div>
-        <p class="compte"><strong data-tics>0</strong> tics</p>
+        <p class="compte"><strong data-tics>0</strong> {t('tics', 'ticks')}</p>
         <div class="anim-commandes">
-          <button type="button" class="principal" data-action="demarrer">▶ Démarrer</button>
+          <button type="button" class="principal" data-action="demarrer">{t('▶ Démarrer', '▶ Start')}</button>
           <label class="vitesse">Tempo
             <select data-tempo>
-              <option value="1000">1 tic par seconde</option>
-              <option value="500">2 tics par seconde</option>
+              <option value="1000">{t('1 tic par seconde', '1 tick per second')}</option>
+              <option value="500">{t('2 tics par seconde', '2 ticks per second')}</option>
             </select>
           </label>
         </div>
@@ -40,6 +51,9 @@ const annees = Math.round((ghz * 1e9) / (3600 * 24 * 365.25));
 
 <script>
   import { activerScene } from '../../lib/pasapas';
+  import { langueDocument, traduire } from '../../i18n/navigateur';
+
+  const t = traduire(langueDocument());
 
   document.querySelectorAll<HTMLElement>('[data-horloge]').forEach((racine) => {
     activerScene(racine);
@@ -55,11 +69,11 @@ const annees = Math.round((ghz * 1e9) / (3600 * 24 * 365.25));
     const MAX = 20;
 
     const annees = (ghz * 1e9) / (3600 * 24 * 365.25);
-    const fmtGhz = ghz.toLocaleString('fr-FR');
+    const fmtGhz = ghz.toLocaleString(t('fr-FR', 'en-GB'));
     const stop = () => {
       clearInterval(minuterie);
       minuterie = undefined;
-      bouton.textContent = '▶ Démarrer';
+      bouton.textContent = t('▶ Démarrer', '▶ Start');
     };
     const tic = () => {
       n++;
@@ -67,14 +81,18 @@ const annees = Math.round((ghz * 1e9) / (3600 * 24 * 365.25));
       metronome.classList.toggle('droite');
       if (n >= MAX) {
         stop();
-        legende.textContent = `${n} tics en ${Math.round((n * Number(tempo.value)) / 1000)} secondes. Un processeur à ${fmtGhz} GHz en fait ${fmtGhz} milliards par seconde : à ton rythme d'un tic par seconde, il te faudrait environ ${Math.round(annees)} ans, sans dormir, pour compter une seule de ses secondes.`;
+        const secondes = Math.round((n * Number(tempo.value)) / 1000);
+        legende.textContent = t(
+          `${n} tics en ${secondes} secondes. Un processeur à ${fmtGhz} GHz en fait ${fmtGhz} milliards par seconde : à ton rythme d'un tic par seconde, il te faudrait environ ${Math.round(annees)} ans, sans dormir, pour compter une seule de ses secondes.`,
+          `${n} ticks in ${secondes} seconds. A ${fmtGhz} GHz processor makes ${fmtGhz} billion per second: at your pace of one tick per second, it would take you about ${Math.round(annees)} years, without sleeping, to count a single one of its seconds.`,
+        );
       }
     };
     bouton.addEventListener('click', () => {
       if (minuterie !== undefined) return stop();
       if (n >= MAX) n = 0;
       bouton.textContent = '❚❚ Pause';
-      legende.textContent = 'À chaque tic, tous les circuits du processeur avancent d’un pas en même temps.';
+      legende.textContent = t('À chaque tic, tous les circuits du processeur avancent d’un pas en même temps.', 'At every tick, all the processor’s circuits move one step forward at the same time.');
       minuterie = window.setInterval(tic, Number(tempo.value));
     });
     tempo.addEventListener('change', () => {
@@ -83,7 +101,10 @@ const annees = Math.round((ghz * 1e9) / (3600 * 24 * 365.25));
         minuterie = window.setInterval(tic, Number(tempo.value));
       }
     });
-    legende.textContent = `Un processeur actuel bat plusieurs milliards de tics par seconde. Démarre l'horloge, à un rythme humain.`;
+    legende.textContent = t(
+      `Un processeur actuel bat plusieurs milliards de tics par seconde. Démarre l'horloge, à un rythme humain.`,
+      'A modern processor beats several billion ticks per second. Start the clock, at a human pace.',
+    );
   });
 </script>
 

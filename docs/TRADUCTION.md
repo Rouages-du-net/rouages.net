@@ -1,8 +1,9 @@
 # Version anglaise : traduire une page
 
 Le site est en français ; une version anglaise commence (décembre 2026) avec un
-module pilote, « De l'Entrée à la page ». Ce document dit comment elle est
-construite et comment traduire un autre module.
+module pilote, « De l'Entrée à la page », suivi de « Comment marche un
+ordinateur ». Ce document dit comment elle est construite et comment traduire
+un autre module.
 
 ## Principes
 
@@ -98,7 +99,8 @@ Contrôle : le nombre de fichiers `/_astro/` cités par chaque page française d
   `src/pages/en/modules/`.
 - `tests/navigateur/traductions.spec.ts` : sur le site compilé, `lang="en"`,
   `og:locale`, `hreflang` réciproques et lien visible vers l'autre langue ;
-  chaque animation du pilote jouée en anglais, sans libellé français oublié ;
+  chaque animation des modules traduits jouée en anglais, sans libellé français
+  oublié ;
   replis sans JavaScript en anglais ; recherche anglaise limitée aux pages
   anglaises (et l'inverse).
 - Les autres tests navigateur (accessibilité clair et sombre, 1000 et 375 px,
@@ -108,7 +110,17 @@ Contrôle : le nombre de fichiers `/_astro/` cités par chaque page française d
 Non-régression du français : la première traduction (décembre 2026) a été
 vérifiée en relevant, avant et après, le texte visible de toutes les pages
 françaises (avec et sans JavaScript, animations du module jouées pas à pas) :
-seul le lien « English » de l'en-tête des pages traduites a changé.
+seul le lien « English » de l'en-tête des pages traduites a changé. Même
+contrôle pour « Comment marche un ordinateur » (module et labos
+`/labos/ordinateur-*/`, trois niveaux, sans JavaScript, déroulé complet des
+huit animations).
+
+Une bibliothèque partagée par une animation et le navigateur (exemple :
+`src/lib/miniproc.ts`, le mini-processeur) reçoit la langue en paramètre
+(`'fr'` par défaut) et n'importe que `src/i18n/navigateur.ts`. Les textes
+propres à la page anglaise qui viennent de données (échelle des transistors)
+sont rangés à côté des données françaises (`TEXTES_ECHELLE_EN` dans
+`src/data/ordinateur.ts`) et passés au composant par la page anglaise.
 
 ## Recherche
 

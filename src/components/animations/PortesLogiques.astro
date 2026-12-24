@@ -6,19 +6,23 @@
 // Le schéma reprend les symboles usuels (IEEE 91, « formes distinctives ») :
 // deux entrées pour ET, OU, OU exclusif et NON-ET, une seule pour NON ; un
 // rond en sortie signale l'inversion (NON, NON-ET).
+// Bilingue (src/i18n) : textes du balisage selon l'adresse de la page, textes
+// du script selon <html lang> (noms et aides des portes : data-liste).
+import { langueDe, traduire } from '../../i18n';
+const t = traduire(langueDe(Astro.url));
 const portes = [
-  { id: 'et', nom: 'ET', entrees: 2, aide: 'allumée si A et B sont tous les deux allumés' },
-  { id: 'ou', nom: 'OU', entrees: 2, aide: 'allumée si au moins un des deux est allumé' },
-  { id: 'non', nom: 'NON', entrees: 1, aide: "le contraire de son unique entrée, A (B n'est pas branché)" },
-  { id: 'oux', nom: 'OU exclusif', entrees: 2, aide: "allumée si un seul des deux est allumé, pas les deux" },
-  { id: 'nonet', nom: 'NON-ET', entrees: 2, aide: "le contraire de ET : avec elle seule, on peut construire toutes les autres" },
+  { id: 'et', nom: t('ET', 'AND'), entrees: 2, aide: t('allumée si A et B sont tous les deux allumés', 'on if A and B are both on') },
+  { id: 'ou', nom: t('OU', 'OR'), entrees: 2, aide: t('allumée si au moins un des deux est allumé', 'on if at least one of the two is on') },
+  { id: 'non', nom: t('NON', 'NOT'), entrees: 1, aide: t("le contraire de son unique entrée, A (B n'est pas branché)", 'the opposite of its only input, A (B is not connected)') },
+  { id: 'oux', nom: t('OU exclusif', 'XOR'), entrees: 2, aide: t("allumée si un seul des deux est allumé, pas les deux", 'on if only one of the two is on, not both') },
+  { id: 'nonet', nom: t('NON-ET', 'NAND'), entrees: 2, aide: t("le contraire de ET : avec elle seule, on peut construire toutes les autres", 'the opposite of AND: with it alone, you can build all the others') },
 ];
 ---
 <div class="anim portes" data-portes data-liste={JSON.stringify(portes)}>
   <div class="anim-repli">
     <table>
-      <caption>Tables de vérité (1 = allumé, 0 = éteint)</caption>
-      <thead><tr><th scope="col">A</th><th scope="col">B</th><th scope="col">ET</th><th scope="col">OU</th><th scope="col">OU exclusif</th><th scope="col">NON-ET</th></tr></thead>
+      <caption>{t('Tables de vérité (1 = allumé, 0 = éteint)', 'Truth tables (1 = on, 0 = off)')}</caption>
+      <thead><tr><th scope="col">A</th><th scope="col">B</th><th scope="col">{t('ET', 'AND')}</th><th scope="col">{t('OU', 'OR')}</th><th scope="col">{t('OU exclusif', 'XOR')}</th><th scope="col">{t('NON-ET', 'NAND')}</th></tr></thead>
       <tbody>
         <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
         <tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td></tr>
@@ -26,11 +30,11 @@ const portes = [
         <tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td></tr>
       </tbody>
     </table>
-    <p>La porte NON n'a qu'une entrée : elle donne 1 quand A vaut 0, et 0 quand A vaut 1.</p>
+    {t(<p>La porte NON n'a qu'une entrée : elle donne 1 quand A vaut 0, et 0 quand A vaut 1.</p>, <p>The NOT gate has only one input: it gives 1 when A is 0, and 0 when A is 1.</p>)}
   </div>
 
   <div class="anim-scene" hidden>
-    <div class="choix-portes" role="radiogroup" aria-label="Choix de la porte">
+    <div class="choix-portes" role="radiogroup" aria-label={t('Choix de la porte', 'Choice of gate')}>
       {portes.map((p, i) => (
         <button type="button" role="radio" aria-checked={i === 0 ? 'true' : 'false'} data-porte={p.id} class="anim-bouton">{p.nom}</button>
       ))}
@@ -43,30 +47,33 @@ const portes = [
       </div>
       <div class="porte">
         <svg viewBox="0 0 140 100" aria-hidden="true" data-schema></svg>
-        <span data-nom-porte>ET</span>
+        <span data-nom-porte>{portes[0].nom}</span>
       </div>
-      <div class="lampe" data-lampe role="img" aria-label="Lampe éteinte">💡</div>
+      <div class="lampe" data-lampe role="img" aria-label={t('Lampe éteinte', 'Lamp off')}>💡</div>
     </div>
     <p class="anim-legende" aria-live="polite"></p>
 
     <table class="verite">
-      <caption>Table de vérité de la porte choisie</caption>
+      <caption>{t('Table de vérité de la porte choisie', 'Truth table of the chosen gate')}</caption>
       <thead></thead>
       <tbody></tbody>
     </table>
 
     <details class="defi anim-cadre">
-      <summary>Défi : quelle porte à deux entrées donne cette table ?</summary>
-      <p>Sortie attendue pour A B = 00, 01, 10, 11 : <strong data-cible></strong></p>
+      <summary>{t('Défi : quelle porte à deux entrées donne cette table ?', 'Challenge: which two-input gate gives this table?')}</summary>
+      <p>{t('Sortie attendue pour A B = 00, 01, 10, 11 : ', 'Expected output for A B = 00, 01, 10, 11: ')}<strong data-cible></strong></p>
       <div class="reponses"></div>
       <p class="anim-note" data-resultat aria-live="polite"></p>
-      <button type="button" class="anim-bouton" data-action="autre">Un autre défi ↺</button>
+      <button type="button" class="anim-bouton" data-action="autre">{t('Un autre défi ↺', 'Another challenge ↺')}</button>
     </details>
   </div>
 </div>
 
 <script>
   import { activerScene } from '../../lib/pasapas';
+  import { langueDocument, traduire } from '../../i18n/navigateur';
+
+  const t = traduire(langueDocument());
 
   const FONCTIONS: Record<string, (a: number, b: number) => number> = {
     et: (a, b) => a & b,
@@ -111,7 +118,7 @@ const portes = [
       const valeurs: Record<string, number> = { a: entree.a, b: entree.b, s };
       schema.querySelectorAll<SVGPathElement>('[data-fil]').forEach((fil) => fil.classList.toggle('allume', valeurs[fil.dataset.fil!] === 1));
       lampe.classList.toggle('allumee', s === 1);
-      lampe.setAttribute('aria-label', s ? 'Lampe allumée' : 'Lampe éteinte');
+      lampe.setAttribute('aria-label', s ? t('Lampe allumée', 'Lamp on') : t('Lampe éteinte', 'Lamp off'));
       racine.querySelectorAll<HTMLButtonElement>('[data-entree]').forEach((b) => {
         const v = entree[b.dataset.entree as 'a' | 'b'];
         b.setAttribute('aria-pressed', String(v === 1));
@@ -119,15 +126,22 @@ const portes = [
         const debranche = une && b.dataset.entree === 'b';
         b.classList.toggle('inutile', debranche);
         b.disabled = debranche;
-        b.title = debranche ? 'La porte NON n’a qu’une entrée : B n’est pas branché.' : '';
+        b.title = debranche ? t('La porte NON n’a qu’une entrée : B n’est pas branché.', 'The NOT gate has only one input: B is not connected.') : '';
       });
       racine.querySelectorAll<HTMLButtonElement>('[data-porte]').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.porte === porte)));
       legende.textContent = une
-        ? `Porte ${p.nom}, une seule entrée : ${p.aide}. Avec A = ${entree.a}, la lampe est ${s ? 'allumée' : 'éteinte'}.`
-        : `Porte ${p.nom}, deux entrées : ${p.aide}. Avec A = ${entree.a} et B = ${entree.b}, la lampe est ${s ? 'allumée' : 'éteinte'}.`;
+        ? t(
+            `Porte ${p.nom}, une seule entrée : ${p.aide}. Avec A = ${entree.a}, la lampe est ${s ? 'allumée' : 'éteinte'}.`,
+            `${p.nom} gate, one input only: ${p.aide}. With A = ${entree.a}, the lamp is ${s ? 'on' : 'off'}.`,
+          )
+        : t(
+            `Porte ${p.nom}, deux entrées : ${p.aide}. Avec A = ${entree.a} et B = ${entree.b}, la lampe est ${s ? 'allumée' : 'éteinte'}.`,
+            `${p.nom} gate, two inputs: ${p.aide}. With A = ${entree.a} and B = ${entree.b}, the lamp is ${s ? 'on' : 'off'}.`,
+          );
+      const sortie = t('Sortie', 'Output');
       thead.innerHTML = une
-        ? '<tr><th scope="col">A</th><th scope="col">Sortie</th></tr>'
-        : '<tr><th scope="col">A</th><th scope="col">B</th><th scope="col">Sortie</th></tr>';
+        ? `<tr><th scope="col">A</th><th scope="col">${sortie}</th></tr>`
+        : `<tr><th scope="col">A</th><th scope="col">B</th><th scope="col">${sortie}</th></tr>`;
       const lignes = une ? LIGNES.filter(([, b]) => b === 0) : LIGNES;
       tbody.replaceChildren(
         ...lignes.map(([a, b]) => {
@@ -171,10 +185,11 @@ const portes = [
           b.className = 'anim-bouton';
           b.textContent = p.nom;
           b.addEventListener('click', () => {
+            const table = LIGNES.map(([x, y]) => FONCTIONS[p.id](x, y)).join(' ');
             resultat.textContent =
               p.id === secret
-                ? `Bravo : c'est bien la porte ${p.nom}.`
-                : `Pas tout à fait : la porte ${p.nom} donne ${LIGNES.map(([x, y]) => FONCTIONS[p.id](x, y)).join(' ')}.`;
+                ? t(`Bravo : c'est bien la porte ${p.nom}.`, `Well done: it is indeed the ${p.nom} gate.`)
+                : t(`Pas tout à fait : la porte ${p.nom} donne ${table}.`, `Not quite: the ${p.nom} gate gives ${table}.`);
           });
           return b;
         }),

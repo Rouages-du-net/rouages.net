@@ -7,11 +7,11 @@ import Rouage from '../../components/Rouage.astro';
 ---
 <Base
   title="The internet, computing and AI, gear by gear"
-  description="The internet, computing and AI explained with animations, without hiding the real technology. The English version starts with one module: what happens between pressing Enter and seeing a page."
+  description="The internet, computing and AI explained with animations, without hiding the real technology. The English version starts with two modules: what happens between pressing Enter and seeing a page, and how a computer works."
 >
   <p class="tag" data-pagefind-ignore>English version · just beginning</p>
   <h1>Les rouages du net <span class="sous-titre">(“the gears of the net”)</span></h1>
-  <MiseAJour date="2026-12-22" />
+  <MiseAJour date="2026-12-24" />
 
   <p class="chapo">
     What happens between your click and the page? Who decides the rules of the internet? Here, we take the machine
@@ -28,6 +28,17 @@ import Rouage from '../../components/Rouage.astro';
     </p>
   </section>
 
+  <section class="carte" aria-labelledby="titre-module-ordinateur">
+    <Rouage class="rouage-carte" />
+    <h2 id="titre-module-ordinateur"><a href="/en/modules/ordinateur/">How a computer works</a></h2>
+    <p>
+      There is nothing magic about your computer. Follow a single sum, <code>2 + 3</code>, from the transistor to the
+      program: binary, logic gates, the adder, memory, the clock, a mini-processor you can program yourself, and
+      the translation from a programming language to machine code. Eight steps, the same three reading levels, and
+      an animation at every step.
+    </p>
+  </section>
+
   <h2>What is this site?</h2>
   <p>
     <em>Les rouages du net</em> is a French, non-commercial educational site about the internet, computing and AI.
@@ -36,8 +47,8 @@ import Rouage from '../../components/Rouage.astro';
     was last checked. No ads, no cookies, no third-party resources.
   </p>
   <p>
-    The English version is just beginning, with this first module and a <a href="/en/glossary/">glossary</a> of the
-    words it uses. Its examples stay those of the French original: some details (French regulators, site blocking
+    The English version is just beginning, with these first two modules and a <a href="/en/glossary/">glossary</a>
+    of the words they use. Its examples stay those of the French original: some details (French regulators, site blocking
     in France) are about France, and say so.
   </p>
   <p>

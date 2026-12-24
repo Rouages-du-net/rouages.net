@@ -3,48 +3,60 @@
 // ordinateur ») : 1) un verrou SR (deux portes NON-OU rebouclées) qui garde
 // son état une fois l'impulsion relâchée ; 2) une petite mémoire vive de
 // 16 cases adressables, où l'on écrit et lit à une adresse donnée.
+// Bilingue (src/i18n) : textes du balisage selon l'adresse de la page, textes
+// du script selon <html lang>.
+import { langueDe, traduire } from '../../i18n';
+const t = traduire(langueDe(Astro.url));
 ---
 <div class="anim memoire" data-memoire>
   <div class="anim-repli">
+    {t(
     <p>
       Un verrou est fait de deux portes dont la sortie de l'une revient à l'entrée de l'autre.
       Une impulsion sur « Mettre » le fait passer à 1, et il reste à 1 même quand on relâche ;
       une impulsion sur « Effacer » le remet à 0. La mémoire vive est un grand tableau de cases
       numérotées : pour lire ou écrire, on donne le numéro de la case, son adresse.
-    </p>
+    </p>,
+    <p>
+      A latch is made of two gates, the output of each one feeding back into the input of the other.
+      A pulse on “Set” switches it to 1, and it stays at 1 even after you let go; a pulse on “Reset”
+      puts it back to 0. RAM is a big table of numbered cells: to read or write, you give the number
+      of the cell, its address.
+    </p>,
+    )}
   </div>
 
   <div class="anim-scene" hidden>
     <div class="anim-cadre verrou">
-      <h4>1. Un verrou : un bit qui se souvient</h4>
+      <h4>{t('1. Un verrou : un bit qui se souvient', '1. A latch: a bit that remembers')}</h4>
       <div class="ligne">
         <div class="boutons">
-          <button type="button" class="anim-bouton" data-impulsion="mettre">Mettre (S)</button>
-          <button type="button" class="anim-bouton" data-impulsion="effacer">Effacer (R)</button>
+          <button type="button" class="anim-bouton" data-impulsion="mettre">{t('Mettre (S)', 'Set (S)')}</button>
+          <button type="button" class="anim-bouton" data-impulsion="effacer">{t('Effacer (R)', 'Reset (R)')}</button>
         </div>
         <div class="boucle" aria-hidden="true">
-          <span class="porte-nor">NON-OU</span>
+          <span class="porte-nor">{t('NON-OU', 'NOR')}</span>
           <span class="fleches">⇅</span>
-          <span class="porte-nor">NON-OU</span>
+          <span class="porte-nor">{t('NON-OU', 'NOR')}</span>
         </div>
-        <div class="sortie">Sortie Q : <strong data-q>0</strong></div>
+        <div class="sortie">{t('Sortie Q : ', 'Output Q: ')}<strong data-q>0</strong></div>
       </div>
       <p class="anim-note" data-verrou-texte aria-live="polite"></p>
     </div>
 
     <div class="anim-cadre ram">
-      <h4>2. Une mémoire vive de 16 cases</h4>
+      <h4>{t('2. Une mémoire vive de 16 cases', '2. A RAM with 16 cells')}</h4>
       <div class="commandes-ram">
-        <label>Adresse
+        <label>{t('Adresse', 'Address')}
           <select data-adresse>
             {Array.from({ length: 16 }, (_, i) => <option value={i}>{i} ({i.toString(2).padStart(4, '0')})</option>)}
           </select>
         </label>
-        <label>Valeur
+        <label>{t('Valeur', 'Value')}
           <input type="number" min="0" max="255" value="5" data-valeur inputmode="numeric" />
         </label>
-        <button type="button" class="anim-bouton principal" data-action="ecrire">Écrire</button>
-        <button type="button" class="anim-bouton" data-action="lire">Lire</button>
+        <button type="button" class="anim-bouton principal" data-action="ecrire">{t('Écrire', 'Write')}</button>
+        <button type="button" class="anim-bouton" data-action="lire">{t('Lire', 'Read')}</button>
       </div>
       <ol class="cases" start="0">
         {Array.from({ length: 16 }, (_, i) => <li data-case={i}><span class="adr">{i}</span><span class="val">0</span></li>)}
@@ -56,6 +68,9 @@
 
 <script>
   import { activerScene } from '../../lib/pasapas';
+  import { langueDocument, traduire } from '../../i18n/navigateur';
+
+  const t = traduire(langueDocument());
 
   document.querySelectorAll<HTMLElement>('[data-memoire]').forEach((racine) => {
     activerScene(racine);
@@ -75,12 +90,18 @@
         q = b.dataset.impulsion === 'mettre' ? 1 : 0;
         majVerrou(
           avant === q
-            ? `Q valait déjà ${q} : rien ne change. Le verrou garde son état tant qu'il est alimenté.`
-            : `Impulsion reçue : Q passe à ${q}. L'impulsion est finie, mais les deux portes se maintiennent l'une l'autre : le verrou s'en souvient.`,
+            ? t(
+                `Q valait déjà ${q} : rien ne change. Le verrou garde son état tant qu'il est alimenté.`,
+                `Q was already ${q}: nothing changes. The latch keeps its state as long as it has power.`,
+              )
+            : t(
+                `Impulsion reçue : Q passe à ${q}. L'impulsion est finie, mais les deux portes se maintiennent l'une l'autre : le verrou s'en souvient.`,
+                `Pulse received: Q switches to ${q}. The pulse is over, but the two gates hold each other in place: the latch remembers.`,
+              ),
         );
       }),
     );
-    majVerrou("Q vaut 0. Envoie une impulsion « Mettre » : le verrou passera à 1 et y restera.");
+    majVerrou(t("Q vaut 0. Envoie une impulsion « Mettre » : le verrou passera à 1 et y restera.", 'Q is 0. Send a “Set” pulse: the latch will switch to 1 and stay there.'));
 
     // 2. Mémoire vive de 16 cases.
     const memoire = new Array(16).fill(0);
@@ -104,14 +125,20 @@
       memoire[i] = v;
       cases[i].querySelector('.val')!.textContent = String(v);
       surligner(i, 'ecrite');
-      legende.textContent = `Écriture : l'adresse ${i} (${i.toString(2).padStart(4, '0')}) sélectionne une seule case, qui reçoit ${v} (${v.toString(2).padStart(8, '0')}). Les 15 autres ne bougent pas.`;
+      legende.textContent = t(
+        `Écriture : l'adresse ${i} (${i.toString(2).padStart(4, '0')}) sélectionne une seule case, qui reçoit ${v} (${v.toString(2).padStart(8, '0')}). Les 15 autres ne bougent pas.`,
+        `Writing: address ${i} (${i.toString(2).padStart(4, '0')}) selects a single cell, which receives ${v} (${v.toString(2).padStart(8, '0')}). The other 15 do not change.`,
+      );
     });
     racine.querySelector('[data-action="lire"]')!.addEventListener('click', () => {
       const i = Number(adresse.value);
       surligner(i, 'lue');
-      legende.textContent = `Lecture : la case ${i} contient ${memoire[i]}. Lire ne l'efface pas. Mais si l'on coupe le courant, toute la mémoire vive s'efface : c'est pour cela qu'on enregistre ses fichiers sur un stockage (disque, mémoire flash).`;
+      legende.textContent = t(
+        `Lecture : la case ${i} contient ${memoire[i]}. Lire ne l'efface pas. Mais si l'on coupe le courant, toute la mémoire vive s'efface : c'est pour cela qu'on enregistre ses fichiers sur un stockage (disque, mémoire flash).`,
+        `Reading: cell ${i} holds ${memoire[i]}. Reading does not erase it. But if the power goes off, the whole RAM is wiped: that is why you save your files to storage (a disk, flash memory).`,
+      );
     });
-    legende.textContent = 'Choisis une adresse et une valeur, puis écris ; choisis une adresse et lis.';
+    legende.textContent = t('Choisis une adresse et une valeur, puis écris ; choisis une adresse et lis.', 'Choose an address and a value, then write; choose an address and read.');
   });
 </script>
 

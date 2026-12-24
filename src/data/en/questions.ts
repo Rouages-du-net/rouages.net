@@ -35,4 +35,28 @@ export const QUESTIONS_EN: Record<string, QuestionsTraduites> = {
       cadenas: 'The padlock',
     },
   },
+  ordinateur: {
+    questions: [
+      {
+        q: 'How many different values can a byte take?',
+        etape: 'binaire',
+        r: '256 values, from 0 to 255: a byte groups 8 bits, and each bit can be 0 or 1.',
+      },
+      {
+        q: 'When is the output of an XOR (exclusive OR) gate on, and what will it be used for?',
+        etape: 'portes',
+        r: 'The output of the XOR gate is on when only one of the two inputs is on (not both). We will use it to add.',
+      },
+      {
+        q: 'What does the processor do over and over, and what is the program counter for?',
+        etape: 'processeur',
+        r: 'It repeats the same loop endlessly: fetch an instruction from memory, decode it, execute it, then move on to the next one, billions of times a second. The program counter says which memory cell holds the next instruction to read.',
+      },
+    ],
+    titresEtapes: {
+      binaire: 'Everything is a number',
+      portes: 'Logic gates',
+      processeur: 'The processor: fetch, decode, execute',
+    },
+  },
 };

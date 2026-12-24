@@ -1,0 +1,520 @@
+---
+// Traduction anglaise du module « Comment marche un ordinateur »
+// (src/pages/modules/ordinateur.astro). Mêmes faits, mêmes sources et mêmes
+// dates que l'original : à mettre à jour en même temps que lui.
+// Voir docs/TRADUCTION.md.
+import Illustration from '../../../components/Illustration.astro';
+import EnConstruction from '../../../components/EnConstruction.astro';
+import Base from '../../../layouts/Base.astro';
+import Etape from '../../../components/Etape.astro';
+import Terme from '../../../components/Terme.astro';
+import SelecteurNiveau from '../../../components/SelecteurNiveau.astro';
+import Sources from '../../../components/Sources.astro';
+import MiseAJour from '../../../components/MiseAJour.astro';
+import Frise from '../../../components/Frise.astro';
+import ModeLecture from '../../../components/ModeLecture.astro';
+import EnBref from '../../../components/EnBref.astro';
+import Octet from '../../../components/animations/Octet.astro';
+import Transistor from '../../../components/animations/Transistor.astro';
+import PortesLogiques from '../../../components/animations/PortesLogiques.astro';
+import Additionneur from '../../../components/animations/Additionneur.astro';
+import Memoire from '../../../components/animations/Memoire.astro';
+import Horloge from '../../../components/animations/Horloge.astro';
+import MiniProcesseur from '../../../components/animations/MiniProcesseur.astro';
+import Traduction from '../../../components/animations/Traduction.astro';
+import TesteToi from '../../../components/TesteToi.astro';
+import { ECHELLE_TRANSISTORS, TEXTES_ECHELLE_EN } from '../../../data/ordinateur';
+
+const echelle = ECHELLE_TRANSISTORS.map((e) => ({ ...e, texte: TEXTES_ECHELLE_EN[e.nom] ?? e.texte }));
+
+const etapes = [
+  { ancre: 'binaire', court: 'Binary' },
+  { ancre: 'transistor', court: 'The transistor' },
+  { ancre: 'portes', court: 'The gates' },
+  { ancre: 'calcul', court: 'Adding up' },
+  { ancre: 'memoire', court: 'Memory' },
+  { ancre: 'horloge', court: 'The clock' },
+  { ancre: 'processeur', court: 'The processor' },
+  { ancre: 'langages', court: 'Languages' },
+  { ancre: 'bilan', court: 'Your computer', pastille: '✓' },
+];
+---
+<Base
+  title="How a computer works"
+  description="From the transistor to the program: build, floor by floor, a computer that works out 2 + 3."
+>
+  <p class="tag" data-pagefind-ignore>How it works<EnConstruction /></p>
+  <h1>How a computer works</h1>
+  <MiseAJour date="2026-11-29" evolutif="chip foundries, export rules, Unicode versions" />
+  <p class="chapo seulement-debut">
+    There is nothing magic about your computer: it is a stack of very simple mechanisms. Let’s follow a single
+    sum, <code>2 + 3</code>, from tiny switches all the way up to the program. On every floor, you build the
+    part yourself.
+  </p>
+
+  <EnBref>
+    <p>
+      There is nothing magic about a computer: it is a stack of very simple floors, each one built on the one
+      below. It all starts with 0s and 1s, made with transistors, which are tiny switches. Wire them together and
+      you get logic gates; with gates, you can add and remember. A clock sets the pace, and the processor reads
+      and then carries out instructions, one after another. At the very top, languages close to our own are
+      translated into those instructions. The common thread: a single sum, <code>2 + 3</code>, followed from one
+      floor to the next.
+    </p>
+    <ol start="0">
+      <li><a href="#binaire">Everything is a number</a>: how do you write numbers, letters and colours with nothing but 0s and 1s?</li>
+      <li><a href="#transistor">The transistor, a hands-free switch</a>: which physical part makes these 0s and 1s?</li>
+      <li><a href="#portes">Logic gates</a>: how do wired-up switches answer questions like “are both on?”</li>
+      <li><a href="#calcul">Adding up: the adder</a>: how do gates do a sum?</li>
+      <li><a href="#memoire">Remembering: memory</a>: how does a circuit hold on to a 0 or a 1?</li>
+      <li><a href="#horloge">The clock</a>: who sets the pace for all these circuits?</li>
+      <li><a href="#processeur">The processor: fetch, decode, execute</a>: how does the processor follow a program?</li>
+      <li><a href="#langages">From human language to instructions</a>: how does a program written by a human become 0s and 1s?</li>
+    </ol>
+  </EnBref>
+
+  <div class="reglages" data-pagefind-ignore>
+    <SelecteurNiveau />
+    <ModeLecture />
+    <p class="tag" data-pagefind-ignore>Choose your level and how you want to read: you can change at any time.</p>
+  </div>
+
+  <Frise etapes={etapes} />
+
+  <!-- Étape 0 -->
+  <Etape numero={0} titre="Everything is a number" ancre="binaire">
+    <div slot="observer">
+      <p>
+        Click on the 8 bits to switch them on or off. Look at the number in decimal, the sum of the values that are
+        switched on, and the same byte read as a character and as a shade of grey. Then type a word in the box at the
+        bottom: each character becomes one or more bytes. Notice that accented letters take several.
+      </p>
+    </div>
+    <Octet slot="animation" />
+    <p slot="decouverte">
+      Your computer only knows two states: on or off. We write them 1 and 0. And with enough 0s and 1s, you can
+      write anything: numbers, letters, colours, sounds, and even programs.
+    </p>
+    <p slot="curieux">
+      A <Terme id="bit">bit</Terme> is 0 or 1; a <Terme id="octet">byte</Terme> groups 8 bits, which gives 256
+      values (from 0 to 255). Each bit is worth twice its neighbour on the right: 1, 2, 4, 8… up to 128. A letter
+      is a number (65 for “A”), a colour is three numbers (red, green, blue).
+    </p>
+    <p slot="ingenieur">
+      Text is encoded with Unicode, usually in the form called UTF-8: from 1 to 4 bytes per character, the first
+      128 being those of ASCII. Negative numbers use two’s complement; numbers with a decimal point, the IEEE 754
+      standard. Since 0.1 cannot be written exactly in binary (just as 1/3 cannot in decimal), JavaScript works out
+      <code>0.1 + 0.2</code> = <code>0.30000000000000004</code>, like every language that uses these numbers. As of
+      29 November 2026: 99.1% of websites whose encoding is known use UTF-8 (according to W3Techs).
+    </p>
+    <div slot="histoire">
+      <p>
+        In 1703, Leibniz published his <em>Explication de l’arithmétique binaire</em> (Explanation of binary
+        arithmetic), in which he compared his system with the Chinese hexagrams of the <em>Yi Jing</em> (he had
+        found binary before he knew about them). The word <em>bit</em> was suggested around 1947 by John Tukey;
+        <em>byte</em> was born at IBM in 1956 (Werner Buchholz). UTF-8 was devised in 1992 by Ken Thompson and
+        Rob Pike.
+      </p>
+      <p>
+        Binary is a choice, not a law of nature: in the USSR, the <strong>Setun</strong> computer (1958) counted in
+        ternary, with three states.
+      </p>
+    </div>
+    <p slot="decide">
+      The Unicode Consortium gives a number to every character of the writing systems it has registered: as of
+      29 November 2026, version 18.0 (September 2026) counts 172,808 of them, emoji included. And there is still
+      work to do: according to the Script Encoding Initiative at Berkeley, more than 150 writing systems are still
+      waiting for their place. The IEEE sets the standard for numbers with a decimal point (IEEE 754, whose main
+      architect is William Kahan).
+    </p>
+    <p slot="verifie">Type your first name in the animation: accented letters take more bytes than the others. To count in binary, octal and hexadecimal, and switch from one to another, see the module <a href="/modules/bases/" hreflang="fr"><span lang="fr">Compter en binaire, octal et hexadécimal</span></a> (in French).</p>
+    <p slot="mythes">
+      <strong>“The computer thinks in 0s and 1s.”</strong> It does not “think”: 0 and 1 are our way of describing
+      two levels of electrical voltage.
+    </p>
+    <p slot="retenir">
+      A computer only knows two states, written 0 and 1. With enough bits, grouped into bytes of 8, you can write
+      anything: numbers, letters, colours, sounds and programs. It is the program that decides how to read a byte.
+    </p>
+  </Etape>
+
+  <!-- Étape 1 -->
+  <Etape numero={1} titre="The transistor, a hands-free switch" ancre="transistor">
+    <div slot="observer">
+      <p>
+        Click on “Put a voltage on the gate”, then turn it off. Look at the diagram: with a voltage, the current
+        flows between the source and the drain; without one, it does not. That is a 1 or a 0. Then go down to “How
+        many transistors in a chip?”: the bars follow a logarithmic scale, otherwise the 4004’s would be invisible.
+      </p>
+    </div>
+    <Transistor slot="animation" echelle={echelle} />
+    <p slot="decouverte">
+      A <Terme id="transistor">transistor</Terme> is a switch with no moving parts. You control it with electricity
+      instead of a finger: a small voltage on one of its legs, the <em>gate</em>, and the current flows; no voltage,
+      and it does not. Current flowing: 1. Current blocked: 0.
+    </p>
+    <p slot="decouverte">
+      These switches are etched by the billion into silicon. Intel’s first microprocessor, in 1971, had 2,300 of
+      them; a 2024 graphics chip has 208 billion. For decades, that number doubled roughly every two years: this is
+      “Moore’s law”, shown in the second part of the animation.
+    </p>
+    <p slot="curieux">
+      Almost all chips use MOS transistors: a voltage on the <em>gate</em> opens a channel in the silicon, and the
+      current flows between the <em>source</em> and the <em>drain</em>, like a tap.
+    </p>
+    <p slot="curieux">
+      In 1965, Gordon Moore noticed that the number of components per chip roughly doubled every year. In 1975, he
+      revised it: every two years. A law of nature? No: a target that the whole industry worked hard to meet.
+    </p>
+    <p slot="ingenieur">
+      CMOS logic: each gate combines N and P transistors. Process names (“3 nm”) have not measured anything real
+      since the mid-1990s: they are generation names; Intel admitted as much in 2021 by renaming its own.
+    </p>
+    <div slot="histoire">
+      <p>
+        December 1947, at Bell Labs: John Bardeen and Walter Brattain got the first transistor working; in January
+        1948, William Shockley came up with the junction transistor. In 1948, near Paris, Herbert Mataré and
+        Heinrich Welker invented the “transistron” on their own. In 1959, <strong>Mohamed Atalla and Dawon
+        Kahng</strong> made the first working MOS transistor.
+      </p>
+      <p>
+        Jack Kilby (1958) and Robert Noyce (1959) are regarded as the co-inventors of the integrated circuit; Noyce
+        built on Jean Hoerni’s planar process, and other teams, in the United Kingdom or Japan, were looking for the
+        same thing. And behind the chips there are also the hands of the <strong>women who worked in
+        electronics factories</strong>, in Asia, in Mexico and on the Navajo reservation at Shiprock.
+      </p>
+    </div>
+    <div slot="decide">
+      <p>
+        <strong>As of 29 November 2026.</strong> Who makes these billions of transistors? Very few companies. In the
+        second quarter of 2026, Taiwan’s TSMC took about 72% of the revenue of the ten largest foundries. ASML (the
+        Netherlands) is the only company that builds EUV lithography machines.
+      </p>
+      <p>
+        In October 2022, the United States began restricting exports to China of advanced chips and of the machines
+        used to make them, on national security grounds; the Netherlands added rules of its own in 2023. China’s
+        Ministry of Commerce “firmly” opposed them, calling them “technology bullying”. These rules change often.
+      </p>
+    </div>
+    <ul slot="mythes">
+      <li><strong>“A 3 nm chip has 3 nm transistors.”</strong> No: it is a generation name, and no part measures 3 nanometres.</li>
+      <li><strong>“Moore’s law says computing power doubles every 18 months.”</strong> No: it is about the number of components. And Moore himself said so in 1997: “I never said 18 months.”</li>
+    </ul>
+    <p slot="retenir">
+      A transistor is a switch controlled by electricity: a voltage on the gate lets the current through. A chip
+      holds tens of billions of them, and for a long time their number doubled roughly every two years.
+    </p>
+  </Etape>
+
+  <!-- Étape 2 -->
+  <Etape numero={2} titre="Logic gates" ancre="portes">
+    <div slot="observer">
+      <p>
+        Choose a gate (AND, OR, NOT…), then click on switches A and B. Watch whether the lamp comes on, and follow
+        the matching row in the truth table. Finally, open the challenge: from a truth table, find the gate that
+        gives it.
+      </p>
+    </div>
+    <PortesLogiques slot="animation" />
+    <p slot="decouverte">
+      Wire a few transistors together and you get <Terme id="porte-logique">“gates”</Terme>. Each one answers a
+      very simple question: “are both on?” (AND), “is at least one on?” (OR), “the opposite?” (NOT).
+    </p>
+    <p slot="curieux">
+      Every gate has its truth table, which gives the output for every possible input. The exclusive OR (XOR) comes
+      on when only one input is on: we will use it to add. The most surprising part? With the NAND gate alone, you
+      can build all the others.
+    </p>
+    <p slot="ingenieur">
+      A CMOS NAND gate has 4 transistors (two N in series, two P in parallel). Any logic function can be rewritten
+      with NAND gates only, or with NOR gates only.
+    </p>
+    <p slot="histoire">
+      In 1847, and again in 1854, George Boole published a calculus in which <em>true</em> and <em>false</em>
+      combine as in an equation (the version taught today also owes a lot to William Stanley Jevons). In the
+      1930s, three engineers each found, on their own, that switching circuits obey this calculus: <strong>Akira
+      Nakashima</strong> in Japan (with Masao Hanzawa, from 1935–1936), Claude Shannon in the United States
+      (1937–1938) and <strong>Victor Shestakov</strong> in the USSR (published in 1941). It was Shannon’s work,
+      written in English, that spread around the world.
+    </p>
+    <p slot="verifie">Take the challenge in the animation: find the gate from its truth table.</p>
+    <p slot="retenir">
+      Wire a few transistors together and you make logic gates: AND, OR, NOT, XOR. Each one answers a simple
+      question about its inputs. With the NAND gate alone, you can build all the others.
+    </p>
+  </Etape>
+
+  <!-- Étape 3 -->
+  <Etape numero={3} titre="Adding up: the adder" ancre="calcul">
+    <div slot="observer">
+      <p>
+        Click on “2 + 3”, then on “Work it out column by column” a few times. Read the sentence under the table: in
+        each column, you add two bits and the carry, write down a digit and perhaps carry 1, just like at school.
+        Then try “15 + 1”: with 4 bits, the result no longer fits.
+      </p>
+    </div>
+    <Additionneur slot="animation" />
+    <p slot="decouverte">
+      With gates, you can add. You already know the method: it is the column addition you learnt at school, with
+      its carries, but in binary. 1 + 1 = 10: “write 0, carry 1”.
+    </p>
+    <p slot="curieux">
+      A full adder adds two bits and a carry; it is made of two XOR gates, two AND gates and one OR gate. Chain four
+      adders together, each one’s carry going into the next, and you can add two 4-bit numbers.
+    </p>
+    <p slot="ingenieur">
+      A carry that ripples from stage to stage takes time: processors use “carry-lookahead” adders. The adder is
+      part of the arithmetic logic unit (ALU), which can also subtract, compare and combine bits.
+    </p>
+    <p slot="mythes">
+      <strong>“Computers never get a sum wrong.”</strong> They calculate on a fixed number of bits: beyond that,
+      there is an overflow. Try 15 + 1 with 4 bits.
+    </p>
+    <p slot="retenir">
+      With gates, you add in binary exactly as at school, column by column, with carries. But the computer
+      calculates on a fixed number of bits: beyond that, there is an overflow.
+    </p>
+  </Etape>
+
+  <!-- Étape 4 -->
+  <Etape numero={4} titre="Remembering: memory" ancre="memoire">
+    <div slot="observer">
+      <p>
+        At the top, click on “Set (S)” then on “Reset (R)”, and watch output Q. Notice that after the pulse, Q keeps
+        its value: the latch remembers. At the bottom, choose an address and a value, click on “Write”, then on
+        “Read”. Only one cell changes: the one at the address you chose.
+      </p>
+    </div>
+    <Memoire slot="animation" />
+    <p slot="decouverte">
+      Your computer has to remember its data and its program. The trick: two gates that hold each other up. They
+      keep a 0 or a 1 for as long as there is power.
+    </p>
+    <p slot="curieux">
+      This is a flip-flop. Put several side by side and you get <Terme id="registre-processeur">registers</Terme>.
+      <Terme id="memoire-vive">RAM</Terme> (random-access memory) is a huge table of numbered cells: to read or
+      write, you give the number of the cell, its address. RAM is fast but is wiped when you switch off; storage
+      (SSD, hard disk) is slower but keeps the data.
+    </p>
+    <p slot="ingenieur">
+      The RAM in today’s computers is DRAM: one transistor and one tiny capacitor per bit, which drains away on its
+      own. The JEDEC standards require each row to be recharged at least every 64 milliseconds (32 above 85 °C),
+      about fifteen times a second; the controller sends a refresh command every 7.8 microseconds. Caches, which are
+      faster, use SRAM (flip-flops of 6 transistors).
+    </p>
+    <p slot="histoire">
+      The flip-flop was patented in 1918 by William Eccles and Frank Jordan, using vacuum tubes. The one-transistor
+      DRAM cell was devised in 1966 at IBM by Robert Dennard.
+    </p>
+    <p slot="retenir">
+      Two gates that hold each other up keep a 0 or a 1: that is a flip-flop. RAM is a big table of cells numbered by
+      their address; it is wiped when the power goes off.
+    </p>
+  </Etape>
+
+  <!-- Étape 5 -->
+  <Etape numero={5} titre="The clock" ancre="horloge">
+    <div slot="observer">
+      <p>
+        Click on “Start” and let it count a few ticks, at a human pace. Read the sentence under the counter: it
+        compares your pace with a processor’s, which makes billions of ticks per second. At every tick, all the
+        circuits move one step forward at the same time.
+      </p>
+    </div>
+    <Horloge slot="animation" ghz={3} />
+    <p slot="decouverte">
+      A <Terme id="horloge">clock</Terme> sets the pace, like a metronome. At every “tick”, all the circuits move one
+      step forward. And a recent processor beats several billion ticks per second.
+    </p>
+    <p slot="curieux">
+      Frequency is measured in hertz: 1 hertz is one tick per second; 1 gigahertz, a billion. The 4004 of 1971 ran
+      at 740,000 hertz; a recent desktop processor, between 3 and 6 billion. But since the mid-2000s, frequency has
+      hardly gone up: beyond that, chips get too hot. Instead, the number of processing cores goes up.
+    </p>
+    <p slot="ingenieur">
+      The maximum frequency depends on the slowest path between two flip-flops: the signal must have crossed every
+      gate before the next tick. So processors split each instruction into stages (a pipeline) and adjust their
+      frequency to the load and the temperature.
+    </p>
+    <p slot="verifie">
+      On Linux, <code>lscpu</code> shows the number of cores and, most of the time, the frequency; on Windows and
+      macOS, look at the system information.
+    </p>
+    <p slot="retenir">
+      The clock sets the pace: at every tick, all the circuits move one step forward. A recent processor beats
+      billions of ticks per second, but frequency has hardly gone up for years: instead, more cores are added.
+    </p>
+  </Etape>
+
+  <!-- Étape 6 -->
+  <Etape numero={6} titre="The processor: fetch, decode, execute" ancre="processeur">
+    <div slot="observer">
+      <p>
+        Keep the “2 + 3” program and click on “Next phase”: watch the processor go through “Fetch”, “Decode” and
+        “Execute”, and the registers change. Follow the program counter, which points to the next cell to read. In
+        the memory, the last column shows that the same cell can be read as an instruction or as a number.
+      </p>
+    </div>
+    <MiniProcesseur slot="animation" />
+    <p slot="decouverte">
+      The <Terme id="processeur">processor</Terme> reads an instruction from memory, works out what it asks for,
+      carries it out, then moves on to the next one. And it starts again, over and over, billions of times a second.
+    </p>
+    <p slot="curieux">
+      The program counter says which cell holds the next instruction. The program and the data are stored in the
+      same memory (the so-called “von Neumann” architecture): a cell can be read as an instruction or as a number
+      (look at the last column of the animation). Jumps make it possible to repeat (loops) or to choose
+      (conditions).
+    </p>
+    <p slot="ingenieur">
+      This mini-processor has 7 instructions (a 4-bit operation code) and 16 addresses. A real instruction set (x86,
+      ARM, RISC-V) has dozens to hundreds, with many registers, a stack and interrupts; and processors carry out
+      several instructions at once.
+    </p>
+    <div slot="histoire">
+      <p>
+        In 1945, John von Neumann signed a report describing a computer that kept its program and its data in the
+        same memory. At least some of these ideas came from the ENIAC team (J. Presper Eckert, John Mauchly and
+        others), and who deserves the credit is still debated: hence the name “so-called” von Neumann architecture.
+        On 21 June 1948, in Manchester, the small “Baby” machine ran a program stored in its electronic memory. As
+        early as April 1948, the converted ENIAC, following plans drawn up by <strong>Adele Goldstine</strong> among
+        others, had run a program in this new style (stored, in its case, in a memory that could only be read), a
+        simulation carried out with <strong>Klára von Neumann</strong>.
+      </p>
+      <Illustration id="masatoshi-shima-stan-mazor" />
+      <p>
+        The Intel 4004 (1971), often described as the first microprocessor, was the work of a team: Ted Hoff and
+        Stanley Mazor, <strong>Federico Faggin</strong>, who came from Italy and designed the chip, and
+        <strong>Masatoshi Shima</strong>, an engineer at the Japanese company Busicom.
+      </p>
+      <Illustration id="sophie-wilson" />
+      <p>
+        <strong>Kateryna Yushchenko</strong>, in Soviet Ukraine, proposed in 1958, with Volodymyr Korolyuk, a
+        language in which a cell can hold the address of another cell. <strong>Sophie Wilson</strong> designed the
+        instruction set of the ARM processor in 1983–1985, with Steve Furber.
+      </p>
+    </div>
+    <p slot="decide">
+      Each family of processors has its own instruction set: x86 descends from the Intel 8086 (1978); ARM was
+      designed in the United Kingdom; RISC-V, born at Berkeley in 2010, is an <strong>open</strong> instruction set
+      that anyone can use without paying royalties, run since 2020 by an association based in Switzerland. Open
+      does not mean that RISC-V chips are free: only the description of the instructions is.
+    </p>
+    <p slot="verifie">Change a cell in the memory and run it again: write your own program!</p>
+    <p slot="retenir">
+      The processor repeats the same loop endlessly: fetch an instruction from memory, decode it, execute it, then
+      move on to the next. Program and data are stored in the same memory.
+    </p>
+  </Etape>
+
+  <!-- Étape 7 -->
+  <Etape numero={7} titre="From human language to instructions" ancre="langages">
+    <div slot="observer">
+      <p>
+        Click on “Next” to go down the floors: the Python line <code>total = 2 + 3</code>, then assembly language,
+        then machine code. Start again choosing “A real RISC-V processor”: the instructions change, and each one
+        takes 32 bits instead of 8. The same idea has to be translated differently for each processor.
+      </p>
+    </div>
+    <Traduction slot="animation" />
+    <p slot="decouverte">
+      Nobody writes 0s and 1s directly. We write in languages closer to our own, and then a program translates
+      them into instructions for the processor.
+    </p>
+    <p slot="curieux">
+      Closest to the machine, assembly language gives a name to each instruction. Higher up, languages like Python
+      or C are translated by a <Terme id="compilateur">compiler</Terme> (before the program runs) or an interpreter
+      (while it runs). And above all that, the operating system (Windows, Linux, macOS…) shares the processor and
+      the memory between programs; to talk to each device, it relies on a driver.
+    </p>
+    <p slot="ingenieur">
+      A compiler analyses the text, turns it into an intermediate representation, optimises it (here it would work
+      out <code>2 + 3</code> in advance), then produces the machine code for the target processor.
+    </p>
+    <div slot="histoire">
+      <p>
+        In 1947, during a stay in Princeton, <strong>Kathleen Britten (Booth)</strong> and Andrew Booth, from London,
+        proposed a “contracted notation” for writing their machine’s orders; in 1949, in Cambridge, David Wheeler’s
+        <em>initial orders</em> automatically translated abbreviations into binary for the EDSAC. These two pieces of
+        work foreshadow assembly languages: the idea has several mothers and fathers.
+      </p>
+      <Illustration id="grace-hopper" />
+      <p>
+        Konrad Zuse devised Plankalkül between 1942 and 1945 (published in full in 1972). <strong>Grace
+        Hopper</strong> wrote one of the first “compilers” in 1952 (in the sense of the time, an assembler of
+        subroutines); in Soviet Ukraine, <strong>Kateryna Yushchenko</strong> and Volodymyr Korolyuk created the
+        Address language (1958); in 1957, IBM launched FORTRAN, designed by John Backus’s team, which included
+        <strong>Lois Haibt</strong>. And as early as 1843, <strong>Ada Lovelace</strong> had published an algorithm
+        meant for a machine.
+      </p>
+    </div>
+    <p slot="retenir">
+      Nobody writes in 0s and 1s: we write in a language close to our own, which a compiler or an interpreter
+      translates into instructions for the processor. Each family of processors has its own instruction set.
+    </p>
+  </Etape>
+
+  <section class="final" id="bilan" data-ecran aria-labelledby="titre-final">
+    <h2 id="titre-final">And what about your own computer?</h2>
+    <p>Each line of a spec sheet matches a step you now know.</p>
+    <table>
+      <thead><tr><th scope="col">On the spec sheet</th><th scope="col">What it is</th></tr></thead>
+      <tbody>
+        <tr><td>8-core processor, 3.5 GHz</td><td><a href="#horloge">5 — The clock</a> and <a href="#processeur">6 — The processor</a>: 8 processors in one chip, 3.5 billion ticks per second.</td></tr>
+        <tr><td>16 GB of RAM</td><td><a href="#memoire">4 — Memory</a>: about 16 billion cells of one byte.</td></tr>
+        <tr><td>512 GB SSD</td><td><a href="#memoire">4 — Memory</a>: storage, which keeps the data once switched off.</td></tr>
+        <tr><td>“3 nm” process</td><td><a href="#transistor">1 — The transistor</a>: a generation name, not a real measurement.</td></tr>
+        <tr><td>x86 or ARM architecture</td><td><a href="#processeur">6 — The processor</a>: the list of instructions it understands.</td></tr>
+      </tbody>
+    </table>
+
+  <TesteToi slug="ordinateur" />
+
+  <Sources
+    verifie="2026-11-29"
+    sources={[
+      { auteur: 'Computer History Museum', titre: 'The Silicon Engine (a timeline of semiconductors)', url: 'https://www.computerhistory.org/siliconengine/', archive: 'https://web.archive.org/web/20261111005328/https://www.computerhistory.org/siliconengine/', type: 'site', langue: 'en' },
+      { auteur: 'Nobel Foundation', titre: 'The Nobel Prize in Physics 1956 (the transistor)', url: 'https://www.nobelprize.org/prizes/physics/1956/summary/', archive: 'https://web.archive.org/web/20261129113248/https://www.nobelprize.org/prizes/physics/1956/summary/', type: 'primaire', langue: 'en' },
+      { auteur: 'Nobel Foundation', titre: 'The Nobel Prize in Physics 2000 (the integrated circuit)', url: 'https://www.nobelprize.org/prizes/physics/2000/summary/', archive: 'https://web.archive.org/web/20261117194921/https://www.nobelprize.org/prizes/physics/2000/summary/', type: 'primaire', langue: 'en' },
+      { auteur: 'T. Haigh, M. Priestley, C. Rope', titre: 'Reconsidering the Stored-Program Concept (IEEE Annals of the History of Computing)', url: 'https://tomandmaria.com/Tom/Writing/ReconsideringTheStoredProgramConcept.pdf', archive: 'https://web.archive.org/web/20260921072259/https://tomandmaria.com/Tom/Writing/ReconsideringTheStoredProgramConcept.pdf', type: 'recherche', annee: 2014, langue: 'en' },
+      { auteur: 'Unicode Consortium', titre: 'Unicode 18.0', url: 'https://www.unicode.org/versions/latest/', archive: 'https://web.archive.org/web/20261213151648/https://www.unicode.org/versions/latest/', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'Gordon E. Moore', titre: 'Cramming more components onto integrated circuits (Electronics)', url: 'https://download.intel.com/newsroom/2023/manufacturing/moores-law-electronics.pdf', archive: 'https://web.archive.org/web/20260925172944/https://download.intel.com/newsroom/2023/manufacturing/moores-law-electronics.pdf', type: 'primaire', annee: 1965, langue: 'en' },
+      { auteur: 'Intel', titre: 'Intel 4 Versus Intel 7 and Intel Process Technology Naming', url: 'https://www.intel.com/content/www/us/en/support/articles/000097598.html', type: 'primaire', langue: 'en' },
+      { auteur: 'Apple', titre: 'Apple unveils M3, M3 Pro, and M3 Max', url: 'https://www.apple.com/newsroom/2023/10/apple-unveils-m3-m3-pro-and-m3-max-the-most-advanced-chips-for-a-personal-computer/', archive: 'https://web.archive.org/web/20261119081435/https://www.apple.com/newsroom/2023/10/apple-unveils-m3-m3-pro-and-m3-max-the-most-advanced-chips-for-a-personal-computer/', type: 'primaire', annee: 2023, langue: 'en' },
+      { auteur: 'Nvidia', titre: 'NVIDIA Blackwell Architecture', url: 'https://www.nvidia.com/en-us/data-center/technologies/blackwell-architecture/', archive: 'https://web.archive.org/web/20261127041939/https://www.nvidia.com/en-us/data-center/technologies/blackwell-architecture/', type: 'primaire', langue: 'en' },
+      { auteur: 'TrendForce', titre: 'Foundry ranking, second quarter of 2026', url: 'https://www.trendforce.com/presscenter/news/20260909-13225.html', archive: 'https://web.archive.org/web/20261030214257/https://www.trendforce.com/presscenter/news/20260909-13225.html', type: 'presse', annee: 2026, langue: 'en' },
+      { auteur: 'G. W. Leibniz', titre: "Explication de l'arithmétique binaire (explanation of binary arithmetic; facsimile on HAL)", url: 'https://hal.science/ads-00104781', archive: 'https://web.archive.org/web/20250822022201/https://hal.science/ads-00104781', type: 'primaire', annee: 1703 },
+      { auteur: 'F. Yergeau', titre: 'RFC 3629 — UTF-8', url: 'https://www.rfc-editor.org/rfc/rfc3629.txt', archive: 'https://web.archive.org/web/20261127072047/https://www.rfc-editor.org/rfc/rfc3629.txt', type: 'primaire', annee: 2003, langue: 'en' },
+      { auteur: 'W3Techs', titre: 'Usage statistics of character encodings for websites (checked on 29 November 2026)', url: 'https://w3techs.com/technologies/overview/character_encoding', type: 'site', annee: 2026, langue: 'en' },
+      { auteur: 'MacTutor (St Andrews)', titre: 'The Booth-Britten 1947 reports', url: 'https://mathshistory.st-andrews.ac.uk/Extras/Booth-Britten_reports/', archive: 'https://web.archive.org/web/20261122061546/https://mathshistory.st-andrews.ac.uk/Extras/Booth-Britten_reports/', type: 'recherche', langue: 'en' },
+      { auteur: 'IBM', titre: 'Fortran (IBM History)', url: 'https://www.ibm.com/history/fortran', archive: 'https://web.archive.org/web/20261118021612/https://www.ibm.com/history/fortran', type: 'site', langue: 'en' },
+      { auteur: 'Lisa Nakamura', titre: 'Indigenous Circuits: Navajo Women and the Racialization of Early Electronic Manufacture (American Quarterly)', url: 'https://muse.jhu.edu/article/563663', archive: 'https://web.archive.org/web/20250809200814/https://muse.jhu.edu/article/563663', type: 'recherche', annee: 2014, langue: 'en' },
+      { auteur: 'Computer History Museum', titre: 'Sophie Wilson (Fellow)', url: 'https://computerhistory.org/profile/sophie-wilson/', archive: 'https://web.archive.org/web/20260930121840/https://computerhistory.org/profile/sophie-wilson/', type: 'site', langue: 'en' },
+      { auteur: 'MDN', titre: 'Number.EPSILON (precision of floating-point numbers)', url: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/EPSILON', archive: 'https://web.archive.org/web/20261120031854/https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/EPSILON', type: 'site', langue: 'en' },
+      { auteur: 'Script Encoding Initiative (UC Berkeley)', titre: 'About us (writing systems missing from Unicode)', url: 'https://sei.berkeley.edu/about-us/', archive: 'https://web.archive.org/web/20260901064159/https://sei.berkeley.edu/about-us/', type: 'recherche', langue: 'en' },
+      { auteur: 'P. Nair, C.-C. Chou, M. K. Qureshi', titre: 'A Case for Refresh Pausing in DRAM Memory Systems (HPCA; the 64 ms JEDEC refresh)', url: 'https://fast.cc.gatech.edu/papers/HPCA_2013_1.pdf', archive: 'https://web.archive.org/web/20241219160758/https://fast.cc.gatech.edu/papers/HPCA_2013_1.pdf', type: 'recherche', annee: 2013, langue: 'en' },
+      { auteur: 'Scientific American', titre: 'Gordon E. Moore, part 2 (interview: “I never said 18 months”)', url: 'https://www.scientificamerican.com/article/gordon-e-moore-part-2/', archive: 'https://web.archive.org/web/20240719140633/https://www.scientificamerican.com/article/gordon-e-moore-part-2/', type: 'presse', annee: 1997, langue: 'en' },
+      { auteur: 'T. Sterling (Reuters)', titre: 'ASML extends chipmaking dominance as customers embrace High NA (“no commercial rival in EUV”)', url: 'https://www.thestar.com.my/tech/tech-news/2026/09/14/analysis-asml-extends-chipmaking-dominance-as-customers-embrace-high-na', archive: 'https://web.archive.org/web/20260920104034/https://www.thestar.com.my/tech/tech-news/2026/09/14/analysis-asml-extends-chipmaking-dominance-as-customers-embrace-high-na', type: 'presse', annee: 2026, langue: 'en' },
+      { auteur: 'People’s Daily', titre: 'China opposes new U.S. export controls on semiconductor chips (Ministry of Commerce spokesperson, 10 October 2022)', url: 'https://en.people.cn/n3/2022/1011/c90000-10156382.html', archive: 'https://web.archive.org/web/20221025080754/http://en.people.cn/n3/2022/1011/c90000-10156382.html', type: 'presse', annee: 2022, langue: 'en' },
+      { auteur: 'J. L. Hennessy, D. A. Patterson', titre: 'A New Golden Age for Computer Architecture (Communications of the ACM 62(2))', url: 'https://doi.org/10.1145/3282307', type: 'recherche', annee: 2019, langue: 'en' },
+      { auteur: 'N. P. Brusentsov, H. Ramil Alvarez (Moscow State University)', titre: 'Троичные ЭВМ « Сетунь » и « Сетунь 70 » (the ternary computers Setun and Setun-70)', url: 'https://ternarycomp.cs.msu.ru/Papers/Petroz.pdf', archive: 'https://web.archive.org/web/20240405092530/https://ternarycomp.cs.msu.ru/Papers/Petroz.pdf', type: 'primaire', langue: 'ru' },
+      { auteur: 'S. Burris, M. Jackson (Stanford Encyclopedia of Philosophy)', titre: 'George Boole', url: 'https://plato.stanford.edu/entries/boole/', type: 'recherche', annee: 2026, langue: 'en' },
+      { auteur: 'IPSJ Computer Museum', titre: 'Nakashima Akira', url: 'https://museum.ipsj.or.jp/en/pioneer/a-naka.html', archive: 'https://web.archive.org/web/20260615210513/https://museum.ipsj.or.jp/en/pioneer/a-naka.html', type: 'site', langue: 'en' },
+      { auteur: 'R. Brewster (IEEE Spectrum)', titre: 'Re-creating the First Flip-Flop (Eccles and Jordan’s flip-flop, 1918)', url: 'https://spectrum.ieee.org/recreating-the-first-flipflop', archive: 'https://web.archive.org/web/20260924044111/https://spectrum.ieee.org/recreating-the-first-flipflop', type: 'presse', annee: 2018, langue: 'en' },
+      { auteur: 'A. Waterman, Y. Lee, D. A. Patterson, K. Asanović', titre: 'The RISC-V Instruction Set Manual, Volume I (report UCB/EECS-2011-62)', url: 'https://www2.eecs.berkeley.edu/Pubs/TechRpts/2011/EECS-2011-62.html', archive: 'https://web.archive.org/web/20260922215342/https://www2.eecs.berkeley.edu/Pubs/TechRpts/2011/EECS-2011-62.html', type: 'primaire', annee: 2011, langue: 'en' },
+      { auteur: 'RISC-V International', titre: 'About RISC-V International (History of RISC-V)', url: 'https://riscv.org/about/', archive: 'https://web.archive.org/web/20261004170855/https://riscv.org/about/', type: 'primaire', langue: 'en' },
+      { auteur: 'Bureau of Industry and Security (United States)', titre: 'Commerce Implements New Export Controls on Advanced Computing and Semiconductor Manufacturing Items to the PRC (7 October 2022)', url: 'https://www.bis.gov/press-release/commerce-implements-new-export-controls-advanced-computing-semiconductor-manufacturing-items-peoples', type: 'primaire', annee: 2022, langue: 'en' },
+    ]}
+  />
+  </section>
+</Base>
+
+<style>
+  .chapo { font-size: 1.15rem; max-width: var(--mesure); }
+  .reglages { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin: 2rem 0 2.5rem; }
+  .reglages .tag { margin: 0; }
+  .final { padding: 3.5rem 0 2rem; border-top: 1px solid var(--border); scroll-margin-top: 4.5rem; }
+  .final > p { max-width: var(--mesure); }
+  table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+  th, td { text-align: left; padding: 0.5rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+</style>

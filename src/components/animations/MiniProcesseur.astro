@@ -4,60 +4,71 @@
 // programme, 7 instructions. On avance phase par phase (chercher, décoder,
 // exécuter), instruction par instruction, ou au rythme d'une horloge
 // réglable. La mémoire est modifiable : on peut écrire son propre programme.
+// Bilingue (src/i18n) : textes du balisage selon l'adresse de la page, textes
+// du script selon <html lang> ; noms d'instructions et journal : src/lib/miniproc.ts.
 import { OPS, PROGRAMMES } from '../../lib/miniproc';
+import { langueDe, traduire } from '../../i18n';
+const t = traduire(langueDe(Astro.url));
 ---
 <div class="anim proc" data-proc>
   <div class="anim-repli">
+    {t(
     <p>
       Programme « 2 + 3 » : la case 0 contient « CHARGE 14 » (l'accumulateur reçoit 2), la
       case 1 « AJOUTE 15 » (il vaut alors 5), la case 2 « RANGE 13 » (le résultat 5 est rangé
       dans la case 13), la case 3 « STOP ». Pour chaque instruction, le processeur la cherche
       en mémoire, la décode, puis l'exécute.
-    </p>
+    </p>,
+    <p>
+      The “2 + 3” program: cell 0 holds “LOAD 14” (the accumulator receives 2), cell 1 “ADD 15”
+      (it is then 5), cell 2 “STORE 13” (the result, 5, is stored in cell 13), cell 3 “STOP”. For
+      each instruction, the processor fetches it from memory, decodes it, then executes it.
+    </p>,
+    )}
   </div>
 
   <div class="anim-scene" hidden>
     <div class="barre">
-      <label>Programme
+      <label>{t('Programme', 'Program')}
         <select data-programme>
-          {Object.entries(PROGRAMMES).map(([id, p]) => <option value={id}>{p.nom}</option>)}
+          {Object.entries(PROGRAMMES).map(([id, p]) => <option value={id}>{t(p.nom, p.nomEn)}</option>)}
         </select>
       </label>
       <p class="anim-note description"></p>
     </div>
 
     <div class="grille">
-      <section class="anim-cadre cpu" aria-label="Processeur">
-        <h4>Processeur</h4>
+      <section class="anim-cadre cpu" aria-label={t('Processeur', 'Processor')}>
+        <h4>{t('Processeur', 'Processor')}</h4>
         <div class="phases" aria-hidden="true">
-          <span data-phase="chercher">Chercher</span>
-          <span data-phase="decoder">Décoder</span>
-          <span data-phase="executer">Exécuter</span>
+          <span data-phase="chercher">{t('Chercher', 'Fetch')}</span>
+          <span data-phase="decoder">{t('Décoder', 'Decode')}</span>
+          <span data-phase="executer">{t('Exécuter', 'Execute')}</span>
         </div>
         <dl class="registres">
-          <dt>Compteur de programme</dt><dd data-reg="cp"></dd>
-          <dt>Registre d'instruction</dt><dd data-reg="ri"></dd>
-          <dt>Accumulateur</dt><dd data-reg="acc"></dd>
-          <dt>Cycles</dt><dd data-reg="cycles"></dd>
+          <dt>{t('Compteur de programme', 'Program counter')}</dt><dd data-reg="cp"></dd>
+          <dt>{t("Registre d'instruction", 'Instruction register')}</dt><dd data-reg="ri"></dd>
+          <dt>{t('Accumulateur', 'Accumulator')}</dt><dd data-reg="acc"></dd>
+          <dt>{t('Cycles', 'Cycles')}</dt><dd data-reg="cycles"></dd>
         </dl>
         <details class="jeu">
-          <summary>Les 7 instructions</summary>
+          <summary>{t('Les 7 instructions', 'The 7 instructions')}</summary>
           <ul>
-            {OPS.map((o) => <li><code>{o.code.toString(2).padStart(4, '0')}</code> {o.nom} : {o.aide}</li>)}
+            {OPS.map((o) => t(<li><code>{o.code.toString(2).padStart(4, '0')}</code> {o.nom} : {o.aide}</li>, <li><code>{o.code.toString(2).padStart(4, '0')}</code> {o.nomEn}: {o.aideEn}</li>))}
           </ul>
         </details>
       </section>
 
-      <section class="anim-cadre memoire" aria-label="Mémoire">
-        <h4>Mémoire <small>(modifiable)</small></h4>
+      <section class="anim-cadre memoire" aria-label={t('Mémoire', 'Memory')}>
+        <h4>{t('Mémoire', 'Memory')} <small>{t('(modifiable)', '(editable)')}</small></h4>
         <table>
-          <thead><tr><th scope="col">Case</th><th scope="col">Bits</th><th scope="col">Valeur</th><th scope="col">Lue comme instruction</th></tr></thead>
+          <thead><tr><th scope="col">{t('Case', 'Cell')}</th><th scope="col">Bits</th><th scope="col">{t('Valeur', 'Value')}</th><th scope="col">{t('Lue comme instruction', 'Read as an instruction')}</th></tr></thead>
           <tbody>
             {Array.from({ length: 16 }, (_, i) => (
               <tr data-case={i}>
                 <th scope="row">{i}</th>
                 <td class="bits"></td>
-                <td><input type="number" min="0" max="255" inputmode="numeric" aria-label={`Valeur de la case ${i}`} /></td>
+                <td><input type="number" min="0" max="255" inputmode="numeric" aria-label={t(`Valeur de la case ${i}`, `Value of cell ${i}`)} /></td>
                 <td class="sens"></td>
               </tr>
             ))}
@@ -69,11 +80,11 @@ import { OPS, PROGRAMMES } from '../../lib/miniproc';
     <p class="anim-legende" aria-live="polite"></p>
 
     <div class="anim-commandes">
-      <button type="button" data-action="phase">Phase suivante ▶</button>
-      <button type="button" data-action="instruction">Instruction suivante ▶▶</button>
-      <button type="button" data-action="lancer" class="principal">▶ Lancer l'horloge</button>
-      <button type="button" data-action="reinitialiser">↺ Réinitialiser</button>
-      <label class="vitesse">Horloge
+      <button type="button" data-action="phase">{t('Phase suivante ▶', 'Next phase ▶')}</button>
+      <button type="button" data-action="instruction">{t('Instruction suivante ▶▶', 'Next instruction ▶▶')}</button>
+      <button type="button" data-action="lancer" class="principal">{t("▶ Lancer l'horloge", '▶ Start the clock')}</button>
+      <button type="button" data-action="reinitialiser">{t('↺ Réinitialiser', '↺ Reset')}</button>
+      <label class="vitesse">{t('Horloge', 'Clock')}
         <input type="range" min="1" max="12" value="3" data-vitesse aria-describedby="vitesse-valeur" />
         <span id="vitesse-valeur" data-vitesse-valeur></span>
       </label>
@@ -83,7 +94,11 @@ import { OPS, PROGRAMMES } from '../../lib/miniproc';
 
 <script>
   import { activerScene } from '../../lib/pasapas';
+  import { langueDocument, traduire } from '../../i18n/navigateur';
   import { PROGRAMMES, binaire, desassembler, etatInitial, pas, decoder, nomOp, type Etat } from '../../lib/miniproc';
+
+  const langue = langueDocument();
+  const t = traduire(langue);
 
   // Garde-fou : une boucle sans fin s'arrête d'elle-même au bout de ce nombre de phases.
   const MAX_PHASES = 600;
@@ -97,7 +112,7 @@ import { OPS, PROGRAMMES } from '../../lib/miniproc';
     const vitesse = racine.querySelector<HTMLInputElement>('[data-vitesse]')!;
     const vitesseValeur = racine.querySelector<HTMLElement>('[data-vitesse-valeur]')!;
     const lignes = [...racine.querySelectorAll<HTMLTableRowElement>('tr[data-case]')];
-    let etat: Etat = etatInitial(PROGRAMMES.addition.memoire);
+    let etat: Etat = etatInitial(PROGRAMMES.addition.memoire, langue);
     let memoireDepart = [...PROGRAMMES.addition.memoire];
     let minuterie: number | undefined;
     let phasesDepuisLancement = 0;
@@ -109,7 +124,7 @@ import { OPS, PROGRAMMES } from '../../lib/miniproc';
     function afficher() {
       reg('cp', `${etat.cp} (${binaire(etat.cp, 4)})`);
       const { code, adresse } = decoder(etat.ri);
-      reg('ri', etat.phase === 'chercher' && etat.cycles === 0 ? '—' : `${binaire(etat.ri)} = ${code <= 6 ? `${nomOp(code)} ${adresse}` : '???'}`);
+      reg('ri', etat.phase === 'chercher' && etat.cycles === 0 ? '—' : `${binaire(etat.ri)} = ${code <= 6 ? `${nomOp(code, langue)} ${adresse}` : '???'}`);
       reg('acc', `${etat.acc} (${binaire(etat.acc)})`);
       reg('cycles', String(etat.cycles));
       racine.querySelectorAll<HTMLElement>('[data-phase]').forEach((p) =>
@@ -120,7 +135,7 @@ import { OPS, PROGRAMMES } from '../../lib/miniproc';
         tr.querySelector('.bits')!.textContent = binaire(v);
         const champ = tr.querySelector('input')!;
         if (document.activeElement !== champ) champ.value = String(v);
-        tr.querySelector('.sens')!.textContent = desassembler(v);
+        tr.querySelector('.sens')!.textContent = desassembler(v, langue);
         tr.classList.toggle('cp', i === etat.cp && !etat.arrete);
         tr.classList.toggle('lue', etat.lues.includes(i));
         tr.classList.toggle('ecrite', etat.ecrites.includes(i));
@@ -135,16 +150,22 @@ import { OPS, PROGRAMMES } from '../../lib/miniproc';
     function arreterHorloge() {
       if (minuterie !== undefined) clearInterval(minuterie);
       minuterie = undefined;
-      lancer.textContent = '▶ Lancer l’horloge';
+      lancer.textContent = t('▶ Lancer l’horloge', '▶ Start the clock');
     }
 
     function unePhase() {
-      etat = pas(etat);
+      etat = pas(etat, langue);
       phasesDepuisLancement++;
       if (etat.arrete) arreterHorloge();
       if (minuterie !== undefined && phasesDepuisLancement >= MAX_PHASES) {
         arreterHorloge();
-        etat = { ...etat, journal: `Arrêt automatique après ${MAX_PHASES} phases : ce programme tourne peut-être en boucle sans fin.` };
+        etat = {
+          ...etat,
+          journal: t(
+            `Arrêt automatique après ${MAX_PHASES} phases : ce programme tourne peut-être en boucle sans fin.`,
+            `Automatic stop after ${MAX_PHASES} phases: this program may be stuck in an endless loop.`,
+          ),
+        };
       }
       afficher();
     }
@@ -152,13 +173,13 @@ import { OPS, PROGRAMMES } from '../../lib/miniproc';
     function charger(memoire: number[]) {
       arreterHorloge();
       memoireDepart = [...memoire];
-      etat = etatInitial(memoire);
+      etat = etatInitial(memoire, langue);
       afficher();
     }
 
     function majVitesse() {
       const n = Number(vitesse.value);
-      vitesseValeur.textContent = `${n} ${n > 1 ? 'tics' : 'tic'} par seconde`;
+      vitesseValeur.textContent = t(`${n} ${n > 1 ? 'tics' : 'tic'} par seconde`, `${n} ${n > 1 ? 'ticks' : 'tick'} per second`);
       if (minuterie !== undefined) {
         clearInterval(minuterie);
         minuterie = window.setInterval(unePhase, 1000 / n);
@@ -182,7 +203,7 @@ import { OPS, PROGRAMMES } from '../../lib/miniproc';
     });
     racine.querySelector('[data-action="reinitialiser"]')!.addEventListener('click', () => charger(memoireDepart));
     choix.addEventListener('change', () => {
-      description.textContent = PROGRAMMES[choix.value].description;
+      description.textContent = t(PROGRAMMES[choix.value].description, PROGRAMMES[choix.value].descriptionEn);
       charger(PROGRAMMES[choix.value].memoire);
     });
     vitesse.addEventListener('input', majVitesse);
@@ -193,13 +214,20 @@ import { OPS, PROGRAMMES } from '../../lib/miniproc';
         const champ = ev.target as HTMLInputElement;
         const v = Math.max(0, Math.min(255, Math.round(Number(champ.value) || 0)));
         champ.value = String(v);
-        etat = { ...etat, memoire: etat.memoire.map((x, j) => (j === i ? v : x)), journal: `Case ${i} modifiée : ${v} (${binaire(v)}), lue comme « ${desassembler(v)} ».` };
+        etat = {
+          ...etat,
+          memoire: etat.memoire.map((x, j) => (j === i ? v : x)),
+          journal: t(
+            `Case ${i} modifiée : ${v} (${binaire(v)}), lue comme « ${desassembler(v)} ».`,
+            `Cell ${i} changed: ${v} (${binaire(v)}), read as “${desassembler(v, 'en')}”.`,
+          ),
+        };
         memoireDepart[i] = v;
         afficher();
       });
     });
 
-    description.textContent = PROGRAMMES.addition.description;
+    description.textContent = t(PROGRAMMES.addition.description, PROGRAMMES.addition.descriptionEn);
     majVitesse();
     afficher();
   });

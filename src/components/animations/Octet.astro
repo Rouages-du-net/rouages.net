@@ -4,40 +4,51 @@
 // caractère correspondant (code ASCII, s'il est imprimable) et un niveau de
 // gris. Puis on tape un mot : le navigateur l'encode en UTF-8 (TextEncoder),
 // octet par octet ; les lettres accentuées prennent 2 octets ou plus.
+// Bilingue (src/i18n) : textes du balisage selon l'adresse de la page, textes
+// du script selon <html lang>.
+import { langueDe, traduire } from '../../i18n';
+const t = traduire(langueDe(Astro.url));
 const poids = [128, 64, 32, 16, 8, 4, 2, 1];
 ---
 <div class="anim octet" data-octet>
   <div class="anim-repli">
+    {t(
     <p>
       Un octet, ce sont 8 bits, donc 8 interrupteurs. Chacun vaut 0 ou 1 et compte pour
       128, 64, 32, 16, 8, 4, 2 ou 1. Par exemple 01000001 vaut 64 + 1 = 65, le code de la
       lettre « A ». En UTF-8, le mot « été » prend 5 octets : chaque « é » en prend 2.
-    </p>
+    </p>,
+    <p>
+      A byte is 8 bits, so 8 switches. Each one is 0 or 1 and counts for 128, 64, 32, 16, 8,
+      4, 2 or 1. For example, 01000001 is 64 + 1 = 65, the code for the letter “A”. In UTF-8,
+      the word “café” takes 5 bytes: the “é” alone takes 2.
+    </p>,
+    )}
   </div>
 
   <div class="anim-scene" hidden>
     <div class="anim-cadre">
-      <div class="bits" role="group" aria-label="Les 8 bits de l'octet (du plus fort au plus faible)">
+      <div class="bits" role="group" aria-label={t("Les 8 bits de l'octet (du plus fort au plus faible)", 'The 8 bits of the byte (from highest to lowest)')}>
         {poids.map((p) => (
           <button type="button" class="bit" data-poids={p} aria-pressed="false">
             <span class="valeur">0</span>
-            <span class="visuellement-cache">, bit de poids </span>
+            <span class="visuellement-cache">{t(', bit de poids ', ', bit worth ')}</span>
             <span class="poids">{p}</span>
           </button>
         ))}
       </div>
       <div class="lectures">
-        <p><span class="etiquette">En décimal</span> <strong data-decimal>0</strong></p>
-        <p><span class="etiquette">Somme</span> <span data-somme>0</span></p>
-        <p><span class="etiquette">Comme caractère</span> <strong data-caractere>—</strong></p>
-        <p><span class="etiquette">Comme gris</span> <span class="gris" data-gris></span></p>
+        <p><span class="etiquette">{t('En décimal', 'In decimal')}</span> <strong data-decimal>0</strong></p>
+        <p><span class="etiquette">{t('Somme', 'Sum')}</span> <span data-somme>0</span></p>
+        <p><span class="etiquette">{t('Comme caractère', 'As a character')}</span> <strong data-caractere>—</strong></p>
+        <p><span class="etiquette">{t('Comme gris', 'As a grey')}</span> <span class="gris" data-gris></span></p>
       </div>
-      <p class="anim-note">Le même octet peut être lu comme un nombre, une lettre ou une couleur : tout dépend du programme qui le lit.</p>
+      <p class="anim-note">{t('Le même octet peut être lu comme un nombre, une lettre ou une couleur : tout dépend du programme qui le lit.', 'The same byte can be read as a number, a letter or a colour: it all depends on the program reading it.')}</p>
     </div>
 
     <div class="anim-cadre mot">
-      <label>Tape un mot (ton prénom, par exemple)
-        <input type="text" value="été" maxlength="20" spellcheck="false" data-mot />
+      <label>{t('Tape un mot (ton prénom, par exemple)', 'Type a word (your first name, for example)')}
+        <input type="text" value={t('été', 'café')} maxlength="20" spellcheck="false" data-mot />
       </label>
       <ol class="octets" data-octets aria-live="polite"></ol>
       <p class="anim-note" data-total></p>
@@ -47,6 +58,9 @@ const poids = [128, 64, 32, 16, 8, 4, 2, 1];
 
 <script>
   import { activerScene } from '../../lib/pasapas';
+  import { langueDocument, traduire } from '../../i18n/navigateur';
+
+  const t = traduire(langueDocument());
 
   document.querySelectorAll<HTMLElement>('[data-octet]').forEach((racine) => {
     activerScene(racine);
@@ -67,7 +81,11 @@ const poids = [128, 64, 32, 16, 8, 4, 2, 1];
       sortie('decimal').textContent = String(total);
       sortie('somme').textContent = termes.length ? `${termes.join(' + ')} = ${total}` : '0';
       sortie('caractere').textContent =
-        total >= 33 && total <= 126 ? `« ${String.fromCharCode(total)} »` : total === 32 ? 'une espace' : '(non imprimable en ASCII)';
+        total >= 33 && total <= 126
+          ? t(`« ${String.fromCharCode(total)} »`, `“${String.fromCharCode(total)}”`)
+          : total === 32
+            ? t('une espace', 'a space')
+            : t('(non imprimable en ASCII)', '(not printable in ASCII)');
       // Niveau de gris : 0 = noir, 255 = blanc (rendu tel quel, c'est le sujet de l'animation).
       sortie('gris').style.background = `rgb(${total} ${total} ${total})`;
     }
@@ -103,7 +121,10 @@ const poids = [128, 64, 32, 16, 8, 4, 2, 1];
         liste.append(li);
       });
       total.textContent = caracteres.length
-        ? `${caracteres.length} ${caracteres.length > 1 ? 'caractères' : 'caractère'}, ${n} ${n > 1 ? 'octets' : 'octet'} en UTF-8. Les caractères en couleur prennent plusieurs octets.`
+        ? t(
+            `${caracteres.length} ${caracteres.length > 1 ? 'caractères' : 'caractère'}, ${n} ${n > 1 ? 'octets' : 'octet'} en UTF-8. Les caractères en couleur prennent plusieurs octets.`,
+            `${caracteres.length} ${caracteres.length > 1 ? 'characters' : 'character'}, ${n} ${n > 1 ? 'bytes' : 'byte'} in UTF-8. The characters in colour take several bytes.`,
+          )
         : '';
     }
     champ.addEventListener('input', encoder);

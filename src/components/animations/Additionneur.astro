@@ -3,33 +3,44 @@
 // ordinateur ») : deux nombres de 4 bits (2 et 3 par défaut), quatre
 // additionneurs complets en chaîne ; la retenue se propage de droite à
 // gauche, colonne par colonne. Dépassement au-delà de 15 expliqué.
+// Bilingue (src/i18n) : textes du balisage selon l'adresse de la page, textes
+// du script selon <html lang>.
+import { langueDe, traduire } from '../../i18n';
+const t = traduire(langueDe(Astro.url));
 const colonnes = [3, 2, 1, 0]; // indice du bit, affiché de gauche (poids fort) à droite
 ---
 <div class="anim additionneur" data-additionneur>
   <div class="anim-repli">
+    {t(
     <p>
       2 + 3 en binaire : 0010 + 0011. Colonne de droite : 0 + 1 = 1, pas de retenue. Deuxième
       colonne : 1 + 1 = 10 en binaire, on écrit 0 et on retient 1. Troisième colonne : 0 + 0 + la
       retenue 1 = 1. Résultat : 0101, soit 5. Chaque colonne est un « additionneur complet »
       fabriqué avec des portes OU exclusif, ET et OU.
-    </p>
+    </p>,
+    <p>
+      2 + 3 in binary: 0010 + 0011. Right-hand column: 0 + 1 = 1, no carry. Second column:
+      1 + 1 = 10 in binary, write 0 and carry 1. Third column: 0 + 0 + the carried 1 = 1. Result:
+      0101, which is 5. Each column is a “full adder” built from XOR, AND and OR gates.
+    </p>,
+    )}
   </div>
 
   <div class="anim-scene" hidden>
     <div class="anim-cadre anim-cadre-defile">
       <table class="pose">
         <tbody>
-          <tr class="retenues"><th scope="row">Retenues</th>{colonnes.map((i) => <td data-retenue={i}></td>)}<td class="vide"></td></tr>
-          <tr><th scope="row">A</th>{colonnes.map((i) => <td><button type="button" class="bit" data-nombre="a" data-i={i} aria-pressed="false"><span class="valeur">0</span><span class="visuellement-cache">, bit de poids {2 ** i} de A</span></button></td>)}<td class="dec" data-dec="a"></td></tr>
-          <tr><th scope="row">+ B</th>{colonnes.map((i) => <td><button type="button" class="bit" data-nombre="b" data-i={i} aria-pressed="false"><span class="valeur">0</span><span class="visuellement-cache">, bit de poids {2 ** i} de B</span></button></td>)}<td class="dec" data-dec="b"></td></tr>
-          <tr class="somme"><th scope="row">= Somme</th>{colonnes.map((i) => <td data-somme={i}></td>)}<td class="dec" data-dec="s"></td></tr>
-          <tr class="poids"><th scope="row">Vaut</th>{colonnes.map((i) => <td>{2 ** i}</td>)}<td class="vide"></td></tr>
+          <tr class="retenues"><th scope="row">{t('Retenues', 'Carries')}</th>{colonnes.map((i) => <td data-retenue={i}></td>)}<td class="vide"></td></tr>
+          <tr><th scope="row">A</th>{colonnes.map((i) => <td><button type="button" class="bit" data-nombre="a" data-i={i} aria-pressed="false"><span class="valeur">0</span><span class="visuellement-cache">{t(`, bit de poids ${2 ** i} de A`, `, bit worth ${2 ** i} of A`)}</span></button></td>)}<td class="dec" data-dec="a"></td></tr>
+          <tr><th scope="row">+ B</th>{colonnes.map((i) => <td><button type="button" class="bit" data-nombre="b" data-i={i} aria-pressed="false"><span class="valeur">0</span><span class="visuellement-cache">{t(`, bit de poids ${2 ** i} de B`, `, bit worth ${2 ** i} of B`)}</span></button></td>)}<td class="dec" data-dec="b"></td></tr>
+          <tr class="somme"><th scope="row">{t('= Somme', '= Sum')}</th>{colonnes.map((i) => <td data-somme={i}></td>)}<td class="dec" data-dec="s"></td></tr>
+          <tr class="poids"><th scope="row">{t('Vaut', 'Worth')}</th>{colonnes.map((i) => <td>{2 ** i}</td>)}<td class="vide"></td></tr>
         </tbody>
       </table>
     </div>
     <p class="anim-legende" aria-live="polite"></p>
     <div class="anim-commandes">
-      <button type="button" class="principal" data-action="calculer">Calculer colonne par colonne ▶</button>
+      <button type="button" class="principal" data-action="calculer">{t('Calculer colonne par colonne ▶', 'Work it out column by column ▶')}</button>
       <button type="button" data-action="exemple" data-a="2" data-b="3">2 + 3</button>
       <button type="button" data-action="exemple" data-a="7" data-b="5">7 + 5</button>
       <button type="button" data-action="exemple" data-a="15" data-b="1">15 + 1</button>
@@ -39,6 +50,9 @@ const colonnes = [3, 2, 1, 0]; // indice du bit, affiché de gauche (poids fort)
 
 <script>
   import { activerScene, pause } from '../../lib/pasapas';
+  import { langueDocument, traduire } from '../../i18n/navigateur';
+
+  const t = traduire(langueDocument());
 
   document.querySelectorAll<HTMLElement>('[data-additionneur]').forEach((racine) => {
     activerScene(racine);
@@ -65,7 +79,7 @@ const colonnes = [3, 2, 1, 0]; // indice du bit, affiché de gauche (poids fort)
         cell(`[data-somme="${i}"]`).classList.remove('active');
       }
       cell('[data-dec="s"]').textContent = '';
-      legende.textContent = 'Choisis deux nombres (clique sur les bits), puis lance le calcul.';
+      legende.textContent = t('Choisis deux nombres (clique sur les bits), puis lance le calcul.', 'Choose two numbers (click on the bits), then start the sum.');
     }
 
     async function calculer() {
@@ -83,7 +97,10 @@ const colonnes = [3, 2, 1, 0]; // indice du bit, affiché de gauche (poids fort)
         const td = cell(`[data-somme="${i}"]`);
         td.textContent = String(s);
         td.classList.add('active');
-        legende.textContent = `Colonne ${2 ** i} : ${a} + ${b}${retenue ? ' + retenue 1' : ''} = ${total} (en binaire ${total.toString(2)}) : on écrit ${s}${sortante ? ' et on retient 1' : ''}.`;
+        legende.textContent = t(
+          `Colonne ${2 ** i} : ${a} + ${b}${retenue ? ' + retenue 1' : ''} = ${total} (en binaire ${total.toString(2)}) : on écrit ${s}${sortante ? ' et on retient 1' : ''}.`,
+          `Column ${2 ** i}: ${a} + ${b}${retenue ? ' + carried 1' : ''} = ${total} (${total.toString(2)} in binary): write ${s}${sortante ? ' and carry 1' : ''}.`,
+        );
         if (sortante && i < 3) cell(`[data-retenue="${i + 1}"]`).textContent = '1';
         retenue = sortante;
         await pause(900);
@@ -93,8 +110,14 @@ const colonnes = [3, 2, 1, 0]; // indice du bit, affiché de gauche (poids fort)
       cell('[data-dec="s"]').textContent = `= ${somme & 15}`;
       legende.textContent =
         retenue
-          ? `Dépassement : ${val.a} + ${val.b} = ${somme}, mais 4 bits ne vont que jusqu'à 15. La dernière retenue « tombe » : il reste ${somme & 15}. C'est pour cela que les processeurs travaillent sur 32 ou 64 bits.`
-          : `Résultat : ${somme}. Chaque colonne est un additionneur complet (deux OU exclusif, deux ET, un OU) ; la retenue passe de l'un au suivant.`;
+          ? t(
+              `Dépassement : ${val.a} + ${val.b} = ${somme}, mais 4 bits ne vont que jusqu'à 15. La dernière retenue « tombe » : il reste ${somme & 15}. C'est pour cela que les processeurs travaillent sur 32 ou 64 bits.`,
+              `Overflow: ${val.a} + ${val.b} = ${somme}, but 4 bits only go up to 15. The last carry “falls off”: ${somme & 15} is left. That is why processors work on 32 or 64 bits.`,
+            )
+          : t(
+              `Résultat : ${somme}. Chaque colonne est un additionneur complet (deux OU exclusif, deux ET, un OU) ; la retenue passe de l'un au suivant.`,
+              `Result: ${somme}. Each column is a full adder (two XOR, two AND, one OR); the carry passes from one to the next.`,
+            );
       enCours = false;
       bouton.disabled = false;
     }
