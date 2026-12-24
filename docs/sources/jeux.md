@@ -520,6 +520,24 @@ Abréviations : **FR** = existe en français. **Compte** = compte nécessaire po
 - Ce qu'on apprend : entraîner un classifieur d'images, de sons ou de poses, en trois étapes (rassembler, entraîner, exporter). Peut fonctionner « entirely on-device ».
 - Points d'attention : cookies Google ; utilise la caméra et le micro.
 
+**AI Quests** (ajouté le 24 décembre 2026)
+- URL : https://research.google/ai-quests/intl/fr_fr/ — répond, `<html lang="fr">` ; le jeu ne s'est pas affiché dans le navigateur sans tête (« Chargement… ») : **non joué**.
+- Organisation : Google Research et Stanford Accelerator for Learning. Pour les 11-14 ans, sans code (page « about », lue).
+- FAQ (lue) : ni nom, ni connexion, ni e-mail demandés ; mesures anonymes agrégées de la partie ; plusieurs langues dans le pied de page.
+- Quêtes : prévision des crues, détection d'une maladie de l'œil (billet Google du 9 septembre 2025, lu : https://blog.google/outreach-initiatives/education/ai-quests/), puis une quête sur le cerveau (titre de billet seulement).
+- Points d'attention : Google Analytics présent dans la page.
+
+**TensorFlow Playground** (ajouté le 24 décembre 2026)
+- URL : https://playground.tensorflow.org/ — fonctionne (lu). « Tinker with a real neural network right here in your browser. »
+- Créé par Daniel Smilkov et Shan Carter ; code ouvert sous licence Apache (section « Credits » de la page). Anglais, gratuit, sans compte.
+- Pas de script de mesure d'audience trouvé dans la page d'accueil.
+
+**Say What You See** (ajouté le 24 décembre 2026)
+- URL : https://artsandculture.google.com/experiment/say-what-you-see/jwG3m7wQShZngw — page de présentation lue (16 novembre 2023, Jack Wild, Artists in Residence du Google Arts & Culture Lab) : décrire des images générées par IA, trois essais par image, niveaux de plus en plus durs.
+- Anglais. Google Tag Manager dans la page. Le bouton « Jouer » n'a rien ouvert dans le navigateur sans tête : **non joué**, besoin d'un compte non vérifié.
+
+Ces trois jeux viennent d'une liste publiée sur Instagram (compte thesanskaarsingh, 5 décembre), qui citait aussi Agent Breaker, Quick, Draw!, Teachable Machine et Moral Machine, déjà présents.
+
 **AI for Oceans (Code.org / CodeAI)**
 - URL : https://code.org/oceans (redirige vers studio.code.org) — fonctionne (lu partiellement)
 - Gratuit ; compte facultatif. **FR** probable (le site est traduit ; l'activité elle-même n'a pas été vérifiée en français).

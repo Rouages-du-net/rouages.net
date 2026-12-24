@@ -775,8 +775,18 @@ saut (Windows) ou au-delà du 34ᵉ (Linux), alors que le site répond. Les sond
 ICMP (Windows) comme UDP (Linux) ne reçoivent plus de réponse après le réseau de
 l'opérateur. Destination : `109.234.166.10`, annoncée par l'AS 50474
 (O2SWITCH SAS) d'après RIPEstat (`prefix-overview`, consulté le 22/12/2026).
-Phrase ajoutée à l'encart « Vérifie toi-même » de l'étape « Le voyage ». Reste à
-essayer `traceroute -T -p 443` (sondes TCP).
+Phrase ajoutée à l'encart « Vérifie toi-même » de l'étape « Le voyage ».
+
+Sondes TCP vers le port 443 (`traceroute -T -p 443`, paquet `traceroute` de
+Debian, sous WSL ; la version GNU inetutils installée d'abord ne connaît pas
+`-T`) : le saut 1 (passerelle virtuelle de WSL) répond, les sauts 2 à 8 restent
+muets, puis `109.234.166.10` (nom inverse `109-234-166-10.reverse.odns.fr`)
+répond au **9ᵉ saut**, en 62 à 71 ms. En recoupant avec `tracert` (box, puis
+six routeurs de l'opérateur), le chemin compte donc : WSL, box, six routeurs de
+l'opérateur, un routeur inconnu (8ᵉ saut, peut-être chez l'hébergeur ou un
+transitaire), le serveur. Les routeurs intermédiaires ne renvoient pas, ou pas
+jusqu'à WSL, de « Time Exceeded » pour ces sondes ; le temps mesuré sous WSL
+n'est pas comparable à celui de `tracert` (couche de virtualisation).
 
 À faire depuis une connexion ordinaire : certificat vu dans un navigateur
 (émetteur, dates : le certificat Let's Encrypt du 25 novembre expire le
