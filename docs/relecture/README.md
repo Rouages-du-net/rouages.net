@@ -81,10 +81,10 @@ Temps total estimé : 20 h 09 pour 46 modules.
 | 14 | [Les IA qui cherchent et optimisent](ia-chercher.md) | 3. SNT | 28 min | 3412 | 5 | 38 | 34 | — |
 | 15 | [Les IA qui recommandent](ia-recommander.md) | 3. SNT | 28 min | 3955 | 4 | 41 | 50 | — |
 | 16 | [Savoirs : à qui appartient la connaissance ?](savoirs.md) | 3. SNT | 29 min | 4174 | 4 | 48 | 48 | — |
-| 17 | [Le voyage d'un e-mail](courriel.md) | 3. SNT | 35 min | 5207 | 4 | 38 | 38 | — |
+| 17 | [Le voyage d'un e-mail](courriel.md) | 3. SNT | 35 min | 5212 | 4 | 38 | 38 | — |
 | 18 | [Se protéger : mots de passe, hameçonnage, chiffrement, mises à jour](se-proteger.md) | 3. SNT | 44 min | 5569 | 8 | 69 | 96 | — |
 | 19 | [Adresses IP et masques](adresses-ip.md) | 4. NSI, BTS SIO | 21 min | 2465 | 4 | 60 | 28 | — |
-| 20 | [Comment marche un ordinateur](ordinateur.md) | 4. NSI, BTS SIO | 37 min | 4152 | 8 | 72 | 31 | — |
+| 20 | [Comment marche un ordinateur](ordinateur.md) | 4. NSI, BTS SIO | 37 min | 4152 | 8 | 73 | 31 | — |
 | 21 | [Linux : fichiers, droits, comptes et SSH](linux.md) | 4. NSI, BTS SIO | 49 min | 6511 | 8 | 144 | 61 | — |
 | 22 | [Compter en binaire, octal et hexadécimal](bases.md) | 4. NSI, BTS SIO | 20 min | 2308 | 4 | 43 | 9 | — |
 | 23 | [Découper un réseau en sous-réseaux](sous-reseaux.md) | 4. NSI, BTS SIO | 21 min | 2497 | 4 | 60 | 14 | — |
