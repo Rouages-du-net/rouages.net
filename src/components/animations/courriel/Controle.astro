@@ -1,0 +1,137 @@
+---
+// Animation « SPF, DKIM, DMARC : le contrôle à l'arrivée » (module Le voyage
+// d'un e-mail, étape 3). Trois scénarios, quatre contrôles chacun :
+// SPF (RFC 7208 : l'adresse IP est-elle autorisée pour le domaine de
+// l'enveloppe, MAIL FROM ?), DKIM (RFC 6376 : la signature du domaine d= est-
+// elle valide ?), alignement et politique DMARC (RFC 9989, qui remplace la
+// RFC 7489 : un « pass » SPF ou DKIM ne compte que si son domaine correspond
+// au domaine du From: ; le destinataire peut tenir compte de p=reject, sans
+// y être obligé). Domaines et adresses d'exemple. Voir docs/sources/courriel.md.
+const SCENARIOS = {
+  authentique: {
+    titre: 'Message authentique',
+    message: { from: 'Alex <alex@example.org>', enveloppe: 'alex@example.org', ip: '203.0.113.5', dkim: 'd=example.org' },
+    etapes: [
+      { cle: 'spf', verdict: 'pass', texte: 'SPF : le serveur de Sam lit le domaine de l’enveloppe (example.org) et demande au DNS la liste des machines autorisées à envoyer pour lui : « v=spf1 ip4:203.0.113.0/24 -all ». L’adresse 203.0.113.5 en fait partie : pass.' },
+      { cle: 'dkim', verdict: 'pass', texte: 'DKIM : il va chercher dans le DNS la clé publique d’example.org (nov2026._domainkey.example.org) et vérifie la signature. Le texte et les en-têtes signés n’ont pas bougé : pass.' },
+      { cle: 'alignement', verdict: 'pass', texte: 'Alignement : le domaine du From: affiché (example.org) est bien celui qui a passé SPF et DKIM. Les deux preuves parlent du même expéditeur.' },
+      { cle: 'dmarc', verdict: 'pass', texte: 'DMARC : pass. Le message est bien parti d’un serveur autorisé par example.org. Cela ne dit pas que son contenu est honnête, seulement que le domaine n’a pas été usurpé.' },
+    ],
+  },
+  usurpation: {
+    titre: 'Usurpation',
+    message: { from: 'Ta banque <alerte@banque.example>', enveloppe: 'x@pirate.example', ip: '192.0.2.66', dkim: 'd=pirate.example' },
+    etapes: [
+      { cle: 'spf', verdict: 'pass', texte: 'SPF : surprise, pass ! L’escroc a mis son propre domaine, pirate.example, dans l’enveloppe, et son serveur est bien autorisé pour pirate.example. SPF ne regarde pas le From: que tu vois.' },
+      { cle: 'dkim', verdict: 'pass', texte: 'DKIM : pass aussi. Le message est signé… par pirate.example, avec sa propre clé. Une signature valide prouve seulement qui a signé.' },
+      { cle: 'alignement', verdict: 'fail', texte: 'Alignement : échec. Le From: affiché dit banque.example, mais les deux preuves parlent de pirate.example. Aucune ne correspond au domaine que tu lis.' },
+      { cle: 'dmarc', verdict: 'fail', texte: 'DMARC : fail. La banque publie dans le DNS « v=DMARC1; p=reject » : elle demande de rejeter ces messages. Le serveur de Sam peut le refuser. Mais l’escroc peut encore jouer sur le nom affiché ou un domaine qui ressemble (banque-example.com…).' },
+    ],
+  },
+  transfert: {
+    titre: 'Transfert automatique',
+    message: { from: 'Alex <alex@example.org>', enveloppe: 'alex@example.org', ip: '198.51.100.80 (relais.example.com)', dkim: 'd=example.org' },
+    etapes: [
+      { cle: 'spf', verdict: 'fail', texte: 'SPF : fail. Sam fait suivre automatiquement son courrier depuis une ancienne adresse. Le message arrive donc par relais.example.com, une machine qu’example.org n’a jamais autorisée.' },
+      { cle: 'dkim', verdict: 'pass', texte: 'DKIM : pass. La signature voyage avec le message : tant que personne ne modifie le texte ni les en-têtes signés, elle reste valide, quel que soit le chemin.' },
+      { cle: 'alignement', verdict: 'pass', texte: 'Alignement : la signature DKIM est celle d’example.org, le domaine du From:. Une seule preuve alignée suffit.' },
+      { cle: 'dmarc', verdict: 'pass', texte: 'DMARC : pass, grâce à DKIM. Mais si le relais avait modifié le message (une liste de diffusion qui ajoute [liste] au sujet, par exemple), la signature serait cassée, et le message légitime échouerait.' },
+    ],
+  },
+};
+const CONTROLES = [
+  { cle: 'spf', nom: 'SPF', question: 'Cette machine a-t-elle le droit d’envoyer pour le domaine de l’enveloppe ?' },
+  { cle: 'dkim', nom: 'DKIM', question: 'La signature est-elle valide ? Qui a signé ?' },
+  { cle: 'alignement', nom: 'Alignement', question: 'Ces domaines sont-ils celui du From: affiché ?' },
+  { cle: 'dmarc', nom: 'DMARC', question: 'Verdict, et que demande le domaine du From: ?' },
+];
+---
+<div class="anim controle" data-controle data-scenarios={JSON.stringify(SCENARIOS)}>
+  <div class="anim-repli">
+    {Object.values(SCENARIOS).map((s) => (
+      <>
+        <p><strong>{s.titre}</strong> (From: {s.message.from} ; enveloppe : {s.message.enveloppe} ; machine d’envoi : {s.message.ip} ; signature : {s.message.dkim})</p>
+        <ol>{s.etapes.map((e) => <li>{e.texte}</li>)}</ol>
+      </>
+    ))}
+  </div>
+  <div class="anim-scene" hidden>
+    <div class="anim-cadre">
+      <div class="choix" role="group" aria-label="Scénario">
+        {Object.entries(SCENARIOS).map(([cle, s], i) => (
+          <button type="button" class="anim-bouton" data-scenario={cle} aria-pressed={String(i === 0)}>{s.titre}</button>
+        ))}
+      </div>
+      <dl class="message" aria-hidden="true">
+        <div><dt>From: affiché</dt><dd data-champ="from"></dd></div>
+        <div><dt>Enveloppe (MAIL FROM)</dt><dd data-champ="enveloppe"></dd></div>
+        <div><dt>Machine d’envoi</dt><dd data-champ="ip"></dd></div>
+        <div><dt>Signature DKIM</dt><dd data-champ="dkim"></dd></div>
+      </dl>
+      <ol class="controles" aria-hidden="true">
+        {CONTROLES.map((c) => (
+          <li data-cle={c.cle}><strong>{c.nom}</strong> <span class="question">{c.question}</span> <span class="verdict" data-verdict></span></li>
+        ))}
+      </ol>
+      <div class="anim-commandes">
+        <button type="button" data-action="precedent">← Précédent</button>
+        <button type="button" data-action="suivant">Suivant →</button>
+        <button type="button" data-action="recommencer">↺ Recommencer</button>
+        <span class="anim-compteur"></span>
+      </div>
+      <p class="anim-legende" aria-live="polite"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { activerScene, pasAPas } from '../../../lib/pasapas';
+
+  type Scenario = { titre: string; message: Record<string, string>; etapes: { cle: string; verdict: string; texte: string }[] };
+
+  document.querySelectorAll<HTMLElement>('[data-controle]').forEach((racine) => {
+    activerScene(racine);
+    const scenarios: Record<string, Scenario> = JSON.parse(racine.dataset.scenarios!);
+    let courant = 'authentique';
+    const pas = pasAPas(racine, () => scenarios[courant].etapes.length, (n) => {
+      const s = scenarios[courant];
+      for (const [k, v] of Object.entries(s.message)) racine.querySelector(`[data-champ="${k}"]`)!.textContent = v;
+      racine.querySelectorAll<HTMLElement>('.controles li').forEach((li, i) => {
+        const e = s.etapes[i];
+        const fait = i < n;
+        li.classList.toggle('fait', fait);
+        li.classList.toggle('actif', i === n - 1);
+        li.dataset.resultat = fait ? e.verdict : '';
+        li.querySelector('[data-verdict]')!.textContent = fait ? (e.verdict === 'pass' ? '✅ pass' : '❌ fail') : '…';
+      });
+      return s.etapes[n - 1].texte;
+    });
+    racine.querySelectorAll<HTMLButtonElement>('[data-scenario]').forEach((b) =>
+      b.addEventListener('click', () => {
+        courant = b.dataset.scenario!;
+        racine.querySelectorAll<HTMLButtonElement>('[data-scenario]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        pas.aller(1);
+      }),
+    );
+    pas.aller(1);
+  });
+</script>
+
+<style>
+  .choix { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.8rem; }
+  .choix [aria-pressed='true'] { background: var(--soleil); color: var(--sur-soleil); }
+  .message { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem 0.8rem; margin: 0 0 0.8rem; padding: 0.6rem 0.8rem; border: 2px solid var(--fg); border-radius: 0.6rem; background: var(--bg); }
+  @media (max-width: 40rem) { .message { grid-template-columns: 1fr; } }
+  .message dt { font-size: 0.85rem; color: var(--muted); }
+  .message dd { margin: 0; font-family: var(--police-mono); font-size: 0.9rem; overflow-wrap: anywhere; }
+  .controles { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
+  /* Contrôle pas encore fait : pointillés et texte --muted (pas d'opacité). */
+  .controles li { display: grid; grid-template-columns: 7rem 1fr auto; gap: 0.6rem; align-items: center; padding: 0.4rem 0.6rem; border: 2px dashed var(--border); border-radius: 0.6rem; color: var(--muted); }
+  @media (max-width: 40rem) { .controles li { grid-template-columns: 1fr auto; } .controles .question { grid-column: 1 / -1; grid-row: 2; } }
+  .controles li:global(.fait) { border-style: solid; border-color: var(--fg); color: var(--fg); }
+  .controles li:global(.actif) { box-shadow: 3px 3px 0 var(--fg); }
+  .controles li[data-resultat='pass'] .verdict { color: var(--ill-secret-b); }
+  .controles li[data-resultat='fail'] .verdict { color: var(--accent-2); }
+  .question { font-size: 0.9rem; }
+  .verdict { font-weight: 700; white-space: nowrap; }
+</style>

@@ -12,6 +12,7 @@ export const TITRES_MODULES: Record<string, string> = {
   "classer-notes": "Classer par les notes",
   "client-serveur": "Client et serveur : protocoles, ports, URL",
   "construire-ensemble": "Construire ensemble",
+  "courriel": "Le voyage d'un e-mail",
   "dark-net": "Le dark net, sans fantasme",
   "deliberer": "Délibérer avec des algorithmes",
   "economie": "Entreprises et économie du net",
@@ -435,6 +436,54 @@ export const LABOS: Labo[] = [
     "consigne": "<p> Choisis une des trois règles du groupe, puis clique sur « Jouer trente saisons ». Suis le nombre de poissons dans le lac, saison après saison, et lis le bilan : la saison où le lac se vide, ou ce qui reste après trente saisons, et la pêche totale du groupe. Compare les trois réglages : le quota seul ne suffit pas. </p>",
     "composants": [
       "Communs"
+    ]
+  },
+  {
+    "id": "courriel-envoyer",
+    "module": "courriel",
+    "cle": "envoyer",
+    "ancre": "envoyer",
+    "numero": 0,
+    "titre": "Écrire et envoyer",
+    "consigne": "<p> Avance avec « Suivant → » et lis la conversation entre le logiciel d'Alex (« C: ») et son serveur (« S: »). Chaque réponse du serveur commence par un code à trois chiffres. Remarque le moment où la conversation passe au chiffrement, avant le mot de passe, et la différence entre l'enveloppe (<code>MAIL FROM</code>, <code>RCPT TO</code>) et la lettre (<code>From:</code>, <code>To:</code>). </p>",
+    "composants": [
+      "Dialogue"
+    ]
+  },
+  {
+    "id": "courriel-mx",
+    "module": "courriel",
+    "cle": "mx",
+    "ancre": "mx",
+    "numero": 1,
+    "titre": "Trouver le serveur du destinataire",
+    "consigne": "<p> Avance pas à pas avec « Tout va bien », puis recommence avec « mx1 en panne ». Regarde la réponse du DNS : deux serveurs, chacun précédé d'un nombre. Remarque lequel est essayé en premier, et ce qui arrive quand il ne répond pas. </p>",
+    "composants": [
+      "Mx"
+    ]
+  },
+  {
+    "id": "courriel-transport",
+    "module": "courriel",
+    "cle": "transport",
+    "ancre": "transport",
+    "numero": 2,
+    "titre": "De serveur en serveur",
+    "consigne": "<p> Avance avec « Suivant → » et regarde le bloc des en-têtes : à chaque serveur, une nouvelle ligne apparaît <strong>en haut</strong>. À la dernière étape, lis les lignes <code>Received:</code> de bas en haut et compare les heures : tu refais le trajet du message dans l'ordre. </p>",
+    "composants": [
+      "Received"
+    ]
+  },
+  {
+    "id": "courriel-preuves",
+    "module": "courriel",
+    "cle": "preuves",
+    "ancre": "preuves",
+    "numero": 3,
+    "titre": "Prouver qui envoie : SPF, DKIM, DMARC",
+    "consigne": "<p> Choisis un scénario, puis avance contrôle par contrôle. Commence par « Message authentique », puis « Usurpation » : remarque que SPF et DKIM y réussissent quand même, et que tout se joue sur l'alignement. Termine par « Transfert automatique », où c'est SPF qui échoue pour un message pourtant légitime. </p>",
+    "composants": [
+      "Controle"
     ]
   },
   {

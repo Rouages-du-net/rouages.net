@@ -696,6 +696,54 @@ export const GLOSSAIRE: Record<string, Entree> = {
       "Machine d'entrée unique et surveillée d'un réseau : pour administrer les serveurs internes, on se connecte d'abord à elle, puis on « rebondit » vers eux (avec SSH : ssh -J).",
     voirAussi: ['ssh'],
   },
+  smtp: {
+    terme: 'SMTP',
+    definition:
+      "Simple Mail Transfer Protocol : le protocole qui transporte les e-mails, de ton logiciel à ton serveur d'envoi (port 587), puis de serveur en serveur (port 25). Il ne sert pas à relever son courrier : c'est le rôle d'IMAP ou de POP.",
+    voirAussi: ['mx', 'imap'],
+  },
+  mx: {
+    terme: 'Enregistrement MX',
+    definition:
+      "Fiche du DNS qui indique quels serveurs reçoivent le courrier d'un domaine, chacun avec un nombre de préférence : le plus petit est essayé d'abord, les autres servent de secours.",
+    voirAussi: ['dns', 'smtp'],
+  },
+  starttls: {
+    terme: 'STARTTLS',
+    definition:
+      "Commande qui fait passer une connexion déjà ouverte (SMTP, IMAP…) en chiffrement TLS. Entre serveurs de courrier, elle est souvent « opportuniste » : si l'autre côté ne sait pas faire, ou si un attaquant efface l'offre, le message part en clair.",
+    voirAussi: ['tls', 'smtp'],
+  },
+  spf: {
+    terme: 'SPF',
+    definition:
+      "Sender Policy Framework : un domaine publie dans le DNS la liste des machines autorisées à envoyer du courrier en son nom. Le contrôle porte sur l'adresse de l'enveloppe, pas sur l'expéditeur affiché.",
+    voirAussi: ['dkim', 'dmarc'],
+  },
+  dkim: {
+    terme: 'DKIM',
+    definition:
+      "DomainKeys Identified Mail : le serveur d'envoi signe chaque e-mail avec une clé secrète ; le destinataire vérifie la signature grâce à la clé publique publiée dans le DNS du domaine signataire.",
+    voirAussi: ['spf', 'dmarc'],
+  },
+  dmarc: {
+    terme: 'DMARC',
+    definition:
+      "Règle publiée dans le DNS par le domaine de l'expéditeur affiché : un e-mail n'est accepté comme authentique que si SPF ou DKIM réussit pour ce même domaine. Le domaine indique aussi quoi faire en cas d'échec (rien, quarantaine ou rejet).",
+    voirAussi: ['spf', 'dkim'],
+  },
+  imap: {
+    terme: 'IMAP et POP',
+    definition:
+      "Protocoles pour relever son courrier sur le serveur. IMAP laisse les messages sur le serveur et synchronise tous tes appareils ; POP, plus ancien, les télécharge, souvent en les effaçant du serveur.",
+    voirAussi: ['smtp'],
+  },
+  spam: {
+    terme: 'Spam',
+    definition:
+      "Message non sollicité envoyé en masse : publicité, arnaque, logiciel malveillant. Près de la moitié des e-mails envoyés dans le monde en 2025, selon l'éditeur de sécurité Kaspersky.",
+    voirAussi: ['hameconnage', 'faux-positif'],
+  },
 };
 
 export function entree(id: string): Entree {

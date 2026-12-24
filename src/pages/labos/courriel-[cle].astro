@@ -1,0 +1,19 @@
+---
+// Fichier généré par scripts/labos/generer.mjs depuis src/pages/modules/courriel.astro :
+// ne pas modifier à la main (relancer le script).
+import Labo from '../../components/Labo.astro';
+import { cheminsLabos, type Labo as DonneesLabo } from '../../lib/labos';
+import Dialogue from '../../components/animations/courriel/Dialogue.astro';
+import Mx from '../../components/animations/courriel/Mx.astro';
+import Received from '../../components/animations/courriel/Received.astro';
+import Controle from '../../components/animations/courriel/Controle.astro';
+
+export const getStaticPaths = () => cheminsLabos('courriel');
+const { labo } = Astro.props as { labo: DonneesLabo };
+---
+<Labo labo={labo}>
+  {labo.cle === 'envoyer' && <Dialogue />}
+  {labo.cle === 'mx' && <Mx />}
+  {labo.cle === 'transport' && <Received />}
+  {labo.cle === 'preuves' && <Controle />}
+</Labo>

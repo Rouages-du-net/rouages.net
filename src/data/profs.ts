@@ -490,6 +490,69 @@ export const FICHES_PROFS: FicheProf[] = [
     }
   },
   {
+    "slug": "courriel",
+    "titre": "Le voyage d'un e-mail",
+    "duree": "2 × 1 h",
+    "public": [
+      "SNT (2de)",
+      "NSI Tle",
+      "BTS SIO"
+    ],
+    "programme": [
+      {
+        "prog": "snt",
+        "theme": "Internet",
+        "intitule": "Sur des exemples réels, retrouver une adresse IP à partir d’une adresse symbolique et inversement."
+      },
+      {
+        "prog": "nsit",
+        "theme": "Architectures matérielles, systèmes d’exploitation et réseaux",
+        "intitule": "Décrire les principes de chiffrement symétrique (clef partagée) et asymétrique (avec clef privée/clef publique)."
+      },
+      {
+        "prog": "bts-sio",
+        "theme": "Bloc de compétences n°3 - Cybersécurité des services informatiques",
+        "intitule": "Sécuriser les équipements et les usages des utilisateurs"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Comment le serveur d'envoi sait-il à quel serveur livrer un message adressé à sam@example.net ?",
+        "etape": "mx",
+        "r": "Il lit le domaine après le @, example.net, et demande au DNS ses enregistrements MX : la liste des serveurs de réception, chacun avec une préférence. Il essaie d'abord celui qui a le plus petit nombre ; si aucun ne répond, il garde le message et réessaie pendant plusieurs jours."
+      },
+      {
+        "q": "Pourquoi un message d'usurpation peut-il réussir les contrôles SPF et DKIM, et que vérifie DMARC en plus ?",
+        "etape": "preuves",
+        "r": "Parce que l'escroc peut envoyer depuis son propre domaine, autorisé par SPF et signé par DKIM, tout en affichant l'adresse d'une banque dans le From:. DMARC exige qu'au moins une des deux preuves porte sur le domaine affiché dans le From: ; sinon le message échoue, et la banque peut demander son rejet."
+      },
+      {
+        "q": "Pourquoi ton fournisseur de messagerie peut-il lire tes e-mails, même si la connexion est chiffrée ?",
+        "etape": "qui-lit",
+        "r": "TLS ne protège que chaque trajet entre deux machines : à chaque serveur, le message est déchiffré, puis stocké. Seul un chiffrement de bout en bout, fait sur les appareils de l'expéditeur et du destinataire (PGP, S/MIME), le cache aux serveurs, et il reste rare car difficile à utiliser."
+      }
+    ],
+    "etapes": [
+      {
+        "ancre": "mx",
+        "titre": "Trouver le serveur du destinataire"
+      },
+      {
+        "ancre": "transport",
+        "titre": "De serveur en serveur"
+      },
+      {
+        "ancre": "preuves",
+        "titre": "Prouver qui envoie : SPF, DKIM, DMARC"
+      }
+    ],
+    "titresEtapes": {
+      "mx": "Trouver le serveur du destinataire",
+      "preuves": "Prouver qui envoie : SPF, DKIM, DMARC",
+      "qui-lit": "Qui peut lire tes e-mails ?"
+    }
+  },
+  {
     "slug": "dark-net",
     "titre": "Le dark net, sans fantasme",
     "duree": "1 h",

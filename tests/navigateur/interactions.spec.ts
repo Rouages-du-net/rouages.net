@@ -345,6 +345,28 @@ test('économie : tuyaux, enchère, argent', async ({ page }) => {
   expect(err).toEqual([]);
 });
 
+test('courriel : dialogue SMTP, MX en panne, Received:, contrôle DMARC', async ({ page }) => {
+  const err = erreurs(page);
+  await page.goto('/modules/courriel/');
+  const d = page.locator('[data-dialogue]');
+  for (let i = 0; i < 2; i++) await d.locator('[data-action="suivant"]').click();
+  await expect(d.locator('[data-canal]')).toHaveAttribute('data-canal', 'chiffre');
+  const m = page.locator('[data-mx]');
+  await m.locator('[data-scenario="panne"]').click();
+  for (let i = 0; i < 3; i++) await m.locator('[data-action="suivant"]').click();
+  await expect(m.locator('[data-etat="mx2"]')).toContainText('220');
+  const r = page.locator('[data-received]');
+  for (let i = 0; i < 3; i++) await r.locator('[data-action="suivant"]').click();
+  // La ligne ajoutée par mx1 est en haut de la pile.
+  await expect(r.locator('[data-pile] p').first()).toContainText('by mx1.example.net');
+  const c = page.locator('[data-controle]');
+  await c.locator('[data-scenario="usurpation"]').click();
+  for (let i = 0; i < 3; i++) await c.locator('[data-action="suivant"]').click();
+  await expect(c.locator('[data-cle="spf"]')).toHaveAttribute('data-resultat', 'pass');
+  await expect(c.locator('[data-cle="dmarc"]')).toHaveAttribute('data-resultat', 'fail');
+  expect(err).toEqual([]);
+});
+
 test('question au cours : définition du glossaire et passages des modules', async ({ page }) => {
   const err = erreurs(page);
   await page.goto('/question/?q=' + encodeURIComponent('Pourquoi mon adresse IP change-t-elle ?'));

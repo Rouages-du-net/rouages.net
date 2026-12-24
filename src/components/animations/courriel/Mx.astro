@@ -1,0 +1,99 @@
+---
+// Animation « Trouver le serveur du destinataire » (module Le voyage d'un
+// e-mail, étape 1) : la requête DNS de type MX, le choix du serveur de plus
+// petite préférence, et ce qui se passe s'il ne répond pas (RFC 5321, § 5.1 :
+// enregistrements triés par préférence, le plus petit nombre d'abord ;
+// § 4.5.4.1 : nouvel essai après au moins 30 minutes, abandon après 4 à 5
+// jours en général). Domaines et adresses réservés à la documentation.
+// Voir docs/sources/courriel.md.
+const SCENARIOS = {
+  normal: [
+    { texte: 'Le serveur d’Alex lit ce qui suit le @ de l’adresse sam@example.net : le domaine example.net. Il demande au DNS : « Quels serveurs reçoivent le courrier de example.net ? » C’est une requête de type MX (mail exchanger).', montre: ['question'] },
+    { texte: 'Le DNS répond par deux enregistrements MX. Le nombre devant chaque nom est une préférence : le plus petit passe en premier. Ici, mx1 (10), puis mx2 (20) en secours.', montre: ['question', 'reponse'] },
+    { texte: 'Un nom ne suffit pas pour se connecter : le serveur demande encore l’adresse IP de mx1.example.net (enregistrement A, ou AAAA en IPv6). Réponse : 198.51.100.25.', montre: ['question', 'reponse', 'ip1'] },
+    { texte: 'Il se connecte à mx1, sur le port 25, celui du courrier entre serveurs. mx1 répond « 220 » : le message peut partir. Le voyage continue à l’étape suivante.', montre: ['question', 'reponse', 'ip1', 'mx1-ok'] },
+  ],
+  panne: [
+    { texte: 'Le serveur d’Alex lit ce qui suit le @ de l’adresse sam@example.net : le domaine example.net. Il demande au DNS : « Quels serveurs reçoivent le courrier de example.net ? » C’est une requête de type MX (mail exchanger).', montre: ['question'] },
+    { texte: 'Le DNS répond par deux enregistrements MX. Le nombre devant chaque nom est une préférence : le plus petit passe en premier. Ici, mx1 (10), puis mx2 (20) en secours.', montre: ['question', 'reponse'] },
+    { texte: 'Il demande l’adresse IP de mx1.example.net, puis tente de s’y connecter sur le port 25… Pas de réponse : mx1 est en panne.', montre: ['question', 'reponse', 'ip1', 'mx1-ko'] },
+    { texte: 'Pas de panique : il passe au serveur suivant dans l’ordre des préférences, mx2.example.net (adresse 198.51.100.26). mx2 répond « 220 » : le message part par le secours.', montre: ['question', 'reponse', 'ip1', 'mx1-ko', 'ip2', 'mx2-ok'] },
+    { texte: 'Et si aucun serveur ne répondait ? Le message resterait en file d’attente. La norme demande de réessayer, en général pas avant 30 minutes, et de ne pas abandonner avant 4 ou 5 jours. Alors seulement, Alex recevrait un avis de non-remise.', montre: ['question', 'reponse', 'ip1', 'mx1-ko', 'ip2', 'mx2-ok', 'file'] },
+  ],
+};
+---
+<div class="anim mx" data-mx data-scenarios={JSON.stringify(SCENARIOS)}>
+  <div class="anim-repli">
+    <p><strong>Quand tout va bien :</strong></p>
+    <ol>{SCENARIOS.normal.map((e) => <li>{e.texte}</li>)}</ol>
+    <p><strong>Quand le premier serveur est en panne :</strong></p>
+    <ol>{SCENARIOS.panne.map((e) => <li>{e.texte}</li>)}</ol>
+  </div>
+  <div class="anim-scene" hidden>
+    <div class="anim-cadre">
+      <div class="choix" role="group" aria-label="Scénario">
+        <button type="button" class="anim-bouton" data-scenario="normal" aria-pressed="true">Tout va bien</button>
+        <button type="button" class="anim-bouton" data-scenario="panne" aria-pressed="false">mx1 en panne</button>
+      </div>
+      <div class="dns" aria-hidden="true">
+        <p data-bloc="question" class="bloc"><span class="qui">Serveur d’Alex → DNS</span><code>example.net.  MX ?</code></p>
+        <p data-bloc="reponse" class="bloc"><span class="qui">DNS → serveur d’Alex</span><code>example.net.  MX  10 mx1.example.net.<br />example.net.  MX  20 mx2.example.net.</code></p>
+        <div class="serveurs">
+          <p class="bloc serveur" data-bloc="ip1"><strong>mx1.example.net</strong> <code>198.51.100.25</code> <span class="etat" data-etat="mx1"></span></p>
+          <p class="bloc serveur" data-bloc="ip2"><strong>mx2.example.net</strong> <code>198.51.100.26</code> <span class="etat" data-etat="mx2"></span></p>
+        </div>
+        <p data-bloc="file" class="bloc"><span class="qui">Sinon</span>⏳ file d’attente, nouvel essai dans 30 min… pendant 4 à 5 jours</p>
+      </div>
+      <div class="anim-commandes">
+        <button type="button" data-action="precedent">← Précédent</button>
+        <button type="button" data-action="suivant">Suivant →</button>
+        <button type="button" data-action="recommencer">↺ Recommencer</button>
+        <span class="anim-compteur"></span>
+      </div>
+      <p class="anim-legende" aria-live="polite"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { activerScene, pasAPas } from '../../../lib/pasapas';
+
+  type Etape = { texte: string; montre: string[] };
+
+  document.querySelectorAll<HTMLElement>('[data-mx]').forEach((racine) => {
+    activerScene(racine);
+    const scenarios: Record<string, Etape[]> = JSON.parse(racine.dataset.scenarios!);
+    let courant = 'normal';
+    const etat = (nom: string, valeur: string) => (racine.querySelector<HTMLElement>(`[data-etat="${nom}"]`)!.textContent = valeur);
+    const pas = pasAPas(racine, () => scenarios[courant].length, (n) => {
+      const e = scenarios[courant][n - 1];
+      racine.querySelectorAll<HTMLElement>('[data-bloc]').forEach((b) => b.classList.toggle('visible', e.montre.includes(b.dataset.bloc!)));
+      etat('mx1', e.montre.includes('mx1-ok') ? '✅ 220, connecté' : e.montre.includes('mx1-ko') ? '❌ pas de réponse' : '');
+      etat('mx2', e.montre.includes('mx2-ok') ? '✅ 220, connecté' : '');
+      return e.texte;
+    });
+    racine.querySelectorAll<HTMLButtonElement>('[data-scenario]').forEach((b) =>
+      b.addEventListener('click', () => {
+        courant = b.dataset.scenario!;
+        racine.querySelectorAll<HTMLButtonElement>('[data-scenario]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        pas.aller(1);
+      }),
+    );
+    pas.aller(1);
+  });
+</script>
+
+<style>
+  .choix { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.8rem; }
+  .choix [aria-pressed='true'] { background: var(--soleil); color: var(--sur-soleil); }
+  .dns { display: grid; gap: 0.5rem; }
+  .serveurs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  @media (max-width: 40rem) { .serveurs { grid-template-columns: 1fr; } }
+  /* Bloc pas encore atteint : pointillés et texte --muted (pas d'opacité, WCAG 1.4.3). */
+  .bloc { margin: 0; padding: 0.45rem 0.6rem; border: 2px dashed var(--border); border-radius: 0.6rem; color: var(--muted); overflow-wrap: anywhere; }
+  .bloc :global(code) { color: inherit; }
+  .bloc:global(.visible) { border-style: solid; border-color: var(--fg); color: var(--fg); background: var(--bg); }
+  .qui { display: block; font-size: 0.85rem; font-weight: 700; }
+  .serveur strong { display: block; }
+  .etat { display: block; font-weight: 700; min-height: 1.5em; }
+</style>
