@@ -1,6 +1,114 @@
 {
-  "genere_le": "2026-12-24T12:45:56.991Z",
+  "genere_le": "2026-12-25T12:35:07.624Z",
   "items": [
+    {
+      "titre": "Meeting the Moment: Standing Up to Online Intimidation",
+      "lien": "https://www.eff.org/deeplinks/2026/12/meeting-moment-standing-online-intimidation",
+      "date": "2026-12-24T17:16:02.000Z",
+      "extrait": "Intellectual property is supposed to incentivize creativity and innovation by allowing artists and inventors to make money off a limited-time exclusive right to their work. Today, copyright especially is used to limit…",
+      "source_id": "eff",
+      "source": "Electronic Frontier Foundation",
+      "themes": [
+        "libertes"
+      ],
+      "modules": [
+        "ia-creer"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-25T12:35:07.624Z"
+    },
+    {
+      "titre": "Next vous souhaite un joyeux réveillon de Noël !",
+      "lien": "https://next.ink/275626/next-vous-souhaite-un-joyeux-reveillon-de-noel/",
+      "date": "2026-12-24T16:17:00.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-25T12:35:07.624Z"
+    },
+    {
+      "titre": "Cyberattaques : au Canada comme en Europe, les autorités conseillent de garder du cash",
+      "lien": "https://next.ink/275647/cyberattaques-au-canada-comme-en-europe-les-autorites-conseillent-de-garder-du-liquide/",
+      "date": "2026-12-24T15:06:29.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-25T12:35:07.624Z"
+    },
+    {
+      "titre": "La quantification à l’épreuve : on a testé 12 versions de Qwen4-35B-A3B, de BF16 à Q1",
+      "lien": "https://next.ink/275542/la-quantification-a-lepreuve-on-a-teste-12-versions-de-qwen4-35b-a3b-de-bf16-a-q1/",
+      "date": "2026-12-24T14:15:16.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-25T12:35:07.624Z"
+    },
+    {
+      "titre": "Pays-Bas : la justice interdit à Meta de vendre ses lunettes connectées",
+      "lien": "https://next.ink/275629/pays-bas-la-justice-interdit-a-meta-de-vendre-ses-lunettes-connectees/",
+      "date": "2026-12-24T14:03:27.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-25T12:35:07.624Z"
+    },
+    {
+      "titre": "Mitoyen, un logiciel libre pour les syndics bénévoles de petites copropriétés",
+      "lien": "https://linuxfr.org/news/mitoyen-un-logiciel-libre-pour-les-syndics-benevoles-de-petites-coproprietes",
+      "date": "2026-12-24T13:43:40.000Z",
+      "extrait": "",
+      "source_id": "linuxfr",
+      "source": "LinuxFr.org",
+      "themes": [
+        "reseau"
+      ],
+      "modules": [
+        "linux"
+      ],
+      "langue": "fr",
+      "vu_le": "2026-12-25T12:35:07.624Z"
+    },
+    {
+      "titre": "Sortie de Tryton 8.2",
+      "lien": "https://linuxfr.org/news/sortie-de-tryton-8-2",
+      "date": "2026-12-24T13:31:11.000Z",
+      "extrait": "",
+      "source_id": "linuxfr",
+      "source": "LinuxFr.org",
+      "themes": [
+        "reseau"
+      ],
+      "modules": [
+        "linux"
+      ],
+      "langue": "fr",
+      "vu_le": "2026-12-25T12:35:07.624Z"
+    },
     {
       "titre": "BiblioGenius : cataloguez et faites circuler vos livres librement",
       "lien": "https://linuxfr.org/news/bibliogenius-cataloguez-et-faites-circuler-vos-livres-librement",
