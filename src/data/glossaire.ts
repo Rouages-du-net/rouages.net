@@ -780,6 +780,42 @@ export const GLOSSAIRE: Record<string, Entree> = {
       "Contraction de « codeur-décodeur » : logiciel ou circuit qui compresse et décompresse un son ou une vidéo selon une norme (MP3, AAC, H.264…).",
     voirAussi: ['compression'],
   },
+  'modele-osi': {
+    terme: 'Modèle OSI',
+    definition:
+      "Modèle de référence qui découpe la communication entre machines en sept couches, de la couche physique (les bits) à la couche application. Normalisé en 1984, révisé en 1994 (ISO/IEC 7498-1, UIT-T X.200). Internet suit un modèle plus simple, à quatre couches (TCP/IP).",
+    voirAussi: ['encapsulation', 'tcp'],
+  },
+  encapsulation: {
+    terme: 'Encapsulation',
+    definition:
+      "Chaque couche du réseau emballe les données de la couche du dessus en y ajoutant son propre en-tête, comme une lettre glissée dans des enveloppes successives. À l'arrivée, chaque couche retire le sien.",
+    voirAussi: ['modele-osi', 'trame', 'paquet'],
+  },
+  'adresse-mac': {
+    terme: 'Adresse MAC',
+    definition:
+      "Adresse de 48 bits d'une carte réseau (Ethernet, Wi-Fi), écrite en hexadécimal (ex. 00:00:5e:00:53:01). Elle sert à passer d'une machine à sa voisine sur le même réseau local ; elle ne traverse pas les routeurs.",
+    voirAussi: ['adresse-ip', 'arp', 'trame'],
+  },
+  trame: {
+    terme: 'Trame',
+    definition:
+      "Unité de données de la couche liaison (couche 2) : un paquet emballé avec les adresses MAC de départ et d'arrivée sur le réseau local et un code de contrôle d'erreur. Chaque routeur en fabrique une nouvelle.",
+    voirAussi: ['ethernet', 'adresse-mac', 'encapsulation'],
+  },
+  ethernet: {
+    terme: 'Ethernet',
+    definition:
+      "Famille de normes (IEEE 802.3) pour les réseaux locaux filaires : les câbles et les signaux (couche 1) et le format des trames avec leurs adresses MAC (couche 2).",
+    voirAussi: ['trame', 'adresse-mac', 'commutateur'],
+  },
+  arp: {
+    terme: 'ARP',
+    definition:
+      "Address Resolution Protocol (RFC 826, 1982) : une machine demande à tout le réseau local « qui a l'adresse IP 192.0.2.1 ? », et la machine concernée répond avec son adresse MAC. En IPv6, NDP joue ce rôle.",
+    voirAussi: ['adresse-mac', 'adresse-ip'],
+  },
 };
 
 export function entree(id: string): Entree {

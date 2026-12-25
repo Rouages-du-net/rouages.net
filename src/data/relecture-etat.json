@@ -38,7 +38,7 @@
     },
     "client-serveur": {
       "titre": "Client et serveur : protocoles, ports, URL",
-      "mots": 4551,
+      "mots": 4559,
       "animations": 7,
       "sources": 36
     },
@@ -46,13 +46,19 @@
       "titre": "Faire tenir plus dans moins : la compression",
       "mots": 4983,
       "animations": 7,
-      "sources": 29
+      "sources": 30
     },
     "construire-ensemble": {
       "titre": "Construire ensemble",
       "mots": 3310,
       "animations": 3,
       "sources": 25
+    },
+    "couches": {
+      "titre": "Les couches du réseau : OSI et TCP/IP",
+      "mots": 5546,
+      "animations": 2,
+      "sources": 32
     },
     "courriel": {
       "titre": "Le voyage d'un e-mail",

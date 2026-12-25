@@ -1,0 +1,562 @@
+---
+import { existsSync } from 'node:fs';
+import EnConstruction from '../../components/EnConstruction.astro';
+import Base from '../../layouts/Base.astro';
+import Etape from '../../components/Etape.astro';
+import Terme from '../../components/Terme.astro';
+import SelecteurNiveau from '../../components/SelecteurNiveau.astro';
+import Sources from '../../components/Sources.astro';
+import MiseAJour from '../../components/MiseAJour.astro';
+import Frise from '../../components/Frise.astro';
+import EnBref from '../../components/EnBref.astro';
+import ModeLecture from '../../components/ModeLecture.astro';
+import TesteToi from '../../components/TesteToi.astro';
+import Encapsulation from '../../components/animations/couches/Encapsulation.astro';
+import Classer from '../../components/animations/couches/Classer.astro';
+import { COUCHES_OSI } from '../../lib/couches';
+import { A_VENIR, CARTE } from '../../data/couches';
+
+// Faits sourcés : docs/sources/couches.md.
+const etapes = [
+  { ancre: 'pourquoi', court: 'Pourquoi des couches ?' },
+  { ancre: 'osi', court: 'Les sept couches d’OSI' },
+  { ancre: 'tcp-ip', court: 'Les quatre couches d’internet' },
+  { ancre: 'encapsulation', court: 'L’enveloppe dans l’enveloppe' },
+  { ancre: 'classer', court: 'À chacun sa couche' },
+  { ancre: 'debords', court: 'Quand ça déborde' },
+  { ancre: 'histoire', court: 'La guerre des protocoles' },
+  { ancre: 'carte', court: 'Chaque couche sur le site' },
+  { ancre: 'bilan', court: 'Ce qu’il faut retenir', pastille: '✓' },
+];
+// Un module annoncé (A_VENIR) n'a de lien que s'il existe dans ce dépôt.
+const existe = (slug: string) => !A_VENIR.includes(slug) || existsSync(`src/pages/modules/${slug}.astro`);
+---
+<Base
+  title="Les couches du réseau : OSI et TCP/IP"
+  description="Pourquoi on découpe le réseau en couches, les sept couches du modèle OSI et les quatre d'internet (TCP/IP), une requête emballée puis déballée en direct (ports, adresses IP, TTL, adresses MAC), un exercice pour ranger chaque élément dans sa couche, la guerre des protocoles, et la carte des modules du site couche par couche."
+>
+  <p class="tag" data-pagefind-ignore>Comment ça marche<EnConstruction /></p>
+  <h1>Les couches du réseau : OSI et TCP/IP</h1>
+  <MiseAJour date="2026-12-25" />
+  <p class="chapo seulement-debut">
+    Quand tu ouvres une page, ton navigateur ne s'occupe ni des câbles, ni des ondes, ni des routeurs. Il écrit sa
+    demande et la confie à d'autres programmes, qui la confient à d'autres encore, jusqu'au signal qui part dans le
+    câble. Chacun a son métier et ignore celui des autres : ce sont les <strong>couches</strong> du réseau. Voyons
+    lesquelles, à quoi elles servent, et où les retrouver sur ce site.
+  </p>
+
+  <EnBref>
+    <p>
+      Pour faire communiquer des machines, on découpe le travail en couches empilées : chacune rend un service à
+      celle du dessus et s'appuie sur celle du dessous. Le modèle OSI en compte sept ; internet, construit sur TCP/IP,
+      en utilise quatre. En descendant les couches, un message gagne un en-tête par couche, comme une lettre glissée
+      dans des enveloppes successives, puis les perd à l'arrivée. Le découpage n'est pas parfait : certains protocoles
+      débordent. Et il a une histoire, celle d'une rivalité entre deux projets d'internet.
+    </p>
+    <ol start="0">
+      <li><a href="#pourquoi">Pourquoi des couches ?</a> : à quoi sert de découper le réseau en étages ?</li>
+      <li><a href="#osi">Les sept couches du modèle OSI</a> : que fait chaque couche, du câble à l'application ?</li>
+      <li><a href="#tcp-ip">Le modèle d'internet : TCP/IP</a> : quelles couches internet utilise-t-il vraiment ?</li>
+      <li><a href="#encapsulation">L'enveloppe dans l'enveloppe</a> : que devient ta requête en descendant les couches, puis à chaque appareil ?</li>
+      <li><a href="#classer">À chacun sa couche</a> : saurais-tu ranger un câble, un port ou TLS dans sa couche ?</li>
+      <li><a href="#debords">Quand les couches débordent</a> : quels protocoles ne rentrent pas dans une seule case ?</li>
+      <li><a href="#histoire">La guerre des protocoles</a> : pourquoi parle-t-on d'OSI alors qu'internet utilise TCP/IP ?</li>
+      <li><a href="#carte">Chaque couche sur le site</a> : où approfondir chaque couche ?</li>
+    </ol>
+  </EnBref>
+
+  <div class="reglages" data-pagefind-ignore>
+    <SelecteurNiveau />
+    <ModeLecture />
+    <p class="tag" data-pagefind-ignore>Choisis ton niveau et ta façon de lire : tu peux en changer à tout moment.</p>
+  </div>
+
+  <Frise etapes={etapes} />
+
+  <!-- Étape 0 -->
+  <Etape numero={0} titre="Pourquoi des couches ?" ancre="pourquoi">
+    <p slot="decouverte">
+      Envoyer une page d'un ordinateur à un autre, c'est beaucoup de problèmes à la fois : transformer des données en
+      signaux, ne pas se tromper de voisin, trouver un chemin à travers des milliers de réseaux, ne rien perdre en
+      route, comprendre la demande. Plutôt que de tout régler d'un bloc, on empile des étages. Chaque étage fait un
+      seul métier, et rend service à celui du dessus. Ton navigateur n'a pas besoin de savoir si tu es en Wi-Fi ou
+      sur un câble : ce n'est pas son étage.
+    </p>
+    <div slot="curieux">
+      <p>
+        Pense à une lettre. Tu l'écris, tu la glisses dans une enveloppe avec une adresse, la poste la met dans un sac,
+        le sac part en camion, puis en avion. Toi, tu ne t'occupes que de la lettre ; le pilote, que de l'avion. Si la
+        poste remplace l'avion par un train, ta lettre ne change pas.
+      </p>
+      <p>
+        L'analogie a ses limites. Sur le réseau, chaque étage de l'expéditeur « parle » à l'étage de même niveau du
+        destinataire, avec ses propres règles : son <strong>protocole</strong>. Et l'enveloppe du bas est jetée et
+        refaite à chaque routeur, ce que la poste ne fait pas avec tes lettres. Tu le verras à l'étape 3.
+      </p>
+    </div>
+    <div slot="ingenieur">
+      <p>
+        Le modèle de référence OSI (Rec. UIT-T X.200 | ISO/IEC 7498-1) distingue le <em>service</em> qu'une couche
+        (N) offre à la couche (N+1), à travers une interface, et le <em>protocole</em> qu'elle suit avec son
+        homologue distant (« protocole d'homologue à homologue »). Parmi les principes qui ont servi à tracer les
+        frontières, la norme cite celui-ci : « permettre la modification de fonctions ou de protocoles à l'intérieur
+        d'une couche sans que les autres couches en soient affectées » (§ 6.2.1 j). Elle reconnaît aussi qu'il
+        « peut s'avérer difficile de prouver qu'une stratification particulière est la meilleure des solutions
+        possibles ».
+      </p>
+    </div>
+    <p slot="mythes">
+      <strong>« Les couches sont des morceaux de matériel. »</strong> Non : ce sont des rôles. Une seule carte réseau
+      fait le travail des couches 1 et 2, et le système d'exploitation de ton ordinateur celui des couches 3 et 4.
+      Les couches décrivent qui fait quoi, pas où se trouvent les pièces.
+    </p>
+    <p slot="retenir">
+      On découpe le réseau en couches pour que chacune fasse un seul métier, rende service à celle du dessus et puisse
+      changer sans toucher aux autres. Chaque couche parle à son homologue de l'autre côté avec son propre protocole.
+    </p>
+  </Etape>
+
+  <!-- Étape 1 -->
+  <Etape numero={1} titre="Les sept couches du modèle OSI" ancre="osi">
+    <div slot="decouverte">
+      <p>
+        Le plus célèbre découpage compte sept couches : c'est le <Terme id="modele-osi">modèle OSI</Terme>, pour
+        <em>Open Systems Interconnection</em>, « interconnexion de systèmes ouverts ». On le lit de bas en haut, du
+        câble jusqu'à l'application. Pour retenir l'ordre, on peut s'aider d'une phrase : « <strong>P</strong>our
+        <strong>L</strong>e <strong>R</strong>éseau, <strong>T</strong>out <strong>S</strong>e
+        <strong>P</strong>asse <strong>A</strong>utomatiquement ».
+      </p>
+    </div>
+    <div slot="curieux">
+      <p>
+        Les couches basses (1 à 3) s'occupent d'acheminer : elles travaillent dans chaque appareil traversé. Les couches
+        hautes (4 à 7) ne vivent qu'aux deux bouts, sur ton ordinateur et sur le serveur. Chaque couche a aussi un nom
+        pour son colis : on parle de bits en couche 1, de <Terme id="trame">trames</Terme> en couche 2, de
+        <Terme id="paquet">paquets</Terme> en couche 3 et de segments (pour TCP) en couche 4.
+      </p>
+    </div>
+    <div slot="ingenieur">
+      <p>
+        La norme (X.200, § 6.1.2) nomme les couches application (7), présentation (6), session (5), transport (4),
+        réseau (3), liaison de données (2) et physique (1). Elle ne décrit qu'une architecture : chaque service et
+        chaque protocole « font l'objet de normes séparées » (§ 6.3.1). Les noms des unités viennent des protocoles
+        d'internet : <em>frame</em> pour Ethernet (RFC 894), <em>datagram</em> pour IP (RFC 791), <em>segment</em>
+        pour TCP (RFC 9293). La norme, elle, parle d'« unité de données de protocole (N) ».
+      </p>
+    </div>
+    <ol class="sept" reversed>
+      {COUCHES_OSI.map((c) => (
+        <li value={c.n}>
+          <strong>{c.n} · {c.nom}</strong> : {c.role} <span class="exemples">Aujourd'hui : {c.exemples}.</span>
+        </li>
+      ))}
+    </ol>
+    <p slot="verifie">
+      Avec Wireshark, un analyseur de réseau libre (licence GNU GPL v2), capture quelques secondes de trafic et clique
+      sur un paquet : le panneau du milieu l'affiche couche par couche, de « Frame » (ce qui est passé sur le fil) à
+      « Ethernet II », « Internet Protocol », « Transmission Control Protocol », puis le protocole d'application.
+    </p>
+    <p slot="retenir">
+      Le modèle OSI découpe la communication en sept couches : physique, liaison, réseau, transport, session,
+      présentation, application. Les trois du bas acheminent, de proche en proche ; celles du haut ne travaillent
+      qu'aux deux extrémités.
+    </p>
+  </Etape>
+
+  <!-- Étape 2 -->
+  <Etape numero={2} titre="Le modèle d'internet : TCP/IP" ancre="tcp-ip">
+    <p slot="decouverte">
+      Surprise : internet ne suit pas les sept couches d'OSI. Il a été construit avec ses propres protocoles, dont les
+      deux plus connus lui donnent son nom, <Terme id="tcp">TCP</Terme> et IP. Son modèle n'a que quatre couches :
+      liaison, internet, transport, application. Le modèle OSI sert surtout à apprendre et à parler du réseau : quand
+      un·e informaticien·ne dit « un problème de couche 2 », tout le monde comprend.
+    </p>
+    <div slot="curieux">
+      <p>
+        Les couches 5 et 6 d'OSI n'ont pas d'équivalent net sur internet : leur travail est fait par les applications
+        elles-mêmes. La couche « internet » correspond à la couche réseau d'OSI, et la couche « liaison » regroupe en
+        pratique les couches 1 et 2.
+      </p>
+      <table>
+        <caption>OSI et TCP/IP côte à côte</caption>
+        <thead><tr><th scope="col">OSI</th><th scope="col">TCP/IP (RFC 1122)</th></tr></thead>
+        <tbody>
+          {COUCHES_OSI.map((c) => <tr><th scope="row">{c.n} · {c.nom}</th><td>{c.tcpip}</td></tr>)}
+        </tbody>
+      </table>
+    </div>
+    <div slot="ingenieur">
+      <p>
+        La RFC 1122 (octobre 1989), qui fixe les exigences pour les machines d'internet, énumère quatre couches :
+        <em>Application</em>, <em>Transport</em>, <em>Internet</em> et <em>Link</em>. Elle précise que la couche
+        application d'internet « réunit pour l'essentiel » les fonctions des couches présentation et application d'OSI,
+        sans les subdiviser. Elle appelle couche liaison le protocole propre à chaque type de réseau, sans décrire le
+        support physique.
+      </p>
+      <p>
+        Le cœur du modèle est la couche internet : IP est un service « sans connexion », par
+        <Terme id="paquet">datagrammes</Terme>, sans garantie de livraison ; c'est aux couches du dessus de rendre la
+        livraison fiable quand il le faut. La RFC y voit une caractéristique « fondamentale » de l'architecture
+        d'internet. ICMP, qui signale les erreurs, est considéré comme partie intégrante d'IP.
+      </p>
+    </div>
+    <p slot="mythes">
+      <strong>« Internet fonctionne selon le modèle OSI. »</strong> Non : internet suit le modèle TCP/IP, et la plupart
+      des protocoles nés dans le projet OSI ne sont plus guère utilisés. On garde la numérotation d'OSI comme
+      vocabulaire commun : un commutateur de « couche 2 », un pare-feu de « couche 7 ».
+    </p>
+    <p slot="retenir">
+      Internet utilise le modèle TCP/IP, à quatre couches : liaison, internet, transport, application. Les couches 5
+      et 6 d'OSI n'y ont pas de case à elles. On utilise quand même les numéros d'OSI pour se comprendre.
+    </p>
+  </Etape>
+
+  <!-- Étape 3 -->
+  <Etape numero={3} titre="L'enveloppe dans l'enveloppe" ancre="encapsulation">
+    <div slot="observer">
+      <p>
+        Avance avec « Suivant → ». Chez toi, regarde les boîtes s'emboîter : chaque couche ajoute la sienne
+        <strong>autour</strong> des autres. Au commutateur, remarque que rien ne change. Au routeur, cherche les
+        valeurs surlignées : le TTL baisse de 1, et les adresses MAC sont toutes neuves, alors que les adresses IP
+        n'ont pas bougé. Chez le serveur, les boîtes s'ouvrent une à une.
+      </p>
+    </div>
+    <Encapsulation slot="animation" />
+    <p slot="decouverte">
+      Ta demande descend les couches de ton ordinateur. À chaque étage, elle est emballée dans une nouvelle enveloppe,
+      avec les informations dont cet étage a besoin : le programme visé, l'adresse du serveur, celle du prochain
+      appareil. C'est l'<Terme id="encapsulation">encapsulation</Terme>. En route, chaque appareil n'ouvre que les
+      enveloppes de son niveau. À l'arrivée, le serveur les retire une à une et retrouve ta demande intacte.
+    </p>
+    <div slot="curieux">
+      <p>
+        Il y a deux sortes d'adresses. L'<Terme id="adresse-ip">adresse IP</Terme> désigne le serveur pour tout le
+        voyage : elle ne change pas. L'<Terme id="adresse-mac">adresse MAC</Terme> désigne seulement la prochaine
+        machine sur le réseau local : elle change à chaque <Terme id="routeur">routeur</Terme>. Pour la trouver, ton
+        ordinateur demande sur le réseau « qui a l'adresse IP 192.0.2.1 ? » : c'est le protocole
+        <Terme id="arp">ARP</Terme>.
+      </p>
+      <p>
+        Le <Terme id="commutateur">commutateur</Terme> (<em>switch</em>) ne lit que l'en-tête
+        <Terme id="ethernet">Ethernet</Terme> ; le routeur ouvre aussi l'en-tête IP. Ni l'un ni l'autre ne lit le
+        <Terme id="port">port</Terme> ou la requête : ce sont des couches qui ne concernent que les deux bouts.
+      </p>
+    </div>
+    <div slot="ingenieur">
+      <p>
+        Une adresse MAC compte 48 bits (RFC 894, RFC 826) ; la première moitié est en général un identifiant de
+        fabricant attribué par l'autorité d'enregistrement de l'IEEE. Le champ « Type » de la trame vaut
+        <code>0x0800</code> pour IPv4 (RFC 894) ; la trame se termine par un code de contrôle (FCS) qui permet au
+        destinataire de détecter une erreur de transmission.
+      </p>
+      <p>
+        Chaque routeur doit diminuer le TTL « d'au moins un » et jeter le paquet quand il atteint zéro, en prévenant
+        l'expéditeur par un message ICMP <em>Time Exceeded</em> (RFC 1812, § 5.3.1) ; en IPv4, la somme de contrôle de
+        l'en-tête est donc recalculée à chaque saut (RFC 791). En IPv6, le champ s'appelle <em>Hop Limit</em> et
+        l'en-tête n'a plus de somme de contrôle (RFC 8200). Linux part d'un TTL de 64. Seul un routeur qui fait de la
+        traduction d'adresses (NAT, comme ta box) réécrit en plus l'adresse IP et le port source.
+      </p>
+    </div>
+    <div slot="verifie">
+      <ul>
+        <li>
+          <code>ip addr</code> (Linux) ou <code>ipconfig /all</code> (Windows) : repère ton adresse IP et l'adresse
+          MAC de ta carte (<code>link/ether</code>, ou « Adresse physique »).
+        </li>
+        <li>
+          <code>ip neigh</code> ou <code>arp -a</code> : la table ARP, qui associe aux adresses IP de tes voisins (dont
+          ta box) leur adresse MAC.
+        </li>
+        <li>
+          <code>ss -tn</code> (Linux) ou <code>netstat -n</code> (Windows) : tes connexions TCP en cours, avec les
+          adresses IP et les ports des deux côtés. Les ports 443 sont des sites en HTTPS.
+        </li>
+        <li>
+          Dans ton navigateur, outils de développement, onglet Réseau : clique sur une requête pour voir l'adresse
+          distante et les en-têtes HTTP.
+        </li>
+      </ul>
+    </div>
+    <p slot="retenir">
+      En descendant les couches, la demande reçoit un en-tête par couche : HTTP, puis TCP (les ports), IP (les
+      adresses et le TTL), Ethernet (les adresses MAC). Le commutateur ne lit que la couche 2 ; le routeur lit la couche
+      3, baisse le TTL et refait l'en-tête de liaison. Le serveur déballe dans l'ordre inverse.
+    </p>
+  </Etape>
+
+  <!-- Étape 4 -->
+  <Etape numero={4} titre="À chacun sa couche" ancre="classer">
+    <div slot="observer">
+      <p>
+        Pour chaque élément, clique sur la couche où tu le ranges, puis lis la correction avant de passer au suivant.
+        Attention : pour trois éléments, il n'y a pas de case nette, et plusieurs réponses sont acceptées. Lesquels ?
+      </p>
+    </div>
+    <Classer slot="animation" />
+    <p slot="decouverte">
+      Pour savoir où ranger un élément, demande-toi quel problème il règle. Transmettre des bits ? Couche 1. Passer à
+      la machine d'à côté ? Couche 2. Traverser les réseaux jusqu'au bon ordinateur ? Couche 3. Atteindre le bon
+      programme, sans rien perdre ? Couche 4. Rendre le service que tu demandes ? Couche 7.
+    </p>
+    <p slot="curieux">
+      Un piège classique : le <Terme id="dns">DNS</Terme> sert au réseau, mais c'est une application. Il voyage dans
+      <Terme id="udp">UDP</Terme> ou TCP, comme une demande de page. Autre piège : un appareil comme ta
+      <Terme id="box">box</Terme> fait tout à la fois, commutateur, borne Wi-Fi, routeur et serveur DNS ; elle travaille
+      donc sur plusieurs couches.
+    </p>
+    <p slot="ingenieur">
+      La RFC 1122 range le DNS parmi les protocoles d'application « de soutien », avec SNMP et BOOTP, et traite ARP
+      dans son chapitre sur la couche liaison (§ 2.3.2). La norme IEEE 802.11 (Wi-Fi) s'intitule
+      <em>Wireless LAN Medium Access Control (MAC) and Physical Layer (PHY) Specifications</em> : elle couvre les deux
+      couches du bas, tout comme IEEE 802.3 pour Ethernet.
+    </p>
+    <p slot="retenir">
+      Pour ranger un élément, on se demande quel problème il règle : bits, voisin, chemin, programme ou service. Le
+      DNS est une application ; le Wi-Fi, ARP et TLS sont à cheval sur plusieurs couches.
+    </p>
+  </Etape>
+
+  <!-- Étape 5 -->
+  <Etape numero={5} titre="Quand les couches débordent" ancre="debords">
+    <p slot="decouverte">
+      Les couches sont un modèle, et la réalité déborde. Le cadenas de HTTPS, par exemple, ne rentre dans aucune case :
+      il s'intercale entre le transport et l'application. Ta box, elle, triche un peu : pour partager une seule
+      adresse entre tous tes appareils, elle modifie des informations qui ne sont pas de son étage. Ce n'est pas une
+      faute : un modèle aide à penser, il ne commande pas.
+    </p>
+    <div slot="curieux">
+      <ul>
+        <li>
+          <strong><Terme id="tls">TLS</Terme></strong> chiffre ce que lui confie l'application et s'appuie sur TCP :
+          il est au-dessus du transport et en dessous de HTTP.
+        </li>
+        <li>
+          <strong><Terme id="quic">QUIC</Terme></strong>, le transport de HTTP/3, fait le travail de TCP et celui de
+          TLS d'un seul coup, et voyage lui-même dans UDP, un autre transport.
+        </li>
+        <li>
+          <strong><Terme id="nat">NAT</Terme></strong> : ta box est un routeur (couche 3), mais elle réécrit aussi les
+          ports (couche 4) pour savoir à quel appareil rendre chaque réponse.
+        </li>
+        <li>
+          <strong>Les tunnels et les VPN</strong> remettent un paquet IP entier dans un autre paquet IP : la pile se
+          répète. Le réseau Tor empile même trois couches de chiffrement (voir
+          <a href="/modules/dark-net/#oignon">Le dark net</a>).
+        </li>
+      </ul>
+    </div>
+    <div slot="ingenieur">
+      <p>
+        La RFC 8446 dit de TLS qu'il est « indépendant du protocole d'application » et que des protocoles de plus haut
+        niveau peuvent se poser dessus ; il attend seulement du transport un flux d'octets fiable et ordonné. QUIC
+        (RFC 9000) « intègre la poignée de main TLS » et circule dans des datagrammes UDP pour passer les réseaux
+        existants. Le NAT traditionnel traduit adresses et ports TCP/UDP (RFC 3022) ; l'encapsulation IP dans IP est
+        décrite par la RFC 2003.
+      </p>
+      <p>
+        Les couches ont aussi leurs critiques. Dans la RFC 3439 (2002), Randy Bush et David Meyer consacrent une
+        section à « <em>Layering Considered Harmful</em> » : traiter chaque couche jusqu'au bout avant de passer à la
+        suivante oblige à optimiser chacune séparément, et cache aux couches basses des informations utiles. Ils visent
+        aussi bien TCP/IP qu'OSI, sans renier les avantages conceptuels du découpage.
+      </p>
+    </div>
+    <p slot="retenir">
+      Le découpage en couches est un modèle : TLS, QUIC, ARP, le NAT ou les tunnels ne rentrent pas dans une seule
+      case. Le modèle reste utile pour penser et pour se parler, même s'il a ses critiques.
+    </p>
+  </Etape>
+
+  <!-- Étape 6 -->
+  <Etape numero={6} titre="La guerre des protocoles" ancre="histoire">
+    <p slot="decouverte">
+      Pourquoi deux modèles ? Dans les années 1970 et 1980, deux projets se disputaient l'avenir des réseaux. D'un côté,
+      OSI, préparé par des comités internationaux, soutenu par les gouvernements et les grandes entreprises. De l'autre,
+      TCP/IP, développé par un petit groupe de chercheur·ses financé par l'armée américaine. Tout le monde pariait sur
+      OSI. C'est TCP/IP qui a gagné, et OSI nous a laissé son vocabulaire.
+    </p>
+    <div slot="curieux">
+      <p>
+        L'histoire commence avec des Européen·nes autant qu'avec des Américain·es. En 1972 naît un groupe de travail
+        international sur les réseaux (INWG), présidé par Vint Cerf, avec notamment Louis Pouzin et Hubert Zimmermann,
+        de l'équipe française CYCLADES, et le Britannique Donald Davies. Ils défendent le datagramme de Pouzin : des
+        paquets indépendants, sans connexion établie d'avance. En 1975, l'organisme international des
+        télécommunications, le CCITT, rejette leur proposition. Cerf part travailler avec Bob Kahn sur ce qui deviendra
+        TCP/IP.
+      </p>
+      <p>
+        En 1977, l'organisation internationale de normalisation (ISO) crée un comité pour l'interconnexion des systèmes
+        « ouverts », à la demande de l'industrie britannique. Il est présidé par l'Américain Charles Bachman, spécialiste
+        des bases de données, qui propose de découper le travail en couches, en s'inspirant notamment de l'architecture
+        SNA d'IBM. Zimmermann, venu de CYCLADES, y joue un grand rôle. Le modèle de référence devient une norme
+        internationale en 1984.
+      </p>
+      <p>
+        Pourquoi OSI a-t-il perdu ? Selon l'historien Andrew L. Russell, son ouverture même l'a ralenti : chaque partie
+        pouvait tout discuter, les informaticien·nes voulaient des datagrammes, les opérateurs de téléphone des
+        « circuits virtuels », et l'on a gardé les deux options. Pendant ce temps, TCP/IP était déjà en service, et
+        gratuit, alors que les normes OSI s'achetaient sur papier. En 1995, le gouvernement américain cesse d'imposer
+        les protocoles OSI à ses administrations.
+      </p>
+    </div>
+    <div slot="ingenieur">
+      <p>
+        Zimmermann publie en 1980 la description du modèle à sept couches dans les <em>IEEE Transactions on
+        Communications</em>, puis, avec John Day, une synthèse en 1983 dans les <em>Proceedings of the IEEE</em>. Il
+        avait été remercié dès 1974, avec deux autres membres de l'équipe CYCLADES, dans la RFC 675 qui spécifie TCP.
+        Les influences ont circulé dans les deux sens : selon la RFC 1122, IP a servi de modèle au protocole de réseau
+        sans connexion d'OSI (CLNP). En 1992, une proposition d'adopter CLNP pour remplacer IPv4 provoque une
+        « révolte de palais » à l'IETF, qui la rejette.
+      </p>
+      <p>
+        Aux États-Unis, le département du Commerce avait exigé en 1988 des équipements OSI pour les achats fédéraux à
+        partir d'août 1990 (profil GOSIP). La révision FIPS 146-2 de 1995 supprime cette obligation et ouvre la porte
+        aux normes de l'IETF. Plusieurs héritages d'OSI vivent pourtant chaque jour : les certificats X.509 de HTTPS,
+        publiés en 1988 dans la série X.500 des annuaires OSI (RFC 5280), et le routage IS-IS, conçu dans les années
+        1980 par Radia Perlman, adapté à IP dès 1990 (RFC 1195) et qui, selon l'Internet Hall of Fame, sert toujours à router IP.
+      </p>
+    </div>
+    <div slot="histoire">
+      <p>
+        Les deux camps se sont moqués l'un de l'autre. Einar Stefferud, partisan d'internet, lance : « OSI est un beau
+        rêve, et TCP/IP le vit ! » ; en 1990, l'ingénieur Marshall Rose écrit que la technologie OSI est « laide »
+        comparée à celle d'internet. Andrew L. Russell, lui, rappelle qu'OSI a formé une génération d'ingénieur·es, et
+        que les deux projets se réclamaient de l'« ouverture » (traductions des Rouages du net).
+      </p>
+      <p>
+        Radia Perlman, qui a conçu IS-IS, est aussi l'autrice de l'algorithme de l'arbre couvrant (1985), qui permet de
+        relier de nombreux commutateurs Ethernet sans boucle : deux contributions majeures aux couches 2 et 3.
+      </p>
+    </div>
+    <p slot="mythes">
+      <strong>« OSI a été un échec complet. »</strong> Ses protocoles ont presque disparu, mais son modèle sert toujours à
+      enseigner le réseau, ses certificats X.509 protègent HTTPS, et le protocole de routage IS-IS
+      sert toujours sur internet. Et TCP/IP lui-même doit beaucoup au datagramme du réseau français CYCLADES.
+    </p>
+    <p slot="retenir">
+      OSI, projet international soutenu par les États et l'industrie, a perdu face à TCP/IP, déjà en service et
+      gratuit. Il nous a laissé son modèle à sept couches, des certificats et un protocole de routage. Les deux projets
+      se sont nourris l'un l'autre, et des idées françaises (CYCLADES) sont au cœur des deux.
+    </p>
+  </Etape>
+
+  <!-- Étape 7 -->
+  <Etape numero={7} titre="Chaque couche sur le site" ancre="carte">
+    <p slot="decouverte">
+      Les autres modules du site explorent chacun une ou plusieurs couches. Voici où aller pour approfondir, du haut
+      vers le bas.
+    </p>
+    <p slot="curieux">
+      Certains modules traversent toute la pile : <a href="/modules/entree-a-la-page/">De l'Entrée à la page</a> suit
+      une demande du nom du site jusqu'aux câbles, et <a href="/modules/courriel/">Le voyage d'un e-mail</a> fait de
+      même pour un message. La carte ci-dessous renvoie directement à l'étape qui traite chaque couche.
+    </p>
+    <p slot="ingenieur">
+      La couche 5 n'a pas de module : sur internet, l'ouverture et la reprise d'un dialogue se font dans TCP, dans TLS
+      (reprise de session) ou dans l'application. Ne pas confondre avec la « session » d'un site web, tenue par un
+      <Terme id="cookie">cookie</Terme> : c'est une notion de la couche application.
+    </p>
+    <div class="carte">
+      {CARTE.map((l) => (
+        <section class="carte-couche" aria-labelledby={`carte-${l.couche}`}>
+          <h3 id={`carte-${l.couche}`}>Couche {l.couche} · {l.nom}</h3>
+          {l.renvois.length > 0 && (
+            <ul>
+              {l.renvois.map((r) => (
+                <li>
+                  {existe(r.slug)
+                    ? <a href={`/modules/${r.slug}/${r.ancre ? `#${r.ancre}` : ''}`}>{r.titre}</a>
+                    : <span>{r.titre} (module à venir)</span>}
+                  {' '}: {r.quoi}
+                </li>
+              ))}
+            </ul>
+          )}
+          {l.note && <p class="note">{l.note}</p>}
+        </section>
+      ))}
+    </div>
+    <p slot="retenir">
+      Chaque couche a ses modules : câbles et ondes en bas, adresses MAC et Wi-Fi, adresses IP et routage, TCP et
+      ports, puis les applications (web, DNS, e-mail, SSH). La couche 5 n'a pas d'équivalent net sur internet.
+    </p>
+  </Etape>
+
+  <section class="final" id="bilan" data-ecran aria-labelledby="titre-final">
+    <h2 id="titre-final">Ce qu'il faut retenir</h2>
+    <ol class="questions">
+      <li><strong>Le réseau est découpé en couches</strong> : chacune fait un métier, sert celle du dessus et peut changer sans toucher aux autres.</li>
+      <li><strong>Le modèle OSI compte sept couches</strong>, de la physique à l'application ; c'est surtout un vocabulaire commun.</li>
+      <li><strong>Internet suit le modèle TCP/IP</strong>, à quatre couches : liaison, internet, transport, application.</li>
+      <li><strong>Chaque couche ajoute son en-tête</strong> : ports (TCP), adresses IP et TTL (IP), adresses MAC (Ethernet). Le serveur les retire dans l'ordre inverse.</li>
+      <li><strong>L'adresse IP vaut pour tout le trajet, l'adresse MAC pour un seul saut</strong> : chaque routeur refait l'en-tête de liaison et baisse le TTL.</li>
+      <li><strong>Le modèle déborde</strong> : TLS, QUIC, ARP, le NAT et les tunnels ne rentrent pas dans une seule case.</li>
+      <li><strong>OSI a perdu la guerre des protocoles</strong>, mais pas tout : son modèle, X.509 et IS-IS sont toujours là.</li>
+    </ol>
+    <p>
+      Pour aller plus loin : <a href="/modules/entree-a-la-page/">De l'Entrée à la page</a> (toute la pile en action),
+      <a href="/modules/client-serveur/">Client et serveur</a> (ports et HTTP), <a href="/modules/adresses-ip/">Adresses
+      IP et masques</a>, et l'article « Protocol Wars » de Wikipédia en anglais, labellisé « bon article »
+      (<a href="https://en.wikipedia.org/wiki/Protocol_Wars" hreflang="en">en anglais</a>).
+    </p>
+
+  <TesteToi slug="couches" />
+
+  <Sources
+    verifie="2026-12-25"
+    sources={[
+      { auteur: 'UIT-T', titre: 'Recommandation X.200 (07/94) | ISO/IEC 7498-1:1994 : modèle de référence de base de l’interconnexion de systèmes ouverts (texte français)', url: 'https://www.itu.int/rec/T-REC-X.200-199407-I/fr', type: 'primaire', annee: 1994 },
+      { auteur: 'R. Braden (IETF)', titre: 'RFC 1122 : Requirements for Internet Hosts — Communication Layers', url: 'https://www.rfc-editor.org/rfc/rfc1122', type: 'primaire', annee: 1989, langue: 'en' },
+      { auteur: 'R. Braden (IETF)', titre: 'RFC 1123 : Requirements for Internet Hosts — Application and Support', url: 'https://www.rfc-editor.org/rfc/rfc1123', type: 'primaire', annee: 1989, langue: 'en' },
+      { auteur: 'R. Bush, D. Meyer (IETF)', titre: 'RFC 3439 : Some Internet Architectural Guidelines and Philosophy (« Layering Considered Harmful »)', url: 'https://www.rfc-editor.org/rfc/rfc3439', type: 'primaire', annee: 2002, langue: 'en' },
+      { auteur: 'J. Postel', titre: 'RFC 791 : Internet Protocol', url: 'https://www.rfc-editor.org/rfc/rfc791', type: 'primaire', annee: 1981, langue: 'en' },
+      { auteur: 'F. Baker (IETF)', titre: 'RFC 1812 : Requirements for IP Version 4 Routers (§ 5.3.1, TTL)', url: 'https://www.rfc-editor.org/rfc/rfc1812', type: 'primaire', annee: 1995, langue: 'en' },
+      { auteur: 'S. Deering, R. Hinden (IETF)', titre: 'RFC 8200 : Internet Protocol, Version 6 (IPv6) Specification', url: 'https://www.rfc-editor.org/rfc/rfc8200', type: 'primaire', annee: 2017, langue: 'en' },
+      { auteur: 'W. Eddy (IETF)', titre: 'RFC 9293 : Transmission Control Protocol (TCP)', url: 'https://www.rfc-editor.org/rfc/rfc9293', type: 'primaire', annee: 2022, langue: 'en' },
+      { auteur: 'C. Hornig', titre: 'RFC 894 : A Standard for the Transmission of IP Datagrams over Ethernet Networks', url: 'https://www.rfc-editor.org/rfc/rfc894', type: 'primaire', annee: 1984, langue: 'en' },
+      { auteur: 'D. Plummer', titre: 'RFC 826 : An Ethernet Address Resolution Protocol', url: 'https://www.rfc-editor.org/rfc/rfc826', type: 'primaire', annee: 1982, langue: 'en' },
+      { auteur: 'IEEE', titre: 'IEEE 802.11-2020 : Wireless LAN Medium Access Control (MAC) and Physical Layer (PHY) Specifications (notice)', url: 'https://standards.ieee.org/ieee/802.11/7028/', type: 'primaire', annee: 2021, langue: 'en' },
+      { auteur: 'IEEE Registration Authority', titre: 'MAC Address Block Large (MA-L) et OUI', url: 'https://standards.ieee.org/products-programs/regauth/mac/', type: 'primaire', langue: 'en' },
+      { auteur: 'E. Rescorla (IETF)', titre: 'RFC 8446 : The Transport Layer Security (TLS) Protocol Version 1.3', url: 'https://www.rfc-editor.org/rfc/rfc8446', type: 'primaire', annee: 2018, langue: 'en' },
+      { auteur: 'J. Iyengar, M. Thomson (IETF)', titre: 'RFC 9000 : QUIC, a UDP-Based Multiplexed and Secure Transport', url: 'https://www.rfc-editor.org/rfc/rfc9000', type: 'primaire', annee: 2021, langue: 'en' },
+      { auteur: 'P. Srisuresh, K. Egevang', titre: 'RFC 3022 : Traditional IP Network Address Translator (Traditional NAT)', url: 'https://www.rfc-editor.org/rfc/rfc3022', type: 'primaire', annee: 2001, langue: 'en' },
+      { auteur: 'C. Perkins', titre: 'RFC 2003 : IP Encapsulation within IP', url: 'https://www.rfc-editor.org/rfc/rfc2003', type: 'primaire', annee: 1996, langue: 'en' },
+      { auteur: 'J. Arkko et al. (IETF)', titre: 'RFC 9542 : adresses MAC réservées à la documentation (§ 2.1.4)', url: 'https://www.rfc-editor.org/rfc/rfc9542', type: 'primaire', annee: 2024, langue: 'en' },
+      { auteur: 'J. Arkko, M. Cotton, L. Vegoda', titre: 'RFC 5737 : IPv4 Address Blocks Reserved for Documentation', url: 'https://www.rfc-editor.org/rfc/rfc5737', type: 'primaire', annee: 2010, langue: 'en' },
+      { auteur: 'Documentation du noyau Linux', titre: 'IP Sysctl : ip_default_ttl', url: 'https://docs.kernel.org/networking/ip-sysctl.html', type: 'primaire', langue: 'en' },
+      { auteur: 'H. Zimmermann', titre: 'OSI Reference Model — The ISO Model of Architecture for Open Systems Interconnection, IEEE Trans. Commun. 28(4), p. 425-432 (notice)', url: 'https://doi.org/10.1109/TCOM.1980.1094702', type: 'primaire', annee: 1980, langue: 'en' },
+      { auteur: 'J. D. Day, H. Zimmermann', titre: 'The OSI reference model, Proceedings of the IEEE 71(12) (notice)', url: 'https://doi.org/10.1109/PROC.1983.12775', type: 'recherche', annee: 1983, langue: 'en' },
+      { auteur: 'V. Cerf, Y. Dalal, C. Sunshine', titre: 'RFC 675 : Specification of Internet Transmission Control Program', url: 'https://www.rfc-editor.org/rfc/rfc675', type: 'primaire', annee: 1974, langue: 'en' },
+      { auteur: 'A. L. Russell', titre: 'OSI: The Internet That Wasn’t (IEEE Spectrum)', url: 'https://spectrum.ieee.org/osi-the-internet-that-wasnt', type: 'recherche', annee: 2013, langue: 'en' },
+      { auteur: 'NIST', titre: 'FIPS PUB 146-2 : Profiles for Open Systems Internetworking Technologies (avis de modification, 1995)', url: 'https://nvlpubs.nist.gov/nistpubs/Legacy/FIPS/fipspub146-2.pdf', type: 'primaire', annee: 1995, langue: 'en' },
+      { auteur: 'D. Cooper et al. (IETF)', titre: 'RFC 5280 : Internet X.509 Public Key Infrastructure Certificate and CRL Profile', url: 'https://www.rfc-editor.org/rfc/rfc5280', type: 'primaire', annee: 2008, langue: 'en' },
+      { auteur: 'R. Callon', titre: 'RFC 1195 : Use of OSI IS-IS for Routing in TCP/IP and Dual Environments', url: 'https://www.rfc-editor.org/rfc/rfc1195', type: 'primaire', annee: 1990, langue: 'en' },
+      { auteur: 'Internet Hall of Fame', titre: 'Radia Perlman', url: 'https://www.internethalloffame.org/inductee/radia-perlman/', archive: 'https://web.archive.org/web/20261117211613/https://www.internethalloffame.org/inductee/radia-perlman/', type: 'site', langue: 'en' },
+      { auteur: 'R. Perlman', titre: 'An Algorithm for Distributed Computation of a Spanning Tree in an Extended LAN (SIGCOMM ’85)', url: 'https://prl.khoury.northeastern.edu/img/p-sigcomm-1985.pdf', archive: 'https://web.archive.org/web/20250328115152/https://prl.khoury.northeastern.edu/img/p-sigcomm-1985.pdf', type: 'primaire', annee: 1985, langue: 'en' },
+      { auteur: 'Wireshark', titre: 'Wireshark FAQ (licence GNU GPL v2)', url: 'https://www.wireshark.org/faq.html', type: 'site', langue: 'en' },
+      { auteur: 'Microsoft', titre: 'ipconfig et netstat (documentation des commandes Windows)', url: 'https://learn.microsoft.com/fr-fr/windows-server/administration/windows-commands/ipconfig', type: 'primaire' },
+      { auteur: 'Pages de manuel Linux', titre: 'ss(8)', url: 'https://man7.org/linux/man-pages/man8/ss.8.html', type: 'primaire', langue: 'en' },
+      { auteur: 'Wikipédia', titre: 'Protocol Wars (bon article)', url: 'https://en.wikipedia.org/wiki/Protocol_Wars', type: 'wikipedia', langue: 'en' },
+    ]}
+  />
+  </section>
+</Base>
+
+<style>
+  .chapo { font-size: 1.15rem; max-width: var(--mesure); }
+  .reglages { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin: 2rem 0 2.5rem; }
+  .reglages .tag { margin: 0; }
+  .final { padding: 3.5rem 0 2rem; border-top: 2px solid var(--fg); scroll-margin-top: 4.5rem; }
+  .final > p, .questions { max-width: var(--mesure); }
+  .questions li { margin-bottom: 0.5rem; }
+  table { border-collapse: collapse; margin: 1rem 0; max-width: var(--mesure); font-size: 0.95rem; }
+  caption { text-align: left; font-weight: 700; margin-bottom: 0.4rem; }
+  th, td { border: 1px solid var(--border); padding: 0.35rem 0.5rem; text-align: left; vertical-align: top; }
+  .sept { max-width: var(--mesure); padding-left: 0; list-style: none; display: grid; gap: 0.4rem; }
+  .sept li { border: 2px solid var(--fg); border-radius: 0.6rem; padding: 0.4rem 0.7rem; background: var(--card); }
+  .sept .exemples { color: var(--muted); font-size: 0.95rem; }
+  .carte { max-width: var(--mesure); display: grid; gap: 0.7rem; margin: 1rem 0; }
+  .carte-couche { border: 2px solid var(--fg); border-radius: 0.6rem; padding: 0.5rem 0.8rem; background: var(--card); }
+  .carte-couche h3 { margin: 0 0 0.3rem; font-size: 1.05rem; }
+  .carte-couche ul { margin: 0; padding-left: 1.2rem; }
+  .carte-couche .note { margin: 0.3rem 0 0; color: var(--muted); font-size: 0.95rem; }
+</style>

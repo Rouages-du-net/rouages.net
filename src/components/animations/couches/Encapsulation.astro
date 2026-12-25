@@ -1,0 +1,127 @@
+---
+// Animation « Le voyage d'une requête, couche par couche » (module Les couches
+// du réseau, étape « encapsulation ») : la requête descend les couches chez le
+// client en gagnant ses en-têtes (HTTP → TCP → IP → Ethernet → bits), traverse
+// un commutateur (couche 2, rien ne change) et un routeur (couche 3 : TTL
+// diminué de 1, nouvel en-tête Ethernet), puis remonte chez le serveur.
+// Données et explications : src/lib/couches.ts (testé). Sources :
+// docs/sources/couches.md.
+import { COUCHES_OSI, LIEUX, voyage } from '../../../lib/couches';
+
+const ETATS = voyage();
+const nomCouche = (n: number) => COUCHES_OSI.find((c) => c.n === n)!.nom;
+const PASTILLES = [7, 4, 3, 2, 1];
+const ecrireEnTetes = (e: (typeof ETATS)[number]) =>
+  e.enTetes.map((t) => `${t.titre} (couche ${t.couche}) : ${t.champs.map((c) => `${c.nom} ${c.valeur}`).join(' ; ')}`).join(' | ');
+---
+<div class="anim encapsulation" data-encapsulation data-etats={JSON.stringify(ETATS)}>
+  <div class="anim-repli">
+    <ol>
+      {ETATS.map((e) => (
+        <li>
+          <strong>{LIEUX[e.lieu]}, couche {e.couche} ({nomCouche(e.couche)})</strong> : {e.texte}
+          <br /><span class="repli-entetes">En-têtes, de l’extérieur vers l’intérieur : {ecrireEnTetes(e)}{e.bits && ` ; bits : ${e.bits}`}</span>
+        </li>
+      ))}
+    </ol>
+  </div>
+  <div class="anim-scene" hidden>
+    <div class="anim-cadre">
+      <ol class="trajet" aria-hidden="true">
+        {LIEUX.map((l, i) => <li data-lieu={i}>{l}</li>)}
+      </ol>
+      <ol class="pastilles" aria-hidden="true">
+        {PASTILLES.map((n) => <li data-couche={n}>{n} · {nomCouche(n)}</li>)}
+      </ol>
+      <div class="colis" aria-hidden="true" data-colis></div>
+      <p class="anim-note">En-têtes simplifiés : quelques champs, sur des dizaines. Adresses et nom de domaine d’exemple, réservés à la documentation. En vrai, la plupart des sites passent par HTTPS : TLS chiffrerait la partie HTTP.</p>
+      <div class="anim-commandes">
+        <button type="button" data-action="precedent">← Précédent</button>
+        <button type="button" data-action="suivant">Suivant →</button>
+        <button type="button" data-action="recommencer">↺ Recommencer</button>
+        <span class="anim-compteur"></span>
+      </div>
+      <p class="anim-legende" aria-live="polite"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { activerScene, pasAPas } from '../../../lib/pasapas';
+  import type { EtatVoyage, EnTete } from '../../../lib/couches';
+
+  document.querySelectorAll<HTMLElement>('[data-encapsulation]').forEach((racine) => {
+    activerScene(racine);
+    const etats: EtatVoyage[] = JSON.parse(racine.dataset.etats!);
+    const colis = racine.querySelector<HTMLElement>('[data-colis]')!;
+
+    // Chaque en-tête est une boîte qui contient la suivante : l'emballage se voit.
+    function boite(t: EnTete[], i: number): HTMLElement {
+      const e = t[i];
+      const div = document.createElement('div');
+      div.className = `boite boite-${e.cle}${e.nouveau ? ' nouveau' : ''}`;
+      const titre = document.createElement('p');
+      titre.className = 'boite-titre';
+      titre.textContent = `${e.titre} · couche ${e.couche}`;
+      const dl = document.createElement('dl');
+      for (const c of e.champs) {
+        const ligne = document.createElement('div');
+        if (c.change) ligne.className = 'change';
+        const dt = document.createElement('dt');
+        dt.textContent = c.nom;
+        const dd = document.createElement('dd');
+        dd.textContent = c.valeur;
+        ligne.append(dt, dd);
+        dl.append(ligne);
+      }
+      div.append(titre, dl);
+      if (i + 1 < t.length) div.append(boite(t, i + 1));
+      return div;
+    }
+
+    pasAPas(racine, () => etats.length, (n) => {
+      const e = etats[n - 1];
+      colis.replaceChildren(boite(e.enTetes, 0));
+      if (e.bits) {
+        const p = document.createElement('p');
+        p.className = 'bits';
+        p.textContent = `Sur le câble : ${e.bits}`;
+        colis.append(p);
+      }
+      racine.querySelectorAll<HTMLElement>('[data-lieu]').forEach((li) => {
+        const k = Number(li.dataset.lieu);
+        li.classList.toggle('ici', k === e.lieu);
+        li.classList.toggle('passe', k < e.lieu);
+      });
+      racine.querySelectorAll<HTMLElement>('[data-couche]').forEach((li) => li.classList.toggle('ici', Number(li.dataset.couche) === e.couche));
+      return e.texte;
+    }).aller(1);
+  });
+</script>
+
+<style>
+  .trajet { list-style: none; margin: 0 0 0.6rem; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.4rem; }
+  @media (max-width: 40rem) { .trajet { grid-template-columns: 1fr 1fr; } }
+  .trajet li { border: 2px dashed var(--border); border-radius: 0.6rem; padding: 0.35rem 0.5rem; font-size: 0.9rem; color: var(--muted); overflow-wrap: anywhere; }
+  .trajet li:global(.passe) { border-style: solid; border-color: var(--fg); color: var(--fg); }
+  .trajet li:global(.ici) { border-style: solid; border-color: var(--fg); background: var(--soleil); color: var(--sur-soleil); font-weight: 700; box-shadow: 3px 3px 0 var(--fg); }
+  .pastilles { list-style: none; margin: 0 0 0.8rem; padding: 0; display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  .pastilles li { border: 2px solid var(--border); border-radius: 1rem; padding: 0.1rem 0.6rem; font-size: 0.85rem; color: var(--muted); }
+  .pastilles li:global(.ici) { border-color: var(--fg); background: var(--fg); color: var(--bg); font-weight: 700; }
+  .colis { margin-bottom: 0.5rem; }
+  .colis :global(.boite) { border: 2px solid var(--fg); border-radius: 0.6rem; padding: 0.4rem 0.5rem; margin-top: 0.4rem; background: var(--card); }
+  .colis > :global(.boite) { margin-top: 0; }
+  .colis :global(.boite-eth) { border-color: var(--ill-reseau); }
+  .colis :global(.boite-ip) { border-color: var(--ill-paquet); }
+  .colis :global(.boite-tcp) { border-color: var(--ill-client); }
+  .colis :global(.boite-http) { border-color: var(--ill-serveur); }
+  .colis :global(.boite.nouveau) { box-shadow: 3px 3px 0 var(--fg); border-width: 3px; }
+  .colis :global(.boite-titre) { margin: 0 0 0.2rem; font-weight: 700; font-size: 0.9rem; }
+  .colis :global(dl) { margin: 0; display: flex; flex-wrap: wrap; gap: 0.2rem 0.9rem; }
+  .colis :global(dl > div) { display: flex; gap: 0.35rem; align-items: baseline; padding: 0 0.2rem; border-radius: 0.3rem; }
+  .colis :global(dl > div.change) { background: var(--soleil); color: var(--sur-soleil); font-weight: 700; }
+  .colis :global(dt) { font-size: 0.82rem; }
+  .colis :global(dd) { margin: 0; font-family: var(--police-mono); font-size: 0.88rem; overflow-wrap: anywhere; }
+  .colis :global(.bits) { margin: 0.5rem 0 0; font-family: var(--police-mono); font-size: 0.88rem; background: var(--terminal-bg); color: var(--terminal-fg); padding: 0.4rem 0.6rem; border-radius: 0.4rem; overflow-wrap: anywhere; }
+  .repli-entetes { font-size: 0.9rem; }
+</style>

@@ -409,3 +409,23 @@ test('question au cours : définition du glossaire et passages des modules', asy
   }
   expect(err).toEqual([]);
 });
+
+test('couches : encapsulation (routeur : TTL et MAC), exercice de classement', async ({ page }) => {
+  const err = erreurs(page);
+  await page.goto('/modules/couches/');
+  const e = page.locator('[data-encapsulation]');
+  for (let i = 0; i < 7; i++) await e.locator('[data-action="suivant"]').click();
+  // Étape 8 : nouvelle trame après le routeur, TTL à 63 et MAC du serveur surlignées.
+  await expect(e.locator('.anim-compteur')).toHaveText('8 / 12');
+  await expect(e.locator('[data-colis] .change')).toContainText(['00:00:5e:00:53:50']);
+  await expect(e.locator('[data-colis] .boite-ip')).toContainText('63');
+  const c = page.locator('[data-classer]');
+  await c.locator('[data-couche="1"]').click();
+  await expect(c.locator('[data-correction]')).toHaveAttribute('data-verdict', 'juste');
+  await c.locator('[data-action="element-suivant"]').click();
+  await expect(c.locator('[data-nom]')).toHaveText('Une adresse MAC');
+  await c.locator('[data-couche="3"]').click();
+  await expect(c.locator('[data-correction]')).toHaveAttribute('data-verdict', 'faux');
+  await expect(c.locator('[data-recap] li')).toHaveCount(2);
+  expect(err).toEqual([]);
+});

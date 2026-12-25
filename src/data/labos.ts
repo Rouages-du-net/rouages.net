@@ -13,6 +13,7 @@ export const TITRES_MODULES: Record<string, string> = {
   "client-serveur": "Client et serveur : protocoles, ports, URL",
   "compression": "Faire tenir plus dans moins : la compression",
   "construire-ensemble": "Construire ensemble",
+  "couches": "Les couches du réseau : OSI et TCP/IP",
   "courriel": "Le voyage d'un e-mail",
   "dark-net": "Le dark net, sans fantasme",
   "deliberer": "Délibérer avec des algorithmes",
@@ -521,6 +522,30 @@ export const LABOS: Labo[] = [
     "consigne": "<p> Choisis une des trois règles du groupe, puis clique sur « Jouer trente saisons ». Suis le nombre de poissons dans le lac, saison après saison, et lis le bilan : la saison où le lac se vide, ou ce qui reste après trente saisons, et la pêche totale du groupe. Compare les trois réglages : le quota seul ne suffit pas. </p>",
     "composants": [
       "Communs"
+    ]
+  },
+  {
+    "id": "couches-encapsulation",
+    "module": "couches",
+    "cle": "encapsulation",
+    "ancre": "encapsulation",
+    "numero": 3,
+    "titre": "L'enveloppe dans l'enveloppe",
+    "consigne": "<p> Avance avec « Suivant → ». Chez toi, regarde les boîtes s'emboîter : chaque couche ajoute la sienne <strong>autour</strong> des autres. Au commutateur, remarque que rien ne change. Au routeur, cherche les valeurs surlignées : le TTL baisse de 1, et les adresses MAC sont toutes neuves, alors que les adresses IP n'ont pas bougé. Chez le serveur, les boîtes s'ouvrent une à une. </p>",
+    "composants": [
+      "Encapsulation"
+    ]
+  },
+  {
+    "id": "couches-classer",
+    "module": "couches",
+    "cle": "classer",
+    "ancre": "classer",
+    "numero": 4,
+    "titre": "À chacun sa couche",
+    "consigne": "<p> Pour chaque élément, clique sur la couche où tu le ranges, puis lis la correction avant de passer au suivant. Attention : pour trois éléments, il n'y a pas de case nette, et plusieurs réponses sont acceptées. Lesquels ? </p>",
+    "composants": [
+      "Classer"
     ]
   },
   {

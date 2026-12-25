@@ -557,6 +557,69 @@ export const FICHES_PROFS: FicheProf[] = [
     }
   },
   {
+    "slug": "couches",
+    "titre": "Les couches du réseau : OSI et TCP/IP",
+    "duree": "1 h à 2 h",
+    "public": [
+      "SNT (2de)",
+      "NSI 1re",
+      "BTS SIO"
+    ],
+    "programme": [
+      {
+        "prog": "snt",
+        "theme": "Internet",
+        "intitule": "Distinguer le rôle des protocoles IP et TCP."
+      },
+      {
+        "prog": "nsi1",
+        "theme": "Architectures matérielles et systèmes d’exploitation",
+        "intitule": "Mettre en évidence l’intérêt du découpage des données en paquets et de leur encapsulation."
+      },
+      {
+        "prog": "bts-sio",
+        "theme": "Bloc n° 2 – Option « Solutions d’infrastructure, systèmes et réseaux »",
+        "intitule": "Concevoir une solution d’infrastructure réseau"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Pourquoi découpe-t-on le réseau en couches ?",
+        "etape": "pourquoi",
+        "r": "Pour que chaque couche fasse un seul métier et rende service à celle du dessus, sans connaître les autres. On peut alors changer une couche, par exemple passer du câble au Wi-Fi, sans toucher aux autres : le navigateur ne voit pas la différence."
+      },
+      {
+        "q": "Quand ta requête traverse un routeur, qu'est-ce qui change dans ses en-têtes, et qu'est-ce qui ne change pas ?",
+        "etape": "encapsulation",
+        "r": "Le routeur jette l'en-tête Ethernet et en fabrique un neuf, avec de nouvelles adresses MAC de départ et d'arrivée, et il diminue le TTL de 1. Les adresses IP, les ports TCP et la requête HTTP ne changent pas (sauf traduction d'adresse par une box)."
+      },
+      {
+        "q": "Internet suit-il le modèle OSI à sept couches ?",
+        "etape": "tcp-ip",
+        "r": "Non : internet suit le modèle TCP/IP, à quatre couches (liaison, internet, transport, application). Les couches 5 et 6 d'OSI n'y ont pas de case à elles : les applications font ce travail. On garde les numéros d'OSI comme vocabulaire commun."
+      }
+    ],
+    "etapes": [
+      {
+        "ancre": "pourquoi",
+        "titre": "Pourquoi des couches ?"
+      },
+      {
+        "ancre": "encapsulation",
+        "titre": "L'enveloppe dans l'enveloppe"
+      },
+      {
+        "ancre": "classer",
+        "titre": "À chacun sa couche"
+      }
+    ],
+    "titresEtapes": {
+      "pourquoi": "Pourquoi des couches ?",
+      "encapsulation": "L'enveloppe dans l'enveloppe",
+      "tcp-ip": "Le modèle d'internet : TCP/IP"
+    }
+  },
+  {
     "slug": "courriel",
     "titre": "Le voyage d'un e-mail",
     "duree": "2 × 1 h",

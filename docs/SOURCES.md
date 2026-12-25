@@ -117,6 +117,7 @@ Wikipédia, points d'attention) sont rangées par thème dans `docs/sources/` :
 - [Page « Jeux » (jeux pour apprendre, par thème : vérification des liens, langues, prix, comptes, pisteurs)](sources/jeux.md)
 - [Jeux maison « Le routeur », « Casse le code », « Entraîne ton neurone » (RFC du routage, Vigenère et indice de coïncidence, AES, perceptron et XOR)](sources/jeux-maison.md)
 - [Module « Faire tenir plus dans moins : la compression » (RLE et fax, Lempel-Ziv, Huffman, entropie de Shannon, JPEG et DCT, MP3, vidéo MPEG, gzip et Brotli)](sources/compression.md)
+- [Module « Les couches du réseau : OSI et TCP/IP » (X.200, RFC 1122, encapsulation, TTL et adresses MAC, guerre des protocoles, GOSIP, X.509 et IS-IS)](sources/couches.md)
 
 ## Dater ce qui bouge vite
 

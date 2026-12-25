@@ -6,7 +6,7 @@
 // l'idée de l'étape en une ou deux phrases, à tous les niveaux),
 // animation (scène interactive) ou, à défaut, scene (description de
 // l'animation à venir), decide, histoire, verifie,
-// mythes. Les encarts absents ne sont pas affichés ; les autres sont repliés
+// mythes ; le contenu sans slot s'affiche à tous les niveaux, sous le texte. Les encarts absents ne sont pas affichés ; les autres sont repliés
 // (<details>) pour ne pas surcharger l'écran : on les ouvre à la demande.
 import Niveaux from './Niveaux.astro';
 import { langueDe, textes } from '../i18n';
@@ -58,6 +58,9 @@ const rendus = await Promise.all(encarts.map((e) => s.render(e.slot)));
     <slot name="curieux" slot="curieux" />
     <slot name="ingenieur" slot="ingenieur" />
   </Niveaux>
+
+  {/* Contenu sans slot nommé : affiché à tous les niveaux (tableau, carte…). */}
+  <slot />
 
   {s.has('retenir') && (
     <div class="reperes retenir">
