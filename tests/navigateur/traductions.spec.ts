@@ -297,6 +297,115 @@ test('module anglais « Network layers » : animations en anglais, liens vers le
   expect(err).toEqual([]);
 });
 
+test('modules anglais « IP addresses and masks » et « Client and server » : chaque animation parle anglais', async ({ page }) => {
+  await lectureContinue(page);
+  const err = erreurs(page);
+  const FRANCAIS = /\b(Étape|Suivant|Précédent|Recommencer|Adresse|Masque|Préfixe|réseau|diffusion|octets?|serveur|écoute|personne|connexion refusée|Schéma|Hôte|Chemin|Requête|sous-entendu|dossier|fichier|introuvable|racine|chiffrée|espion|Disque|Modifier|Lisible|eleve|cours\.example|reseau|À retenir|À observer|Idées reçues)\b/;
+
+  await page.goto('/en/modules/adresses-ip/');
+  await expect(page.locator('h1')).toHaveText('IP addresses and masks');
+  await page.evaluate(() => document.querySelectorAll('details').forEach((d) => (d.open = true)));
+
+  // Étape 0 : IPv4 (nombre au format anglais, nature de l'adresse).
+  const v4 = page.locator('[data-ipv4]');
+  await expect(v4.locator('[data-nombre]')).toHaveText('3,221,226,001');
+  await expect(v4.locator('[data-nature]')).toHaveText('Address reserved for examples and documentation (RFC 5737): it points to no real machine.');
+  await v4.locator('[data-exemple="192.168.1.10"]').click();
+  await expect(v4.locator('[data-nature]')).toContainText('Private address (RFC 1918)');
+  await v4.locator('[data-octet="0"]').fill('300');
+  await expect(v4.locator('[data-nature]')).toContainText('A byte goes from 0 to 255');
+  await expect(v4.locator('.bit-ip').first()).toContainText(', byte 1, bit worth 128');
+
+  // Étape 1 : IPv6 pas à pas.
+  const v6 = page.locator('[data-ipv6]');
+  await expect(v6.locator('.anim-legende')).toContainText('Step 1 of 4: Full form: 8 groups of 4 hexadecimal digits.');
+  for (let i = 0; i < 3; i++) await v6.locator('[data-action="suivant"]').click();
+  await expect(v6.locator('.anim-legende')).toContainText('Result, in lower case: 2001:db8::1.');
+  await v6.locator('[data-exemple="2001:0db8:0000:0000:0001:0000:0000:0001"]').click();
+  await v6.locator('[data-action="suivant"]').click();
+  await v6.locator('[data-action="suivant"]').click();
+  await expect(v6.locator('.anim-legende')).toContainText('(from group 3 to group 4). If there is a tie, take the first one.');
+
+  // Étape 2 : masque.
+  const ma = page.locator('[data-masque]');
+  await expect(ma.locator('.anim-legende')).toContainText('Out of 256 addresses, the first is the network’s and the last is used for broadcast: 254 are left.');
+  await ma.locator('[data-p]').fill('0');
+  await expect(ma.locator('.resultats')).toContainText('4,294,967,296 (2³²)');
+  await ma.locator('[data-m]').fill('255.0.255.0');
+  await ma.locator('[data-m]').press('Enter');
+  await expect(ma.locator('.anim-legende')).toContainText('255.0.255.0 is not a valid mask');
+
+  // Encart : la carte de 1982.
+  const carte = page.locator('[data-carte-1982]');
+  await expect(carte.locator('svg title')).toHaveText('The internet in February 1982');
+  for (let i = 0; i < 4; i++) await carte.locator('[data-action="suivant"]').click();
+  await expect(carte.locator('.anim-legende')).toContainText('including number 12 to CYCLADES');
+
+  for (const zone of ['[data-ipv4]', '[data-ipv6]', '[data-masque]', '[data-carte-1982]', '.niveaux', '.reperes', '.encarts', '.frise', '.teste-toi']) {
+    for (const texte of await page.locator(zone).allInnerTexts()) {
+      expect(texte.replace(/[^\n]*\(in French\)[^\n]*/g, ''), `${zone} : texte français oublié`).not.toMatch(FRANCAIS);
+    }
+  }
+
+  await page.goto('/en/modules/client-serveur/');
+  await expect(page.locator('h1')).toHaveText('Client and server: protocols, ports, URLs');
+  await page.evaluate(() => document.querySelectorAll('details').forEach((d) => (d.open = true)));
+
+  // Étape 0 : dialogue.
+  const dia = page.locator('[data-dialogue]');
+  for (let i = 0; i < 5; i++) await dia.locator('[data-action="suivant"]').click();
+  await expect(dia.locator('.anim-legende')).toContainText('the client gets “connection refused”');
+  await expect(dia.locator('[data-etat-serveur]')).toHaveText('stopped');
+
+  // Étape 1 : ports.
+  const ports = page.locator('[data-ports]');
+  await expect(ports.locator('li[data-port="443"] [data-etat]')).toHaveText('a program is listening');
+  await ports.locator('[data-choix="443"]').click();
+  await expect(ports.locator('.anim-legende')).toHaveText('HTTPS: the client connects to 203.0.113.10, port 443. A program is listening there and answers (encrypted web pages (HTTP inside TLS)). The conversation is encrypted.');
+  await ports.locator('[data-choix="21"]').click();
+  await expect(ports.locator('.anim-legende')).toContainText('no program is listening there on this server');
+
+  // Étape 2 : lire une URL.
+  const url = page.locator('[data-lire-url]');
+  await url.locator('[data-ex="https://course.example/network/ports.html#ftp"]').click();
+  await expect(url.locator('.parties')).toContainText('443 (implied): the server’s door');
+  await expect(url.locator('.anim-legende')).toHaveText('The client contacts course.example on port 443 using HTTPS, and asks for /network/ports.html. The fragment “ftp” stays in the browser.');
+
+  // Étape 3 : de l'URL au fichier.
+  const arbo = page.locator('[data-arbo]');
+  await arbo.locator('select').selectOption('https://course.example/network');
+  await expect(arbo.locator('[data-code]')).toHaveText('301 Moved Permanently → /network/');
+  await arbo.locator('select').selectOption('https://course.example/../etc/passwd');
+  await expect(arbo.locator('[data-calcul]')).toHaveText('“..”: not allowed to climb above the root');
+
+  // Étape 4 : trois chemins.
+  const acces = page.locator('[data-acces]');
+  await acces.locator('.fichier', { hasText: 'my-notes.txt' }).click();
+  await expect(acces.locator('[data-voie="web"] [data-adresse]')).toHaveText('No web address');
+  await acces.locator('.fichier', { hasText: 'ports.html' }).click();
+  await acces.locator('[data-action="modifier"]').click();
+  await expect(acces.locator('[data-voie="web"] [data-vu]')).toHaveText('The browser shows “Ports (fixed)”');
+
+  // Étape 5 : transferts.
+  const tr = page.locator('[data-transfert]');
+  await tr.locator('[data-action="suivant"]').click();
+  await expect(tr.locator('[data-espion]')).toContainText('PASS Password123');
+  await tr.locator('[data-proto="sftp"]').click();
+  await expect(tr.locator('[data-ports-info]')).toHaveText('SFTP — ports: 22 (SSH), a single connection');
+
+  // Étape 6 : HTTP.
+  const rq = page.locator('[data-requete]');
+  await rq.locator('[data-ech="introuvable"]').click();
+  await expect(rq.locator('[data-rep]')).toContainText('<h1>Page not found</h1>');
+
+  for (const zone of ['[data-dialogue]', '[data-ports]', '[data-lire-url]', '[data-arbo]', '[data-acces]', '[data-transfert]', '[data-requete]', '.niveaux', '.reperes', '.encarts', '.frise', '.teste-toi']) {
+    for (const texte of await page.locator(zone).allInnerTexts()) {
+      expect(texte.replace(/[^\n]*\(in French\)[^\n]*/g, ''), `${zone} : texte français oublié`).not.toMatch(FRANCAIS);
+    }
+  }
+  expect(err).toEqual([]);
+});
+
 test('module anglais « Radio waves » : chaque animation parle anglais', async ({ page }) => {
   await lectureContinue(page);
   const err = erreurs(page);
@@ -356,5 +465,19 @@ test('modules anglais « Network layers » et « Radio waves » : sans JavaScrip
     expect(replis).toContain(attendu);
   }
   expect(replis).not.toMatch(/\b(onde|longueur|symboles?|canaux|appareils?|antennes|kilomètre)\b/);
+  await contexte.close();
+});
+
+test('modules anglais « IP addresses and masks » et « Client and server » : sans JavaScript, les replis sont en anglais', async ({ browser }) => {
+  const contexte = await browser.newContext({ javaScriptEnabled: false });
+  const page = await contexte.newPage();
+  await page.goto('/en/modules/adresses-ip/');
+  await page.evaluate(() => document.querySelectorAll('details').forEach((d) => (d.open = true)));
+  let replis = (await page.locator('.anim-repli').allInnerTexts()).join('\n');
+  for (const attendu of ['The address 192.0.2.17 is made of four bytes', 'An IPv6 address has 128 bits', 'The /24 mask can also be written 255.255.255.0', 'the whole internet fits on one page']) expect(replis).toContain(attendu);
+  await page.goto('/en/modules/client-serveur/');
+  replis = (await page.locator('.anim-repli').allInnerTexts()).join('\n');
+  for (const attendu of ['The server is a program that waits', 'A few well-known ports (IANA registry)', 'is the scheme (the protocol)', 'On the server, the site is a folder, /var/www/course.example', 'On the server, the student account contains:', 'What the eavesdropper sees:', 'Asking for a page that doesn’t exist']) expect(replis).toContain(attendu);
+  expect(replis).not.toMatch(/\b(serveur|adresse|dossier|fichier|connexion refusée|espion|cours\.example|reseau|eleve)\b/);
   await contexte.close();
 });

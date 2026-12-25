@@ -81,4 +81,5 @@ Calculs : aucune erreur trouvée. Ont été vérifiés avec `python3 -c 'import 
 
 - [ ] Toutes les cases ci-dessus sont cochées (corrigées ou validées telles quelles).
 - [ ] Ton, lisibilité, accessibilité : critères communs de `docs/relecture/README.md` vérifiés.
+- [ ] Traduction anglaise (`src/pages/en/modules/adresses-ip.astro`, animations comprises) relue par une personne anglophone : mêmes faits, mêmes sources, mêmes dates que le français (voir `docs/TRADUCTION.md`).
 - [ ] Module validé : ajouter `'adresses-ip': '<date>'` dans `src/data/relecture.ts`.

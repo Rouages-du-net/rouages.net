@@ -1,0 +1,470 @@
+---
+// Traduction anglaise du module « Client et serveur : protocoles, ports, URL »
+// (src/pages/modules/client-serveur.astro). Mêmes faits, mêmes sources et
+// mêmes dates que l'original : à mettre à jour en même temps que lui.
+// Les exemples des animations prennent des noms anglais (course.example,
+// network/, student) : voir src/data/client-serveur.ts. Voir docs/TRADUCTION.md.
+import Illustration from '../../../components/Illustration.astro';
+import EnConstruction from '../../../components/EnConstruction.astro';
+import Base from '../../../layouts/Base.astro';
+import Etape from '../../../components/Etape.astro';
+import Terme from '../../../components/Terme.astro';
+import SelecteurNiveau from '../../../components/SelecteurNiveau.astro';
+import Sources from '../../../components/Sources.astro';
+import MiseAJour from '../../../components/MiseAJour.astro';
+import Frise from '../../../components/Frise.astro';
+import ModeLecture from '../../../components/ModeLecture.astro';
+import Dialogue from '../../../components/animations/client-serveur/Dialogue.astro';
+import Ports from '../../../components/animations/client-serveur/Ports.astro';
+import LireUrl from '../../../components/animations/client-serveur/LireUrl.astro';
+import Arborescence from '../../../components/animations/client-serveur/Arborescence.astro';
+import Acces from '../../../components/animations/client-serveur/Acces.astro';
+import Transfert from '../../../components/animations/client-serveur/Transfert.astro';
+import Requete from '../../../components/animations/client-serveur/Requete.astro';
+import EnBref from '../../../components/EnBref.astro';
+import TesteToi from '../../../components/TesteToi.astro';
+import LienTraduit from '../../../components/LienTraduit.astro';
+
+// Faits sourcés : voir docs/sources/client-serveur.md.
+const etapes = [
+  { ancre: 'qui-demande', court: 'Who asks, who answers' },
+  { ancre: 'ports', court: 'Ports' },
+  { ancre: 'url', court: 'Reading a URL' },
+  { ancre: 'fichiers', court: 'From URL to file' },
+  { ancre: 'trois-chemins', court: 'One file, three paths' },
+  { ancre: 'transferts', court: 'FTP, FTPS, SFTP' },
+  { ancre: 'http', court: 'HTTP and HTTPS' },
+  { ancre: 'bilan', court: 'Key points', pastille: '✓' },
+];
+---
+<Base
+  title="Client and server: protocols, ports, URLs"
+  description="The client-server model, animated: who asks and who answers, ports, reading a URL, from the URL to the file on the server, FTP, FTPS and SFTP, and the HTTP conversation."
+>
+  <p class="tag" data-pagefind-ignore>Technical basics<EnConstruction /></p>
+  <h1>Client and server: protocols, ports, URLs</h1>
+  <MiseAJour date="2026-11-28" evolutif="standardisation of SFTP at the IETF" />
+  <p class="chapo seulement-debut">
+    You open a page, send an email, upload a file: each time, two programs are talking to each other. A
+    <Terme id="client">client</Terme> that asks, a <Terme id="serveur">server</Terme> that answers. To understand
+    each other, they follow a protocol, meet on a port, and name what they want with a <Terme id="url">URL</Terme>.
+    This module shows them mid-conversation.
+  </p>
+
+  <EnBref>
+    <p>
+      Every time you open a page or upload a file, two programs talk to each other: a client that asks and a
+      server that answers. To find and understand each other, they need an address (the IP address), a door
+      (the port), a way of naming what they want (the URL) and rules of conversation (the protocol). The module
+      puts these pieces together one by one: who talks, on which port, how to read a URL, which file it points
+      to on the server, how those files get uploaded, and finally what the web’s conversation, HTTP, looks like.
+    </p>
+    <ol start="0">
+      <li><a href="#qui-demande">Who asks, who answers</a>: what makes a program a client or a server?</li>
+      <li><a href="#ports">One address, several doors: ports</a>: how does a single machine run several services?</li>
+      <li><a href="#url">Reading a URL</a>: what does each piece of a web address say?</li>
+      <li><a href="#fichiers">From URL to file</a>: seen from the browser, which file does the web server send for a given URL?</li>
+      <li><a href="#trois-chemins">One file, three paths</a>: seen from the server’s disk, which files have a web address, and through which other doors are they changed?</li>
+      <li><a href="#transferts">Transferring files: FTP, FTPS, SFTP</a>: which protocol should you use to upload your files without showing your password?</li>
+      <li><a href="#http">An HTTP conversation</a>: what do a browser and a web server really say to each other?</li>
+    </ol>
+  </EnBref>
+
+  <div class="reglages" data-pagefind-ignore>
+    <SelecteurNiveau />
+    <ModeLecture />
+    <p class="tag" data-pagefind-ignore>Choose your level and how you want to read: you can change at any time.</p>
+  </div>
+
+  <Frise etapes={etapes} />
+
+  <!-- Étape 0 -->
+  <Etape numero={0} titre="Who asks, who answers" ancre="qui-demande">
+    <div slot="observer">
+      <p>
+        Move forward with “Next” and read the caption at each step. Notice who starts: always the client.
+        Then the server answers several clients at the same time, each one separately. At the last step, the
+        server program is stopped: the client gets “connection refused”, even though the machine may be
+        switched on.
+      </p>
+    </div>
+    <Dialogue slot="animation" />
+    <p slot="decouverte">
+      The client asks, the server answers. The browser on your phone is a client; the program that sends a
+      site’s pages is a server. The client is the one that opens the conversation: that is precisely what makes
+      it the client. And the server answers each one separately, even if lots of them ask at the same time.
+    </p>
+    <p slot="curieux">
+      A server is first of all a <em>program</em> that waits to be asked for something. By extension, the
+      computer that runs it is also called a “server”. And any computer can play that role: your laptop too, if
+      you start a server program on it. In a data centre, they are simply machines built for the job, switched
+      on day and night.
+    </p>
+    <p slot="ingenieur">
+      A big site often answers with many servers behind a single address, thanks to load balancers; the other
+      way round, a single server can host many sites (we will see this with HTTP). There are also networks with
+      no central server, called “peer-to-peer”, where each machine is both client and server.
+    </p>
+    <div slot="histoire">
+      <Illustration id="premier-serveur-web" />
+      <p>
+        On 16 April 1971, Abhay Bhushan, of MIT, published RFC 114, “A File Transfer Protocol”, one of the very
+        first proposals for transferring files on the ARPANET. In it, he distinguishes “direct” use of a remote
+        machine (logging in to it and using it) from “indirect” use, where an intermediate program does the work
+        for you. The two ends of the exchange already have their names: “the user sends the request, the server
+        responds”. The first web server, for its part, ran at the end of 1990 at CERN, on Tim Berners-Lee’s NeXT
+        computer, under the name nxoc01.cern.ch, later called info.cern.ch. At the same time, Nicola Pellow, a
+        student at CERN, started writing the “line-mode” browser, for simple text terminals. In 2013, CERN put a
+        1992 copy of the first website back at that address: <code>http://info.cern.ch/</code>.
+      </p>
+    </div>
+    <p slot="mythes">
+      <strong>“A server is a special computer.”</strong> It is first of all a program; the computer that runs it
+      can be any computer. And <strong>“the server is down”</strong> often means that the program has stopped,
+      not that the machine is switched off.
+    </p>
+    <p slot="retenir">
+      The client asks, the server answers, and the client always starts. A server is first of all a program
+      waiting to be spoken to; any computer can run it.
+    </p>
+  </Etape>
+
+  <!-- Étape 1 -->
+  <Etape numero={1} titre="One address, several doors: ports" ancre="ports">
+    <div slot="observer">
+      <p>
+        The server <code>course.example</code> has a single IP address, but several numbered doors. Click the
+        protocol buttons, one by one: on some ports, a program is listening and answers; on the others,
+        “connection refused”. Same machine, same address: it is the port that picks the service.
+      </p>
+    </div>
+    <Ports slot="animation" />
+    <p slot="decouverte">
+      The <Terme id="adresse-ip">IP address</Terme> identifies a machine, like the address of a block of flats.
+      The <Terme id="port">port</Terme> identifies the program you are talking to, like the flat number. In the
+      same building, a website (port 443), SSH access (port 22) and a file server can live side by side.
+    </p>
+    <p slot="curieux">
+      Who hands out the numbers? IANA keeps the registry of common services: 80 for HTTP, 443 for HTTPS, 21 for
+      FTP, 22 for SSH (and so for SFTP, which travels inside SSH), 25 for email between servers, 53 for the DNS.
+      The name “sftp”, though, is taken in the registry by a completely different protocol from 1984, on port
+      115. These are conventions, not laws of physics: you can run a site on port 8080, you just have to write
+      it in the URL.
+    </p>
+    <p slot="ingenieur">
+      A port is a 16-bit number, from 0 to 65,535. IANA distinguishes three ranges: “system” ports (0 to 1,023),
+      “user” ports (1,024 to 49,151), registered for applications, and “dynamic” ports (49,152 to 65,535), never
+      assigned. For its own end of each connection, your computer picks a free port, in a way that is hard to
+      predict (RFC 6056): Windows picks it from that dynamic range; Linux, by default, between 32,768 and 60,999.
+      A TCP connection is identified by four numbers: the client’s address and port, the server’s address and port.
+    </p>
+    <p slot="verifie">
+      On Linux, the command <code>ss -tln</code> shows the TCP ports your machine is listening on; on Windows,
+      it is <code>netstat -an</code>. The game
+      <LienTraduit href="/jeux/quetes-de-sysadmin/" fr="Quêtes de Sysadmin" en="Sysadmin Quests" /> has you open and close ports on a
+      firewall (<code>ufw</code>).
+    </p>
+    <p slot="retenir">
+      The IP address identifies the machine, the port identifies the program you are talking to: 443 for HTTPS,
+      22 for SSH, 21 for FTP. These numbers are conventions, kept in a registry by IANA.
+    </p>
+  </Etape>
+
+  <!-- Étape 2 -->
+  <Etape numero={2} titre="Reading a URL" ancre="url">
+    <div slot="observer">
+      <p>
+        Click the examples, or type your own URL into the “URL to split up” field. The URL is cut into pieces,
+        each with its name: scheme, host, port, path, query, fragment. Compare a URL with no port and one with
+        <code>:8080</code>, and spot the fragment after the <code>#</code>: it is the piece that is never sent to
+        the server.
+      </p>
+    </div>
+    <LireUrl slot="animation" />
+    <p slot="decouverte">
+      A URL is a short message for the client, telling it three things: <strong>how</strong> to talk (the scheme:
+      https, ftp, sftp…), <strong>to whom</strong> (the server’s name, sometimes with the port), and
+      <strong>what</strong> to ask for (the path).
+    </p>
+    <p slot="curieux">
+      The port is almost always left out: <code>https://</code> means port 443. After the path, a <code>?</code>
+      starts some parameters (a search, a page number), and a <code>#</code> points to a place in the page. That
+      last part, the fragment, has something special about it: it is never sent to the server. It stays in your
+      browser.
+    </p>
+    <p slot="ingenieur">
+      The syntax is set by RFC 3986 (2005), written by Tim Berners-Lee, Roy Fielding and Larry Masinter. Its
+      example, <code>foo://example.com:8042/over/there?name=ferret#nose</code>, splits into scheme, authority,
+      path, query and fragment. The server’s name is then translated into an IP address by the
+      <Terme id="dns">DNS</Terme>. Schemes have their own registry at IANA too: <code>http</code>,
+      <code>https</code> and <code>ftp</code> are permanent there, <code>sftp</code> only provisional, and
+      <code>ftps</code> is not listed at all: it is a habit of software.
+    </p>
+    <p slot="mythes">
+      <strong>“A web address starts with www.”</strong> “www” is just a name chosen by the domain’s owner for
+      their web server, like “mail” or “courses”. <code>http://info.cern.ch/</code>, the address of the first
+      website, does not have one.
+    </p>
+    <p slot="retenir">
+      A URL tells the client how to talk (the scheme), to whom (the server, sometimes with the port) and what to
+      ask for (the path). The port is often left out, and the fragment after <code>#</code> stays in your
+      browser.
+    </p>
+  </Etape>
+
+  <!-- Étape 3 -->
+  <Etape numero={3} titre="From URL to file" ancre="fichiers">
+    <div slot="observer">
+      <p>
+        Choose a URL from the “Requested URL” list and watch, on the right, which file in the site’s folder lights
+        up, with the response code. Try the special cases: a URL ending in a folder (the server sends
+        <code>index.html</code>), one without a final slash (301), a missing file (404), and a path with “..”,
+        which is refused.
+      </p>
+    </div>
+    <Arborescence slot="animation" />
+    <p slot="decouverte">
+      Let’s follow a request on its way from the browser to the server. On a simple web server, a site is
+      nothing more than a folder. The URL’s path says which file to take from it: <code>/network/ports.html</code>
+      is the file <code>ports.html</code> in the <code>network</code> subfolder. And this very site, rouages.net,
+      works exactly like that.
+    </p>
+    <p slot="curieux">
+      And if the URL points to a folder (it ends with <code>/</code>)? The server sends that folder’s
+      <code>index.html</code> file. If the final slash is missing, it often answers “it’s somewhere else”
+      (code 301), pointing to the address with the slash: that is the default setting of the Apache server. And
+      if nothing matches: the famous 404.
+    </p>
+    <p slot="ingenieur">
+      It is not always a file: a path can also start a program (PHP, Python, Node…) that builds the page on
+      demand, for example from a database. The server must also refuse paths that try to escape from the site’s
+      folder with <code>..</code>: RFC 3986 warns that interpreting a URL path in a file system calls for
+      caution.
+    </p>
+    <div slot="histoire">
+      <p>
+        The address <code>http://info.cern.ch/hypertext/WWW/TheProject.html</code>, the first page of the web
+        (served at the end of 1990 under the name nxoc01.cern.ch), presented the World Wide Web project at CERN.
+        It looks like a file path: a <code>hypertext</code> folder, a <code>WWW</code> subfolder, a
+        <code>TheProject.html</code> file. The one we read today is a 1992 copy, put back online in 2013.
+      </p>
+    </div>
+    <p slot="retenir">
+      Seen from the browser, a site is a folder on the server, and the URL’s path says which file to take from
+      it. A folder gives its <code>index.html</code>; if nothing matches, it is a 404.
+    </p>
+  </Etape>
+
+  <!-- Étape 4 -->
+  <Etape numero={4} titre="One file, three paths" ancre="trois-chemins">
+    <div slot="observer">
+      <p>
+        Click a file on the server’s disk: on the right, the three paths to reach it (web, SFTP or SSH, FTPS). A
+        file kept outside <code>public_html</code>, like <code>my-notes.txt</code>, has no web address. Then
+        click “Edit this file through SFTP”: the version seen through the web changes too, because it is the
+        same file.
+      </p>
+    </div>
+    <Acces slot="animation" />
+    <p slot="decouverte">
+      This time, we start from the server’s disk, not from the URL. The site only takes up one folder of it. On
+      hosting like this site’s, it is called <code>public_html</code> (also called <code>www</code>): it is the
+      <strong>site root</strong>. The rule is simple: every file kept inside it has a web address; every file kept
+      elsewhere does not.
+    </p>
+    <p slot="decouverte">
+      And the web is not the only door: to upload or fix these files, you go through other paths (SFTP, FTPS).
+      They are the same files, seen through other doors.
+    </p>
+    <p slot="curieux">
+      The previous step followed a URL to a file; this one looks at the whole disk. HTTPS, FTPS and SFTP? Three
+      different doors to <strong>the same files</strong>, on the same disk. The browser goes through the web
+      server (port 443) and only sees the site root; FTPS and SFTP are used to upload and change those files. You
+      fix a page through SFTP? Reload the browser: the new version is there (unless an old copy is still
+      lingering in a cache). There is only one file.
+    </p>
+    <p slot="ingenieur">
+      The Apache web server calls this folder the <code>DocumentRoot</code>: it “appends the path from the
+      requested URL to the document root” to find the file. Its name changes from one server to another:
+      <code>public_html</code> or <code>www</code> with cPanel, <code>/var/www/html</code> by default with Apache on
+      Ubuntu. An FTP account can be limited to one folder; SSH or SFTP access, on the other hand, sees everything
+      the account is allowed to read.
+    </p>
+    <p slot="mythes">
+      <strong>“If nothing links to it, it isn’t online.”</strong> A file kept in the site root can be reached by
+      anyone who guesses its address, even if no page leads to it. Anything that must stay private (backups,
+      notes, passwords) belongs outside <code>public_html</code>.
+    </p>
+    <p slot="retenir">
+      Seen from the disk, every file kept in the site root (<code>public_html</code>) has a web address, even if
+      no link leads to it; anything kept elsewhere does not. HTTPS, SFTP and FTPS are three doors to the same
+      files.
+    </p>
+  </Etape>
+
+  <!-- Étape 5 -->
+  <Etape numero={5} titre="Transferring files: FTP, FTPS, SFTP" ancre="transferts">
+    <div slot="observer">
+      <p>
+        Choose FTP, FTPS or SFTP, then move forward with “Next”. At each step, look at the box “What someone
+        listening on the network reads”. With FTP, they read your password in the clear; with FTPS and SFTP,
+        they only read unreadable bytes. Also note the ports each one uses.
+      </p>
+    </div>
+    <Transfert slot="animation" />
+    <p slot="decouverte">
+      To upload a site’s files to a server, you use a transfer protocol. The oldest, FTP, sends everything in the
+      clear: anyone along the way can read your password. FTPS and SFTP encrypt the exchange, password and files
+      included. Those are the ones to use.
+    </p>
+    <p slot="curieux">
+      <strong>FTPS</strong> is good old FTP slipped inside TLS, the same encryption as HTTPS. The standard
+      (RFC 4217) has it requested on port 21, with the <code>AUTH TLS</code> command. There is also a variant
+      encrypted from the moment of connection, on port 990: registered with IANA, but not described by that RFC.
+      <strong><Terme id="sftp">SFTP</Terme></strong>, despite its name, has nothing to do with FTP: it is a
+      different protocol, which travels inside an SSH connection (port 22).
+    </p>
+    <p slot="ingenieur">
+      FTP uses two connections: one for commands (port 21), another for each data transfer. In the original
+      mode, called “active”, it is the server that opens this data connection to the client, from port 20: an
+      exception to the rule from step 0. In “passive” mode (the <code>PASV</code> command), the client opens it,
+      which gets through firewalls more easily. With FTPS, encrypting the data is not automatic: the client has
+      to ask for it (<code>PROT P</code>). SFTP sends everything over a single SSH connection, and the client
+      checks the fingerprint of the server’s key to make sure it is not talking to an impostor (RFC 4251).
+    </p>
+    <div slot="histoire">
+      <Illustration id="imp-arpanet" />
+      <p>
+        Today’s FTP protocol is described in RFC 959, published in October 1985 by Jon Postel and
+        <strong>Joyce K. Reynolds</strong>, of ISI. It builds on Abhay Bhushan’s RFC 114 (1971), which RFC 959
+        cites in its history. Its TLS-encrypted version was standardised in 2005 (RFC 4217). SFTP, on the other
+        hand, never became an official standard: it remained an IETF draft, while being used everywhere. The
+        last draft dates from 2006, but the version OpenSSH speaks, version 3, comes from a 2001 draft.
+        As of 28 November 2026: an IETF working group has set itself the goal of documenting SFTP as it is
+        actually used.
+      </p>
+    </div>
+    <p slot="verifie">
+      This site itself is sent to its hosting by FTPS, at every update, by an automated program: the password
+      never travels in the clear.
+    </p>
+    <p slot="retenir">
+      FTP sends everything in the clear, password included. FTPS (FTP inside TLS) and SFTP (which goes through
+      SSH) encrypt the exchange: those are the ones to use. Despite its name, SFTP has nothing to do with FTP.
+    </p>
+  </Etape>
+
+  <!-- Étape 6 -->
+  <Etape numero={6} titre="An HTTP conversation" ancre="http">
+    <div slot="observer">
+      <p>
+        Click each of the four exchanges: a page that exists, one that doesn’t, a folder without a final slash,
+        a program that crashes. Read the client’s request (the first line and the <code>Host</code> line) and the
+        server’s response, especially its code: 200, 404, 301 or 500. The first digit of the code is enough to
+        know who has a problem.
+      </p>
+    </div>
+    <Requete slot="animation" />
+    <p slot="decouverte">
+      The web speaks <Terme id="http">HTTP</Terme>. The client sends a few lines of text (“give me
+      /network/ports.html”), the server answers with a code and the content. And <Terme id="https">HTTPS</Terme>?
+      It is exactly the same conversation, slipped inside an encrypted channel, on port 443.
+    </p>
+    <p slot="curieux">
+      <Terme id="code-http">Response codes</Terme> are read by their first digit: 2xx, all is well (200); 3xx,
+      redirection (301, “it’s somewhere else”); 4xx, the client got it wrong (404, page not found); 5xx, the
+      server has a problem (500). There are also 1xx codes, simple information messages. And the
+      <code>Host</code> line says which site you want: thanks to it, a single server, at a single IP address, can
+      host many sites, as on shared hosting.
+    </p>
+    <p slot="ingenieur">
+      The meaning of HTTP (methods, codes, headers) is described by RFC 9110 (2022), its text form, HTTP/1.1, by
+      RFC 9112. The first line of the request contains the method (GET to read, POST to send a form…), the path
+      and the version. HTTP/2 (RFC 9113) and HTTP/3 (RFC 9114, on top of QUIC) carry the same information in a
+      binary form, more efficient to process. With HTTPS, the server has to choose its certificate before reading
+      the <code>Host</code> line: the client tells it the site’s name right at the start of the TLS handshake (the
+      SNI extension, RFC 6066). The module <LienTraduit href="/modules/entree-a-la-page/" fr="De l'Entrée à la page" en="From Enter to the page" /> follows
+      the whole journey of a <Terme id="requete">request</Terme>, from the DNS to TLS <Terme id="chiffrement">encryption</Terme>.
+    </p>
+    <p slot="verifie">
+      In your browser, open the developer tools (often the F12 key), “Network” tab, then reload the page: each
+      line is a request from the client, with its response code.
+    </p>
+    <p slot="retenir">
+      In HTTP, the client sends a few lines of text and the server answers with a code and some content. The
+      first digit of the code says it all: 2xx fine, 3xx somewhere else, 4xx client error, 5xx server problem.
+      HTTPS is the same conversation inside an encrypted channel.
+    </p>
+  </Etape>
+
+  <section class="final" id="bilan" data-ecran aria-labelledby="titre-final">
+    <h2 id="titre-final">Key points</h2>
+    <ol class="questions">
+      <li><strong>The client asks, the server answers</strong>; a server is first of all a program that listens.</li>
+      <li><strong>The IP address identifies the machine, the port the program</strong>: 443 for HTTPS, 22 for SSH (and SFTP, which goes through SSH), 21 for FTP.</li>
+      <li><strong>A URL says how, to whom and what</strong>: scheme, server (and port), path; the fragment stays in the browser.</li>
+      <li><strong>On a simple server, the URL’s path is a file path</strong>, under the site root; a folder serves its index.html.</li>
+      <li><strong>The site root (public_html, www) is a folder</strong>: web, FTPS and SFTP are just three paths to the same files.</li>
+      <li><strong>To transfer files, never plain FTP</strong>: FTPS (FTP inside TLS) or SFTP (inside SSH).</li>
+    </ol>
+    <p>
+      To go further: <LienTraduit href="/modules/couches/" fr="Les couches du réseau" en="Network layers: OSI and TCP/IP" /> (OSI and TCP/IP),
+      <LienTraduit href="/modules/adresses-ip/" fr="Adresses IP et masques" en="IP addresses and masks" />,
+      <LienTraduit href="/modules/entree-a-la-page/" fr="De l'Entrée à la page" en="From Enter to the page" />, and
+      <LienTraduit href="/modules/se-proteger/" fr="Se protéger" en="Protecting yourself" /> for encryption.
+    </p>
+
+  <TesteToi slug="client-serveur" />
+
+  <Sources
+    verifie="2026-11-28"
+    sources={[
+      { auteur: 'A. Bhushan (MIT)', titre: 'RFC 114: A File Transfer Protocol', url: 'https://www.rfc-editor.org/rfc/rfc114', archive: 'https://web.archive.org/web/20260323055432/https://www.rfc-editor.org/rfc/rfc114', type: 'primaire', annee: 1971, langue: 'en' },
+      { auteur: 'J. Postel, J. Reynolds', titre: 'RFC 959: File Transfer Protocol (FTP) (history, active and passive modes)', url: 'https://www.rfc-editor.org/rfc/rfc959', archive: 'https://web.archive.org/web/20260323233849/https://www.rfc-editor.org/rfc/rfc959', type: 'primaire', annee: 1985, langue: 'en' },
+      { auteur: 'P. Ford-Hutchinson', titre: 'RFC 4217: Securing FTP with TLS (AUTH TLS on port 21, PROT P)', url: 'https://www.rfc-editor.org/rfc/rfc4217', archive: 'https://web.archive.org/web/20260311033543/https://www.rfc-editor.org/rfc/rfc4217', type: 'primaire', annee: 2005, langue: 'en' },
+      { auteur: 'J. Galbraith, O. Saarenmaa (IETF)', titre: 'SSH File Transfer Protocol (draft-ietf-secsh-filexfer-13, the last draft)', url: 'https://www.ietf.org/archive/id/draft-ietf-secsh-filexfer-13.txt', archive: 'https://web.archive.org/web/20260717213225/https://www.ietf.org/archive/id/draft-ietf-secsh-filexfer-13.txt', type: 'primaire', annee: 2006, langue: 'en' },
+      { auteur: 'T. Ylonen, S. Lehtinen (IETF)', titre: 'SSH File Transfer Protocol, version 3 (draft-ietf-secsh-filexfer-02)', url: 'https://www.ietf.org/archive/id/draft-ietf-secsh-filexfer-02.txt', archive: 'https://web.archive.org/web/20261118120042/https://www.ietf.org/archive/id/draft-ietf-secsh-filexfer-02.txt', type: 'primaire', annee: 2001, langue: 'en' },
+      { auteur: 'OpenBSD', titre: 'sftp-server(8): OpenSSH’s SFTP server (refers to draft -02)', url: 'https://man.openbsd.org/sftp-server.8', archive: 'https://web.archive.org/web/20261106131832/https://man.openbsd.org/sftp-server.8', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'IETF', titre: 'Secure Shell Maintenance (sshm) working group: charter (documenting SFTP as it is used)', url: 'https://datatracker.ietf.org/wg/sshm/about/', archive: 'https://web.archive.org/web/20261103060328/https://datatracker.ietf.org/wg/sshm/about/', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'T. Ylonen, C. Lonvick', titre: 'RFC 4251: The Secure Shell (SSH) Protocol Architecture (host key, § 4.1)', url: 'https://www.rfc-editor.org/rfc/rfc4251', archive: 'https://web.archive.org/web/20260304152334/https://www.rfc-editor.org/rfc/rfc4251', type: 'primaire', annee: 2006, langue: 'en' },
+      { auteur: 'T. Ylonen, C. Lonvick', titre: 'RFC 4253: The Secure Shell (SSH) Transport Layer Protocol', url: 'https://www.rfc-editor.org/rfc/rfc4253', archive: 'https://web.archive.org/web/20260505185500/https://www.rfc-editor.org/rfc/rfc4253', type: 'primaire', annee: 2006, langue: 'en' },
+      { auteur: 'M. Lottor', titre: 'RFC 913: Simple File Transfer Protocol (the other “sftp”, port 115)', url: 'https://www.rfc-editor.org/rfc/rfc913', archive: 'https://web.archive.org/web/20260312034209/https://www.rfc-editor.org/rfc/rfc913', type: 'primaire', annee: 1984, langue: 'en' },
+      { auteur: 'T. Berners-Lee, R. Fielding, L. Masinter', titre: 'RFC 3986: Uniform Resource Identifier (URI): Generic Syntax', url: 'https://www.rfc-editor.org/rfc/rfc3986', archive: 'https://web.archive.org/web/20260520194653/https://www.rfc-editor.org/rfc/rfc3986', type: 'primaire', annee: 2005, langue: 'en' },
+      { auteur: 'WHATWG', titre: 'URL Standard (path parsing, “..”)', url: 'https://url.spec.whatwg.org/', archive: 'https://web.archive.org/web/20261126231412/https://url.spec.whatwg.org/', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'IANA', titre: 'Uniform Resource Identifier (URI) Schemes (http, https, ftp permanent; sftp provisional)', url: 'https://www.iana.org/assignments/uri-schemes', archive: 'https://web.archive.org/web/20261218162814/https://www.iana.org/assignments/uri-schemes', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'R. Fielding, M. Nottingham, J. Reschke', titre: 'RFC 9110: HTTP Semantics (response codes, Host header, fragment not sent)', url: 'https://www.rfc-editor.org/rfc/rfc9110', archive: 'https://web.archive.org/web/20260520194653/https://www.rfc-editor.org/rfc/rfc9110', type: 'primaire', annee: 2022, langue: 'en' },
+      { auteur: 'R. Fielding, M. Nottingham, J. Reschke', titre: 'RFC 9112: HTTP/1.1 (request line)', url: 'https://www.rfc-editor.org/rfc/rfc9112', archive: 'https://web.archive.org/web/20260509022945/https://www.rfc-editor.org/rfc/rfc9112', type: 'primaire', annee: 2022, langue: 'en' },
+      { auteur: 'M. Thomson, C. Benfield', titre: 'RFC 9113: HTTP/2 (binary format)', url: 'https://www.rfc-editor.org/rfc/rfc9113', archive: 'https://web.archive.org/web/20260520194653/https://www.rfc-editor.org/rfc/rfc9113', type: 'primaire', annee: 2022, langue: 'en' },
+      { auteur: 'M. Bishop', titre: 'RFC 9114: HTTP/3 (HTTP over QUIC)', url: 'https://www.rfc-editor.org/rfc/rfc9114', archive: 'https://web.archive.org/web/20260516090601/https://www.rfc-editor.org/rfc/rfc9114', type: 'primaire', annee: 2022, langue: 'en' },
+      { auteur: 'D. Eastlake 3rd', titre: 'RFC 6066: TLS extensions, including Server Name Indication (SNI, § 3)', url: 'https://www.rfc-editor.org/rfc/rfc6066', archive: 'https://web.archive.org/web/20260425122409/https://www.rfc-editor.org/rfc/rfc6066', type: 'primaire', annee: 2011, langue: 'en' },
+      { auteur: 'M. Cotton et al.', titre: 'RFC 6335: IANA procedures for ports (ranges 0-1023, 1024-49151, 49152-65535)', url: 'https://www.rfc-editor.org/rfc/rfc6335', archive: 'https://web.archive.org/web/20260317152436/https://www.rfc-editor.org/rfc/rfc6335', type: 'primaire', annee: 2011, langue: 'en' },
+      { auteur: 'M. Larsen, F. Gont', titre: 'RFC 6056: picking the local port at random (recommendations)', url: 'https://www.rfc-editor.org/rfc/rfc6056', archive: 'https://web.archive.org/web/20251206062822/https://www.rfc-editor.org/rfc/rfc6056', type: 'primaire', annee: 2011, langue: 'en' },
+      { auteur: 'Linux kernel', titre: 'IP Sysctl: ip_local_port_range (32768 to 60999 by default)', url: 'https://docs.kernel.org/networking/ip-sysctl.html', archive: 'https://web.archive.org/web/20261121181349/https://docs.kernel.org/networking/ip-sysctl.html', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'Microsoft', titre: 'The default dynamic port range for TCP/IP has changed (49152 to 65535 since Windows Vista)', url: 'https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/default-dynamic-port-range-tcpip-chang', archive: 'https://web.archive.org/web/20260920164944/https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/default-dynamic-port-range-tcpip-chang', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'iproute2 (man7.org)', titre: 'ss(8): showing sockets on Linux', url: 'https://man7.org/linux/man-pages/man8/ss.8.html', archive: 'https://web.archive.org/web/20261114170750/https://man7.org/linux/man-pages/man8/ss.8.html', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'Microsoft', titre: 'netstat (Windows command)', url: 'https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netstat', archive: 'https://web.archive.org/web/20261128153450/https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netstat', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'IANA', titre: 'Service Name and Transport Protocol Port Number Registry', url: 'https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml', archive: 'https://web.archive.org/web/20260817075111/https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'Apache', titre: 'DocumentRoot directive (core module)', url: 'https://httpd.apache.org/docs/2.4/mod/core.html#documentroot', archive: 'https://web.archive.org/web/20261116130251/https://httpd.apache.org/docs/2.4/mod/core.html', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'Apache', titre: 'mod_dir module: DirectoryIndex (index.html) and DirectorySlash (redirect to the final slash)', url: 'https://httpd.apache.org/docs/2.4/mod/mod_dir.html', archive: 'https://web.archive.org/web/20261118164139/https://httpd.apache.org/docs/2.4/mod/mod_dir.html', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'cPanel', titre: 'File Manager (“Web Root (public_html or www)”)', url: 'https://docs.cpanel.net/cpanel/files/file-manager/', archive: 'https://web.archive.org/web/20261129031353/https://docs.cpanel.net/cpanel/files/file-manager/', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'cPanel', titre: 'FTP Accounts (folder an FTP account can reach)', url: 'https://docs.cpanel.net/cpanel/files/ftp-accounts/', archive: 'https://web.archive.org/web/20261028181429/https://docs.cpanel.net/cpanel/files/ftp-accounts/', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'Ubuntu', titre: 'Configure Apache2 settings (default DocumentRoot: /var/www/html)', url: 'https://documentation.ubuntu.com/server/how-to/web-services/configure-apache2-settings/', archive: 'https://web.archive.org/web/20260214110940/https://documentation.ubuntu.com/server/how-to/web-services/configure-apache2-settings/', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'CERN', titre: 'info.cern.ch: “home of the first website”', url: 'http://info.cern.ch/', archive: 'https://web.archive.org/web/20261129093234/http://info.cern.ch/', type: 'primaire', langue: 'en' },
+      { auteur: 'CERN', titre: 'The World Wide Web project (the first page of the web, 1992 copy)', url: 'http://info.cern.ch/hypertext/WWW/TheProject.html', archive: 'https://web.archive.org/web/20261129201059/http://info.cern.ch/hypertext/WWW/TheProject.html', type: 'primaire', langue: 'en' },
+      { auteur: 'CERN', titre: 'Restoring the first website (put back online in 2013; Tim Berners-Lee’s NeXT, the “world’s first web server”)', url: 'https://first-website.web.cern.ch/', archive: 'https://web.archive.org/web/20261011085101/https://first-website.web.cern.ch/', type: 'primaire', annee: 2013, langue: 'en' },
+      { auteur: 'T. Berners-Lee (W3C)', titre: 'Frequently asked questions (“the first browser as well as the first server”, end of 1990)', url: 'https://www.w3.org/People/Berners-Lee/FAQ.html', archive: 'https://web.archive.org/web/20261125141017/https://www.w3.org/People/Berners-Lee/FAQ.html', type: 'primaire', langue: 'en' },
+      { auteur: 'R. Cailliau, D. Connolly (W3C)', titre: 'A Little History of the World Wide Web (nxoc01.cern.ch, Nicola Pellow)', url: 'https://www.w3.org/History.html', archive: 'https://web.archive.org/web/20261129211922/https://www.w3.org/History.html', type: 'primaire', langue: 'en' },
+      { auteur: 'W. Eddy (ed.)', titre: 'RFC 9293: Transmission Control Protocol (16-bit port; a connection = a pair of sockets)', url: 'https://www.rfc-editor.org/rfc/rfc9293', archive: 'https://web.archive.org/web/20260518050629/https://www.rfc-editor.org/rfc/rfc9293', type: 'primaire', annee: 2022, langue: 'en' },
+    ]}
+  />
+  </section>
+</Base>
+
+<style>
+  .chapo { font-size: 1.15rem; max-width: var(--mesure); }
+  .reglages { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin: 2rem 0 2.5rem; }
+  .reglages .tag { margin: 0; }
+  .final { padding: 3.5rem 0 2rem; border-top: 1px solid var(--border); scroll-margin-top: 4.5rem; }
+  .final > p, .questions { max-width: var(--mesure); }
+  .questions li { margin-bottom: 0.5rem; }
+</style>

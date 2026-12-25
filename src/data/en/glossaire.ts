@@ -303,6 +303,31 @@ export const GLOSSAIRE_EN: Record<string, Entree> = {
       'Address Resolution Protocol (RFC 826, 1982): a machine asks the whole local network “who has IP address 192.0.2.1?”, and the machine concerned answers with its MAC address. In IPv6, NDP plays this role.',
     voirAussi: ['adresse-mac', 'adresse-ip'],
   },
+  // Modules « Adresses IP et masques » et « Client et serveur ».
+  hexadecimal: {
+    terme: 'Hexadecimal',
+    definition:
+      'Writing numbers in base 16, with the digits 0 to 9 then A to F (A is 10, F is 15). One hexadecimal digit stands for exactly 4 bits: a byte is written with two digits, from 00 to FF.',
+    voirAussi: ['octet'],
+  },
+  'masque-reseau': {
+    terme: 'Subnet mask',
+    definition:
+      'A string of 32 bits (in IPv4) whose 1s, all on the left, mark the “network” part of an IP address; the 0s number the machines. Example: 255.255.255.0, that is /24.',
+    voirAussi: ['adresse-ip'],
+  },
+  client: {
+    terme: 'Client',
+    definition:
+      'The program that asks: a browser, an app, a file transfer program. It opens the connection and sends a request; the server answers.',
+    voirAussi: ['serveur', 'port'],
+  },
+  url: {
+    terme: 'URL',
+    definition:
+      'The address of a resource, such as https://course.example/network/ports.html: the protocol (https), the server (course.example), sometimes the port, then the path of the resource on that server.',
+    voirAussi: ['nom-de-domaine', 'port'],
+  },
   port: {
     terme: 'Port',
     definition:
@@ -349,6 +374,26 @@ export const GLOSSAIRE_EN: Record<string, Entree> = {
     definition:
       'Agence nationale des fréquences, the French national frequency agency: a public body that shares out frequency bands between their users in France, authorises antennas, checks public exposure to radio waves and deals with interference.',
     voirAussi: ['arcep', 'frequence'],
+  },
+  sftp: {
+    terme: 'SFTP',
+    definition:
+      'A file transfer protocol that works inside an encrypted SSH connection (port 22). Despite its name, it is not a version of FTP; FTP encrypted by TLS is called FTPS.',
+  },
+  https: {
+    terme: 'HTTPS',
+    definition:
+      'HTTP protected by TLS: the conversation between your browser and the server is encrypted. That is what the padlock shows, but it does not guarantee that the site is honest.',
+  },
+  requete: {
+    terme: 'Request',
+    definition:
+      'A demand sent by the browser to a server, for example “give me the home page”. A single web page often triggers dozens of them (images, styles, scripts…).',
+  },
+  chiffrement: {
+    terme: 'Encryption',
+    definition:
+      'Transforming a message, using a key, so that it cannot be read by anyone who does not have the key.',
   },
 };
 

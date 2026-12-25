@@ -114,3 +114,109 @@ export const ECHANGES: { id: string; titre: string; requete: string; reponse: st
     explication: 'Le même serveur, à la même adresse IP, héberge cours.example et club-photo.example. C’est la ligne « Host » qui lui dit quel site on veut : c’est ainsi que fonctionnent les hébergements mutualisés. En HTTPS, le client annonce aussi le nom du site dès le début de la poignée de main TLS (extension SNI), pour que le serveur présente le bon certificat.',
   },
 ];
+
+// ---------- Version anglaise (page /en/modules/client-serveur/) ----------
+// Mêmes faits, mêmes ports et mêmes codes ; les exemples (domaine, dossiers,
+// compte) prennent des noms anglais : course.example au lieu de cours.example,
+// network/ au lieu de reseau/, student au lieu de eleve.
+
+/** Usage de chaque port, en anglais (même ordre que PORTS). */
+export const USAGES_PORTS_EN: Record<number, { protocole?: string; usage: string }> = {
+  21: { usage: 'transferring files (commands)' },
+  22: { usage: 'running a machine remotely, and transferring files by SFTP, which travels inside SSH' },
+  25: { usage: 'passing email from one server to another' },
+  53: { usage: 'translating a name into an IP address' },
+  80: { usage: 'web pages, without encryption' },
+  443: { usage: 'encrypted web pages (HTTP inside TLS)' },
+  587: { protocole: 'SMTP (submission)', usage: 'sending your email to your own server' },
+  990: { usage: 'FTP encrypted by TLS from the very start of the connection' },
+  993: { protocole: 'IMAP over TLS', usage: 'reading your email' },
+};
+
+/** Les ports, avec leurs textes anglais. */
+export const PORTS_EN = PORTS.map((p) => ({ ...p, ...USAGES_PORTS_EN[p.port] }));
+
+export const FICHIERS_EN: readonly string[] = [
+  'index.html',
+  'css/style.css',
+  'images/logo.png',
+  'network/index.html',
+  'network/ports.html',
+  'docs/ip-addresses-worksheet.pdf',
+];
+
+export const RACINE_EN = '/var/www/course.example';
+
+export const URL_EXEMPLES_EN = [
+  'https://course.example/',
+  'https://course.example/network/ports.html',
+  'https://course.example/network/',
+  'https://course.example/network',
+  'https://course.example/docs/ip-addresses-worksheet.pdf',
+  'https://course.example/network/ports.html#ftp',
+  'https://course.example/notes.html',
+  'https://course.example/../etc/passwd',
+];
+
+export const TRANSFERTS_EN: typeof TRANSFERTS = [
+  {
+    id: 'ftp', nom: 'FTP', ports: '21 (commands) + a second connection for the data',
+    etapes: [
+      { quoi: 'The client opens a command connection to port 21.', espion: '220 Service ready' },
+      { quoi: 'It sends its username and password.', espion: 'USER student\nPASS Password123' },
+      { quoi: 'It asks for the file: a second connection opens for the data.', espion: 'RETR ip-addresses-worksheet.pdf\n(file contents, readable)' },
+    ],
+    bilan: 'Everything goes in the clear: anyone listening on the network reads the password and the file.',
+  },
+  {
+    id: 'ftps', nom: 'FTPS', ports: '21, with the AUTH TLS command (or 990, TLS from the start)',
+    etapes: [
+      { quoi: 'The client opens the command connection (port 21) and immediately asks for encryption: AUTH TLS. The server agrees (234), then both set up an encrypted TLS channel, like HTTPS.', espion: '220 Service ready\nAUTH TLS\n234\n(TLS handshake)' },
+      { quoi: 'It asks for the data to be encrypted too (PROT P), then sends its username and password, inside the encrypted channel.', espion: '17 03 03 00 41 8f 2a c4 … (unreadable)' },
+      { quoi: 'The file travels over a second connection, also encrypted.', espion: '17 03 03 3f 2e 91 07 … (unreadable)' },
+    ],
+    bilan: 'It is FTP, with its two connections, wrapped in TLS: the password and the file are encrypted. Only the very beginning (AUTH TLS) goes in the clear.',
+  },
+  {
+    id: 'sftp', nom: 'SFTP', ports: '22 (SSH), a single connection',
+    etapes: [
+      { quoi: 'The client opens an SSH connection to port 22 and checks the fingerprint of the server’s key.', espion: 'SSH-2.0-OpenSSH (then key exchange)' },
+      { quoi: 'It logs in, with a password or a key, inside the encrypted channel.', espion: '8e d1 4b 07 c2 39 … (unreadable)' },
+      { quoi: 'It asks for the file, which arrives over the same connection.', espion: '5e 71 a0 3d 19 f6 … (unreadable)' },
+    ],
+    bilan: 'This is not FTP: it is a different protocol, which works inside SSH, over a single encrypted connection.',
+  },
+];
+
+export const ECHANGES_EN: typeof ECHANGES = [
+  {
+    id: 'ok', titre: 'Asking for a page that exists',
+    requete: 'GET /network/ports.html HTTP/1.1\nHost: course.example',
+    reponse: 'HTTP/1.1 200 OK\nContent-Type: text/html; charset=utf-8\n\n<!doctype html>\n<html lang="en">…',
+    explication: '200 OK: the server found the file and sends it, along with its type (an HTML page).',
+  },
+  {
+    id: 'introuvable', titre: 'Asking for a page that doesn’t exist',
+    requete: 'GET /notes.html HTTP/1.1\nHost: course.example',
+    reponse: 'HTTP/1.1 404 Not Found\nContent-Type: text/html; charset=utf-8\n\n<h1>Page not found</h1>',
+    explication: '404: the server is working, but nothing matches this path.',
+  },
+  {
+    id: 'redirection', titre: 'Forgetting the final slash of a folder',
+    requete: 'GET /network HTTP/1.1\nHost: course.example',
+    reponse: 'HTTP/1.1 301 Moved Permanently\nLocation: https://course.example/network/',
+    explication: '301: “it’s somewhere else”. The browser immediately asks again at the new address.',
+  },
+  {
+    id: 'erreur', titre: 'A program on the server crashes',
+    requete: 'GET /search?q=ports HTTP/1.1\nHost: course.example',
+    reponse: 'HTTP/1.1 500 Internal Server Error',
+    explication: '500: the request was correct, but the server failed. 4xx codes mean an error by the client, 5xx codes an error by the server.',
+  },
+  {
+    id: 'hote', titre: 'Two sites, a single IP address',
+    requete: 'GET / HTTP/1.1\nHost: photo-club.example',
+    reponse: 'HTTP/1.1 200 OK\nContent-Type: text/html; charset=utf-8\n\n<title>Photo club</title>…',
+    explication: 'The same server, at the same IP address, hosts course.example and photo-club.example. It is the “Host” line that tells it which site you want: that is how shared hosting works. With HTTPS, the client also gives the site’s name at the very start of the TLS handshake (the SNI extension), so that the server presents the right certificate.',
+  },
+];

@@ -91,3 +91,6 @@ export function exposant(n: number): string {
 
 /** Nombre avec espaces fines entre milliers (16 384). */
 export const fr = (n: number) => n.toLocaleString('fr-FR');
+
+/** Nombre lisible dans la langue de la page : « 16 384 » ou « 16,384 ». */
+export const nombreLocal = (n: number, langue: 'fr' | 'en' = 'fr') => n.toLocaleString(langue === 'en' ? 'en-GB' : 'fr-FR');

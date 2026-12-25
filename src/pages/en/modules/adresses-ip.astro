@@ -1,0 +1,302 @@
+---
+// Traduction anglaise du module « Adresses IP et masques »
+// (src/pages/modules/adresses-ip.astro). Mêmes faits, mêmes sources et mêmes
+// dates que l'original : à mettre à jour en même temps que lui.
+// Voir docs/TRADUCTION.md.
+import Illustration from '../../../components/Illustration.astro';
+import EnConstruction from '../../../components/EnConstruction.astro';
+import Base from '../../../layouts/Base.astro';
+import Etape from '../../../components/Etape.astro';
+import Terme from '../../../components/Terme.astro';
+import SelecteurNiveau from '../../../components/SelecteurNiveau.astro';
+import Sources from '../../../components/Sources.astro';
+import MiseAJour from '../../../components/MiseAJour.astro';
+import Frise from '../../../components/Frise.astro';
+import ModeLecture from '../../../components/ModeLecture.astro';
+import Ipv4 from '../../../components/animations/ip/Ipv4.astro';
+import Ipv6 from '../../../components/animations/ip/Ipv6.astro';
+import Carte1982 from '../../../components/animations/ip/Carte1982.astro';
+import Masque from '../../../components/animations/ip/Masque.astro';
+import EnBref from '../../../components/EnBref.astro';
+import TesteToi from '../../../components/TesteToi.astro';
+import LienTraduit from '../../../components/LienTraduit.astro';
+
+// Faits sourcés : voir docs/sources/bases-ip.md.
+const etapes = [
+  { ancre: 'ipv4', court: 'IPv4: four bytes' },
+  { ancre: 'ipv6', court: 'IPv6: eight groups' },
+  { ancre: 'masque', court: 'The mask' },
+  { ancre: 'bilan', court: 'Key points', pastille: '✓' },
+];
+---
+<Base
+  title="IP addresses and masks"
+  description="Read an IPv4 address in binary, shorten an IPv6 address, understand a subnet mask in its three forms (/24, 255.255.255.0, 11111111…) and work out the network, the broadcast address and the number of machines."
+>
+  <p class="tag" data-pagefind-ignore>How it works<EnConstruction /></p>
+  <h1>IP addresses and masks</h1>
+  <MiseAJour date="2026-11-28" evolutif="IPv4 address exhaustion, IPv6 adoption" />
+  <p class="chapo seulement-debut">
+    An <Terme id="adresse-ip">IP address</Terme> may look complicated, but it is just a number: 32 bits in IPv4,
+    128 in IPv6. We write it in decimal or hexadecimal so that humans can read it. And a mask cuts that number
+    into two pieces: the network, and the machine within that network. To follow along, it helps to be at ease
+    with binary and hexadecimal: see <LienTraduit href="/modules/bases/" fr="Compter en binaire, octal et hexadécimal" en="Counting in binary, octal and hexadecimal" />.
+  </p>
+
+  <EnBref>
+    <p>
+      An IP address is a number that machines read in binary: 32 bits in IPv4, 128 bits in IPv6. So that
+      humans can read it, we write it differently: as four numbers from 0 to 255 for IPv4, as eight
+      hexadecimal groups for IPv6. The module follows that thread: first read each way of writing it, then
+      understand the mask, which cuts the address into two pieces, the network and the machine within that
+      network. That split is what tells you whether two machines are on the same network.
+    </p>
+    <ol start="0">
+      <li><a href="#ipv4">An IPv4 address, four bytes</a>: why four numbers from 0 to 255, and what do they hide in binary?</li>
+      <li><a href="#ipv6">IPv6: eight groups in hexadecimal</a>: how do you write, and shorten, a 128-bit address?</li>
+      <li><a href="#masque">The mask: where the network ends</a>: how do you know which part of the address identifies the network, and how many machines it can hold?</li>
+    </ol>
+  </EnBref>
+
+  <div class="reglages" data-pagefind-ignore>
+    <SelecteurNiveau />
+    <ModeLecture />
+    <p class="tag" data-pagefind-ignore>Choose your level and how you want to read: you can change at any time.</p>
+  </div>
+
+  <Frise etapes={etapes} />
+
+  <!-- Étape 0 -->
+  <Etape numero={0} titre="An IPv4 address, four bytes" ancre="ipv4">
+    <div slot="observer">
+      <p>
+        Change one of the four numbers, or click an example address. Under each byte, you see its 8 bits;
+        click a bit to flip it and watch the number change. Read the three lines underneath: the same
+        address on 32 bits, in hexadecimal, then as one big number. The sentence after them says whether the
+        address is private (like 192.168.1.10, a home router’s address) or reserved for examples.
+      </p>
+    </div>
+    <Ipv4 slot="animation" />
+    <p slot="decouverte">
+      Look at 192.0.2.17: four numbers, each between 0 and 255. Why 255? Because each one fits in a
+      <Terme id="octet">byte</Terme>, 8 bits. Four bytes, 4 × 8 = 32 bits: really, it is one single big number,
+      cut into four pieces so that we can read it.
+    </p>
+    <p slot="curieux">
+      With 32 bits, you can write 2<sup>32</sup> addresses, about 4.3 billion. Sounds like a lot? It is barely
+      more than one address for every two humans: there were 8.2 billion of us in 2024, according to the UN. And
+      many of us have several connected devices. On top of that, some ranges are set aside: private addresses
+      (10.x.x.x, 172.16 to 172.31.x.x, 192.168.x.x) are only used inside a local network, at home behind a
+      router as well as in a company. And three ranges (including 192.0.2.x) are reserved for examples, like the
+      one in this module.
+    </p>
+    <p slot="ingenieur">
+      The private ranges are defined by RFC 1918; a home router translates them into a public address (NAT,
+      RFC 3022), as the module <LienTraduit href="/modules/entree-a-la-page/" fr="De l'Entrée à la page" en="From Enter to the page" /> shows.
+      Some internet providers even share that public address between several customers with a second NAT,
+      using a dedicated range, 100.64.0.0/10 (RFC 6598). The documentation ranges (192.0.2.0/24,
+      198.51.100.0/24, 203.0.113.0/24) come from RFC 5737: you can write them in a lesson without any risk of
+      pointing to a real machine. Other ranges have a special use, listed by IANA (RFC 6890): loopback
+      127.0.0.0/8, link-local 169.254.0.0/16… and 224.0.0.0 to 239.255.255.255 are used for multicast
+      (RFC 5771). Strictly speaking, an address identifies a network interface, not a machine: your computer
+      often has several (Wi-Fi, cable, IPv4 and IPv6).
+    </p>
+    <div slot="histoire">
+      <Illustration id="jon-postel" />
+      <p>
+        IPv4 was described in September 1981 in RFC 791, edited by <strong>Jon Postel</strong>. On 3 February 2011,
+        IANA, which manages the global pool, handed out its last blocks: one /8 (about 16.8 million addresses) to
+        each of the five regional registries. Each registry then ran out at its own pace.
+      </p>
+      <p>
+        <strong>As of 28 November 2026.</strong> ARIN (North America) handed out its last free addresses on
+        24 September 2015. The RIPE NCC (Europe, the Middle East, Central Asia) announced it had run out on
+        25 November 2019, and LACNIC (Latin America and the Caribbean) reserved its last block in August 2020;
+        since then, both have been handing out recovered addresses from a waiting list. APNIC (Asia-Pacific) now
+        gives each member 512 addresses at most. AFRINIC (Africa) has applied phase 2 of its exhaustion plan,
+        with stricter rules, since 13 January 2020.
+      </p>
+    </div>
+    <p slot="mythes">
+      <strong>“There are no IPv4 addresses left.”</strong> The registries no longer have large free pools (as of
+      28 November 2026), but the addresses already handed out are still in use. They are recovered when an
+      organisation closes down, they are sold on (ARIN talks about a “transfer market”), and they are shared: a
+      home router shares one public address between every device in the house.
+    </p>
+    <p slot="retenir">
+      An IPv4 address is a single 32-bit number, cut into four bytes to make it readable: that is why each
+      piece goes from 0 to 255. That makes about 4.3 billion addresses, too few for everyone: so they are
+      shared, and some ranges are reserved (private networks, examples).
+    </p>
+  </Etape>
+
+  <!-- Étape 1 -->
+  <Etape numero={1} titre="IPv6: eight groups in hexadecimal" ancre="ipv6">
+    <div slot="observer">
+      <p>
+        Choose an example address (or type your own), then move forward with “Next”. At each step, read the
+        caption: first the full form in 8 groups, then the leading zeros removed, then the longest run of
+        all-zero groups spotted, and finally replaced by “::”. Try “a tie” and “a single zero group” to see the
+        cases where the rule hesitates or does not apply.
+      </p>
+    </div>
+    <Ipv6 slot="animation" />
+    <p slot="decouverte">
+      An <Terme id="ipv6">IPv6</Terme> address is 128 bits long: four times longer than in IPv4. Written in
+      decimal, it would be an endless, unreadable number. So we write it in <Terme id="hexadecimal">hexadecimal</Terme>,
+      as 8 groups of 4 digits separated by “:”. And since many groups are zero, we are allowed to shorten it.
+    </p>
+    <p slot="curieux">
+      There are two shortcut rules: remove the zeros at the start of each group, and replace <em>a single</em>
+      run of all-zero groups with “::”. For example, <code>2001:0db8:0000:0000:0000:0000:0000:0001</code> shrinks
+      to <code>2001:db8::1</code>. Once shortened, a group is written with 1 to 4 digits, but it is still worth
+      16 bits. And with 128 bits, there are 2<sup>128</sup> addresses, about 3.4 × 10<sup>38</sup>: enough to
+      last a very long time, even though they are handed out in large blocks (one /64 per local network).
+    </p>
+    <p slot="ingenieur">
+      RFC 4291 describes the architecture: most addresses have a 64-bit interface identifier, so a local network
+      is usually a /64. RFC 5952 sets out a single way of writing them, so that tools and humans can compare
+      addresses easily: leading zeros removed, “::” as long as possible (the first one if there is a tie), never
+      for a single group, letters in lower case. The prefix 2001:db8::/32 is reserved for documentation
+      (RFC 3849). The protocol itself is described by RFC 8200 (2017). An address can also end with an IPv4
+      address in decimal (<code>::ffff:192.0.2.1</code>, RFC 4291); the animation does not read that form.
+    </p>
+    <div slot="histoire">
+      <p>
+        <strong>As of 28 November 2026.</strong> IPv4 and IPv6 live side by side, and a little under half of
+        internet users use IPv6. At the end of November 2026, depending on the day, between 46 and 51% of Google’s
+        users reach it over IPv6; APNIC Labs’ measurements count about 43% of users worldwide as IPv6-capable
+        (30-day average).
+      </p>
+    </div>
+    <p slot="mythes">
+      <strong>“You can use several :: to go faster.”</strong> No: with two “::”, nobody could tell how many zero
+      groups each one stands for. Only one per address.
+    </p>
+    <p slot="retenir">
+      An IPv6 address is 128 bits, written as 8 hexadecimal groups. You shorten it by removing the leading zeros
+      in each group and replacing a single run of all-zero groups with “::”. With 2<sup>128</sup> addresses, we
+      are nowhere near running out.
+    </p>
+  </Etape>
+
+  <!-- Étape 2 -->
+  <Etape numero={2} titre="The mask: where the network ends" ancre="masque">
+    <div slot="observer">
+      <p>
+        Move the “Prefix” slider or click /8, /16, /24… and watch the boundary between green (the network part)
+        and yellow (the machine part) move through the bits. The third line, “AND = network”, shows the network
+        address worked out bit by bit. In the list below, compare the number of addresses with the number of
+        machines: two are always missing, except for /31 and /32. Also type a wrong mask, such as 255.0.255.0,
+        into the “Mask” field to see why it is rejected.
+      </p>
+    </div>
+    <Masque slot="animation" />
+    <p slot="decouverte">
+      An IP address reads like a postal address: one part says which street (the network), the other which house
+      number (the machine). But where is the boundary between the two? The <Terme id="masque-reseau">mask</Terme>
+      tells you. It can be written in three ways: /24, 255.255.255.0, or 24 bits set to 1 followed by 8 bits set to 0.
+    </p>
+    <p slot="curieux">
+      Today, in a mask, the 1s are always on the left and the 0s on the right, never mixed. As a result, a byte
+      of a mask can only be 0, 128, 192, 224, 240, 248, 252, 254 or 255: /17, for example, gives 255.255.128.0. And
+      to find the network address? Keep the address’s bits wherever the mask is 1, and put 0 everywhere else:
+      that is a logical AND.
+    </p>
+    <p slot="ingenieur">
+      With a /n prefix, the network has 2<sup>32−n</sup> addresses. The first one (all machine bits at 0)
+      identifies the network, the last one (all at 1) is used for broadcast: that leaves 2<sup>32−n</sup> − 2
+      machines. Exceptions: a /31 is used for point-to-point links, usually between two routers, with its 2
+      addresses (RFC 3021); a /32 means a single address. The logical AND is the one from the <LienTraduit href="/modules/ordinateur/#portes" fr="portes logiques" en="logic gates" />.
+    </p>
+    <div slot="histoire">
+      <p>
+        In 1981, RFC 791 split addresses into fixed classes: A (network on the first byte), B (two bytes),
+        C (three bytes). The class could be read from the first bits of the address.
+        In October 1984, Jeffrey Mogul described subnets (RFC 917), which some organisations were already using;
+        they were standardised in August 1985 (RFC 950). That standard even allowed masks with scattered bits,
+        such as 255.255.255.88, while recommending contiguous bits. In 1993, to slow down the exhaustion of
+        class B and the growth of routing tables, CIDR (RFC 1519) allowed any prefix length. In 1995, RFC 1812
+        only allowed contiguous masks on routers. Today we write the prefix length as “/n”, as in RFC 4632,
+        which replaced RFC 1519 in 2006.
+      </p>
+      <p>
+        What did the internet of classes look like? On 25 February 1982, Jon Postel drew all of it, by hand, on a
+        single page. Explore it: each network has its class A number.
+      </p>
+      <Carte1982 />
+    </div>
+    <p slot="mythes">
+      <strong>“255.0.255.0 is a mask.”</strong> Not any more: in binary, its 1s are not all on the left. Type it
+      into the animation’s “Mask” field, then confirm with Enter. And an address starting with 192.168 is not
+      necessarily a /24: the network’s configuration sets the mask (at home, your router’s configuration, which
+      you can change).
+    </p>
+    <p slot="retenir">
+      The mask says where the network ends and where the machine begins. It can be written in three ways (/24,
+      255.255.255.0, or 1s followed by 0s). The network address comes from a logical AND between the address and
+      the mask, and the first and last addresses of the block do not go to machines.
+    </p>
+  </Etape>
+
+  <section class="final" id="bilan" data-ecran aria-labelledby="titre-final">
+    <h2 id="titre-final">Key points</h2>
+    <ol class="questions">
+      <li><strong>An IPv4 address is 32 bits</strong>, written as four bytes from 0 to 255.</li>
+      <li><strong>An IPv6 address is 128 bits</strong>, written as 8 hexadecimal groups, shortened with “::” only once.</li>
+      <li><strong>A mask can be written three ways</strong>: /24 = 255.255.255.0 = 24 bits set to 1 then 8 set to 0.</li>
+      <li><strong>Network = address AND mask</strong>; the machine part has 2<sup>32−n</sup> addresses, minus the network and the broadcast address.</li>
+      <li><strong>For examples</strong>, use the reserved ranges: 192.0.2.0/24 and 2001:db8::/32.</li>
+    </ol>
+    <p>
+      Next: <LienTraduit href="/modules/sous-reseaux/" fr="Découper un réseau en sous-réseaux" en="Splitting a network into subnets" />,
+      with worked exercises. To see these addresses travel: <LienTraduit href="/modules/entree-a-la-page/" fr="De l'Entrée à la page" en="From Enter to the page" />.
+      To brush up on binary and hexadecimal: <LienTraduit href="/modules/bases/" fr="Compter en binaire, octal et hexadécimal" en="Counting in binary, octal and hexadecimal" />.
+    </p>
+
+  <TesteToi slug="adresses-ip" />
+
+  <Sources
+    verifie="2026-11-28"
+    sources={[
+      { auteur: 'J. Postel (ed.), USC/Information Sciences Institute, for DARPA', titre: 'RFC 791, Internet Protocol', url: 'https://www.rfc-editor.org/rfc/rfc791', archive: 'https://web.archive.org/web/20260518050147/https://www.rfc-editor.org/rfc/rfc791', type: 'primaire', annee: 1981, langue: 'en' },
+      { auteur: 'J. Mogul', titre: 'RFC 917, Internet Subnets', url: 'https://www.rfc-editor.org/rfc/rfc917', archive: 'https://web.archive.org/web/20250920042547/https://www.rfc-editor.org/rfc/rfc917', type: 'primaire', annee: 1984, langue: 'en' },
+      { auteur: 'J. Postel (ISI)', titre: 'RFC 790: Assigned Numbers (list of network numbers)', url: 'https://www.rfc-editor.org/rfc/rfc790', archive: 'https://web.archive.org/web/20260515210611/https://www.rfc-editor.org/rfc/rfc790', type: 'primaire', annee: 1981, langue: 'en' },
+      { auteur: 'J. Postel (ISI)', titre: 'Hand-drawn map of the internet on 25 February 1982 (topology used for our redrawn map)', url: 'https://commons.wikimedia.org/wiki/File:Internet_map_in_February_82.png', archive: 'https://web.archive.org/web/20261122133524/https://commons.wikimedia.org/wiki/File:Internet_map_in_February_82.png', type: 'primaire', annee: 1982, langue: 'en' },
+      { auteur: 'J. Mogul, J. Postel', titre: 'RFC 950, Internet Standard Subnetting Procedure', url: 'https://www.rfc-editor.org/rfc/rfc950', archive: 'https://web.archive.org/web/20260518050147/https://www.rfc-editor.org/rfc/rfc950', type: 'primaire', annee: 1985, langue: 'en' },
+      { auteur: 'V. Fuller, T. Li, J. Yu, K. Varadhan', titre: 'RFC 1519, Classless Inter-Domain Routing (CIDR): an Address Assignment and Aggregation Strategy', url: 'https://www.rfc-editor.org/rfc/rfc1519', archive: 'https://web.archive.org/web/20260215202805/https://www.rfc-editor.org/rfc/rfc1519', type: 'primaire', annee: 1993, langue: 'en' },
+      { auteur: 'F. Baker', titre: 'RFC 1812, Requirements for IP Version 4 Routers', url: 'https://www.rfc-editor.org/rfc/rfc1812', archive: 'https://web.archive.org/web/20260420222854/https://www.rfc-editor.org/rfc/rfc1812', type: 'primaire', annee: 1995, langue: 'en' },
+      { auteur: 'V. Fuller, T. Li', titre: 'RFC 4632, Classless Inter-domain Routing (CIDR)', url: 'https://www.rfc-editor.org/rfc/rfc4632', archive: 'https://web.archive.org/web/20260516171028/https://www.rfc-editor.org/rfc/rfc4632', type: 'primaire', annee: 2006, langue: 'en' },
+      { auteur: 'Y. Rekhter, B. Moskowitz, D. Karrenberg, G. J. de Groot, E. Lear', titre: 'RFC 1918, Address Allocation for Private Internets', url: 'https://www.rfc-editor.org/rfc/rfc1918', archive: 'https://web.archive.org/web/20260503142639/https://www.rfc-editor.org/rfc/rfc1918', type: 'primaire', annee: 1996, langue: 'en' },
+      { auteur: 'P. Srisuresh, K. Egevang', titre: 'RFC 3022, Traditional IP Network Address Translator (Traditional NAT)', url: 'https://www.rfc-editor.org/rfc/rfc3022', archive: 'https://web.archive.org/web/20260511002122/https://www.rfc-editor.org/rfc/rfc3022', type: 'primaire', annee: 2001, langue: 'en' },
+      { auteur: 'J. Weil, V. Kuarsingh, C. Donley, C. Liljenstolpe, M. Azinger', titre: 'RFC 6598, IANA-Reserved IPv4 Prefix for Shared Address Space', url: 'https://www.rfc-editor.org/rfc/rfc6598', archive: 'https://web.archive.org/web/20260510195541/https://www.rfc-editor.org/rfc/rfc6598', type: 'primaire', annee: 2012, langue: 'en' },
+      { auteur: 'J. Arkko, M. Cotton, L. Vegoda', titre: 'RFC 5737, IPv4 Address Blocks Reserved for Documentation', url: 'https://www.rfc-editor.org/rfc/rfc5737', archive: 'https://web.archive.org/web/20260407023428/https://www.rfc-editor.org/rfc/rfc5737', type: 'primaire', annee: 2010, langue: 'en' },
+      { auteur: 'M. Cotton, L. Vegoda, R. Bonica (ed.), B. Haberman', titre: 'RFC 6890, Special-Purpose IP Address Registries', url: 'https://www.rfc-editor.org/rfc/rfc6890', archive: 'https://web.archive.org/web/20260412232722/https://www.rfc-editor.org/rfc/rfc6890', type: 'primaire', annee: 2013, langue: 'en' },
+      { auteur: 'M. Cotton, L. Vegoda, D. Meyer', titre: 'RFC 5771, IANA Guidelines for IPv4 Multicast Address Assignments', url: 'https://www.rfc-editor.org/rfc/rfc5771', archive: 'https://web.archive.org/web/20260503124846/https://www.rfc-editor.org/rfc/rfc5771', type: 'primaire', annee: 2010, langue: 'en' },
+      { auteur: 'A. Retana, R. White, V. Fuller, D. McPherson', titre: 'RFC 3021, Using 31-Bit Prefixes on IPv4 Point-to-Point Links', url: 'https://www.rfc-editor.org/rfc/rfc3021', archive: 'https://web.archive.org/web/20260326131154/https://www.rfc-editor.org/rfc/rfc3021', type: 'primaire', annee: 2000, langue: 'en' },
+      { auteur: 'R. Hinden, S. Deering', titre: 'RFC 4291, IP Version 6 Addressing Architecture', url: 'https://www.rfc-editor.org/rfc/rfc4291', archive: 'https://web.archive.org/web/20260513111748/https://www.rfc-editor.org/rfc/rfc4291', type: 'primaire', annee: 2006, langue: 'en' },
+      { auteur: 'S. Kawamura, M. Kawashima', titre: 'RFC 5952, A Recommendation for IPv6 Address Text Representation', url: 'https://www.rfc-editor.org/rfc/rfc5952', archive: 'https://web.archive.org/web/20260514142820/https://www.rfc-editor.org/rfc/rfc5952', type: 'primaire', annee: 2010, langue: 'en' },
+      { auteur: 'G. Huston, A. Lord, P. Smith', titre: 'RFC 3849, IPv6 Address Prefix Reserved for Documentation', url: 'https://www.rfc-editor.org/rfc/rfc3849', archive: 'https://web.archive.org/web/20260510195547/https://www.rfc-editor.org/rfc/rfc3849', type: 'primaire', annee: 2004, langue: 'en' },
+      { auteur: 'S. Deering, R. Hinden', titre: 'RFC 8200, Internet Protocol, Version 6 (IPv6) Specification', url: 'https://www.rfc-editor.org/rfc/rfc8200', archive: 'https://web.archive.org/web/20260417115846/https://www.rfc-editor.org/rfc/rfc8200', type: 'primaire', annee: 2017, langue: 'en' },
+      { auteur: 'Number Resource Organization', titre: 'Free Pool of IPv4 Address Space Depleted', url: 'https://www.nro.net/ipv4-free-pool-depleted/', type: 'site', annee: 2011, langue: 'en', archive: 'http://web.archive.org/web/20261111005112/https://www.nro.net/ipv4-free-pool-depleted/' },
+      { auteur: 'ARIN', titre: 'ARIN IPv4 Free Pool Reaches Zero (announcement of 24 September 2015)', url: 'https://www.arin.net/vault/announcements/20150924/', type: 'site', annee: 2015, langue: 'en', archive: 'http://web.archive.org/web/20261112215433/https://www.arin.net/vault/announcements/20150924/' },
+      { auteur: 'RIPE NCC', titre: 'The RIPE NCC has run out of IPv4 Addresses', url: 'https://www.ripe.net/publications/news/the-ripe-ncc-has-run-out-of-ipv4-addresses/', type: 'site', annee: 2019, langue: 'en', archive: 'http://web.archive.org/web/20240620130825/https://www.ripe.net/publications/news/the-ripe-ncc-has-run-out-of-ipv4-addresses/' },
+      { auteur: 'LACNIC', titre: 'IPv4 Exhaustion: LACNIC Has Assigned the Last Remaining Address Block', url: 'https://blog.lacnic.net/en?p=13745', type: 'site', annee: 2020, langue: 'en' },
+      { auteur: 'APNIC', titre: 'IPv4 exhaustion', url: 'https://www.apnic.net/manage-ip/ipv4-exhaustion/', type: 'site', annee: 'accessed in 2026', langue: 'en', archive: 'http://web.archive.org/web/20261116070258/https://www.apnic.net/manage-ip/ipv4-exhaustion/' },
+      { auteur: 'AFRINIC', titre: 'AFRINIC IPv4 Exhaustion', url: 'https://afrinic.net/exhaustion', type: 'site', annee: 'accessed in 2026', langue: 'en', archive: 'http://web.archive.org/web/20261113132032/https://afrinic.net/exhaustion' },
+      { auteur: 'Google', titre: 'IPv6 Statistics (share of users who reach Google over IPv6)', url: 'https://www.google.com/intl/en/ipv6/statistics.html', type: 'site', annee: 'accessed in 2026', langue: 'en', archive: 'http://web.archive.org/web/20261115103919/http://www.google.com/intl/en/ipv6/statistics.html' },
+      { auteur: 'APNIC Labs', titre: 'IPv6 Capability Metrics, World (XA)', url: 'https://stats.labs.apnic.net/ipv6/XA', type: 'site', annee: 'accessed in 2026', langue: 'en', archive: 'http://web.archive.org/web/20260517123740/https://stats.labs.apnic.net/ipv6/XA' },
+      { auteur: 'United Nations, DESA, Population Division', titre: 'World Population Prospects 2024: Summary of Results', url: 'https://population.un.org/wpp/assets/Files/WPP2024_Summary-of-Results.pdf', archive: 'https://web.archive.org/web/20261129030038/https://population.un.org/wpp/assets/Files/WPP2024_Summary-of-Results.pdf', type: 'primaire', annee: 2024, langue: 'en' },
+    ]}
+  />
+  </section>
+</Base>
+
+<style>
+  .chapo { font-size: 1.15rem; max-width: var(--mesure); }
+  .reglages { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin: 2rem 0 2.5rem; }
+  .reglages .tag { margin: 0; }
+  .final { padding: 3.5rem 0 2rem; border-top: 1px solid var(--border); scroll-margin-top: 4.5rem; }
+  .final > p, .questions { max-width: var(--mesure); }
+  .questions li { margin-bottom: 0.5rem; }
+</style>

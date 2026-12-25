@@ -1,0 +1,23 @@
+---
+// Lien vers une autre page du site, depuis une page anglaise ou française.
+// Si la page visée est traduite dans la langue de la page courante
+// (src/i18n/traductions.ts), le lien y mène, avec le titre `en` ; sinon il
+// mène à la page française, signalée hreflang="fr", titre en lang="fr" et
+// mention « (in French) ». Voir docs/TRADUCTION.md.
+//   <LienTraduit href="/modules/couches/" fr="Les couches du réseau" en="The network layers" />
+import { langueDe, lienTraduit } from '../i18n';
+
+interface Props {
+  /** Adresse française de la page (avec une ancre éventuelle). */
+  href: string;
+  /** Titre français de la page. */
+  fr: string;
+  /** Titre anglais, employé si la page est traduite. */
+  en: string;
+}
+const { href, fr, en } = Astro.props;
+const langue = langueDe(Astro.url);
+const cible = lienTraduit(href, langue);
+const traduit = langue === 'fr' || cible !== href;
+---
+{traduit ? <a href={cible}>{langue === 'en' ? en : fr}</a> : <Fragment><a href={href} hreflang="fr"><span lang="fr">{fr}</span></a> (in French)</Fragment>}

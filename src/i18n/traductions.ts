@@ -11,6 +11,8 @@ export const TRADUCTIONS: { fr: string; en: string }[] = [
   { fr: '/modules/ordinateur/', en: '/en/modules/ordinateur/' },
   { fr: '/modules/couches/', en: '/en/modules/couches/' },
   { fr: '/modules/ondes/', en: '/en/modules/ondes/' },
+  { fr: '/modules/adresses-ip/', en: '/en/modules/adresses-ip/' },
+  { fr: '/modules/client-serveur/', en: '/en/modules/client-serveur/' },
   { fr: '/glossaire/', en: '/en/glossary/' },
   { fr: '/recherche/', en: '/en/search/' },
 ];

@@ -5,65 +5,100 @@
 // SFTP ou SSH, et par FTPS ; on le modifie par SFTP et le navigateur voit le
 // changement. Sources : Apache, directive DocumentRoot ; cPanel, gestionnaire
 // de fichiers (« Web Root (public_html or www) ») et comptes FTP.
-const COMPTE = '/home/eleve';
+// Bilingue (src/i18n) : textes du balisage selon l'adresse de la page, textes
+// du script selon <html lang>. Sur la page anglaise, les exemples prennent des
+// noms anglais (compte student, domaine course.example).
+import { langueDe, traduire } from '../../../i18n';
+const t = traduire(langueDe(Astro.url));
+const NOM = t('eleve', 'student');
+const DOMAINE = t('cours.example', 'course.example');
+const COMPTE = `/home/${NOM}`;
 const RACINE = `${COMPTE}/public_html`;
+const PAGE = t('reseau/ports.html', 'network/ports.html');
 // Chemins relatifs au dossier du compte.
-const FICHIERS = [
+const FICHIERS = t([
   { chemin: 'public_html/index.html', titre: 'Accueil du cours' },
   { chemin: 'public_html/reseau/ports.html', titre: 'Les ports' },
   { chemin: 'public_html/images/logo.png', titre: '(image PNG)' },
   { chemin: 'notes-perso.txt', titre: 'Mes notes : penser à corriger la page des ports' },
   { chemin: 'sauvegardes/site-2026-11.zip', titre: '(archive ZIP)' },
-];
+], [
+  { chemin: 'public_html/index.html', titre: 'Course home page' },
+  { chemin: 'public_html/network/ports.html', titre: 'Ports' },
+  { chemin: 'public_html/images/logo.png', titre: '(PNG image)' },
+  { chemin: 'my-notes.txt', titre: 'My notes: remember to fix the ports page' },
+  { chemin: 'backups/site-2026-11.zip', titre: '(ZIP archive)' },
+]);
+const NOTES = FICHIERS[3].chemin;
 ---
-<div class="anim acces" data-acces data-fichiers={JSON.stringify(FICHIERS)} data-compte={COMPTE} data-racine={RACINE}>
+<div class="anim acces" data-acces data-fichiers={JSON.stringify(FICHIERS)} data-compte={COMPTE} data-racine={RACINE} data-nom={NOM} data-domaine={DOMAINE}>
   <div class="anim-repli">
-    <p>Sur le serveur, le compte <code>eleve</code> contient :</p>
+    {t(<p>Sur le serveur, le compte <code>{NOM}</code> contient :</p>, <p>On the server, the <code>{NOM}</code> account contains:</p>)}
     <ul>{FICHIERS.map((f) => <li><code>{COMPTE}/{f.chemin}</code></li>)}</ul>
+    {t(
     <p>
       Le dossier <code>public_html</code> (aussi appelé <code>www</code>) est la racine du site
-      <code>cours.example</code>. Le même fichier <code>{RACINE}/reseau/ports.html</code> s'atteint de trois
+      <code>{DOMAINE}</code>. Le même fichier <code>{RACINE}/{PAGE}</code> s'atteint de trois
       façons :
-    </p>
+    </p>,
+    <p>
+      The <code>public_html</code> folder (also called <code>www</code>) is the root of the
+      <code>{DOMAINE}</code> site. The same file, <code>{RACINE}/{PAGE}</code>, can be reached in three ways:
+    </p>,
+    )}
+    {t(
     <ul>
-      <li>par le web : <code>https://cours.example/reseau/ports.html</code> (port 443) ;</li>
-      <li>par SFTP ou SSH : <code>sftp://eleve@cours.example{RACINE}/reseau/ports.html</code> (port 22) ;</li>
-      <li>par FTPS (port 21 avec <code>AUTH TLS</code>, ou 990), avec un compte FTP limité au dossier du site : <code>ftps://eleve@cours.example/reseau/ports.html</code>.</li>
-    </ul>
+      <li>par le web : <code>https://{DOMAINE}/{PAGE}</code> (port 443) ;</li>
+      <li>par SFTP ou SSH : <code>sftp://{NOM}@{DOMAINE}{RACINE}/{PAGE}</code> (port 22) ;</li>
+      <li>par FTPS (port 21 avec <code>AUTH TLS</code>, ou 990), avec un compte FTP limité au dossier du site : <code>ftps://{NOM}@{DOMAINE}/{PAGE}</code>.</li>
+    </ul>,
+    <ul>
+      <li>through the web: <code>https://{DOMAINE}/{PAGE}</code> (port 443);</li>
+      <li>through SFTP or SSH: <code>sftp://{NOM}@{DOMAINE}{RACINE}/{PAGE}</code> (port 22);</li>
+      <li>through FTPS (port 21 with <code>AUTH TLS</code>, or 990), with an FTP account limited to the site’s folder: <code>ftps://{NOM}@{DOMAINE}/{PAGE}</code>.</li>
+    </ul>,
+    )}
+    {t(
     <p>
       Si on le modifie par SFTP, la page web change aussitôt (sauf si une ancienne copie reste en cache) : c'est le même fichier. Un fichier rangé hors de
-      <code>public_html</code>, comme <code>notes-perso.txt</code>, n'a pas d'adresse web ; on ne l'atteint que par
+      <code>public_html</code>, comme <code>{NOTES}</code>, n'a pas d'adresse web ; on ne l'atteint que par
       SFTP ou SSH.
-    </p>
+    </p>,
+    <p>
+      If you change it through SFTP, the web page changes at once (unless an old copy is still in a cache): it is the
+      same file. A file kept outside <code>public_html</code>, like <code>{NOTES}</code>, has no web address; it can
+      only be reached through SFTP or SSH.
+    </p>,
+    )}
   </div>
   <div class="anim-scene" hidden>
     <div class="anim-cadre">
       <div class="disposition">
         <div class="disque">
-          <p class="titre-disque"><span aria-hidden="true">🗄️</span> Disque du serveur</p>
-          <ul class="arbre" aria-label="Fichiers du serveur" data-arbre></ul>
+          <p class="titre-disque"><span aria-hidden="true">🗄️</span> {t('Disque du serveur', 'Server disk')}</p>
+          <ul class="arbre" aria-label={t('Fichiers du serveur', 'Files on the server')} data-arbre></ul>
         </div>
         <div class="chemins">
           <div class="chemin web" data-voie="web">
-            <p class="voie">🌐 Par le web <span class="det">HTTPS, port 443, navigateur</span></p>
+            <p class="voie">🌐 {t('Par le web', 'Through the web')} <span class="det">{t('HTTPS, port 443, navigateur', 'HTTPS, port 443, browser')}</span></p>
             <p class="adresse" data-adresse></p>
             <p class="vu" data-vu></p>
           </div>
           <div class="chemin sftp" data-voie="sftp">
-            <p class="voie">🔐 Par SFTP ou SSH <span class="det">port 22, tout le compte</span></p>
+            <p class="voie">🔐 {t('Par SFTP ou SSH', 'Through SFTP or SSH')} <span class="det">{t('port 22, tout le compte', 'port 22, the whole account')}</span></p>
             <p class="adresse" data-adresse></p>
             <p class="vu" data-vu></p>
           </div>
           <div class="chemin ftps" data-voie="ftps">
-            <p class="voie">📂 Par FTPS <span class="det">port 21 (AUTH TLS) ou 990, compte FTP limité à public_html</span></p>
+            <p class="voie">📂 {t('Par FTPS', 'Through FTPS')} <span class="det">{t('port 21 (AUTH TLS) ou 990, compte FTP limité à public_html', 'port 21 (AUTH TLS) or 990, FTP account limited to public_html')}</span></p>
             <p class="adresse" data-adresse></p>
             <p class="vu" data-vu></p>
           </div>
         </div>
       </div>
       <div class="anim-commandes">
-        <button type="button" class="principal" data-action="modifier">✏️ Modifier ce fichier par SFTP</button>
-        <button type="button" data-action="annuler">↺ Version d’origine</button>
+        <button type="button" class="principal" data-action="modifier">{t('✏️ Modifier ce fichier par SFTP', '✏️ Edit this file through SFTP')}</button>
+        <button type="button" data-action="annuler">{t('↺ Version d’origine', '↺ Original version')}</button>
       </div>
       <p class="anim-legende" aria-live="polite"></p>
     </div>
@@ -72,11 +107,15 @@ const FICHIERS = [
 
 <script>
   import { activerScene } from '../../../lib/pasapas';
+  import { langueDocument, traduire } from '../../../i18n/navigateur';
+  const t = traduire(langueDocument());
 
   document.querySelectorAll<HTMLElement>('[data-acces]').forEach((racineEl) => {
     activerScene(racineEl);
     const fichiers: { chemin: string; titre: string }[] = JSON.parse(racineEl.dataset.fichiers!);
     const compte = racineEl.dataset.compte!;
+    const nom = racineEl.dataset.nom!;
+    const domaine = racineEl.dataset.domaine!;
     const web = 'public_html/';
     const arbre = racineEl.querySelector<HTMLUListElement>('[data-arbre]')!;
     const legende = racineEl.querySelector<HTMLElement>('.anim-legende')!;
@@ -106,7 +145,7 @@ const FICHIERS = [
         li.textContent = `📁 ${l.nom}/`;
         if (l.chemin === 'public_html') {
           li.classList.add('racine-web');
-          const badge = Object.assign(document.createElement('span'), { className: 'badge', textContent: 'racine du site' });
+          const badge = Object.assign(document.createElement('span'), { className: 'badge', textContent: t('racine du site', 'site root') });
           li.append(' ', badge);
         }
         if (l.chemin.startsWith('public_html')) li.classList.add('dans-web');
@@ -127,7 +166,7 @@ const FICHIERS = [
       const f = fichiers.find((x) => x.chemin === choisi)!;
       const dansWeb = choisi.startsWith(web);
       const relatif = choisi.slice(web.length);
-      const contenu = f.titre.startsWith('(') ? f.titre : `« ${f.titre}${modifs.has(choisi) ? ' (corrigé)' : ''} »`;
+      const contenu = f.titre.startsWith('(') ? f.titre : t(`« ${f.titre}${modifs.has(choisi) ? ' (corrigé)' : ''} »`, `“${f.titre}${modifs.has(choisi) ? ' (fixed)' : ''}”`);
       racineEl.querySelectorAll<HTMLButtonElement>('.fichier').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.chemin === choisi)));
       const voie = (id: string, adresse: string, vu: string, ok: boolean) => {
         const el = racineEl.querySelector<HTMLElement>(`[data-voie="${id}"]`)!;
@@ -135,26 +174,26 @@ const FICHIERS = [
         el.querySelector('[data-adresse]')!.textContent = adresse;
         el.querySelector('[data-vu]')!.textContent = vu;
       };
-      voie('web', dansWeb ? `https://cours.example/${relatif}` : 'Pas d’adresse web', dansWeb ? `Le navigateur affiche ${contenu}` : 'Ce fichier est hors de public_html : le serveur web ne le montre pas.', dansWeb);
-      voie('sftp', `sftp://eleve@cours.example${compte}/${choisi}`, `Lisible et modifiable : ${contenu}`, true);
-      voie('ftps', dansWeb ? `ftps://eleve@cours.example/${relatif}` : 'Hors du dossier du compte FTP', dansWeb ? `Lisible et modifiable : ${contenu}` : 'Ce compte FTP ne voit que public_html et ses sous-dossiers.', dansWeb);
+      voie('web', dansWeb ? `https://${domaine}/${relatif}` : t('Pas d’adresse web', 'No web address'), dansWeb ? t(`Le navigateur affiche ${contenu}`, `The browser shows ${contenu}`) : t('Ce fichier est hors de public_html : le serveur web ne le montre pas.', 'This file is outside public_html: the web server does not show it.'), dansWeb);
+      voie('sftp', `sftp://${nom}@${domaine}${compte}/${choisi}`, t(`Lisible et modifiable : ${contenu}`, `Can be read and changed: ${contenu}`), true);
+      voie('ftps', dansWeb ? `ftps://${nom}@${domaine}/${relatif}` : t('Hors du dossier du compte FTP', 'Outside the FTP account’s folder'), dansWeb ? t(`Lisible et modifiable : ${contenu}`, `Can be read and changed: ${contenu}`) : t('Ce compte FTP ne voit que public_html et ses sous-dossiers.', 'This FTP account only sees public_html and its subfolders.'), dansWeb);
       racineEl.querySelector<HTMLButtonElement>('[data-action="modifier"]')!.disabled = f.titre.startsWith('(') || modifs.has(choisi);
       if (annoncer) {
         legende.textContent = dansWeb
-          ? `${compte}/${choisi} est dans la racine du site : on l’atteint par le web, par SFTP ou SSH et par FTPS. Trois chemins, un seul fichier.`
-          : `${compte}/${choisi} est hors de la racine du site : il n’a pas d’adresse web. Seul l’accès SFTP ou SSH au compte le voit.`;
+          ? t(`${compte}/${choisi} est dans la racine du site : on l’atteint par le web, par SFTP ou SSH et par FTPS. Trois chemins, un seul fichier.`, `${compte}/${choisi} is inside the site root: you can reach it through the web, through SFTP or SSH and through FTPS. Three paths, one single file.`)
+          : t(`${compte}/${choisi} est hors de la racine du site : il n’a pas d’adresse web. Seul l’accès SFTP ou SSH au compte le voit.`, `${compte}/${choisi} is outside the site root: it has no web address. Only SFTP or SSH access to the account can see it.`);
       }
     }
     racineEl.querySelector('[data-action="modifier"]')!.addEventListener('click', () => {
       modifs.add(choisi);
       rendre(false);
       legende.textContent = choisi.startsWith(web)
-        ? 'Fichier modifié par SFTP. Recharge la page web : le navigateur affiche la nouvelle version (sauf si une ancienne copie reste en cache), et FTPS voit la même. Il n’y a qu’un fichier sur le disque.'
-        : 'Fichier modifié par SFTP. Il n’a toujours pas d’adresse web : il est hors de la racine du site.';
+        ? t('Fichier modifié par SFTP. Recharge la page web : le navigateur affiche la nouvelle version (sauf si une ancienne copie reste en cache), et FTPS voit la même. Il n’y a qu’un fichier sur le disque.', 'File changed through SFTP. Reload the web page: the browser shows the new version (unless an old copy is still in a cache), and FTPS sees the same one. There is only one file on the disk.')
+        : t('Fichier modifié par SFTP. Il n’a toujours pas d’adresse web : il est hors de la racine du site.', 'File changed through SFTP. It still has no web address: it is outside the site root.');
     });
     racineEl.querySelector('[data-action="annuler"]')!.addEventListener('click', () => { modifs.clear(); rendre(true); });
     rendre(false);
-    legende.textContent = 'Choisis un fichier sur le disque du serveur : à droite, les chemins pour l’atteindre.';
+    legende.textContent = t('Choisis un fichier sur le disque du serveur : à droite, les chemins pour l’atteindre.', 'Choose a file on the server’s disk: on the right, the paths to reach it.');
   });
 </script>
 

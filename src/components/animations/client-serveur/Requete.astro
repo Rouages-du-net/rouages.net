@@ -4,7 +4,11 @@
 // forme texte (HTTP/1.1 : RFC 9110 pour le sens, RFC 9112 pour la forme) :
 // 200, 404, 301, 500, et la ligne « Host » qui permet à un serveur
 // d'héberger plusieurs sites. Données : src/data/client-serveur.ts.
-import { ECHANGES } from '../../../data/client-serveur';
+// Bilingue (src/i18n) : textes du balisage selon l'adresse de la page.
+import { ECHANGES as ECHANGES_FR, ECHANGES_EN } from '../../../data/client-serveur';
+import { langueDe, traduire } from '../../../i18n';
+const t = traduire(langueDe(Astro.url));
+const ECHANGES = t(ECHANGES_FR, ECHANGES_EN);
 ---
 <div class="anim requete" data-requete data-echanges={JSON.stringify(ECHANGES)}>
   <div class="anim-repli">
@@ -19,14 +23,14 @@ import { ECHANGES } from '../../../data/client-serveur';
   </div>
   <div class="anim-scene" hidden>
     <div class="anim-cadre">
-      <div class="choix" role="radiogroup" aria-label="Échange">
+      <div class="choix" role="radiogroup" aria-label={t('Échange', 'Exchange')}>
         {ECHANGES.map((e, i) => <button type="button" role="radio" class="anim-bouton" data-ech={e.id} aria-checked={i === 0 ? 'true' : 'false'}>{e.titre}</button>)}
       </div>
       <div class="bulles">
-        <div class="bulle req"><p class="qui">💻 Le client envoie</p><pre data-req></pre></div>
-        <div class="bulle rep"><p class="qui">🗄️ Le serveur répond <span class="code" data-code></span></p><pre data-rep></pre></div>
+        <div class="bulle req"><p class="qui">💻 {t('Le client envoie', 'The client sends')}</p><pre data-req></pre></div>
+        <div class="bulle rep"><p class="qui">🗄️ {t('Le serveur répond', 'The server answers')} <span class="code" data-code></span></p><pre data-rep></pre></div>
       </div>
-      <p class="anim-note">En HTTPS, c’est exactement la même conversation, mais à l’intérieur d’un canal chiffré (TLS), sur le port 443 : sur le réseau, on ne lit plus ces lignes. HTTP/2 et HTTP/3 transportent les mêmes informations sous une forme binaire (RFC 9113 et RFC 9114).</p>
+      <p class="anim-note">{t('En HTTPS, c’est exactement la même conversation, mais à l’intérieur d’un canal chiffré (TLS), sur le port 443 : sur le réseau, on ne lit plus ces lignes. HTTP/2 et HTTP/3 transportent les mêmes informations sous une forme binaire (RFC 9113 et RFC 9114).', 'With HTTPS, it is exactly the same conversation, but inside an encrypted channel (TLS), on port 443: on the network, these lines can no longer be read. HTTP/2 and HTTP/3 carry the same information in a binary form (RFC 9113 and RFC 9114).')}</p>
       <p class="anim-legende" aria-live="polite"></p>
     </div>
   </div>
