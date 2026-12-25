@@ -1,5 +1,131 @@
 {
   "modules": {
+    "adresses-ip": {
+      "titre": "IP addresses and masks",
+      "mots": 931,
+      "animations": 3,
+      "etapes": {
+        "ipv4": {
+          "titre": "An IPv4 address, four bytes",
+          "mots": 172,
+          "animations": 1
+        },
+        "ipv6": {
+          "titre": "IPv6: eight groups in hexadecimal",
+          "mots": 164,
+          "animations": 1
+        },
+        "masque": {
+          "titre": "The mask: where the network ends",
+          "mots": 205,
+          "animations": 1
+        },
+        "bilan": {
+          "titre": "Key points",
+          "mots": 144,
+          "animations": 0
+        }
+      }
+    },
+    "client-serveur": {
+      "titre": "Client and server: protocols, ports, URLs",
+      "mots": 1551,
+      "animations": 7,
+      "etapes": {
+        "qui-demande": {
+          "titre": "Who asks, who answers",
+          "mots": 150,
+          "animations": 1
+        },
+        "ports": {
+          "titre": "One address, several doors: ports",
+          "mots": 139,
+          "animations": 1
+        },
+        "url": {
+          "titre": "Reading a URL",
+          "mots": 144,
+          "animations": 1
+        },
+        "fichiers": {
+          "titre": "From URL to file",
+          "mots": 157,
+          "animations": 1
+        },
+        "trois-chemins": {
+          "titre": "One file, three paths",
+          "mots": 193,
+          "animations": 1
+        },
+        "transferts": {
+          "titre": "Transferring files: FTP, FTPS, SFTP",
+          "mots": 143,
+          "animations": 1
+        },
+        "http": {
+          "titre": "An HTTP conversation",
+          "mots": 160,
+          "animations": 1
+        },
+        "bilan": {
+          "titre": "Key points",
+          "mots": 170,
+          "animations": 0
+        }
+      }
+    },
+    "couches": {
+      "titre": "Network layers: OSI and TCP/IP",
+      "mots": 1841,
+      "animations": 2,
+      "etapes": {
+        "pourquoi": {
+          "titre": "Why layers?",
+          "mots": 121,
+          "animations": 0
+        },
+        "osi": {
+          "titre": "The seven layers of the OSI model",
+          "mots": 227,
+          "animations": 0
+        },
+        "tcp-ip": {
+          "titre": "The internet model: TCP/IP",
+          "mots": 108,
+          "animations": 0
+        },
+        "encapsulation": {
+          "titre": "Envelope inside envelope",
+          "mots": 195,
+          "animations": 1
+        },
+        "classer": {
+          "titre": "A layer for everything",
+          "mots": 128,
+          "animations": 1
+        },
+        "debords": {
+          "titre": "When the layers spill over",
+          "mots": 106,
+          "animations": 0
+        },
+        "histoire": {
+          "titre": "The Protocol Wars",
+          "mots": 115,
+          "animations": 0
+        },
+        "carte": {
+          "titre": "Each layer on the site",
+          "mots": 344,
+          "animations": 0
+        },
+        "bilan": {
+          "titre": "Key points",
+          "mots": 200,
+          "animations": 0
+        }
+      }
+    },
     "entree-a-la-page": {
       "titre": "From Enter to the page",
       "mots": 2423,
@@ -90,6 +216,58 @@
         "bilan": {
           "titre": "Key points",
           "mots": 138,
+          "animations": 0
+        }
+      }
+    },
+    "ondes": {
+      "titre": "Radio waves: Wi-Fi, 4G, 5G",
+      "mots": 1760,
+      "animations": 5,
+      "etapes": {
+        "onde": {
+          "titre": "What is a wave?",
+          "mots": 155,
+          "animations": 1
+        },
+        "modulation": {
+          "titre": "Putting bits on a wave",
+          "mots": 174,
+          "animations": 1
+        },
+        "canaux": {
+          "titre": "Sharing the air: bands and channels",
+          "mots": 163,
+          "animations": 1
+        },
+        "ecouter": {
+          "titre": "Listen before you talk",
+          "mots": 181,
+          "animations": 1
+        },
+        "cellules": {
+          "titre": "The mobile network: cells and antennas",
+          "mots": 150,
+          "animations": 1
+        },
+        "frequences": {
+          "titre": "Who assigns frequencies?",
+          "mots": 122,
+          "animations": 0
+        },
+        "position": {
+          "titre": "What the network knows about your location",
+          "mots": 107,
+          "animations": 0
+        },
+        "sante": {
+          "titre": "Radio waves and health",
+          "mots": 116,
+          "animations": 0
+        },
+        "bilan": {
+          "titre": "Key points",
+          "mots": 226,
           "animations": 0
         }
       }

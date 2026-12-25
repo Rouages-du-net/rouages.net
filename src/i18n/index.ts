@@ -112,6 +112,7 @@ export const INTERFACE = {
     navigation: 'Main navigation',
     liensNav: [
       { href: '/en/modules/entree-a-la-page/', texte: 'From Enter to the page' },
+      { href: '/en/paths/', texte: 'Guided paths' },
       { href: '/en/glossary/', texte: 'Glossary' },
     ],
     accueil: '/en/',

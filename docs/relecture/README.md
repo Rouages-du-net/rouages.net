@@ -67,7 +67,7 @@ Temps total estimé : 22 h 37 pour 50 modules.
 |---|---|---|---|---|---|---|---|---|
 | 1 | [De l'Entrée à la page](entree-a-la-page.md) | 1. Lancement | 47 min | 5654 | 9 | 145 | 88 | — |
 | 2 | [L'IA, c'est quoi ?](ia.md) | 2. Accueil | 30 min | 3549 | 6 | 66 | 33 | — |
-| 3 | [Client et serveur : protocoles, ports, URL](client-serveur.md) | 3. SNT | 37 min | 4559 | 7 | 102 | 36 | — |
+| 3 | [Client et serveur : protocoles, ports, URL](client-serveur.md) | 3. SNT | 37 min | 4559 | 7 | 103 | 36 | — |
 | 4 | [La matérialité du numérique](materialite.md) | 3. SNT | 26 min | 3002 | 5 | 53 | 38 | — |
 | 5 | [Le logiciel libre et les communs numériques](libre.md) | 3. SNT | 37 min | 6130 | 3 | 53 | 67 | — |
 | 6 | [Les ondes : Wi-Fi, 4G, 5G](ondes.md) | 3. SNT | 40 min | 5911 | 5 | 46 | 45 | — |
@@ -87,7 +87,7 @@ Temps total estimé : 22 h 37 pour 50 modules.
 | 20 | [Le voyage d'un e-mail](courriel.md) | 3. SNT | 35 min | 5212 | 4 | 38 | 38 | — |
 | 21 | [Faire tenir plus dans moins : la compression](compression.md) | 3. SNT | 39 min | 4983 | 7 | 52 | 30 | — |
 | 22 | [Se protéger : mots de passe, hameçonnage, chiffrement, mises à jour](se-proteger.md) | 3. SNT | 44 min | 5569 | 8 | 69 | 96 | — |
-| 23 | [Adresses IP et masques](adresses-ip.md) | 4. NSI, BTS SIO | 21 min | 2465 | 4 | 60 | 28 | — |
+| 23 | [Adresses IP et masques](adresses-ip.md) | 4. NSI, BTS SIO | 21 min | 2465 | 4 | 61 | 28 | — |
 | 24 | [Comment marche un ordinateur](ordinateur.md) | 4. NSI, BTS SIO | 37 min | 4152 | 8 | 73 | 31 | — |
 | 25 | [Linux : fichiers, droits, comptes et SSH](linux.md) | 4. NSI, BTS SIO | 49 min | 6511 | 8 | 144 | 61 | — |
 | 26 | [Compter en binaire, octal et hexadécimal](bases.md) | 4. NSI, BTS SIO | 20 min | 2308 | 4 | 43 | 9 | — |
