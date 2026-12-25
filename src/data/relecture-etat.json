@@ -56,7 +56,7 @@
     },
     "couches": {
       "titre": "Les couches du réseau : OSI et TCP/IP",
-      "mots": 5546,
+      "mots": 5543,
       "animations": 2,
       "sources": 32
     },
@@ -86,7 +86,7 @@
     },
     "entree-a-la-page": {
       "titre": "De l'Entrée à la page",
-      "mots": 5652,
+      "mots": 5654,
       "animations": 9,
       "sources": 88
     },
@@ -214,7 +214,7 @@
       "titre": "Le logiciel libre et les communs numériques",
       "mots": 6130,
       "animations": 3,
-      "sources": 66
+      "sources": 67
     },
     "linux": {
       "titre": "Linux : fichiers, droits, comptes et SSH",

@@ -189,7 +189,7 @@
     },
     "client-serveur": {
       "titre": "Client et serveur : protocoles, ports, URL",
-      "mots": 1520,
+      "mots": 1528,
       "animations": 7,
       "etapes": {
         "qui-demande": {
@@ -229,7 +229,7 @@
         },
         "bilan": {
           "titre": "Ce qu'il faut retenir",
-          "mots": 170,
+          "mots": 178,
           "animations": 0
         }
       }
@@ -319,6 +319,58 @@
         "bilan": {
           "titre": "Ce qui fait tenir un commun",
           "mots": 184,
+          "animations": 0
+        }
+      }
+    },
+    "couches": {
+      "titre": "Les couches du réseau : OSI et TCP/IP",
+      "mots": 1841,
+      "animations": 2,
+      "etapes": {
+        "pourquoi": {
+          "titre": "Pourquoi des couches ?",
+          "mots": 133,
+          "animations": 0
+        },
+        "osi": {
+          "titre": "Les sept couches du modèle OSI",
+          "mots": 235,
+          "animations": 0
+        },
+        "tcp-ip": {
+          "titre": "Le modèle d'internet : TCP/IP",
+          "mots": 110,
+          "animations": 0
+        },
+        "encapsulation": {
+          "titre": "L'enveloppe dans l'enveloppe",
+          "mots": 184,
+          "animations": 1
+        },
+        "classer": {
+          "titre": "À chacun sa couche",
+          "mots": 128,
+          "animations": 1
+        },
+        "debords": {
+          "titre": "Quand les couches débordent",
+          "mots": 111,
+          "animations": 0
+        },
+        "histoire": {
+          "titre": "La guerre des protocoles",
+          "mots": 128,
+          "animations": 0
+        },
+        "carte": {
+          "titre": "Chaque couche sur le site",
+          "mots": 337,
+          "animations": 0
+        },
+        "bilan": {
+          "titre": "Ce qu'il faut retenir",
+          "mots": 205,
           "animations": 0
         }
       }
@@ -1293,6 +1345,58 @@
         }
       }
     },
+    "libre": {
+      "titre": "Le logiciel libre et les communs numériques",
+      "mots": 1558,
+      "animations": 3,
+      "etapes": {
+        "code": {
+          "titre": "Le code source, la recette du programme",
+          "mots": 121,
+          "animations": 0
+        },
+        "libertes": {
+          "titre": "Quatre libertés, deux mouvements",
+          "mots": 154,
+          "animations": 1
+        },
+        "licences": {
+          "titre": "Les licences : ce que tu as le droit de faire",
+          "mots": 166,
+          "animations": 1
+        },
+        "fabrique": {
+          "titre": "Comment se fabrique un logiciel libre",
+          "mots": 111,
+          "animations": 0
+        },
+        "fragile": {
+          "titre": "Qui paie ? La brique qui tient tout",
+          "mots": 159,
+          "animations": 1
+        },
+        "communs": {
+          "titre": "Les communs au-delà du code",
+          "mots": 121,
+          "animations": 0
+        },
+        "debats": {
+          "titre": "Changements de licence, IA, sécurité : les débats",
+          "mots": 110,
+          "animations": 0
+        },
+        "histoire": {
+          "titre": "Qui a fait le libre ?",
+          "mots": 99,
+          "animations": 0
+        },
+        "bilan": {
+          "titre": "Ce qu'il faut retenir",
+          "mots": 180,
+          "animations": 0
+        }
+      }
+    },
     "linux": {
       "titre": "Linux : fichiers, droits, comptes et SSH",
       "mots": 1841,
@@ -1447,6 +1551,58 @@
         "bilan": {
           "titre": "Dire ce qu'on veut, vraiment",
           "mots": 132,
+          "animations": 0
+        }
+      }
+    },
+    "ondes": {
+      "titre": "Les ondes : Wi-Fi, 4G, 5G",
+      "mots": 1796,
+      "animations": 5,
+      "etapes": {
+        "onde": {
+          "titre": "Une onde, c'est quoi ?",
+          "mots": 160,
+          "animations": 1
+        },
+        "modulation": {
+          "titre": "Mettre des bits sur une onde",
+          "mots": 173,
+          "animations": 1
+        },
+        "canaux": {
+          "titre": "Partager l'air : bandes et canaux",
+          "mots": 176,
+          "animations": 1
+        },
+        "ecouter": {
+          "titre": "Écouter avant de parler",
+          "mots": 176,
+          "animations": 1
+        },
+        "cellules": {
+          "titre": "Le réseau mobile : cellules et antennes",
+          "mots": 147,
+          "animations": 1
+        },
+        "frequences": {
+          "titre": "Qui attribue les fréquences ?",
+          "mots": 123,
+          "animations": 0
+        },
+        "position": {
+          "titre": "Ce que le réseau sait de ta position",
+          "mots": 107,
+          "animations": 0
+        },
+        "sante": {
+          "titre": "Les ondes et la santé",
+          "mots": 121,
+          "animations": 0
+        },
+        "bilan": {
+          "titre": "Ce qu'il faut retenir",
+          "mots": 235,
           "animations": 0
         }
       }

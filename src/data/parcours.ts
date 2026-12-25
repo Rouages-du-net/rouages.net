@@ -340,6 +340,56 @@ export const PARCOURS: Parcours[] = [
     ],
     ensuite: { texte: 'Linux : fichiers, droits, comptes et SSH, pour passer de l’autre côté du serveur', lien: '/modules/linux/' },
   },
+  {
+    id: 'couches',
+    titre: 'Les couches du réseau, de bas en haut',
+    public: 'Curieux·ses qui ont entendu parler du « modèle OSI » ; NSI, BTS SIO.',
+    resume:
+      "On découvre d'abord le principe des couches, puis on les monte une à une avec les modules qui les racontent : le câble et l'onde, le réseau local, les adresses, la conversation, le chiffrement, l'application.",
+    haltes: [
+      {
+        module: 'couches',
+        etapes: ['pourquoi', 'osi', 'tcp-ip', 'encapsulation'],
+        pourquoi: "La carte avant le voyage : pourquoi on découpe en couches, les sept d'OSI, les quatre d'internet, et une requête qui gagne une enveloppe à chaque étage.",
+      },
+      {
+        module: 'materialite',
+        etapes: ['cables'],
+        pourquoi: 'Couche 1, côté câble : les bits voyagent dans des fibres et des câbles bien réels, jusque sous les océans.',
+      },
+      {
+        module: 'ondes',
+        etapes: ['modulation', 'ecouter'],
+        pourquoi: "Couches 1 et 2, côté air : mettre des bits sur une onde, puis partager le même canal sans que tout le monde parle en même temps.",
+      },
+      {
+        module: 'entree-a-la-page',
+        etapes: ['box'],
+        pourquoi: 'Couche 2 chez toi : ta box, le réseau local, les adresses privées et la traduction d’adresses (NAT).',
+      },
+      {
+        module: 'adresses-ip',
+        etapes: ['ipv4', 'masque'],
+        pourquoi: 'Couche 3 : l’adresse IP qui permet de trouver une machine n’importe où, et le masque qui dit qui est sur le même réseau.',
+      },
+      {
+        module: 'entree-a-la-page',
+        etapes: ['liaison', 'cadenas'],
+        pourquoi: 'Couche 4, puis le chiffrement : TCP ouvre une liaison fiable, TLS la rend secrète. On voit TLS déborder des cases du modèle.',
+      },
+      {
+        module: 'client-serveur',
+        etapes: ['ports', 'http'],
+        pourquoi: 'Tout en haut, la couche application : les ports pour trouver le bon programme, et HTTP, les mots que s’échangent navigateur et serveur.',
+      },
+      {
+        module: 'couches',
+        etapes: ['debords', 'carte'],
+        pourquoi: 'Retour à la carte : là où le modèle ne colle pas à la réalité, et la liste des modules pour approfondir chaque couche.',
+      },
+    ],
+    ensuite: { texte: 'Le voyage d’un e-mail, pour voir toutes les couches au service d’une autre application', lien: '/modules/courriel/' },
+  },
 ];
 
 // ——— Calculs ———

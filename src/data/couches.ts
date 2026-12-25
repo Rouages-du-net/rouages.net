@@ -3,10 +3,6 @@
 // traitent. tests/unit/couches.test.ts vérifie que chaque module et chaque
 // ancre existent.
 //
-// TODO intégration : le module « Les ondes : Wi-Fi, 4G, 5G » (slug `ondes`) est
-// écrit en parallèle. Tant que src/pages/modules/ondes.astro n'existe pas, la
-// page affiche son titre sans lien (voir A_VENIR) ; à l'intégration, ajouter
-// l'ancre de l'étape la plus pertinente et retirer `ondes` de A_VENIR.
 
 export interface Renvoi {
   slug: string;
@@ -25,7 +21,7 @@ export interface LigneCarte {
 }
 
 /** Modules annoncés mais pas encore dans ce dépôt : affichés sans lien. */
-export const A_VENIR = ['ondes'];
+export const A_VENIR: string[] = [];
 
 export const CARTE: LigneCarte[] = [
   {
@@ -74,14 +70,14 @@ export const CARTE: LigneCarte[] = [
     couche: 2, nom: 'Liaison de données',
     renvois: [
       { slug: 'entree-a-la-page', ancre: 'box', titre: 'De l’Entrée à la page', quoi: 'Ethernet, Wi-Fi et ARP chez toi' },
-      { slug: 'ondes', titre: 'Les ondes : Wi-Fi, 4G, 5G', quoi: 'comment le Wi-Fi et la 4G partagent les ondes' },
+      { slug: 'ondes', ancre: 'ecouter', titre: 'Les ondes : Wi-Fi, 4G, 5G', quoi: 'comment le Wi-Fi partage le canal (CSMA/CA)' },
     ],
   },
   {
     couche: 1, nom: 'Physique',
     renvois: [
       { slug: 'materialite', ancre: 'cables', titre: 'La matérialité du numérique', quoi: 'fibres et câbles sous-marins' },
-      { slug: 'ondes', titre: 'Les ondes : Wi-Fi, 4G, 5G', quoi: 'les ondes radio' },
+      { slug: 'ondes', ancre: 'modulation', titre: 'Les ondes : Wi-Fi, 4G, 5G', quoi: 'mettre des bits sur une onde radio' },
       { slug: 'bases', ancre: 'paquets', titre: 'Binaire, octal, hexadécimal', quoi: 'les bits, qu’on transmet' },
       { slug: 'ordinateur', ancre: 'transistor', titre: 'Comment marche un ordinateur', quoi: 'les bits dans la machine' },
     ],
