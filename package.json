@@ -14,7 +14,8 @@
     "liens": "node scripts/verifier-liens.mjs",
     "og": "node scripts/og/pages.mjs",
     "relecture:etat": "node scripts/relecture/etat.mjs",
-    "relecture:texte": "node scripts/relecture/texte.mjs"
+    "relecture:texte": "node scripts/relecture/texte.mjs",
+    "parcours:temps": "node scripts/parcours/temps.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",

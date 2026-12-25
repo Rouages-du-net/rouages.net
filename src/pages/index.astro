@@ -4,6 +4,7 @@ import Cartes from '../components/Cartes.astro';
 import Accueil from '../components/Accueil.astro';
 import { THEMES } from '../data/jeux';
 import { FICHES } from '../data/vrai-ou-faux';
+import { PARCOURS, dureeParcours } from '../data/parcours';
 
 // Comptes calculés à partir des données, pour qu'ils suivent les ajouts.
 const nbJeux = THEMES.reduce((n, t) => n + t.jeux.length, 0);
@@ -90,6 +91,14 @@ const sections: Section[] = [
 <Base>
   <Accueil />
 
+  <section class="commencer" aria-labelledby="par-ou-commencer">
+    <h2 id="par-ou-commencer">Par où commencer ?</h2>
+    <p>Des <a href="/parcours/">parcours guidés</a> choisissent pour toi quelques modules ou étapes, dans le bon ordre :</p>
+    <ul>
+      {PARCOURS.map((p) => <li><a href={`/parcours/${p.id}/`}>{p.titre}</a> <span class="duree">({dureeParcours(p)})</span></li>)}
+    </ul>
+  </section>
+
   {sections.map((s) => (
     <section>
       <h2 class="titre-section"><span class="kicker" aria-hidden="true">{'>_'}</span> {s.titre}</h2>
@@ -106,6 +115,11 @@ const sections: Section[] = [
 </Base>
 
 <style>
+  .commencer { max-width: var(--mesure); padding: 0.8rem 1.1rem; border: 2px dashed var(--border); border-radius: 0.8rem; }
+  .commencer h2 { margin: 0 0 0.3rem; font-size: 1.2rem; }
+  .commencer p { margin: 0 0 0.3rem; }
+  .commencer ul { margin: 0; padding-left: 1.2rem; }
+  .commencer .duree { color: var(--muted); font-size: 0.9rem; }
   .titre-section { margin-top: 3rem; font-size: 1.9rem; }
   .kicker { font-family: var(--police-pixel); font-weight: 400; font-size: 0.6em; color: var(--accent-2); vertical-align: 0.2em; }
   .groupe { margin-top: 1.5rem; }

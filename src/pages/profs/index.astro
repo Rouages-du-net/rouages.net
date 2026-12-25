@@ -41,6 +41,13 @@ import { SOURCES_PROFS } from '../../data/profs-sources';
       <section class="programme" aria-labelledby={`p-${p.id}`}>
         <h3 id={`p-${p.id}`}>{p.nom}</h3>
         <p class="texte-officiel"><a href={p.url}>{p.texte}</a></p>
+        {p.id === 'snt' && (
+          <p class="parcours-snt">
+            <span aria-hidden="true">🧭 </span>Pour bâtir une progression : le parcours
+            <a href="/parcours/snt/">« Préparer un cours de SNT »</a> reprend ces points dans l'ordre des thèmes du
+            programme, avec l'étape précise de chaque module et sa durée de lecture.
+          </p>
+        )}
         <ul class="correspondances">
           {lignes.map(({ f, c }) => (
             <li><a href={`/profs/${f.slug}/`}>{f.titre}</a> — <span class="intitule">« {c.intitule} »</span> <span class="theme">({c.theme})</span></li>
@@ -96,6 +103,7 @@ import { SOURCES_PROFS } from '../../data/profs-sources';
   .texte li { margin-bottom: 0.4rem; }
   .discret { font-size: 0.9rem; color: var(--muted); }
   .programme { margin-top: 1.5rem; }
+  .parcours-snt { padding: 0.5rem 0.8rem; border-left: 4px solid var(--accent); background: var(--card); }
   .texte-officiel { font-size: 0.9rem; color: var(--muted); }
   .correspondances li { margin-bottom: 0.4rem; overflow-wrap: anywhere; }
   .theme { color: var(--muted); font-size: 0.9rem; }

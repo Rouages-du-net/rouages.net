@@ -1,0 +1,47 @@
+---
+// Parcours guidés : liste. Données et durées : src/data/parcours.ts.
+import Base from '../../layouts/Base.astro';
+import { PARCOURS, dureeParcours } from '../../data/parcours';
+---
+<Base
+  title="Parcours guidés"
+  description="Par où commencer ? Des suites de modules et d'étapes, dans un ordre pensé : comprendre internet en une heure, l'IA sans mystère, se protéger en ligne, qui décide, un cours de SNT, du transistor à la page web."
+>
+  <p class="tag" data-pagefind-ignore>Par où commencer ?</p>
+  <h1>Parcours guidés</h1>
+  <p class="chapo">
+    Plus de quarante modules, c'est beaucoup pour un premier passage. Un parcours en choisit quelques-uns, ou
+    seulement quelques étapes, et les met dans un ordre où chacun prépare le suivant. Pour chaque halte, une phrase
+    dit ce que tu y gagnes et pourquoi elle vient à ce moment.
+  </p>
+  <p class="note">
+    Les durées comptent une lecture au niveau 🟢, animations comprises (2 minutes chacune), sans les encarts
+    repliés : elles s'allongent aux niveaux 🟡 et 🔴. Tu peux t'arrêter entre deux haltes et reprendre plus tard :
+    rien n'est enregistré, le parcours tient dans l'adresse de la page.
+  </p>
+
+  <ul class="liste-parcours">
+    {PARCOURS.map((p) => (
+      <li class="card">
+        <h2><a href={`/parcours/${p.id}/`}>{p.titre}</a></h2>
+        <p class="meta"><span>⏱ {dureeParcours(p)}</span> · <span>{p.haltes.length} haltes</span></p>
+        <p>{p.resume}</p>
+        <p class="public"><strong>Pour qui :</strong> {p.public}</p>
+      </li>
+    ))}
+  </ul>
+</Base>
+
+<style>
+  .chapo { font-size: 1.15rem; max-width: var(--mesure); }
+  .note { max-width: var(--mesure); color: var(--muted); font-size: 0.95rem; }
+  .liste-parcours { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); }
+  .liste-parcours li { position: relative; }
+  .liste-parcours h2 { margin: 0 0 0.3rem; font-size: 1.3rem; }
+  .liste-parcours h2 a { color: var(--fg); }
+  .liste-parcours h2 a::after { content: ''; position: absolute; inset: 0; }
+  .liste-parcours li:focus-within { box-shadow: 6px 6px 0 var(--fg); }
+  .meta { margin: 0 0 0.6rem; font-family: var(--police-pixel); font-size: 0.8rem; color: var(--muted); }
+  .liste-parcours p { margin: 0 0 0.6rem; }
+  .public { font-size: 0.95rem; color: var(--muted); }
+</style>
