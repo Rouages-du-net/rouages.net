@@ -10,6 +10,7 @@
 //   à côté de leur usage, pour que le français reste lisible dans le code.
 //
 import { ETAPE_SUR, traduire, type Langue } from './navigateur';
+import { versions } from './traductions';
 
 export { traduire, type Langue };
 export const LANGUES: Langue[] = ['fr', 'en'];
@@ -19,6 +20,19 @@ export const LANGUE_PAR_DEFAUT: Langue = 'fr';
 export function langueDe(url: URL | string): Langue {
   const chemin = typeof url === 'string' ? url : url.pathname;
   return /^\/en(\/|$)/.test(chemin) ? 'en' : 'fr';
+}
+
+/**
+ * Adresse d'une page du site dans une langue : la version anglaise si la paire
+ * existe dans src/i18n/traductions.ts, sinon l'adresse donnée (page restée en
+ * français). L'ancre éventuelle est conservée :
+ * lienTraduit('/modules/ordinateur/#portes', 'en') → '/en/modules/ordinateur/#portes'.
+ * Voir aussi le composant LienTraduit.astro, qui ajoute « (in French) ».
+ */
+export function lienTraduit(chemin: string, langue: Langue): string {
+  const [page, ancre] = chemin.split('#');
+  const v = versions(page);
+  return v ? v[langue] + (ancre !== undefined ? `#${ancre}` : '') : chemin;
 }
 
 /** Code de locale pour les dates et les nombres (anglais britannique : « 14 December 2026 »). */
@@ -98,6 +112,7 @@ export const INTERFACE = {
     navigation: 'Main navigation',
     liensNav: [
       { href: '/en/modules/entree-a-la-page/', texte: 'From Enter to the page' },
+      { href: '/en/paths/', texte: 'Guided paths' },
       { href: '/en/glossary/', texte: 'Glossary' },
     ],
     accueil: '/en/',

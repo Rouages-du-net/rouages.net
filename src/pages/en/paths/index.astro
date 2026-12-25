@@ -1,0 +1,72 @@
+---
+// Parcours guidés en anglais : ceux dont chaque halte est un module traduit
+// (parcoursAnglais, src/data/parcours.ts), calculés à chaque construction.
+// Tant qu'aucun n'est complet, la page le dit et renvoie aux parcours français.
+import Base from '../../../layouts/Base.astro';
+import { PARCOURS, dureeParcours, parcoursAnglais, textesParcours } from '../../../data/parcours';
+
+const liste = parcoursAnglais();
+const enFrancais = PARCOURS.length - liste.length;
+---
+<Base
+  title="Guided paths"
+  description="Where to start? Modules and steps put in an order where each one prepares the next, with the reading time of every stop."
+>
+  <p class="tag" data-pagefind-ignore>Where to start?</p>
+  <h1>Guided paths</h1>
+  <p class="chapo">
+    A guided path picks a few modules, or just a few of their steps, and puts them in an order where each one
+    prepares the next. For every stop, one sentence says what you gain and why it comes at that point.
+  </p>
+
+  {liste.length > 0 ? (
+    <>
+      <p class="note">
+        Times count reading at level 🟢, animations included (2 minutes each), without the folded boxes: they get
+        longer at levels 🟡 and 🔴. You can stop between two stops and come back later: nothing is saved, the path
+        lives in the page address.
+      </p>
+      <ul class="liste-parcours">
+        {liste.map((p) => {
+          const textes = textesParcours(p, 'en');
+          return (
+            <li class="card">
+              <h2><a href={textes.lien}>{textes.titre}</a></h2>
+              <p class="meta"><span>⏱ {dureeParcours(p, 'en')}</span> · <span>{p.haltes.length} stops</span></p>
+              <p>{textes.resume}</p>
+              <p class="public"><strong>Who for:</strong> {textes.public}</p>
+            </li>
+          );
+        })}
+      </ul>
+      {enFrancais > 0 && (
+        <p class="note">
+          {enFrancais === 1 ? 'One more path is' : `${enFrancais} more paths are`} available in French only, because
+          some of their modules are not translated yet: <a href="/parcours/" hreflang="fr"><span lang="fr">Parcours guidés</span></a> (in French).
+        </p>
+      )}
+    </>
+  ) : (
+    <p class="vide">
+      No guided path is available in English yet: a path appears here as soon as all of its modules are
+      translated, and only a few modules are so far. In the meantime, the {PARCOURS.length} paths exist in French:
+      <a href="/parcours/" hreflang="fr"><span lang="fr">Parcours guidés</span></a> (in French). The modules
+      already translated are listed on the <a href="/en/">home page of the English version</a>.
+    </p>
+  )}
+</Base>
+
+<style>
+  .chapo { font-size: 1.15rem; max-width: var(--mesure); }
+  .note, .vide { max-width: var(--mesure); }
+  .note { color: var(--muted); font-size: 0.95rem; }
+  .liste-parcours { list-style: none; padding: 0; margin: 2rem 0 1.5rem; display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); }
+  .liste-parcours li { position: relative; }
+  .liste-parcours h2 { margin: 0 0 0.3rem; font-size: 1.3rem; }
+  .liste-parcours h2 a { color: var(--fg); }
+  .liste-parcours h2 a::after { content: ''; position: absolute; inset: 0; }
+  .liste-parcours li:focus-within { box-shadow: 6px 6px 0 var(--fg); }
+  .meta { margin: 0 0 0.6rem; font-family: var(--police-pixel); font-size: 0.8rem; color: var(--muted); }
+  .liste-parcours p { margin: 0 0 0.6rem; }
+  .public { font-size: 0.95rem; color: var(--muted); }
+</style>

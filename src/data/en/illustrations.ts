@@ -44,4 +44,21 @@ export const ILLUSTRATIONS_EN: Record<string, { alt: string; legende: string }> 
     alt: 'Official portrait of an older woman in a naval officer’s uniform and cap, arms folded, in front of a United States flag.',
     legende: 'Grace Hopper, then a commodore in the US Navy, in 1984.',
   },
+  // Modules « Adresses IP et masques » et « Client et serveur ».
+  'jon-postel': {
+    alt: 'Jon Postel, bearded, in a jumper, sitting at his desk in front of shelves of binders.',
+    legende: 'Jon Postel, editor of RFC 791 (IPv4, 1981) and co-author of RFC 950 (subnets, 1985), in his office. Photo taken before 1998.',
+  },
+  'premier-serveur-web': {
+    alt: 'A black NeXT computer in a display case; on the cube, a handwritten label: “This machine is a server. DO NOT POWER IT DOWN!!”.',
+    legende: 'Tim Berners-Lee’s NeXT, the first web server, on display at CERN in 2005. The label reads: “This machine is a server. DO NOT POWER IT DOWN!!”',
+  },
+  'imp-arpanet': {
+    alt: 'Beige front panel of a machine with two rows of lights and switches, and a plate reading “Interface Message Processor”.',
+    legende: 'Front panel of an IMP, the ARPANET router built by Bolt Beranek and Newman, photographed in 2011. The first file transfers went through these machines.',
+  },
+  'cables-sous-marins': {
+    alt: 'Four cut sections of submarine cable standing upright, from the thickest (with steel armour) to the thinnest; in the centre of each you can see the tube that protects the fibres.',
+    legende: 'Samples of submarine telecommunications cables: from double-armoured cable, laid near the coast, to the light cable used in deep water.',
+  },
 };

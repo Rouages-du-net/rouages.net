@@ -4,35 +4,54 @@
 // un par un, le bruit qui les déplace, et la décision « au plus proche » du
 // récepteur. Hasard reproductible (même graine à chaque fois). Calculs :
 // src/lib/ondes.ts. Sources : docs/sources/ondes.md.
-import { fr, snrDb, transmettre } from '../../../lib/ondes';
+// Bilingue (src/i18n) : textes du balisage selon l'adresse de la page, textes
+// du script selon <html lang>.
+import { langueDe, traduire } from '../../../i18n';
+import { nombre, snrDb, transmettre } from '../../../lib/ondes';
+const langue = langueDe(Astro.url);
+const t = traduire(langue);
 const NB = 12;
 const BRUITS = [0.03, 0.08, 0.14, 0.2];
 const exemples = [4, 16, 64].map((m) => ({ m, erreurs: transmettre(m, 0.14, NB, 3).filter((s) => s.decode !== s.envoye).length }));
 ---
 <div class="anim constellation" data-constellation data-nb={NB} data-bruits={JSON.stringify(BRUITS)}>
   <div class="anim-repli">
+    {t(
     <p>
       La QAM règle à la fois l'amplitude et la phase de l'onde : chaque réglage possible est un point d'une
       grille, et chaque point porte quelques bits. Avec 4 points, chaque symbole porte 2 bits ; avec 16 points,
       4 bits ; avec 64 points, 6 bits. Mais plus il y a de points, plus ils sont serrés, et plus le bruit risque
       de faire confondre un point avec son voisin.
-    </p>
+    </p>,
     <p>
-      Exemple calculé : 12 symboles envoyés avec un bruit moyen (rapport signal sur bruit de {fr(snrDb(0.14))} dB).
+      QAM sets both the amplitude and the phase of the wave: each possible setting is a point on a grid, and each
+      point carries a few bits. With 4 points, each symbol carries 2 bits; with 16 points, 4 bits; with 64 points,
+      6 bits. But the more points there are, the closer together they sit, and the more likely noise is to make
+      one point be mistaken for its neighbour.
+    </p>,
+    )}
+    {t(
+    <p>
+      Exemple calculé : 12 symboles envoyés avec un bruit moyen (rapport signal sur bruit de {nombre(snrDb(0.14))} dB).
       {exemples.map((e) => ` ${e.m} points : ${e.erreurs} symbole${e.erreurs > 1 ? 's' : ''} mal décodé${e.erreurs > 1 ? 's' : ''} sur 12.`)}
-    </p>
+    </p>,
+    <p>
+      Worked example: 12 symbols sent with medium noise (signal-to-noise ratio of {nombre(snrDb(0.14), 0, 'en')} dB).
+      {exemples.map((e) => ` ${e.m} points: ${e.erreurs} symbol${e.erreurs === 1 ? '' : 's'} wrongly decoded out of 12.`)}
+    </p>,
+    )}
   </div>
 
   <div class="anim-scene" hidden>
     <div class="anim-cadre">
       <div class="reglages-qam">
         <fieldset class="choix">
-          <legend>Nombre de points</legend>
+          <legend>{t('Nombre de points', 'Number of points')}</legend>
           {[4, 16, 64].map((m, i) => (
             <label><input type="radio" name="qam-m" value={m} checked={i === 1} /> {m}-QAM</label>
           ))}
         </fieldset>
-        <label class="curseur">Bruit
+        <label class="curseur">{t('Bruit', 'Noise')}
           <input type="range" min="0" max={BRUITS.length - 1} value="1" step="1" data-bruit />
           <output data-bruit-sortie></output>
         </label>
@@ -45,18 +64,18 @@ const exemples = [4, 16, 64].map((m) => ({ m, erreurs: transmettre(m, 0.14, NB, 
           <g data-recus></g>
         </svg>
         <ul class="cles" aria-hidden="true">
-          <li><span class="cle-point"></span> point prévu</li>
-          <li><span class="cle-ok"></span> reçu, bien décodé</li>
-          <li><span class="cle-faux">×</span> reçu, confondu avec un voisin</li>
+          <li><span class="cle-point"></span> {t('point prévu', 'intended point')}</li>
+          <li><span class="cle-ok"></span> {t('reçu, bien décodé', 'received, decoded correctly')}</li>
+          <li><span class="cle-faux">×</span> {t('reçu, confondu avec un voisin', 'received, mistaken for a neighbour')}</li>
         </ul>
       </div>
       <p class="compteurs" data-compteurs></p>
       <p class="anim-legende" aria-live="polite"></p>
       <div class="anim-commandes">
-        <button type="button" data-action="precedent">◀ Précédent</button>
+        <button type="button" data-action="precedent">{t('◀ Précédent', '◀ Previous')}</button>
         <span class="anim-compteur"></span>
-        <button type="button" data-action="suivant">Envoyer le symbole suivant ▶</button>
-        <button type="button" data-action="recommencer">↺ Recommencer</button>
+        <button type="button" data-action="suivant">{t('Envoyer le symbole suivant ▶', 'Send the next symbol ▶')}</button>
+        <button type="button" data-action="recommencer">{t('↺ Recommencer', '↺ Start again')}</button>
       </div>
     </div>
   </div>
@@ -64,7 +83,14 @@ const exemples = [4, 16, 64].map((m) => ({ m, erreurs: transmettre(m, 0.14, NB, 
 
 <script>
   import { activerScene, pasAPas } from '../../../lib/pasapas';
-  import { bitsParSymbole, constellation, fr, snrDb, transmettre } from '../../../lib/ondes';
+  import { langueDocument, traduire } from '../../../i18n/navigateur';
+  import { bitsParSymbole, constellation, nombre, snrDb, transmettre } from '../../../lib/ondes';
+
+  const langue = langueDocument();
+  const t = traduire(langue);
+  const fr = (x: number, d = 0) => nombre(x, d, langue);
+  /** « s » du pluriel : français à partir de 2, anglais sauf pour 1. */
+  const s_ = (n: number) => (langue === 'en' ? (n === 1 ? '' : 's') : n > 1 ? 's' : '');
 
   const NS = 'http://www.w3.org/2000/svg';
   const el = (nom: string, attrs: Record<string, string | number>, texte?: string) => {
@@ -84,7 +110,7 @@ const exemples = [4, 16, 64].map((m) => ({ m, erreurs: transmettre(m, 0.14, NB, 
     const zoneRecus = racine.querySelector<SVGGElement>('[data-recus]')!;
     const compteurs = racine.querySelector<HTMLElement>('[data-compteurs]')!;
     const ECHELLE = 100;
-    const NOMS = ['très faible', 'faible', 'moyen', 'fort'];
+    const NOMS = t(['très faible', 'faible', 'moyen', 'fort'], ['very low', 'low', 'medium', 'high']);
     const m = () => Number(racine.querySelector<HTMLInputElement>('input[name="qam-m"]:checked')!.value);
     const bruit = () => bruits[Number(curseur.value)];
 
@@ -92,7 +118,10 @@ const exemples = [4, 16, 64].map((m) => ({ m, erreurs: transmettre(m, 0.14, NB, 
       const M = m();
       const points = constellation(M);
       const symboles = transmettre(M, bruit(), nb, 3);
-      sortie.textContent = `${NOMS[Number(curseur.value)]} (signal/bruit ${fr(snrDb(bruit()))} dB)`;
+      sortie.textContent = t(
+        `${NOMS[Number(curseur.value)]} (signal/bruit ${fr(snrDb(bruit()))} dB)`,
+        `${NOMS[Number(curseur.value)]} (signal/noise ${fr(snrDb(bruit()))} dB)`,
+      );
       zonePoints.replaceChildren(...points.flatMap((p) => {
         const x = p.i * ECHELLE, y = -p.q * ECHELLE;
         const c = M === 64 ? 4 : 7;
@@ -111,15 +140,27 @@ const exemples = [4, 16, 64].map((m) => ({ m, erreurs: transmettre(m, 0.14, NB, 
       const erreurs = vus.filter((s) => s.decode !== s.envoye).length;
       const bitsFaux = vus.reduce((t, s) => t + s.bitsFaux, 0);
       const b = bitsParSymbole(M);
-      compteurs.textContent = `${b} bits par symbole · ${etape * b} bits envoyés · ${erreurs} symbole${erreurs > 1 ? 's' : ''} mal décodé${erreurs > 1 ? 's' : ''} (${bitsFaux} bit${bitsFaux > 1 ? 's' : ''} faux)`;
+      compteurs.textContent = t(
+        `${b} bits par symbole · ${etape * b} bits envoyés · ${erreurs} symbole${s_(erreurs)} mal décodé${s_(erreurs)} (${bitsFaux} bit${s_(bitsFaux)} faux)`,
+        `${b} bits per symbol · ${etape * b} bits sent · ${erreurs} symbol${s_(erreurs)} wrongly decoded (${bitsFaux} wrong bit${s_(bitsFaux)})`,
+      );
       const s = vus[etape - 1];
       const verdict = s.decode === s.envoye
-        ? `le point le plus proche est bien ${s.envoye.bits} : décodé sans erreur.`
-        : `le bruit l’a poussé plus près du point ${s.decode.bits} : le récepteur lit ${s.decode.bits} au lieu de ${s.envoye.bits}, soit ${s.bitsFaux} bit${s.bitsFaux > 1 ? 's' : ''} faux.`;
+        ? t(`le point le plus proche est bien ${s.envoye.bits} : décodé sans erreur.`, `the nearest point is indeed ${s.envoye.bits}: decoded without error.`)
+        : t(
+          `le bruit l’a poussé plus près du point ${s.decode.bits} : le récepteur lit ${s.decode.bits} au lieu de ${s.envoye.bits}, soit ${s.bitsFaux} bit${s_(s.bitsFaux)} faux.`,
+          `the noise pushed it closer to point ${s.decode.bits}: the receiver reads ${s.decode.bits} instead of ${s.envoye.bits}, so ${s.bitsFaux} wrong bit${s_(s.bitsFaux)}.`,
+        );
       const fin = etape === nb
-        ? ` Bilan : ${nb * b} bits en ${nb} symboles, ${bitsFaux} faux. Essaie un autre nombre de points ou un autre niveau de bruit.`
+        ? t(
+          ` Bilan : ${nb * b} bits en ${nb} symboles, ${bitsFaux} faux. Essaie un autre nombre de points ou un autre niveau de bruit.`,
+          ` Summary: ${nb * b} bits in ${nb} symbols, ${bitsFaux} wrong. Try another number of points or another noise level.`,
+        )
         : '';
-      return `Symbole ${etape} : l’émetteur envoie ${s.envoye.bits} (${M} points, ${b} bits par symbole). En chemin, ${verdict}${fin}`;
+      return t(
+        `Symbole ${etape} : l’émetteur envoie ${s.envoye.bits} (${M} points, ${b} bits par symbole). En chemin, ${verdict}${fin}`,
+        `Symbol ${etape}: the transmitter sends ${s.envoye.bits} (${M} points, ${b} bits per symbol). On the way, ${verdict}${fin}`,
+      );
     });
 
     racine.querySelectorAll('input[name="qam-m"]').forEach((e) => e.addEventListener('change', () => anim.aller(1)));

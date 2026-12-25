@@ -1,0 +1,181 @@
+---
+// Fiche d'activité imprimable (séance de 55 min) d'un module relié au programme
+// de SNT : déroulé pour l'enseignant·e, puis feuille élève (sur une nouvelle page
+// à l'impression). Le corrigé est sur une page à part (./corrige/), pour
+// imprimer l'énoncé sans les réponses. Données : src/data/activites.ts.
+import Base from '../../../../layouts/Base.astro';
+import MiseAJour from '../../../../components/MiseAJour.astro';
+import Sources from '../../../../components/Sources.astro';
+import EtatProgramme from '../../../../components/profs/EtatProgramme.astro';
+import { ACTIVITES, DUREE_SEANCE, LIBELLES_PHASES, VERIFIE_ACTIVITES, type Activite } from '../../../../data/activites';
+import { ficheProf } from '../../../../data/profs';
+import { SOURCES_SNT } from '../../../../data/profs-sources';
+import { horaires, labo, titresEtapes } from '../../../../lib/activites';
+import { lienLabo } from '../../../../lib/labos';
+
+export function getStaticPaths() {
+  return ACTIVITES.map((a) => ({ params: { slug: a.slug }, props: { activite: a } }));
+}
+
+const { activite: a } = Astro.props as { activite: Activite };
+const fiche = ficheProf(a.slug)!;
+const module = `/modules/${a.slug}/`;
+const titres = titresEtapes(a.slug);
+const temps = horaires(a);
+const points = fiche.programme.filter((c) => c.prog === 'snt' && a.programme.includes(c.intitule));
+const postes = { aucun: 'aucun ordinateur pour les élèves', 'un pour deux': 'un ordinateur pour deux élèves', 'un par élève': 'un ordinateur par élève' }[a.materiel.postes];
+---
+<Base
+  title={`${fiche.titre} : séance de SNT`}
+  description={`Fiche d'activité imprimable pour une séance de SNT de 55 minutes avec le module « ${fiche.titre} » : objectif, déroulé minuté, labos, feuille élève et corrigé.`}
+>
+  <div class="activite">
+    <p class="tag fil" data-pagefind-ignore><a href="/profs/">Coin des profs</a> · <a href={`/profs/${a.slug}/`}>Fiche du module</a> · Séance</p>
+    <h1>Séance de {DUREE_SEANCE} minutes : {fiche.titre}</h1>
+    <MiseAJour date={VERIFIE_ACTIVITES} evolutif="programme de SNT en cours de refonte" />
+
+    <p class="actions seulement-ecran" data-pagefind-ignore>
+      <button type="button" class="bouton-imprimer" data-imprimer hidden>Imprimer la fiche et la feuille élève</button>
+      <a href={`/profs/${a.slug}/activite/corrige/`}>Le corrigé, sur une page à part</a> · <a href={module}>Ouvrir le module</a>
+    </p>
+    <p class="texte imprime">
+      À l'impression : la fiche de l'enseignant·e, puis la feuille élève sur une nouvelle page (n'imprimer que
+      celle-ci pour la classe). Le corrigé s'imprime depuis sa propre page. Toutes les réponses viennent du module
+      <a href={module}>« {fiche.titre} »</a>, qui donne la source de chaque fait.
+    </p>
+
+    <section class="fiche" aria-labelledby="titre-objectif">
+      <dl class="identite">
+        <div><dt>Durée</dt><dd>{DUREE_SEANCE} minutes</dd></div>
+        <div><dt>Public</dt><dd>SNT (seconde)</dd></div>
+        <div><dt>Questions</dt><dd>{a.questions.length}, avec corrigé</dd></div>
+      </dl>
+
+      <h2 id="titre-objectif">Objectif</h2>
+      <p class="texte">{a.objectif}</p>
+      <h3>Dans le programme de SNT</h3>
+      <ul class="texte">
+        {points.map((c) => <li>{c.theme} : « {c.intitule} »</li>)}
+      </ul>
+      <EtatProgramme />
+
+      <h2>Prérequis</h2>
+      <ul class="texte">{a.prerequis.map((p) => <li>{p}</li>)}</ul>
+
+      <h2>Matériel</h2>
+      <ul class="texte">
+        <li>{a.materiel.videoprojecteur ? 'Vidéoprojecteur relié à un ordinateur avec un navigateur récent.' : 'Pas de vidéoprojecteur nécessaire.'}</li>
+        <li>Salle : {postes}{a.materiel.postes !== 'aucun' ? ', avec un navigateur ; rien à installer, aucun compte.' : '.'}</li>
+        {a.materiel.complement && <li>{a.materiel.complement}</li>}
+      </ul>
+
+      <h2>Déroulé</h2>
+      <ol class="deroule">
+        {a.deroule.map((p, i) => (
+          <li class="phase">
+            <p class="entete-phase">
+              <span class="minutes">{temps[i].debut}–{temps[i].fin} min</span>
+              <strong>{LIBELLES_PHASES[p.type]}</strong> ({p.minutes} min) : {p.titre}
+            </p>
+            <ul>
+              {p.consignes.map((c) => <li>{c}</li>)}
+              {p.labos && p.labos.length > 0 && (
+                <li>
+                  {p.labos.length > 1 ? 'Labos' : 'Labo'} :{' '}
+                  {p.labos.map((id, j) => {
+                    const l = labo(id)!;
+                    return <>{j > 0 && ' ; '}<a href={lienLabo(l)}>{l.titre}</a></>;
+                  })}
+                </li>
+              )}
+              {p.questions && p.questions.length > 0 && (
+                <li>Feuille élève : {p.questions.length > 1 ? 'questions' : 'question'} {p.questions.join(', ')}.</li>
+              )}
+            </ul>
+          </li>
+        ))}
+      </ol>
+
+      <h2>Trace écrite</h2>
+      <ol class="texte trace">{a.trace.map((t) => <li>{t}</li>)}</ol>
+
+      <h2>Prolongements</h2>
+      <ul class="texte">
+        {a.prolongements.map((p) => <li><a href={p.lien}>{p.texte}</a></li>)}
+        <li><a href={module}>Le module complet</a>, à lire à la maison au niveau de lecture choisi.</li>
+      </ul>
+
+      {a.note && <p class="texte note"><strong>À savoir :</strong> {a.note}</p>}
+      <p class="texte note imprime-seulement">
+        Sources : programme de SNT de 2019 (annexe de l'arrêté du 17 janvier 2019) et projet de programme de
+        décembre 2026 ; pour les faits, les sources du module, en bas de sa page.
+      </p>
+    </section>
+
+    <section class="feuille-eleve" aria-labelledby="titre-eleve">
+      <h2 id="titre-eleve">Feuille élève : {fiche.titre}</h2>
+      <p class="champs" aria-hidden="true">Nom, prénom : <span class="blanc"></span> Classe : <span class="blanc court"></span></p>
+      <p class="texte">
+        Les réponses sont dans le module <a href={module}>« {fiche.titre} »</a> (sur rouages.net), à l'étape indiquée.
+        Choisis le niveau de lecture 🟡 « curieux » en haut du module.
+      </p>
+      <ol class="questions">
+        {a.questions.map((q) => (
+          <li>
+            <p>{q.q}</p>
+            <p class="ou">Étape : <a href={`${module}#${q.etape}`}>{titres.get(q.etape)}</a></p>
+            <div class="lignes" aria-hidden="true"><span></span><span></span><span></span></div>
+          </li>
+        ))}
+      </ol>
+    </section>
+  </div>
+
+  <Sources sources={SOURCES_SNT} verifie={VERIFIE_ACTIVITES} />
+</Base>
+
+<style>
+  .texte, .actions, .deroule, .questions, .feuille-eleve > p { max-width: var(--mesure); }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.5rem 0.8rem; align-items: center; }
+  .actions .bouton-imprimer { margin-left: 0; }
+  .identite { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; margin: 1rem 0; }
+  .identite dt { font-size: 0.85rem; color: var(--muted); }
+  .identite dd { margin: 0; font-weight: 700; }
+  .deroule { list-style: none; padding: 0; }
+  .phase { border-left: 4px solid var(--accent); padding: 0.2rem 0 0.2rem 0.9rem; margin-bottom: 1rem; }
+  .entete-phase { margin: 0 0 0.3rem; }
+  .minutes { display: inline-block; font-family: var(--police-mono); font-size: 0.9rem; margin-right: 0.5rem; padding: 0 0.4rem; background: var(--soleil); color: var(--sur-soleil); border-radius: 0.3rem; }
+  .phase li, .texte li, .questions li { margin-bottom: 0.35rem; overflow-wrap: anywhere; }
+  .note { font-size: 0.9rem; color: var(--muted); }
+  .feuille-eleve { margin-top: 2.5rem; padding-top: 1rem; border-top: 2px dashed var(--border); }
+  .questions > li > p { margin: 0 0 0.2rem; }
+  .ou { color: var(--muted); font-size: 0.9rem; }
+  .champs, .lignes, .imprime-seulement { display: none; }
+
+  @media print {
+    @page { size: A4; margin: 14mm 15mm; }
+    .activite { font-size: 10.5pt; }
+    .fil, .actions { display: none !important; }
+    .activite a { color: #000; text-decoration: none; }
+    /* Liens imprimés en clair : l'adresse complète, à taper en classe. */
+    .activite a[href^='/']::after { content: ' (rouages.net' attr(href) ')'; font-size: 0.85em; overflow-wrap: anywhere; }
+    .texte, .deroule, .questions, .feuille-eleve > p { max-width: none; }
+    h2 { margin: 0.9em 0 0.3em; font-size: 13pt; }
+    h3 { margin: 0.6em 0 0.2em; font-size: 11pt; }
+    .phase { border-left: 2px solid #000; break-inside: avoid; page-break-inside: avoid; margin-bottom: 0.6em; }
+    .minutes { background: none; border: 1px solid #000; color: #000; }
+    .note { color: #000; }
+    .imprime-seulement { display: block; }
+    .imprime { display: none; }
+    .feuille-eleve { break-before: page; page-break-before: always; margin-top: 0; padding-top: 0; border-top: none; }
+    .champs { display: block; margin: 0.4em 0 1em; }
+    .blanc { display: inline-block; width: 9cm; border-bottom: 1px solid #000; margin-right: 1em; }
+    .blanc.court { width: 3cm; }
+    .questions li { break-inside: avoid; page-break-inside: avoid; margin-bottom: 0.5em; }
+    .ou { color: #000; }
+    .lignes { display: block; }
+    .lignes span { display: block; height: 0.8cm; border-bottom: 1px dotted #000; }
+    /* Les sources de la page sont résumées dans la fiche : la feuille élève reste seule sur sa page. */
+    :global(.sources) { display: none !important; }
+  }
+</style>

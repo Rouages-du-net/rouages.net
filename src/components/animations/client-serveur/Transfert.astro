@@ -4,39 +4,44 @@
 // voit ce qu'une personne qui écoute le réseau peut lire. Sources : RFC 959
 // (FTP), RFC 4217 (FTPS), brouillon IETF draft-ietf-secsh-filexfer (SFTP),
 // RFC 4253 et RFC 4251 (SSH). Données : src/data/client-serveur.ts.
-import { TRANSFERTS } from '../../../data/client-serveur';
+// Bilingue (src/i18n) : textes du balisage selon l'adresse de la page, textes
+// du script selon <html lang>.
+import { TRANSFERTS as TRANSFERTS_FR, TRANSFERTS_EN } from '../../../data/client-serveur';
+import { langueDe, traduire } from '../../../i18n';
+const t = traduire(langueDe(Astro.url));
+const TRANSFERTS = t(TRANSFERTS_FR, TRANSFERTS_EN);
 ---
 <div class="anim transfert" data-transfert data-protocoles={JSON.stringify(TRANSFERTS)}>
   <div class="anim-repli">
-    {TRANSFERTS.map((t) => (
+    {TRANSFERTS.map((p) => (
       <div>
-        <h4>{t.nom} — ports : {t.ports}</h4>
-        <ol>{t.etapes.map((e) => <li>{e.quoi} Ce que voit l'espion : <code>{e.espion}</code></li>)}</ol>
-        <p>{t.bilan}</p>
+        <h4>{p.nom} — ports{t(' : ', ': ')}{p.ports}</h4>
+        <ol>{p.etapes.map((e) => <li>{e.quoi} {t("Ce que voit l'espion :", 'What the eavesdropper sees:')} <code>{e.espion}</code></li>)}</ol>
+        <p>{p.bilan}</p>
       </div>
     ))}
   </div>
   <div class="anim-scene" hidden>
     <div class="anim-cadre">
-      <div class="protos" role="radiogroup" aria-label="Protocole">
-        {TRANSFERTS.map((t, i) => <button type="button" role="radio" class="anim-bouton" data-proto={t.id} aria-checked={i === 0 ? 'true' : 'false'}>{t.nom}</button>)}
+      <div class="protos" role="radiogroup" aria-label={t('Protocole', 'Protocol')}>
+        {TRANSFERTS.map((p, i) => <button type="button" role="radio" class="anim-bouton" data-proto={p.id} aria-checked={i === 0 ? 'true' : 'false'}>{p.nom}</button>)}
       </div>
       <p class="ports-info" data-ports-info></p>
       <div class="ligne-reseau">
         <span class="bout">💻 client</span>
         <span class="cable" data-cable aria-hidden="true"></span>
-        <span class="bout">🗄️ serveur</span>
+        <span class="bout">🗄️ {t('serveur', 'server')}</span>
       </div>
       <div class="espion">
-        <p class="titre-espion"><span aria-hidden="true">🕵️</span> Ce que lit une personne qui écoute le réseau :</p>
+        <p class="titre-espion"><span aria-hidden="true">🕵️</span> {t('Ce que lit une personne qui écoute le réseau :', 'What someone listening on the network reads:')}</p>
         <pre data-espion></pre>
       </div>
       <p class="anim-legende" aria-live="polite"></p>
       <div class="anim-commandes">
-        <button type="button" data-action="precedent">◀ Précédent</button>
+        <button type="button" data-action="precedent">{t('◀ Précédent', '◀ Previous')}</button>
         <span class="anim-compteur"></span>
-        <button type="button" data-action="suivant">Suivant ▶</button>
-        <button type="button" data-action="recommencer">↺ Recommencer</button>
+        <button type="button" data-action="suivant">{t('Suivant ▶', 'Next ▶')}</button>
+        <button type="button" data-action="recommencer">{t('↺ Recommencer', '↺ Start again')}</button>
       </div>
     </div>
   </div>
@@ -44,6 +49,8 @@ import { TRANSFERTS } from '../../../data/client-serveur';
 
 <script>
   import { activerScene, pasAPas } from '../../../lib/pasapas';
+  import { langueDocument, traduire } from '../../../i18n/navigateur';
+  const t = traduire(langueDocument());
 
   document.querySelectorAll<HTMLElement>('[data-transfert]').forEach((racine) => {
     activerScene(racine);
@@ -54,7 +61,7 @@ import { TRANSFERTS } from '../../../data/client-serveur';
     const info = racine.querySelector<HTMLElement>('[data-ports-info]')!;
     const ctrl = pasAPas(racine, () => p.etapes.length + 1, (n) => {
       racine.classList.toggle('clair', p.id === 'ftp');
-      info.textContent = `${p.nom} — ports : ${p.ports}`;
+      info.textContent = t(`${p.nom} — ports : ${p.ports}`, `${p.nom} — ports: ${p.ports}`);
       if (n > p.etapes.length) {
         cable.dataset.etat = p.id === 'ftp' ? 'clair' : 'chiffre';
         return p.bilan;

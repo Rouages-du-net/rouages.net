@@ -6,6 +6,8 @@ import MiseAJour from '../../components/MiseAJour.astro';
 import Sources from '../../components/Sources.astro';
 import { FICHES_PROFS, PROGRAMMES, VERIFIE } from '../../data/profs';
 import { SOURCES_PROFS } from '../../data/profs-sources';
+import EtatProgramme from '../../components/profs/EtatProgramme.astro';
+import { ACTIVITES } from '../../data/activites';
 ---
 <Base title="Coin des profs" description="Utiliser les modules des Rouages du net en classe : durée, lien avec les programmes de SNT, NSI et BTS SIO, questions pour la classe, version imprimable, licence libre.">
   <p class="tag" data-pagefind-ignore>Pour enseigner</p>
@@ -26,15 +28,25 @@ import { SOURCES_PROFS } from '../../data/profs-sources';
     <li><strong>Sans compte, sans pisteur.</strong> Rien à installer, aucune inscription ; les élèves peuvent lire sans JavaScript.</li>
   </ul>
 
+  <h2 id="seances">Des séances de SNT prêtes à imprimer</h2>
+  <p class="texte">
+    Pour {ACTIVITES.length} modules reliés au programme de SNT, une fiche d'activité pour une séance de 55 minutes :
+    objectif, prérequis, matériel, déroulé minuté avec les labos à projeter ou à manipuler, trace écrite et
+    prolongements, puis une feuille élève de quatre à six questions, imprimable seule. Le corrigé est sur une page
+    à part.
+  </p>
+  <ul class="texte seances">
+    {ACTIVITES.map((a) => {
+      const f = FICHES_PROFS.find((x) => x.slug === a.slug)!;
+      return <li><a href={`/profs/${a.slug}/activite/`}>{f.titre}</a> <span class="theme">({[...new Set(f.programme.filter((c) => c.prog === 'snt' && a.programme.includes(c.intitule)).map((c) => c.theme))].join(', ')})</span></li>;
+    })}
+  </ul>
+
   <h2 id="programmes">Les modules, programme par programme</h2>
   <p class="texte">
     Ne figurent ici que les points que le module traite vraiment ; les intitulés sont recopiés des textes officiels.
-    <strong>État au 18 décembre 2026 :</strong> le programme de SNT en vigueur est celui de 2019. Le Conseil
-    supérieur des programmes a publié en décembre 2026 le projet du programme qui doit lui succéder à la rentrée
-    2027, sous un nouveau nom : « intelligence artificielle et informatique ». Il suit le parcours des données en
-    cinq questions, dont deux sur l'IA (son entraînement et ses biais, puis l'IA générative). Ce n'est qu'un projet :
-    le programme définitif n'est pas encore paru au Bulletin officiel, et cette liste sera revue à sa parution.
   </p>
+  <EtatProgramme />
   {PROGRAMMES.map((p) => {
     const lignes = FICHES_PROFS.flatMap((f) => f.programme.filter((c) => c.prog === p.id).map((c) => ({ f, c })));
     return lignes.length > 0 && (
@@ -50,7 +62,7 @@ import { SOURCES_PROFS } from '../../data/profs-sources';
         )}
         <ul class="correspondances">
           {lignes.map(({ f, c }) => (
-            <li><a href={`/profs/${f.slug}/`}>{f.titre}</a> — <span class="intitule">« {c.intitule} »</span> <span class="theme">({c.theme})</span></li>
+            <li><a href={`/profs/${f.slug}/`}>{f.titre}</a> — <span class="intitule">« {c.intitule} »</span> <span class="theme">({c.theme})</span>{p.id === 'snt' && ACTIVITES.some((a) => a.slug === f.slug && a.programme.includes(c.intitule)) && <> · <a href={`/profs/${f.slug}/activite/`}>séance de 55 min</a></>}</li>
           ))}
         </ul>
       </section>

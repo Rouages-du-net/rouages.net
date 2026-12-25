@@ -14,6 +14,7 @@ import policeMenu from '@fontsource/silkscreen/files/silkscreen-latin-400-normal
 import policeTexte from '@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2?url';
 import Rouage from '../components/Rouage.astro';
 import BandeauParcours from '../components/BandeauParcours.astro';
+import { versionsParcours } from '../data/parcours';
 import { AUDIENCE_ACTIVE, UMAMI_SRC, UMAMI_WEBSITE_ID } from '../lib/audience';
 import { existsSync } from 'node:fs';
 import { ficheProf } from '../data/profs';
@@ -40,14 +41,15 @@ const {
 const fullTitle = title ? `${title} · Les rouages du net` : 'Les rouages du net';
 const canonique = new URL(Astro.url.pathname, Astro.site).href;
 // Versions de la page dans les deux langues (src/i18n/traductions.ts), si elle est traduite.
-const traduite = versions(Astro.url.pathname);
+// Un parcours guidé publié en anglais (/parcours/<id>/ ↔ /en/paths/<id>/) est calculé, pas déclaré.
+const traduite = versions(Astro.url.pathname) ?? versionsParcours(Astro.url.pathname);
 const autreVersion = traduite ? traduite[en ? 'fr' : 'en'] : null;
 // La page 404 est servie à toutes les adresses inconnues : pas d'adresse canonique.
 // La fiche pour les profs (en français) vaut aussi pour la traduction anglaise du module.
 const fichePourProfs = ficheProf(Astro.url.pathname.match(/^(?:\/en)?\/modules\/([^/]+)\/?$/)?.[1] ?? '');
 const pageErreur = /^\/404\/?$/.test(Astro.url.pathname);
-// Module français : il peut faire partie d'un parcours guidé (src/data/parcours.ts).
-const moduleFr = Astro.url.pathname.match(/^\/modules\/([^/]+)\/?$/)?.[1];
+// Module (français, ou sa traduction anglaise) : il peut faire partie d'un parcours guidé (src/data/parcours.ts).
+const moduleParcours = Astro.url.pathname.match(/^(?:\/en)?\/modules\/([^/]+)\/?$/)?.[1];
 // Image d'aperçu propre à la page (scripts/og/pages.mjs), sinon celle du site.
 const nomImage = Astro.url.pathname.split('/').filter(Boolean).join('-');
 const imagePage = nomImage && existsSync(`public/og/pages/${nomImage}.png`) ? `/og/pages/${nomImage}.png` : null;
@@ -143,7 +145,7 @@ const donnees = {
       </div>
     </header>
     <main class="wrap" data-pagefind-body={indexer ? '' : undefined}>
-      {moduleFr && <BandeauParcours module={moduleFr} />}
+      {moduleParcours && <BandeauParcours module={moduleParcours} langue={langue} />}
       <slot />
       {fichePourProfs && en && (
         <aside class="pour-profs" aria-label="For teachers" data-pagefind-ignore>

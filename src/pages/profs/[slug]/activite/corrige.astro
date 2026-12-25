@@ -1,0 +1,74 @@
+---
+// Corrigé de la feuille élève d'une fiche d'activité (src/data/activites.ts),
+// sur sa propre page pour imprimer l'énoncé sans les réponses. Exclu de la
+// recherche interne (Pagefind) : un·e élève qui cherche une notion tombe sur le
+// module, pas sur le corrigé.
+import Base from '../../../../layouts/Base.astro';
+import MiseAJour from '../../../../components/MiseAJour.astro';
+import Sources from '../../../../components/Sources.astro';
+import { ACTIVITES, VERIFIE_ACTIVITES, type Activite } from '../../../../data/activites';
+import { ficheProf } from '../../../../data/profs';
+import { SOURCES_SNT } from '../../../../data/profs-sources';
+import { titresEtapes } from '../../../../lib/activites';
+
+export function getStaticPaths() {
+  return ACTIVITES.map((a) => ({ params: { slug: a.slug }, props: { activite: a } }));
+}
+
+const { activite: a } = Astro.props as { activite: Activite };
+const fiche = ficheProf(a.slug)!;
+const module = `/modules/${a.slug}/`;
+const titres = titresEtapes(a.slug);
+---
+<Base
+  title={`${fiche.titre} : corrigé de la séance de SNT`}
+  description={`Corrigé de la feuille élève de la séance de SNT sur le module « ${fiche.titre} » : réponses tirées du module, avec l'étape où les retrouver.`}
+  indexer={false}
+>
+  <div class="corrige">
+    <p class="tag fil" data-pagefind-ignore><a href="/profs/">Coin des profs</a> · <a href={`/profs/${a.slug}/activite/`}>Séance</a> · Corrigé</p>
+    <h1>Corrigé : {fiche.titre}</h1>
+    <MiseAJour date={VERIFIE_ACTIVITES} />
+    <p class="actions seulement-ecran" data-pagefind-ignore>
+      <button type="button" class="bouton-imprimer" data-imprimer hidden>Imprimer le corrigé</button>
+      <a href={`/profs/${a.slug}/activite/`}>Retour à la fiche d'activité</a>
+    </p>
+    <p class="texte">
+      Réponses attendues aux questions de la feuille élève. Elles reprennent le module
+      <a href={module}>« {fiche.titre} »</a>, au niveau de lecture 🟡 « curieux » ; une réponse d'élève plus
+      courte, ou formulée autrement, peut être juste.
+    </p>
+    <ol class="reponses">
+      {a.questions.map((q) => (
+        <li>
+          <p class="question">{q.q}</p>
+          <p><strong>Réponse :</strong> {q.corrige}</p>
+          <p class="ou">Dans le module : <a href={`${module}#${q.etape}`}>{titres.get(q.etape)}</a></p>
+        </li>
+      ))}
+    </ol>
+  </div>
+
+  <Sources sources={SOURCES_SNT} verifie={VERIFIE_ACTIVITES} />
+</Base>
+
+<style>
+  .texte, .actions, .reponses { max-width: var(--mesure); }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.5rem 0.8rem; align-items: center; }
+  .actions .bouton-imprimer { margin-left: 0; }
+  .reponses li { margin-bottom: 1.2rem; overflow-wrap: anywhere; }
+  .reponses p { margin: 0 0 0.3rem; }
+  .question { font-weight: 700; }
+  .ou { color: var(--muted); font-size: 0.9rem; }
+
+  @media print {
+    @page { size: A4; margin: 14mm 15mm; }
+    .corrige { font-size: 10.5pt; }
+    .fil, .actions { display: none !important; }
+    .corrige a { color: #000; text-decoration: none; }
+    .corrige a[href^='/']::after { content: ' (rouages.net' attr(href) ')'; font-size: 0.85em; overflow-wrap: anywhere; }
+    .texte, .reponses { max-width: none; }
+    .reponses li { break-inside: avoid; page-break-inside: avoid; margin-bottom: 0.8em; }
+    .ou { color: #000; }
+  }
+</style>

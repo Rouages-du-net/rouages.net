@@ -1,0 +1,549 @@
+---
+import EnConstruction from '../../components/EnConstruction.astro';
+import Base from '../../layouts/Base.astro';
+import Etape from '../../components/Etape.astro';
+import Terme from '../../components/Terme.astro';
+import SelecteurNiveau from '../../components/SelecteurNiveau.astro';
+import Sources from '../../components/Sources.astro';
+import MiseAJour from '../../components/MiseAJour.astro';
+import Frise from '../../components/Frise.astro';
+import ModeLecture from '../../components/ModeLecture.astro';
+import EnBref from '../../components/EnBref.astro';
+import TesteToi from '../../components/TesteToi.astro';
+import Voyage from '../../components/animations/cloud/Voyage.astro';
+import Partage from '../../components/animations/cloud/Partage.astro';
+import QuiGere from '../../components/animations/cloud/QuiGere.astro';
+import Elasticite from '../../components/animations/cloud/Elasticite.astro';
+
+// Faits sourcés : docs/sources/cloud.md. Données et calculs : src/lib/cloud.ts.
+const etapes = [
+  { ancre: 'photo', court: 'Où va ta photo ?' },
+  { ancre: 'partager', court: 'Une machine pour plusieurs' },
+  { ancre: 'modeles', court: 'IaaS, PaaS, SaaS' },
+  { ancre: 'elasticite', court: 'Payer à l’usage' },
+  { ancre: 'pannes', court: 'Quand une région tombe' },
+  { ancre: 'droit', court: 'Quelle loi s’applique ?' },
+  { ancre: 'histoire', court: 'D’où vient le cloud ?' },
+  { ancre: 'bilan', court: 'Ce qu’il faut retenir', pastille: '✓' },
+];
+---
+<Base
+  title="Le cloud : l'ordinateur de quelqu'un d'autre"
+  description="Ce qui se passe quand tu mets une photo « dans le cloud » : régions et zones, machines virtuelles et conteneurs, IaaS, PaaS et SaaS, élasticité, pannes réelles, Cloud Act, RGPD et arrêts Schrems, SecNumCloud, et l'histoire de l'informatique « comme service public »."
+>
+  <p class="tag" data-pagefind-ignore>Comment ça marche<EnConstruction /></p>
+  <h1>Le cloud : l'ordinateur de quelqu'un d'autre</h1>
+  <MiseAJour date="2026-12-25" evolutif="parts de marché, cadre de transfert UE–États-Unis, qualifications SecNumCloud" />
+  <p class="chapo seulement-debut">
+    Ton téléphone te propose de « sauvegarder tes photos dans le cloud ». Un nuage ? Il n'y a pas de nuage :
+    il y a des ordinateurs, rangés dans des bâtiments, qui appartiennent à une entreprise. Suivons une photo
+    jusqu'à eux, puis ouvrons le capot : comment une seule machine sert des centaines de clients, ce que tu
+    loues vraiment, pourquoi un site peut encaisser une foule, ce qui casse quand un bâtiment brûle, et quelle
+    loi s'applique à des données qui dorment à l'étranger.
+  </p>
+
+  <EnBref>
+    <p>
+      Le <Terme id="cloud">cloud</Terme>, c'est l'ordinateur de quelqu'un d'autre, loué à la demande par le réseau.
+      Tes fichiers y sont copiés dans plusieurs bâtiments, sur des machines découpées entre de nombreux clients
+      grâce à la virtualisation. Selon ce que tu loues (une machine, une plateforme, un logiciel), tu gères plus ou
+      moins de choses toi-même. On paie à l'usage, ce qui permet d'encaisser les pics, mais une panne chez le
+      fournisseur touche tous ses clients. Et parce que ces machines appartiennent surtout à des entreprises
+      américaines, la question du droit qui s'applique fait débat.
+    </p>
+    <ol start="0">
+      <li><a href="#photo">Où va ta photo ?</a> : que devient une photo quand ton téléphone la « sauvegarde dans le cloud » ?</li>
+      <li><a href="#partager">Une machine pour plusieurs</a> : comment un seul serveur peut-il servir des clients qui ne se connaissent pas ?</li>
+      <li><a href="#modeles">IaaS, PaaS, SaaS : qui gère quoi ?</a> : quand on loue du cloud, que loue-t-on exactement, et de quoi reste-t-on responsable ?</li>
+      <li><a href="#elasticite">Payer à l'usage, encaisser les pics</a> : pourquoi le cloud permet-il de payer seulement ce qu'on utilise, et quelles sont les limites ?</li>
+      <li><a href="#pannes">Quand une région tombe</a> : que se passe-t-il quand le fournisseur tombe en panne ?</li>
+      <li><a href="#droit">À qui sont les serveurs, et quelle loi s'applique ?</a> : une entreprise américaine peut-elle être forcée de livrer des données stockées en Europe ?</li>
+      <li><a href="#histoire">D'où vient le cloud ?</a> : l'idée de louer du calcul est-elle nouvelle, et qui l'a eue ?</li>
+    </ol>
+  </EnBref>
+
+  <div class="reglages" data-pagefind-ignore>
+    <SelecteurNiveau />
+    <ModeLecture />
+    <p class="tag" data-pagefind-ignore>Choisis ton niveau et ta façon de lire : tu peux en changer à tout moment.</p>
+  </div>
+
+  <Frise etapes={etapes} />
+
+  <!-- Étape 0 -->
+  <Etape numero={0} titre="Où va ta photo ?" ancre="photo">
+    <div slot="observer">
+      <p>
+        Avance avec « Suivant → » et suis la photo, du téléphone jusqu'aux trois zones d'une région. Remarque ce qui
+        arrive quand une zone brûle, puis quand c'est la région entière qui ne répond plus : dans un cas la photo
+        reste visible, dans l'autre non, alors qu'elle n'est perdue dans aucun des deux.
+      </p>
+    </div>
+    <Voyage slot="animation" />
+    <p slot="decouverte">
+      Quand ton téléphone « sauvegarde dans le cloud », il envoie une copie de ta photo par internet à une entreprise
+      (Apple, Google, Microsoft…). Elle la range sur ses ordinateurs, dans des <Terme id="datacenter">centres de
+      données</Terme>, et en fait plusieurs copies dans des bâtiments différents. Si tu perds ton téléphone, ta photo
+      t'attend là-bas. Elle n'est pas « dans les airs » : elle est sur les disques de quelqu'un d'autre.
+    </p>
+    <div slot="curieux">
+      <p>
+        Avant de partir, la photo est <Terme id="chiffrement">chiffrée</Terme> : chez Apple, la plupart des données
+        d'iCloud sont chiffrées sur l'appareil avant l'envoi, puis voyagent dans une connexion <Terme id="tls">TLS</Terme>.
+        La vraie question est : qui garde la clé ? Dans le réglage par défaut, Apple la conserve, ce qui lui permet de
+        t'aider à tout récupérer ; seules 14 catégories de données (dont les mots de passe) sont chiffrées de bout en
+        bout. Avec la « protection avancée des données », optionnelle, tes photos et tes sauvegardes le sont aussi
+        (23 catégories) : même Apple ne peut plus les lire (état au 25 décembre 2026).
+      </p>
+      <p>
+        Où atterrit-elle ? Apple indique que certaines données sont stockées dans des centres de données de
+        prestataires : ton fournisseur de cloud a lui-même un fournisseur de cloud.
+      </p>
+    </div>
+    <div slot="ingenieur">
+      <p>
+        Chez les grands fournisseurs, une <strong>région</strong> est une zone géographique, découpée en
+        <Terme id="zone-disponibilite">zones de disponibilité</Terme> : un ou plusieurs centres de données avec leur
+        propre alimentation et leur propre réseau. Chez AWS, les zones d'une région sont séparées de « plusieurs
+        kilomètres », mais toutes à moins de 100 km les unes des autres. Son service de stockage S3 range chaque objet
+        sur plusieurs appareils dans au moins trois zones (sauf l'offre à zone unique), et vise une durabilité de
+        99,999999999 % par an : il doit survivre à la perte d'une zone entière.
+      </p>
+      <p>
+        Copier dans plusieurs zones protège contre un incendie ou une coupure locale, pas contre ce qui touche toute la
+        région (une erreur logicielle, par exemple), ni contre ton propre effacement : une suppression est copiée
+        partout aussi vite qu'une photo. Contre cela, il faut des versions ou une sauvegarde séparée.
+      </p>
+    </div>
+    <div slot="verifie">
+      <p>
+        Ouvre les réglages de sauvegarde de ton téléphone. Sur iPhone : Réglages, ton nom, iCloud, puis « Sauvegarde
+        iCloud » (tu y vois la date de la dernière sauvegarde). Sur Android : Paramètres, Google, Tous les services,
+        puis « Sauvegarde » (les intitulés changent selon les modèles). Regarde ce qui est synchronisé (photos,
+        messages, contacts) et vers quel compte : c'est cette entreprise qui garde la copie.
+      </p>
+    </div>
+    <p slot="mythes">
+      <strong>« Le cloud, c'est dématérialisé. »</strong> Ce sont des machines, des bâtiments, de l'électricité et de
+      l'eau : voir la fiche <a href="/vrai-ou-faux/cloud-dematerialise/">Vrai ou faux ?</a> et l'étape
+      <a href="/modules/materialite/#centres">« L'usine à calcul »</a> de La matérialité du numérique, pour ce que
+      consomment ces centres.
+    </p>
+    <p slot="retenir">
+      Mettre une photo « dans le cloud », c'est en confier une copie chiffrée à une entreprise, qui la range dans ses
+      centres de données, en plusieurs exemplaires dans des bâtiments séparés. Ce qui compte : qui garde la clé, et où
+      sont les copies.
+    </p>
+  </Etape>
+
+  <!-- Étape 1 -->
+  <Etape numero={1} titre="Une machine pour plusieurs" ancre="partager">
+    <div slot="observer">
+      <p>
+        Avance pas à pas, d'un serveur pour un seul client jusqu'au « serverless ». À chaque étape, lis les deux
+        lignes du bas : ce qui est partagé, ce qui est isolé. Compare les machines virtuelles (un noyau chacune) et
+        les conteneurs (un seul noyau pour tous).
+      </p>
+    </div>
+    <Partage slot="animation" />
+    <p slot="decouverte">
+      Un serveur coûte cher, et le site d'une boulangerie n'en utilise qu'un tout petit bout. Alors on le découpe : un
+      logiciel spécial fait croire à plusieurs clients qu'ils ont chacun leur ordinateur, alors qu'ils partagent la
+      même machine. Ces faux ordinateurs s'appellent des <Terme id="machine-virtuelle">machines virtuelles</Terme>.
+      C'est grâce à ce découpage qu'un fournisseur peut louer un morceau de serveur à l'heure.
+    </p>
+    <p slot="curieux">
+      Le logiciel qui découpe s'appelle l'<Terme id="hyperviseur">hyperviseur</Terme>. Chaque machine virtuelle démarre
+      son propre système d'exploitation, avec son propre <Terme id="noyau">noyau</Terme> : une panne ou un virus chez un
+      client reste chez lui. Les <Terme id="conteneur">conteneurs</Terme> vont plus loin dans le partage : ils
+      utilisent tous le même noyau, qui montre à chacun une vue à part de la machine. Ils démarrent en une seconde
+      environ, mais sont moins bien séparés. Souvent, on combine les deux : des conteneurs dans des machines virtuelles.
+    </p>
+    <div slot="ingenieur">
+      <p>
+        Sous Linux, un conteneur repose sur deux mécanismes du noyau : les <em>namespaces</em>, qui donnent à un groupe
+        de processus sa propre vue d'une ressource globale (arborescence de fichiers, numéros de processus, réseau,
+        utilisateurs), et les <em>cgroups</em>, qui limitent et mesurent ce qu'il consomme (processeur, mémoire). La
+        documentation de Docker le résume : une machine virtuelle démarre un système complet avec son noyau, un
+        conteneur reste un processus qui partage le noyau de l'hôte, d'où un isolement plus faible.
+      </p>
+      <p>
+        Le « serverless » (fonctions à la demande) a été popularisé par AWS Lambda, annoncé le 13 novembre 2014 : du
+        code lancé « en réponse à des événements », facturé à l'époque par tranches de 100 millisecondes de calcul. Les
+        serveurs existent toujours, mais tu ne les gères plus.
+      </p>
+    </div>
+    <div slot="histoire">
+      <p>
+        Les machines virtuelles n'ont pas été inventées pour le cloud. En 1964, au centre scientifique d'IBM à
+        Cambridge (Massachusetts), l'équipe de Robert Creasy conçoit CP/CMS, un système de temps partagé pour le
+        nouvel IBM System/360. CP-40 fonctionne en 1966 sur une machine modifiée, puis CP-67 sur le modèle 67 ; le
+        système est utilisé en production dès 1967 et devient VM/370 en 1972. Son principe : donner à chaque
+        utilisateur·rice une copie de la machine, « identique à son modèle réel », que les autres ne peuvent pas
+        perturber.
+      </p>
+    </div>
+    <p slot="retenir">
+      La virtualisation découpe un serveur physique en machines virtuelles, chacune avec son système ; les conteneurs
+      partagent un seul noyau et sont plus légers, mais moins isolés. C'est ce partage qui rend le cloud rentable,
+      et c'est aussi pourquoi tes « voisins » utilisent le même matériel que toi.
+    </p>
+  </Etape>
+
+  <!-- Étape 2 -->
+  <Etape numero={2} titre="IaaS, PaaS, SaaS : qui gère quoi ?" ancre="modeles">
+    <div slot="observer">
+      <p>
+        Choisis un modèle (commence par « IaaS »), puis, pour chaque couche, coche qui s'en occupe : toi ou le
+        fournisseur. Clique sur « Corriger » : chaque ligne affiche la bonne réponse et, parfois, une nuance. Passe
+        ensuite à « PaaS » et « SaaS » : regarde la frontière descendre… sauf pour la première ligne.
+      </p>
+    </div>
+    <QuiGere slot="animation" />
+    <p slot="decouverte">
+      Louer du cloud, c'est comme se loger. Tu peux louer un terrain nu et construire toi-même (on te loue une machine,
+      tu installes tout), un appartement meublé (on te loue un endroit prêt où poser ton logiciel), ou une chambre
+      d'hôtel (tu utilises un service tout fait, comme une messagerie en ligne). Plus le service est complet, moins tu
+      as de travail… et moins tu as de contrôle.
+    </p>
+    <p slot="curieux">
+      Ces trois façons ont des noms : <Terme id="iaas">IaaS</Terme> (infrastructure à la demande : des machines
+      virtuelles, du stockage, du réseau), <Terme id="paas">PaaS</Terme> (une plateforme qui fait tourner ton code) et
+      <Terme id="saas">SaaS</Terme> (un logiciel prêt à l'emploi dans ton navigateur). Ta messagerie en ligne, ton
+      traitement de texte en ligne ou ton espace de stockage de photos sont des SaaS. Dans tous les cas, une chose reste
+      à toi : tes données, ce que tu y mets et avec qui tu les partages.
+    </p>
+    <div slot="ingenieur">
+      <p>
+        Ces définitions viennent du NIST, l'institut américain des normes (publication spéciale 800-145, septembre
+        2011). Il décrit le cloud par cinq caractéristiques : service à la demande sans intervention humaine, accès par
+        le réseau, ressources mises en commun entre plusieurs clients, élasticité rapide, service mesuré (souvent payé
+        à l'usage). En IaaS, le client contrôle les systèmes d'exploitation, le stockage et ses applications, et
+        « peut-être » quelques réglages réseau (un pare-feu de sa machine) ; en PaaS, seulement ses applications et la
+        configuration de leur environnement ; en SaaS, au plus quelques réglages propres à l'utilisateur.
+      </p>
+      <p>
+        Le NIST distingue aussi quatre façons de déployer : cloud public (ouvert à tous), privé (pour une seule
+        organisation, même s'il est hébergé ailleurs), communautaire et hybride. Les fournisseurs parlent de
+        « responsabilité partagée » : chez AWS, il gère tout « depuis le système d'exploitation de l'hôte et la couche
+        de virtualisation » jusqu'à la sécurité physique des bâtiments ; le reste est au client.
+      </p>
+    </div>
+    <p slot="mythes">
+      <strong>« C'est dans le cloud, donc c'est le fournisseur qui s'occupe de la sécurité. »</strong> En partie
+      seulement : en IaaS, si tu ne mets pas à jour le système de ta machine virtuelle, personne ne le fera pour toi ;
+      et dans tous les modèles, un dossier partagé « avec toute personne disposant du lien » reste ton choix.
+    </p>
+    <p slot="retenir">
+      En IaaS, on loue des machines et on gère tout ce qui est dessus ; en PaaS, on ne gère plus que son application ;
+      en SaaS, on utilise un logiciel tout fait. Dans tous les cas, on reste responsable de ses données et de leurs
+      réglages de partage.
+    </p>
+  </Etape>
+
+  <!-- Étape 3 -->
+  <Etape numero={3} titre="Payer à l'usage, encaisser les pics" ancre="elasticite">
+    <div slot="observer">
+      <p>
+        Commence avec 4 serveurs fixes : repère les barres pleines, les heures où la foule dépasse ce que les serveurs
+        peuvent servir. Monte le curseur jusqu'à ne plus en voir, puis lis le nombre d'heures de serveur payées.
+        Passe ensuite à « Mise à l'échelle automatique » et à sa version « pic prévu » : compare les trois bilans.
+      </p>
+    </div>
+    <Elasticite slot="animation" />
+    <p slot="decouverte">
+      Imagine un site qui vend des places de concert. La nuit, presque personne ; à 10 h, à l'ouverture des ventes,
+      une foule. Avec ses propres serveurs, il faudrait en acheter assez pour le pic, et les laisser dormir le reste du
+      temps. Dans le cloud, on en loue plus quand il y a du monde, moins quand c'est calme, et on paie à l'heure. Mais
+      allumer des serveurs prend quelques minutes : une foule qui arrive d'un coup peut aller plus vite.
+    </p>
+    <p slot="curieux">
+      Dans l'animation, 10 serveurs fixes servent tout le monde, mais coûtent 240 heures de serveur par jour. La mise à
+      l'échelle automatique n'en coûte que 79, mais réagit à ce qu'elle a mesuré : elle rate le pic de 10 h, et près
+      de 12 % de la demande de la journée n'est pas servie. Si l'on prévoit le pic (on sait quand les ventes ouvrent),
+      88 heures suffisent et personne n'est refusé. Ces chiffres sont ceux d'un exemple inventé, pas d'un vrai site.
+    </p>
+    <div slot="ingenieur">
+      <p>
+        Le NIST appelle cela l'« élasticité rapide » : des capacités ajoutées ou retirées, parfois automatiquement, au
+        rythme de la demande. Quand AWS lance EC2 en août 2006, l'argument est celui-là : obtenir et démarrer de
+        nouveaux serveurs « en quelques minutes » et payer seulement la capacité utilisée. Dans la réalité, les règles
+        de mise à l'échelle suivent des mesures (charge du processeur, nombre de requêtes) sur des pas de quelques
+        minutes, avec une marge, et on peut programmer d'avance les pics connus.
+      </p>
+      <p>
+        Le revers : une facture qui varie, difficile à prévoir, et des frais pour sortir ses données d'un fournisseur,
+        que l'Autorité de la concurrence a jugés en 2023 « potentiellement déconnectés des coûts » (voir
+        <a href="/modules/economie/#cloud">Entreprises et économie du net</a>).
+      </p>
+    </div>
+    <p slot="retenir">
+      Le cloud permet de louer des serveurs à l'heure et d'en ajouter quand la demande monte : on évite de payer pour
+      le pic toute l'année. Mais l'automatisme réagit avec un temps de retard, et la facture devient variable.
+    </p>
+  </Etape>
+
+  <!-- Étape 4 -->
+  <Etape numero={4} titre="Quand une région tombe" ancre="pannes">
+    <p slot="decouverte">
+      Quand ton ordinateur plante, tu es seul·e à en souffrir. Quand un grand fournisseur de cloud tombe en panne, ce
+      sont des milliers de sites et d'applications qui s'arrêtent en même temps, chez des clients qui ne se connaissent
+      pas. Ces pannes sont rares, mais elles arrivent, même chez les plus grands, et elles nous apprennent comment
+      tout cela tient ensemble.
+    </p>
+    <div slot="curieux">
+      <p>
+        <strong>Une faute de frappe (28 février 2017).</strong> Un ingénieur d'AWS veut retirer quelques serveurs du
+        système de facturation de S3 en Virginie du Nord. Un paramètre est mal tapé : beaucoup plus de serveurs sont
+        retirés, dont ceux qui savent où se trouve chaque fichier. S3 ne répond plus pendant environ quatre heures, et
+        avec lui d'autres services qui s'appuient dessus. Même la page d'état d'AWS ne peut plus être mise à jour : elle
+        dépendait de S3.
+      </p>
+      <p>
+        <strong>Un incendie (10 mars 2021).</strong> À Strasbourg, un feu se déclare dans une salle d'énergie
+        (batteries et onduleurs) du bâtiment SBG2 d'OVHcloud. Le bâtiment est détruit, une partie d'un voisin aussi. Il
+        n'y a aucune victime, mais de nombreux clients, dont des administrations, perdent leur service ; ceux dont la
+        sauvegarde était dans le même site perdent aussi leurs données.
+      </p>
+    </div>
+    <div slot="ingenieur">
+      <p>
+        <strong>Un DNS vide (19-20 octobre 2025).</strong> Dans la région us-east-1 d'AWS, deux instances
+        redondantes du système qui met à jour les enregistrements <Terme id="dns">DNS</Terme> de DynamoDB (sa base de
+        données) entrent en « situation de concurrence » : l'une, très en retard, applique un vieux plan, l'autre le
+        supprime aussitôt. Résultat : le nom <code>dynamodb.us-east-1.amazonaws.com</code> ne renvoie plus aucune
+        adresse. DynamoDB est injoignable pendant près de trois heures, puis le lancement de nouvelles machines EC2 et
+        des répartiteurs de charge flanchent jusqu'en début d'après-midi. Les clients qui avaient des copies de leurs
+        tables dans d'autres régions pouvaient encore les lire.
+      </p>
+      <p>
+        Ces trois rapports disent la même chose : la redondance protège contre ce qu'on a prévu (un disque, une
+        machine, une zone), moins contre une erreur qui se propage partout, ni contre les dépendances cachées entre
+        services. D'où la règle des sauvegardes : plusieurs copies, dont une ailleurs, chez un autre, ou hors ligne.
+      </p>
+    </div>
+    <div slot="decide">
+      <p>
+        Qui paie quand le cloud tombe ? Les contrats limitent souvent la responsabilité du fournisseur. Après
+        l'incendie de Strasbourg, le tribunal de commerce de Lille a pourtant condamné OVH en première instance, le 26 janvier 2023, à verser
+        environ 93 000 euros à un client : l'option de sauvegarde promettait un stockage « physiquement isolé » du
+        serveur, alors que les deux étaient dans le même site. Le tribunal a écarté la clause qui plafonnait
+        l'indemnité, mais n'a pas retenu de faute de sécurité incendie. Le rapport du bureau d'enquêtes (BEA-RI, 2022)
+        pointe, lui, l'absence d'extinction automatique dans les salles d'énergie et la conception du bâtiment ;
+        OVHcloud y a répondu.
+      </p>
+    </div>
+    <p slot="retenir">
+      Une panne chez un fournisseur touche d'un coup tous ses clients. Les copies dans plusieurs zones protègent contre
+      un incendie, pas contre une erreur qui touche toute une région : une vraie sauvegarde est ailleurs.
+    </p>
+  </Etape>
+
+  <!-- Étape 5 -->
+  <Etape numero={5} titre="À qui sont les serveurs, et quelle loi s'applique ?" ancre="droit">
+    <p slot="decouverte">
+      La plupart des serveurs du cloud appartiennent à trois entreprises américaines : Amazon, Microsoft et Google.
+      Même quand tes données sont rangées en France, l'entreprise qui les garde peut être obligée d'obéir à la justice
+      de son pays. L'Europe, elle, a ses propres règles pour protéger les données personnelles. Quand ces lois se
+      contredisent, que se passe-t-il ?
+    </p>
+    <div slot="curieux">
+      <p>
+        Au troisième trimestre 2026, Amazon détient environ 26 % du marché mondial des services d'infrastructure cloud,
+        Microsoft 19 % et Google 16 %, selon le cabinet Synergy (détails dans
+        <a href="/modules/economie/#cloud">Entreprises et économie du net</a>).
+      </p>
+      <p>
+        En 2018, les États-Unis adoptent le <Terme id="cloud-act">Cloud Act</Terme> : un fournisseur américain doit
+        remettre les données qu'il « possède, garde ou contrôle », sur décision de justice, « que ces données se
+        trouvent aux États-Unis ou en dehors ». De son côté, le <Terme id="rgpd">RGPD</Terme> n'autorise l'envoi de
+        données personnelles hors d'Europe que vers un pays jugé protecteur ou avec des garanties. La Cour de justice
+        de l'UE a annulé deux fois l'accord qui autorisait ces envois vers les États-Unis, en 2015 et en 2020, à cause
+        de la surveillance américaine (voir <a href="/modules/etats-regulation/#donnees">États et régulation</a>).
+      </p>
+    </div>
+    <div slot="ingenieur">
+      <p>
+        Le Cloud Act (titre V de la loi du 23 mars 2018) ajoute l'article 2713 au titre 18 du code des États-Unis. Il
+        prévoit aussi que le fournisseur peut contester une demande s'il pense que le client n'est pas américain et
+        que la remise violerait la loi d'un pays ayant signé un accord avec les États-Unis. Le ministère américain de la
+        Justice souligne que la loi n'a pas changé les conditions : un mandat signé par un juge, une « cause
+        probable », pas de collecte de masse. Le Cloud Act vise les enquêtes pénales ; les arrêts Schrems portaient sur
+        le renseignement (les programmes de surveillance américains).
+      </p>
+      <p>
+        Arrêt Schrems I (C-362/14, 6 octobre 2015) : annulation de la « sphère de sécurité ». Arrêt Schrems II
+        (C-311/18, 16 juillet 2020) : annulation du « bouclier de protection des données », faute de limites
+        proportionnées aux programmes de surveillance et de recours effectif ; les clauses contractuelles types restent
+        valides. Le 10 juillet 2023, la Commission adopte un nouveau cadre UE–États-Unis, appuyé sur un décret
+        présidentiel de 2022 et une cour de contrôle (DPRC). Le Tribunal de l'UE l'a validé le 3 septembre 2025
+        (affaire Latombe) ; le pourvoi C-703/25 P est pendant devant la Cour de justice (état au 25 décembre 2026).
+      </p>
+      <p>
+        En France, la qualification <Terme id="secnumcloud">SecNumCloud</Terme> de l'ANSSI (référentiel 3.2 du
+        8 mars 2022) exige notamment un prestataire dont le siège est dans l'UE, dont aucune entité extra-européenne ne
+        détient plus de 24 % du capital (39 % à plusieurs), et dont les éventuels sous-traitants non européens n'ont
+        « pas la possibilité technique » d'obtenir les données.
+      </p>
+    </div>
+    <div slot="decide">
+      <p>
+        État au 25 décembre 2026. <strong>Ce que dit un fournisseur américain.</strong> Interrogé sous serment par une
+        commission d'enquête du Sénat le 10 juin 2025, le directeur des affaires publiques et juridiques de Microsoft
+        France a répondu qu'il ne pouvait pas garantir que des données de citoyens français ne seraient jamais
+        transmises aux autorités américaines sans l'accord de la France, en ajoutant : « cela ne s'est encore jamais
+        produit ». Microsoft dit résister aux demandes infondées, demander qu'elles soient adressées au client lui-même et, à défaut, le prévenir.
+      </p>
+      <p>
+        <strong>Les offres « hybrides ».</strong> S3NS, coentreprise de Thales et de Google, a obtenu la qualification
+        SecNumCloud en décembre 2025 pour une offre fondée sur la technologie de Google Cloud ; Bleu (Orange et
+        Capgemini, technologie Microsoft) visait en octobre 2026 une qualification pour la fin de l'année. Pour le
+        directeur général de l'ANSSI, la qualification protège contre les lois extraterritoriales, puisque seul un
+        prestataire européen contrôle les données ; il concède qu'une offre hybride est « sans doute plus exposée » à la
+        dépendance technologique (logiciels et mises à jour venus d'ailleurs). Celles et ceux qui voyaient dans ce label un
+        moyen de favoriser des offres portées par des acteurs européens contestent l'arrivée des géants américains.
+      </p>
+      <p>
+        <strong>Le cadre de transfert UE–États-Unis.</strong> Il reste en vigueur, mais ses critiques notent qu'en
+        janvier 2025, trois des cinq membres du conseil américain de contrôle de la vie privée (PCLOB), qui joue un rôle
+        dans ce cadre, ont été révoqués ; ses défenseurs rappellent que le Tribunal de l'UE l'a validé. La Cour de
+        justice tranchera.
+      </p>
+    </div>
+    <div slot="verifie">
+      <p>
+        Chez qui un site est-il hébergé ? Dans un terminal (Linux, macOS, ou WSL sous Windows), demande son adresse :
+        <code>dig +short rouages.net</code> donne <code>109.234.166.10</code>. Puis demande à qui appartient cette
+        adresse : <code>whois 109.234.166.10</code> ; les lignes <code>netname</code> et <code>country</code> indiquent
+        ici l'hébergeur français o2switch (état au 25 décembre 2026). Essaie avec d'autres sites : un nom qui finit par
+        <code>amazonaws.com</code>, <code>cloudfront.net</code>, <code>azure</code> ou <code>googleusercontent.com</code>
+        dans la réponse de <code>dig</code> trahit un grand fournisseur. Attention : un site peut passer par un
+        intermédiaire (un réseau de diffusion) qui cache le serveur d'origine.
+      </p>
+    </div>
+    <p slot="retenir">
+      Le lieu de stockage ne suffit pas : ce qui compte aussi, c'est la nationalité de l'entreprise qui contrôle les
+      données. Le Cloud Act peut obliger un fournisseur américain à livrer des données stockées en Europe ; le RGPD et
+      SecNumCloud cherchent à s'en protéger, et le débat sur la « souveraineté » reste ouvert.
+    </p>
+  </Etape>
+
+  <!-- Étape 6 -->
+  <Etape numero={6} titre="D'où vient le cloud ?" ancre="histoire">
+    <p slot="decouverte">
+      L'idée de louer du calcul au lieu d'acheter un ordinateur a plus de soixante ans. Dans les années 1960, les
+      ordinateurs étaient si chers qu'on les partageait : plusieurs personnes, chacune devant son terminal, utilisaient
+      la même machine en même temps, chacune à son tour pendant quelques fractions de seconde. On appelait cela le
+      « temps partagé ». Le cloud d'aujourd'hui reprend ce vieux rêve à l'échelle de la planète.
+    </p>
+    <div slot="curieux">
+      <p>
+        Au MIT, Fernando Corbató, Marjorie Merwin (plus tard Daggett) et Robert Daley commencent au printemps 1961 le
+        système de temps partagé CTSS, montré en novembre 1961. La même année, pour le centenaire du MIT, John McCarthy
+        imagine que l'informatique soit un jour organisée « comme un service public, comme le téléphone », où chacun
+        paierait ce qu'il utilise. En URSS, à partir de 1962, Viktor Glouchkov propose un réseau national de centres de
+        calcul (voir <a href="/modules/histoire-informatique/#choix">Histoire de l'informatique</a>).
+      </p>
+      <p>
+        Le mot « cloud computing » apparaît, lui, fin 1996, dans un document interne de l'entreprise américaine
+        Compaq et dans l'agenda du fondateur d'une jeune entreprise, NetCentric ; personne ne sait qui l'a dit le premier. Le nuage vient des schémas d'ingénieur·es,
+        où il dessinait le réseau sans en montrer l'intérieur.
+      </p>
+    </div>
+    <div slot="ingenieur">
+      <p>
+        Le cloud commercial actuel naît en 2006 : Amazon lance S3 (stockage) le 14 mars, puis EC2 (machines virtuelles)
+        en bêta le 24 août. Les géants ne sont pas tous américains : Alibaba Cloud se présente comme le premier
+        fournisseur de cloud public en Chine et le quatrième fournisseur d'infrastructure au monde. En France, OVH,
+        fondé en 1999 par Octave Klaba, alors étudiant à Lille, dans une famille venue de Pologne, revendique en 2026
+        46 centres de données sur quatre continents et 1,7 million de clients.
+      </p>
+    </div>
+    <p slot="mythes">
+      <strong>« Amazon a inventé le cloud. »</strong> Amazon a lancé en 2006 les offres qui ont fait décoller le cloud
+      commercial, mais le temps partagé, les machines virtuelles et l'idée d'un « service public » du calcul datent
+      des années 1960, et le mot lui-même circulait dès 1996.
+    </p>
+    <p slot="retenir">
+      Partager un ordinateur entre plusieurs personnes et payer le calcul à l'usage sont des idées des années 1960. Le
+      cloud actuel les a rendues mondiales à partir de 2006, et le mot n'a pas d'inventeur unique.
+    </p>
+  </Etape>
+
+  <section class="final" id="bilan" data-ecran aria-labelledby="titre-final">
+    <h2 id="titre-final">Ce qu'il faut retenir</h2>
+    <ol class="questions">
+      <li><strong>Le cloud, c'est l'ordinateur de quelqu'un d'autre</strong> : tes fichiers sont copiés, chiffrés, dans plusieurs bâtiments d'une entreprise.</li>
+      <li><strong>La virtualisation découpe un serveur</strong> en machines virtuelles ; les conteneurs partagent un même noyau.</li>
+      <li><strong>IaaS, PaaS, SaaS</strong> : plus le service est complet, moins tu gères, mais tes données restent ta responsabilité.</li>
+      <li><strong>On paie à l'usage</strong> et on encaisse les pics, avec un temps de retard et une facture variable.</li>
+      <li><strong>Une panne chez le fournisseur touche tous ses clients</strong> ; une vraie sauvegarde est ailleurs.</li>
+      <li><strong>La loi suit l'entreprise autant que le serveur</strong> : Cloud Act, RGPD, arrêts Schrems et SecNumCloud.</li>
+      <li><strong>L'idée date des années 1960</strong> : temps partagé, machines virtuelles, « service public » du calcul.</li>
+    </ol>
+    <p>
+      Pour aller plus loin : <a href="/modules/materialite/">La matérialité du numérique</a> pour l'énergie et l'eau
+      des centres de données, <a href="/modules/economie/">Entreprises et économie du net</a> pour le marché du cloud et
+      le DMA, <a href="/modules/etats-regulation/">États et régulation</a> pour le RGPD, et
+      <a href="/modules/linux/">Linux</a> pour administrer toi-même un serveur.
+    </p>
+
+  <TesteToi slug="cloud" />
+
+  <Sources
+    verifie="2026-12-25"
+    sources={[
+      { auteur: 'P. Mell, T. Grance (NIST)', titre: 'The NIST Definition of Cloud Computing, publication spéciale 800-145', url: 'https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf', type: 'primaire', annee: 2011, langue: 'en' },
+      { auteur: 'Apple', titre: 'iCloud security overview (Apple Platform Security)', url: 'https://support.apple.com/guide/security/secacde2d0da/web', type: 'primaire', annee: 2022, langue: 'en' },
+      { auteur: 'Apple', titre: 'Sauvegarder votre iPhone ou iPad avec iCloud', url: 'https://support.apple.com/fr-fr/108366', archive: 'https://web.archive.org/web/20260916215105/https://support.apple.com/fr-fr/108366', type: 'primaire' },
+      { auteur: 'Google', titre: 'Sauvegarder ou restaurer des données sur votre appareil Android', url: 'https://support.google.com/android/answer/2819582?hl=fr', archive: 'https://web.archive.org/web/20261112121824/https://support.google.com/android/answer/2819582?hl=fr', type: 'primaire' },
+      { auteur: 'AWS', titre: 'Amazon S3 User Guide : Data protection (durabilité, trois zones de disponibilité)', url: 'https://docs.aws.amazon.com/AmazonS3/latest/userguide/DataDurability.html', type: 'primaire', langue: 'en' },
+      { auteur: 'AWS', titre: 'AWS Regions and Availability Zones', url: 'https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions-availability-zones.html', archive: 'https://web.archive.org/web/20261209211133/https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions-availability-zones.html', type: 'primaire', langue: 'en' },
+      { auteur: 'AWS', titre: 'Shared Responsibility Model', url: 'https://aws.amazon.com/compliance/shared-responsibility-model/', type: 'primaire', langue: 'en' },
+      { auteur: 'R. J. Creasy', titre: 'The Origin of the VM/370 Time-sharing System (IBM Journal of Research and Development 25-5)', url: 'https://lass.cs.umass.edu/~shenoy/courses/fall07/papers/vm370.pdf', archive: 'https://web.archive.org/web/20260812053822/https://lass.cs.umass.edu/~shenoy/courses/fall07/papers/vm370.pdf', type: 'primaire', annee: 1981, langue: 'en' },
+      { auteur: 'M. Kerrisk (projet man-pages)', titre: 'namespaces(7) : overview of Linux namespaces', url: 'https://man7.org/linux/man-pages/man7/namespaces.7.html', archive: 'https://web.archive.org/web/20261221210904/https://www.man7.org/linux/man-pages/man7/namespaces.7.html', type: 'primaire', langue: 'en' },
+      { auteur: 'M. Kerrisk (projet man-pages)', titre: 'cgroups(7) : Linux control groups', url: 'https://man7.org/linux/man-pages/man7/cgroups.7.html', archive: 'https://web.archive.org/web/20261224004031/https://man7.org/linux/man-pages/man7/cgroups.7.html', type: 'primaire', langue: 'en' },
+      { auteur: 'Docker', titre: 'What is a container? (conteneurs et machines virtuelles)', url: 'https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/', archive: 'https://web.archive.org/web/20261119000346/https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/', type: 'primaire', langue: 'en' },
+      { auteur: 'AWS', titre: 'Introducing AWS Lambda (13 novembre 2014)', url: 'https://aws.amazon.com/about-aws/whats-new/2014/11/13/introducing-aws-lambda/', archive: 'https://web.archive.org/web/20261119114316/https://aws.amazon.com/about-aws/whats-new/2014/11/13/introducing-aws-lambda/', type: 'primaire', annee: 2014, langue: 'en' },
+      { auteur: 'Amazon', titre: 'Amazon Web Services Launches S3 (communiqué du 14 mars 2006)', url: 'https://press.aboutamazon.com/2006/3/amazon-web-services-launches', archive: 'https://web.archive.org/web/20261215112421/https://press.aboutamazon.com/2006/3/amazon-web-services-launches', type: 'primaire', annee: 2006, langue: 'en' },
+      { auteur: 'AWS', titre: 'Announcing Amazon Elastic Compute Cloud (Amazon EC2) - beta (24 août 2006)', url: 'https://aws.amazon.com/about-aws/whats-new/2006/08/24/announcing-amazon-elastic-compute-cloud-amazon-ec2---beta/', type: 'primaire', annee: 2006, langue: 'en' },
+      { auteur: 'AWS', titre: 'Summary of the Amazon S3 Service Disruption in the Northern Virginia (US-EAST-1) Region (28 février 2017)', url: 'https://aws.amazon.com/message/41926/', archive: 'https://web.archive.org/web/20261125090723/https://aws.amazon.com/message/41926/', type: 'primaire', annee: 2017, langue: 'en' },
+      { auteur: 'AWS', titre: 'Summary of the Amazon DynamoDB Service Disruption in the Northern Virginia (US-EAST-1) Region (19-20 octobre 2025)', url: 'https://aws.amazon.com/message/101925/', archive: 'https://web.archive.org/web/20261219033821/https://aws.amazon.com/message/101925/', type: 'primaire', annee: 2025, langue: 'en' },
+      { auteur: 'BEA-RI (ministère de la Transition écologique)', titre: 'Rapport d’enquête sur l’incendie au sein du stockage de données OVH situé à Strasbourg (67) le 10 mars 2021', url: 'https://www.igedd.developpement-durable.gouv.fr/IMG/pdf/rapport_ovh_67_vdif_cle01cf13.pdf', archive: 'https://web.archive.org/web/20261006163034/https://www.igedd.developpement-durable.gouv.fr/IMG/pdf/rapport_ovh_67_vdif_cle01cf13.pdf', type: 'primaire', annee: 2022 },
+      { auteur: 'Seban et associés', titre: 'Incendie d’un datacenter et pertes de données : condamnation de la société OVH (tribunal de commerce de Lille Métropole, 26 janvier 2023)', url: 'https://www.seban-associes.avocat.fr/incendie-dun-datacenter-et-pertes-de-donnees-condamnation-de-la-societe-ohv-pour-manquement-contractuel-a-loption-de-sauvegarde-des-donnees-dans-une-infrastructure-isolee-du-serveu/?idLAJ=115093', type: 'presse', annee: 2023 },
+      { auteur: 'Synergy Research / TechInsights', titre: 'Cloud Infrastructure Services Market, Q3 2026', url: 'https://www.techinsights.com/node/61958', type: 'site', annee: 2026, langue: 'en' },
+      { auteur: 'Congrès des États-Unis (texte publié par le ministère de la Justice)', titre: 'CLOUD Act, division V de la loi Pub. L. 115-141', url: 'https://www.justice.gov/criminal/media/999391/dl?inline', archive: 'https://web.archive.org/web/20260525135113/https://www.justice.gov/criminal/media/999391/dl?inline', type: 'primaire', annee: 2018, langue: 'en' },
+      { auteur: 'Legal Information Institute (Cornell)', titre: '18 U.S. Code § 2713 : Required preservation and disclosure of communications and records', url: 'https://www.law.cornell.edu/uscode/text/18/2713', archive: 'https://web.archive.org/web/20261221154638/https://www.law.cornell.edu/uscode/text/18/2713', type: 'primaire', annee: 2018, langue: 'en' },
+      { auteur: 'Legal Information Institute (Cornell)', titre: '18 U.S. Code § 2703 (h) : Comity analysis (contestation par le fournisseur)', url: 'https://www.law.cornell.edu/uscode/text/18/2703', archive: 'https://web.archive.org/web/20261218002546/https://www.law.cornell.edu/uscode/text/18/2703', type: 'primaire', annee: 2018, langue: 'en' },
+      { auteur: 'Ministère de la Justice des États-Unis', titre: 'Promoting Public Safety, Privacy, and the Rule of Law Around the World : The Purpose and Impact of the CLOUD Act (livre blanc)', url: 'https://www.justice.gov/opa/press-release/file/1153446/download', archive: 'https://web.archive.org/web/20240127010557/https://www.justice.gov/opa/press-release/file/1153446/download', type: 'primaire', annee: 2019, langue: 'en' },
+      { auteur: 'Cour de justice de l’UE', titre: 'Communiqué 117/15 (Schrems I, C-362/14)', url: 'https://curia.europa.eu/jcms/upload/docs/application/pdf/2015-10/cp150117fr.pdf', archive: 'https://web.archive.org/web/20250831104545/https://curia.europa.eu/jcms/upload/docs/application/pdf/2015-10/cp150117fr.pdf', type: 'primaire', annee: 2015 },
+      { auteur: 'Cour de justice de l’UE', titre: 'Communiqué 91/20 (Schrems II, C-311/18)', url: 'https://curia.europa.eu/jcms/upload/docs/application/pdf/2020-07/cp200091fr.pdf', archive: 'https://web.archive.org/web/20251215060436/https://curia.europa.eu/jcms/upload/docs/application/pdf/2020-07/cp200091fr.pdf', type: 'primaire', annee: 2020 },
+      { auteur: 'Tribunal de l’UE', titre: 'Communiqué 106/25 (Latombe c. Commission, T-553/23)', url: 'https://curia.europa.eu/jcms/upload/docs/application/pdf/2025-09/cp250106fr.pdf', archive: 'https://web.archive.org/web/20260109082748/https://curia.europa.eu/jcms/upload/docs/application/pdf/2025-09/cp250106fr.pdf', type: 'primaire', annee: 2025 },
+      { auteur: 'WilmerHale', titre: 'European Court of Justice to Review Challenge to EU-U.S. Data Privacy Framework (pourvoi du 31 octobre 2025)', url: 'https://www.wilmerhale.com/en/insights/blogs/wilmerhale-privacy-and-cybersecurity-law/20251201-european-court-of-justice-to-review-challenge-to-eu-us-data-privacy-framework', archive: 'https://web.archive.org/web/20261210090555/https://www.wilmerhale.com/en/insights/blogs/wilmerhale-privacy-and-cybersecurity-law/20251201-european-court-of-justice-to-review-challenge-to-eu-us-data-privacy-framework', type: 'presse', annee: 2025, langue: 'en' },
+      { auteur: 'Center for Democracy and Technology', titre: 'What the PCLOB Firings Mean for the EU-US Data Privacy Framework', url: 'https://cdt.org/insights/what-the-pclob-firings-mean-for-the-eu-us-data-privacy-framework/', archive: 'https://web.archive.org/web/20260720141315/https://cdt.org/insights/what-the-pclob-firings-mean-for-the-eu-us-data-privacy-framework/', type: 'site', annee: 2025, langue: 'en' },
+      { auteur: 'ANSSI', titre: 'Prestataires de services d’informatique en nuage (SecNumCloud) : référentiel d’exigences, version 3.2 (§ 19.6)', url: 'https://cyber.gouv.fr/sites/default/files/document/secnumcloud-referentiel-exigences-v3.2.pdf', archive: 'https://web.archive.org/web/20251029091201/https://cyber.gouv.fr/sites/default/files/document/secnumcloud-referentiel-exigences-v3.2.pdf', type: 'primaire', annee: 2022 },
+      { auteur: 'Sénat', titre: 'Commission d’enquête sur la commande publique : audition de Microsoft France (10 juin 2025)', url: 'https://www.senat.fr/compte-rendu-commissions/20250609/ce_commande_publique.html', archive: 'https://web.archive.org/web/20261209160452/https://www.senat.fr/compte-rendu-commissions/20250609/ce_commande_publique.html', type: 'primaire', annee: 2025 },
+      { auteur: 'Le Monde informatique', titre: 'S3ns obtient la qualification SecNumCloud pour Premi3ns (19 décembre 2025)', url: 'https://www.lemondeinformatique.fr/actualites/lire-s3ns-obtient-la-qualification-secnumcloud-pour-premi3ns-98860.html', type: 'presse', annee: 2025 },
+      { auteur: 'Banque des Territoires (Localtis)', titre: 'Souveraineté numérique : l’Anssi défend la solidité du label SecNumCloud (13 janvier 2026)', url: 'https://www.banquedesterritoires.fr/souverainete-numerique-lanssi-defend-la-solidite-du-label-secnumcloud', archive: 'https://web.archive.org/web/20260114091527/https://www.banquedesterritoires.fr/souverainete-numerique-lanssi-defend-la-solidite-du-label-secnumcloud', type: 'presse', annee: 2026 },
+      { auteur: 'S. Gavois (Next)', titre: 'SecNumCloud : Bleu vise désormais une qualification pour la fin d’année (9 octobre 2026)', url: 'https://next.ink/260765/secnumcloud-bleu-vise-desormais-une-qualification-pour-la-fin-dannee/', type: 'presse', annee: 2026 },
+      { auteur: 'D. Walden, T. Van Vleck (dir.), IEEE Computer Society', titre: 'The Compatible Time Sharing System (1961–1973) : Fiftieth Anniversary Commemorative Overview', url: 'https://history.computer.org/pubs/2011-06-ctss.pdf', archive: 'https://web.archive.org/web/20261030180739/https://history.computer.org/pubs/2011-06-ctss.pdf', type: 'recherche', annee: 2011, langue: 'en' },
+      { auteur: 'S. Garfinkel (MIT Technology Review)', titre: 'The Cloud Imperative (discours de John McCarthy en 1961)', url: 'https://www.technologyreview.com/2011/10/03/190237/the-cloud-imperative/', type: 'presse', annee: 2011, langue: 'en' },
+      { auteur: 'A. Regalado (MIT Technology Review)', titre: 'Who Coined “Cloud Computing”?', url: 'https://www.technologyreview.com/2011/10/31/257406/who-coined-cloud-computing/', archive: 'https://web.archive.org/web/20261205100628/https://www.technologyreview.com/2011/10/31/257406/who-coined-cloud-computing/', type: 'presse', annee: 2011, langue: 'en' },
+      { auteur: 'OVHcloud', titre: 'Notre histoire', url: 'https://corporate.ovhcloud.com/fr/company/history/', archive: 'https://web.archive.org/web/20260202055621/https://corporate.ovhcloud.com/fr/company/history/', type: 'site' },
+      { auteur: 'OVHcloud', titre: 'OVHcloud en bref (chiffres clés)', url: 'https://corporate.ovhcloud.com/fr/', archive: 'https://web.archive.org/web/20261221232703/https://corporate.ovhcloud.com/fr/', type: 'site', annee: 2026 },
+      { auteur: 'Alibaba Group', titre: 'Alibaba Cloud : global leading cloud computing and artificial intelligence company', url: 'https://www.alibabagroup.com/about-alibaba-businesses-1747835448811585536', type: 'site', langue: 'en' },
+      { auteur: 'RIPE NCC', titre: 'RDAP : 109.234.164.0 - 109.234.167.255 (O2SWITCH, FR)', url: 'https://rdap.db.ripe.net/ip/109.234.166.10', type: 'primaire', langue: 'en' },
+      { auteur: 'Ministère de l’Éducation nationale', titre: 'Programme de sciences numériques et technologie de seconde (thème « Les données structurées et leur traitement »)', url: 'https://cache.media.education.gouv.fr/file/SP1-MEN-22-1-2019/08/5/spe641_annexe_1063085.pdf', archive: 'https://web.archive.org/web/20260808094430/https://cache.media.education.gouv.fr/file/SP1-MEN-22-1-2019/08/5/spe641_annexe_1063085.pdf', type: 'primaire', annee: 2019 },
+    ]}
+  />
+  </section>
+</Base>
+
+<style>
+  .chapo { font-size: 1.15rem; max-width: var(--mesure); }
+  .reglages { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin: 2rem 0 2.5rem; }
+  .reglages .tag { margin: 0; }
+  .final { padding: 3.5rem 0 2rem; border-top: 1px solid var(--border); scroll-margin-top: 4.5rem; }
+  .final > p, .questions { max-width: var(--mesure); }
+  .questions li { margin-bottom: 0.5rem; }
+</style>

@@ -1,0 +1,98 @@
+---
+// Animation « Où va ta photo ? » (module Le cloud, étape 0) : une photo quitte
+// le téléphone, chiffrée, traverse le réseau, est copiée dans trois zones d'une
+// région ; une zone brûle (la photo survit), puis la région entière devient
+// injoignable (la photo est intacte mais illisible). Zones « séparées de
+// plusieurs kilomètres » : documentation AWS (S3, régions et zones).
+// Données : src/lib/cloud.ts (VOYAGE). Sources : docs/sources/cloud.md.
+import { VOYAGE } from '../../../lib/cloud';
+const ZONES = ['A', 'B', 'C'];
+---
+<div class="anim voyage" data-voyage data-etapes={JSON.stringify(VOYAGE)}>
+  <div class="anim-repli">
+    <ol>{VOYAGE.map((e) => <li>{e.texte}</li>)}</ol>
+  </div>
+
+  <div class="anim-scene" hidden>
+    <div class="anim-cadre">
+      <div class="lieux" aria-hidden="true">
+        <div class="lieu" data-lieu="telephone">
+          <p class="nom">📱 Ton téléphone</p>
+          <p class="contenu" data-contenu="telephone"></p>
+        </div>
+        <div class="lieu" data-lieu="route">
+          <p class="nom">🌐 Box, antenne, câbles</p>
+          <p class="contenu" data-contenu="route"></p>
+        </div>
+        <div class="lieu region" data-lieu="region">
+          <p class="nom">🏢 Une région du fournisseur</p>
+          <div class="zones">
+            {ZONES.map((z, i) => (
+              <div class="zone" data-zone={i}>
+                <span class="nom-zone">Zone {z}</span>
+                <span class="etat" data-etat></span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+      <p class="lisible" data-lisible aria-hidden="true"></p>
+      <div class="anim-commandes">
+        <button type="button" data-action="precedent">← Précédent</button>
+        <button type="button" data-action="suivant">Suivant →</button>
+        <button type="button" data-action="recommencer">↺ Recommencer</button>
+        <span class="anim-compteur"></span>
+      </div>
+      <p class="anim-legende" aria-live="polite"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { activerScene, pasAPas } from '../../../lib/pasapas';
+  import type { EtapeVoyage } from '../../../lib/cloud';
+
+  const ETATS = { vide: '—', copie: '🖼️ copie', panne: '🔥 détruite' } as const;
+
+  document.querySelectorAll<HTMLElement>('[data-voyage]').forEach((racine) => {
+    activerScene(racine);
+    const etapes: EtapeVoyage[] = JSON.parse(racine.dataset.etapes!);
+    const contenu = (k: string) => racine.querySelector<HTMLElement>(`[data-contenu="${k}"]`)!;
+    pasAPas(racine, () => etapes.length, (n) => {
+      const e = etapes[n - 1];
+      contenu('telephone').textContent = e.photo === 'telephone' ? '🖼️ photo (3 Mo)' : e.photo === 'chiffree' ? '🔒 photo chiffrée' : '🖼️ copie locale';
+      contenu('route').textContent = e.photo === 'route' ? '🔒 → → →' : '';
+      racine.querySelectorAll<HTMLElement>('[data-lieu]').forEach((l) => {
+        const actif = l.dataset.lieu === (e.photo === 'chiffree' ? 'telephone' : e.photo);
+        l.classList.toggle('actif', actif);
+      });
+      racine.querySelector('[data-lieu="region"]')!.classList.toggle('coupee', e.regionCoupee);
+      racine.querySelectorAll<HTMLElement>('[data-zone]').forEach((z, i) => {
+        z.dataset.etat = e.zones[i];
+        z.querySelector('[data-etat]')!.textContent = ETATS[e.zones[i]];
+      });
+      const l = racine.querySelector<HTMLElement>('[data-lisible]')!;
+      l.textContent = e.photo !== 'region' ? '' : e.lisible ? '✅ Depuis un autre appareil, tu peux voir ta photo.' : '⛔ Région injoignable : la photo ne s’affiche plus, même intacte.';
+      return e.texte;
+    }).aller(1);
+  });
+</script>
+
+<style>
+  .lieux { display: grid; grid-template-columns: 1fr 1fr 2fr; gap: 0.6rem; }
+  @media (max-width: 40rem) { .lieux { grid-template-columns: 1fr; } }
+  .lieu { border: 2px dashed var(--border); border-radius: 0.6rem; padding: 0.5rem 0.6rem; }
+  .lieu:global(.actif) { border: 2px solid var(--fg); box-shadow: 3px 3px 0 var(--fg); }
+  .lieu[data-lieu='telephone'] .nom { color: var(--ill-client); }
+  .lieu[data-lieu='route'] .nom { color: var(--ill-reseau); }
+  .lieu[data-lieu='region'] .nom { color: var(--ill-serveur); }
+  .nom { margin: 0 0 0.3rem; font-weight: 700; font-size: 0.95rem; }
+  .contenu { margin: 0; font-family: var(--police-mono); min-height: 1.5em; }
+  .zones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4rem; }
+  .zone { display: flex; flex-direction: column; align-items: center; gap: 0.2rem; padding: 0.4rem 0.2rem; border: 2px solid var(--fg); border-radius: 0.5rem; background: var(--bg); font-size: 0.9rem; }
+  .nom-zone { font-weight: 700; }
+  .zone[data-etat='panne'] { border-style: dashed; border-color: var(--accent-2); }
+  .lieu:global(.coupee) { border: 3px solid var(--accent-2); }
+  .lieu:global(.coupee) .zone { border-style: dotted; }
+  .lisible { margin: 0.6rem 0 0; font-weight: 600; min-height: 1.5em; }
+</style>

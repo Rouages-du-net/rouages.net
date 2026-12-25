@@ -121,4 +121,5 @@
 
 - [ ] Toutes les cases ci-dessus sont cochées (corrigées ou validées telles quelles).
 - [ ] Ton, lisibilité, accessibilité : critères communs de `docs/relecture/README.md` vérifiés.
+- [ ] Traduction anglaise (`src/pages/en/modules/client-serveur.astro`, animations comprises) relue par une personne anglophone : mêmes faits, mêmes sources, mêmes dates que le français (voir `docs/TRADUCTION.md`). Les exemples des animations y prennent des noms anglais (`course.example`, `network/`, compte `student`) : vérifier leur cohérence avec le texte anglais.
 - [ ] Module validé : ajouter `'client-serveur': '<date>'` dans `src/data/relecture.ts`.

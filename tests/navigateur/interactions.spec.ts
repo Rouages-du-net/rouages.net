@@ -453,6 +453,32 @@ test('ondes : longueur d’onde, QAM, canaux, CSMA/CA, cellules', async ({ page 
   expect(err).toEqual([]);
 });
 
+test('cloud : voyage d’une photo, partage, qui gère quoi, élasticité', async ({ page }) => {
+  const err = erreurs(page);
+  await page.goto('/modules/cloud/');
+  const v = page.locator('[data-voyage]');
+  await jusquAuBout(v);
+  await expect(v.locator('.anim-legende')).toContainText('Étape 6 sur 6');
+  await expect(v.locator('[data-lisible]')).toContainText('Région injoignable');
+  const p = page.locator('[data-partage]');
+  await jusquAuBout(p);
+  await expect(p.locator('.anim-legende')).toContainText('serverless');
+  const q = page.locator('[data-quigere]');
+  await q.getByRole('button', { name: 'SaaS' }).click();
+  await q.locator('[data-couche="donnees"] input[value="toi"]').check();
+  await q.locator('[data-couche="appli"] input[value="toi"]').check();
+  await q.locator('[data-corriger]').click();
+  await expect(q.locator('[data-couche="donnees"] [data-correction]')).toContainText('Oui, toi');
+  await expect(q.locator('[data-couche="appli"] [data-correction]')).toContainText('Non : c’est le fournisseur');
+  const e = page.locator('[data-elasticite]');
+  await expect(e.locator('[data-legende]')).toContainText('96 heures de serveur payées, 2 heure(s) saturée(s)');
+  await e.getByLabel('Mise à l’échelle automatique').check();
+  await expect(e.locator('[data-legende]')).toContainText('79 heures de serveur payées, 1 heure(s) saturée(s)');
+  await e.getByLabel('Automatique, pic de 10 h prévu').check();
+  await expect(e.locator('[data-legende]')).toContainText('88 heures de serveur payées, 0 heure(s) saturée(s)');
+  expect(err).toEqual([]);
+});
+
 test('question au cours : définition du glossaire et passages des modules', async ({ page }) => {
   const err = erreurs(page);
   await page.goto('/question/?q=' + encodeURIComponent('Pourquoi mon adresse IP change-t-elle ?'));

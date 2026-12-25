@@ -46,19 +46,19 @@ Redirect 301 /jeux/terminus/ /jeux/quetes-de-sysadmin/
   </If>
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
-  # Politique de sécurité du contenu, pour l'instant en observation seulement
-  # (« Report-Only » : rien n'est bloqué, les écarts s'affichent dans la console
-  # du navigateur). Scripts, styles, images et polices servis par le site ;
+  # Politique de sécurité du contenu, appliquée (bloquante) depuis le
+  # 25 décembre 2026, après une période d'observation (« Report-Only ») sans
+  # écart en production. Scripts, styles, images et polices servis par le site ;
   # seule exception, l'instance Umami (mesure d'audience, src/lib/audience.ts).
   # 'unsafe-inline' : Astro insère de petits scripts et styles dans les pages ;
   # 'wasm-unsafe-eval' : la recherche (Pagefind) utilise WebAssembly ; data: :
   # petites polices insérées dans le CSS ; blob: : image recompressée par le
   # navigateur dans l'animation JPEG du module compression. Vérifiée sur toutes les pages par
-  # tests/navigateur/csp.spec.ts. Passer à « Content-Security-Policy » une fois
-  # vérifié qu'aucun écart n'apparaît en production (docs/LANCEMENT.md) ; si
+  # tests/navigateur/csp.spec.ts : toute nouvelle ressource (script,
+  # image, connexion) doit y être autorisée, sinon le navigateur la bloque. Si
   # l'instance Umami change d'adresse, mettre à jour script-src et connect-src.
   <FilesMatch "\.html$">
-    Header always set Content-Security-Policy-Report-Only "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://ct.mayetco.fr; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://ct.mayetco.fr; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://ct.mayetco.fr; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://ct.mayetco.fr; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
   </FilesMatch>
   # HSTS (RFC 6797) : le navigateur n'essaiera plus HTTP pendant max-age secondes.
   # Un jour au début (décision D88), un an depuis le 25 décembre 2026 : HTTPS

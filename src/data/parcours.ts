@@ -12,8 +12,18 @@
 // Ajouter un parcours : une entrée dans PARCOURS ; le test
 // tests/unit/parcours.test.ts vérifie que chaque module et chaque ancre
 // existent et que les durées sont mesurées.
+//
+// Version anglaise (/en/paths/) : un parcours y apparaît tout seul dès que
+// chacune de ses haltes est un module traduit (déclaré dans
+// src/i18n/traductions.ts), à condition d'avoir ses textes anglais (champs
+// `en` du parcours et de chaque halte ; le test exige ces textes dès que les
+// modules sont traduits). Durées anglaises : `npm run parcours:temps:en`
+// (src/data/en/parcours-temps.json), même mesure sur les pages /en/.
 import temps from './parcours-temps.json';
+import tempsEn from './en/parcours-temps.json';
 import { duree, MOTS_PAR_MINUTE, MINUTES_PAR_ANIMATION } from '../lib/relecture-etat';
+import { TRADUCTIONS, versions } from '../i18n/traductions';
+import type { Langue } from '../i18n';
 
 export interface Halte {
   /** Slug du module (src/pages/modules/<module>.astro). */
@@ -24,6 +34,8 @@ export interface Halte {
   pourquoi: string;
   /** Intertitre facultatif (thème d'un programme, par exemple). */
   groupe?: string;
+  /** Textes anglais (page /en/paths/<id>/) : à écrire quand les modules du parcours sont traduits. */
+  en?: { pourquoi: string; groupe?: string };
 }
 
 export interface Parcours {
@@ -36,6 +48,12 @@ export interface Parcours {
   haltes: Halte[];
   /** Pour continuer après le parcours (page du site). */
   ensuite?: { texte: string; lien: string };
+  /**
+   * Textes anglais (/en/paths/), facultatifs tant que les modules du parcours
+   * ne sont pas tous traduits. `ensuite` : texte du lien, qui mène à la page
+   * anglaise si elle existe, sinon à la page française (« in French »).
+   */
+  en?: { titre: string; public: string; resume: string; ensuite?: string };
 }
 
 export const PARCOURS: Parcours[] = [
@@ -268,6 +286,12 @@ export const PARCOURS: Parcours[] = [
       },
       {
         groupe: 'Les données structurées et leur traitement',
+        module: 'cloud',
+        etapes: ['photo'],
+        pourquoi: 'Utiliser un stockage dans le nuage et régler la synchronisation de son téléphone : où vont vraiment les fichiers, en combien de copies, et qui garde la clé.',
+      },
+      {
+        groupe: 'Les données structurées et leur traitement',
         module: 'materialite',
         etapes: ['centres'],
         pourquoi: 'La consommation énergétique des centres de données, ses causes et ses ordres de grandeur.',
@@ -351,44 +375,59 @@ export const PARCOURS: Parcours[] = [
         module: 'couches',
         etapes: ['pourquoi', 'osi', 'tcp-ip', 'encapsulation'],
         pourquoi: "La carte avant le voyage : pourquoi on découpe en couches, les sept d'OSI, les quatre d'internet, et une requête qui gagne une enveloppe à chaque étage.",
+        en: { pourquoi: 'The map before the journey: why the network is split into layers, the seven of OSI, the four of the internet, and a request that gains an envelope on every floor.' },
       },
       {
         module: 'materialite',
         etapes: ['cables'],
         pourquoi: 'Couche 1, côté câble : les bits voyagent dans des fibres et des câbles bien réels, jusque sous les océans.',
+        en: { pourquoi: 'Layer 1, the cable side: bits travel through very real fibres and cables, all the way under the oceans.' },
       },
       {
         module: 'ondes',
         etapes: ['modulation', 'ecouter'],
         pourquoi: "Couches 1 et 2, côté air : mettre des bits sur une onde, puis partager le même canal sans que tout le monde parle en même temps.",
+        en: { pourquoi: 'Layers 1 and 2, the air side: putting bits on a radio wave, then sharing the same channel without everyone talking at once.' },
       },
       {
         module: 'entree-a-la-page',
         etapes: ['box'],
         pourquoi: 'Couche 2 chez toi : ta box, le réseau local, les adresses privées et la traduction d’adresses (NAT).',
+        en: { pourquoi: 'Layer 2 at home: your box, the local network, private addresses and network address translation (NAT).' },
       },
       {
         module: 'adresses-ip',
         etapes: ['ipv4', 'masque'],
         pourquoi: 'Couche 3 : l’adresse IP qui permet de trouver une machine n’importe où, et le masque qui dit qui est sur le même réseau.',
+        en: { pourquoi: 'Layer 3: the IP address that lets you find a machine anywhere, and the mask that tells who is on the same network.' },
       },
       {
         module: 'entree-a-la-page',
         etapes: ['liaison', 'cadenas'],
         pourquoi: 'Couche 4, puis le chiffrement : TCP ouvre une liaison fiable, TLS la rend secrète. On voit TLS déborder des cases du modèle.',
+        en: { pourquoi: 'Layer 4, then encryption: TCP opens a reliable connection, TLS makes it secret. You will see TLS spill over the boxes of the model.' },
       },
       {
         module: 'client-serveur',
         etapes: ['ports', 'http'],
         pourquoi: 'Tout en haut, la couche application : les ports pour trouver le bon programme, et HTTP, les mots que s’échangent navigateur et serveur.',
+        en: { pourquoi: 'At the very top, the application layer: ports to find the right program, and HTTP, the words that browser and server exchange.' },
       },
       {
         module: 'couches',
         etapes: ['debords', 'carte'],
         pourquoi: 'Retour à la carte : là où le modèle ne colle pas à la réalité, et la liste des modules pour approfondir chaque couche.',
+        en: { pourquoi: 'Back to the map: where the model does not fit reality, and the list of modules for going deeper into each layer.' },
       },
     ],
     ensuite: { texte: 'Le voyage d’un e-mail, pour voir toutes les couches au service d’une autre application', lien: '/modules/courriel/' },
+    en: {
+      titre: 'The layers of the network, from the bottom up',
+      public: 'Curious people who have heard of the “OSI model”; computer science and IT students.',
+      resume:
+        'First the idea of layers, then we climb them one by one with the modules that tell their story: the cable and the radio wave, the local network, addresses, the conversation, encryption, the application.',
+      ensuite: 'The journey of an email, to see all the layers at work for another application',
+    },
   },
 ];
 
@@ -396,22 +435,26 @@ export const PARCOURS: Parcours[] = [
 
 interface Mesure { mots: number; animations: number }
 interface TempsModule extends Mesure { titre: string; etapes: Record<string, Mesure & { titre: string }> }
-const TEMPS = (temps as { modules: Record<string, TempsModule> }).modules;
+const TEMPS: Record<Langue, Record<string, TempsModule>> = {
+  fr: (temps as { modules: Record<string, TempsModule> }).modules,
+  en: (tempsEn as { modules: Record<string, TempsModule> }).modules,
+};
 
 const minutes = (m: Mesure) => Math.ceil(m.mots / MOTS_PAR_MINUTE + m.animations * MINUTES_PAR_ANIMATION);
+const prefixe = (langue: Langue) => (langue === 'en' ? '/en' : '');
 
-/** Mesure d'un module (undefined s'il n'a pas été mesuré : relancer npm run parcours:temps). */
-export const tempsModule = (slug: string): TempsModule | undefined => TEMPS[slug];
+/** Mesure d'un module (undefined s'il n'a pas été mesuré : relancer npm run parcours:temps, ou parcours:temps:en). */
+export const tempsModule = (slug: string, langue: Langue = 'fr'): TempsModule | undefined => TEMPS[langue][slug];
 
-/** Titre du module. */
-export const titreModule = (slug: string) => TEMPS[slug]?.titre ?? slug;
+/** Titre du module, dans la langue demandée. */
+export const titreModule = (slug: string, langue: Langue = 'fr') => TEMPS[langue][slug]?.titre ?? slug;
 
 /** Étapes de la halte : ancre, titre, lien. */
-export function etapesHalte(h: Halte, parcours?: string) {
+export function etapesHalte(h: Halte, parcours?: string, langue: Langue = 'fr') {
   return (h.etapes ?? []).map((ancre) => ({
     ancre,
-    titre: TEMPS[h.module]?.etapes[ancre]?.titre ?? ancre,
-    lien: `/modules/${h.module}/${parcours ? `?parcours=${parcours}` : ''}#${ancre}`,
+    titre: TEMPS[langue][h.module]?.etapes[ancre]?.titre ?? ancre,
+    lien: `${prefixe(langue)}/modules/${h.module}/${parcours ? `?parcours=${parcours}` : ''}#${ancre}`,
   }));
 }
 
@@ -419,23 +462,117 @@ export function etapesHalte(h: Halte, parcours?: string) {
  * Lien de la halte : le module, ou sa première étape. Avec un parcours, le
  * lien porte ?parcours=<id>, que lit le bandeau du module (BandeauParcours).
  */
-export const lienHalte = (h: Halte, parcours?: string) =>
-  `/modules/${h.module}/${parcours ? `?parcours=${parcours}` : ''}${h.etapes?.length ? `#${h.etapes[0]}` : ''}`;
+export const lienHalte = (h: Halte, parcours?: string, langue: Langue = 'fr') =>
+  `${prefixe(langue)}/modules/${h.module}/${parcours ? `?parcours=${parcours}` : ''}${h.etapes?.length ? `#${h.etapes[0]}` : ''}`;
 
 /** Minutes de lecture de la halte (module entier ou somme de ses étapes). */
-export function minutesHalte(h: Halte): number {
-  const t = TEMPS[h.module];
+export function minutesHalte(h: Halte, langue: Langue = 'fr'): number {
+  const t = TEMPS[langue][h.module];
   if (!t) return 0;
   if (!h.etapes?.length) return minutes(t);
   return h.etapes.reduce((s, e) => s + (t.etapes[e] ? minutes(t.etapes[e]) : 0), 0);
 }
 
 /** Minutes de lecture du parcours : somme des haltes. */
-export const minutesParcours = (p: Parcours) => p.haltes.reduce((s, h) => s + minutesHalte(h), 0);
+export const minutesParcours = (p: Parcours, langue: Langue = 'fr') => p.haltes.reduce((s, h) => s + minutesHalte(h, langue), 0);
 
-/** Durée affichée : arrondie aux 5 minutes supérieures (« 1 h 05 », « 30 min »). */
-export const dureeParcours = (p: Parcours) => duree(Math.ceil(minutesParcours(p) / 5) * 5);
+/** Durée en anglais : « 45 min », « 1 hr », « 1 hr 5 min ». */
+export function dureeEn(m: number): string {
+  if (m < 60) return `${m} min`;
+  const h = Math.floor(m / 60);
+  return m % 60 === 0 ? `${h} hr` : `${h} hr ${m % 60} min`;
+}
+
+/** Durée dans la langue de la page. */
+export const dureeLisible = (m: number, langue: Langue = 'fr') => (langue === 'en' ? dureeEn(m) : duree(m));
+
+/** Durée affichée : arrondie aux 5 minutes supérieures (« 1 h 05 », « 30 min » ; « 1 hr 5 min »). */
+export const dureeParcours = (p: Parcours, langue: Langue = 'fr') => dureeLisible(Math.ceil(minutesParcours(p, langue) / 5) * 5, langue);
 
 export { duree };
 
 export const parcoursParId = (id: string) => PARCOURS.find((p) => p.id === id);
+
+// ——— Version anglaise ———
+
+/** Slugs des modules traduits en anglais (src/i18n/traductions.ts). */
+export function modulesTraduits(): Set<string> {
+  return new Set(TRADUCTIONS.map((t) => t.en.match(/^\/en\/modules\/([^/]+)\/$/)?.[1]).filter((s): s is string => !!s));
+}
+
+/** Toutes les haltes du parcours sont-elles des modules traduits ? */
+export const parcoursTraduisible = (p: Parcours, traduits: Set<string> = modulesTraduits()) =>
+  p.haltes.every((h) => traduits.has(h.module));
+
+/** A-t-il ses textes anglais (parcours et chaque halte) ? */
+export const textesAnglaisComplets = (p: Parcours) => !!p.en && p.haltes.every((h) => !!h.en?.pourquoi);
+
+/**
+ * Parcours publiés en anglais (/en/paths/) : ceux dont chaque halte est un
+ * module traduit et qui ont leurs textes anglais. Calculé à chaque
+ * construction : un parcours apparaît dès que son dernier module est traduit.
+ */
+export const parcoursAnglais = (liste: Parcours[] = PARCOURS, traduits: Set<string> = modulesTraduits()) =>
+  liste.filter((p) => parcoursTraduisible(p, traduits) && textesAnglaisComplets(p));
+
+/** Textes du parcours dans la langue demandée (l'anglais suppose textesAnglaisComplets). */
+export function textesParcours(p: Parcours, langue: Langue = 'fr') {
+  const en = langue === 'en' && p.en;
+  let ensuite: { texte: string; lien: string; enFrancais: boolean } | undefined;
+  if (p.ensuite) {
+    // Lien vers la page anglaise si elle existe ; sinon la page française, signalée « in French ».
+    const [, chemin, suite] = p.ensuite.lien.match(/^([^?#]*)(.*)$/)!;
+    const cheminEn = en ? versions(chemin)?.en : undefined;
+    ensuite = {
+      texte: en ? (en.ensuite ?? p.ensuite.texte) : p.ensuite.texte,
+      lien: cheminEn ? cheminEn + suite : p.ensuite.lien,
+      enFrancais: !!en && !cheminEn,
+    };
+  }
+  return {
+    titre: en ? en.titre : p.titre,
+    public: en ? en.public : p.public,
+    resume: en ? en.resume : p.resume,
+    ensuite,
+    lien: en ? `/en/paths/${p.id}/` : `/parcours/${p.id}/`,
+  };
+}
+
+/** « Pourquoi » et intertitre de la halte dans la langue demandée. */
+export const textesHalte = (h: Halte, langue: Langue = 'fr') =>
+  langue === 'en' && h.en ? { pourquoi: h.en.pourquoi, groupe: h.en.groupe ?? h.groupe } : { pourquoi: h.pourquoi, groupe: h.groupe };
+
+/** Pages d'un parcours publié dans les deux langues : /parcours/<id>/ ↔ /en/paths/<id>/ (hreflang, lien « English »). */
+export function versionsParcours(chemin: string, liste: Parcours[] = parcoursAnglais()): Record<Langue, string> | null {
+  const id = chemin.match(/^(?:\/parcours|\/en\/paths)\/([^/]+)\/?$/)?.[1];
+  return id && liste.some((p) => p.id === id) ? { fr: `/parcours/${id}/`, en: `/en/paths/${id}/` } : null;
+}
+
+/**
+ * Données du bandeau « halte n sur N » d'un module (BandeauParcours) : les
+ * parcours de la langue qui passent par ce module, avec leurs haltes.
+ */
+export function donneesBandeau(module: string, langue: Langue = 'fr', liste: Parcours[] = langue === 'en' ? parcoursAnglais() : PARCOURS) {
+  const guillemets = (x: string) => (langue === 'en' ? `“${x}”` : `« ${x} »`);
+  return Object.fromEntries(
+    liste.filter((p) => p.haltes.some((h) => h.module === module)).map((p) => {
+      const textes = textesParcours(p, langue);
+      return [
+        p.id,
+        {
+          titre: textes.titre,
+          lien: textes.lien,
+          haltes: p.haltes.map((h) => {
+            const etapes = etapesHalte(h, undefined, langue);
+            return {
+              module: h.module,
+              etapes: h.etapes ?? [],
+              lien: lienHalte(h, p.id, langue),
+              titre: etapes.length ? `${guillemets(etapes[0].titre)} (${titreModule(h.module, langue)})` : titreModule(h.module, langue),
+            };
+          }),
+        },
+      ];
+    }),
+  );
+}

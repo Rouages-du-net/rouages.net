@@ -1,0 +1,176 @@
+---
+// Quiz de positionnement : cinq questions, un ou deux parcours conseillés et
+// un niveau de lecture. Logique : src/lib/orientation.ts ; parcours :
+// src/data/parcours.ts. Sans score, sans note, les réponses ne sont pas envoyées. Le niveau
+// n'est retenu (localStorage, comme le sélecteur de niveau) que si la personne
+// clique sur « Appliquer ». Sans JavaScript, le formulaire reste caché et la
+// page montre tous les parcours avec leur public.
+import Base from '../layouts/Base.astro';
+import { PARCOURS, dureeParcours } from '../data/parcours';
+import { DEGRES, DETAILS, MOTIFS, NOTIONS } from '../lib/orientation';
+import { textes } from '../i18n';
+const niveaux = textes('fr').niveaux;
+---
+<Base
+  title="Par où commencer ?"
+  description="Cinq questions, sans note ni score, pour trouver le parcours guidé et le niveau de lecture qui te conviennent. Tes réponses ne quittent pas ton navigateur."
+>
+  <p class="tag" data-pagefind-ignore>Parcours guidés</p>
+  <h1>Par où commencer ?</h1>
+  <p class="chapo">
+    Cinq questions pour te conseiller un parcours et un niveau de lecture. Ce n'est pas un examen : il n'y a ni
+    bonne ni mauvaise réponse, et ne pas connaître un mot est justement la raison d'être de ce site.
+  </p>
+
+  <form id="quiz" class="quiz" hidden>
+    <p class="note">Tu peux sauter une question. Tes réponses ne sont ni envoyées ni enregistrées : le conseil est calculé dans ton navigateur.</p>
+    <fieldset>
+      <legend><span class="num">1</span> Qu'est-ce qui t'amène ?</legend>
+      {MOTIFS.map((m) => (
+        <label><input type="radio" name="motif" value={m.valeur} /> <span>{m.label}</span></label>
+      ))}
+    </fieldset>
+    {NOTIONS.map((n, i) => (
+      <fieldset>
+        <legend><span class="num">{i + 2}</span> {n.question}</legend>
+        {DEGRES.map((d) => (
+          <label><input type="radio" name={n.nom} value={String(d.valeur)} /> <span>{d.label}</span></label>
+        ))}
+      </fieldset>
+    ))}
+    <fieldset>
+      <legend><span class="num">5</span> Quand tu lis une explication, tu préfères…</legend>
+      {DETAILS.map((d) => (
+        <label><input type="radio" name="detail" value={String(d.valeur)} /> <span>{d.label}</span></label>
+      ))}
+    </fieldset>
+    <button type="submit" class="bouton">Voir mes conseils</button>
+  </form>
+
+  <p id="quiz-annonce" class="visuellement-cache" role="status" aria-live="polite"></p>
+
+  <section id="resultat" class="resultat" aria-labelledby="resultat-titre" hidden>
+    <h2 id="resultat-titre" tabindex="-1">Nos conseils</h2>
+    <ol class="conseils">
+      {PARCOURS.map((p) => (
+        <li class="card" data-parcours={p.id} hidden>
+          <h3><a href={`/parcours/${p.id}/`}>{p.titre}</a></h3>
+          <p class="meta">⏱ {dureeParcours(p)} · {p.haltes.length} haltes</p>
+          <p class="raison"></p>
+        </li>
+      ))}
+    </ol>
+    <div class="niveau-conseil">
+      <p>
+        Niveau de lecture conseillé : <strong id="niveau-conseille"></strong>. <span id="niveau-pourquoi"></span>
+      </p>
+      <button type="button" id="appliquer-niveau" class="bouton">Appliquer ce niveau</button>
+      <p id="niveau-applique" class="note" role="status"></p>
+    </div>
+    <p><a href="#tous">Voir tous les parcours</a> · <a href="/parcours/">la page des parcours guidés</a></p>
+  </section>
+
+  <section id="tous" class="tous" aria-labelledby="tous-titre">
+    <h2 id="tous-titre">Tous les parcours, et pour qui</h2>
+    <ul class="liste">
+      {PARCOURS.map((p) => (
+        <li>
+          <a href={`/parcours/${p.id}/`}>{p.titre}</a> <span class="meta">({dureeParcours(p)})</span><br />
+          <span class="public"><strong>Pour qui :</strong> {p.public}</span>
+        </li>
+      ))}
+    </ul>
+    <h2>Trois niveaux de lecture</h2>
+    <p class="mesure">
+      Chaque module s'écrit à trois niveaux : {niveaux[0]} (l'essentiel, sans prérequis), {niveaux[1]} (les
+      mécanismes et le vocabulaire) et {niveaux[2]} (chiffres, normes, protocoles). Commence au premier si tu
+      hésites : tu peux changer à tout moment, en haut de chaque module, et rien n'est perdu.
+    </p>
+  </section>
+</Base>
+
+<script>
+  import { orienter, lireReponses } from '../lib/orientation';
+
+  const CLE = 'rouages-niveau';
+  const NOMS = ['🟢 Découverte', '🟡 Curieux', '🔴 Ingénieur'];
+  const POURQUOI = [
+    "On part des idées, en mots simples ; les détails sont là quand tu veux les voir.",
+    'Tu auras les mécanismes et le vocabulaire, sans te noyer dans les normes.',
+    'Tu auras les chiffres, les normes et les protocoles, sans rien masquer.',
+  ];
+
+  const form = document.querySelector<HTMLFormElement>('#quiz');
+  const resultat = document.querySelector<HTMLElement>('#resultat');
+  const annonce = document.querySelector<HTMLElement>('#quiz-annonce');
+  const bouton = document.querySelector<HTMLButtonElement>('#appliquer-niveau');
+  const applique = document.querySelector<HTMLElement>('#niveau-applique');
+  let niveau = 1;
+
+  if (form && resultat && annonce && bouton && applique) {
+    form.hidden = false;
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const donnees = new FormData(form);
+      const o = orienter(lireReponses((nom) => donnees.get(nom) as string | null));
+      niveau = o.niveau;
+      const liste = resultat.querySelector('.conseils')!;
+      const titres: string[] = [];
+      liste.querySelectorAll<HTMLElement>('[data-parcours]').forEach((li) => { li.hidden = true; });
+      o.parcours.forEach((id, i) => {
+        const li = liste.querySelector<HTMLElement>(`[data-parcours="${id}"]`);
+        if (!li) return;
+        li.querySelector('.raison')!.textContent = o.raisons[i];
+        li.hidden = false;
+        liste.appendChild(li); // dans l'ordre du conseil
+        titres.push(li.querySelector('a')!.textContent ?? '');
+      });
+      resultat.querySelector('#niveau-conseille')!.textContent = NOMS[niveau - 1];
+      resultat.querySelector('#niveau-pourquoi')!.textContent = POURQUOI[niveau - 1];
+      applique.textContent = '';
+      resultat.hidden = false;
+      annonce.textContent =
+        `Conseil : ${titres.length > 1 ? `les parcours « ${titres[0]} », puis « ${titres[1]} »` : `le parcours « ${titres[0]} »`}` +
+        `, au niveau de lecture ${NOMS[niveau - 1]}.`;
+      resultat.querySelector<HTMLElement>('#resultat-titre')!.focus();
+    });
+
+    bouton.addEventListener('click', () => {
+      const n = String(niveau);
+      document.documentElement.dataset.niveau = n;
+      try { localStorage.setItem(CLE, n); } catch { /* stockage indisponible */ }
+      applique.textContent = `C'est fait : les modules s'ouvriront au niveau ${NOMS[niveau - 1]}. Tu peux le changer en haut de chaque module.`;
+    });
+  }
+</script>
+
+<style>
+  .chapo { font-size: 1.15rem; max-width: var(--mesure); }
+  .note, .mesure { max-width: var(--mesure); }
+  .note { color: var(--muted); font-size: 0.95rem; }
+  .quiz { max-width: var(--mesure); margin-top: 1.5rem; }
+  .quiz fieldset { border: 2px solid var(--border); border-radius: 0.8rem; padding: 0.6rem 1rem 0.8rem; margin: 0 0 1rem; background: var(--card); }
+  .quiz legend { font-weight: 700; padding: 0 0.3rem; }
+  .num { display: inline-block; min-width: 1.6em; text-align: center; margin-right: 0.3rem; border-radius: 999px; background: var(--soleil); color: var(--sur-soleil); font-family: var(--police-pixel); font-weight: 400; font-size: 0.85rem; }
+  .quiz label { display: flex; gap: 0.5rem; align-items: baseline; padding: 0.25rem 0; min-height: 24px; cursor: pointer; }
+  .quiz input { width: 1.1rem; height: 1.1rem; flex: none; accent-color: var(--accent); }
+  .quiz input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .bouton { font: inherit; font-weight: 700; min-height: 24px; background: var(--soleil); color: var(--sur-soleil); border: 2px solid var(--fg); border-radius: 0.5rem; padding: 0.4rem 0.9rem; cursor: pointer; box-shadow: var(--ombre); }
+  .bouton:hover { box-shadow: 2px 2px 0 var(--fg); }
+  .bouton:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .visuellement-cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .resultat { max-width: var(--mesure); margin-top: 2rem; }
+  .resultat h2:focus { outline: none; }
+  .resultat h2:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  .conseils { list-style: none; padding: 0; margin: 0 0 1.2rem; display: grid; gap: 1rem; }
+  .conseils h3 { margin: 0 0 0.2rem; font-size: 1.2rem; }
+  .conseils p { margin: 0 0 0.4rem; }
+  .meta { font-family: var(--police-pixel); font-size: 0.8rem; color: var(--muted); }
+  .niveau-conseil { padding: 0.8rem 1rem; border: 2px dashed var(--border); border-radius: 0.8rem; margin-bottom: 1rem; }
+  .niveau-conseil p { margin: 0 0 0.6rem; }
+  .niveau-conseil p:last-child { margin: 0.6rem 0 0; }
+  .tous { margin-top: 2.5rem; }
+  .liste { max-width: var(--mesure); padding-left: 1.2rem; }
+  .liste li { margin-bottom: 0.7rem; }
+  .public { color: var(--muted); font-size: 0.95rem; }
+</style>

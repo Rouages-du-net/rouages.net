@@ -11,6 +11,7 @@ export const TITRES_MODULES: Record<string, string> = {
   "choix-moraux": "Les choix moraux",
   "classer-notes": "Classer par les notes",
   "client-serveur": "Client et serveur : protocoles, ports, URL",
+  "cloud": "Le cloud : l'ordinateur de quelqu'un d'autre",
   "compression": "Faire tenir plus dans moins : la compression",
   "construire-ensemble": "Construire ensemble",
   "couches": "Les couches du réseau : OSI et TCP/IP",
@@ -404,6 +405,54 @@ export const LABOS: Labo[] = [
     "consigne": "<p> Clique sur chacun des quatre échanges : une page qui existe, une qui n'existe pas, un dossier sans barre finale, un programme qui plante. Lis la requête du client (la première ligne et la ligne <code>Host</code>) et la réponse du serveur, surtout son code : 200, 404, 301 ou 500. Le premier chiffre du code suffit à savoir qui a un problème. </p>",
     "composants": [
       "Requete"
+    ]
+  },
+  {
+    "id": "cloud-photo",
+    "module": "cloud",
+    "cle": "photo",
+    "ancre": "photo",
+    "numero": 0,
+    "titre": "Où va ta photo ?",
+    "consigne": "<p> Avance avec « Suivant → » et suis la photo, du téléphone jusqu'aux trois zones d'une région. Remarque ce qui arrive quand une zone brûle, puis quand c'est la région entière qui ne répond plus : dans un cas la photo reste visible, dans l'autre non, alors qu'elle n'est perdue dans aucun des deux. </p>",
+    "composants": [
+      "Voyage"
+    ]
+  },
+  {
+    "id": "cloud-partager",
+    "module": "cloud",
+    "cle": "partager",
+    "ancre": "partager",
+    "numero": 1,
+    "titre": "Une machine pour plusieurs",
+    "consigne": "<p> Avance pas à pas, d'un serveur pour un seul client jusqu'au « serverless ». À chaque étape, lis les deux lignes du bas : ce qui est partagé, ce qui est isolé. Compare les machines virtuelles (un noyau chacune) et les conteneurs (un seul noyau pour tous). </p>",
+    "composants": [
+      "Partage"
+    ]
+  },
+  {
+    "id": "cloud-modeles",
+    "module": "cloud",
+    "cle": "modeles",
+    "ancre": "modeles",
+    "numero": 2,
+    "titre": "IaaS, PaaS, SaaS : qui gère quoi ?",
+    "consigne": "<p> Choisis un modèle (commence par « IaaS »), puis, pour chaque couche, coche qui s'en occupe : toi ou le fournisseur. Clique sur « Corriger » : chaque ligne affiche la bonne réponse et, parfois, une nuance. Passe ensuite à « PaaS » et « SaaS » : regarde la frontière descendre… sauf pour la première ligne. </p>",
+    "composants": [
+      "QuiGere"
+    ]
+  },
+  {
+    "id": "cloud-elasticite",
+    "module": "cloud",
+    "cle": "elasticite",
+    "ancre": "elasticite",
+    "numero": 3,
+    "titre": "Payer à l'usage, encaisser les pics",
+    "consigne": "<p> Commence avec 4 serveurs fixes : repère les barres pleines, les heures où la foule dépasse ce que les serveurs peuvent servir. Monte le curseur jusqu'à ne plus en voir, puis lis le nombre d'heures de serveur payées. Passe ensuite à « Mise à l'échelle automatique » et à sa version « pic prévu » : compare les trois bilans. </p>",
+    "composants": [
+      "Elasticite"
     ]
   },
   {

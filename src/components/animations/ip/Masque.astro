@@ -4,27 +4,39 @@
 // tape un masque en décimal pointé ; on voit les trois écritures du masque
 // (CIDR, décimal, binaire), puis l'ET logique adresse ET masque = réseau.
 // Références : RFC 950 (masques), RFC 4632 (CIDR), RFC 3021 (/31).
+// Bilingue (src/i18n) : textes du balisage selon l'adresse de la page, textes
+// du script selon <html lang>.
+import { langueDe, traduire } from '../../../i18n';
+const t = traduire(langueDe(Astro.url));
 ---
 <div class="anim masque" data-masque>
   <div class="anim-repli">
+    {t(
     <p>
       Le masque /24 s'écrit aussi 255.255.255.0, soit 24 bits à 1 puis 8 bits à 0 :
       11111111.11111111.11111111.00000000. Les bits à 1 marquent la partie « réseau » de l'adresse. Avec
       198.51.100.77/24, le réseau est 198.51.100.0, l'adresse de diffusion 198.51.100.255, et il reste
       254 adresses pour les machines. Avec /17, le masque est 255.255.128.0.
-    </p>
+    </p>,
+    <p>
+      The /24 mask can also be written 255.255.255.0, that is 24 bits set to 1 then 8 bits set to 0:
+      11111111.11111111.11111111.00000000. The bits set to 1 mark the “network” part of the address. With
+      198.51.100.77/24, the network is 198.51.100.0, the broadcast address is 198.51.100.255, and 254
+      addresses are left for machines. With /17, the mask is 255.255.128.0.
+    </p>,
+    )}
   </div>
 
   <div class="anim-scene" hidden>
     <div class="anim-cadre">
       <div class="reglages-masque">
-        <label>Adresse
+        <label>{t('Adresse', 'Address')}
           <input type="text" value="198.51.100.77" spellcheck="false" autocomplete="off" inputmode="decimal" data-ip />
         </label>
-        <label class="curseur">Préfixe <output data-p-sortie>/24</output>
+        <label class="curseur">{t('Préfixe', 'Prefix')} <output data-p-sortie>/24</output>
           <input type="range" min="0" max="32" value="24" data-p />
         </label>
-        <label>Masque
+        <label>{t('Masque', 'Mask')}
           <input type="text" value="255.255.255.0" spellcheck="false" autocomplete="off" inputmode="decimal" data-m />
         </label>
       </div>
@@ -33,7 +45,7 @@
       </div>
 
       <div class="table-bits" data-table aria-hidden="true"></div>
-      <p class="anim-note">En vert : la partie réseau (bits du masque à 1). En jaune : la partie machine (bits du masque à 0). Le réseau s’obtient par un ET logique, bit à bit.</p>
+      <p class="anim-note">{t('En vert : la partie réseau (bits du masque à 1). En jaune : la partie machine (bits du masque à 0). Le réseau s’obtient par un ET logique, bit à bit.', 'In green: the network part (mask bits set to 1). In yellow: the machine part (mask bits set to 0). The network comes from a logical AND, bit by bit.')}</p>
 
       <dl class="resultats" data-resultats></dl>
       <p class="anim-legende" aria-live="polite"></p>
@@ -44,7 +56,11 @@
 <script>
   import { activerScene } from '../../../lib/pasapas';
   import { bits32, ecrireIPv4, lireIPv4, masque, prefixe, reseau } from '../../../lib/ip';
-  import { exposant, fr, versBase } from '../../../lib/bases';
+  import { exposant, nombreLocal, versBase } from '../../../lib/bases';
+  import { langueDocument, traduire } from '../../../i18n/navigateur';
+  const langue = langueDocument();
+  const t = traduire(langue);
+  const fr = (n: number) => nombreLocal(n, langue);
 
   document.querySelectorAll<HTMLElement>('[data-masque]').forEach((racine) => {
     activerScene(racine);
@@ -82,23 +98,23 @@
       curseur.value = String(p);
       sortieP.textContent = `/${p}`;
       table.replaceChildren();
-      rangee('Adresse', bits32(ip));
-      rangee('Masque', bits32(m), 'ligne-masque');
-      rangee('ET = réseau', bits32(r.reseau), 'ligne-resultat');
+      rangee(t('Adresse', 'Address'), bits32(ip));
+      rangee(t('Masque', 'Mask'), bits32(m), 'ligne-masque');
+      rangee(t('ET = réseau', 'AND = network'), bits32(r.reseau), 'ligne-resultat');
       resultats.replaceChildren();
-      ajouter('Notation CIDR', `${ecrireIPv4(ip)}/${p}`);
-      ajouter('Masque en décimal', ecrireIPv4(m));
-      ajouter('Masque en binaire', bits32(m).match(/.{8}/g)!.join('.\u200b'));
-      ajouter('Masque en hexadécimal', versBase(m, 16, 8).match(/.{2}/g)!.join(' '));
-      ajouter('Adresse du réseau', p >= 31 ? `${ecrireIPv4(r.reseau)} (début du bloc, utilisable par une machine)` : ecrireIPv4(r.reseau));
-      ajouter('Adresse de diffusion', p >= 31 ? 'aucune (voir ci-dessous)' : ecrireIPv4(r.diffusion));
-      ajouter('Machines', r.adresses === 1 ? ecrireIPv4(r.premiere) : `de ${ecrireIPv4(r.premiere)} à ${ecrireIPv4(r.derniere)}`);
-      ajouter('Nombre d’adresses', `${fr(r.adresses)} (2${exposant(32 - p)})`);
-      ajouter('Adresses pour les machines', fr(r.hotes));
+      ajouter(t('Notation CIDR', 'CIDR notation'), `${ecrireIPv4(ip)}/${p}`);
+      ajouter(t('Masque en décimal', 'Mask in decimal'), ecrireIPv4(m));
+      ajouter(t('Masque en binaire', 'Mask in binary'), bits32(m).match(/.{8}/g)!.join('.\u200b'));
+      ajouter(t('Masque en hexadécimal', 'Mask in hexadecimal'), versBase(m, 16, 8).match(/.{2}/g)!.join(' '));
+      ajouter(t('Adresse du réseau', 'Network address'), p >= 31 ? t(`${ecrireIPv4(r.reseau)} (début du bloc, utilisable par une machine)`, `${ecrireIPv4(r.reseau)} (start of the block, usable by a machine)`) : ecrireIPv4(r.reseau));
+      ajouter(t('Adresse de diffusion', 'Broadcast address'), p >= 31 ? t('aucune (voir ci-dessous)', 'none (see below)') : ecrireIPv4(r.diffusion));
+      ajouter(t('Machines', 'Machines'), r.adresses === 1 ? ecrireIPv4(r.premiere) : t(`de ${ecrireIPv4(r.premiere)} à ${ecrireIPv4(r.derniere)}`, `from ${ecrireIPv4(r.premiere)} to ${ecrireIPv4(r.derniere)}`));
+      ajouter(t('Nombre d’adresses', 'Number of addresses'), `${fr(r.adresses)} (2${exposant(32 - p)})`);
+      ajouter(t('Adresses pour les machines', 'Addresses for machines'), fr(r.hotes));
       const explication =
-        p === 32 ? 'Un /32 désigne une seule adresse, une seule machine.'
-        : p === 31 ? 'Un /31 n’a que 2 adresses : on l’utilise sur une liaison point à point, le plus souvent entre deux routeurs, sans adresse de réseau ni de diffusion (RFC 3021).'
-        : `Les ${p} premiers bits (à 1 dans le masque) désignent le réseau ; les ${32 - p} derniers numérotent les machines. Sur ${fr(r.adresses)} adresses, la première est celle du réseau et la dernière sert à la diffusion : il en reste ${fr(r.hotes)}.`;
+        p === 32 ? t('Un /32 désigne une seule adresse, une seule machine.', 'A /32 means a single address, a single machine.')
+        : p === 31 ? t('Un /31 n’a que 2 adresses : on l’utilise sur une liaison point à point, le plus souvent entre deux routeurs, sans adresse de réseau ni de diffusion (RFC 3021).', 'A /31 has only 2 addresses: it is used on a point-to-point link, usually between two routers, with no network or broadcast address (RFC 3021).')
+        : t(`Les ${p} premiers bits (à 1 dans le masque) désignent le réseau ; les ${32 - p} derniers numérotent les machines. Sur ${fr(r.adresses)} adresses, la première est celle du réseau et la dernière sert à la diffusion : il en reste ${fr(r.hotes)}.`, `The first ${p} bits (set to 1 in the mask) identify the network; the last ${32 - p} number the machines. Out of ${fr(r.adresses)} addresses, the first is the network’s and the last is used for broadcast: ${fr(r.hotes)} are left.`);
       legende.textContent = (message ? message + ' ' : '') + explication;
     }
 
@@ -108,15 +124,15 @@
     );
     champM.addEventListener('change', () => {
       const m = lireIPv4(champM.value);
-      if (m === null) return void (legende.textContent = `« ${champM.value} » n’est pas écrit comme un masque : quatre nombres de 0 à 255 séparés par des points.`);
+      if (m === null) return void (legende.textContent = t(`« ${champM.value} » n’est pas écrit comme un masque : quatre nombres de 0 à 255 séparés par des points.`, `“${champM.value}” is not written like a mask: four numbers from 0 to 255 separated by dots.`));
       const q = prefixe(m);
-      if (q === null) return void (legende.textContent = `${champM.value} n’est pas un masque valide : en binaire (${bits32(m).match(/.{8}/g)!.join('.')}), tous les 1 doivent être à gauche, tous les 0 à droite.`);
+      if (q === null) return void (legende.textContent = t(`${champM.value} n’est pas un masque valide : en binaire (${bits32(m).match(/.{8}/g)!.join('.')}), tous les 1 doivent être à gauche, tous les 0 à droite.`, `${champM.value} is not a valid mask: in binary (${bits32(m).match(/.{8}/g)!.join('.')}), all the 1s must be on the left and all the 0s on the right.`));
       p = q;
-      rendre(`${champM.value} = /${q} : ${q} bits à 1.`);
+      rendre(t(`${champM.value} = /${q} : ${q} bits à 1.`, `${champM.value} = /${q}: ${q} bits set to 1.`));
     });
     champIp.addEventListener('change', () => {
       const v = lireIPv4(champIp.value);
-      if (v === null) return void (legende.textContent = `« ${champIp.value} » n’est pas une adresse IPv4 : quatre nombres de 0 à 255 séparés par des points.`);
+      if (v === null) return void (legende.textContent = t(`« ${champIp.value} » n’est pas une adresse IPv4 : quatre nombres de 0 à 255 séparés par des points.`, `“${champIp.value}” is not an IPv4 address: four numbers from 0 to 255 separated by dots.`));
       ip = v;
       rendre();
     });

@@ -4,7 +4,13 @@
 // d'attente ; le canal libre, tous décomptent ; le premier à zéro parle ; deux
 // à zéro ensemble : collision, fenêtre doublée. Hasard reproductible.
 // Calculs : src/lib/ondes.ts. Sources : docs/sources/ondes.md.
-import { CW_MIN, DUREE_TRAME, efficacite, fr, simulerCsma } from '../../../lib/ondes';
+// Bilingue (src/i18n) : textes du balisage selon l'adresse de la page, textes
+// du script selon <html lang>.
+import { langueDe, traduire } from '../../../i18n';
+import { CW_MIN, DUREE_TRAME, efficacite, nombre, simulerCsma } from '../../../lib/ondes';
+const langue = langueDe(Astro.url);
+const t = traduire(langue);
+const fr = (x: number, d = 0) => nombre(x, d, langue);
 const TOURS = 8;
 const BILAN = 200;
 const resumes = [2, 4, 8].map((n) => {
@@ -14,17 +20,29 @@ const resumes = [2, 4, 8].map((n) => {
 ---
 <div class="anim csma" data-csma data-tours={TOURS} data-bilan={BILAN}>
   <div class="anim-repli">
+    {t(
     <p>
       Chaque appareil qui veut parler écoute d'abord le canal. Il tire au hasard un compteur (entre 0 et
       {CW_MIN - 1} créneaux au départ). Tant que le canal est libre, tous décomptent ; quand quelqu'un parle, les
       autres figent leur compteur. Le premier qui arrive à zéro émet sa trame (ici {DUREE_TRAME} créneaux) et
       attend l'accusé de réception. Si deux appareils arrivent à zéro en même temps, leurs trames se brouillent :
       pas d'accusé, ils doublent leur fenêtre de tirage et recommencent.
-    </p>
-    <p>Simulation de {BILAN} prises de parole, tous les appareils ayant toujours quelque chose à envoyer :</p>
+    </p>,
+    <p>
+      Each device that wants to talk first listens to the channel. It picks a random counter (between 0 and
+      {CW_MIN - 1} slots to begin with). While the channel is free, they all count down; when someone talks, the
+      others freeze their counter. The first to reach zero sends its frame (here {DUREE_TRAME} slots) and waits
+      for the acknowledgement. If two devices reach zero at the same time, their frames get scrambled: no
+      acknowledgement, so they double their draw window and start again.
+    </p>,
+    )}
+    <p>{t(`Simulation de ${BILAN} prises de parole, tous les appareils ayant toujours quelque chose à envoyer :`, `Simulation of ${BILAN} turns to talk, with every device always having something to send:`)}</p>
     <ul>
       {resumes.map((r) => (
-        <li>{r.n} appareils : {r.collisions} collisions ; trames réussies par appareil entre {r.min} et {r.max} ; canal utile {fr(r.eff * 100)} % du temps.</li>
+        <li>{t(
+          `${r.n} appareils : ${r.collisions} collisions ; trames réussies par appareil entre ${r.min} et ${r.max} ; canal utile ${fr(r.eff * 100)} % du temps.`,
+          `${r.n} devices: ${r.collisions} collisions; successful frames per device between ${r.min} and ${r.max}; channel useful ${fr(r.eff * 100)}% of the time.`,
+        )}</li>
       ))}
     </ul>
   </div>
@@ -32,23 +50,23 @@ const resumes = [2, 4, 8].map((n) => {
   <div class="anim-scene" hidden>
     <div class="anim-cadre">
       <fieldset class="choix">
-        <legend>Appareils sur le même canal</legend>
+        <legend>{t('Appareils sur le même canal', 'Devices on the same channel')}</legend>
         {[2, 4, 8].map((n, i) => (
           <label><input type="radio" name="csma-n" value={n} checked={i === 1} /> {n}</label>
         ))}
       </fieldset>
       <table class="appareils">
-        <caption class="visuellement-cache">État de chaque appareil pendant ce tour</caption>
-        <thead><tr><th scope="col">Appareil</th><th scope="col">Compteur</th><th scope="col">Ce qu’il fait</th><th scope="col">Fenêtre</th></tr></thead>
+        <caption class="visuellement-cache">{t('État de chaque appareil pendant ce tour', 'State of each device during this turn')}</caption>
+        <thead><tr><th scope="col">{t('Appareil', 'Device')}</th><th scope="col">{t('Compteur', 'Counter')}</th><th scope="col">{t('Ce qu’il fait', 'What it does')}</th><th scope="col">{t('Fenêtre', 'Window')}</th></tr></thead>
         <tbody data-lignes></tbody>
       </table>
       <p class="compteurs" data-compteurs></p>
       <p class="anim-legende" aria-live="polite"></p>
       <div class="anim-commandes">
-        <button type="button" data-action="precedent">◀ Précédent</button>
+        <button type="button" data-action="precedent">{t('◀ Précédent', '◀ Previous')}</button>
         <span class="anim-compteur"></span>
-        <button type="button" data-action="suivant">Tour suivant ▶</button>
-        <button type="button" data-action="recommencer">↺ Recommencer</button>
+        <button type="button" data-action="suivant">{t('Tour suivant ▶', 'Next turn ▶')}</button>
+        <button type="button" data-action="recommencer">{t('↺ Recommencer', '↺ Start again')}</button>
       </div>
     </div>
   </div>
@@ -56,9 +74,16 @@ const resumes = [2, 4, 8].map((n) => {
 
 <script>
   import { activerScene, pasAPas } from '../../../lib/pasapas';
-  import { DUREE_TRAME, efficacite, fr, simulerCsma } from '../../../lib/ondes';
+  import { langueDocument, traduire } from '../../../i18n/navigateur';
+  import { DUREE_TRAME, efficacite, nombre, simulerCsma } from '../../../lib/ondes';
 
-  const NOMS = ['Ordi A', 'Tél. B', 'Console C', 'Tablette D', 'Télé E', 'Tél. F', 'Ordi G', 'Enceinte H'];
+  const langue = langueDocument();
+  const t = traduire(langue);
+  const fr = (x: number, d = 0) => nombre(x, d, langue);
+  const NOMS = t(
+    ['Ordi A', 'Tél. B', 'Console C', 'Tablette D', 'Télé E', 'Tél. F', 'Ordi G', 'Enceinte H'],
+    ['Laptop A', 'Phone B', 'Console C', 'Tablet D', 'TV E', 'Phone F', 'Laptop G', 'Speaker H'],
+  );
 
   document.querySelectorAll<HTMLElement>('[data-csma]').forEach((racine) => {
     activerScene(racine);
@@ -75,34 +100,56 @@ const resumes = [2, 4, 8].map((n) => {
         const s = simulerCsma(N, bilan);
         lignes.replaceChildren(...s.reussites.map((r, k) => {
           const tr = document.createElement('tr');
-          tr.append(Object.assign(document.createElement('th'), { scope: 'row', textContent: NOMS[k] }), cellule('—'), cellule(`${r} trames réussies sur ${bilan} tours`), cellule('—'));
+          tr.append(Object.assign(document.createElement('th'), { scope: 'row', textContent: NOMS[k] }), cellule('—'), cellule(t(`${r} trames réussies sur ${bilan} tours`, `${r} successful frames out of ${bilan} turns`)), cellule('—'));
           return tr;
         }));
-        compteurs.textContent = `Sur ${bilan} tours : ${s.collisions} collisions · canal utile ${fr(efficacite(s) * 100)} % du temps`;
+        compteurs.textContent = t(
+          `Sur ${bilan} tours : ${s.collisions} collisions · canal utile ${fr(efficacite(s) * 100)} % du temps`,
+          `Over ${bilan} turns: ${s.collisions} collisions · channel useful ${fr(efficacite(s) * 100)}% of the time`,
+        );
         const part = 100 / N;
-        return `Bilan de ${bilan} prises de parole avec ${N} appareils : ${s.collisions} collisions. Chacun n’a en moyenne qu’environ ${fr(part)} % du temps de parole, et le partage n’est pas toujours équitable sur une courte durée (de ${Math.min(...s.reussites)} à ${Math.max(...s.reussites)} trames réussies). Plus il y a d’appareils, plus la part de chacun fond : c’est pour cela que le Wi-Fi ralentit quand il y a du monde.`;
+        return t(
+          `Bilan de ${bilan} prises de parole avec ${N} appareils : ${s.collisions} collisions. Chacun n’a en moyenne qu’environ ${fr(part)} % du temps de parole, et le partage n’est pas toujours équitable sur une courte durée (de ${Math.min(...s.reussites)} à ${Math.max(...s.reussites)} trames réussies). Plus il y a d’appareils, plus la part de chacun fond : c’est pour cela que le Wi-Fi ralentit quand il y a du monde.`,
+          `Summary of ${bilan} turns to talk with ${N} devices: ${s.collisions} collisions. On average, each gets only about ${fr(part)}% of the talking time, and the sharing is not always fair over a short period (from ${Math.min(...s.reussites)} to ${Math.max(...s.reussites)} successful frames). The more devices there are, the smaller each one’s share: that is why Wi-Fi slows down when it gets crowded.`,
+        );
       }
       const s = simulerCsma(N, tours);
-      const t = s.tours[etape - 1];
-      const collision = t.emetteurs.length > 1;
-      lignes.replaceChildren(...t.avant.map((c, k) => {
+      const tour = s.tours[etape - 1];
+      const collision = tour.emetteurs.length > 1;
+      lignes.replaceChildren(...tour.avant.map((c, k) => {
         const tr = document.createElement('tr');
-        const emet = t.emetteurs.includes(k);
+        const emet = tour.emetteurs.includes(k);
         tr.className = emet ? (collision ? 'collision' : 'parle') : '';
-        const reste = c - t.attente;
+        const reste = c - tour.attente;
         const action = emet
-          ? (collision ? '✗ émet en même temps qu’un autre : collision' : '✓ émet sa trame, reçoit l’accusé de réception')
-          : `attend, compteur gelé à ${reste}`;
-        tr.append(Object.assign(document.createElement('th'), { scope: 'row', textContent: NOMS[k] }), cellule(`${c} → ${reste}`, 'nombre'), cellule(action), cellule(String(t.fenetres[k]), 'nombre'));
+          ? (collision
+            ? t('✗ émet en même temps qu’un autre : collision', '✗ transmits at the same time as another: collision')
+            : t('✓ émet sa trame, reçoit l’accusé de réception', '✓ sends its frame, gets the acknowledgement'))
+          : t(`attend, compteur gelé à ${reste}`, `waits, counter frozen at ${reste}`);
+        tr.append(Object.assign(document.createElement('th'), { scope: 'row', textContent: NOMS[k] }), cellule(`${c} → ${reste}`, 'nombre'), cellule(action), cellule(String(tour.fenetres[k]), 'nombre'));
         return tr;
       }));
       const reussies = s.tours.slice(0, etape).filter((x) => x.emetteurs.length === 1).length;
-      compteurs.textContent = `Tour ${etape} · trames réussies : ${reussies} · collisions : ${etape - reussies}`;
-      const qui = t.emetteurs.map((k) => NOMS[k]).join(' et ');
-      const silence = t.attente === 0 ? 'Personne n’attend' : `Le canal reste libre ${t.attente} créneau${t.attente > 1 ? 'x' : ''} : chacun décompte`;
+      compteurs.textContent = t(
+        `Tour ${etape} · trames réussies : ${reussies} · collisions : ${etape - reussies}`,
+        `Turn ${etape} · successful frames: ${reussies} · collisions: ${etape - reussies}`,
+      );
+      const qui = tour.emetteurs.map((k) => NOMS[k]).join(t(' et ', ' and '));
+      const silence = tour.attente === 0
+        ? t('Personne n’attend', 'Nobody waits')
+        : t(
+          `Le canal reste libre ${tour.attente} créneau${tour.attente > 1 ? 'x' : ''} : chacun décompte`,
+          `The channel stays free for ${tour.attente} slot${tour.attente > 1 ? 's' : ''}: everyone counts down`,
+        );
       return collision
-        ? `${silence}, puis ${qui} arrivent à zéro ensemble et parlent en même temps. Leurs trames se brouillent, aucun accusé de réception ne revient : ils doublent leur fenêtre de tirage et retirent un compteur.`
-        : `${silence}, puis ${qui} arrive à zéro le premier et parle pendant ${DUREE_TRAME} créneaux. Les autres l’entendent et figent leur compteur. Trame reçue : l’accusé de réception revient.`;
+        ? t(
+          `${silence}, puis ${qui} arrivent à zéro ensemble et parlent en même temps. Leurs trames se brouillent, aucun accusé de réception ne revient : ils doublent leur fenêtre de tirage et retirent un compteur.`,
+          `${silence}, then ${qui} reach zero together and talk at the same time. Their frames get scrambled, no acknowledgement comes back: they double their draw window and pick a new counter.`,
+        )
+        : t(
+          `${silence}, puis ${qui} arrive à zéro le premier et parle pendant ${DUREE_TRAME} créneaux. Les autres l’entendent et figent leur compteur. Trame reçue : l’accusé de réception revient.`,
+          `${silence}, then ${qui} reaches zero first and talks for ${DUREE_TRAME} slots. The others hear it and freeze their counter. Frame received: the acknowledgement comes back.`,
+        );
     });
 
     racine.querySelectorAll('input[name="csma-n"]').forEach((e) => e.addEventListener('change', () => anim.aller(1)));

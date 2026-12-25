@@ -3,28 +3,33 @@
 // d'onde de vrais services radio (λ = c / f), dessinée sur une règle de 30 cm,
 // et l'affaiblissement en espace libre à 100 m (UIT-R P.525-5, équation 6).
 // Calculs : src/lib/ondes.ts. Sources : docs/sources/ondes.md.
-import { SERVICES, affaiblissementLibre, fr, lisibleLongueur, longueurOnde } from '../../../lib/ondes';
+// Bilingue (src/i18n) : textes du balisage selon l'adresse de la page, textes
+// du script selon <html lang>.
+import { langueDe, traduire } from '../../../i18n';
+import { SERVICES, affaiblissementLibre, lisibleLongueur, longueurOnde, nombre, nomService } from '../../../lib/ondes';
+const langue = langueDe(Astro.url);
+const t = traduire(langue);
 ---
 <div class="anim onde" data-onde>
   <div class="anim-repli">
-    <p>Longueur d'onde (vitesse de la lumière divisée par la fréquence) et affaiblissement en espace libre à 100 mètres :</p>
+    <p>{t("Longueur d'onde (vitesse de la lumière divisée par la fréquence) et affaiblissement en espace libre à 100 mètres :", 'Wavelength (the speed of light divided by the frequency) and free-space loss at 100 metres:')}</p>
     <ul>
       {SERVICES.map((s) => (
-        <li><strong>{s.nom}</strong> : longueur d'onde {lisibleLongueur(longueurOnde(s.f))}, affaiblissement à 100 m {fr(affaiblissementLibre(s.f / 1e6, 0.1))} dB.</li>
+        <li><strong>{nomService(s, langue)}</strong>{t(" : longueur d'onde ", ': wavelength ')}{lisibleLongueur(longueurOnde(s.f), langue)}{t(', affaiblissement à 100 m ', ', loss at 100 m ')}{nombre(affaiblissementLibre(s.f / 1e6, 0.1), 0, langue)} dB.</li>
       ))}
     </ul>
-    <p>Plus la fréquence monte, plus les ondes sont courtes, et plus le signal s'affaiblit vite avec la distance.</p>
+    <p>{t("Plus la fréquence monte, plus les ondes sont courtes, et plus le signal s'affaiblit vite avec la distance.", 'The higher the frequency, the shorter the waves, and the faster the signal weakens with distance.')}</p>
   </div>
 
   <div class="anim-scene" hidden>
     <div class="anim-cadre">
       <fieldset class="choix">
-        <legend>Service radio</legend>
+        <legend>{t('Service radio', 'Radio service')}</legend>
         {SERVICES.map((s, i) => (
-          <label><input type="radio" name="onde-service" value={s.cle} checked={i === 2} /> {s.nom}</label>
+          <label><input type="radio" name="onde-service" value={s.cle} checked={i === 2} /> {nomService(s, langue)}</label>
         ))}
       </fieldset>
-      <svg class="dessin" viewBox="0 0 600 180" role="img" aria-label="Onde dessinée sur une règle de 30 centimètres">
+      <svg class="dessin" viewBox="0 0 600 180" role="img" aria-label={t('Onde dessinée sur une règle de 30 centimètres', 'Wave drawn on a 30-centimetre ruler')}>
         <line class="axe" x1="20" y1="75" x2="580" y2="75" />
         <polyline class="courbe" data-courbe points="" />
         <line class="regle" x1="20" y1="140" x2="580" y2="140" />
@@ -46,7 +51,13 @@ import { SERVICES, affaiblissementLibre, fr, lisibleLongueur, longueurOnde } fro
 
 <script>
   import { activerScene } from '../../../lib/pasapas';
-  import { SERVICES, affaiblissementLibre, fr, lisibleLongueur, longueurOnde } from '../../../lib/ondes';
+  import { langueDocument, traduire } from '../../../i18n/navigateur';
+  import { SERVICES, affaiblissementLibre, lisibleLongueur, longueurOnde, nombre, nomService } from '../../../lib/ondes';
+
+  const langue = langueDocument();
+  const t = traduire(langue);
+  const fr = (x: number, d = 0) => nombre(x, d, langue);
+  const longueur = (m: number) => lisibleLongueur(m, langue);
 
   document.querySelectorAll<HTMLElement>('[data-onde]').forEach((racine) => {
     activerScene(racine);
@@ -67,14 +78,28 @@ import { SERVICES, affaiblissementLibre, fr, lisibleLongueur, longueurOnde } fro
       courbe.setAttribute('points', points.join(' '));
       const largeur = Math.min(560, l / parPixel);
       lambda.setAttribute('x2', String(20 + largeur));
-      lambdaTexte.textContent = l / parPixel > 560 ? `λ = ${lisibleLongueur(l)} (plus que la règle)` : `λ = ${lisibleLongueur(l)}`;
+      lambdaTexte.textContent = l / parPixel > 560 ? `λ = ${longueur(l)} ${t('(plus que la règle)', '(longer than the ruler)')}` : `λ = ${longueur(l)}`;
       const perte = affaiblissementLibre(s.f / 1e6, 0.1);
       const fois = 0.3 / l;
-      mesures.textContent = `Fréquence : ${fr(s.f / 1e6, s.f < 1e9 ? 0 : 0)} millions d'oscillations par seconde · longueur d'onde : ${lisibleLongueur(l)} · affaiblissement à 100 m : ${fr(perte)} dB`;
-      const nbOndes = fois >= 1 ? `${fr(fois, fois < 10 ? 1 : 0)} ondes tiennent dans la règle de 30 cm` : `il faudrait ${fr(1 / fois, 0)} règles de 30 cm pour une seule onde`;
+      mesures.textContent = t(
+        `Fréquence : ${fr(s.f / 1e6, s.f < 1e9 ? 0 : 0)} millions d'oscillations par seconde · longueur d'onde : ${longueur(l)} · affaiblissement à 100 m : ${fr(perte)} dB`,
+        `Frequency: ${fr(s.f / 1e6, 0)} million oscillations per second · wavelength: ${longueur(l)} · loss at 100 m: ${fr(perte)} dB`,
+      );
+      const nbOndes = fois >= 1
+        ? t(`${fr(fois, fois < 10 ? 1 : 0)} ondes tiennent dans la règle de 30 cm`, `${fr(fois, fois < 10 ? 1 : 0)} waves fit on the 30 cm ruler`)
+        : t(`il faudrait ${fr(1 / fois, 0)} règle${fr(1 / fois, 0) === '1' ? '' : 's'} de 30 cm pour une seule onde`, `it would take ${fr(1 / fois, 0)} ruler${fr(1 / fois, 0) === '1' ? '' : 's'} of 30 cm for a single wave`);
       const ecart = perte - reference;
-      const compare = ecart < 0.5 ? 'C’est la référence : la radio FM.' : `C’est ${fr(ecart)} dB de plus que la radio FM, soit un signal environ ${fr(Number((10 ** (ecart / 10)).toPrecision(ecart < 10 ? 1 : 2)), 0)} fois plus faible à la même distance, avec des antennes du même genre.`;
-      legende.textContent = `${s.nom} : ${nbOndes} (longueur d’onde ${lisibleLongueur(l)}). En espace libre, à 100 m, le signal a perdu ${fr(perte)} dB. ${compare}`;
+      const fois2 = fr(Number((10 ** (ecart / 10)).toPrecision(ecart < 10 ? 1 : 2)), 0);
+      const compare = ecart < 0.5
+        ? t('C’est la référence : la radio FM.', 'This is the reference: FM radio.')
+        : t(
+          `C’est ${fr(ecart)} dB de plus que la radio FM, soit un signal environ ${fois2} fois plus faible à la même distance, avec des antennes du même genre.`,
+          `That is ${fr(ecart)} dB more than FM radio, so a signal about ${fois2} times weaker at the same distance, with similar antennas.`,
+        );
+      legende.textContent = t(
+        `${s.nom} : ${nbOndes} (longueur d’onde ${longueur(l)}). En espace libre, à 100 m, le signal a perdu ${fr(perte)} dB. ${compare}`,
+        `${nomService(s, 'en')}: ${nbOndes} (wavelength ${longueur(l)}). In free space, at 100 m, the signal has lost ${fr(perte)} dB. ${compare}`,
+      );
     }
     racine.querySelectorAll('input[name="onde-service"]').forEach((e) => e.addEventListener('change', rendre));
     rendre();

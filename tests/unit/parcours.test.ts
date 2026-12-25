@@ -2,7 +2,15 @@ import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
   PARCOURS,
+  type Parcours,
+  donneesBandeau,
+  dureeEn,
   dureeParcours,
+  modulesTraduits,
+  parcoursAnglais,
+  parcoursTraduisible,
+  textesParcours,
+  versionsParcours,
   etapesHalte,
   lienHalte,
   minutesHalte,
@@ -133,5 +141,119 @@ describe('parcours guidés : durées', () => {
     expect(t.etapes.a).toEqual({ titre: 'Étape A', mots: 4, animations: 1 });
     expect(t.etapes.bilan).toEqual({ titre: 'Bilan', mots: 2, animations: 0 });
     expect(t.mots).toBe(1 + 3 + 4 + 2);
+  });
+});
+
+describe('parcours guidés en anglais (/en/paths/)', () => {
+  const traduits = modulesTraduits();
+
+  it('lit les modules traduits dans src/i18n/traductions.ts', () => {
+    expect(traduits.has('entree-a-la-page')).toBe(true);
+    expect(traduits.has('materialite')).toBe(true);
+    expect(traduits.has('linux')).toBe(false);
+  });
+
+  it('un parcours dont tous les modules sont traduits a ses textes anglais, et il est publié', () => {
+    for (const p of PARCOURS.filter((x) => parcoursTraduisible(x, traduits))) {
+      expect(p.en, `${p.id} : textes anglais (champ en du parcours)`).toBeDefined();
+      for (const h of p.haltes) expect(h.en?.pourquoi, `${p.id} : « pourquoi » anglais de la halte ${h.module}`).toBeTruthy();
+      expect(parcoursAnglais().map((x) => x.id)).toContain(p.id);
+    }
+    // Et rien d'autre n'est publié.
+    for (const p of parcoursAnglais()) expect(parcoursTraduisible(p, traduits), p.id).toBe(true);
+  });
+
+  it('les textes anglais déjà écrits ont la même forme que les français', () => {
+    for (const p of PARCOURS.filter((x) => x.en)) {
+      expect(p.en!.titre.trim() && p.en!.public.trim() && p.en!.resume.trim(), p.id).toBeTruthy();
+      expect(!!p.ensuite, `${p.id} : ensuite`).toBe(true);
+      for (const h of p.haltes) {
+        const mots = (h.en?.pourquoi ?? '').split(/\s+/).filter(Boolean).length;
+        expect(mots, `${p.id} / ${h.module}`).toBeGreaterThanOrEqual(8);
+        expect(mots, `${p.id} / ${h.module}`).toBeLessThanOrEqual(60);
+        if (h.groupe) expect(h.en?.groupe, `${p.id} / ${h.module} : intertitre anglais`).toBeTruthy();
+      }
+    }
+    // Le parcours « couches » attend la traduction de couches, ondes, adresses-ip et client-serveur.
+    expect(PARCOURS.find((p) => p.id === 'couches')?.en?.titre).toBe('The layers of the network, from the bottom up');
+  });
+
+  it('les durées anglaises sont mesurées sur les pages /en/ de chaque module traduit', () => {
+    // Sinon : npm run build && npm run parcours:temps:en
+    for (const slug of traduits) {
+      const t = tempsModule(slug, 'en');
+      expect(t, `${slug} absent de src/data/en/parcours-temps.json`).toBeDefined();
+      expect(Object.keys(t!.etapes), `étapes de ${slug} mesurées`).toEqual(ancres(slug));
+    }
+  });
+
+  it('écrit les durées en anglais', () => {
+    expect(dureeEn(30)).toBe('30 min');
+    expect(dureeEn(60)).toBe('1 hr');
+    expect(dureeEn(65)).toBe('1 hr 5 min');
+  });
+
+  describe('avec un faux parcours complet', () => {
+    const faux: Parcours = {
+      id: 'faux-complet',
+      titre: 'Faux parcours',
+      public: 'Les tests.',
+      resume: 'Un parcours fictif, pour tester la génération anglaise.',
+      haltes: [
+        { module: 'entree-a-la-page', etapes: ['nom', 'box'], pourquoi: 'Pourquoi en français, assez long pour le test.', en: { pourquoi: 'Why in English.' } },
+        { module: 'materialite', etapes: ['cables'], pourquoi: 'Pourquoi en français, assez long pour le test.', en: { pourquoi: 'Why, again.' } },
+        { module: 'ordinateur', pourquoi: 'Pourquoi en français, assez long pour le test.', en: { pourquoi: 'Why, at last.' } },
+      ],
+      ensuite: { texte: 'Linux', lien: '/modules/linux/' },
+      en: { titre: 'Fake path', public: 'Tests.', resume: 'A made-up path.', ensuite: 'Linux, in French' },
+    };
+    const sansTextes: Parcours = { ...faux, id: 'sans-textes', en: undefined };
+    const incomplet: Parcours = { ...faux, id: 'incomplet', haltes: [...faux.haltes, { module: 'linux', pourquoi: 'x', en: { pourquoi: 'x' } }] };
+    const liste = [faux, sansTextes, incomplet];
+
+    it('ne garde que le parcours complet et traduit', () => {
+      expect(parcoursAnglais(liste, traduits).map((p) => p.id)).toEqual(['faux-complet']);
+      // Il apparaît tout seul quand le dernier module est traduit.
+      expect(parcoursAnglais(liste, new Set([...traduits, 'linux'])).map((p) => p.id)).toEqual(['faux-complet', 'incomplet']);
+    });
+
+    it('mène aux modules anglais, avec titres et durées anglais', () => {
+      expect(lienHalte(faux.haltes[0], faux.id, 'en')).toBe('/en/modules/entree-a-la-page/?parcours=faux-complet#nom');
+      expect(lienHalte(faux.haltes[2], faux.id, 'en')).toBe('/en/modules/ordinateur/?parcours=faux-complet');
+      const etapes = etapesHalte(faux.haltes[0], faux.id, 'en');
+      expect(etapes.map((e) => e.titre)).toEqual(['The name becomes an address', 'Your box and your home network']);
+      expect(etapes[1].lien).toBe('/en/modules/entree-a-la-page/?parcours=faux-complet#box');
+      for (const h of faux.haltes) expect(minutesHalte(h, 'en'), h.module).toBeGreaterThan(0);
+      expect(dureeParcours(faux, 'en')).toMatch(/^\d+ (min|hr( \d+ min)?)$/);
+      const textes = textesParcours(faux, 'en');
+      expect(textes).toMatchObject({ titre: 'Fake path', lien: '/en/paths/faux-complet/', ensuite: { texte: 'Linux, in French', lien: '/modules/linux/', enFrancais: true } });
+      // « Et après ? » vers une page traduite : le lien anglais.
+      expect(textesParcours({ ...faux, ensuite: { texte: 'x', lien: '/modules/ordinateur/#horloge' } }, 'en').ensuite).toEqual({ texte: 'Linux, in French', lien: '/en/modules/ordinateur/#horloge', enFrancais: false });
+    });
+
+    it('relie /parcours/<id>/ et /en/paths/<id>/ (hreflang)', () => {
+      const v = { fr: '/parcours/faux-complet/', en: '/en/paths/faux-complet/' };
+      expect(versionsParcours('/parcours/faux-complet/', [faux])).toEqual(v);
+      expect(versionsParcours('/en/paths/faux-complet', [faux])).toEqual(v);
+      expect(versionsParcours('/parcours/sans-textes/', [faux])).toBeNull();
+      expect(versionsParcours('/parcours/', [faux])).toBeNull();
+    });
+
+    it('donne au bandeau des modules anglais « halte n sur N » en anglais', () => {
+      const d = donneesBandeau('materialite', 'en', [faux]);
+      expect(Object.keys(d)).toEqual(['faux-complet']);
+      expect(d['faux-complet'].titre).toBe('Fake path');
+      expect(d['faux-complet'].lien).toBe('/en/paths/faux-complet/');
+      expect(d['faux-complet'].haltes[1]).toEqual({
+        module: 'materialite',
+        etapes: ['cables'],
+        lien: '/en/modules/materialite/?parcours=faux-complet#cables',
+        titre: '“Where does your message go?” (The material side of digital technology)',
+      });
+      expect(d['faux-complet'].haltes[2].titre).toBe('How a computer works');
+      expect(donneesBandeau('linux', 'en', [faux])).toEqual({});
+      // En français, inchangé.
+      expect(donneesBandeau('materialite', 'fr', [faux])['faux-complet'].haltes[1].titre).toBe('« Où passe ton message ? » (La matérialité du numérique)');
+    });
   });
 });

@@ -1,5 +1,8 @@
 // Calculs du module « Les ondes : Wi-Fi, 4G, 5G » (src/pages/modules/ondes.astro).
 // Fonctions pures, testées par tests/unit/ondes.test.ts. Sources : docs/sources/ondes.md.
+// Bilingue : les fonctions qui écrivent du texte prennent une langue (français
+// par défaut). Seul le type Langue est importé de src/i18n (voir docs/TRADUCTION.md).
+import type { Langue } from '../i18n/navigateur';
 
 /** Vitesse de la lumière dans le vide, en m/s (valeur exacte du SI). */
 export const C = 299_792_458;
@@ -14,16 +17,18 @@ export const longueurOnde = (f: number) => C / f;
 export const affaiblissementLibre = (fMHz: number, dKm: number) => 32.4 + 20 * Math.log10(fMHz) + 20 * Math.log10(dKm);
 
 /** Quelques services radio réels, pour l'animation « Onde ». */
-export interface Service { cle: string; nom: string; f: number }
+export interface Service { cle: string; nom: string; nomEn: string; f: number }
 export const SERVICES: Service[] = [
-  { cle: 'fm', nom: 'Radio FM (100 MHz)', f: 100e6 },
-  { cle: '4g700', nom: '4G et 5G, bande 700 MHz', f: 700e6 },
-  { cle: 'wifi24', nom: 'Wi-Fi 2,4 GHz', f: 2.437e9 },
-  { cle: '5g35', nom: '5G, bande 3,5 GHz', f: 3.5e9 },
-  { cle: 'wifi5', nom: 'Wi-Fi 5 GHz', f: 5.5e9 },
-  { cle: 'wifi6', nom: 'Wi-Fi 6 GHz', f: 6.2e9 },
-  { cle: '5g26', nom: '5G, bande 26 GHz', f: 26e9 },
+  { cle: 'fm', nom: 'Radio FM (100 MHz)', nomEn: 'FM radio (100 MHz)', f: 100e6 },
+  { cle: '4g700', nom: '4G et 5G, bande 700 MHz', nomEn: '4G and 5G, 700 MHz band', f: 700e6 },
+  { cle: 'wifi24', nom: 'Wi-Fi 2,4 GHz', nomEn: 'Wi-Fi 2.4 GHz', f: 2.437e9 },
+  { cle: '5g35', nom: '5G, bande 3,5 GHz', nomEn: '5G, 3.5 GHz band', f: 3.5e9 },
+  { cle: 'wifi5', nom: 'Wi-Fi 5 GHz', nomEn: 'Wi-Fi 5 GHz', f: 5.5e9 },
+  { cle: 'wifi6', nom: 'Wi-Fi 6 GHz', nomEn: 'Wi-Fi 6 GHz', f: 6.2e9 },
+  { cle: '5g26', nom: '5G, bande 26 GHz', nomEn: '5G, 26 GHz band', f: 26e9 },
 ];
+/** Nom d'un service radio dans la langue demandée. */
+export const nomService = (s: Service, langue: Langue = 'fr') => (langue === 'en' ? s.nomEn : s.nom);
 
 // ---------------------------------------------------------------------------
 // Hasard reproductible (pour que l'animation et les tests voient la même chose)
@@ -243,9 +248,13 @@ export function trajet(fMHz = 1800, pas = 0.5, antennes = ANTENNES): Position[] 
 /** Format français à `d` décimales. */
 export const fr = (x: number, d = 0) => x.toLocaleString('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d });
 
-/** Longueur d'onde lisible : « 12,3 cm », « 3 m », « 1,15 cm ». */
-export function lisibleLongueur(m: number): string {
-  if (m >= 1) return `${fr(m, m < 10 ? 1 : 0)} m`;
+/** Nombre à `d` décimales dans le format de la langue (« 12,3 » ou « 12.3 »). */
+export const nombre = (x: number, d = 0, langue: Langue = 'fr') =>
+  x.toLocaleString(langue === 'en' ? 'en-GB' : 'fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d });
+
+/** Longueur d'onde lisible : « 12,3 cm », « 3 m », « 1,15 cm » (en anglais : « 12.3 cm »). */
+export function lisibleLongueur(m: number, langue: Langue = 'fr'): string {
+  if (m >= 1) return `${nombre(m, m < 10 ? 1 : 0, langue)} m`;
   const cm = m * 100;
-  return `${fr(cm, cm < 10 ? 2 : 1)} cm`;
+  return `${nombre(cm, cm < 10 ? 2 : 1, langue)} cm`;
 }

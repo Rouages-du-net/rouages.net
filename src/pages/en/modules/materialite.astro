@@ -1,0 +1,366 @@
+---
+// Traduction anglaise du module « La matérialité du numérique »
+// (src/pages/modules/materialite.astro). Mêmes faits, mêmes sources et mêmes
+// dates que l'original : à mettre à jour en même temps que lui. Textes anglais
+// des animations : src/data/materialite.ts (TRAJET_EN, PIECES_EN…) et les
+// composants eux-mêmes. Voir docs/TRADUCTION.md.
+import Illustration from '../../../components/Illustration.astro';
+import EnConstruction from '../../../components/EnConstruction.astro';
+import Base from '../../../layouts/Base.astro';
+import Etape from '../../../components/Etape.astro';
+import Terme from '../../../components/Terme.astro';
+import SelecteurNiveau from '../../../components/SelecteurNiveau.astro';
+import Sources from '../../../components/Sources.astro';
+import MiseAJour from '../../../components/MiseAJour.astro';
+import Frise from '../../../components/Frise.astro';
+import ModeLecture from '../../../components/ModeLecture.astro';
+import EnBref from '../../../components/EnBref.astro';
+import Trajet from '../../../components/animations/materialite/Trajet.astro';
+import Electricite from '../../../components/animations/materialite/Electricite.astro';
+import Telephone from '../../../components/animations/materialite/Telephone.astro';
+import Estimations from '../../../components/animations/materialite/Estimations.astro';
+import Dechets from '../../../components/animations/materialite/Dechets.astro';
+import TesteToi from '../../../components/TesteToi.astro';
+
+// Faits sourcés : voir docs/sources/materialite.md.
+const etapes = [
+  { ancre: 'cables', court: 'Where does your message go?' },
+  { ancre: 'centres', court: 'The computing factory' },
+  { ancre: 'telephone', court: 'Before it is switched on' },
+  { ancre: 'combien', court: 'One request: how much?' },
+  { ancre: 'apres', court: 'And afterwards?' },
+  { ancre: 'bilan', court: 'Key points', pastille: '✓' },
+];
+---
+<Base
+  title="The material side of digital technology"
+  description="Submarine cables, data centres, electricity, water, metals, waste: what digital technology really weighs, with sourced and dated figures, and why they vary so much."
+>
+  <p class="tag" data-pagefind-ignore>How it works<EnConstruction /></p>
+  <h1>The material side of digital technology</h1>
+  <MiseAJour date="2026-11-29" evolutif="Eagle S trial, IEA and company figures" />
+  <p class="chapo seulement-debut">
+    Digital technology is not “in the cloud”. Your message travels through cables at the bottom of the oceans. Your
+    photos sleep on disks that drink electricity and water. Your phone contains metals mined in the Congo or in
+    China, and will one day become waste. This module follows these objects, with figures, and says each time
+    where a figure comes from and what it counts.
+  </p>
+
+  <EnBref>
+    <p>
+      Digital technology looks weightless, but it rests on objects: cables at the bottom of the oceans, data
+      centres that use electricity and water, devices made with metals mined far away, and waste at the end.
+      The module follows this path, from your message to the bin. It also shows why figures for the footprint of
+      digital technology vary so much: they do not all count the same thing. What weighs most is often making the
+      devices: keeping them for a long time is the step that matters most.
+    </p>
+    <ol start="0">
+      <li><a href="#cables">Where does your message go?</a>: which way does a message sent to the other side of the world really travel?</li>
+      <li><a href="#centres">The computing factory</a>: how much electricity and water do data centres use?</li>
+      <li><a href="#telephone">What a phone weighs before it is switched on</a>: why does making it weigh more than using it?</li>
+      <li><a href="#combien">One request: how much?</a>: why do published figures vary from 1 to more than 100?</li>
+      <li><a href="#apres">And afterwards?</a>: what becomes of our devices, and what can we do about it?</li>
+    </ol>
+  </EnBref>
+
+  <div class="reglages" data-pagefind-ignore>
+    <SelecteurNiveau />
+    <ModeLecture />
+    <p class="tag" data-pagefind-ignore>Choose your level and how you want to read: you can change at any time.</p>
+  </div>
+
+  <Frise etapes={etapes} />
+
+  <!-- Étape 0 -->
+  <Etape numero={0} titre="Where does your message go?" ancre="cables">
+    <div slot="observer">
+      <p>
+        Click “Next” to follow your message, step by step, from Paris to Lagos by way of Marseille. At each place,
+        read what happens. Notice that the message does not go through space: it travels in optical fibres, under
+        the roads and then at the bottom of the sea, and a cut cable can take weeks to repair.
+      </p>
+    </div>
+    <Trajet slot="animation" />
+    <p slot="decouverte">
+      You send a message from Paris to Lagos. It does not go through space: it rushes through optical fibres,
+      under the roads to the coast, for example to Marseille, then along the seabed to Nigeria. The animation
+      follows this simplified route: in reality, several paths are possible. More than 1.5 million kilometres of
+      <Terme id="cable-sous-marin">submarine cables</Terme> are in service between the continents.
+    </p>
+    <div slot="curieux">
+      <Illustration id="cables-sous-marins" />
+      <p>
+      Out at sea, a cable is no thicker than a garden hose. It is simply laid on the seabed. There are about two
+      hundred faults a year, two thirds of them caused by fishing and anchors. To repair them, there are some sixty
+      cable ships in the world. In 2024, a repair took 51 days on average: the time needed to get permits and a ship.
+    </p>
+    </div>
+    <p slot="ingenieur">
+      The tech giants (Google, Meta, Microsoft, Amazon) accounted for 75% of the used capacity of cables in 2025,
+      and they pay for more and more of them. Around Africa, the core of the 2Africa cable (45,000 km, more than
+      33 countries) was completed in November 2025. The module <a href="/en/modules/entree-a-la-page/#voyage">From Enter to the page</a>
+      follows the packets along this path.
+    </p>
+    <div slot="histoire">
+      <p>
+        In February 2024, three cables were damaged in the Red Sea, very probably by the anchor of a cargo ship hit
+        by a Houthi missile. On 25 December 2024, in the Baltic Sea, the oil tanker <em>Eagle S</em> was accused of
+        breaking cables by dragging its anchor; Russia denies any involvement. As of 29 November 2026: the Helsinki
+        district court had ruled in October 2025 that it had no jurisdiction, but the court of appeal revived the
+        case on 27 August 2026. In October 2026, the crew and the shipowner asked for leave to appeal to the
+        Supreme Court; as of 20 December 2026, no decision has been published. The three officers have left Finland.
+      </p>
+    </div>
+    <p slot="mythes">
+      <strong>“The internet goes through satellites.”</strong> According to FCC figures quoted by TeleGeography,
+      satellites carry only 0.37% of the international capacity of the United States. And <strong>“sharks eat the
+      cables”</strong>: no faults were caused by bites between 2007 and 2014, according to the International Cable
+      Protection Committee.
+    </p>
+    <p slot="retenir">
+      The internet goes mostly through optical fibre cables, under roads and at the bottom of the oceans, not
+      through satellites. These cables break often, mostly because of fishing and anchors, and repairing them
+      takes time.
+    </p>
+  </Etape>
+
+  <!-- Étape 1 -->
+  <Etape numero={1} titre="The computing factory" ancre="centres">
+    <div slot="observer">
+      <p>
+        Choose the scale: “the world” or “France”. Compare the length of the bars from one year to the next and
+        read the note beside each value: an estimate for a past year, or a scenario for the future. Notice that
+        data centres’ consumption is climbing fast, and that projections depend a lot on assumptions.
+      </p>
+    </div>
+    <Electricite slot="animation" />
+    <p slot="decouverte">
+      The “cloud” is made of <Terme id="datacenter">data centres</Terme>: buildings full of computers switched on
+      day and night, which have to be powered and cooled. In 2025, they used nearly 500 TWh (485 according to the
+      IEA): a little over 1.5% of the world’s electricity, up more than 15% in a year.
+    </p>
+    <p slot="curieux">
+      This figure includes everything: messaging, videos, websites, storing your photos. AI does not yet make up
+      most of it, but it is what pushes the curve up: the IEA expects it to double by 2030. And the average hides
+      big differences. Some regions concentrate data centres, to the point of straining their electricity grid.
+    </p>
+    <div slot="ingenieur">
+      <p>
+        Water is used for cooling. You have to tell apart water withdrawn, water returned and water
+        <em>consumed</em> (evaporated). Google, which publishes all three, reports about 41 billion litres
+        consumed in 2025 (data centres and offices), up 34%; sites cooled by air use almost none. Water
+        “offset” elsewhere does not go back to the basin it was taken from.
+      </p>
+      <p>
+        The figures for France are model estimates (inventory and extrapolation), and the projections of ADEME
+        (the French environment agency) and RTE (the operator of the French power grid) do not measure the same
+        thing: always say which scenario.
+      </p>
+    </div>
+    <p slot="mythes">
+      <strong>“My data is in France.”</strong> According to ADEME, more than half of what people in France use
+      online is hosted in data centres abroad. See also the fact sheet <a
+      href="/vrai-ou-faux/cloud-dematerialise/" hreflang="fr"><span lang="fr">« Le cloud, c'est dématérialisé »</span></a>
+      (“the cloud is immaterial”, in French).
+    </p>
+    <p slot="retenir">
+      The “cloud” is buildings full of computers switched on day and night, which use electricity, and water to
+      cool down. Their consumption is rising fast, driven by AI, and weighs most where these centres are
+      concentrated.
+    </p>
+  </Etape>
+
+  <!-- Étape 2 -->
+  <Etape numero={2} titre="What a phone weighs before it is switched on" ancre="telephone">
+    <div slot="observer">
+      <p>
+        Click on the parts of the phone, one by one. On the right, read what they are made of and where it comes
+        from. Notice that even before it is switched on, your phone has already required mines, factories and
+        transport all over the world.
+      </p>
+    </div>
+    <Telephone slot="animation" />
+    <p slot="decouverte">
+      Your phone has already made most of its footprint before you switch it on: mining the metals, etching the
+      chips, assembling, transporting. For a smartphone, manufacturing accounts for the vast majority of its carbon
+      footprint (99% according to ADEME).
+    </p>
+    <p slot="curieux">
+      In France, making devices accounts for 60% of the carbon footprint of digital technology, using them 40%;
+      end-user devices (phones, computers, televisions) make up half of it (ADEME and Arcep, the French telecoms
+      regulator, 2022 data). Click on the parts of the phone to see where their materials come from.
+    </p>
+    <p slot="ingenieur">
+      ADEME put digital technology at 2.5% of France’s carbon footprint (2020 data), then at 4.4% (2022 data). This
+      jump comes mostly from a change of method: data centres located abroad are now counted. A good example of a
+      figure that “moves” without reality having changed that much.
+    </p>
+    <p slot="mythes">
+      <strong>“Cobalt is used mostly in our phones.”</strong> It is used mostly in batteries, and more and more in
+      those of electric cars. And <strong>rare earths are not rare</strong>: it is deposits worth mining that are.
+    </p>
+    <p slot="retenir">
+      Most of a phone’s footprint comes from making it: mining the metals, etching the chips, assembling,
+      transporting. A figure can also change because the way of counting it has changed.
+    </p>
+  </Etape>
+
+  <!-- Étape 3 -->
+  <Etape numero={3} titre="One request: how much?" ancre="combien">
+    <div slot="observer">
+      <p>
+        Choose an action in the “Action” list (a search, a question to an assistant, a video…). Compare the
+        estimates: the bar shows the energy per action, on a scale where each third of the width is worth ten
+        times more. Under each figure, read the year, who publishes it and the scope. That is where the
+        explanation for the gaps is hiding.
+      </p>
+    </div>
+    <Estimations slot="animation" />
+    <p slot="decouverte">
+      How much does a search cost, or a question to a chatbot, or an hour of video? Published figures vary from 1
+      to more than 100. Is someone wrong? Not necessarily: they do not all count the same thing.
+    </p>
+    <div slot="curieux">
+      <p>
+        Five reasons make the figures vary: <strong>the scope</strong> (the server alone, or also the network, your
+        screen, making the chips); <strong>the year</strong> (efficiency improves fast); <strong>the
+        electricity</strong> (coal, or nuclear and renewables); <strong>the task</strong> (a short answer, an image,
+        an agent that chains steps together); and <strong>who publishes</strong> (the company itself, or researchers
+        with no access to the servers).
+      </p>
+    </div>
+    <p slot="ingenieur">
+      For the share of digital technology in world emissions, a 2021 review (Freitag et al.) gives 2.1 to 3.9% after
+      correcting the published estimates; Arcep uses “3 to 4%”. The researchers Sasha Luccioni and Emma Strubell,
+      with Yacine Jernite, showed that a general-purpose “do-it-all” generative model costs much more than a
+      specialised model for the same task.
+    </p>
+    <p slot="mythes">
+      <strong>“An hour of video is like kilometres in a car.”</strong> This figure came from a conversion error,
+      corrected in 2020: see the <a href="/vrai-ou-faux/streaming-voiture/" hreflang="fr"><span lang="fr">Vrai ou
+      faux</span></a> fact sheet (“true or false”, in French). And deleting your old emails changes very little: see <a
+      href="/vrai-ou-faux/supprimer-mails/" hreflang="fr"><span lang="fr">Supprimer ses vieux mails</span></a> (in French).
+    </p>
+    <p slot="retenir">
+      Figures for the footprint of a search or a question to an AI vary enormously because they do not count the
+      same thing. Before believing a figure, ask yourself: who publishes it, in which year, and what is counted?
+    </p>
+  </Etape>
+
+  <!-- Étape 4 -->
+  <Etape numero={4} titre="And afterwards?" ancre="apres">
+    <div slot="observer">
+      <p>
+        First look at the band showing the world’s electronic waste: only a small part is recycled in a documented
+        way. Then move the “I keep my phone for” slider and read the line below: the longer you keep your phone,
+        the lower the footprint of making it per year of use.
+      </p>
+    </div>
+    <Dechets slot="animation" />
+    <p slot="decouverte">
+      Every device ends up as waste. In 2022, the world produced 62 million tonnes of electronic waste: 7.8 kg per
+      person. Only a small part is recycled in a documented way. The step that matters most? Keeping your devices
+      for a long time.
+    </p>
+    <p slot="curieux">
+      This waste is not mostly phones: phones, laptops and routers make up about 8% of the total, far behind small
+      appliances (toys, vacuum cleaners, e-cigarettes…). Europe produces the most waste per person (17.6 kg) and
+      recycles the most of it (42.8%); in Africa, official collection is below 1%.
+    </p>
+    <p slot="ingenieur">
+      About 18 million tonnes go through the informal sector: taking devices apart by hand, without protection,
+      burning cables, acid baths. According to the UN, long-term exposure affects pregnant women and children
+      disproportionately. But this sector also repairs: in Accra, Lagos or Nairobi, repairers extend the life of
+      devices.
+    </p>
+    <div slot="histoire">
+      <p>
+        Agbogbloshie, in Accra, was presented as the “world’s largest electronic waste dump”. The researchers Maja
+        van der Velden and Martin Oteng-Ababio took this myth apart: a scrapyard of less than half a square
+        kilometre, where people mostly took apart cars and metals. The site was razed in July 2021; some 10,000
+        scrap workers worked there. The dangers, though, were very real: burnt cables, lead, mercury.
+      </p>
+    </div>
+    <p slot="mythes">
+      <strong>“What isn’t recycled is thrown away.”</strong> The 22.3% recycled is what is <em>documented</em>:
+      part of the rest is repaired, resold or recycled outside the official channels. See the fact sheet <a
+      href="/vrai-ou-faux/agbogbloshie/" hreflang="fr"><span lang="fr">Agbogbloshie</span></a> (in French).
+    </p>
+    <p slot="retenir">
+      The world produces a huge amount of electronic waste, and only a small part is recycled in a documented way.
+      Some of it is taken apart by hand, in dangerous conditions, but also repaired. The step that matters most is
+      keeping your devices for a long time.
+    </p>
+  </Etape>
+
+  <section class="final" id="bilan" data-ecran aria-labelledby="titre-final">
+    <h2 id="titre-final">Key points</h2>
+    <ol class="questions">
+      <li><strong>Digital technology is material</strong>: cables, buildings, electricity, water, metals, waste.</li>
+      <li><strong>Data centres</strong> use a little over 1.5% of the world’s electricity (2025), and AI is pushing the curve up.</li>
+      <li><strong>Making devices weighs more than using them</strong>: 60% of the footprint of digital technology in France.</li>
+      <li><strong>A figure without a scope means nothing</strong>: who publishes it, in which year, and what does it count?</li>
+      <li><strong>The step that matters</strong>: buying fewer devices and keeping them longer.</li>
+    </ol>
+    <p>
+      To go further (in French): the <a href="/vrai-ou-faux/" hreflang="fr"><span lang="fr">Vrai ou faux ?</span></a>
+      fact sheets on the cloud, emails, streaming and Agbogbloshie, and <a href="/modules/ia-texte/#fabrication"
+      hreflang="fr"><span lang="fr">Les IA qui écrivent</span></a> (“AIs that write”) for the energy and water used by AI.
+    </p>
+
+  <TesteToi slug="materialite" />
+
+  <Sources
+    verifie="2026-11-29"
+    sources={[
+      { auteur: 'TeleGeography', titre: 'Submarine Cable Frequently Asked Questions', url: 'https://www2.telegeography.com/submarine-cable-faqs-frequently-asked-questions', archive: 'https://web.archive.org/web/20261130104356/https://www2.telegeography.com/submarine-cable-faqs-frequently-asked-questions', type: 'site', annee: 2026, langue: 'en' },
+      { auteur: 'M. Brookes', titre: 'Written response to the U.S.-China Economic and Security Review Commission (cable ships)', url: 'https://www.uscc.gov/sites/default/files/2026-04/Rear_Admiral_Mike_Brookes_Question_for_the_Record_Response.pdf', archive: 'https://web.archive.org/web/20261024201402/https://www.uscc.gov/sites/default/files/2026-04/Rear_Admiral_Mike_Brookes_Question_for_the_Record_Response.pdf', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'E. Luoma (Reuters, Insurance Journal)', titre: 'Finnish Court Dismisses Case Against Crew in Baltic Sea Cable Breach Trial', url: 'https://www.insurancejournal.com/news/international/2025/10/03/842354.htm', archive: 'https://web.archive.org/web/20251016092728/https://www.insurancejournal.com/news/international/2025/10/03/842354.htm', type: 'presse', annee: 2025, langue: 'en' },
+      { auteur: 'A. Martin (The Record)', titre: 'Finland appeals court revives case against Eagle S officers over cable breaks', url: 'https://therecord.media/finland-appeals-court-revives-case-against-eagle-s', archive: 'https://web.archive.org/web/20261123061229/https://therecord.media/finland-appeals-court-revives-case-against-eagle-s', type: 'presse', annee: 2026, langue: 'en' },
+      { auteur: 'International Energy Agency', titre: 'Energy and AI in East Asia (repeats the global framing of Energy and AI)', url: 'https://iea.blob.core.windows.net/assets/431d7d22-039e-46d3-9832-090a8b4075fc/EnergyandAIinEastAsia.pdf', archive: 'https://web.archive.org/web/20260418051205/https://iea.blob.core.windows.net/assets/431d7d22-039e-46d3-9832-090a8b4075fc/EnergyandAIinEastAsia.pdf', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'N. Kauf (IEA)', titre: 'Key questions on energy and AI (presentation, Asia Clean Energy Forum)', url: 'https://asiacleanenergyforum.adb.org/wp-content/uploads/2026/06/Key-questions-on-energy-and-AI.pdf', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'T. Brilland et al. (ADEME)', titre: 'Évaluation de l’impact environnemental du numérique en France, mise à jour de l’étude ADEME-Arcep (assessing the environmental impact of digital technology in France, update of the ADEME-Arcep study)', url: 'https://ecoresponsable.numerique.gouv.fr/docs/2024/etude-ademe-impacts-environnementaux-numerique.pdf', archive: 'https://web.archive.org/web/20261022142043/https://ecoresponsable.numerique.gouv.fr/docs/2024/etude-ademe-impacts-environnementaux-numerique.pdf', type: 'primaire', annee: 2025 },
+      { auteur: 'CLIK consortium for ADEME', titre: 'Prospective d’évolution des consommations des centres de données en France de 2024 à 2060 (outlook for data centre consumption in France from 2024 to 2060; final report and summary, ADEME library)', url: 'https://librairie.ademe.fr/energies/8910-prospective-d-evolution-des-consommations-des-data-centers-a-court-moyen-et-long-terme-de-2024-a-2060.html', archive: 'https://web.archive.org/web/20261209082923/https://librairie.ademe.fr/energies/8910-prospective-d-evolution-des-consommations-des-data-centers-a-court-moyen-et-long-terme-de-2024-a-2060.html', type: 'primaire', annee: 2026 },
+      { auteur: 'RTE', titre: 'Bilan prévisionnel 2025 (2025 outlook report; press conference)', url: 'https://assets.rte-france.com/prod/public/2025-12/BP2025-conference-presse-slides.pdf', archive: 'https://web.archive.org/web/20251211032105/https://assets.rte-france.com/prod/public/2025-12/BP2025-conference-presse-slides.pdf', type: 'primaire', annee: 2025 },
+      { auteur: 'Google', titre: '2025 Environmental Report', url: 'https://www.gstatic.com/gumdrop/sustainability/google-2025-environmental-report.pdf', archive: 'https://web.archive.org/web/20261125124112/https://www.gstatic.com/gumdrop/sustainability/google-2025-environmental-report.pdf', type: 'primaire', annee: 2025, langue: 'en' },
+      { auteur: 'Focus Taiwan (CNA)', titre: 'TSMC buying trucked-in water in preparation for supply shortages', url: 'https://focustaiwan.tw/society/202102230022', archive: 'https://web.archive.org/web/20260515014521/https://focustaiwan.tw/society/202102230022', type: 'presse', annee: 2021, langue: 'en' },
+      { auteur: 'E. Feng (NPR)', titre: 'Epic drought in Taiwan pits farmers against high-tech factories for water', url: 'https://laist.com/news/npr-news/epic-drought-in-taiwan-pits-farmers-against-high-tech-factories-for-water', type: 'presse', annee: 2023, langue: 'en' },
+      { auteur: 'TSMC', titre: '2024 Annual Report, p. 159 (water)', url: 'https://investor.tsmc.com/static/annualReports/2024/english/ebook/files/basic-html/page159.html', archive: 'https://web.archive.org/web/20261028155338/https://investor.tsmc.com/static/annualReports/2024/english/ebook/files/basic-html/page159.html', type: 'primaire', annee: 2025, langue: 'en' },
+      { auteur: 'USGS', titre: 'Mineral Commodity Summaries 2026: Cobalt', url: 'https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-cobalt.pdf', archive: 'https://web.archive.org/web/20261111023908/https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-cobalt.pdf', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'Cobalt Institute', titre: 'Cobalt Market Report 2025', url: 'https://www.cobaltinstitute.org/resource/cobalt-market-report-2025/', archive: 'https://web.archive.org/web/20260607223942/https://www.cobaltinstitute.org/resource/cobalt-market-report-2025/', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'A. L. Gulley', titre: 'China, the Democratic Republic of the Congo, and artisanal cobalt mining from 2000 through 2020 (PNAS 120), abstract', url: 'https://doi.org/10.1073/pnas.2212037120', archive: 'https://web.archive.org/web/20261223110702/https://doi.org/10.1073/pnas.2212037120', type: 'recherche', annee: 2023, langue: 'en' },
+      { auteur: 'Amnesty International', titre: 'Exposed: Child labour behind smart phone and electric car batteries', url: 'https://www.amnesty.org/en/latest/news/2016/01/child-labour-behind-smart-phone-and-electric-car-batteries/', archive: 'https://web.archive.org/web/20261126204117/https://www.amnesty.org/en/latest/news/2016/01/Child-labour-behind-smart-phone-and-electric-car-batteries/', type: 'site', annee: 2016, langue: 'en' },
+      { auteur: 'USGS', titre: 'Mineral Commodity Summaries 2026: Rare Earths', url: 'https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-rare-earths.pdf', archive: 'https://web.archive.org/web/20261124010856/https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-rare-earths.pdf', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'USGS', titre: 'Mineral Commodity Summaries 2026: Tantalum', url: 'https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-tantalum.pdf', archive: 'https://web.archive.org/web/20261024135026/https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-tantalum.pdf', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'M. Pronczuk (AP)', titre: 'UN experts say Rwanda supported rebels in Congo and smuggled minerals at “unprecedented levels”', url: 'https://www.ksat.com/news/world/2025/07/04/un-experts-say-rwanda-supported-rebels-in-congo-and-smuggled-minerals-at-unprecedented-levels/', archive: 'https://web.archive.org/web/20261027235317/https://www.ksat.com/news/world/2025/07/04/un-experts-say-rwanda-supported-rebels-in-congo-and-smuggled-minerals-at-unprecedented-levels/', type: 'presse', annee: 2025, langue: 'en' },
+      { auteur: 'ADEME', titre: 'Impact CO₂, smartphone (ADEME’s carbon footprint calculator)', url: 'https://impactco2.fr/outils/numerique/smartphone', archive: 'https://web.archive.org/web/20260807130007/https://impactco2.fr/outils/numerique/smartphone', type: 'primaire', annee: 2025 },
+      { auteur: 'U. Hölzle (Google)', titre: 'Powering a Google search', url: 'https://googleblog.blogspot.com/2009/01/powering-google-search.html', archive: 'https://web.archive.org/web/20261129123600/https://googleblog.blogspot.com/2009/01/powering-google-search.html', type: 'primaire', annee: 2009, langue: 'en' },
+      { auteur: 'J. You (Epoch AI)', titre: 'How much energy does ChatGPT use?', url: 'https://epoch.ai/gradient-updates/how-much-energy-does-chatgpt-use', archive: 'https://web.archive.org/web/20261123012949/https://epoch.ai/gradient-updates/how-much-energy-does-chatgpt-use', type: 'recherche', annee: 2025, langue: 'en' },
+      { auteur: 'S. Altman', titre: 'The Gentle Singularity', url: 'https://blog.samaltman.com/the-gentle-singularity', archive: 'https://web.archive.org/web/20261122133619/https://blog.samaltman.com/the-gentle-singularity', type: 'primaire', annee: 2025, langue: 'en' },
+      { auteur: 'A. Vahdat, J. Dean (Google)', titre: 'How much energy does Google’s AI use? We did the math', url: 'https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference', archive: 'https://web.archive.org/web/20261130012401/https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference', type: 'primaire', annee: 2025, langue: 'en' },
+      { auteur: 'Mistral AI', titre: 'Our contribution to a global environmental standard for AI', url: 'https://mistral.ai/news/our-contribution-to-a-global-environmental-standard-for-ai', archive: 'https://web.archive.org/web/20261123012953/https://mistral.ai/news/our-contribution-to-a-global-environmental-standard-for-ai/', type: 'primaire', annee: 2025, langue: 'en' },
+      { auteur: 'A. S. Luccioni, Y. Jernite, E. Strubell', titre: 'Power Hungry Processing: Watts Driving the Cost of AI Deployment?, abstract', url: 'https://arxiv.org/abs/2311.16863', archive: 'https://web.archive.org/web/20261124081824/https://arxiv.org/abs/2311.16863', type: 'recherche', annee: 2023, langue: 'en' },
+      { auteur: 'G. Kamiya (Carbon Brief)', titre: 'Factcheck: What is the carbon footprint of streaming video on Netflix?', url: 'https://www.carbonbrief.org/factcheck-what-is-the-carbon-footprint-of-streaming-video-on-netflix/', archive: 'https://web.archive.org/web/20261125030149/https://www.carbonbrief.org/factcheck-what-is-the-carbon-footprint-of-streaming-video-on-netflix?', type: 'presse', annee: 2020, langue: 'en' },
+      { auteur: 'D. Molloy (BBC News)', titre: 'Climate change: Can sending fewer emails really save the planet?', url: 'https://www.bbc.com/news/technology-55002423', archive: 'https://web.archive.org/web/20261012162558/https://www.bbc.com/news/technology-55002423', type: 'presse', annee: 2020, langue: 'en' },
+      { auteur: 'C. Freitag et al.', titre: 'The real climate and transformative impact of ICT (Patterns 2-9), abstract', url: 'https://doi.org/10.1016/j.patter.2021.100340', type: 'recherche', annee: 2021, langue: 'en' },
+      { auteur: 'Arcep', titre: 'L’empreinte environnementale du numérique (the environmental footprint of digital technology)', url: 'https://www.arcep.fr/la-regulation/grands-dossiers-thematiques-transverses/lempreinte-environnementale-du-numerique.html', archive: 'https://web.archive.org/web/20261125233646/https://www.arcep.fr/la-regulation/grands-dossiers-thematiques-transverses/lempreinte-environnementale-du-numerique.html', type: 'site' },
+      { auteur: 'C. P. Baldé et al. (UNITAR, ITU)', titre: 'Rapport mondial sur les déchets d’équipements électriques et électroniques 2024 (Global E-waste Monitor 2024, French edition)', url: 'https://ewastemonitor.info/wp-content/uploads/2024/12/GEM_2024_FR_28_NOV-web.pdf', archive: 'https://web.archive.org/web/20260920023747/https://ewastemonitor.info/wp-content/uploads/2024/12/GEM_2024_FR_28_NOV-web.pdf', type: 'primaire', annee: 2024 },
+      { auteur: 'M. van der Velden, M. Oteng-Ababio', titre: 'Six myths about electronic waste in Agbogbloshie, Ghana (Africa Is a Country)', url: 'https://africasacountry.com/2019/03/six-myths-about-electronic-waste-in-agbogbloshie-ghana', archive: 'https://web.archive.org/web/20260712150057/https://africasacountry.com/2019/03/six-myths-about-electronic-waste-in-agbogbloshie-ghana', type: 'recherche', annee: 2019, langue: 'en' },
+      { auteur: 'T. Ngnenbe, J. Bediako Koomson (Daily Graphic)', titre: 'Agbogbloshie reclaimed land under siege', url: 'https://www.graphic.com.gh/news/general-news/ghana-news-agbogbloshie-reclaimed-land-under-siege-scrap-dealers-onion-sellers-occupy-80-acre-land.html', archive: 'https://web.archive.org/web/20250207060215/https://www.graphic.com.gh/news/general-news/ghana-news-agbogbloshie-reclaimed-land-under-siege-scrap-dealers-onion-sellers-occupy-80-acre-land.html', type: 'presse', annee: 2025, langue: 'en' },
+      { auteur: 'International Energy Agency', titre: 'Key Questions on Energy and AI', url: 'https://iea.blob.core.windows.net/assets/3179f7f8-01f6-4dd6-bffa-c9f7b73f1dc9/KeyQuestionsonEnergyandAI.pdf', archive: 'https://web.archive.org/web/20261115221956/https://iea.blob.core.windows.net/assets/3179f7f8-01f6-4dd6-bffa-c9f7b73f1dc9/KeyQuestionsonEnergyandAI.pdf', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'Google', titre: '2026 Environmental Report', url: 'https://sustainability.google/reports/google-2026-environmental-report/', archive: 'https://web.archive.org/web/20261122133703/https://sustainability.google/reports/google-2026-environmental-report/', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'STT (via sss.fi)', titre: 'Hovin mukaan Suomella onkin toimivalta Eagle S -kaapelirikkoasiassa – nyt asiassa haetaan valituslupaa korkeimmalta oikeudelta (appeal court says Finland has jurisdiction in the Eagle S cable case; leave to appeal now sought from the Supreme Court; 29 October 2026)', url: 'https://www.sss.fi/2026/10/hovin-mukaan-suomella-onkin-toimivalta-eagle-s-kaapelirikkoasiassa-nyt-asiassa-haetaan-valituslupaa-korkeimmalta-oikeudelta/', archive: 'https://web.archive.org/web/20261110033801/https://www.sss.fi/2026/10/hovin-mukaan-suomella-onkin-toimivalta-eagle-s-kaapelirikkoasiassa-nyt-asiassa-haetaan-valituslupaa-korkeimmalta-oikeudelta/', type: 'presse', annee: 2026, langue: 'fi' },
+      { auteur: 'Supreme Court of Finland', titre: 'Press releases (no decision on the Eagle S as of 20 December 2026)', url: 'https://korkeinoikeus.fi/fi/index/ajankohtaista/tiedotteet.html', type: 'primaire', annee: 2026, langue: 'fi' },
+    ]}
+  />
+  </section>
+</Base>
+
+<style>
+  .chapo { font-size: 1.15rem; max-width: var(--mesure); }
+  .reglages { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin: 2rem 0 2.5rem; }
+  .reglages .tag { margin: 0; }
+  .final { padding: 3.5rem 0 2rem; border-top: 1px solid var(--border); scroll-margin-top: 4.5rem; }
+  .final > p, .questions { max-width: var(--mesure); }
+  .questions li { margin-bottom: 0.5rem; }
+</style>

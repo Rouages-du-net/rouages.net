@@ -3,23 +3,39 @@
 // un serveur web statique fait correspondre le chemin de l'URL à un fichier
 // sous sa racine (/var/www/cours.example). Index, redirection, 404, et refus
 // de remonter avec « .. ». Calculs : src/lib/url.ts.
-import { FICHIERS, RACINE, URL_EXEMPLES } from '../../../data/client-serveur';
+// Bilingue (src/i18n) : textes du balisage selon l'adresse de la page, textes
+// du script selon <html lang>.
+import * as D from '../../../data/client-serveur';
+import { langueDe, traduire } from '../../../i18n';
+const langue = langueDe(Astro.url);
+const t = traduire(langue);
+const FICHIERS = langue === 'en' ? D.FICHIERS_EN : D.FICHIERS;
+const RACINE = langue === 'en' ? D.RACINE_EN : D.RACINE;
+const URL_EXEMPLES = langue === 'en' ? D.URL_EXEMPLES_EN : D.URL_EXEMPLES;
 ---
 <div class="anim arbo" data-arbo data-fichiers={JSON.stringify(FICHIERS)} data-racine={RACINE} data-exemples={JSON.stringify(URL_EXEMPLES)}>
   <div class="anim-repli">
-    <p>Sur le serveur, le site est un dossier, {RACINE}, qui contient :</p>
+    {t(<p>Sur le serveur, le site est un dossier, {RACINE}, qui contient :</p>, <p>On the server, the site is a folder, {RACINE}, which contains:</p>)}
     <ul>{FICHIERS.map((f) => <li><code>{f}</code></li>)}</ul>
+    {t(
     <p>
       L'URL https://cours.example/reseau/ports.html donne le fichier {RACINE}/reseau/ports.html. L'URL
       https://cours.example/reseau/ désigne un dossier : le serveur envoie son fichier index.html. Sans la barre
       finale, il redirige (code 301) vers /reseau/. Un fichier absent donne le code 404, et un chemin qui essaie de
       remonter au-dessus de la racine avec « .. » est refusé.
-    </p>
+    </p>,
+    <p>
+      The URL https://course.example/network/ports.html gives the file {RACINE}/network/ports.html. The URL
+      https://course.example/network/ points to a folder: the server sends its index.html file. Without the final
+      slash, it redirects (code 301) to /network/. A missing file gives code 404, and a path that tries to climb
+      above the root with “..” is refused.
+    </p>,
+    )}
   </div>
   <div class="anim-scene" hidden>
     <div class="anim-cadre deux">
       <div>
-        <label class="choix-url">URL demandée
+        <label class="choix-url">{t('URL demandée', 'Requested URL')}
           <select data-url-choix>
             {URL_EXEMPLES.map((u) => <option value={u}>{u.replace('https://', '')}</option>)}
           </select>
@@ -39,6 +55,8 @@ import { FICHIERS, RACINE, URL_EXEMPLES } from '../../../data/client-serveur';
 <script>
   import { activerScene } from '../../../lib/pasapas';
   import { cheminVersFichier, decouperUrl } from '../../../lib/url';
+  import { langueDocument, traduire } from '../../../i18n/navigateur';
+  const t = traduire(langueDocument());
 
   document.querySelectorAll<HTMLElement>('[data-arbo]').forEach((racineEl) => {
     activerScene(racineEl);
@@ -74,25 +92,25 @@ import { FICHIERS, RACINE, URL_EXEMPLES } from '../../../data/client-serveur';
       const brut = choix.value.replace(/^https?:\/\/[^/]+/, '').split('#')[0] || '/';
       const r = brut.includes('..') ? cheminVersFichier(racine, brut, fichiers) : cheminVersFichier(racine, u?.chemin ?? '/', fichiers);
       arbre.querySelectorAll('li').forEach((li) => li.classList.remove('trouve'));
-      const fragment = u?.fragment ? ` Le fragment #${u.fragment} n’est pas envoyé : le navigateur s’en sert pour aller au bon endroit de la page.` : '';
+      const fragment = u?.fragment ? t(` Le fragment #${u.fragment} n’est pas envoyé : le navigateur s’en sert pour aller au bon endroit de la page.`, ` The fragment #${u.fragment} is not sent: the browser uses it to go to the right place in the page.`) : '';
       if (r.statut === 200) {
         const rel = r.fichier.slice(racine.length + 1);
         arbre.querySelector(`[data-chemin="${rel}"]`)?.classList.add('trouve');
         q('[data-calcul]').textContent = `${racine} + ${u!.chemin} → ${r.fichier}`;
         q('[data-code]').textContent = '200 OK';
-        q('.anim-legende').textContent = (r.via === 'index' ? 'Le chemin désigne un dossier : le serveur envoie son fichier index.html.' : 'Le serveur colle le chemin de l’URL à la racine du site et envoie ce fichier.') + fragment;
+        q('.anim-legende').textContent = (r.via === 'index' ? t('Le chemin désigne un dossier : le serveur envoie son fichier index.html.', 'The path points to a folder: the server sends its index.html file.') : t('Le serveur colle le chemin de l’URL à la racine du site et envoie ce fichier.', 'The server sticks the URL’s path onto the site’s root and sends that file.')) + fragment;
       } else if (r.statut === 301) {
-        q('[data-calcul]').textContent = `${u!.chemin} est un dossier, pas un fichier`;
+        q('[data-calcul]').textContent = t(`${u!.chemin} est un dossier, pas un fichier`, `${u!.chemin} is a folder, not a file`);
         q('[data-code]').textContent = `301 Moved Permanently → ${r.vers}`;
-        q('.anim-legende').textContent = `C’est un dossier demandé sans barre finale : le serveur répond « c’est ailleurs » et le navigateur redemande ${r.vers}.`;
+        q('.anim-legende').textContent = t(`C’est un dossier demandé sans barre finale : le serveur répond « c’est ailleurs » et le navigateur redemande ${r.vers}.`, `It is a folder requested without a final slash: the server answers “it’s somewhere else” and the browser asks again for ${r.vers}.`);
       } else if (r.statut === 404) {
-        q('[data-calcul]').textContent = `${r.fichier} : introuvable`;
+        q('[data-calcul]').textContent = t(`${r.fichier} : introuvable`, `${r.fichier}: not found`);
         q('[data-code]').textContent = '404 Not Found';
-        q('.anim-legende').textContent = 'Aucun fichier ne correspond : le serveur répond 404. Le serveur marche, c’est la page qui n’existe pas.';
+        q('.anim-legende').textContent = t('Aucun fichier ne correspond : le serveur répond 404. Le serveur marche, c’est la page qui n’existe pas.', 'No file matches: the server answers 404. The server works; it is the page that doesn’t exist.');
       } else {
-        q('[data-calcul]').textContent = `« .. » : ${r.raison}`;
+        q('[data-calcul]').textContent = t(`« .. » : ${r.raison}`, `“..”: ${r.raison === 'chemin mal encodé' ? 'badly encoded path' : 'not allowed to climb above the root'}`);
         q('[data-code]').textContent = '403 Forbidden';
-        q('.anim-legende').textContent = 'Le chemin essaie de sortir du dossier du site, par exemple vers les fichiers du système : un serveur sérieux refuse. (Les navigateurs simplifient d’ailleurs « .. » avant d’envoyer la requête.)';
+        q('.anim-legende').textContent = t('Le chemin essaie de sortir du dossier du site, par exemple vers les fichiers du système : un serveur sérieux refuse. (Les navigateurs simplifient d’ailleurs « .. » avant d’envoyer la requête.)', 'The path tries to get out of the site’s folder, for example towards the system’s files: a well-run server refuses. (Browsers actually tidy away “..” before sending the request.)');
       }
     }
     choix.addEventListener('change', rendre);

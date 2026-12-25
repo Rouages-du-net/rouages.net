@@ -1,0 +1,117 @@
+---
+// Page d'un parcours guidé, en français (/parcours/<id>/) ou en anglais
+// (/en/paths/<id>/) : ses haltes dans l'ordre, la durée de chacune, ce qu'on
+// y gagne. Données et durées : src/data/parcours.ts. Les liens portent
+// ?parcours=<id> : le module affiche alors un bandeau « halte n sur N »
+// (composant BandeauParcours).
+import Base from '../layouts/Base.astro';
+import {
+  type Halte, type Parcours, dureeLisible, dureeParcours, etapesHalte, lienHalte, minutesHalte, textesHalte, textesParcours, titreModule,
+} from '../data/parcours';
+import type { Langue } from '../i18n';
+
+interface Props { parcours: Parcours; langue?: Langue }
+const { parcours: p, langue = 'fr' } = Astro.props;
+const en = langue === 'en';
+const t = <T,>(fr: T, anglais: T): T => (en ? anglais : fr);
+const textes = textesParcours(p, langue);
+const accueil = t('/parcours/', '/en/paths/');
+
+// Haltes regroupées par intertitre consécutif (thèmes du programme pour la SNT).
+const groupes: { titre?: string; haltes: { h: Halte; n: number }[] }[] = [];
+p.haltes.forEach((h, i) => {
+  const groupe = textesHalte(h, langue).groupe;
+  const dernier = groupes[groupes.length - 1];
+  if (dernier && dernier.titre === groupe) dernier.haltes.push({ h, n: i + 1 });
+  else groupes.push({ titre: groupe, haltes: [{ h, n: i + 1 }] });
+});
+const avecGroupes = groupes.some((g) => g.titre);
+const H = avecGroupes ? 'h3' : 'h2';
+const idGroupe = (i: number) => `groupe-${i + 1}`;
+const nbEtapes = (n: number) =>
+  t(n === 0 ? 'module entier' : n === 1 ? 'une étape' : `${n} étapes`, n === 0 ? 'whole module' : n === 1 ? 'one step' : `${n} steps`);
+---
+<Base
+  title={t(`${textes.titre} · Parcours guidé`, `${textes.titre} · Guided path`)}
+  description={t(`${textes.resume} Durée : ${dureeParcours(p)}.`, `${textes.resume} Time: ${dureeParcours(p, 'en')}.`)}
+>
+  <p class="tag" data-pagefind-ignore><a href={accueil}>{t('Parcours guidés', 'Guided paths')}</a></p>
+  <h1>{textes.titre}</h1>
+  <p class="meta"><span>⏱ {t(`${dureeParcours(p)} de lecture au niveau 🟢`, `${dureeParcours(p, 'en')} of reading at level 🟢`)}</span> · <span>{t(`${p.haltes.length} haltes`, `${p.haltes.length} stops`)}</span></p>
+  <p class="chapo">{textes.resume}</p>
+  <p class="public"><strong>{t('Pour qui :', 'Who for:')}</strong> {textes.public}</p>
+  <p><a class="commencer" href={lienHalte(p.haltes[0], p.id, langue)}>{t('Commencer le parcours →', 'Start the path →')}</a></p>
+
+  {groupes.map((g, gi) => (
+    <section class="groupe" aria-labelledby={g.titre ? idGroupe(gi) : undefined}>
+      {g.titre && <h2 id={idGroupe(gi)}>{g.titre}</h2>}
+      <ol class="haltes" start={g.haltes[0].n}>
+        {g.haltes.map(({ h, n }) => {
+          const etapes = etapesHalte(h, p.id, langue);
+          return (
+            <li class="halte">
+              <span class="numero" aria-hidden="true">{n}</span>
+              <H class="titre-halte">
+                <a href={lienHalte(h, p.id, langue)}>{titreModule(h.module, langue)}</a>
+              </H>
+              <p class="duree">⏱ {dureeLisible(minutesHalte(h, langue), langue)} · {nbEtapes(etapes.length)}</p>
+              <p>{textesHalte(h, langue).pourquoi}</p>
+              {etapes.length > 0 && (
+                <ul class="etapes">
+                  {etapes.map((e) => <li><a href={e.lien}>{e.titre}</a></li>)}
+                </ul>
+              )}
+            </li>
+          );
+        })}
+      </ol>
+    </section>
+  ))}
+
+  {textes.ensuite && (
+    <p class="ensuite">
+      <strong>{t('Et après ?', 'What next?')}</strong>{' '}
+      {textes.ensuite.enFrancais
+        ? <><a href={textes.ensuite.lien} hreflang="fr">{textes.ensuite.texte}</a> (in French)</>
+        : <a href={textes.ensuite.lien}>{textes.ensuite.texte}</a>}
+    </p>
+  )}
+  {t(
+    <p class="note">
+      Durées : lecture au niveau 🟢 à 200 mots par minute, plus 2 minutes par animation, sans les encarts repliés ;
+      comptez davantage aux niveaux 🟡 et 🔴. <a href="/parcours/">Tous les parcours</a>
+    </p>,
+    <p class="note">
+      Times: reading at level 🟢 at 200 words per minute, plus 2 minutes per animation, without the folded boxes;
+      allow more at levels 🟡 and 🔴. <a href="/en/paths/">All the paths</a>
+    </p>,
+  )}
+</Base>
+
+<style>
+  .tag a { color: inherit; }
+  .meta { margin: 0 0 1rem; font-family: var(--police-pixel); font-size: 0.8rem; color: var(--muted); }
+  .chapo { font-size: 1.15rem; max-width: var(--mesure); }
+  .public, .note, .ensuite { max-width: var(--mesure); }
+  .public, .note { color: var(--muted); font-size: 0.95rem; }
+  .commencer {
+    display: inline-block; padding: 0.45rem 0.9rem; border: 2px solid var(--fg); border-radius: 0.7rem;
+    background: var(--soleil); color: var(--sur-soleil); font-weight: 700; text-decoration: none; box-shadow: var(--ombre);
+  }
+  .commencer:hover, .commencer:focus-visible { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--fg); }
+  .groupe { margin-top: 2rem; }
+  .groupe h2 { margin-bottom: 0.6rem; }
+  .haltes { list-style: none; padding: 0; margin: 1rem 0 0; max-width: var(--mesure); }
+  .halte { position: relative; padding: 0 0 1.4rem 3rem; border-left: 2px dashed var(--border); margin-left: 1rem; }
+  .halte:last-child { border-left-color: transparent; }
+  .numero {
+    position: absolute; left: -1.05rem; top: 0; width: 2rem; height: 2rem; display: grid; place-items: center;
+    border: 2px solid var(--fg); border-radius: 50%; background: var(--card); font-family: var(--police-pixel); font-size: 0.85rem;
+  }
+  .titre-halte { margin: 0.1rem 0 0.2rem; font-size: 1.2rem; }
+  .duree { margin: 0 0 0.4rem; font-size: 0.9rem; color: var(--muted); }
+  .halte p { margin-top: 0; }
+  .etapes { margin: 0; padding-left: 1.2rem; }
+  .etapes li { margin-bottom: 0.2rem; }
+  .ensuite { margin-top: 2rem; }
+</style>

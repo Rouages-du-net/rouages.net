@@ -6,21 +6,30 @@
 // diminué de 1, nouvel en-tête Ethernet), puis remonte chez le serveur.
 // Données et explications : src/lib/couches.ts (testé). Sources :
 // docs/sources/couches.md.
-import { COUCHES_OSI, LIEUX, voyage } from '../../../lib/couches';
+// Bilingue (src/i18n) : textes du balisage selon l'adresse de la page, textes
+// du script selon <html lang>.
+import { langueDe, traduire } from '../../../i18n';
+import { couchesOsi, lieux, voyage } from '../../../lib/couches';
 
-const ETATS = voyage();
-const nomCouche = (n: number) => COUCHES_OSI.find((c) => c.n === n)!.nom;
+const langue = langueDe(Astro.url);
+const t = traduire(langue);
+const ETATS = voyage(langue);
+const LIEUX = lieux(langue);
+const COUCHES = couchesOsi(langue);
+const nomCouche = (n: number) => COUCHES.find((c) => c.n === n)!.nom;
 const PASTILLES = [7, 4, 3, 2, 1];
 const ecrireEnTetes = (e: (typeof ETATS)[number]) =>
-  e.enTetes.map((t) => `${t.titre} (couche ${t.couche}) : ${t.champs.map((c) => `${c.nom} ${c.valeur}`).join(' ; ')}`).join(' | ');
+  e.enTetes
+    .map((h) => `${h.titre} (${t('couche', 'layer')} ${h.couche})${t(' : ', ': ')}${h.champs.map((c) => `${c.nom} ${c.valeur}`).join(t(' ; ', '; '))}`)
+    .join(' | ');
 ---
 <div class="anim encapsulation" data-encapsulation data-etats={JSON.stringify(ETATS)}>
   <div class="anim-repli">
     <ol>
       {ETATS.map((e) => (
         <li>
-          <strong>{LIEUX[e.lieu]}, couche {e.couche} ({nomCouche(e.couche)})</strong> : {e.texte}
-          <br /><span class="repli-entetes">En-têtes, de l’extérieur vers l’intérieur : {ecrireEnTetes(e)}{e.bits && ` ; bits : ${e.bits}`}</span>
+          <strong>{LIEUX[e.lieu]}, {t('couche', 'layer')} {e.couche} ({nomCouche(e.couche)})</strong>{t(' : ', ': ')}{e.texte}
+          <br /><span class="repli-entetes">{t('En-têtes, de l’extérieur vers l’intérieur : ', 'Headers, from the outside in: ')}{ecrireEnTetes(e)}{e.bits && t(` ; bits : ${e.bits}`, `; bits: ${e.bits}`)}</span>
         </li>
       ))}
     </ol>
@@ -34,11 +43,14 @@ const ecrireEnTetes = (e: (typeof ETATS)[number]) =>
         {PASTILLES.map((n) => <li data-couche={n}>{n} · {nomCouche(n)}</li>)}
       </ol>
       <div class="colis" aria-hidden="true" data-colis></div>
-      <p class="anim-note">En-têtes simplifiés : quelques champs, sur des dizaines. Adresses et nom de domaine d’exemple, réservés à la documentation. En vrai, la plupart des sites passent par HTTPS : TLS chiffrerait la partie HTTP.</p>
+      <p class="anim-note">{t(
+        'En-têtes simplifiés : quelques champs, sur des dizaines. Adresses et nom de domaine d’exemple, réservés à la documentation. En vrai, la plupart des sites passent par HTTPS : TLS chiffrerait la partie HTTP.',
+        'Simplified headers: a few fields out of dozens. Example addresses and domain name, reserved for documentation. In real life, most sites use HTTPS: TLS would encrypt the HTTP part.',
+      )}</p>
       <div class="anim-commandes">
-        <button type="button" data-action="precedent">← Précédent</button>
-        <button type="button" data-action="suivant">Suivant →</button>
-        <button type="button" data-action="recommencer">↺ Recommencer</button>
+        <button type="button" data-action="precedent">{t('← Précédent', '← Previous')}</button>
+        <button type="button" data-action="suivant">{t('Suivant →', 'Next →')}</button>
+        <button type="button" data-action="recommencer">{t('↺ Recommencer', '↺ Start again')}</button>
         <span class="anim-compteur"></span>
       </div>
       <p class="anim-legende" aria-live="polite"></p>
@@ -48,7 +60,10 @@ const ecrireEnTetes = (e: (typeof ETATS)[number]) =>
 
 <script>
   import { activerScene, pasAPas } from '../../../lib/pasapas';
+  import { langueDocument, traduire } from '../../../i18n/navigateur';
   import type { EtatVoyage, EnTete } from '../../../lib/couches';
+
+  const t = traduire(langueDocument());
 
   document.querySelectorAll<HTMLElement>('[data-encapsulation]').forEach((racine) => {
     activerScene(racine);
@@ -56,13 +71,13 @@ const ecrireEnTetes = (e: (typeof ETATS)[number]) =>
     const colis = racine.querySelector<HTMLElement>('[data-colis]')!;
 
     // Chaque en-tête est une boîte qui contient la suivante : l'emballage se voit.
-    function boite(t: EnTete[], i: number): HTMLElement {
-      const e = t[i];
+    function boite(pile: EnTete[], i: number): HTMLElement {
+      const e = pile[i];
       const div = document.createElement('div');
       div.className = `boite boite-${e.cle}${e.nouveau ? ' nouveau' : ''}`;
       const titre = document.createElement('p');
       titre.className = 'boite-titre';
-      titre.textContent = `${e.titre} · couche ${e.couche}`;
+      titre.textContent = `${e.titre} · ${t('couche', 'layer')} ${e.couche}`;
       const dl = document.createElement('dl');
       for (const c of e.champs) {
         const ligne = document.createElement('div');
@@ -75,7 +90,7 @@ const ecrireEnTetes = (e: (typeof ETATS)[number]) =>
         dl.append(ligne);
       }
       div.append(titre, dl);
-      if (i + 1 < t.length) div.append(boite(t, i + 1));
+      if (i + 1 < pile.length) div.append(boite(pile, i + 1));
       return div;
     }
 
@@ -85,7 +100,7 @@ const ecrireEnTetes = (e: (typeof ETATS)[number]) =>
       if (e.bits) {
         const p = document.createElement('p');
         p.className = 'bits';
-        p.textContent = `Sur le câble : ${e.bits}`;
+        p.textContent = t(`Sur le câble : ${e.bits}`, `On the cable: ${e.bits}`);
         colis.append(p);
       }
       racine.querySelectorAll<HTMLElement>('[data-lieu]').forEach((li) => {

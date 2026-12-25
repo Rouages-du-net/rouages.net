@@ -1,0 +1,328 @@
+{
+  "modules": {
+    "adresses-ip": {
+      "titre": "IP addresses and masks",
+      "mots": 931,
+      "animations": 3,
+      "etapes": {
+        "ipv4": {
+          "titre": "An IPv4 address, four bytes",
+          "mots": 172,
+          "animations": 1
+        },
+        "ipv6": {
+          "titre": "IPv6: eight groups in hexadecimal",
+          "mots": 164,
+          "animations": 1
+        },
+        "masque": {
+          "titre": "The mask: where the network ends",
+          "mots": 205,
+          "animations": 1
+        },
+        "bilan": {
+          "titre": "Key points",
+          "mots": 144,
+          "animations": 0
+        }
+      }
+    },
+    "client-serveur": {
+      "titre": "Client and server: protocols, ports, URLs",
+      "mots": 1551,
+      "animations": 7,
+      "etapes": {
+        "qui-demande": {
+          "titre": "Who asks, who answers",
+          "mots": 150,
+          "animations": 1
+        },
+        "ports": {
+          "titre": "One address, several doors: ports",
+          "mots": 139,
+          "animations": 1
+        },
+        "url": {
+          "titre": "Reading a URL",
+          "mots": 144,
+          "animations": 1
+        },
+        "fichiers": {
+          "titre": "From URL to file",
+          "mots": 157,
+          "animations": 1
+        },
+        "trois-chemins": {
+          "titre": "One file, three paths",
+          "mots": 193,
+          "animations": 1
+        },
+        "transferts": {
+          "titre": "Transferring files: FTP, FTPS, SFTP",
+          "mots": 143,
+          "animations": 1
+        },
+        "http": {
+          "titre": "An HTTP conversation",
+          "mots": 160,
+          "animations": 1
+        },
+        "bilan": {
+          "titre": "Key points",
+          "mots": 170,
+          "animations": 0
+        }
+      }
+    },
+    "couches": {
+      "titre": "Network layers: OSI and TCP/IP",
+      "mots": 1841,
+      "animations": 2,
+      "etapes": {
+        "pourquoi": {
+          "titre": "Why layers?",
+          "mots": 121,
+          "animations": 0
+        },
+        "osi": {
+          "titre": "The seven layers of the OSI model",
+          "mots": 227,
+          "animations": 0
+        },
+        "tcp-ip": {
+          "titre": "The internet model: TCP/IP",
+          "mots": 108,
+          "animations": 0
+        },
+        "encapsulation": {
+          "titre": "Envelope inside envelope",
+          "mots": 195,
+          "animations": 1
+        },
+        "classer": {
+          "titre": "A layer for everything",
+          "mots": 128,
+          "animations": 1
+        },
+        "debords": {
+          "titre": "When the layers spill over",
+          "mots": 106,
+          "animations": 0
+        },
+        "histoire": {
+          "titre": "The Protocol Wars",
+          "mots": 115,
+          "animations": 0
+        },
+        "carte": {
+          "titre": "Each layer on the site",
+          "mots": 344,
+          "animations": 0
+        },
+        "bilan": {
+          "titre": "Key points",
+          "mots": 200,
+          "animations": 0
+        }
+      }
+    },
+    "entree-a-la-page": {
+      "titre": "From Enter to the page",
+      "mots": 2423,
+      "animations": 9,
+      "etapes": {
+        "avant": {
+          "titre": "Before you even press Enter",
+          "mots": 137,
+          "animations": 1
+        },
+        "nom": {
+          "titre": "The name becomes an address",
+          "mots": 458,
+          "animations": 1
+        },
+        "box": {
+          "titre": "Your box and your home network",
+          "mots": 174,
+          "animations": 1
+        },
+        "liaison": {
+          "titre": "Opening the connection",
+          "mots": 131,
+          "animations": 1
+        },
+        "cadenas": {
+          "titre": "The padlock",
+          "mots": 374,
+          "animations": 1
+        },
+        "voyage": {
+          "titre": "The packets’ journey",
+          "mots": 327,
+          "animations": 1
+        },
+        "serveur": {
+          "titre": "The server answers",
+          "mots": 147,
+          "animations": 1
+        },
+        "retour": {
+          "titre": "The way back, and everything still missing",
+          "mots": 122,
+          "animations": 1
+        },
+        "affichage": {
+          "titre": "The display",
+          "mots": 125,
+          "animations": 1
+        },
+        "bilan": {
+          "titre": "And if it doesn’t work?",
+          "mots": 131,
+          "animations": 0
+        }
+      }
+    },
+    "materialite": {
+      "titre": "The material side of digital technology",
+      "mots": 1148,
+      "animations": 5,
+      "etapes": {
+        "cables": {
+          "titre": "Where does your message go?",
+          "mots": 165,
+          "animations": 1
+        },
+        "centres": {
+          "titre": "The computing factory",
+          "mots": 150,
+          "animations": 1
+        },
+        "telephone": {
+          "titre": "What a phone weighs before it is switched on",
+          "mots": 130,
+          "animations": 1
+        },
+        "combien": {
+          "titre": "One request: how much?",
+          "mots": 151,
+          "animations": 1
+        },
+        "apres": {
+          "titre": "And afterwards?",
+          "mots": 150,
+          "animations": 1
+        },
+        "bilan": {
+          "titre": "Key points",
+          "mots": 138,
+          "animations": 0
+        }
+      }
+    },
+    "ondes": {
+      "titre": "Radio waves: Wi-Fi, 4G, 5G",
+      "mots": 1760,
+      "animations": 5,
+      "etapes": {
+        "onde": {
+          "titre": "What is a wave?",
+          "mots": 155,
+          "animations": 1
+        },
+        "modulation": {
+          "titre": "Putting bits on a wave",
+          "mots": 174,
+          "animations": 1
+        },
+        "canaux": {
+          "titre": "Sharing the air: bands and channels",
+          "mots": 163,
+          "animations": 1
+        },
+        "ecouter": {
+          "titre": "Listen before you talk",
+          "mots": 181,
+          "animations": 1
+        },
+        "cellules": {
+          "titre": "The mobile network: cells and antennas",
+          "mots": 150,
+          "animations": 1
+        },
+        "frequences": {
+          "titre": "Who assigns frequencies?",
+          "mots": 122,
+          "animations": 0
+        },
+        "position": {
+          "titre": "What the network knows about your location",
+          "mots": 107,
+          "animations": 0
+        },
+        "sante": {
+          "titre": "Radio waves and health",
+          "mots": 116,
+          "animations": 0
+        },
+        "bilan": {
+          "titre": "Key points",
+          "mots": 226,
+          "animations": 0
+        }
+      }
+    },
+    "ordinateur": {
+      "titre": "How a computer works",
+      "mots": 1497,
+      "animations": 8,
+      "etapes": {
+        "binaire": {
+          "titre": "Everything is a number",
+          "mots": 145,
+          "animations": 1
+        },
+        "transistor": {
+          "titre": "The transistor, a hands-free switch",
+          "mots": 201,
+          "animations": 1
+        },
+        "portes": {
+          "titre": "Logic gates",
+          "mots": 114,
+          "animations": 1
+        },
+        "calcul": {
+          "titre": "Adding up: the adder",
+          "mots": 129,
+          "animations": 1
+        },
+        "memoire": {
+          "titre": "Remembering: memory",
+          "mots": 131,
+          "animations": 1
+        },
+        "horloge": {
+          "titre": "The clock",
+          "mots": 122,
+          "animations": 1
+        },
+        "processeur": {
+          "titre": "The processor: fetch, decode, execute",
+          "mots": 134,
+          "animations": 1
+        },
+        "langages": {
+          "titre": "From human language to instructions",
+          "mots": 123,
+          "animations": 1
+        },
+        "bilan": {
+          "titre": "And what about your own computer?",
+          "mots": 126,
+          "animations": 0
+        }
+      }
+    }
+  }
+}

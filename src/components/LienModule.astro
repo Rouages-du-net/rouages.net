@@ -1,0 +1,23 @@
+---
+// Lien vers un module depuis une page anglaise (/en/). Si le module a une
+// version anglaise déclarée dans src/i18n/traductions.ts, le lien y mène, avec
+// le titre anglais ; sinon il garde la page française, titre en français
+// (lang="fr", hreflang="fr") suivi de « (in French) ». Une traduction ajoutée
+// à la table met donc à jour ces liens sans rien changer d'autre.
+// Voir docs/TRADUCTION.md.
+import { versions } from '../i18n/traductions';
+
+interface Props {
+  slug: string;
+  ancre?: string;
+  /** Titre français (affiché si le module n'est pas traduit). */
+  titre: string;
+  /** Titre anglais (affiché si le module est traduit). */
+  titreEn: string;
+}
+const { slug, ancre, titre, titreEn } = Astro.props;
+const fr = `/modules/${slug}/`;
+const en = versions(fr)?.en;
+const suite = ancre ? `#${ancre}` : '';
+---
+{en ? <a href={`${en}${suite}`}>{titreEn}</a> : <Fragment><a href={`${fr}${suite}`} hreflang="fr"><span lang="fr">{titre}</span></a> (in French)</Fragment>}

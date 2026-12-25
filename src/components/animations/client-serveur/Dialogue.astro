@@ -3,13 +3,15 @@
 // étape 0) : un serveur qui écoute, trois clients qui demandent, pas à pas.
 // Schéma SVG : les messages se déplacent le long des liens (sauf si
 // prefers-reduced-motion : ils apparaissent directement).
+import { langueDe, traduire } from '../../../i18n';
+const t = traduire(langueDe(Astro.url));
 const ETAPES = [
-  { actif: [], msg: [], texte: 'Le serveur est un programme qui attend : il « écoute » sur un port (ici 443, celui de HTTPS). Tant que personne ne demande rien, il ne fait rien.' },
-  { actif: ['a'], msg: [['a', 'aller', 'GET /reseau/']], texte: 'Le téléphone, un client, envoie une demande (une requête) : « donne-moi la page /reseau/ ». C’est le client qui commence : c’est même ce qui fait de lui le client.' },
-  { actif: ['a'], msg: [['a', 'retour', '200 OK + page']], texte: 'Le serveur cherche la page et renvoie une réponse : un code (200, « OK ») et le contenu. Puis il se remet à attendre.' },
-  { actif: ['b', 'c'], msg: [['b', 'aller', 'GET /docs/tp.pdf'], ['c', 'aller', 'GET /']], texte: 'Deux autres clients demandent en même temps, chacun sa page. Le serveur ne sait rien d’eux à l’avance : il répond à qui le demande.' },
-  { actif: ['b', 'c'], msg: [['b', 'retour', '200 OK + PDF'], ['c', 'retour', '200 OK + page']], texte: 'Il répond à chacun séparément, autant de fois qu’on le lui demande. Chaque client ne voit que ses propres réponses.' },
-  { actif: ['b'], msg: [['b', 'refus', 'connexion refusée']], texte: 'Si le programme serveur est arrêté, plus rien n’écoute sur le port : le client reçoit « connexion refusée ». La machine peut être allumée, c’est le programme qui compte.' },
+  { actif: [], msg: [], texte: t('Le serveur est un programme qui attend : il « écoute » sur un port (ici 443, celui de HTTPS). Tant que personne ne demande rien, il ne fait rien.', 'The server is a program that waits: it “listens” on a port (here 443, the one for HTTPS). As long as nobody asks for anything, it does nothing.') },
+  { actif: ['a'], msg: [['a', 'aller', t('GET /reseau/', 'GET /network/')]], texte: t('Le téléphone, un client, envoie une demande (une requête) : « donne-moi la page /reseau/ ». C’est le client qui commence : c’est même ce qui fait de lui le client.', 'The phone, a client, sends a request: “give me the page /network/”. The client is the one that starts: that is precisely what makes it the client.') },
+  { actif: ['a'], msg: [['a', 'retour', t('200 OK + page', '200 OK + page')]], texte: t('Le serveur cherche la page et renvoie une réponse : un code (200, « OK ») et le contenu. Puis il se remet à attendre.', 'The server looks for the page and sends back a response: a code (200, “OK”) and the content. Then it goes back to waiting.') },
+  { actif: ['b', 'c'], msg: [['b', 'aller', t('GET /docs/tp.pdf', 'GET /docs/worksheet.pdf')], ['c', 'aller', 'GET /']], texte: t('Deux autres clients demandent en même temps, chacun sa page. Le serveur ne sait rien d’eux à l’avance : il répond à qui le demande.', 'Two other clients ask at the same time, each for its own page. The server knows nothing about them in advance: it answers whoever asks.') },
+  { actif: ['b', 'c'], msg: [['b', 'retour', '200 OK + PDF'], ['c', 'retour', t('200 OK + page', '200 OK + page')]], texte: t('Il répond à chacun séparément, autant de fois qu’on le lui demande. Chaque client ne voit que ses propres réponses.', 'It answers each one separately, as many times as it is asked. Each client only sees its own responses.') },
+  { actif: ['b'], msg: [['b', 'refus', t('connexion refusée', 'connection refused')]], texte: t('Si le programme serveur est arrêté, plus rien n’écoute sur le port : le client reçoit « connexion refusée ». La machine peut être allumée, c’est le programme qui compte.', 'If the server program is stopped, nothing is listening on the port any more: the client gets “connection refused”. The machine can be switched on; it is the program that counts.') },
 ];
 ---
 <div class="anim dialogue" data-dialogue data-etapes={JSON.stringify(ETAPES)}>
@@ -27,15 +29,15 @@ const ETAPES = [
         <g class="client" data-client="a"><rect x="20" y="20" width="56" height="40" rx="8" /><text x="48" y="45">📱</text></g>
         <g class="client" data-client="b"><rect x="20" y="95" width="56" height="40" rx="8" /><text x="48" y="120">💻</text></g>
         <g class="client" data-client="c"><rect x="20" y="170" width="56" height="40" rx="8" /><text x="48" y="195">🖥️</text></g>
-        <g class="serveur" data-serveur><rect x="270" y="70" width="70" height="90" rx="8" /><text x="305" y="105" class="t-serveur">serveur</text><text x="305" y="125" class="t-port">:443</text><text x="305" y="145" class="t-etat" data-etat-serveur>écoute</text></g>
+        <g class="serveur" data-serveur><rect x="270" y="70" width="70" height="90" rx="8" /><text x="305" y="105" class="t-serveur">{t('serveur', 'server')}</text><text x="305" y="125" class="t-port">:443</text><text x="305" y="145" class="t-etat" data-etat-serveur>{t('écoute', 'listening')}</text></g>
         <g data-messages></g>
       </svg>
       <p class="anim-legende" aria-live="polite"></p>
       <div class="anim-commandes">
-        <button type="button" data-action="precedent">◀ Précédent</button>
+        <button type="button" data-action="precedent">{t('◀ Précédent', '◀ Previous')}</button>
         <span class="anim-compteur"></span>
-        <button type="button" data-action="suivant">Suivant ▶</button>
-        <button type="button" data-action="recommencer">↺ Recommencer</button>
+        <button type="button" data-action="suivant">{t('Suivant ▶', 'Next ▶')}</button>
+        <button type="button" data-action="recommencer">{t('↺ Recommencer', '↺ Start again')}</button>
       </div>
     </div>
   </div>
@@ -43,6 +45,8 @@ const ETAPES = [
 
 <script>
   import { activerScene, pasAPas } from '../../../lib/pasapas';
+  import { langueDocument, traduire } from '../../../i18n/navigateur';
+  const t = traduire(langueDocument());
 
   const POS: Record<string, [number, number]> = { a: [70, 40], b: [70, 115], c: [70, 190] };
   const SERVEUR: [number, number] = [270, 115];
@@ -58,7 +62,7 @@ const ETAPES = [
       const e = etapes[n - 1];
       const arret = n === etapes.length;
       racine.classList.toggle('arrete', arret);
-      etatServeur.textContent = arret ? 'arrêté' : 'écoute';
+      etatServeur.textContent = arret ? t('arrêté', 'stopped') : t('écoute', 'listening');
       racine.querySelectorAll('[data-client]').forEach((c) => c.classList.toggle('actif', e.actif.includes((c as SVGGElement).dataset.client!)));
       racine.querySelectorAll('[data-lien]').forEach((l) => l.classList.toggle('actif', e.actif.includes((l as SVGLineElement).dataset.lien!)));
       zone.replaceChildren();

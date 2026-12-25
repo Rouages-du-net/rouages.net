@@ -8,27 +8,46 @@ const court = (e: string) => {
   const sans = e.replace(/^\w+:\/\//, '');
   return sans.length > 26 ? `${sans.slice(0, 26)}…` : sans;
 };
-const EXEMPLES = [
+// Bilingue (src/i18n) : textes du balisage selon l'adresse de la page, textes
+// du script selon <html lang>.
+import { langueDe, traduire } from '../../../i18n';
+const t = traduire(langueDe(Astro.url));
+const EXEMPLES = t([
   'http://info.cern.ch/hypertext/WWW/TheProject.html',
   'https://cours.example/reseau/ports.html#ftp',
   'https://cours.example/recherche?q=port+443&page=2',
   'http://cours.example:8080/test/',
   'sftp://eleve@cours.example/depot/tp.pdf',
-];
+], [
+  'http://info.cern.ch/hypertext/WWW/TheProject.html',
+  'https://course.example/network/ports.html#ftp',
+  'https://course.example/search?q=port+443&page=2',
+  'http://course.example:8080/test/',
+  'sftp://student@course.example/upload/worksheet.pdf',
+]);
 ---
 <div class="anim lire-url" data-lire-url data-exemples={JSON.stringify(EXEMPLES)}>
   <div class="anim-repli">
+    {t(
     <p>
       Dans <code>https://cours.example:443/reseau/ports.html?vue=liste#ftp</code> : <strong>https</strong> est le
       schéma (le protocole), <strong>cours.example</strong> l'hôte (le serveur), <strong>443</strong> le port (souvent
       sous-entendu), <strong>/reseau/ports.html</strong> le chemin, <strong>vue=liste</strong> la requête (des
       paramètres), et <strong>ftp</strong> le fragment, un endroit dans la page, que le navigateur n'envoie pas au
       serveur.
-    </p>
+    </p>,
+    <p>
+      In <code>https://course.example:443/network/ports.html?view=list#ftp</code>: <strong>https</strong> is the
+      scheme (the protocol), <strong>course.example</strong> the host (the server), <strong>443</strong> the port
+      (usually left out), <strong>/network/ports.html</strong> the path, <strong>view=list</strong> the query (some
+      parameters), and <strong>ftp</strong> the fragment, a place in the page, which the browser does not send to the
+      server.
+    </p>,
+    )}
   </div>
   <div class="anim-scene" hidden>
     <div class="anim-cadre">
-      <label class="saisie">URL à découper
+      <label class="saisie">{t('URL à découper', 'URL to split up')}
         <input type="url" data-saisie spellcheck="false" autocomplete="off" />
       </label>
       <div class="exemples">
@@ -36,7 +55,7 @@ const EXEMPLES = [
       </div>
       <p class="url" data-url aria-hidden="true"></p>
       <dl class="parties" data-parties></dl>
-      <p class="anim-note">Le découpage se fait dans ton navigateur : rien n’est envoyé.</p>
+      <p class="anim-note">{t('Le découpage se fait dans ton navigateur : rien n’est envoyé.', 'The splitting happens in your browser: nothing is sent.')}</p>
       <p class="anim-legende" aria-live="polite"></p>
     </div>
   </div>
@@ -45,8 +64,10 @@ const EXEMPLES = [
 <script>
   import { activerScene } from '../../../lib/pasapas';
   import { decouperUrl } from '../../../lib/url';
+  import { langueDocument, traduire } from '../../../i18n/navigateur';
+  const t = traduire(langueDocument());
 
-  const ROLES: [string, string, string][] = [
+  const ROLES: [string, string, string][] = t<[string, string, string][]>([
     ['schema', 'Schéma', 'le protocole à utiliser'],
     ['utilisateur', 'Utilisateur', 'le compte, pour certains protocoles'],
     ['hote', 'Hôte', 'le nom du serveur, traduit en adresse IP par le DNS'],
@@ -54,7 +75,15 @@ const EXEMPLES = [
     ['chemin', 'Chemin', 'la ressource demandée sur ce serveur'],
     ['requete', 'Requête', 'des paramètres, souvent pour un programme'],
     ['fragment', 'Fragment', 'un endroit dans la page, jamais envoyé au serveur'],
-  ];
+  ], [
+    ['schema', 'Scheme', 'the protocol to use'],
+    ['utilisateur', 'User', 'the account, for some protocols'],
+    ['hote', 'Host', 'the server’s name, translated into an IP address by the DNS'],
+    ['port', 'Port', 'the server’s door'],
+    ['chemin', 'Path', 'the resource requested on this server'],
+    ['requete', 'Query', 'some parameters, often for a program'],
+    ['fragment', 'Fragment', 'a place in the page, never sent to the server'],
+  ]);
 
   document.querySelectorAll<HTMLElement>('[data-lire-url]').forEach((racine) => {
     activerScene(racine);
@@ -69,7 +98,7 @@ const EXEMPLES = [
       if (!u) {
         ligne.replaceChildren();
         dl.replaceChildren();
-        legende.textContent = 'Ce n’est pas une URL complète : il faut au moins un schéma et un hôte, comme https://exemple.example/.';
+        legende.textContent = t('Ce n’est pas une URL complète : il faut au moins un schéma et un hôte, comme https://exemple.example/.', 'This is not a complete URL: it needs at least a scheme and a host, like https://site.example/.');
         return;
       }
       const port = u.port ? `:${u.port}` : u.portParDefaut ? `:${u.portEffectif}` : '';
@@ -84,16 +113,19 @@ const EXEMPLES = [
       );
       const valeurs: Record<string, string> = {
         schema: u.schema, utilisateur: u.utilisateur, hote: u.hote,
-        port: u.port || (u.portParDefaut ? `${u.portEffectif} (sous-entendu)` : ''),
+        port: u.port || (u.portParDefaut ? t(`${u.portEffectif} (sous-entendu)`, `${u.portEffectif} (implied)`) : ''),
         chemin: u.chemin, requete: u.requete, fragment: u.fragment,
       };
       dl.replaceChildren(...ROLES.filter(([k]) => valeurs[k]).flatMap(([k, nom, aide]) => {
         const dt = Object.assign(document.createElement('dt'), { className: `p-${k}`, textContent: nom });
         const dd = document.createElement('dd');
-        dd.append(Object.assign(document.createElement('code'), { textContent: valeurs[k] }), document.createTextNode(` : ${aide}`));
+        dd.append(Object.assign(document.createElement('code'), { textContent: valeurs[k] }), document.createTextNode(t(` : ${aide}`, `: ${aide}`)));
         return [dt, dd];
       }));
-      legende.textContent = `Le client contacte ${u.hote} sur le port ${u.portEffectif ?? '(inconnu)'} en ${u.schema.toUpperCase()}, et demande ${u.chemin}${u.requete ? ` avec les paramètres ${u.requete}` : ''}.${u.fragment ? ` Le fragment « ${u.fragment} » reste dans le navigateur.` : ''}`;
+      legende.textContent = t(
+        `Le client contacte ${u.hote} sur le port ${u.portEffectif ?? '(inconnu)'} en ${u.schema.toUpperCase()}, et demande ${u.chemin}${u.requete ? ` avec les paramètres ${u.requete}` : ''}.${u.fragment ? ` Le fragment « ${u.fragment} » reste dans le navigateur.` : ''}`,
+        `The client contacts ${u.hote} on port ${u.portEffectif ?? '(unknown)'} using ${u.schema.toUpperCase()}, and asks for ${u.chemin}${u.requete ? ` with the parameters ${u.requete}` : ''}.${u.fragment ? ` The fragment “${u.fragment}” stays in the browser.` : ''}`,
+      );
     }
     saisie.addEventListener('input', rendre);
     racine.querySelectorAll<HTMLButtonElement>('[data-ex]').forEach((b) => b.addEventListener('click', () => { saisie.value = b.dataset.ex!; rendre(); }));

@@ -5,39 +5,49 @@
 // Exemples : adresses de documentation (RFC 5737) et privées (RFC 1918).
 // La nature de l'adresse (privée, documentation, plages spéciales RFC 6890)
 // vient de nature() dans src/lib/ip.ts.
+// Bilingue (src/i18n) : textes du balisage selon l'adresse de la page, textes
+// du script selon <html lang>.
+import { langueDe, traduire } from '../../../i18n';
+const t = traduire(langueDe(Astro.url));
 ---
 <div class="anim ipv4" data-ipv4>
   <div class="anim-repli">
+    {t(
     <p>
       L'adresse 192.0.2.17 est faite de quatre octets : 192 = 11000000, 0 = 00000000, 2 = 00000010,
       17 = 00010001. Mis bout à bout, cela fait 32 bits : 11000000 00000000 00000010 00010001.
-    </p>
+    </p>,
+    <p>
+      The address 192.0.2.17 is made of four bytes: 192 = 11000000, 0 = 00000000, 2 = 00000010,
+      17 = 00010001. Put end to end, that makes 32 bits: 11000000 00000000 00000010 00010001.
+    </p>,
+    )}
   </div>
 
   <div class="anim-scene" hidden>
     <div class="anim-cadre">
-      <div class="champs-ip" role="group" aria-label="Les quatre octets de l'adresse">
+      <div class="champs-ip" role="group" aria-label={t("Les quatre octets de l'adresse", 'The four bytes of the address')}>
         {[192, 0, 2, 17].map((v, i) => (
           <>
             {i > 0 && <span class="point" aria-hidden="true">.</span>}
-            <input type="number" min="0" max="255" value={v} inputmode="numeric" aria-label={`Octet ${i + 1}`} data-octet={i} />
+            <input type="number" min="0" max="255" value={v} inputmode="numeric" aria-label={t(`Octet ${i + 1}`, `Byte ${i + 1}`)} data-octet={i} />
           </>
         ))}
       </div>
       <div class="octets-bits" data-bits></div>
       <div class="lectures">
-        <p><span class="etiquette">Sur 32 bits</span> <strong data-tout></strong></p>
-        <p><span class="etiquette">En hexadécimal</span> <strong data-hex></strong></p>
-        <p><span class="etiquette">Comme un seul nombre</span> <strong data-nombre></strong></p>
+        <p><span class="etiquette">{t('Sur 32 bits', 'On 32 bits')}</span> <strong data-tout></strong></p>
+        <p><span class="etiquette">{t('En hexadécimal', 'In hexadecimal')}</span> <strong data-hex></strong></p>
+        <p><span class="etiquette">{t('Comme un seul nombre', 'As a single number')}</span> <strong data-nombre></strong></p>
       </div>
       <p class="nature" data-nature aria-live="polite"></p>
       <div class="anim-commandes">
         <button type="button" data-exemple="192.0.2.17">192.0.2.17</button>
         <button type="button" data-exemple="198.51.100.200">198.51.100.200</button>
-        <button type="button" data-exemple="192.168.1.10">192.168.1.10 (box)</button>
+        <button type="button" data-exemple="192.168.1.10">{t('192.168.1.10 (box)', '192.168.1.10 (home router)')}</button>
         <button type="button" data-exemple="10.0.0.1">10.0.0.1</button>
       </div>
-      <p class="anim-note">Clique sur un bit pour le basculer. Chaque octet va de 0 (00000000) à 255 (11111111).</p>
+      <p class="anim-note">{t('Clique sur un bit pour le basculer. Chaque octet va de 0 (00000000) à 255 (11111111).', 'Click a bit to flip it. Each byte goes from 0 (00000000) to 255 (11111111).')}</p>
     </div>
   </div>
 </div>
@@ -45,7 +55,10 @@
 <script>
   import { activerScene } from '../../../lib/pasapas';
   import { bits32, ecrireIPv4, lireIPv4, nature, octets } from '../../../lib/ip';
-  import { fr, versBase } from '../../../lib/bases';
+  import { nombreLocal, versBase } from '../../../lib/bases';
+  import { langueDocument, traduire } from '../../../i18n/navigateur';
+  const langue = langueDocument();
+  const t = traduire(langue);
 
   document.querySelectorAll<HTMLElement>('[data-ipv4]').forEach((racine) => {
     activerScene(racine);
@@ -73,7 +86,7 @@
           // la précision vient d'un texte masqué visuellement, pas d'un aria-label.
           const precision = document.createElement('span');
           precision.className = 'visuellement-cache';
-          precision.textContent = `, octet ${i + 1}, bit de poids ${2 ** (7 - j)}`;
+          precision.textContent = t(`, octet ${i + 1}, bit de poids ${2 ** (7 - j)}`, `, byte ${i + 1}, bit worth ${2 ** (7 - j)}`);
           b.append(precision);
           b.setAttribute('aria-pressed', String(c === '1'));
           b.addEventListener('click', () => {
@@ -92,8 +105,8 @@
       const b = bits32(ip);
       sortie('tout').textContent = b.match(/.{8}/g)!.join(' ');
       sortie('hex').textContent = o.map((v) => versBase(v, 16, 2)).join(' ');
-      sortie('nombre').textContent = fr(ip);
-      sortie('nature').textContent = remarque + (nature(ip) ?? `${ecrireIPv4(ip)} n’est ni privée, ni réservée aux exemples, ni dans une plage spéciale : elle peut servir sur internet. Sur ce site, on n’utilise que des adresses d’exemple.`);
+      sortie('nombre').textContent = nombreLocal(ip, langue);
+      sortie('nature').textContent = remarque + (nature(ip, langue) ?? t(`${ecrireIPv4(ip)} n’est ni privée, ni réservée aux exemples, ni dans une plage spéciale : elle peut servir sur internet. Sur ce site, on n’utilise que des adresses d’exemple.`, `${ecrireIPv4(ip)} is not private, not reserved for examples and not in a special range: it can be used on the internet. On this site, we only use example addresses.`));
     }
 
     champs.forEach((c) =>
@@ -101,7 +114,7 @@
         const valeurs = champs.map((x) => Math.max(0, Math.min(255, Math.round(Number(x.value) || 0))));
         ip = lireIPv4(valeurs.join('.'))!;
         const hors = champs.some((x) => x.value !== '' && Number(x.value) !== Math.max(0, Math.min(255, Math.round(Number(x.value)))));
-        rendre(true, hors ? 'Un octet va de 0 à 255 : la valeur tapée a été ramenée dans cet intervalle. ' : '');
+        rendre(true, hors ? t('Un octet va de 0 à 255 : la valeur tapée a été ramenée dans cet intervalle. ', 'A byte goes from 0 to 255: the value you typed has been brought back into that range. ') : '');
       }),
     );
     champs.forEach((c) => c.addEventListener('change', () => rendre()));

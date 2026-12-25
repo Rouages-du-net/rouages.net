@@ -32,3 +32,25 @@ test('un module s’imprime en entier, au niveau choisi', async ({ page }) => {
   expect(await page.locator('main details[open]').count()).toBe(0);
   await expect(page.locator('.pied-impression')).toBeHidden();
 });
+
+// Fiche d'activité de SNT : la feuille élève commence une nouvelle page, avec
+// des lignes pour répondre ; navigation et sources de la page ne s'impriment pas
+// (elles sont résumées dans la fiche) ; les liens internes affichent leur adresse.
+test('une fiche d’activité s’imprime avec sa feuille élève, sans le corrigé', async ({ page }) => {
+  await page.goto('/profs/client-serveur/activite/');
+  await page.emulateMedia({ media: 'print' });
+  const etat = await page.evaluate(() => {
+    const visible = (e: Element | null) => !!e && getComputedStyle(e).display !== 'none';
+    const lien = document.querySelector('.deroule a[href^="/labos/"]')!;
+    return {
+      entete: visible(document.querySelector('header.site')),
+      sources: visible(document.querySelector('.sources')),
+      saut: getComputedStyle(document.querySelector('.feuille-eleve')!).breakBefore,
+      lignes: [...document.querySelectorAll('.feuille-eleve .lignes')].every(visible),
+      adresse: getComputedStyle(lien, '::after').content,
+      corrige: document.body.textContent!.includes('Réponse :'),
+    };
+  });
+  expect(etat).toMatchObject({ entete: false, sources: false, saut: 'page', lignes: true, corrige: false });
+  expect(etat.adresse).toContain('rouages.net');
+});

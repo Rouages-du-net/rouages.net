@@ -1,0 +1,14 @@
+---
+// Un parcours guidé en anglais : seulement ceux dont chaque halte est un
+// module traduit (parcoursAnglais, src/data/parcours.ts). Page commune aux
+// deux langues : src/components/PageParcours.astro.
+import PageParcours from '../../../components/PageParcours.astro';
+import { parcoursAnglais, type Parcours } from '../../../data/parcours';
+
+export function getStaticPaths() {
+  return parcoursAnglais().map((p) => ({ params: { id: p.id }, props: { parcours: p } }));
+}
+
+const { parcours } = Astro.props as { parcours: Parcours };
+---
+<PageParcours parcours={parcours} langue="en" />

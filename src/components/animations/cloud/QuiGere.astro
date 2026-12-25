@@ -1,0 +1,116 @@
+---
+// Exercice « Qui gère quoi ? » (module Le cloud, étape 2) : pour chaque couche,
+// qui s'en occupe, toi ou le fournisseur, chez toi, en IaaS, en PaaS et en
+// SaaS ? Correction couche par couche, sans score. Réponses d'après les
+// définitions du NIST (SP 800-145, 2011) ; la ligne « données » suit le modèle
+// de responsabilité partagée publié par les fournisseurs (AWS).
+// Données : src/lib/cloud.ts (COUCHES, MODELES).
+import { COUCHES, MODELES } from '../../../lib/cloud';
+const nom = (q: string) => (q === 'toi' ? 'Toi' : 'Fournisseur');
+---
+<div class="anim quigere" data-quigere data-couches={JSON.stringify(COUCHES)} data-modeles={JSON.stringify(MODELES)}>
+  <div class="anim-repli anim-cadre-defile">
+    <table>
+      <caption>Qui gère chaque couche ? (correction)</caption>
+      <thead><tr><th scope="col">Couche</th>{MODELES.map((m) => <th scope="col">{m.nom}</th>)}</tr></thead>
+      <tbody>
+        {COUCHES.map((c) => (
+          <tr><th scope="row">{c.nom}</th>{MODELES.map((m) => <td>{nom(m.reponses[c.cle])}</td>)}</tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="anim-scene" hidden>
+    <div class="anim-cadre">
+      <div class="choix" role="group" aria-label="Modèle">
+        {MODELES.map((m, i) => (
+          <button type="button" class="anim-bouton" data-modele={m.cle} aria-pressed={String(i === 1)}>{m.nom}</button>
+        ))}
+      </div>
+      <p class="exemple" data-exemple></p>
+      <form class="grille" data-grille>
+        {COUCHES.map((c) => (
+          <fieldset class="ligne" data-couche={c.cle}>
+            <legend>{c.nom}</legend>
+            <label><input type="radio" name={`qg-${c.cle}`} value="toi" /> Toi</label>
+            <label><input type="radio" name={`qg-${c.cle}`} value="fournisseur" /> Fournisseur</label>
+            <p class="correction" data-correction></p>
+          </fieldset>
+        ))}
+      </form>
+      <div class="anim-commandes">
+        <button type="button" class="principal" data-corriger>Corriger</button>
+        <button type="button" data-effacer>↺ Effacer</button>
+      </div>
+      <p class="anim-legende" aria-live="polite" data-legende></p>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { activerScene } from '../../../lib/pasapas';
+  import { corriger, type Couche, type Modele, type Qui } from '../../../lib/cloud';
+
+  document.querySelectorAll<HTMLElement>('[data-quigere]').forEach((racine) => {
+    activerScene(racine);
+    const couches: Couche[] = JSON.parse(racine.dataset.couches!);
+    const modeles: Modele[] = JSON.parse(racine.dataset.modeles!);
+    const legende = racine.querySelector<HTMLElement>('[data-legende]')!;
+    let modele = modeles[1];
+
+    const effacer = () => {
+      racine.querySelectorAll<HTMLInputElement>('input[type="radio"]').forEach((i) => (i.checked = false));
+      racine.querySelectorAll<HTMLElement>('[data-couche]').forEach((f) => { delete f.dataset.resultat; f.querySelector('[data-correction]')!.textContent = ''; });
+      racine.querySelector('[data-exemple]')!.textContent = `${modele.nom} : ${modele.exemple}. Pour chaque couche, qui s’en occupe ?`;
+      legende.textContent = `Modèle « ${modele.nom} » : réponds, puis clique sur Corriger.`;
+    };
+
+    racine.querySelector('[data-corriger]')!.addEventListener('click', () => {
+      const reponses: Partial<Record<string, Qui>> = {};
+      for (const c of couches) {
+        const coche = racine.querySelector<HTMLInputElement>(`input[name="qg-${c.cle}"]:checked`);
+        if (coche) reponses[c.cle] = coche.value as Qui;
+      }
+      const res = corriger(modele, reponses);
+      for (const r of res) {
+        const f = racine.querySelector<HTMLElement>(`[data-couche="${r.cle}"]`)!;
+        f.dataset.resultat = r.donne === undefined ? 'vide' : r.juste ? 'juste' : 'faux';
+        const qui = r.attendu === 'toi' ? 'toi' : 'le fournisseur';
+        const debut = r.donne === undefined ? `Réponse : ${qui}.` : r.juste ? `✓ Oui, ${qui}.` : `✗ Non : c’est ${qui}.`;
+        f.querySelector('[data-correction]')!.textContent = `${debut} ${modele.notes[r.cle] ?? ''}`.trim();
+      }
+      const toi = couches.filter((c) => modele.reponses[c.cle] === 'toi').map((c) => c.nom.toLowerCase());
+      legende.textContent = `Correction, modèle « ${modele.nom} » : tu gères ${toi.join(', ')} ; le fournisseur gère le reste.`;
+    });
+    racine.querySelector('[data-effacer]')!.addEventListener('click', effacer);
+    racine.querySelectorAll<HTMLButtonElement>('[data-modele]').forEach((b) =>
+      b.addEventListener('click', () => {
+        modele = modeles.find((m) => m.cle === b.dataset.modele)!;
+        racine.querySelectorAll<HTMLButtonElement>('[data-modele]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        effacer();
+      }),
+    );
+    effacer();
+  });
+</script>
+
+<style>
+  table { border-collapse: collapse; font-size: 0.9rem; }
+  th, td { border: 1px solid var(--border); padding: 0.3rem 0.5rem; text-align: left; }
+  caption { text-align: left; font-weight: 700; margin-bottom: 0.4rem; }
+  .choix { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.6rem; }
+  .choix [aria-pressed='true'] { background: var(--soleil); color: var(--sur-soleil); }
+  .exemple { margin: 0 0 0.6rem; }
+  .grille { display: grid; gap: 0.4rem; }
+  .ligne { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 1rem; margin: 0; padding: 0.35rem 0.6rem; border: 2px solid var(--border); border-radius: 0.6rem; }
+  .ligne legend { float: left; width: 100%; padding: 0; font-weight: 600; font-size: 0.95rem; }
+  @media (min-width: 48rem) { .ligne legend { width: 22rem; } }
+  .ligne label { display: inline-flex; align-items: center; gap: 0.3rem; min-height: 24px; cursor: pointer; }
+  .ligne input { width: 1.1rem; height: 1.1rem; margin: 0; accent-color: var(--accent); }
+  .correction { flex-basis: 100%; margin: 0; font-size: 0.92rem; }
+  .correction:empty { display: none; }
+  .ligne[data-resultat='juste'] { border-color: var(--ill-secret-b); }
+  .ligne[data-resultat='faux'] { border-color: var(--accent-2); border-style: dashed; }
+  .ligne[data-resultat='vide'] { border-color: var(--fg); }
+</style>

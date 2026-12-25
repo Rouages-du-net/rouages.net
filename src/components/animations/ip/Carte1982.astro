@@ -5,6 +5,10 @@
 // la carte dessinée à la main par Jon Postel (ISI) ; la mise en page est la
 // nôtre. Noms des réseaux : RFC 790 (septembre 1981). Classes : RFC 791.
 // Voir docs/sources/bases-ip.md, § « Carte de 1982 ».
+// Bilingue (src/i18n) : textes du balisage selon l'adresse de la page, textes
+// du script selon <html lang>.
+import { langueDe, traduire } from '../../../i18n';
+const t = traduire(langueDe(Astro.url));
 
 interface Reseau { id: string; nom: string; num: number; x: number; y: number }
 interface Passerelle { id: string; nom: string; x: number; y: number; liens: [string, string][] }
@@ -60,14 +64,17 @@ const etiquette = (p: Passerelle, r: Reseau) =>
   Math.abs(r.x - p.x) < 20
     ? { x: (p.x + r.x) / 2 + 5, y: (p.y + r.y) / 2 + 3, ancre: 'start' }
     : { x: (p.x + r.x) / 2, y: (p.y + r.y) / 2 - 4, ancre: 'middle' };
-const desc =
+const desc = t(
   `Carte redessinée de l'internet du 25 février 1982 : ${RESEAUX.length} réseaux et ${PASSERELLES.length} passerelles. ` +
-  `Au centre, l'ARPANET (réseau 10). Chaque passerelle relie deux ou trois réseaux et possède une adresse dans chacun.`;
+  `Au centre, l'ARPANET (réseau 10). Chaque passerelle relie deux ou trois réseaux et possède une adresse dans chacun.`,
+  `Redrawn map of the internet on 25 February 1982: ${RESEAUX.length} networks and ${PASSERELLES.length} gateways. ` +
+  `In the centre, the ARPANET (network 10). Each gateway links two or three networks and has an address in each.`,
+);
 ---
 <div class="anim carte-1982" data-carte-1982 data-nb-reseaux={RESEAUX.length} data-nb-passerelles={PASSERELLES.length}>
   <figure class="cadre-carte">
     <svg viewBox="0 0 660 630" role="img" aria-labelledby="carte-1982-titre carte-1982-desc">
-      <title id="carte-1982-titre">L'internet en février 1982</title>
+      <title id="carte-1982-titre">{t("L'internet en février 1982", 'The internet in February 1982')}</title>
       <desc id="carte-1982-desc">{desc}</desc>
       <g class="liens">
         {PASSERELLES.flatMap((p) => p.liens.map(([r]) => (
@@ -99,33 +106,48 @@ const desc =
       </g>
     </svg>
     <figcaption>
-      Redessinée d'après la carte tracée à la main par Jon Postel le 25 février 1982. Ovales : réseaux, avec leur
-      numéro ; rectangles : passerelles (on dirait aujourd'hui routeurs).
+      {t(
+      <Fragment>Redessinée d'après la carte tracée à la main par Jon Postel le 25 février 1982. Ovales : réseaux, avec leur
+      numéro ; rectangles : passerelles (on dirait aujourd'hui routeurs).</Fragment>,
+      <Fragment>Redrawn from the map drawn by hand by Jon Postel on 25 February 1982. Ovals: networks, with their
+      number; rectangles: gateways (today we would say routers).</Fragment>,
+      )}
     </figcaption>
   </figure>
 
   <div class="anim-repli">
+    {t(
     <p>
       En février 1982, tout internet tient sur une page : {RESEAUX.length} réseaux reliés par {PASSERELLES.length}
       passerelles. Au centre, l'ARPANET porte le numéro 10 : toutes ses adresses commencent par 10. Une passerelle a
       une adresse dans chaque réseau qu'elle relie, par exemple 10.3.0.51 côté ARPANET et 2.0.0.11 côté réseau radio
       SRI-PR1. Le premier nombre de l'adresse dit le réseau : c'est la classe A, qui n'offre que 128 numéros.
-    </p>
+    </p>,
+    <p>
+      In February 1982, the whole internet fits on one page: {RESEAUX.length} networks linked by {PASSERELLES.length}
+      gateways. In the centre, the ARPANET has the number 10: all its addresses start with 10. A gateway has an
+      address in each network it links, for example 10.3.0.51 on the ARPANET side and 2.0.0.11 on the side of the
+      SRI-PR1 radio network. The first number of the address gives the network: this is class A, which offers only
+      128 numbers.
+    </p>,
+    )}
   </div>
 
   <div class="anim-scene" hidden>
     <p class="anim-legende" aria-live="polite"></p>
     <div class="anim-commandes">
-      <button type="button" data-action="precedent">◀ Précédent</button>
+      <button type="button" data-action="precedent">{t('◀ Précédent', '◀ Previous')}</button>
       <span class="anim-compteur"></span>
-      <button type="button" data-action="suivant">Suivant ▶</button>
-      <button type="button" data-action="recommencer">↺ Recommencer</button>
+      <button type="button" data-action="suivant">{t('Suivant ▶', 'Next ▶')}</button>
+      <button type="button" data-action="recommencer">{t('↺ Recommencer', '↺ Start again')}</button>
     </div>
   </div>
 </div>
 
 <script>
   import { activerScene, pasAPas } from '../../../lib/pasapas';
+  import { langueDocument, traduire } from '../../../i18n/navigateur';
+  const t = traduire(langueDocument());
 
   document.querySelectorAll<HTMLElement>('[data-carte-1982]').forEach((racine) => {
     activerScene(racine);
@@ -150,23 +172,23 @@ const desc =
     const ETAPES: (() => string)[] = [
       () => {
         eclairer([], [], 'aucune');
-        return `Le 25 février 1982, Jon Postel dessine tout internet sur une page : ${racine.dataset.nbReseaux} réseaux (les ovales) reliés par ${racine.dataset.nbPasserelles} passerelles (les rectangles), les ancêtres de nos routeurs.`;
+        return t(`Le 25 février 1982, Jon Postel dessine tout internet sur une page : ${racine.dataset.nbReseaux} réseaux (les ovales) reliés par ${racine.dataset.nbPasserelles} passerelles (les rectangles), les ancêtres de nos routeurs.`, `On 25 February 1982, Jon Postel draws the whole internet on one page: ${racine.dataset.nbReseaux} networks (the ovals) linked by ${racine.dataset.nbPasserelles} gateways (the rectangles), the ancestors of our routers.`);
       },
       () => {
         eclairer(['arpa'], [], 'aucune');
-        return 'Au centre, l’ARPANET. Son numéro de réseau est 10 : toutes ses adresses commencent par 10.';
+        return t('Au centre, l’ARPANET. Son numéro de réseau est 10 : toutes ses adresses commencent par 10.', 'In the centre, the ARPANET. Its network number is 10: all its addresses start with 10.');
       },
       () => {
         eclairer(['arpa', 'sripr1'], ['sri1'], 'choisies');
-        return 'Une passerelle a une adresse dans chaque réseau qu’elle relie. SRI-1 est 10.3.0.51 côté ARPANET et 2.0.0.11 côté SRI-PR1, un réseau radio. Le premier nombre dit le réseau, le reste désigne la machine.';
+        return t('Une passerelle a une adresse dans chaque réseau qu’elle relie. SRI-1 est 10.3.0.51 côté ARPANET et 2.0.0.11 côté SRI-PR1, un réseau radio. Le premier nombre dit le réseau, le reste désigne la machine.', 'A gateway has an address in each network it links. SRI-1 is 10.3.0.51 on the ARPANET side and 2.0.0.11 on the SRI-PR1 side, a radio network. The first number gives the network, the rest identifies the machine.');
       },
       () => {
         eclairer(['arpa', 'satnet', 'ucl', 'null', 'ppsn', 'ndretiu', 'ndrering'], ['bbn0', 'uclgw', 'rsre', 'ndre'], 'aucune');
-        return 'SATNET (réseau 4), l’« Atlantic Satellite Network », passe par satellite. Derrière lui : UCLNET (11), le réseau d’University College London, et d’autres réseaux de l’autre côté de l’Atlantique.';
+        return t('SATNET (réseau 4), l’« Atlantic Satellite Network », passe par satellite. Derrière lui : UCLNET (11), le réseau d’University College London, et d’autres réseaux de l’autre côté de l’Atlantique.', 'SATNET (network 4), the “Atlantic Satellite Network”, goes by satellite. Behind it: UCLNET (11), the University College London network, and other networks on the far side of the Atlantic.');
       },
       () => {
         eclairer([], [], 'toutes');
-        return 'Toutes les adresses de la carte. Un réseau, un numéro sur le premier octet : c’est la classe A de la RFC 791, qui n’en offre que 128. En 1981, la RFC 790 en attribue déjà 43, dont le 12 à CYCLADES, le réseau français de Louis Pouzin.';
+        return t('Toutes les adresses de la carte. Un réseau, un numéro sur le premier octet : c’est la classe A de la RFC 791, qui n’en offre que 128. En 1981, la RFC 790 en attribue déjà 43, dont le 12 à CYCLADES, le réseau français de Louis Pouzin.', 'All the addresses on the map. One network, one number in the first byte: this is class A in RFC 791, which offers only 128 of them. In 1981, RFC 790 already assigns 43, including number 12 to CYCLADES, Louis Pouzin’s French network.');
       },
     ];
     pasAPas(racine, () => ETAPES.length, (n) => ETAPES[n - 1]()).aller(1);
