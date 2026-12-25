@@ -100,6 +100,7 @@ const sections: Section[] = [
     <ul>
       {PARCOURS.map((p) => <li><a href={`/parcours/${p.id}/`}>{p.titre}</a> <span class="duree">({dureeParcours(p)})</span></li>)}
     </ul>
+    <p class="quiz-lien">Tu hésites ? <a href="/par-ou-commencer/">Cinq questions pour choisir ton parcours</a>, sans note ni score.</p>
   </section>
 
   {sections.map((s) => (
@@ -122,6 +123,7 @@ const sections: Section[] = [
   .commencer h2 { margin: 0 0 0.3rem; font-size: 1.2rem; }
   .commencer p { margin: 0 0 0.3rem; }
   .commencer ul { margin: 0; padding-left: 1.2rem; }
+  .commencer .quiz-lien { margin: 0.5rem 0 0; }
   .commencer .duree { color: var(--muted); font-size: 0.9rem; }
   .titre-section { margin-top: 3rem; font-size: 1.9rem; }
   .kicker { font-family: var(--police-pixel); font-weight: 400; font-size: 0.6em; color: var(--accent-2); vertical-align: 0.2em; }

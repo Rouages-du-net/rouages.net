@@ -19,6 +19,10 @@ import { PARCOURS, dureeParcours } from '../../data/parcours';
     repliés : elles s'allongent aux niveaux 🟡 et 🔴. Tu peux t'arrêter entre deux haltes et reprendre plus tard :
     rien n'est enregistré, le parcours tient dans l'adresse de la page.
   </p>
+  <p class="quiz-lien">
+    <strong>Tu ne sais pas lequel choisir ?</strong> <a href="/par-ou-commencer/">Réponds à cinq questions</a>, sans
+    note ni score : on te conseille un ou deux parcours et un niveau de lecture.
+  </p>
 
   <ul class="liste-parcours">
     {PARCOURS.map((p) => (
@@ -35,6 +39,7 @@ import { PARCOURS, dureeParcours } from '../../data/parcours';
 <style>
   .chapo { font-size: 1.15rem; max-width: var(--mesure); }
   .note { max-width: var(--mesure); color: var(--muted); font-size: 0.95rem; }
+  .quiz-lien { max-width: var(--mesure); padding: 0.6rem 1rem; border: 2px dashed var(--border); border-radius: 0.8rem; }
   .liste-parcours { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); }
   .liste-parcours li { position: relative; }
   .liste-parcours h2 { margin: 0 0 0.3rem; font-size: 1.3rem; }
