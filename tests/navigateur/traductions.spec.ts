@@ -23,6 +23,7 @@ const alternates = (page: Page) =>
 
 test('il y a des pages anglaises', () => {
   expect(PAGES_EN).toEqual(expect.arrayContaining(['/en/', '/en/glossary/', '/en/modules/entree-a-la-page/', '/en/modules/ordinateur/', '/en/search/']));
+  expect(PAGES_EN).toEqual(expect.arrayContaining(['/en/modules/couches/', '/en/modules/ondes/']));
 });
 
 for (const url of PAGES_EN) {
@@ -255,4 +256,105 @@ test('recherche française : aucune page anglaise', async ({ page }) => {
   const liens = page.locator('[data-resultats] a.titre');
   await expect(liens.first()).toBeVisible({ timeout: 15_000 });
   for (const href of await liens.evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).pathname))) expect(href).not.toMatch(/^\/en\//);
+});
+
+test('module anglais « Network layers » : animations en anglais, liens vers les modules selon leur traduction', async ({ page }) => {
+  await lectureContinue(page);
+  const err = erreurs(page);
+  await page.goto('/en/modules/couches/');
+  await expect(page.locator('h1')).toHaveText('Network layers: OSI and TCP/IP');
+  const FRANCAIS = /\b(Étape|Suivant|Précédent|Recommencer|couches?|Requête|Hôte|Commutateur|Routeur|Serveur|Élément|Terminé|attendu|ta réponse|Oui|Non|À retenir|À observer|Idées reçues)\b/;
+
+  // Étape 3 : encapsulation, pas à pas jusqu'au routeur.
+  const enc = page.locator('[data-encapsulation]');
+  await expect(enc.locator('.anim-legende')).toContainText('Step 1 of 12: Layer 7, application: your browser writes its request in HTTP');
+  await expect(enc.locator('.boite-titre').first()).toHaveText('HTTP · layer 7');
+  for (let i = 0; i < 6; i++) await enc.locator('[data-action="suivant"]').click();
+  await expect(enc.locator('.anim-legende')).toContainText('lowers the TTL by 1: 64 becomes 63');
+  await expect(enc.locator('[data-lieu="2"]')).toHaveText('🧭 Router');
+
+  // Étape 4 : exercice.
+  const classer = page.locator('[data-classer]');
+  await expect(classer.locator('[data-nom]')).toHaveText('An optical fibre cable');
+  await classer.locator('button[data-couche="1"]').click();
+  await expect(classer.locator('[data-correction]')).toHaveText(/^✓ Yes\. Layer 1, physical/);
+  await expect(classer.locator('[data-recap] li')).toHaveText('✓ An optical fibre cable: your answer, 1; expected: layer 1');
+  await classer.locator('[data-action="element-suivant"]').click();
+  await classer.locator('button[data-couche="7"]').click();
+  await expect(classer.locator('[data-correction]')).toHaveText(/^✗ No\./);
+
+  // Carte des couches : module traduit → /en/ ; sinon page française signalée.
+  const carte = page.locator('.carte');
+  await expect(carte.locator('a[href="/en/modules/entree-a-la-page/#nom"]')).toHaveText('From Enter to the page');
+  const linux = carte.locator('a[href="/modules/linux/#ssh"]');
+  await expect(linux).toHaveAttribute('hreflang', 'fr');
+  await expect(linux.locator('span[lang="fr"]')).toHaveText('Linux');
+  await expect(carte.locator('li').filter({ has: page.locator('a[href="/modules/linux/#ssh"]') })).toHaveText('Linux (in French): SSH, to log in remotely');
+
+  for (const zone of ['[data-encapsulation]', '[data-classer]', '.niveaux', '.reperes', '.encarts', '.frise', '.teste-toi']) {
+    for (const texte of await page.locator(zone).allInnerTexts()) expect(texte, `${zone} : texte français oublié`).not.toMatch(FRANCAIS);
+  }
+  expect(err).toEqual([]);
+});
+
+test('module anglais « Radio waves » : chaque animation parle anglais', async ({ page }) => {
+  await lectureContinue(page);
+  const err = erreurs(page);
+  await page.goto('/en/modules/ondes/');
+  await expect(page.locator('h1')).toHaveText('Radio waves: Wi-Fi, 4G, 5G');
+  const FRANCAIS = /\b(Étape|Suivant|Précédent|Recommencer|Reculer|Avancer|onde|ondes|règle|Fréquence|Bruit|symboles?|canal|voisin|appareils?|Compteur|Fenêtre|Tour|attend|Antenne|Kilomètre|téléphone|À retenir|À observer|Idées reçues)\b/;
+
+  // Étape 0 : onde.
+  const onde = page.locator('[data-onde]');
+  await expect(onde.locator('.anim-legende')).toContainText('Wi-Fi 2.4 GHz: 2.4 waves fit on the 30 cm ruler (wavelength 12.3 cm)');
+  await onde.locator('input[value="fm"]').check();
+  await expect(onde.locator('.anim-legende')).toContainText('it would take 10 rulers of 30 cm for a single wave');
+  await expect(onde.locator('[data-mesures]')).toHaveText('Frequency: 100 million oscillations per second · wavelength: 3.0 m · loss at 100 m: 52 dB');
+
+  // Étape 1 : constellation.
+  const qam = page.locator('[data-constellation]');
+  await expect(qam.locator('.anim-legende')).toContainText('Step 1 of 12: Symbol 1: the transmitter sends');
+  await expect(qam.locator('[data-bruit-sortie]')).toContainText('low (signal/noise');
+  await expect(qam.locator('[data-compteurs]')).toContainText('4 bits per symbol');
+
+  // Étape 2 : canaux.
+  const canaux = page.locator('[data-canaux]');
+  await expect(canaux.locator('.anim-legende')).toContainText('Channel 1 (centred on 2,412 MHz) and channel 3 (2,422 MHz): 10 MHz apart. The two networks overlap');
+
+  // Étape 3 : écouter avant de parler.
+  const csma = page.locator('[data-csma]');
+  await expect(csma.locator('thead')).toHaveText('DeviceCounterWhat it doesWindow');
+  await expect(csma.locator('[data-compteurs]')).toContainText('Turn 1 · successful frames:');
+  for (let i = 0; i < 8; i++) await csma.locator('[data-action="suivant"]').click();
+  await expect(csma.locator('.anim-legende')).toContainText('Summary of 200 turns to talk with 4 devices');
+
+  // Étape 4 : cellules.
+  const cellules = page.locator('[data-cellules]');
+  await expect(cellules.locator('.anim-legende')).toContainText('Kilometre 0.0: the phone measures A');
+  await expect(cellules.locator('.nom').first()).toHaveText('Antenna A (current)');
+  for (let i = 0; i < 5; i++) await cellules.locator('[data-action="suivant"]').click();
+  await expect(cellules.locator('.anim-legende')).toContainText('the network moves the call over to B, without cutting it off');
+
+  for (const zone of ['[data-onde]', '[data-constellation]', '[data-canaux]', '[data-csma]', '[data-cellules]', '.niveaux', '.reperes', '.encarts', '.frise', '.teste-toi']) {
+    for (const texte of await page.locator(zone).allInnerTexts()) expect(texte, `${zone} : texte français oublié`).not.toMatch(FRANCAIS);
+  }
+  expect(err).toEqual([]);
+});
+
+test('modules anglais « Network layers » et « Radio waves » : sans JavaScript, les replis sont en anglais', async ({ browser }) => {
+  const contexte = await browser.newContext({ javaScriptEnabled: false });
+  const page = await contexte.newPage();
+  await page.goto('/en/modules/couches/');
+  let replis = (await page.locator('.anim-repli').allInnerTexts()).join('\n');
+  for (const attendu of ['💻 Your computer, layer 7 (Application): Layer 7, application', 'Headers, from the outside in: Ethernet (layer 2): Destination MAC', 'Each item, its layer and why:', 'TLS (the HTTPS padlock): layers 5, 6 or 7.']) {
+    expect(replis).toContain(attendu);
+  }
+  expect(replis).not.toMatch(/\b(couches?|En-têtes|Requête|ordinateur|Chaque élément)\b/);
+  await page.goto('/en/modules/ondes/');
+  replis = (await page.locator('.anim-repli').allInnerTexts()).join('\n');
+  for (const attendu of ['Wavelength (the speed of light divided by the frequency)', 'FM radio (100 MHz): wavelength 3.0 m, loss at 100 m 52 dB.', 'QAM sets both the amplitude and the phase', 'The 2.4 GHz Wi-Fi band runs from 2,400 to 2,483.5 MHz', 'Each device that wants to talk first listens', 'Three antennas, A, B and C', 'handover to antenna B at kilometre']) {
+    expect(replis).toContain(attendu);
+  }
+  expect(replis).not.toMatch(/\b(onde|longueur|symboles?|canaux|appareils?|antennes|kilomètre)\b/);
+  await contexte.close();
 });

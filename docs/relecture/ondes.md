@@ -64,4 +64,5 @@
 
 - [ ] Toutes les cases ci-dessus sont cochées (corrigées ou validées telles quelles).
 - [ ] Ton, lisibilité, accessibilité : critères communs de `docs/relecture/README.md` vérifiés.
+- [ ] Traduction anglaise (`src/pages/en/modules/ondes.astro`, animations comprises) relue par une personne anglophone : mêmes faits, mêmes sources, mêmes dates que le français (voir `docs/TRADUCTION.md`).
 - [ ] Module validé : ajouter `'ondes': '<date>'` dans `src/data/relecture.ts`.

@@ -1,0 +1,569 @@
+---
+// Traduction anglaise du module « Les couches du réseau : OSI et TCP/IP »
+// (src/pages/modules/couches.astro). Mêmes faits, mêmes sources et mêmes
+// dates que l'original : à mettre à jour en même temps que lui.
+// Voir docs/TRADUCTION.md. Les liens vers d'autres modules passent par
+// <LienModule> : version anglaise si elle existe, sinon page française
+// signalée « (in French) ».
+import { existsSync } from 'node:fs';
+import EnConstruction from '../../../components/EnConstruction.astro';
+import Base from '../../../layouts/Base.astro';
+import Etape from '../../../components/Etape.astro';
+import Terme from '../../../components/Terme.astro';
+import SelecteurNiveau from '../../../components/SelecteurNiveau.astro';
+import Sources from '../../../components/Sources.astro';
+import MiseAJour from '../../../components/MiseAJour.astro';
+import Frise from '../../../components/Frise.astro';
+import EnBref from '../../../components/EnBref.astro';
+import ModeLecture from '../../../components/ModeLecture.astro';
+import TesteToi from '../../../components/TesteToi.astro';
+import LienModule from '../../../components/LienModule.astro';
+import Encapsulation from '../../../components/animations/couches/Encapsulation.astro';
+import Classer from '../../../components/animations/couches/Classer.astro';
+import { couchesOsi } from '../../../lib/couches';
+import { A_VENIR, CARTE } from '../../../data/couches';
+
+const COUCHES_OSI = couchesOsi('en');
+
+// Faits sourcés : docs/sources/couches.md.
+const etapes = [
+  { ancre: 'pourquoi', court: 'Why layers?' },
+  { ancre: 'osi', court: 'The seven OSI layers' },
+  { ancre: 'tcp-ip', court: 'The internet’s four layers' },
+  { ancre: 'encapsulation', court: 'Envelope inside envelope' },
+  { ancre: 'classer', court: 'A layer for everything' },
+  { ancre: 'debords', court: 'When it spills over' },
+  { ancre: 'histoire', court: 'The Protocol Wars' },
+  { ancre: 'carte', court: 'Each layer on the site' },
+  { ancre: 'bilan', court: 'Key points', pastille: '✓' },
+];
+// Un module annoncé (A_VENIR) n'a de lien que s'il existe dans ce dépôt.
+const existe = (slug: string) => !A_VENIR.includes(slug) || existsSync(`src/pages/modules/${slug}.astro`);
+---
+<Base
+  title="Network layers: OSI and TCP/IP"
+  description="Why the network is split into layers, the seven layers of the OSI model and the internet’s four (TCP/IP), a request wrapped and unwrapped live (ports, IP addresses, TTL, MAC addresses), an exercise to put each item in its layer, the Protocol Wars, and a layer-by-layer map of the site’s modules."
+>
+  <p class="tag" data-pagefind-ignore>How it works<EnConstruction /></p>
+  <h1>Network layers: OSI and TCP/IP</h1>
+  <MiseAJour date="2026-12-25" />
+  <p class="chapo seulement-debut">
+    When you open a page, your browser deals with neither cables, nor radio waves, nor routers. It writes its
+    request and hands it to other programs, which hand it to others again, down to the signal that goes out on
+    the cable. Each one has its own job and knows nothing of the others’: these are the network’s
+    <strong>layers</strong>. Let’s see which they are, what they are for, and where to find them on this site.
+  </p>
+
+  <EnBref>
+    <p>
+      To get machines talking to each other, the work is split into stacked layers: each one provides a service
+      to the layer above and relies on the layer below. The OSI model has seven; the internet, built on TCP/IP,
+      uses four. Going down the layers, a message gains one header per layer, like a letter slipped into one
+      envelope after another, then loses them on arrival. The split is not perfect: some protocols spill over. And
+      it has a history, that of a rivalry between two projects for the internet.
+    </p>
+    <ol start="0">
+      <li><a href="#pourquoi">Why layers?</a>: what is the point of splitting the network into floors?</li>
+      <li><a href="#osi">The seven layers of the OSI model</a>: what does each layer do, from the cable to the application?</li>
+      <li><a href="#tcp-ip">The internet model: TCP/IP</a>: which layers does the internet really use?</li>
+      <li><a href="#encapsulation">Envelope inside envelope</a>: what happens to your request as it goes down the layers, then at each device?</li>
+      <li><a href="#classer">A layer for everything</a>: could you put a cable, a port or TLS in its layer?</li>
+      <li><a href="#debords">When the layers spill over</a>: which protocols don’t fit in a single box?</li>
+      <li><a href="#histoire">The Protocol Wars</a>: why do we talk about OSI when the internet uses TCP/IP?</li>
+      <li><a href="#carte">Each layer on the site</a>: where can you go deeper into each layer?</li>
+    </ol>
+  </EnBref>
+
+  <div class="reglages" data-pagefind-ignore>
+    <SelecteurNiveau />
+    <ModeLecture />
+    <p class="tag" data-pagefind-ignore>Choose your level and how you want to read: you can change at any time.</p>
+  </div>
+
+  <Frise etapes={etapes} />
+
+  <!-- Étape 0 -->
+  <Etape numero={0} titre="Why layers?" ancre="pourquoi">
+    <p slot="decouverte">
+      Sending a page from one computer to another means solving many problems at once: turning data into signals,
+      not mixing up neighbours, finding a route across thousands of networks, losing nothing on the way,
+      understanding the request. Rather than tackling everything in one go, we stack floors. Each floor does a
+      single job, and serves the one above. Your browser doesn’t need to know whether you are on Wi-Fi or on a
+      cable: that is not its floor.
+    </p>
+    <div slot="curieux">
+      <p>
+        Think of a letter. You write it, slip it into an envelope with an address, the post office puts it in a
+        sack, the sack goes by lorry, then by plane. You only deal with the letter; the pilot, only with the plane.
+        If the post office swaps the plane for a train, your letter doesn’t change.
+      </p>
+      <p>
+        The analogy has its limits. On the network, each floor of the sender “talks” to the floor at the same level
+        at the receiver’s end, with its own rules: its <strong>protocol</strong>. And the bottom envelope is thrown
+        away and remade at every router, which the post office does not do with your letters. You will see this in
+        step 3.
+      </p>
+    </div>
+    <div slot="ingenieur">
+      <p>
+        The OSI reference model (ITU-T Rec. X.200 | ISO/IEC 7498-1) distinguishes the <em>service</em> that an (N)
+        layer offers the (N+1) layer, through an interface, from the <em>protocol</em> it follows with its remote
+        counterpart (“peer-to-peer protocol”). Among the principles used to draw the boundaries, the standard cites
+        this one: to “permit changes of functions or protocols to be made within a layer without affecting other
+        layers” (§ 6.2.1 j). It also admits that it “may be difficult to prove that any particular layering
+        selected is the best possible solution” (our translations from the French text).
+      </p>
+    </div>
+    <p slot="mythes">
+      <strong>“Layers are pieces of hardware.”</strong> No: they are roles. A single network card does the work of
+      layers 1 and 2, and your computer’s operating system that of layers 3 and 4. Layers describe who does what,
+      not where the parts are.
+    </p>
+    <p slot="retenir">
+      The network is split into layers so that each does a single job, serves the layer above and can change
+      without touching the others. Each layer talks to its counterpart on the other side with its own protocol.
+    </p>
+  </Etape>
+
+  <!-- Étape 1 -->
+  <Etape numero={1} titre="The seven layers of the OSI model" ancre="osi">
+    <div slot="decouverte">
+      <p>
+        The best-known split has seven layers: it is the <Terme id="modele-osi">OSI model</Terme>, for
+        <em>Open Systems Interconnection</em>. It is read from the bottom up, from the cable to the application. To
+        remember the order, a sentence can help: “<strong>P</strong>lease <strong>D</strong>o <strong>N</strong>ot
+        <strong>T</strong>hrow <strong>S</strong>ausage <strong>P</strong>izza <strong>A</strong>way”.
+      </p>
+    </div>
+    <div slot="curieux">
+      <p>
+        The lower layers (1 to 3) take care of carrying data: they work in every device along the way. The upper
+        layers (4 to 7) live only at the two ends, on your computer and on the server. Each layer also has a name
+        for its parcel: we speak of bits at layer 1, <Terme id="trame">frames</Terme> at layer 2,
+        <Terme id="paquet">packets</Terme> at layer 3 and segments (for TCP) at layer 4.
+      </p>
+    </div>
+    <div slot="ingenieur">
+      <p>
+        The standard (X.200, § 6.1.2) names the layers application (7), presentation (6), session (5), transport
+        (4), network (3), data link (2) and physical (1). It only describes an architecture: each service and each
+        protocol is “the subject of separate standards” (§ 6.3.1). The names of the units come from the internet’s
+        protocols: <em>frame</em> for Ethernet (RFC 894), <em>datagram</em> for IP (RFC 791), <em>segment</em> for
+        TCP (RFC 9293). The standard itself speaks of an “(N)-protocol-data-unit”.
+      </p>
+    </div>
+    <ol class="sept" reversed>
+      {COUCHES_OSI.map((c) => (
+        <li value={c.n}>
+          <strong>{c.n} · {c.nom}</strong>: {c.role} <span class="exemples">Today: {c.exemples}.</span>
+        </li>
+      ))}
+    </ol>
+    <p slot="verifie">
+      With Wireshark, a free network analyser (GNU GPL v2 licence), capture a few seconds of traffic and click on a
+      packet: the middle pane shows it layer by layer, from “Frame” (what went over the wire) to “Ethernet II”,
+      “Internet Protocol”, “Transmission Control Protocol”, then the application protocol.
+    </p>
+    <p slot="retenir">
+      The OSI model splits communication into seven layers: physical, data link, network, transport, session,
+      presentation, application. The bottom three carry the data, hop by hop; the upper ones only work at the two
+      ends.
+    </p>
+  </Etape>
+
+  <!-- Étape 2 -->
+  <Etape numero={2} titre="The internet model: TCP/IP" ancre="tcp-ip">
+    <p slot="decouverte">
+      Surprise: the internet does not follow OSI’s seven layers. It was built with its own protocols, the two
+      best known of which give it its name, <Terme id="tcp">TCP</Terme> and IP. Its model has only four layers:
+      link, internet, transport, application. The OSI model is mostly used for learning and talking about networks:
+      when a computer scientist says “a layer 2 problem”, everyone understands.
+    </p>
+    <div slot="curieux">
+      <p>
+        OSI layers 5 and 6 have no clear equivalent on the internet: their work is done by the applications
+        themselves. The “internet” layer matches OSI’s network layer, and the “link” layer in practice groups
+        layers 1 and 2.
+      </p>
+      <table>
+        <caption>OSI and TCP/IP side by side</caption>
+        <thead><tr><th scope="col">OSI</th><th scope="col">TCP/IP (RFC 1122)</th></tr></thead>
+        <tbody>
+          {COUCHES_OSI.map((c) => <tr><th scope="row">{c.n} · {c.nom}</th><td>{c.tcpip}</td></tr>)}
+        </tbody>
+      </table>
+    </div>
+    <div slot="ingenieur">
+      <p>
+        RFC 1122 (October 1989), which sets the requirements for internet hosts, lists four layers:
+        <em>Application</em>, <em>Transport</em>, <em>Internet</em> and <em>Link</em>. It states that the internet’s
+        application layer “essentially combines” the functions of OSI’s presentation and application layers,
+        without subdividing them. It calls link layer the protocol specific to each type of network, without
+        describing the physical medium.
+      </p>
+      <p>
+        The heart of the model is the internet layer: IP is a “connectionless”, <Terme id="paquet">datagram</Terme>
+        service, with no guarantee of delivery; it is up to the layers above to make delivery reliable when needed.
+        The RFC sees this as a “fundamental” feature of the internet architecture. ICMP, which reports errors, is
+        considered an integral part of IP.
+      </p>
+    </div>
+    <p slot="mythes">
+      <strong>“The internet runs on the OSI model.”</strong> No: the internet follows the TCP/IP model, and most of
+      the protocols born in the OSI project are hardly used any more. OSI’s numbering is kept as a shared
+      vocabulary: a “layer 2” switch, a “layer 7” firewall.
+    </p>
+    <p slot="retenir">
+      The internet uses the TCP/IP model, with four layers: link, internet, transport, application. OSI layers 5
+      and 6 have no box of their own in it. OSI’s numbers are still used so that everyone understands each other.
+    </p>
+  </Etape>
+
+  <!-- Étape 3 -->
+  <Etape numero={3} titre="Envelope inside envelope" ancre="encapsulation">
+    <div slot="observer">
+      <p>
+        Move on with “Next →”. At your end, watch the boxes fit inside each other: each layer adds its own
+        <strong>around</strong> the others. At the switch, notice that nothing changes. At the router, look for the
+        highlighted values: the TTL drops by 1, and the MAC addresses are brand new, while the IP addresses have not
+        moved. At the server, the boxes open one by one.
+      </p>
+    </div>
+    <Encapsulation slot="animation" />
+    <p slot="decouverte">
+      Your request goes down the layers of your computer. At each floor, it is wrapped in a new envelope, with the
+      information that floor needs: the program it is for, the server’s address, the address of the next device.
+      This is <Terme id="encapsulation">encapsulation</Terme>. On the way, each device only opens the envelopes of
+      its own level. On arrival, the server removes them one by one and finds your request intact.
+    </p>
+    <div slot="curieux">
+      <p>
+        There are two kinds of address. The <Terme id="adresse-ip">IP address</Terme> identifies the server for the
+        whole journey: it doesn’t change. The <Terme id="adresse-mac">MAC address</Terme> only identifies the next
+        machine on the local network: it changes at every <Terme id="routeur">router</Terme>. To find it, your
+        computer asks the network “who has IP address 192.0.2.1?”: that is the <Terme id="arp">ARP</Terme>
+        protocol.
+      </p>
+      <p>
+        The <Terme id="commutateur">switch</Terme> only reads the <Terme id="ethernet">Ethernet</Terme> header; the
+        router also opens the IP header. Neither reads the <Terme id="port">port</Terme> or the request: those are
+        layers that only concern the two ends.
+      </p>
+    </div>
+    <div slot="ingenieur">
+      <p>
+        A MAC address is 48 bits long (RFC 894, RFC 826); its first half is usually a manufacturer identifier
+        assigned by the IEEE Registration Authority. The frame’s “Type” field is <code>0x0800</code> for IPv4
+        (RFC 894); the frame ends with a check code (FCS) that lets the receiver detect a transmission error.
+      </p>
+      <p>
+        Each router must decrease the TTL “by at least one” and discard the packet when it reaches zero, warning the
+        sender with an ICMP <em>Time Exceeded</em> message (RFC 1812, § 5.3.1); in IPv4, the header checksum is
+        therefore recalculated at every hop (RFC 791). In IPv6, the field is called <em>Hop Limit</em> and the
+        header no longer has a checksum (RFC 8200). Linux starts from a TTL of 64. Only a router that does address
+        translation (NAT, like your home router) also rewrites the source IP address and port.
+      </p>
+    </div>
+    <div slot="verifie">
+      <ul>
+        <li>
+          <code>ip addr</code> (Linux) or <code>ipconfig /all</code> (Windows): find your IP address and your card’s
+          MAC address (<code>link/ether</code>, or “Physical Address”).
+        </li>
+        <li>
+          <code>ip neigh</code> or <code>arp -a</code>: the ARP table, which maps your neighbours’ IP addresses
+          (including your home router) to their MAC address.
+        </li>
+        <li>
+          <code>ss -tn</code> (Linux) or <code>netstat -n</code> (Windows): your current TCP connections, with the
+          IP addresses and ports on both sides. Port 443 means sites over HTTPS.
+        </li>
+        <li>
+          In your browser, developer tools, Network tab: click on a request to see the remote address and the HTTP
+          headers.
+        </li>
+      </ul>
+    </div>
+    <p slot="retenir">
+      Going down the layers, the request receives one header per layer: HTTP, then TCP (the ports), IP (the
+      addresses and the TTL), Ethernet (the MAC addresses). The switch reads only layer 2; the router reads layer
+      3, lowers the TTL and rebuilds the link header. The server unwraps in reverse order.
+    </p>
+  </Etape>
+
+  <!-- Étape 4 -->
+  <Etape numero={4} titre="A layer for everything" ancre="classer">
+    <div slot="observer">
+      <p>
+        For each item, click on the layer where you would put it, then read the correction before moving on to the
+        next. Careful: for three items, there is no clear box, and several answers are accepted. Which ones?
+      </p>
+    </div>
+    <Classer slot="animation" />
+    <p slot="decouverte">
+      To know where to put an item, ask yourself which problem it solves. Sending bits? Layer 1. Reaching the
+      machine next door? Layer 2. Crossing networks to the right computer? Layer 3. Reaching the right program,
+      without losing anything? Layer 4. Providing the service you asked for? Layer 7.
+    </p>
+    <p slot="curieux">
+      A classic trap: the <Terme id="dns">DNS</Terme> serves the network, but it is an application. It travels in
+      <Terme id="udp">UDP</Terme> or TCP, like a request for a page. Another trap: a device like your
+      <Terme id="box">home router</Terme> does everything at once, switch, Wi-Fi access point, router and DNS
+      server; so it works on several layers.
+    </p>
+    <p slot="ingenieur">
+      RFC 1122 lists the DNS among the “support” application protocols, along with SNMP and BOOTP, and deals with
+      ARP in its chapter on the link layer (§ 2.3.2). The IEEE 802.11 (Wi-Fi) standard is entitled
+      <em>Wireless LAN Medium Access Control (MAC) and Physical Layer (PHY) Specifications</em>: it covers the two
+      bottom layers, just like IEEE 802.3 for Ethernet.
+    </p>
+    <p slot="retenir">
+      To put an item in its layer, ask which problem it solves: bits, neighbour, route, program or service. The DNS
+      is an application; Wi-Fi, ARP and TLS straddle several layers.
+    </p>
+  </Etape>
+
+  <!-- Étape 5 -->
+  <Etape numero={5} titre="When the layers spill over" ancre="debords">
+    <p slot="decouverte">
+      Layers are a model, and reality spills over. The HTTPS padlock, for example, fits in no box: it slips in
+      between transport and application. Your home router cheats a little: to share a single address between all
+      your devices, it changes information that is not on its floor. That is not a mistake: a model helps you
+      think, it doesn’t give orders.
+    </p>
+    <div slot="curieux">
+      <ul>
+        <li>
+          <strong><Terme id="tls">TLS</Terme></strong> encrypts what the application gives it and relies on TCP: it
+          sits above transport and below HTTP.
+        </li>
+        <li>
+          <strong><Terme id="quic">QUIC</Terme></strong>, the transport of HTTP/3, does the work of TCP and of TLS
+          in one go, and itself travels inside UDP, another transport.
+        </li>
+        <li>
+          <strong><Terme id="nat">NAT</Terme></strong>: your home router is a router (layer 3), but it also rewrites
+          ports (layer 4) to know which device to give each answer back to.
+        </li>
+        <li>
+          <strong>Tunnels and VPNs</strong> put a whole IP packet inside another IP packet: the stack repeats. The
+          Tor network even stacks three layers of encryption (see
+          <LienModule slug="dark-net" ancre="oignon" titre="Le dark net" titreEn="The dark net" />).
+        </li>
+      </ul>
+    </div>
+    <div slot="ingenieur">
+      <p>
+        RFC 8446 says that TLS is “application protocol independent” and that higher-level protocols can layer on
+        top of it; all it expects from the transport is a reliable, in-order stream of bytes. QUIC (RFC 9000)
+        “integrates the TLS handshake” and travels in UDP datagrams to get through existing networks. Traditional
+        NAT translates addresses and TCP/UDP ports (RFC 3022); IP-in-IP encapsulation is described by RFC 2003.
+      </p>
+      <p>
+        Layers have their critics too. In RFC 3439 (2002), Randy Bush and David Meyer devote a section to
+        “<em>Layering Considered Harmful</em>”: processing each layer fully before moving on to the next forces each
+        one to be optimised separately, and hides useful information from the lower layers. They aim at TCP/IP as
+        much as at OSI, without denying the conceptual benefits of the split.
+      </p>
+    </div>
+    <p slot="retenir">
+      Splitting into layers is a model: TLS, QUIC, ARP, NAT or tunnels don’t fit in a single box. The model remains
+      useful for thinking and for talking to each other, even if it has its critics.
+    </p>
+  </Etape>
+
+  <!-- Étape 6 -->
+  <Etape numero={6} titre="The Protocol Wars" ancre="histoire">
+    <p slot="decouverte">
+      Why two models? In the 1970s and 1980s, two projects fought over the future of networking. On one side, OSI,
+      prepared by international committees, backed by governments and big companies. On the other, TCP/IP,
+      developed by a small group of researchers funded by the US military. Everyone was betting on OSI. TCP/IP won,
+      and OSI left us its vocabulary.
+    </p>
+    <div slot="curieux">
+      <p>
+        The story starts with Europeans as much as with Americans. In 1972, an International Network Working Group
+        (INWG) was formed, chaired by Vint Cerf, with Louis Pouzin and Hubert Zimmermann of the French CYCLADES team
+        and the British Donald Davies among its members. They championed Pouzin’s datagram: independent packets,
+        with no connection set up in advance. In 1975, the international telecommunications body, the CCITT,
+        rejected their proposal. Cerf went off to work with Bob Kahn on what would become TCP/IP.
+      </p>
+      <p>
+        In 1977, the International Organization for Standardization (ISO) set up a committee for the
+        interconnection of “open” systems, at the request of British industry. It was chaired by the American
+        Charles Bachman, a database specialist, who proposed splitting the work into layers, drawing in particular
+        on IBM’s SNA architecture. Zimmermann, from CYCLADES, played a major part. The reference model became an
+        international standard in 1984.
+      </p>
+      <p>
+        Why did OSI lose? According to the historian Andrew L. Russell, its very openness slowed it down: every party
+        could debate everything, computer scientists wanted datagrams, telephone companies wanted “virtual
+        circuits”, and both options were kept. Meanwhile, TCP/IP was already in service, and free, while OSI
+        standards had to be bought on paper. In 1995, the US government stopped requiring OSI protocols in its
+        agencies.
+      </p>
+    </div>
+    <div slot="ingenieur">
+      <p>
+        In 1980, Zimmermann published the description of the seven-layer model in the <em>IEEE Transactions on
+        Communications</em>, then, with John Day, an overview in 1983 in the <em>Proceedings of the IEEE</em>. He had
+        been thanked as early as 1974, with two other members of the CYCLADES team, in RFC 675, which specifies TCP.
+        Influences flowed both ways: according to RFC 1122, IP served as the model for OSI’s connectionless network
+        protocol (CLNP). In 1992, a proposal to adopt CLNP to replace IPv4 sparked a “palace revolt” at the IETF,
+        which rejected it.
+      </p>
+      <p>
+        In the United States, the Department of Commerce had required in 1988 OSI equipment for federal purchases
+        from August 1990 (the GOSIP profile). The FIPS 146-2 revision of 1995 removed this requirement and opened the
+        door to IETF standards. Several OSI legacies are still in daily use, though: the X.509 certificates of HTTPS,
+        published in 1988 in the X.500 series of OSI directories (RFC 5280), and IS-IS routing, designed in the 1980s
+        by Radia Perlman, adapted to IP as early as 1990 (RFC 1195) and which, according to the Internet Hall of
+        Fame, is still used to route IP.
+      </p>
+    </div>
+    <div slot="histoire">
+      <p>
+        The two camps mocked each other. Einar Stefferud, an internet supporter, quipped: “OSI is a beautiful dream,
+        and TCP/IP is living it!”; in 1990, the engineer Marshall Rose wrote that OSI technology was “ugly” compared
+        with the internet’s. Andrew L. Russell, for his part, points out that OSI trained a generation of engineers,
+        and that both projects laid claim to “openness”.
+      </p>
+      <p>
+        Radia Perlman, who designed IS-IS, is also the author of the spanning tree algorithm (1985), which makes it
+        possible to connect many Ethernet switches without loops: two major contributions to layers 2 and 3.
+      </p>
+    </div>
+    <p slot="mythes">
+      <strong>“OSI was a complete failure.”</strong> Its protocols have almost disappeared, but its model is still
+      used to teach networking, its X.509 certificates protect HTTPS, and the IS-IS routing protocol is still in
+      service on the internet. And TCP/IP itself owes a great deal to the datagram of the French CYCLADES network.
+    </p>
+    <p slot="retenir">
+      OSI, an international project backed by governments and industry, lost to TCP/IP, which was already in
+      service and free. It left us its seven-layer model, certificates and a routing protocol. The two projects fed
+      off each other, and French ideas (CYCLADES) are at the heart of both.
+    </p>
+  </Etape>
+
+  <!-- Étape 7 -->
+  <Etape numero={7} titre="Each layer on the site" ancre="carte">
+    <p slot="decouverte">
+      The site’s other modules each explore one or more layers. Here is where to go to dig deeper, from the top
+      down.
+    </p>
+    <p slot="curieux">
+      Some modules cross the whole stack:
+      <LienModule slug="entree-a-la-page" titre="De l’Entrée à la page" titreEn="From Enter to the page" /> follows a
+      request from the site’s name down to the cables, and
+      <LienModule slug="courriel" titre="Le voyage d’un e-mail" titreEn="The journey of an email" /> does the same
+      for a message. The map below links straight to the step that deals with each layer.
+    </p>
+    <p slot="ingenieur">
+      Layer 5 has no module: on the internet, opening and resuming a dialogue happen in TCP, in TLS (session
+      resumption) or in the application. Not to be confused with a website’s “session”, kept by a
+      <Terme id="cookie">cookie</Terme>: that is an application-layer notion.
+    </p>
+    <div class="carte">
+      {CARTE.map((l) => (
+        <section class="carte-couche" aria-labelledby={`carte-${l.couche}`}>
+          <h3 id={`carte-${l.couche}`}>Layer {l.couche} · {l.nomEn}</h3>
+          {l.renvois.length > 0 && (
+            <ul>
+              {l.renvois.map((r) => (
+                <li>
+                  {existe(r.slug) ? <LienModule slug={r.slug} ancre={r.ancre} titre={r.titre} titreEn={r.titreEn} /> : <span>{r.titreEn} (module coming soon)</span>}: {r.quoiEn}
+                </li>
+              ))}
+            </ul>
+          )}
+          {l.noteEn && <p class="note">{l.noteEn}</p>}
+        </section>
+      ))}
+    </div>
+    <p slot="retenir">
+      Each layer has its modules: cables and radio waves at the bottom, MAC addresses and Wi-Fi, IP addresses and
+      routing, TCP and ports, then the applications (web, DNS, email, SSH). Layer 5 has no clear equivalent on the
+      internet.
+    </p>
+  </Etape>
+
+  <section class="final" id="bilan" data-ecran aria-labelledby="titre-final">
+    <h2 id="titre-final">Key points</h2>
+    <ol class="questions">
+      <li><strong>The network is split into layers</strong>: each does one job, serves the layer above and can change without touching the others.</li>
+      <li><strong>The OSI model has seven layers</strong>, from physical to application; it is above all a shared vocabulary.</li>
+      <li><strong>The internet follows the TCP/IP model</strong>, with four layers: link, internet, transport, application.</li>
+      <li><strong>Each layer adds its header</strong>: ports (TCP), IP addresses and TTL (IP), MAC addresses (Ethernet). The server removes them in reverse order.</li>
+      <li><strong>The IP address holds for the whole journey, the MAC address for a single hop</strong>: each router rebuilds the link header and lowers the TTL.</li>
+      <li><strong>The model spills over</strong>: TLS, QUIC, ARP, NAT and tunnels don’t fit in a single box.</li>
+      <li><strong>OSI lost the Protocol Wars</strong>, but not everything: its model, X.509 and IS-IS are still here.</li>
+    </ol>
+    <p>
+      To go further: <LienModule slug="entree-a-la-page" titre="De l’Entrée à la page" titreEn="From Enter to the page" />
+      (the whole stack in action), <LienModule slug="client-serveur" titre="Client et serveur" titreEn="Client and server" />
+      (ports and HTTP), <LienModule slug="adresses-ip" titre="Adresses IP et masques" titreEn="IP addresses and masks" />,
+      and the English Wikipedia article “<a href="https://en.wikipedia.org/wiki/Protocol_Wars">Protocol Wars</a>”,
+      rated a “good article”.
+    </p>
+
+  <TesteToi slug="couches" />
+
+  <Sources
+    verifie="2026-12-25"
+    sources={[
+      { auteur: 'ITU-T', titre: 'Recommandation X.200 (07/94) | ISO/IEC 7498-1:1994 : modèle de référence de base de l’interconnexion de systèmes ouverts (basic reference model of Open Systems Interconnection; French text)', url: 'https://www.itu.int/rec/T-REC-X.200-199407-I/fr', archive: 'https://web.archive.org/web/20261010080933/https://www.itu.int/rec/T-REC-X.200-199407-I/fr', type: 'primaire', annee: 1994 },
+      { auteur: 'R. Braden (IETF)', titre: 'RFC 1122: Requirements for Internet Hosts — Communication Layers', url: 'https://www.rfc-editor.org/rfc/rfc1122', type: 'primaire', annee: 1989, langue: 'en' },
+      { auteur: 'R. Braden (IETF)', titre: 'RFC 1123: Requirements for Internet Hosts — Application and Support', url: 'https://www.rfc-editor.org/rfc/rfc1123', type: 'primaire', annee: 1989, langue: 'en' },
+      { auteur: 'R. Bush, D. Meyer (IETF)', titre: 'RFC 3439: Some Internet Architectural Guidelines and Philosophy (“Layering Considered Harmful”)', url: 'https://www.rfc-editor.org/rfc/rfc3439', type: 'primaire', annee: 2002, langue: 'en' },
+      { auteur: 'J. Postel', titre: 'RFC 791: Internet Protocol', url: 'https://www.rfc-editor.org/rfc/rfc791', archive: 'https://web.archive.org/web/20260518050147/https://www.rfc-editor.org/rfc/rfc791', type: 'primaire', annee: 1981, langue: 'en' },
+      { auteur: 'F. Baker (IETF)', titre: 'RFC 1812: Requirements for IP Version 4 Routers (§ 5.3.1, TTL)', url: 'https://www.rfc-editor.org/rfc/rfc1812', type: 'primaire', annee: 1995, langue: 'en' },
+      { auteur: 'S. Deering, R. Hinden (IETF)', titre: 'RFC 8200: Internet Protocol, Version 6 (IPv6) Specification', url: 'https://www.rfc-editor.org/rfc/rfc8200', type: 'primaire', annee: 2017, langue: 'en' },
+      { auteur: 'W. Eddy (IETF)', titre: 'RFC 9293: Transmission Control Protocol (TCP)', url: 'https://www.rfc-editor.org/rfc/rfc9293', archive: 'https://web.archive.org/web/20260518050629/https://www.rfc-editor.org/rfc/rfc9293', type: 'primaire', annee: 2022, langue: 'en' },
+      { auteur: 'C. Hornig', titre: 'RFC 894: A Standard for the Transmission of IP Datagrams over Ethernet Networks', url: 'https://www.rfc-editor.org/rfc/rfc894', archive: 'https://web.archive.org/web/20260328163852/https://www.rfc-editor.org/rfc/rfc894', type: 'primaire', annee: 1984, langue: 'en' },
+      { auteur: 'D. Plummer', titre: 'RFC 826: An Ethernet Address Resolution Protocol', url: 'https://www.rfc-editor.org/rfc/rfc826', type: 'primaire', annee: 1982, langue: 'en' },
+      { auteur: 'IEEE', titre: 'IEEE 802.11-2020: Wireless LAN Medium Access Control (MAC) and Physical Layer (PHY) Specifications (catalogue entry)', url: 'https://standards.ieee.org/ieee/802.11/7028/', archive: 'https://web.archive.org/web/20261211044226/https://standards.ieee.org/ieee/802.11/7028/', type: 'primaire', annee: 2021, langue: 'en' },
+      { auteur: 'IEEE Registration Authority', titre: 'MAC Address Block Large (MA-L) and OUI', url: 'https://standards.ieee.org/products-programs/regauth/mac/', type: 'primaire', langue: 'en' },
+      { auteur: 'E. Rescorla (IETF)', titre: 'RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3', url: 'https://www.rfc-editor.org/rfc/rfc8446', archive: 'https://web.archive.org/web/20260515074752/https://www.rfc-editor.org/rfc/rfc8446', type: 'primaire', annee: 2018, langue: 'en' },
+      { auteur: 'J. Iyengar, M. Thomson (IETF)', titre: 'RFC 9000: QUIC, a UDP-Based Multiplexed and Secure Transport', url: 'https://www.rfc-editor.org/rfc/rfc9000', archive: 'https://web.archive.org/web/20260520194653/https://www.rfc-editor.org/rfc/rfc9000', type: 'primaire', annee: 2021, langue: 'en' },
+      { auteur: 'P. Srisuresh, K. Egevang', titre: 'RFC 3022: Traditional IP Network Address Translator (Traditional NAT)', url: 'https://www.rfc-editor.org/rfc/rfc3022', archive: 'https://web.archive.org/web/20260511002122/https://www.rfc-editor.org/rfc/rfc3022', type: 'primaire', annee: 2001, langue: 'en' },
+      { auteur: 'C. Perkins', titre: 'RFC 2003: IP Encapsulation within IP', url: 'https://www.rfc-editor.org/rfc/rfc2003', archive: 'https://web.archive.org/web/20250603012818/https://www.rfc-editor.org/rfc/rfc2003', type: 'primaire', annee: 1996, langue: 'en' },
+      { auteur: 'J. Arkko et al. (IETF)', titre: 'RFC 9542: MAC addresses reserved for documentation (§ 2.1.4)', url: 'https://www.rfc-editor.org/rfc/rfc9542', archive: 'https://web.archive.org/web/20260107210942/https://www.rfc-editor.org/rfc/rfc9542', type: 'primaire', annee: 2024, langue: 'en' },
+      { auteur: 'J. Arkko, M. Cotton, L. Vegoda', titre: 'RFC 5737: IPv4 Address Blocks Reserved for Documentation', url: 'https://www.rfc-editor.org/rfc/rfc5737', archive: 'https://web.archive.org/web/20260407023428/https://www.rfc-editor.org/rfc/rfc5737', type: 'primaire', annee: 2010, langue: 'en' },
+      { auteur: 'Linux kernel documentation', titre: 'IP Sysctl: ip_default_ttl', url: 'https://docs.kernel.org/networking/ip-sysctl.html', type: 'primaire', langue: 'en' },
+      { auteur: 'H. Zimmermann', titre: 'OSI Reference Model — The ISO Model of Architecture for Open Systems Interconnection, IEEE Trans. Commun. 28(4), pp. 425–432 (catalogue entry)', url: 'https://doi.org/10.1109/TCOM.1980.1094702', type: 'primaire', annee: 1980, langue: 'en' },
+      { auteur: 'J. D. Day, H. Zimmermann', titre: 'The OSI reference model, Proceedings of the IEEE 71(12) (catalogue entry)', url: 'https://doi.org/10.1109/PROC.1983.12775', type: 'recherche', annee: 1983, langue: 'en' },
+      { auteur: 'V. Cerf, Y. Dalal, C. Sunshine', titre: 'RFC 675: Specification of Internet Transmission Control Program', url: 'https://www.rfc-editor.org/rfc/rfc675', type: 'primaire', annee: 1974, langue: 'en' },
+      { auteur: 'A. L. Russell', titre: 'OSI: The Internet That Wasn’t (IEEE Spectrum)', url: 'https://spectrum.ieee.org/osi-the-internet-that-wasnt', archive: 'https://web.archive.org/web/20261123033711/https://spectrum.ieee.org/osi-the-internet-that-wasnt', type: 'recherche', annee: 2013, langue: 'en' },
+      { auteur: 'NIST', titre: 'FIPS PUB 146-2: Profiles for Open Systems Internetworking Technologies (change notice, 1995)', url: 'https://nvlpubs.nist.gov/nistpubs/Legacy/FIPS/fipspub146-2.pdf', archive: 'https://web.archive.org/web/20260726133313/https://nvlpubs.nist.gov/nistpubs/Legacy/FIPS/fipspub146-2.pdf', type: 'primaire', annee: 1995, langue: 'en' },
+      { auteur: 'D. Cooper et al. (IETF)', titre: 'RFC 5280: Internet X.509 Public Key Infrastructure Certificate and CRL Profile', url: 'https://www.rfc-editor.org/rfc/rfc5280', archive: 'https://web.archive.org/web/20260517074100/https://www.rfc-editor.org/rfc/rfc5280', type: 'primaire', annee: 2008, langue: 'en' },
+      { auteur: 'R. Callon', titre: 'RFC 1195: Use of OSI IS-IS for Routing in TCP/IP and Dual Environments', url: 'https://www.rfc-editor.org/rfc/rfc1195', type: 'primaire', annee: 1990, langue: 'en' },
+      { auteur: 'Internet Hall of Fame', titre: 'Radia Perlman', url: 'https://www.internethalloffame.org/inductee/radia-perlman/', archive: 'https://web.archive.org/web/20261117211613/https://www.internethalloffame.org/inductee/radia-perlman/', type: 'site', langue: 'en' },
+      { auteur: 'R. Perlman', titre: 'An Algorithm for Distributed Computation of a Spanning Tree in an Extended LAN (SIGCOMM ’85)', url: 'https://prl.khoury.northeastern.edu/img/p-sigcomm-1985.pdf', archive: 'https://web.archive.org/web/20250328115152/https://prl.khoury.northeastern.edu/img/p-sigcomm-1985.pdf', type: 'primaire', annee: 1985, langue: 'en' },
+      { auteur: 'Wireshark', titre: 'Wireshark FAQ (GNU GPL v2 licence)', url: 'https://www.wireshark.org/faq.html', type: 'site', langue: 'en' },
+      { auteur: 'Microsoft', titre: 'ipconfig et netstat (Windows command documentation, French version)', url: 'https://learn.microsoft.com/fr-fr/windows-server/administration/windows-commands/ipconfig', archive: 'https://web.archive.org/web/20260611022440/https://learn.microsoft.com/fr-fr/windows-server/administration/windows-commands/ipconfig', type: 'primaire' },
+      { auteur: 'Linux man pages', titre: 'ss(8)', url: 'https://man7.org/linux/man-pages/man8/ss.8.html', archive: 'https://web.archive.org/web/20261208135123/https://man7.org/linux/man-pages/man8/ss.8.html', type: 'primaire', langue: 'en' },
+      { auteur: 'Wikipedia', titre: 'Protocol Wars (good article)', url: 'https://en.wikipedia.org/wiki/Protocol_Wars', archive: 'https://web.archive.org/web/20261116081025/https://en.wikipedia.org/wiki/Protocol_Wars', type: 'wikipedia', langue: 'en' },
+    ]}
+  />
+  </section>
+</Base>
+
+<style>
+  .chapo { font-size: 1.15rem; max-width: var(--mesure); }
+  .reglages { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin: 2rem 0 2.5rem; }
+  .reglages .tag { margin: 0; }
+  .final { padding: 3.5rem 0 2rem; border-top: 2px solid var(--fg); scroll-margin-top: 4.5rem; }
+  .final > p, .questions { max-width: var(--mesure); }
+  .questions li { margin-bottom: 0.5rem; }
+  table { border-collapse: collapse; margin: 1rem 0; max-width: var(--mesure); font-size: 0.95rem; }
+  caption { text-align: left; font-weight: 700; margin-bottom: 0.4rem; }
+  th, td { border: 1px solid var(--border); padding: 0.35rem 0.5rem; text-align: left; vertical-align: top; }
+  .sept { max-width: var(--mesure); padding-left: 0; list-style: none; display: grid; gap: 0.4rem; }
+  .sept li { border: 2px solid var(--fg); border-radius: 0.6rem; padding: 0.4rem 0.7rem; background: var(--card); }
+  .sept .exemples { color: var(--muted); font-size: 0.95rem; }
+  .carte { max-width: var(--mesure); display: grid; gap: 0.7rem; margin: 1rem 0; }
+  .carte-couche { border: 2px solid var(--fg); border-radius: 0.6rem; padding: 0.5rem 0.8rem; background: var(--card); }
+  .carte-couche h3 { margin: 0 0 0.3rem; font-size: 1.05rem; }
+  .carte-couche ul { margin: 0; padding-left: 1.2rem; }
+  .carte-couche .note { margin: 0.3rem 0 0; color: var(--muted); font-size: 0.95rem; }
+</style>

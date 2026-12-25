@@ -4,25 +4,32 @@
 // OSI, la correction explique. Plusieurs réponses sont acceptées quand il n'y a
 // pas de case nette (Wi-Fi, ARP, TLS). Pas de score : un récapitulatif.
 // Données : src/lib/couches.ts (testé). Sources : docs/sources/couches.md.
-import { COUCHES_OSI, ELEMENTS, ecrireAccepte } from '../../../lib/couches';
+// Bilingue (src/i18n) : textes du balisage selon l'adresse de la page, textes
+// du script selon <html lang> ; les éléments arrivent traduits par data-elements.
+import { langueDe, traduire } from '../../../i18n';
+import { couchesOsi, ecrireAccepte, elements } from '../../../lib/couches';
+
+const langue = langueDe(Astro.url);
+const t = traduire(langue);
+const ELEMENTS = elements(langue);
 ---
 <div class="anim classer" data-classer data-elements={JSON.stringify(ELEMENTS)}>
   <div class="anim-repli">
-    <p>Chaque élément, sa couche et pourquoi :</p>
+    <p>{t('Chaque élément, sa couche et pourquoi :', 'Each item, its layer and why:')}</p>
     <ul>
-      {ELEMENTS.map((e) => <li><strong>{e.nom}</strong> : {ecrireAccepte(e.accepte)}. {e.explication}</li>)}
+      {ELEMENTS.map((e) => <li><strong>{e.nom}</strong>{t(' : ', ': ')}{ecrireAccepte(e.accepte, langue)}. {e.explication}</li>)}
     </ul>
   </div>
   <div class="anim-scene" hidden>
     <div class="anim-cadre">
-      <p class="question"><span class="anim-compteur" data-compteur></span> Dans quelle couche ranges-tu : <strong data-nom></strong> ?</p>
-      <div class="couches" role="group" aria-label="Couches du modèle OSI">
-        {COUCHES_OSI.map((c) => <button type="button" class="anim-bouton" data-couche={c.n}>{c.n} · {c.nom}</button>)}
+      <p class="question"><span class="anim-compteur" data-compteur></span> {t('Dans quelle couche ranges-tu :', 'Which layer do you put this in:')} <strong data-nom></strong>{t(' ?', '?')}</p>
+      <div class="couches" role="group" aria-label={t('Couches du modèle OSI', 'Layers of the OSI model')}>
+        {couchesOsi(langue).map((c) => <button type="button" class="anim-bouton" data-couche={c.n}>{c.n} · {c.nom}</button>)}
       </div>
       <p class="anim-legende" aria-live="polite" data-correction></p>
       <div class="anim-commandes">
-        <button type="button" class="principal" data-action="element-suivant" disabled>Élément suivant →</button>
-        <button type="button" data-action="reprendre">↺ Recommencer</button>
+        <button type="button" class="principal" data-action="element-suivant" disabled>{t('Élément suivant →', 'Next item →')}</button>
+        <button type="button" data-action="reprendre">{t('↺ Recommencer', '↺ Start again')}</button>
       </div>
       <ol class="recap" data-recap></ol>
     </div>
@@ -31,7 +38,11 @@ import { COUCHES_OSI, ELEMENTS, ecrireAccepte } from '../../../lib/couches';
 
 <script>
   import { activerScene } from '../../../lib/pasapas';
+  import { langueDocument, traduire } from '../../../i18n/navigateur';
   import { corriger, ecrireAccepte, type Element } from '../../../lib/couches';
+
+  const langue = langueDocument();
+  const t = traduire(langue);
 
   document.querySelectorAll<HTMLElement>('[data-classer]').forEach((racine) => {
     activerScene(racine);
@@ -52,23 +63,28 @@ import { COUCHES_OSI, ELEMENTS, ecrireAccepte } from '../../../lib/couches';
       delete correction.dataset.verdict;
       boutons.forEach((b) => { b.disabled = false; b.removeAttribute('aria-pressed'); });
       suivant.disabled = true;
-      suivant.textContent = i + 1 < elements.length ? 'Élément suivant →' : 'Terminé';
+      suivant.textContent = i + 1 < elements.length ? t('Élément suivant →', 'Next item →') : t('Terminé', 'Finished');
     }
 
     boutons.forEach((b) => b.addEventListener('click', () => {
       const e = elements[i];
       const n = Number(b.dataset.couche);
-      const { verdict, explication } = corriger(e.id, n);
+      // L'explication vient de l'élément reçu, déjà dans la langue de la page.
+      const { verdict } = corriger(e.id, n);
+      const explication = e.explication;
       boutons.forEach((x) => { x.disabled = true; });
       b.setAttribute('aria-pressed', 'true');
       correction.dataset.verdict = verdict;
-      correction.textContent = `${verdict === 'juste' ? '✓ Oui.' : '✗ Non.'} ${explication}`;
+      correction.textContent = `${verdict === 'juste' ? t('✓ Oui.', '✓ Yes.') : t('✗ Non.', '✗ No.')} ${explication}`;
       const li = document.createElement('li');
       li.dataset.verdict = verdict;
-      li.textContent = `${verdict === 'juste' ? '✓' : '✗'} ${e.nom} : ta réponse, ${n} ; attendu : ${ecrireAccepte(e.accepte)}`;
+      li.textContent = t(
+        `${verdict === 'juste' ? '✓' : '✗'} ${e.nom} : ta réponse, ${n} ; attendu : ${ecrireAccepte(e.accepte)}`,
+        `${verdict === 'juste' ? '✓' : '✗'} ${e.nom}: your answer, ${n}; expected: ${ecrireAccepte(e.accepte, 'en')}`,
+      );
       recap.append(li);
       suivant.disabled = i + 1 >= elements.length;
-      if (i + 1 >= elements.length) suivant.textContent = 'Terminé : relis le récapitulatif';
+      if (i + 1 >= elements.length) suivant.textContent = t('Terminé : relis le récapitulatif', 'Finished: read the summary');
     }));
 
     suivant.addEventListener('click', () => { if (i + 1 < elements.length) { i++; montrer(); boutons[0].focus(); } });

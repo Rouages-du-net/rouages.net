@@ -40,6 +40,7 @@ un autre module.
 | Glossaire | `src/data/en/glossaire.ts` (mêmes identifiants que `src/data/glossaire.ts`), page `/en/glossary/` |
 | Questions « Test yourself » | `src/data/en/questions.ts` (mêmes étapes que la fiche de `src/data/profs.ts`) |
 | Illustrations | `src/data/en/illustrations.ts` : texte de remplacement et légende ; image, auteur et licence restent ceux de `src/data/illustrations.json` |
+| Lien vers un autre module | `<LienModule slug ancre titre titreEn />` (`src/components/LienModule.astro`) : mène à `/en/modules/<slug>/` si la paire figure dans `src/i18n/traductions.ts`, sinon à la page française (titre en `lang="fr"`, `hreflang="fr"`, « (in French) »). Une nouvelle traduction met ainsi à jour les renvois des autres pages anglaises (carte de « Network layers », « To go further ») sans les toucher |
 
 Sur une page anglaise, `<Sources>` affiche ses libellés en anglais et signale
 les sources **qui ne sont pas en anglais** (« in French » pour une source sans

@@ -1,0 +1,622 @@
+---
+// Traduction anglaise du module « Les ondes : Wi-Fi, 4G, 5G »
+// (src/pages/modules/ondes.astro). Mêmes faits, mêmes sources et mêmes dates
+// que l'original : à mettre à jour en même temps que lui.
+// Voir docs/TRADUCTION.md. Les organismes français (ANFR, Arcep, Anses)
+// gardent leur nom, avec quelques mots d'explication.
+import EnConstruction from '../../../components/EnConstruction.astro';
+import Base from '../../../layouts/Base.astro';
+import Etape from '../../../components/Etape.astro';
+import Terme from '../../../components/Terme.astro';
+import SelecteurNiveau from '../../../components/SelecteurNiveau.astro';
+import Sources from '../../../components/Sources.astro';
+import MiseAJour from '../../../components/MiseAJour.astro';
+import Frise from '../../../components/Frise.astro';
+import ModeLecture from '../../../components/ModeLecture.astro';
+import EnBref from '../../../components/EnBref.astro';
+import TesteToi from '../../../components/TesteToi.astro';
+import LienModule from '../../../components/LienModule.astro';
+import Onde from '../../../components/animations/ondes/Onde.astro';
+import Constellation from '../../../components/animations/ondes/Constellation.astro';
+import Canaux from '../../../components/animations/ondes/Canaux.astro';
+import Csma from '../../../components/animations/ondes/Csma.astro';
+import Cellules from '../../../components/animations/ondes/Cellules.astro';
+
+// Faits sourcés : docs/sources/ondes.md. Calculs : src/lib/ondes.ts.
+const etapes = [
+  { ancre: 'onde', court: 'What is a wave?' },
+  { ancre: 'modulation', court: 'Bits on a wave' },
+  { ancre: 'canaux', court: 'Bands and channels' },
+  { ancre: 'ecouter', court: 'Listen before you talk' },
+  { ancre: 'cellules', court: 'Cells and antennas' },
+  { ancre: 'frequences', court: 'Who assigns frequencies?' },
+  { ancre: 'position', court: 'Your location' },
+  { ancre: 'sante', court: 'Radio waves and health' },
+  { ancre: 'bilan', court: 'Key points', pastille: '✓' },
+];
+---
+<Base
+  title="Radio waves: Wi-Fi, 4G, 5G"
+  description="How your data travels without wires: what a radio wave is, how bits are put onto it (QAM), how Wi-Fi shares the air (channels, “listen before you talk”), how 4G and 5G cells work, who assigns frequencies, what the network knows about your location and what health authorities say."
+>
+  <p class="tag" data-pagefind-ignore>How it works<EnConstruction /></p>
+  <h1>Radio waves: Wi-Fi, 4G, 5G</h1>
+  <MiseAJour date="2026-12-25" evolutif="antenna figures, health assessments under way" />
+  <p class="chapo seulement-debut">
+    Your phone has no wires, and yet it receives a video in a few seconds. Between it and the home router, or the
+    antenna at the end of the street, there is nothing but air. How do 0s and 1s cross that emptiness? You are
+    going to draw waves, send bits through noise, set your Wi-Fi channel, queue up with the other devices in the
+    house, then drive from one antenna to the next. We will finish with two questions people often ask: who knows
+    where you are, and is it dangerous?
+  </p>
+
+  <EnBref>
+    <p>
+      Wi-Fi, 4G and 5G carry your data on radio waves: an electric and magnetic field that oscillates billions of
+      times per second. Bits are written onto it by adjusting the amplitude and the timing of the oscillations.
+      The air is shared: there need to be rules so that not everyone talks at once, and authorities that share out
+      the frequencies. The mobile network divides the land into cells, which also tells it, roughly, where you
+      are. As for health, the authorities have not established any danger at the authorised levels, but some
+      questions are still being studied.
+    </p>
+    <ol start="0">
+      <li><a href="#onde">What is a wave?</a>: what are a frequency and a wavelength, and why do high frequencies carry less far?</li>
+      <li><a href="#modulation">Putting bits on a wave</a>: how does a wave carry 0s and 1s, and why does noise limit the throughput?</li>
+      <li><a href="#canaux">Sharing the air: bands and channels</a>: which frequencies is Wi-Fi allowed to use, and why does the chosen channel matter?</li>
+      <li><a href="#ecouter">Listen before you talk</a>: how do devices sharing the same channel avoid talking at the same time?</li>
+      <li><a href="#cellules">The mobile network: cells and antennas</a>: how does your phone move from one antenna to another, and what do 4G and 5G bring?</li>
+      <li><a href="#frequences">Who assigns frequencies?</a>: who owns radio waves, and how do operators get theirs?</li>
+      <li><a href="#position">What the network knows about your location</a>: what does your operator know about where you are, and who can access it?</li>
+      <li><a href="#sante">Radio waves and health</a>: what do health authorities say, and which questions remain open?</li>
+    </ol>
+  </EnBref>
+
+  <div class="reglages" data-pagefind-ignore>
+    <SelecteurNiveau />
+    <ModeLecture />
+    <p class="tag" data-pagefind-ignore>Choose your level and how you want to read: you can change at any time.</p>
+  </div>
+
+  <Frise etapes={etapes} />
+
+  <!-- Étape 0 -->
+  <Etape numero={0} titre="What is a wave?" ancre="onde">
+    <div slot="observer">
+      <p>
+        Choose a radio service. Count how many waves fit on the 30 cm ruler: the higher the frequency, the tighter
+        they are. Then read the loss at 100 m in the caption: it grows with the frequency.
+      </p>
+    </div>
+    <Onde slot="animation" />
+    <p slot="decouverte">
+      Throw a pebble into water: waves move away, while the water itself only goes up and down. A
+      <Terme id="onde-radio">radio wave</Terme> is the same, but without water: an electric and magnetic field that
+      oscillates and travels at the speed of light. Your Wi-Fi oscillates about 2.4 billion times per second: that
+      is its <Terme id="frequence">frequency</Terme>, 2.4 gigahertz. The distance between two crests, the
+      wavelength, is then 12 cm.
+    </p>
+    <p slot="curieux">
+      Wavelength and frequency are linked: the wavelength equals the speed of light (nearly 300,000 km per second)
+      divided by the frequency. FM radio, at 100 MHz, makes waves 3 m long; 5G at 26 GHz, barely more than a
+      centimetre. The higher the frequency, the faster the signal weakens with distance and the less well it gets
+      through obstacles. That is why Wi-Fi at 5 or 6 GHz carries less far than at 2.4 GHz.
+    </p>
+    <p slot="ingenieur">
+      λ = c / f, with c = 299,792,458 m/s (an exact value, which defines the metre). The animation calculates the
+      free-space loss between two isotropic antennas according to Recommendation ITU-R P.525-5:
+      L = 32.4 + 20 log₁₀ f(MHz) + 20 log₁₀ d(km) dB. At the same distance, multiplying the frequency by 10 adds
+      20 dB, so the received power is divided by 100. In practice, the smaller antennas of high frequencies and
+      going through walls change the balance; the model is for comparing, not for predicting coverage.
+    </p>
+    <p slot="mythes">
+      <strong>“Wi-Fi waves are like X-rays.”</strong> They are all electromagnetic waves, but not of the same kind.
+      X-rays are ionising radiation: they have enough energy to tear electrons away from atoms. Radio waves, which
+      carry far less energy, are non-ionising radiation. Their known effect on the body, at high power, is heating
+      (see the last step).
+    </p>
+    <p slot="retenir">
+      A radio wave is an electromagnetic field that oscillates and travels at the speed of light. Its frequency
+      (the number of oscillations per second) sets its wavelength. The higher the frequency, the shorter the waves
+      and the faster the signal weakens.
+    </p>
+  </Etape>
+
+  <!-- Étape 1 -->
+  <Etape numero={1} titre="Putting bits on a wave" ancre="modulation">
+    <div slot="observer">
+      <p>
+        Send symbols one by one with “Send the next symbol”. Each received point (filled circle) should land on a
+        square of the grid; noise shifts it. Switch from 4 to 64 points, then turn up the noise: watch for when the
+        crosses, the wrongly decoded symbols, appear.
+      </p>
+    </div>
+    <Constellation slot="animation" />
+    <p slot="decouverte">
+      A steady wave says nothing: it has to be changed to slip a message into it. This is
+      <Terme id="modulation">modulation</Terme>. You can change its strength (the amplitude), its frequency, or
+      shift the timing of its crests (the phase). Wi-Fi and 4G combine amplitude and phase: each possible setting
+      is a point on a grid, and each point is worth a few <Terme id="bit">bits</Terme>. With 16 points, each
+      “symbol” sent carries 4 bits.
+    </p>
+    <p slot="curieux">
+      The more points the grid has, the more bits each symbol carries… but the closer together the points are. Yet
+      the signal always arrives slightly blurred by noise: from other devices, from electronics, from echoes off
+      the walls. If the noise pushes a point closer to its neighbour, the receiver gets it wrong. So your phone
+      chooses the grid according to signal quality: very dense when you are near the home router, simpler as you
+      move away. This is one of the reasons why throughput drops with distance.
+    </p>
+    <p slot="ingenieur">
+      This is quadrature amplitude modulation (<abbr title="Quadrature Amplitude Modulation">QAM</abbr>): two
+      carriers a quarter of a period apart (I and Q) whose amplitudes are set. An M-QAM carries log₂ M bits per
+      symbol; the labels follow a Gray code, so that confusing a point with a neighbour costs only one bit. 5G
+      (3GPP TS 38.300, Release 17) goes up to 1024-QAM; Wi-Fi 6 uses 1024-QAM and Wi-Fi 7 4096-QAM (12 bits per
+      symbol). To resist echoes, Wi-Fi and 4G spread the data over hundreds of narrow subcarriers sent together:
+      this is OFDM.
+    </p>
+    <div slot="histoire">
+      <p>
+        In the early 1990s, in Sydney, a team at CSIRO, Australia’s public research agency, was trying to get a fast
+        wireless network working indoors, where waves bounce off the walls and arrive as several delayed copies.
+        John O’Sullivan, Terry Percival, Diet Ostry, Graham Daniels and John Deane came from radio astronomy. Their
+        idea: spread the data over many narrow frequency channels that are not very sensitive to echoes. The
+        patent, filed in Australia in 1992, was granted in the United States in 1996.
+      </p>
+    </div>
+    <div slot="decide">
+      <p>
+        CSIRO presents itself as the inventor of this technology and made manufacturers pay: 205 million dollars in
+        2009, after lawsuits against 14 companies, then more than 220 million in 2012, more than 430 million in
+        all. The controversy is fierce. For some specialists, it is a state-funded “patent troll” that did not take
+        part in the first Wi-Fi standard and chose a Texas court reputed to favour plaintiffs; other researchers and
+        companies were working on the same problem, and a Canadian company held a similar earlier patent. For
+        others, it is a research organisation defending a valid patent, which stood up to several challenges. What
+        is certain: its idea was taken up in the 802.11a and 802.11g standards, and nobody “invented Wi-Fi” alone.
+      </p>
+    </div>
+    <p slot="mythes">
+      <strong>“Throughput is the speed of the waves.”</strong> All radio waves travel at the same speed, that of
+      light. Throughput depends on the number of bits per symbol (the grid), the number of symbols per second and
+      the width of frequencies used: a wider channel carries more bits.
+    </p>
+    <p slot="retenir">
+      Bits are written onto a wave by setting its amplitude and phase: each possible setting is a point on a grid.
+      More points means more bits per symbol, but more risk of errors in the noise: throughput therefore depends on
+      the quality of the signal.
+    </p>
+  </Etape>
+
+  <!-- Étape 2 -->
+  <Etape numero={2} titre="Sharing the air: bands and channels" ancre="canaux">
+    <div slot="observer">
+      <p>
+        Drag the two sliders to place your network and your neighbour’s. Try the same channel, then two
+        neighbouring channels (1 and 3), then 1 and 6. Read the caption: the worst case is not the one you might
+        think.
+      </p>
+    </div>
+    <Canaux slot="animation" />
+    <p slot="decouverte">
+      <Terme id="wifi">Wi-Fi</Terme> isn’t allowed to transmit just anywhere: in France, it has a few slices of
+      frequencies, around 2.4 GHz, 5 GHz and 6 GHz. Each slice is split into channels, like a road into lanes. Your
+      <Terme id="box">home router</Terme> picks one. If your neighbour is on the same channel, you share the lane;
+      if they are on a channel that overlaps yours, it’s worse: your signals interfere.
+    </p>
+    <p slot="curieux">
+      The 2.4 GHz band is narrow: 83.5 MHz, split into 13 channels whose centres are only 5 MHz apart, whereas a
+      Wi-Fi network takes up about 20. Only three channels don’t overlap: 1, 6 and 11. On the same channel, devices
+      hear each other and wait their turn (next step); on channels that partly overlap, they don’t understand each
+      other and get in each other’s way without being able to organise. The 5 and 6 GHz bands offer much more room:
+      they carry less far, but it is easier to find a free channel there.
+    </p>
+    <p slot="ingenieur">
+      In France, Arcep, the telecoms regulator, opens to Wi-Fi the bands 2,400–2,483.5 MHz (indoors and outdoors),
+      5,150–5,350 MHz (indoors, outdoors under conditions), 5,470–5,725 MHz and, since its decision no. 2021-2184,
+      5,945–6,425 MHz (applying European decision 2021/1067). These are “licence-exempt bands”: no licence, but
+      technical conditions (maximum power, sharing). Channel n at 2.4 GHz is centred on 2,407 + 5n MHz (the formula
+      used by the Linux kernel). Wi-Fi 7 can use 320 MHz channels in the 6 GHz band.
+    </p>
+    <div slot="histoire">
+      <p>
+        The invention of Wi-Fi is often credited to the actress Hedy Lamarr. On 10 June 1941, with the composer
+        George Antheil, she filed a patent, granted on 11 August 1942 (US patent no. 2,292,387, in the name of Hedy
+        Kiesler Markey, her legal name at the time). It describes a “secret communication system” for guiding a
+        torpedo by radio without the enemy jamming the signal: the transmitter and the receiver change frequency at
+        the same time, following two identical perforated rolls, like those of a player piano. A roll with 88 rows
+        would allow 88 frequencies (the patent’s detailed example uses 7). This is frequency hopping. Their work was
+        recognised late: an Electronic Frontier Foundation award in 1997, and Hedy Lamarr’s induction into the
+        National Inventors Hall of Fame in 2014.
+      </p>
+    </div>
+    <div slot="verifie">
+      <p>
+        On Linux, in a terminal: <code>nmcli device wifi list</code> shows the networks around you, with their
+        channel (<code>CHAN</code> column) and signal strength (<code>SIGNAL</code>). On Windows:
+        <code>netsh wlan show interfaces</code> gives the channel and signal of the network you are connected to, and
+        <code>netsh wlan show networks mode=bssid</code> those of your neighbours. Count how many share your channel.
+      </p>
+    </div>
+    <p slot="mythes">
+      <strong>“Hedy Lamarr invented Wi-Fi.”</strong> With George Antheil, she co-invented one of the first patented
+      frequency-hopping systems, and radio historians cite other earlier or parallel work. The first Wi-Fi standard
+      (1997) did offer a frequency-hopping version, one of two radios; but today’s Wi-Fi relies on other techniques
+      (OFDM). Bluetooth, on the other hand, still hops between frequencies, over 79 or 40 channels. Her real story
+      is that of an inventor long ignored, not of a “mother of Wi-Fi”.
+    </p>
+    <p slot="retenir">
+      Wi-Fi transmits in licence-exempt frequency bands (2.4, 5 and 6 GHz in France), split into channels. At
+      2.4 GHz, channels overlap: two networks on neighbouring channels interfere, whereas on the same channel they
+      share the time. The 5 and 6 GHz bands have more room.
+    </p>
+  </Etape>
+
+  <!-- Étape 3 -->
+  <Etape numero={3} titre="Listen before you talk" ancre="ecouter">
+    <div slot="observer">
+      <p>
+        Move forward turn by turn. Each device has a counter: when the channel is free, they all count down, and the
+        first to reach zero talks. Spot the collisions (two devices at zero at the same time) and the window that
+        doubles. Go all the way to the summary, then compare 2, 4 and 8 devices.
+      </p>
+    </div>
+    <Csma slot="animation" />
+    <p slot="decouverte">
+      In a classroom, if everyone talks at once, nobody understands anything. Wi-Fi has the same rule as polite
+      pupils: listen before you talk. A device that wants to send a <Terme id="paquet">packet</Terme> first checks
+      that nobody is transmitting. Then it waits a little longer, for a random time, so as not to start at exactly
+      the same moment as another. And when the home router has received it properly, it answers “got it”.
+    </p>
+    <p slot="curieux">
+      Why chance? If two devices waited for the end of a transmission to talk straight away, they would always talk
+      together. By each drawing a delay, one almost always goes before the other. When two draws still come out the
+      same, their messages get scrambled, no “got it” comes back, and each tries again with a delay drawn from a
+      window twice as large. The price to pay: the channel is shared. With ten active devices, each gets only about
+      a tenth of the talking time, and Wi-Fi slows down.
+    </p>
+    <p slot="ingenieur">
+      This is the distributed coordination function of IEEE 802.11, a <Terme id="csma-ca">CSMA/CA</Terme> access
+      method: carrier sensing, waiting for a fixed interval (DIFS), then a random countdown drawn from a contention
+      window, frozen when the channel becomes busy; acknowledgement after a short interval (SIFS); window doubled
+      after a failure (for example from 32 to 1,024 slots depending on the radio). A radio cannot listen while it is
+      transmitting: collisions are avoided rather than detected, as wired Ethernet used to do. Against the “hidden
+      terminal” (two devices that hear the home router but not each other), an RTS/CTS exchange can reserve the
+      channel. The animation simplifies: a window from 16 to 1,024, a 10-slot frame.
+    </p>
+    <div slot="histoire">
+      <p>
+        This way of sharing the air comes from Hawaii. At the University of Hawaii, Norman Abramson and his team
+        wanted to connect terminals scattered over several islands to a central computer, by radio. In 1970, he
+        described their method: each terminal sends its packet whenever it wants, on a shared channel; if it gets no
+        acknowledgement, it tries again after a delay, different for each one. Abramson calculated that, without any
+        coordination, the channel can only be useful about 18% of the time. The network, named ALOHA, was working in
+        June 1971. It inspired Ethernet, then wireless networks, from GSM to Wi-Fi.
+      </p>
+    </div>
+    <div slot="decide">
+      <p>
+        Wi-Fi has no single inventor: it is a family of standards written by a committee of the IEEE, the
+        international engineers’ association, the 802.11 working group. Its first standard was approved on 26 June
+        1997; Wi-Fi 6 (802.11ax) in 2021, Wi-Fi 7 (802.11be) in 2024. Engineers from companies all over the world
+        work on it together; the group has been chaired, among others, by Vic Hayes until 2000 and by Dorothy Stanley
+        until 2024. The name “Wi-Fi”, for its part, is a trademark, adopted in 2000 by the industry association that
+        certifies devices, the Wi-Fi Alliance, founded in 1999.
+      </p>
+    </div>
+    <p slot="mythes">
+      <strong>“My Wi-Fi is mine: what the neighbours do makes no difference.”</strong> If their network is on your
+      channel and within range, your devices hear it and let it have its turn, as they would a member of the
+      family. Changing channel or moving to 5 GHz can speed up your Wi-Fi without changing anything in your
+      contract.
+    </p>
+    <p slot="retenir">
+      Devices sharing a Wi-Fi channel listen before they talk and draw a random waiting time. Collisions are still
+      possible: they then try again with a delay drawn from a larger window. Talking time is shared, hence the
+      slowdown when it gets crowded.
+    </p>
+  </Etape>
+
+  <!-- Étape 4 -->
+  <Etape numero={4} titre="The mobile network: cells and antennas" ancre="cellules">
+    <div slot="observer">
+      <p>
+        Move forward 500 m at a time. Compare the three bars: the level of the antenna you are leaving drops, that of
+        the next one rises. Spot the moment the phone changes antenna: it is not exactly halfway.
+      </p>
+    </div>
+    <Cellules slot="animation" />
+    <p slot="decouverte">
+      A home router covers a flat; to cover a country, you need tens of thousands of
+      <Terme id="antenne-relais">cell towers</Terme>. Each one serves an area, the cell, hence the name “cellular”
+      phone. When you move while talking, your phone measures the neighbouring antennas and the network moves it
+      from one to another without cutting the call.
+    </p>
+    <p slot="curieux">
+      The network doesn’t switch as soon as a neighbour becomes better: it waits until it is clearly better.
+      Otherwise, halfway, your phone would keep jumping from one antenna to the other. 4G and 5G follow this
+      principle. 5G can go faster, especially in the 3.5 GHz band: each operator has 70 to 90 MHz there, and a wider
+      channel carries more data. But at this frequency, the signal carries less far. Low frequencies (700 MHz)
+      cover the countryside and get into buildings; high ones bring the throughput.
+    </p>
+    <p slot="ingenieur">
+      The phone measures cells according to a configuration sent by the base station, and sends it back measurement
+      reports; the base station decides on the transfer (handover) and prepares it with the target cell (3GPP
+      TS 38.300, § 9.2.3). The animation simulates this decision with a 3 dB margin and a simplified model:
+      free-space loss at 1 km (ITU-R P.525) then 35 dB per decade of distance, at 1,800 MHz. On 1 September 2026,
+      the ANFR, the French national frequency agency, counted 54,698 authorised 5G sites in mainland France, in the
+      700 MHz, 2.1 GHz and 3.5 GHz bands, and 68,817 4G sites. The 26 GHz band, planned for 5G, did not yet appear.
+    </p>
+    <div slot="histoire">
+      <p>
+        In the early 1980s, work began in Europe on harmonised cellular telephony, the same from one country to
+        another. Under the aegis of the CEPT, the European Conference of Postal and Telecommunications
+        Administrations, a working group, the Groupe spécial mobile (GSM), prepared the standard. In 1987, a
+        memorandum of understanding on GSM was signed; in January 1988, the CEPT created ETSI, the European
+        Telecommunications Standards Institute, which took over the work, and the first specifications came out the
+        same year. The secretariat worked in Paris, then in Sophia Antipolis.
+      </p>
+    </div>
+    <div slot="decide">
+      <p>
+        Since 1998, 3G, 4G and 5G have been written by 3GPP, which brings together seven standards bodies: ARIB and
+        TTC (Japan), ATIS (United States), CCSA (China), ETSI (Europe), TSDSI (India) and TTA (South Korea). Member
+        companies submit proposals, discussed in working groups, and the standards come out in successive
+        “releases”. No one person “invented 4G”: it is the result of thousands of contributions.
+      </p>
+    </div>
+    <p slot="mythes">
+      <strong>“5G necessarily means new, very high-frequency waves.”</strong> In France, many 5G antennas transmit in
+      bands already used by 3G and 4G (700 MHz, 2.1 GHz). The 3.5 GHz band is new for mobile, and the 26 GHz band is
+      not yet in use.
+    </p>
+    <p slot="retenir">
+      The mobile network divides the land into cells, each served by an antenna. The phone measures the
+      neighbouring antennas and the network moves it to a better one, with a margin to avoid switching back and
+      forth. Low frequencies for range, high frequencies for throughput.
+    </p>
+  </Etape>
+
+  <!-- Étape 5 -->
+  <Etape numero={5} titre="Who assigns frequencies?" ancre="frequences">
+    <p slot="decouverte">
+      Radio waves belong to no one… or rather, to everyone: in France, frequencies are part of the state’s public
+      domain. So rules are needed so that radio, aircraft, the armed forces, weather services, mobile operators and
+      your Wi-Fi don’t tread on each other’s toes. Two bodies deal with this: the <Terme id="anfr">ANFR</Terme>, the
+      national frequency agency, shares out the large slices between users and checks antennas; <Terme
+      id="arcep">Arcep</Terme>, the telecoms regulator, assigns operators the frequencies that fall to it.
+    </p>
+    <p slot="curieux">
+      Mobile operators’ frequencies are scarce and valuable: the state assigns them, often by auction, in return
+      for payment and for commitments, for example to cover sparsely populated areas. For 5G, in 2020, each of the
+      four operators first obtained a 50 MHz block for 350 million euros, committing to cover the country. Then an
+      auction shared out the rest: it raised 2.786 billion euros. Wi-Fi, for its part, uses licence-exempt bands: no
+      need to ask, provided you follow the power rules.
+    </p>
+    <p slot="ingenieur">
+      The French Post and Electronic Communications Code (<span lang="fr">code des postes et des communications
+      électroniques</span>) entrusts spectrum management to the ANFR, which keeps the national table of frequency
+      band allocations (the French version of the ITU Radio Regulations) between seven government departments and
+      two independent authorities, Arcom and Arcep. 3.4–3.8 GHz band: call for applications on 31 December 2019,
+      main auction from 29 September to 1 October 2020 (17 rounds, final price of 126 million euros per 10 MHz
+      block, 11 blocks), positioning auction on 20 October, licences issued on 12 November 2020. Result: Orange
+      90 MHz, SFR 80 MHz, Bouygues Telecom and Free Mobile 70 MHz each.
+    </p>
+    <div slot="decide">
+      <p>
+        As of 25 December 2026. Spectrum sharing is decided first at world level, in the Radio Regulations of the
+        International Telecommunication Union (ITU), which the ANFR applies in France, then at European level (a
+        2021 decision, for example, required the 6 GHz band to be opened to Wi-Fi). In France, the ANFR authorises
+        every antenna above 5 watts and checks that it respects the exposure limits; Arcep consults the industry on
+        the next mobile frequency awards.
+      </p>
+    </div>
+    <div slot="verifie">
+      <p>
+        On <a href="https://www.cartoradio.fr/" hreflang="fr">Cartoradio</a> (in French), the ANFR’s website, type
+        an address in France: the map shows the antennas above 5 watts around it, their operators, their
+        technologies (4G, 5G…) and their frequency bands, along with the exposure measurements already made in the
+        area.
+      </p>
+    </div>
+    <p slot="mythes">
+      <strong>“Operators own their radio waves.”</strong> No: they obtain permission to use certain frequencies, for
+      a limited period and on conditions set by the state. The frequencies remain in the public domain.
+    </p>
+    <p slot="retenir">
+      Frequencies are part of the state’s public domain. The ANFR shares out the bands and checks antennas; Arcep
+      assigns mobile frequencies to operators, often by auction and with coverage obligations. Wi-Fi uses
+      licence-exempt bands, open to all under conditions.
+    </p>
+  </Etape>
+
+  <!-- Étape 6 -->
+  <Etape numero={6} titre="What the network knows about your location" ancre="position">
+    <p slot="decouverte">
+      To call you, the network has to know which antenna to send the call to. So your operator knows, at all times,
+      which cell your phone is connected to, even if you have switched off GPS. It is an approximate position: a
+      few hundred metres in town, sometimes several kilometres in the countryside, where cells are larger.
+    </p>
+    <p slot="curieux">
+      In France, the law regulates this data. In principle, the operator may only use your location to route your
+      communications; to use it for anything else, it needs your consent, which you can withdraw. An emergency call
+      counts as consent, for as long as it takes to help you. But some data must be kept for investigations, and
+      the state can, in the event of a serious threat to national security, require location data to be kept for
+      a year. Your phone, for its part, locates itself far more precisely (GPS, nearby Wi-Fi hotspots) and shares
+      that position with the apps you allow.
+    </p>
+    <p slot="ingenieur">
+      Article L34-1 of the French Post and Electronic Communications Code (version in force since 15 June 2025):
+      communication data must be erased or anonymised, with exceptions; technical data identifying the source of a
+      connection is kept for one year (II bis, 3°); the Prime Minister may order traffic and location data to be
+      kept for one year (III); outside these cases, location is only used for routing, unless there is consent (V).
+      The content of communications is never kept on these grounds (VI). Accuracy depends on the size of the cell
+      and the measurements available (received level, round-trip delay, neighbouring antennas).
+    </p>
+    <div slot="decide">
+      <p>
+        As of 25 December 2026. Two needs clash: investigations, for which knowing where a phone was can be decisive,
+        and privacy, since this data tells the story of your movements. In France, the current law settles it this
+        way: location is only used to route your communications, unless you consent; it is only kept in the event of
+        a serious threat to national security, on the Prime Minister’s order. The debate remains open between
+        investigators and civil liberties advocates.
+      </p>
+    </div>
+    <div slot="verifie">
+      <p>
+        On your phone, open the location settings (under “Privacy” or “Location”): see which apps have access to
+        your position, and whether it is “always” or “only while using the app”. You can also view and delete the
+        location history that your account may be recording.
+      </p>
+    </div>
+    <p slot="mythes">
+      <strong>“If I switch off GPS, nobody knows where I am.”</strong> As long as your phone is on and connected to
+      the mobile network, the operator knows which antenna it is connected to. Aeroplane mode cuts this connection.
+    </p>
+    <p slot="retenir">
+      The mobile network knows your phone’s cell, and so your approximate position, GPS on or off. French law
+      limits the use of this data to routing, except with consent, for emergency calls or retention duties for
+      investigations and national security.
+    </p>
+  </Etape>
+
+  <!-- Étape 7 -->
+  <Etape numero={7} titre="Radio waves and health" ancre="sante">
+    <p slot="decouverte">
+      Many people worry about antennas and Wi-Fi. What do the authorities say? First, that the levels measured in
+      France are far below the limits set by law. Next, that studies have not established any effect on health at
+      these levels. But also that some questions are still being studied, notably for heavy use of a phone held
+      against the ear, children, and the new frequencies.
+    </p>
+    <p slot="curieux">
+      In 2011, the International Agency for Research on Cancer (IARC, a WHO agency) classified radiofrequency fields
+      as “possibly carcinogenic to humans” (group 2B), because of limited evidence among heavy mobile phone users.
+      Since then, a large review of 63 studies, commissioned by the WHO and published in 2024, found no link between
+      mobile phones and brain cancer, even after ten years of use. Also in 2024, a group of experts recommended that
+      the IARC re-evaluate this classification as a priority, in the light of new studies. In France, Anses, the
+      national health safety agency, considers it “unlikely” (our translation) that 5G at 3.5 GHz brings new risks, but considers the
+      data insufficient to conclude on the 26 GHz band.
+    </p>
+    <p slot="ingenieur">
+      Limit values (Decree no. 2002-775, based on ICNIRP 1998): electric field of 28 V/m between 10 and 400 MHz,
+      1.375 × √f V/m between 400 and 2,000 MHz (36 V/m at 700 MHz, 41 V/m at 900 MHz, 58 V/m at 1,800 MHz), 61 V/m
+      above 2 GHz; specific absorption rate (SAR) limited to 2 W/kg for the head. These limits protect against
+      tissue heating, the established effect. ANFR measurements in 2024 (2,373 sites): median 0.48 V/m, mean
+      1.2 V/m, 3.8% of measurements above 6 V/m (above this threshold, they are called “atypical points”, which the
+      ANFR keeps track of).
+    </p>
+    <div slot="decide">
+      <p>
+        As of 25 December 2026. The concerns are real and voiced by associations, which for example called the
+        uncertainty left by the 2021 assessment of 5G “astonishing” (our translation); some cities, such as Lille, voted for a
+        moratorium. Some people describe themselves as electro-hypersensitive: in 2018, Anses recognised their
+        suffering, without finding solid experimental evidence of a causal link with radio waves. The 2015 French law
+        on exposure to radio waves applies a form of precaution: no Wi-Fi access points in the areas of nurseries
+        dedicated to children under three, and Wi-Fi switched off in primary school classrooms when not in use. Anses
+        recommends continuing research and monitoring exposure as antennas multiply.
+      </p>
+    </div>
+    <div slot="verifie">
+      <p>
+        The results of exposure measurements are published on
+        <a href="https://www.cartoradio.fr/" hreflang="fr">Cartoradio</a> (in French). In France, anyone can request
+        a free measurement at home or in a public place, carried out by an accredited laboratory: the procedure is
+        described on the ANFR’s website (about 3,000 measurements a year).
+      </p>
+    </div>
+    <p slot="mythes">
+      <strong>“The WHO said mobile phones cause cancer.”</strong> The IARC’s 2B classification means that limited
+      evidence does not allow a risk to be ruled out, not that a risk has been shown: the chair of the expert group
+      said in 2011 that “there could be some risk” and that it needed watching. The studies published since are
+      rather reassuring, and the IARC plans to re-examine the question. The advice at the time remains simple: a
+      hands-free kit keeps the phone away from your head.
+    </p>
+    <p slot="retenir">
+      In France, measured exposure is far below the legal limits, and the authorities have not established any
+      effect on health at authorised levels. The 2011 “possibly carcinogenic” classification is due to be
+      re-examined; research continues, notably on the new 5G bands and heavy use.
+    </p>
+  </Etape>
+
+  <section class="final" id="bilan" data-ecran aria-labelledby="titre-final">
+    <h2 id="titre-final">Key points</h2>
+    <ol class="questions">
+      <li><strong>A radio wave oscillates and travels at the speed of light</strong>; the higher its frequency, the shorter it is and the faster it weakens.</li>
+      <li><strong>Bits are written onto it by setting amplitude and phase</strong> (QAM): more points, more throughput, but more sensitive to noise.</li>
+      <li><strong>Wi-Fi shares the air</strong>: licence-exempt bands split into channels, and the rule “listen before you talk”.</li>
+      <li><strong>The mobile network divides the land into cells</strong> and moves your phone from one antenna to another.</li>
+      <li><strong>Frequencies belong to the state</strong>, which shares them out (ANFR) and assigns them to operators (Arcep, auctions).</li>
+      <li><strong>Your operator knows your cell</strong>, and so your approximate position; the law regulates the use of this data.</li>
+      <li><strong>Measured levels are far below the limits</strong>; no effect is established at these levels, and research continues.</li>
+      <li><strong>No single inventor</strong>: from Hedy Lamarr and George Antheil’s frequency hopping to ALOHA, CSIRO and the GSM, IEEE and 3GPP committees.</li>
+    </ol>
+    <p>
+      To go further: <LienModule slug="entree-a-la-page" titre="De l’Entrée à la page" titreEn="From Enter to the page" />
+      for the full journey of a web page,
+      <LienModule slug="materialite" titre="La matérialité du numérique" titreEn="The material side of digital technology" />
+      for cables and antennas,
+      <LienModule slug="surveillance-vie-privee" titre="Surveillance et vie privée" titreEn="Surveillance and privacy" />
+      for location data, and <LienModule slug="compression" titre="La compression" titreEn="Compression" />, which
+      squeezes videos into the airwaves.
+    </p>
+
+  <TesteToi slug="ondes" />
+
+  <Sources
+    verifie="2026-12-25"
+    sources={[
+      { auteur: 'ITU-R', titre: 'Recommendation P.525-5: Calculation of free-space attenuation (11/2024)', url: 'https://www.itu.int/rec/R-REC-P.525/en', archive: 'https://web.archive.org/web/20261124191028/https://www.itu.int/rec/R-REC-P.525/en', type: 'primaire', annee: 2024, langue: 'en' },
+      { auteur: 'IEEE Standards Association', titre: 'IEEE 802.11-1997: Wireless LAN Medium Access Control (MAC) and Physical Layer (PHY) specifications (catalogue entry, approved 26 June 1997)', url: 'https://standards.ieee.org/ieee/802.11/1163/', archive: 'http://web.archive.org/web/20260322153634/https://standards.ieee.org/ieee/802.11/1163/', type: 'primaire', annee: 1997, langue: 'en' },
+      { auteur: 'IEEE Standards Association', titre: 'IEEE 802.11ax-2021: Enhancements for High-Efficiency WLAN (catalogue entry)', url: 'https://standards.ieee.org/ieee/802.11ax/7180/', archive: 'https://web.archive.org/web/20261113164302/https://standards.ieee.org/ieee/802.11ax/7180/', type: 'primaire', annee: 2021, langue: 'en' },
+      { auteur: 'IEEE Standards Association', titre: 'IEEE 802.11be-2024: Enhancements for Extremely High Throughput (catalogue entry)', url: 'https://standards.ieee.org/ieee/802.11be/7516/', archive: 'https://web.archive.org/web/20261215150355/https://standards.ieee.org/ieee/802.11be/7516/', type: 'primaire', annee: 2024, langue: 'en' },
+      { auteur: 'IEEE 802.11 Working Group', titre: 'Officer Honor Roll (chairs of the working group)', url: 'https://www.ieee802.org/11/80211_honor_roll.html', type: 'primaire', langue: 'en' },
+      { auteur: '3GPP / ETSI', titre: 'TS 38.300 version 17.0.0: NR, Overall description (§ 5.1 modulations, § 9.2.3 handover)', url: 'https://www.etsi.org/deliver/etsi_ts/138300_138399/138300/17.00.00_60/ts_138300v170000p.pdf', archive: 'https://web.archive.org/web/20261206084300/https://www.etsi.org/deliver/etsi_ts/138300_138399/138300/17.00.00_60/ts_138300v170000p.pdf', type: 'primaire', annee: 2022, langue: 'en' },
+      { auteur: '3GPP', titre: 'Introducing 3GPP', url: 'https://www.3gpp.org/about-us/introducing-3gpp', type: 'site', langue: 'en' },
+      { auteur: '3GPP', titre: 'GSM history', url: 'https://www.3gpp.org/specifications/gsm-history', archive: 'https://web.archive.org/web/20231208223905/https://www.3gpp.org/specifications/gsm-history/', type: 'site', langue: 'en' },
+      { auteur: 'ETSI', titre: 'Our history', url: 'https://www.etsi.org/about/history', archive: 'https://web.archive.org/web/20261208091715/https://www.etsi.org/about/history/', type: 'site', langue: 'en' },
+      { auteur: 'Wi-Fi Alliance', titre: 'Wi-Fi CERTIFIED 7 (1024-QAM in Wi-Fi 6, 4096-QAM and 320 MHz channels in Wi-Fi 7)', url: 'https://www.wi-fi.org/discover-wi-fi/wi-fi-certified-7', type: 'site', langue: 'en' },
+      { auteur: 'Wi-Fi Alliance', titre: 'History', url: 'https://www.wi-fi.org/who-we-are/history', archive: 'https://web.archive.org/web/20250526171146/https://www.wi-fi.org/who-we-are/history', type: 'site', langue: 'en' },
+      { auteur: 'Bluetooth SIG', titre: 'Bluetooth Technology Overview (frequency hopping, 79 and 40 channels)', url: 'https://www.bluetooth.com/learn-about-bluetooth/tech-overview/', archive: 'https://web.archive.org/web/20261224001140/https://www.bluetooth.com/learn-about-bluetooth/tech-overview/', type: 'site', langue: 'en' },
+      { auteur: 'Linux kernel', titre: 'net/wireless/util.c: ieee80211_channel_to_freq_khz (channel number and frequency)', url: 'https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/net/wireless/util.c', type: 'primaire', langue: 'en' },
+      { auteur: 'D. Coleman (Extreme Networks)', titre: '2.4 GHz Channel Planning', url: 'https://www.extremenetworks.com/resources/blogs/2-4-ghz-channel-planning', archive: 'https://web.archive.org/web/20261115220328/https://www.extremenetworks.com/resources/blogs/2-4-ghz-channel-planning', type: 'site', langue: 'en' },
+      { auteur: 'K. Park (Purdue University)', titre: 'CS 422: IEEE 802.11 MAC (course notes: CSMA/CA, DIFS, contention window, hidden terminal, RTS/CTS)', url: 'https://cs.purdue.edu/homes/park/cs422-wireless-2-06s.pdf', archive: 'https://web.archive.org/web/20241028022521/https://www.cs.purdue.edu/homes/park/cs422-wireless-2-06s.pdf', type: 'recherche', langue: 'en' },
+      { auteur: 'N. Abramson', titre: 'The ALOHA System: Another alternative for computer communications (Fall Joint Computer Conference)', url: 'https://people.eecs.berkeley.edu/~pister/290Q/Papers/MAC%20protocols/ALOHA%20abramson%201970.pdf', type: 'primaire', annee: 1970, langue: 'en' },
+      { auteur: 'N. Abramson', titre: 'Development of the ALOHANET (IEEE Transactions on Information Theory 31-2)', url: 'https://www.eng.hawaii.edu/wp-content/uploads/2020/06/abramson1985-Development-of-the-ALOHANET.pdf', archive: 'https://web.archive.org/web/20260917122930/https://www.eng.hawaii.edu/wp-content/uploads/2020/06/abramson1985-Development-of-the-ALOHANET.pdf', type: 'primaire', annee: 1985, langue: 'en' },
+      { auteur: 'Computer History Museum', titre: 'Revolution: Connections, Local Networks (ALOHAnet and Ethernet)', url: 'https://www.computerhistory.org/revolution/networking/19/381', archive: 'https://web.archive.org/web/20261026223047/https://www.computerhistory.org/revolution/networking/19/381', type: 'site', langue: 'en' },
+      { auteur: 'H. K. Markey, G. Antheil', titre: 'Secret Communication System, US patent 2,292,387', url: 'https://patents.google.com/patent/US2292387A/en', archive: 'http://web.archive.org/web/20260920030004/https://patents.google.com/patent/US2292387A/en', type: 'primaire', annee: 1942, langue: 'en' },
+      { auteur: 'National Inventors Hall of Fame', titre: 'Hedy Lamarr: Frequency Hopping Communication System', url: 'https://www.invent.org/inductees/hedy-lamarr', type: 'site', langue: 'en' },
+      { auteur: 'J. Norrie (The Conversation)', titre: 'Patently Australian: CSIRO settles suits over Wi-Fi', url: 'https://theconversation.com/patently-australian-csiro-settles-suits-over-wi-fi-6184', archive: 'https://web.archive.org/web/20260807103230/https://theconversation.com/patently-australian-csiro-settles-suits-over-wi-fi-6184', type: 'presse', annee: 2012, langue: 'en' },
+      { auteur: 'M. Summerfield (Patentology)', titre: 'The Story Behind CSIRO’s Wi-Fi Patent ‘Windfall’', url: 'https://blog.patentology.com.au/2012/04/story-behind-csiros-wi-fi-patent.html', archive: 'https://web.archive.org/web/20261121113727/https://blog.patentology.com.au/2012/04/story-behind-csiros-wi-fi-patent.html', type: 'presse', annee: 2012, langue: 'en' },
+      { auteur: 'iTnews', titre: 'Defining the patent troll (accusations against CSIRO and its defence)', url: 'https://www.itnews.com.au/news/defining-the-patent-troll-302655/page2', archive: 'https://web.archive.org/web/20260817231423/https://www.itnews.com.au/news/defining-the-patent-troll-302655/page2', type: 'presse', annee: 2012, langue: 'en' },
+      { auteur: 'Arcep', titre: 'Les fréquences en France (frequencies in France: public domain, roles of the ANFR and Arcep, licence-exempt bands)', url: 'https://www.arcep.fr/la-regulation/grands-dossiers-reseaux-mobiles/les-frequences-en-france.html', archive: 'https://web.archive.org/web/20251229110445/https://www.arcep.fr/la-regulation/grands-dossiers-reseaux-mobiles/les-frequences-en-france.html', type: 'primaire' },
+      { auteur: 'Arcep', titre: 'Attribution des fréquences 5G en métropole (award of 5G frequencies in mainland France, 3.4–3.8 GHz band)', url: 'https://www.arcep.fr/la-regulation/grands-dossiers-reseaux-mobiles/la-5g/attribution-des-frequences-en-metropole.html', archive: 'https://web.archive.org/web/20261219171552/https://www.arcep.fr/la-regulation/grands-dossiers-reseaux-mobiles/la-5g/attribution-des-frequences-en-metropole.html', type: 'primaire', annee: 2020 },
+      { auteur: 'Arcep', titre: 'Fin de l’enchère principale 5G (end of the main 5G auction; press release of 1 October 2020)', url: 'https://www.arcep.fr/actualites/actualites-et-communiques/detail/n/5g-011020.html', type: 'primaire', annee: 2020 },
+      { auteur: 'Arcep', titre: 'Bandes libres : RLAN en bande 6 GHz (licence-exempt bands: wireless LANs in the 6 GHz band; decision no. 2021-2184)', url: 'https://www.arcep.fr/actualites/actualites-et-communiques/detail/n/bandes-libres-rlan-bande-6-ghz-131221.html', archive: 'https://web.archive.org/web/20260722140908/https://www.arcep.fr/actualites/actualites-et-communiques/detail/n/bandes-libres-rlan-bande-6-ghz-131221.html', type: 'primaire', annee: 2021 },
+      { auteur: 'Arcep', titre: 'Consultation publique sur la transposition de la décision (UE) 2025/913, Wi-Fi 6 GHz (public consultation on transposing Decision (EU) 2025/913; current wireless LAN bands)', url: 'https://www.arcep.fr/uploads/tx_gspublication/consultation-transposition-decision-UE-2025-0913-Wifi-6-GHz_sept2025.pdf', archive: 'https://web.archive.org/web/20250929221639/https://www.arcep.fr/uploads/tx_gspublication/consultation-transposition-decision-UE-2025-0913-Wifi-6-GHz_sept2025.pdf', type: 'primaire', annee: 2025 },
+      { auteur: 'ANFR', titre: 'Observatoire du déploiement des réseaux mobiles en métropole au 1er septembre 2026 (mobile network rollout in mainland France, 1 September 2026)', url: 'https://www.anfr.fr/fileadmin/mediatheque/documents/Observatoire/0926/Observatoire_mobile_Metropole_1er_sept_2026.pdf', type: 'primaire', annee: 2026 },
+      { auteur: 'ANFR', titre: 'L’exposition du public aux ondes (public exposure to radio waves; brochure: limit values, SAR, Cartoradio, free measurements)', url: 'https://www.anfr.fr/fileadmin/mediatheque/documents/expace/ANFR-Brochure-exposition-aux-ondes.pdf', archive: 'https://web.archive.org/web/20240217224116/https://www.anfr.fr/fileadmin/mediatheque/documents/expace/ANFR-Brochure-exposition-aux-ondes.pdf', type: 'primaire' },
+      { auteur: 'ANFR', titre: 'Analyse des résultats des mesures d’exposition réalisées en 2024 (analysis of the exposure measurements made in 2024)', url: 'https://www.anfr.fr/fileadmin/user_upload/2025_Analyse_mesures_2024_vf.pdf', archive: 'https://web.archive.org/web/20260610151321/https://www.anfr.fr/fileadmin/user_upload/2025_Analyse_mesures_2024_vf.pdf', type: 'primaire', annee: 2025 },
+      { auteur: 'ANFR', titre: 'Cartoradio', url: 'https://www.cartoradio.fr/', type: 'site' },
+      { auteur: 'Légifrance', titre: 'Décret n° 2002-775 du 3 mai 2002 relatif aux valeurs limites d’exposition du public aux champs électromagnétiques, annexe (decree on limit values for public exposure to electromagnetic fields, annex)', url: 'https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000006427413', type: 'primaire', annee: 2002 },
+      { auteur: 'Légifrance', titre: 'Code des postes et des communications électroniques, article L34-1 (Post and Electronic Communications Code)', url: 'https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000051741279', type: 'primaire', annee: 2025 },
+      { auteur: 'Légifrance', titre: 'Loi n° 2015-136 du 9 février 2015, article 7 (law on moderation, transparency and consultation on exposure to radio waves)', url: 'https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000030214114', archive: 'https://web.archive.org/web/20250115135632/https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000030214114', type: 'primaire', annee: 2015 },
+      { auteur: 'Assemblée nationale', titre: 'Question écrite n° 28047 (written question and answer from the Ministry of the Interior: locating phones through masts, 27 January 2009)', url: 'https://www.assemblee-nationale.fr/dyn/13/questions/QANR5L13QE28047', type: 'primaire', annee: 2009 },
+      { auteur: 'Assemblée nationale', titre: 'Question écrite n° 17569 (written question and answer from the Ministry of Health: Anses opinion on electro-hypersensitivity, 14 May 2019)', url: 'https://www.assemblee-nationale.fr/dyn/15/questions/QANR5L15QE17569', type: 'primaire', annee: 2019 },
+      { auteur: 'IARC (WHO)', titre: 'Press release no. 208: IARC classifies radiofrequency electromagnetic fields as possibly carcinogenic to humans', url: 'https://www.iarc.who.int/wp-content/uploads/2018/07/pr208_E.pdf', archive: 'https://web.archive.org/web/20261207034721/https://www.iarc.who.int/wp-content/uploads/2018/07/pr208_E.pdf', type: 'primaire', annee: 2011, langue: 'en' },
+      { auteur: 'IARC Monographs Advisory Group (Lancet Oncology)', titre: 'Advisory Group recommendations on priorities for the IARC Monographs (2025-2029)', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12640648/', type: 'recherche', annee: 2024, langue: 'en' },
+      { auteur: 'S. Loughran, K. Karipidis (The Conversation, republished by the University of Wollongong)', titre: 'Mobile phones are not linked to brain cancer (systematic review commissioned by the WHO, Environment International, 2024)', url: 'https://www.uow.edu.au/media/2024/mobile-phones-are-not-linked-to-brain-cancer.php', archive: 'https://web.archive.org/web/20260811235005/https://www.uow.edu.au/media/2024/mobile-phones-are-not-linked-to-brain-cancer.php', type: 'presse', annee: 2024, langue: 'en' },
+      { auteur: 'Maire-info', titre: '5G : son déploiement ne présente à ce stade « pas de risques nouveaux sur la santé », selon l’Anses (5G rollout presents “no new health risks” at this stage, according to Anses; 21 April 2021)', url: 'https://www.maire-info.com/imprimer2.php?param=25246', type: 'presse', annee: 2021 },
+      { auteur: 'Siècle Digital', titre: 'L’Anses confirme que la 5G n’entraînera pas de nouveaux risques pour la santé (Anses confirms 5G will not bring new health risks; 18 February 2022)', url: 'https://siecledigital.fr/2022/02/18/lanses-confirme-que-la-5g-nentrainera-pas-de-nouveaux-risques-pour-la-sante/', type: 'presse', annee: 2022 },
+      { auteur: 'NetworkManager', titre: 'nmcli: command-line tool for controlling NetworkManager (device wifi list)', url: 'https://networkmanager.dev/docs/api/latest/nmcli.html', archive: 'https://web.archive.org/web/20261218220309/https://networkmanager.dev/docs/api/latest/nmcli.html', type: 'primaire', langue: 'en' },
+      { auteur: 'Microsoft', titre: 'Netsh Commands for Wireless Local Area Network (WLAN)', url: 'https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/cc755301(v=ws.10)', archive: 'https://web.archive.org/web/20260215081802/https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/cc755301(v=ws.10)', type: 'primaire', langue: 'en' },
+      { auteur: 'French Ministry of Education', titre: 'Programme de sciences numériques et technologie de seconde (digital science and technology curriculum for the first year of upper secondary school: “Internet” and “Location, mapping and mobility” themes)', url: 'https://cache.media.education.gouv.fr/file/SP1-MEN-22-1-2019/08/5/spe641_annexe_1063085.pdf', type: 'primaire', annee: 2019 },
+    ]}
+  />
+  </section>
+</Base>
+
+<style>
+  .chapo { font-size: 1.15rem; max-width: var(--mesure); }
+  .reglages { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin: 2rem 0 2.5rem; }
+  .reglages .tag { margin: 0; }
+  .final { padding: 3.5rem 0 2rem; border-top: 1px solid var(--border); scroll-margin-top: 4.5rem; }
+  .final > p, .questions { max-width: var(--mesure); }
+  .questions li { margin-bottom: 0.5rem; }
+</style>

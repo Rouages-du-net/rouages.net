@@ -5,22 +5,42 @@
 // dépasse l'actuelle d'une marge de 3 dB. Modèle d'affaiblissement simplifié
 // (espace libre à 1 km selon UIT-R P.525-5, puis 35 dB par décade).
 // Calculs : src/lib/ondes.ts. Sources : docs/sources/ondes.md.
-import { ANTENNES, MARGE, fr, trajet } from '../../../lib/ondes';
+// Bilingue (src/i18n) : textes du balisage selon l'adresse de la page, textes
+// du script selon <html lang>.
+import { langueDe, traduire } from '../../../i18n';
+import { ANTENNES, MARGE, nombre, trajet } from '../../../lib/ondes';
+const langue = langueDe(Astro.url);
+const t = traduire(langue);
+const fr = (x: number, d = 0) => nombre(x, d, langue);
 const POSITIONS = trajet();
 const bascules = POSITIONS.filter((p) => p.bascule);
 ---
 <div class="anim cellules" data-cellules data-positions={JSON.stringify(POSITIONS)} data-antennes={JSON.stringify(ANTENNES)} data-marge={MARGE}>
   <div class="anim-repli">
+    {t(
     <p>
       Trois antennes, A, B et C, sont plantées tous les 4 km le long d'une route de 8 km. Un téléphone roule de A
       vers C. Il mesure sans cesse le niveau reçu de chaque antenne et le signale au réseau. Le réseau le fait
       passer à une voisine quand elle dépasse l'antenne actuelle d'au moins {MARGE} dB.
-    </p>
+    </p>,
+    <p>
+      Three antennas, A, B and C, stand every 4 km along an 8 km road. A phone travels from A to C. It keeps
+      measuring the level received from each antenna and reports it to the network. The network moves it to a
+      neighbouring antenna when that one beats the current antenna by at least {MARGE} dB.
+    </p>,
+    )}
+    {t(
     <p>
       Calcul : {bascules.map((p, i) => `${i ? ' ; ' : ''}passage à l'antenne ${ANTENNES[p.servie].nom} au kilomètre ${fr(p.x, 1)}`)}.
       À mi-chemin entre deux antennes, les deux niveaux sont égaux : la marge évite de basculer sans cesse de
       l'une à l'autre.
-    </p>
+    </p>,
+    <p>
+      Calculation: {bascules.map((p, i) => `${i ? '; ' : ''}handover to antenna ${ANTENNES[p.servie].nom} at kilometre ${fr(p.x, 1)}`)}.
+      Halfway between two antennas, the two levels are equal: the margin stops the phone from switching back and
+      forth all the time.
+    </p>,
+    )}
   </div>
 
   <div class="anim-scene" hidden>
@@ -40,10 +60,10 @@ const bascules = POSITIONS.filter((p) => p.bascule);
       <div class="niveaux" data-niveaux aria-hidden="true"></div>
       <p class="anim-legende" aria-live="polite"></p>
       <div class="anim-commandes">
-        <button type="button" data-action="precedent">◀ Reculer</button>
+        <button type="button" data-action="precedent">{t('◀ Reculer', '◀ Back')}</button>
         <span class="anim-compteur"></span>
-        <button type="button" data-action="suivant">Avancer de 500 m ▶</button>
-        <button type="button" data-action="recommencer">↺ Recommencer</button>
+        <button type="button" data-action="suivant">{t('Avancer de 500 m ▶', 'Move 500 m on ▶')}</button>
+        <button type="button" data-action="recommencer">{t('↺ Recommencer', '↺ Start again')}</button>
       </div>
     </div>
   </div>
@@ -51,7 +71,12 @@ const bascules = POSITIONS.filter((p) => p.bascule);
 
 <script>
   import { activerScene, pasAPas } from '../../../lib/pasapas';
-  import { fr, type Antenne, type Position } from '../../../lib/ondes';
+  import { langueDocument, traduire } from '../../../i18n/navigateur';
+  import { nombre, type Antenne, type Position } from '../../../lib/ondes';
+
+  const langue = langueDocument();
+  const t = traduire(langue);
+  const fr = (x: number, d = 0) => nombre(x, d, langue);
 
   document.querySelectorAll<HTMLElement>('[data-cellules]').forEach((racine) => {
     activerScene(racine);
@@ -75,7 +100,7 @@ const bascules = POSITIONS.filter((p) => p.bascule);
       zone.replaceChildren(...p.niveaux.map((n, k) => {
         const ligne = document.createElement('div');
         ligne.className = `ligne${k === p.servie ? ' servie' : ''}`;
-        const nom = Object.assign(document.createElement('span'), { className: 'nom', textContent: `Antenne ${antennes[k].nom}${k === p.servie ? ' (en cours)' : ''}` });
+        const nom = Object.assign(document.createElement('span'), { className: 'nom', textContent: t(`Antenne ${antennes[k].nom}${k === p.servie ? ' (en cours)' : ''}`, `Antenna ${antennes[k].nom}${k === p.servie ? ' (current)' : ''}`) });
         const barre = document.createElement('span'); barre.className = 'barre';
         const plein = document.createElement('span'); plein.className = 'plein'; plein.style.width = `${largeur(n)}%`;
         barre.append(plein);
@@ -86,11 +111,21 @@ const bascules = POSITIONS.filter((p) => p.bascule);
       const autre = p.niveaux.map((n, k) => ({ n, k })).filter((o) => o.k !== p.servie).sort((u, v) => v.n - u.n)[0];
       const ecart = autre.n - p.niveaux[p.servie];
       const lecture = p.niveaux.map((n, k) => `${antennes[k].nom} ${fr(n)} dBm`).join(', ');
-      let texte = `Kilomètre ${fr(p.x, 1)} : le téléphone mesure ${lecture}. `;
-      if (p.bascule) texte += `L’antenne ${a.nom} dépasse l’ancienne de plus de ${marge} dB : le réseau fait passer la communication sur ${a.nom}, sans couper.`;
-      else if (Math.abs(ecart) < 0.5) texte += `Les antennes ${a.nom} et ${antennes[autre.k].nom} arrivent à égalité. Sans marge, le téléphone sauterait sans cesse de l’une à l’autre : le réseau garde ${a.nom} tant que l’autre n’est pas meilleure d’au moins ${marge} dB.`;
-      else if (ecart > 0) texte += `L’antenne ${antennes[autre.k].nom} est déjà un peu meilleure, mais de moins de ${marge} dB : le réseau garde ${a.nom}, pour ne pas basculer sans cesse.`;
-      else texte += `Le téléphone reste sur l’antenne ${a.nom}, la meilleure.`;
+      const b = antennes[autre.k].nom;
+      let texte = t(`Kilomètre ${fr(p.x, 1)} : le téléphone mesure ${lecture}. `, `Kilometre ${fr(p.x, 1)}: the phone measures ${lecture}. `);
+      if (p.bascule) texte += t(
+        `L’antenne ${a.nom} dépasse l’ancienne de plus de ${marge} dB : le réseau fait passer la communication sur ${a.nom}, sans couper.`,
+        `Antenna ${a.nom} beats the old one by more than ${marge} dB: the network moves the call over to ${a.nom}, without cutting it off.`,
+      );
+      else if (Math.abs(ecart) < 0.5) texte += t(
+        `Les antennes ${a.nom} et ${b} arrivent à égalité. Sans marge, le téléphone sauterait sans cesse de l’une à l’autre : le réseau garde ${a.nom} tant que l’autre n’est pas meilleure d’au moins ${marge} dB.`,
+        `Antennas ${a.nom} and ${b} are level. Without a margin, the phone would keep jumping from one to the other: the network keeps ${a.nom} until the other is better by at least ${marge} dB.`,
+      );
+      else if (ecart > 0) texte += t(
+        `L’antenne ${b} est déjà un peu meilleure, mais de moins de ${marge} dB : le réseau garde ${a.nom}, pour ne pas basculer sans cesse.`,
+        `Antenna ${b} is already slightly better, but by less than ${marge} dB: the network keeps ${a.nom}, so as not to keep switching.`,
+      );
+      else texte += t(`Le téléphone reste sur l’antenne ${a.nom}, la meilleure.`, `The phone stays on antenna ${a.nom}, the best one.`);
       return texte;
     }).aller(1);
   });

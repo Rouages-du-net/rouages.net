@@ -70,7 +70,7 @@ Temps total estimé : 22 h 37 pour 50 modules.
 | 3 | [Client et serveur : protocoles, ports, URL](client-serveur.md) | 3. SNT | 37 min | 4559 | 7 | 102 | 36 | — |
 | 4 | [La matérialité du numérique](materialite.md) | 3. SNT | 26 min | 3002 | 5 | 52 | 38 | — |
 | 5 | [Le logiciel libre et les communs numériques](libre.md) | 3. SNT | 37 min | 6130 | 3 | 53 | 67 | — |
-| 6 | [Les ondes : Wi-Fi, 4G, 5G](ondes.md) | 3. SNT | 40 min | 5911 | 5 | 45 | 45 | — |
+| 6 | [Les ondes : Wi-Fi, 4G, 5G](ondes.md) | 3. SNT | 40 min | 5911 | 5 | 46 | 45 | — |
 | 7 | [Les IA qui agissent](ia-agir.md) | 3. SNT | 16 min | 2347 | 2 | 35 | 16 | — |
 | 8 | [Surveillance et vie privée](surveillance-vie-privee.md) | 3. SNT | 18 min | 2270 | 3 | 20 | 8 | — |
 | 9 | [Les IA qui créent](ia-creer.md) | 3. SNT | 21 min | 2979 | 3 | 37 | 58 | — |
@@ -83,7 +83,7 @@ Temps total estimé : 22 h 37 pour 50 modules.
 | 16 | [Les IA qui cherchent et optimisent](ia-chercher.md) | 3. SNT | 28 min | 3412 | 5 | 38 | 34 | — |
 | 17 | [Les IA qui recommandent](ia-recommander.md) | 3. SNT | 28 min | 3955 | 4 | 41 | 50 | — |
 | 18 | [Savoirs : à qui appartient la connaissance ?](savoirs.md) | 3. SNT | 29 min | 4174 | 4 | 48 | 48 | — |
-| 19 | [Les couches du réseau : OSI et TCP/IP](couches.md) | 3. SNT | 32 min | 5543 | 2 | 45 | 32 | — |
+| 19 | [Les couches du réseau : OSI et TCP/IP](couches.md) | 3. SNT | 32 min | 5543 | 2 | 46 | 32 | — |
 | 20 | [Le voyage d'un e-mail](courriel.md) | 3. SNT | 35 min | 5212 | 4 | 38 | 38 | — |
 | 21 | [Faire tenir plus dans moins : la compression](compression.md) | 3. SNT | 39 min | 4983 | 7 | 52 | 30 | — |
 | 22 | [Se protéger : mots de passe, hameçonnage, chiffrement, mises à jour](se-proteger.md) | 3. SNT | 44 min | 5569 | 8 | 69 | 96 | — |

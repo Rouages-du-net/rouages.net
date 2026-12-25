@@ -4,12 +4,19 @@
 // espacés de 5 MHz, larges d'environ 20 MHz) ; on place son réseau et celui du
 // voisin et on mesure leur recouvrement. Calculs : src/lib/ondes.ts.
 // Sources : docs/sources/ondes.md.
-import { LARGEUR_CANAL, centreCanal, fr } from '../../../lib/ondes';
+// Bilingue (src/i18n) : textes du balisage selon l'adresse de la page, textes
+// du script selon <html lang>.
+import { langueDe, traduire } from '../../../i18n';
+import { LARGEUR_CANAL, centreCanal, nombre } from '../../../lib/ondes';
+const langue = langueDe(Astro.url);
+const t = traduire(langue);
+const fr = (x: number, d = 0) => nombre(x, d, langue);
 const X0 = 2400, X1 = 2483.5;
 const px = (f: number) => 20 + ((f - X0) / (X1 - X0)) * 560;
 ---
 <div class="anim canaux" data-canaux data-largeur={LARGEUR_CANAL}>
   <div class="anim-repli">
+    {t(
     <p>
       La bande Wi-Fi des 2,4 GHz va de 2 400 à 2 483,5 MHz. On y compte 13 canaux, dont les centres sont espacés
       de 5 MHz seulement (canal 1 : {fr(centreCanal(1))} MHz ; canal 6 : {fr(centreCanal(6))} MHz ; canal 13 :
@@ -17,17 +24,25 @@ const px = (f: number) => 20 + ((f - X0) / (X1 - X0)) * 560;
       voisins se chevauchent donc. Sur le même canal, ils s'entendent et attendent leur tour ; sur des canaux qui
       se chevauchent en partie, ils se brouillent sans pouvoir se coordonner. Les canaux 1, 6 et 11 ne se
       chevauchent pas.
-    </p>
+    </p>,
+    <p>
+      The 2.4 GHz Wi-Fi band runs from 2,400 to 2,483.5 MHz. It holds 13 channels, whose centres are only 5 MHz
+      apart (channel 1: {fr(centreCanal(1))} MHz; channel 6: {fr(centreCanal(6))} MHz; channel 13:
+      {fr(centreCanal(13))} MHz), whereas a Wi-Fi network takes up about 20 MHz. Two networks on neighbouring
+      channels therefore overlap. On the same channel, they hear each other and wait their turn; on channels that
+      partly overlap, they interfere without being able to coordinate. Channels 1, 6 and 11 do not overlap.
+    </p>,
+    )}
   </div>
 
   <div class="anim-scene" hidden>
     <div class="anim-cadre">
       <div class="curseurs">
-        <label>Ton réseau : canal
+        <label>{t('Ton réseau : canal', 'Your network: channel')}
           <input type="range" min="1" max="13" value="1" data-toi />
           <output data-toi-sortie>1</output>
         </label>
-        <label>Le réseau du voisin : canal
+        <label>{t('Le réseau du voisin : canal', 'Your neighbour’s network: channel')}
           <input type="range" min="1" max="13" value="3" data-voisin />
           <output data-voisin-sortie>3</output>
         </label>
@@ -42,12 +57,12 @@ const px = (f: number) => 20 + ((f - X0) / (X1 - X0)) * 560;
         ))}
         <path class="canal voisin" data-forme-voisin d="" />
         <path class="canal toi" data-forme-toi d="" />
-        <text x="20" y="170" class="petit">2 400 MHz</text>
-        <text x="580" y="170" class="petit" text-anchor="end">2 483,5 MHz</text>
+        <text x="20" y="170" class="petit">{t('2 400 MHz', '2,400 MHz')}</text>
+        <text x="580" y="170" class="petit" text-anchor="end">{t('2 483,5 MHz', '2,483.5 MHz')}</text>
       </svg>
       <ul class="cles" aria-hidden="true">
-        <li><span class="cle toi"></span> ton réseau</li>
-        <li><span class="cle voisin"></span> le réseau du voisin (pointillés)</li>
+        <li><span class="cle toi"></span> {t('ton réseau', 'your network')}</li>
+        <li><span class="cle voisin"></span> {t('le réseau du voisin (pointillés)', 'your neighbour’s network (dashed)')}</li>
       </ul>
       <p class="anim-legende" aria-live="polite"></p>
     </div>
@@ -56,7 +71,12 @@ const px = (f: number) => 20 + ((f - X0) / (X1 - X0)) * 560;
 
 <script>
   import { activerScene } from '../../../lib/pasapas';
-  import { centreCanal, fr, recouvrement } from '../../../lib/ondes';
+  import { langueDocument, traduire } from '../../../i18n/navigateur';
+  import { centreCanal, nombre, recouvrement } from '../../../lib/ondes';
+
+  const langue = langueDocument();
+  const t = traduire(langue);
+  const fr = (x: number, d = 0) => nombre(x, d, langue);
 
   document.querySelectorAll<HTMLElement>('[data-canaux]').forEach((racine) => {
     activerScene(racine);
@@ -72,17 +92,29 @@ const px = (f: number) => 20 + ((f - X0) / (X1 - X0)) * 560;
     };
 
     function rendre() {
-      const t = Number(toi.value), v = Number(voisin.value);
-      racine.querySelector('[data-toi-sortie]')!.textContent = String(t);
+      const c = Number(toi.value), v = Number(voisin.value);
+      racine.querySelector('[data-toi-sortie]')!.textContent = String(c);
       racine.querySelector('[data-voisin-sortie]')!.textContent = String(v);
-      racine.querySelector('[data-forme-toi]')!.setAttribute('d', forme(t, 34));
+      racine.querySelector('[data-forme-toi]')!.setAttribute('d', forme(c, 34));
       racine.querySelector('[data-forme-voisin]')!.setAttribute('d', forme(v, 50));
-      const r = recouvrement(t, v, largeur);
-      const ecart = Math.abs(centreCanal(t) - centreCanal(v));
-      const debut = `Canal ${t} (centré sur ${fr(centreCanal(t))} MHz) et canal ${v} (${fr(centreCanal(v))} MHz) : ${fr(ecart)} MHz d’écart.`;
-      if (t === v) legende.textContent = `${debut} Même canal : vos deux réseaux s’entendent. Chacun attend que l’autre ait fini avant de parler : rien ne se brouille, mais le temps de parole se partage.`;
-      else if (r > 0) legende.textContent = `${debut} Les deux réseaux se recouvrent sur environ ${fr(r)} MHz. Ils ne se comprennent pas, donc ne s’attendent pas : chacun reçoit une partie du signal de l’autre comme du bruit, des trames sont abîmées et le débit baisse. C’est le pire cas.`;
-      else legende.textContent = `${debut} Aucun recouvrement : chacun a sa part de la bande. En France, on peut caser 1, 6 et 11 sans aucun chevauchement, ou 1, 5, 9 et 13 en acceptant un léger débordement.`;
+      const r = recouvrement(c, v, largeur);
+      const ecart = Math.abs(centreCanal(c) - centreCanal(v));
+      const debut = t(
+        `Canal ${c} (centré sur ${fr(centreCanal(c))} MHz) et canal ${v} (${fr(centreCanal(v))} MHz) : ${fr(ecart)} MHz d’écart.`,
+        `Channel ${c} (centred on ${fr(centreCanal(c))} MHz) and channel ${v} (${fr(centreCanal(v))} MHz): ${fr(ecart)} MHz apart.`,
+      );
+      if (c === v) legende.textContent = `${debut} ${t(
+        'Même canal : vos deux réseaux s’entendent. Chacun attend que l’autre ait fini avant de parler : rien ne se brouille, mais le temps de parole se partage.',
+        'Same channel: your two networks hear each other. Each waits for the other to finish before talking: nothing gets scrambled, but talking time is shared.',
+      )}`;
+      else if (r > 0) legende.textContent = `${debut} ${t(
+        `Les deux réseaux se recouvrent sur environ ${fr(r)} MHz. Ils ne se comprennent pas, donc ne s’attendent pas : chacun reçoit une partie du signal de l’autre comme du bruit, des trames sont abîmées et le débit baisse. C’est le pire cas.`,
+        `The two networks overlap over about ${fr(r)} MHz. They don’t understand each other, so they don’t wait for each other: each receives part of the other’s signal as noise, frames get damaged and throughput drops. This is the worst case.`,
+      )}`;
+      else legende.textContent = `${debut} ${t(
+        'Aucun recouvrement : chacun a sa part de la bande. En France, on peut caser 1, 6 et 11 sans aucun chevauchement, ou 1, 5, 9 et 13 en acceptant un léger débordement.',
+        'No overlap: each has its own share of the band. In France, you can fit 1, 6 and 11 with no overlap at all, or 1, 5, 9 and 13 if you accept a slight spill-over.',
+      )}`;
     }
     toi.addEventListener('input', rendre);
     voisin.addEventListener('input', rendre);

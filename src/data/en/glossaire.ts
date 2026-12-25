@@ -211,7 +211,8 @@ export const GLOSSAIRE_EN: Record<string, Entree> = {
   },
   arcep: {
     terme: 'Arcep',
-    definition: 'The French telecommunications regulator. In particular, it oversees net neutrality; it does not block sites.',
+    definition:
+      'The French telecommunications regulator. In particular, it oversees net neutrality and assigns mobile frequencies to operators; it does not block sites.',
   },
   // Module « Comment marche un ordinateur ».
   bit: {
@@ -264,6 +265,90 @@ export const GLOSSAIRE_EN: Record<string, Entree> = {
     definition:
       'A program that translates, before the program runs, a text written in a readable language (C, Rust…) into instructions for a specific processor.',
     voirAussi: ['processeur'],
+  },
+  // Modules « Les couches du réseau » et « Les ondes ».
+  'modele-osi': {
+    terme: 'OSI model',
+    definition:
+      'A reference model that splits communication between machines into seven layers, from the physical layer (the bits) to the application layer. Standardised in 1984, revised in 1994 (ISO/IEC 7498-1, ITU-T X.200). The internet follows a simpler, four-layer model (TCP/IP).',
+    voirAussi: ['encapsulation', 'tcp'],
+  },
+  encapsulation: {
+    terme: 'Encapsulation',
+    definition:
+      'Each network layer wraps the data from the layer above by adding its own header, like a letter slipped into one envelope after another. On arrival, each layer removes its own.',
+    voirAussi: ['modele-osi', 'trame', 'paquet'],
+  },
+  'adresse-mac': {
+    terme: 'MAC address',
+    definition:
+      'The 48-bit address of a network card (Ethernet, Wi-Fi), written in hexadecimal (e.g. 00:00:5e:00:53:01). It is used to get from one machine to its neighbour on the same local network; it does not cross routers.',
+    voirAussi: ['adresse-ip', 'arp', 'trame'],
+  },
+  trame: {
+    terme: 'Frame',
+    definition:
+      'The unit of data of the link layer (layer 2): a packet wrapped with the source and destination MAC addresses on the local network and an error-checking code. Every router builds a new one.',
+    voirAussi: ['ethernet', 'adresse-mac', 'encapsulation'],
+  },
+  ethernet: {
+    terme: 'Ethernet',
+    definition:
+      'A family of standards (IEEE 802.3) for wired local networks: the cables and signals (layer 1) and the format of frames with their MAC addresses (layer 2).',
+    voirAussi: ['trame', 'adresse-mac', 'commutateur'],
+  },
+  arp: {
+    terme: 'ARP',
+    definition:
+      'Address Resolution Protocol (RFC 826, 1982): a machine asks the whole local network “who has IP address 192.0.2.1?”, and the machine concerned answers with its MAC address. In IPv6, NDP plays this role.',
+    voirAussi: ['adresse-mac', 'adresse-ip'],
+  },
+  port: {
+    terme: 'Port',
+    definition:
+      'A number that says which program on a machine a packet is meant for, like the flat number after the building’s address. The encrypted web uses port 443.',
+  },
+  'onde-radio': {
+    terme: 'Radio wave',
+    definition:
+      'An electric and magnetic field that oscillates and travels at the speed of light, with no material medium. Wi-Fi, 4G, 5G, Bluetooth and FM radio use them, each on its own frequencies.',
+    voirAussi: ['frequence', 'modulation'],
+  },
+  frequence: {
+    terme: 'Frequency',
+    definition:
+      'The number of oscillations of a wave per second, in hertz (Hz). Wi-Fi at 2.4 GHz oscillates 2.4 billion times per second. The higher the frequency, the shorter the wavelength.',
+    voirAussi: ['onde-radio', 'anfr'],
+  },
+  modulation: {
+    terme: 'Modulation',
+    definition:
+      'A way of writing data onto a wave by changing its amplitude, frequency or phase. QAM, used by Wi-Fi and 4G, sets both amplitude and phase to carry several bits per symbol.',
+    voirAussi: ['onde-radio', 'bit'],
+  },
+  wifi: {
+    terme: 'Wi-Fi',
+    definition:
+      'The Wi-Fi Alliance’s trademark for wireless local networks that comply with the IEEE 802.11 standards. In France, Wi-Fi transmits in licence-exempt bands around 2.4, 5 and 6 GHz.',
+    voirAussi: ['csma-ca', 'box'],
+  },
+  'csma-ca': {
+    terme: 'CSMA/CA',
+    definition:
+      '“Carrier sense multiple access with collision avoidance”: Wi-Fi’s access rule. A device checks that nobody is talking, waits a random delay, then transmits; with no acknowledgement, it tries again with a longer delay.',
+    voirAussi: ['wifi', 'paquet'],
+  },
+  'antenne-relais': {
+    terme: 'Cell tower',
+    definition:
+      'A mobile network base station: it connects the phones in an area, the cell, by radio to the rest of the operator’s network. In France, those above 5 watts are authorised by the ANFR and shown on Cartoradio.',
+    voirAussi: ['anfr', 'frequence'],
+  },
+  anfr: {
+    terme: 'ANFR',
+    definition:
+      'Agence nationale des fréquences, the French national frequency agency: a public body that shares out frequency bands between their users in France, authorises antennas, checks public exposure to radio waves and deals with interference.',
+    voirAussi: ['arcep', 'frequence'],
   },
 };
 
