@@ -3,6 +3,11 @@
 // marche un ordinateur ») : la ligne `total = 2 + 3` traduite étage par
 // étage. Deux processeurs : le mini-processeur de l'étape 6 et un vrai jeu
 // d'instructions, RISC-V (encodages calculés selon la spécification RV32I).
+// Bilingue (src/i18n) : textes du balisage selon l'adresse de la page, textes
+// du script selon <html lang>. Les mnémoniques du mini-processeur sont ceux de
+// src/lib/miniproc.ts (CHARGE / LOAD…).
+import { langueDe, traduire } from '../../i18n';
+const t = traduire(langueDe(Astro.url));
 
 const riscv = [
   { asm: 'addi t0, zero, 2', bits: '00000000001000000000001010010011', sens: 't0 ← 0 + 2' },
@@ -10,73 +15,102 @@ const riscv = [
   { asm: 'add  t2, t0, t1', bits: '00000000011000101000001110110011', sens: 't2 ← t0 + t1' },
 ];
 const mini = [
-  { asm: 'CHARGE 14', bits: '00011110', sens: "accumulateur ← case 14 (qui contient 2)" },
-  { asm: 'AJOUTE 15', bits: '00101111', sens: 'accumulateur ← accumulateur + case 15 (qui contient 3)' },
-  { asm: 'RANGE 13', bits: '01001101', sens: 'case 13 (« total ») ← accumulateur' },
+  { asm: t('CHARGE 14', 'LOAD 14'), bits: '00011110', sens: t("accumulateur ← case 14 (qui contient 2)", 'accumulator ← cell 14 (which holds 2)') },
+  { asm: t('AJOUTE 15', 'ADD 15'), bits: '00101111', sens: t('accumulateur ← accumulateur + case 15 (qui contient 3)', 'accumulator ← accumulator + cell 15 (which holds 3)') },
+  { asm: t('RANGE 13', 'STORE 13'), bits: '01001101', sens: t('case 13 (« total ») ← accumulateur', 'cell 13 (“total”) ← accumulator') },
 ];
+const fleche = t('↓ traduit en', '↓ translated into');
 ---
 <div class="anim traduction" data-traduction>
   <div class="anim-repli">
+    {t(
     <p>
       La ligne Python <code>total = 2 + 3</code> devient, pour un vrai processeur RISC-V, trois
       instructions en langage d'assemblage (<code>addi t0, zero, 2</code> ; <code>addi t1, zero, 3</code> ;
       <code>add t2, t0, t1</code>), chacune codée sur 32 bits. Pour le mini-processeur de l'étape 6,
       ce sont « CHARGE 14 », « AJOUTE 15 », « RANGE 13 », chacune sur 8 bits. (Python est le plus
       souvent interprété : c'est ce que ferait un compilateur, par exemple pour la même ligne en C.)
-    </p>
+    </p>,
+    <p>
+      For a real RISC-V processor, the Python line <code>total = 2 + 3</code> becomes three
+      assembly language instructions (<code>addi t0, zero, 2</code>; <code>addi t1, zero, 3</code>;
+      <code>add t2, t0, t1</code>), each one encoded in 32 bits. For the mini-processor of step 6,
+      they are “LOAD 14”, “ADD 15”, “STORE 13”, each in 8 bits. (Python is usually interpreted:
+      this is what a compiler would do, for example with the same line in C.)
+    </p>,
+    )}
   </div>
 
   <div class="anim-scene" hidden>
     <fieldset class="cible">
-      <legend>Choisis le processeur</legend>
-      <label><input type="radio" name="trad-cible" value="mini" checked /> Le mini-processeur (étape 6)</label>
-      <label><input type="radio" name="trad-cible" value="riscv" /> Un vrai processeur RISC-V</label>
+      <legend>{t('Choisis le processeur', 'Choose the processor')}</legend>
+      <label><input type="radio" name="trad-cible" value="mini" checked /> {t('Le mini-processeur (étape 6)', 'The mini-processor (step 6)')}</label>
+      <label><input type="radio" name="trad-cible" value="riscv" /> {t('Un vrai processeur RISC-V', 'A real RISC-V processor')}</label>
     </fieldset>
 
     <ol class="etages">
       <li class="etage" data-etage="1">
-        <p class="nom">Ce que tu écris (langage Python)</p>
+        <p class="nom">{t('Ce que tu écris (langage Python)', 'What you write (Python language)')}</p>
         <pre><code>total = 2 + 3</code></pre>
       </li>
-      <li class="etage" data-etage="2">
-        <p class="nom">Langage d'assemblage (une instruction par ligne)</p>
+      <li class="etage" data-etage="2" data-fleche={fleche}>
+        <p class="nom">{t("Langage d'assemblage (une instruction par ligne)", 'Assembly language (one instruction per line)')}</p>
         <pre data-cible="mini"><code>{mini.map((l) => `${l.asm.padEnd(12)}; ${l.sens}`).join('\n')}</code></pre>
         <pre data-cible="riscv" hidden><code>{riscv.map((l) => `${l.asm.padEnd(18)}# ${l.sens}`).join('\n')}</code></pre>
       </li>
-      <li class="etage" data-etage="3">
-        <p class="nom">Code machine (ce que lit vraiment le processeur)</p>
+      <li class="etage" data-etage="3" data-fleche={fleche}>
+        <p class="nom">{t('Code machine (ce que lit vraiment le processeur)', 'Machine code (what the processor really reads)')}</p>
         <pre data-cible="mini"><code>{mini.map((l) => l.bits).join('\n')}</code></pre>
         <pre data-cible="riscv" hidden><code>{riscv.map((l) => l.bits).join('\n')}</code></pre>
       </li>
     </ol>
-    <p class="anim-note">En pratique, Python est le plus souvent interprété, pas compilé en code machine : on montre ici ce que ferait un compilateur, par exemple pour la même ligne écrite en C.</p>
+    <p class="anim-note">{t('En pratique, Python est le plus souvent interprété, pas compilé en code machine : on montre ici ce que ferait un compilateur, par exemple pour la même ligne écrite en C.', 'In practice, Python is usually interpreted, not compiled into machine code: what you see here is what a compiler would do, for example with the same line written in C.')}</p>
 
     <p class="anim-legende" aria-live="polite"></p>
     <div class="anim-commandes">
-      <button type="button" data-action="precedent">◀ Précédent</button>
+      <button type="button" data-action="precedent">{t('◀ Précédent', '◀ Previous')}</button>
       <span class="anim-compteur"></span>
-      <button type="button" data-action="suivant">Suivant ▶</button>
-      <button type="button" data-action="recommencer">↺ Recommencer</button>
+      <button type="button" data-action="suivant">{t('Suivant ▶', 'Next ▶')}</button>
+      <button type="button" data-action="recommencer">{t('↺ Recommencer', '↺ Start again')}</button>
     </div>
   </div>
 </div>
 
 <script>
   import { activerScene, pasAPas } from '../../lib/pasapas';
+  import { langueDocument, traduire } from '../../i18n/navigateur';
+
+  const t = traduire(langueDocument());
 
   document.querySelectorAll<HTMLElement>('[data-traduction]').forEach((racine) => {
     activerScene(racine);
     let cible = 'mini';
+    const lisible = t(
+      'Tu écris une ligne lisible : « total vaut 2 + 3 ». Le processeur, lui, ne la comprend pas.',
+      'You write a readable line: “total is 2 + 3”. The processor cannot understand it.',
+    );
     const legendes: Record<string, string[]> = {
       mini: [
-        'Tu écris une ligne lisible : « total vaut 2 + 3 ». Le processeur, lui, ne la comprend pas.',
-        "Un compilateur la découpe en instructions simples du mini-processeur : charger 2, ajouter 3, ranger le résultat dans la case réservée à « total ».",
-        "Chaque instruction devient un octet : 4 bits pour l'opération, 4 bits pour l'adresse. C'est exactement le programme « 2 + 3 » de l'étape 6 : essaie-le !",
+        lisible,
+        t(
+          "Un compilateur la découpe en instructions simples du mini-processeur : charger 2, ajouter 3, ranger le résultat dans la case réservée à « total ».",
+          'A compiler breaks it down into simple instructions for the mini-processor: load 2, add 3, store the result in the cell set aside for “total”.',
+        ),
+        t(
+          "Chaque instruction devient un octet : 4 bits pour l'opération, 4 bits pour l'adresse. C'est exactement le programme « 2 + 3 » de l'étape 6 : essaie-le !",
+          'Each instruction becomes one byte: 4 bits for the operation, 4 bits for the address. It is exactly the “2 + 3” program of step 6: try it!',
+        ),
       ],
       riscv: [
-        'Tu écris une ligne lisible : « total vaut 2 + 3 ». Le processeur, lui, ne la comprend pas.',
-        'Pour un vrai processeur RISC-V, on obtient trois instructions : mettre 2 dans le registre t0, 3 dans t1, puis additionner les deux dans t2.',
-        'Chaque instruction RISC-V tient sur 32 bits : des champs précis disent quelle opération faire et sur quels registres. Un vrai compilateur ferait même le calcul à l’avance et écrirait directement 5.',
+        lisible,
+        t(
+          'Pour un vrai processeur RISC-V, on obtient trois instructions : mettre 2 dans le registre t0, 3 dans t1, puis additionner les deux dans t2.',
+          'For a real RISC-V processor, you get three instructions: put 2 in register t0, 3 in t1, then add the two into t2.',
+        ),
+        t(
+          'Chaque instruction RISC-V tient sur 32 bits : des champs précis disent quelle opération faire et sur quels registres. Un vrai compilateur ferait même le calcul à l’avance et écrirait directement 5.',
+          'Each RISC-V instruction fits in 32 bits: specific fields say which operation to do and on which registers. A real compiler would even work out the sum in advance and write 5 straight away.',
+        ),
       ],
     };
 
@@ -115,7 +149,7 @@ const mini = [
   }
   .etage.visible { opacity: 1; }
   .etage.courant { border-color: var(--ill-paquet); border-width: 2px; }
-  .etage + .etage::before { content: '↓ traduit en'; display: block; font-size: 0.75rem; color: var(--muted); margin: -0.35rem 0 0.3rem; }
+  .etage + .etage::before { content: attr(data-fleche); display: block; font-size: 0.75rem; color: var(--muted); margin: -0.35rem 0 0.3rem; }
   .nom { margin: 0 0 0.3rem; font-weight: 600; font-size: 0.85rem; }
   pre { margin: 0; font-size: 0.82rem; white-space: pre-wrap; overflow-wrap: anywhere; }
 </style>

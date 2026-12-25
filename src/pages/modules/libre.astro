@@ -1,0 +1,647 @@
+---
+import EnConstruction from '../../components/EnConstruction.astro';
+import Base from '../../layouts/Base.astro';
+import Etape from '../../components/Etape.astro';
+import Terme from '../../components/Terme.astro';
+import SelecteurNiveau from '../../components/SelecteurNiveau.astro';
+import Sources from '../../components/Sources.astro';
+import MiseAJour from '../../components/MiseAJour.astro';
+import Frise from '../../components/Frise.astro';
+import EnBref from '../../components/EnBref.astro';
+import ModeLecture from '../../components/ModeLecture.astro';
+import Libertes from '../../components/animations/libre/Libertes.astro';
+import Licences from '../../components/animations/libre/Licences.astro';
+import Pile from '../../components/animations/libre/Pile.astro';
+import TesteToi from '../../components/TesteToi.astro';
+
+// Faits sourcés : docs/sources/libre.md.
+const etapes = [
+  { ancre: 'code', court: 'Le code source' },
+  { ancre: 'libertes', court: 'Quatre libertés' },
+  { ancre: 'licences', court: 'Les licences' },
+  { ancre: 'fabrique', court: 'Comment ça se fabrique' },
+  { ancre: 'fragile', court: 'Qui paie ?' },
+  { ancre: 'communs', court: 'Au-delà du code' },
+  { ancre: 'debats', court: 'Les débats' },
+  { ancre: 'histoire', court: 'Qui a fait le libre ?' },
+  { ancre: 'bilan', court: 'Ce qu’il faut retenir', pastille: '✓' },
+];
+---
+<Base
+  title="Le logiciel libre et les communs numériques"
+  description="Code source et binaire, les quatre libertés et l'open source, licences copyleft et permissives (GPL, MIT, Apache, Creative Commons), forges et gouvernance, qui paie et la petite brique qui tient tout (Heartbleed, xz), Wikipédia, OpenStreetMap, codes sources publics en France, et les débats d'aujourd'hui."
+>
+  <p class="tag" data-pagefind-ignore>Qui décide<EnConstruction /></p>
+  <h1>Le logiciel libre et les communs numériques</h1>
+  <MiseAJour date="2026-12-25" evolutif="changements de licence, financements publics, définition de l'IA open source" />
+  <p class="chapo seulement-debut">
+    Le site que tu lis est fabriqué avec des centaines de logiciels que n'importe qui a le droit de lire, de copier
+    et de modifier, et son propre code est public. Pourquoi des gens donnent-ils leur travail ? Qui décide de ce qu'on
+    a le droit d'en faire ? Et que se passe-t-il quand une brique minuscule, tenue par une seule personne, porte une
+    partie d'internet ?
+  </p>
+
+  <EnBref>
+    <p>
+      Un programme est d'abord un texte, son code source. Un logiciel libre donne à tout le monde quatre libertés :
+      l'utiliser, l'étudier, le redistribuer et partager ses modifications. Ce sont les licences qui disent ce qu'on
+      a le droit d'en faire : certaines obligent à rester libre, d'autres non. Ces logiciels se fabriquent à
+      plusieurs, sur des forges, avec des règles de décision. Ils portent une grande partie du numérique, souvent sur
+      les épaules de quelques bénévoles. La même idée s'applique aux encyclopédies, aux cartes et aux données
+      publiques, et elle suscite de vrais débats.
+    </p>
+    <ol start="0">
+      <li><a href="#code">Le code source, la recette du programme</a> : qu'est-ce que ça change de pouvoir lire le code d'un logiciel ?</li>
+      <li><a href="#libertes">Quatre libertés, deux mouvements</a> : qu'est-ce qui rend un logiciel « libre », et pourquoi certain·es disent plutôt « open source » ?</li>
+      <li><a href="#licences">Les licences : ce que tu as le droit de faire</a> : copier, modifier, vendre, fermer : qu'est-ce qui est permis, selon la licence ?</li>
+      <li><a href="#fabrique">Comment se fabrique un logiciel libre</a> : qui écrit le code, et qui décide de ce qui y entre ?</li>
+      <li><a href="#fragile">Qui paie ? La brique qui tient tout</a> : pourquoi une petite bibliothèque peut-elle mettre en danger des millions de machines ?</li>
+      <li><a href="#communs">Les communs au-delà du code</a> : encyclopédies, cartes, données, administration : où retrouve-t-on la même idée ?</li>
+      <li><a href="#debats">Changements de licence, IA, sécurité : les débats</a> : sur quoi les gens du libre ne sont-ils pas d'accord ?</li>
+      <li><a href="#histoire">Qui a fait le libre ?</a> : une histoire à plusieurs, sur tous les continents, avec ses controverses.</li>
+    </ol>
+  </EnBref>
+
+  <div class="reglages" data-pagefind-ignore>
+    <SelecteurNiveau />
+    <ModeLecture />
+    <p class="tag" data-pagefind-ignore>Choisis ton niveau et ta façon de lire : tu peux en changer à tout moment.</p>
+  </div>
+
+  <Frise etapes={etapes} />
+
+  <!-- Étape 0 -->
+  <Etape numero={0} titre="Le code source, la recette du programme" ancre="code">
+    <p slot="decouverte">
+      Un programme, c'est d'abord un texte écrit par des humains : le <Terme id="code-source">code source</Terme>. Ton
+      ordinateur ne le lit pas tel quel : un <Terme id="compilateur">compilateur</Terme> le traduit en instructions
+      binaires pour le processeur (voir <a href="/modules/ordinateur/#langages">Comment marche un ordinateur</a>).
+      C'est comme une recette et un gâteau. Avec le gâteau seul, tu peux le manger, mais pas savoir exactement ce
+      qu'il contient, ni changer la recette. La plupart des logiciels sont livrés comme le gâteau.
+    </p>
+    <div slot="curieux">
+      <p>
+        Avoir la recette change beaucoup de choses. On peut vérifier ce que fait vraiment un programme, corriger une
+        erreur soi-même sans attendre l'éditeur, l'adapter (ajouter une langue qui manque) ou le faire vivre quand son
+        éditeur l'abandonne.
+      </p>
+      <p>
+        Mais lire n'est pas tout : la question est aussi de savoir ce qu'on a le <em>droit</em> d'en faire. C'est le
+        rôle de la licence, le texte qui accompagne le logiciel. Un code peut être visible de tout le monde sans que
+        personne ait le droit de le reprendre.
+      </p>
+    </div>
+    <div slot="ingenieur">
+      <p>
+        On peut désassembler un binaire, mais on obtient des instructions sans les noms de variables, les
+        commentaires ni la structure pensée par les auteur·rices. C'est pourquoi la définition de l'open source exige
+        un code source qui soit « la forme préférée » pour modifier le programme : un code volontairement obscurci, ou
+        la sortie intermédiaire d'un traducteur, ne compte pas.
+      </p>
+      <p>
+        La GNU GPL v3 va plus loin : la « source correspondante » d'un programme comprend tout le code nécessaire
+        pour le générer, l'installer, l'exécuter et le modifier, scripts de construction compris.
+      </p>
+    </div>
+    <div slot="histoire">
+      <p>
+        Au début, le logiciel se partageait. En 1955, des utilisateur·rices d'ordinateurs IBM fondent SHARE, un groupe
+        où l'on s'échange programmes et documentation. Les constructeurs ne faisaient pas payer les logiciels, livrés
+        avec la machine. En 1969, IBM les vend séparément : selon le Computer History Museum, le logiciel passe alors
+        « du jour au lendemain » de cadeau à produit commercial.
+      </p>
+      <p>
+        En 1976, un jeune Bill Gates publie une « lettre ouverte aux amateurs » : la plupart des utilisateur·rices de
+        son Altair BASIC ne l'ont pas acheté, et il leur reproche de « voler » leurs logiciels. « Qui peut se
+        permettre de faire un travail professionnel pour rien ? » (traduction des Rouages du net). Partager ou
+        vendre : la question est posée.
+      </p>
+    </div>
+    <p slot="retenir">
+      Un programme est d'abord un texte, son code source, traduit en binaire pour la machine. Avoir le code permet de
+      vérifier, de corriger et d'adapter un logiciel ; mais c'est la licence qui dit ce qu'on a le droit d'en faire.
+    </p>
+  </Etape>
+
+  <!-- Étape 1 -->
+  <Etape numero={1} titre="Quatre libertés, deux mouvements" ancre="libertes">
+    <div slot="observer">
+      <p>
+        Clique sur chaque situation et regarde les quatre libertés, numérotées de 0 à 3. Remarque qu'une appli
+        gratuite peut n'en donner aucune, qu'un code visible n'est pas forcément libre, et qu'un logiciel vendu peut
+        l'être. Il suffit d'une liberté manquante pour que le verdict tombe.
+      </p>
+    </div>
+    <Libertes slot="animation" />
+    <p slot="decouverte">
+      Un <Terme id="logiciel-libre">logiciel libre</Terme> te donne quatre libertés : l'utiliser comme tu veux,
+      étudier son fonctionnement et l'adapter, en redistribuer des copies, et partager tes versions modifiées. Pour
+      les deux du milieu, il faut le code source. Le mot « libre » parle de liberté, pas de prix : un logiciel libre
+      peut être vendu, et une appli gratuite n'est pas forcément libre.
+    </p>
+    <div slot="curieux">
+      <p>
+        Cette définition vient de la Free Software Foundation (FSF), fondée en 1985 par Richard Stallman. Pour elle,
+        utiliser du logiciel libre est un choix « politique et éthique » : celui d'avoir le droit d'apprendre et de
+        partager ce qu'on apprend.
+      </p>
+      <p>
+        En 1998, juste après que Netscape a annoncé publier le code de son navigateur, un groupe réuni en Californie
+        cherche un autre mot. L'anglais <em>free</em> veut dire à la fois « libre » et « gratuit » : pour les
+        nouveaux venus et les entreprises, il semble parler de prix. Christine Peterson, qui dirige alors le Foresight Institute, propose
+        « <Terme id="open-source">open source</Terme> », « code source ouvert ». L'Open Source Initiative (OSI) naît
+        dans la foulée, et met en avant des arguments pratiques : un développement ouvert donne de meilleurs logiciels.
+      </p>
+    </div>
+    <div slot="ingenieur">
+      <p>
+        La définition de l'open source compte dix critères. Elle reprend les « principes du logiciel libre selon
+        Debian », rédigés par Bruce Perens et adoptés par les développeur·ses de Debian en 1997. Parmi eux :
+        redistribution libre, code source fourni, travaux dérivés permis, et aucune discrimination contre des
+        personnes ou des domaines d'activité. Une licence ne peut pas interdire l'usage en entreprise ou pour la
+        recherche génétique, dit l'exemple du texte.
+      </p>
+      <p>
+        En pratique, les deux listes de licences reconnues se recouvrent presque entièrement : on parle souvent de
+        « logiciels libres et open source ». La différence est de philosophie. Le mouvement du logiciel libre défend
+        une liberté des utilisateur·rices ; celui de l'open source, une méthode de développement. L'OSI dit avoir
+        voulu un mot distinct de l'étiquette « free software », qu'elle jugeait trop « philosophique et politique » ;
+        la FSF, elle, continue de présenter le logiciel libre comme un choix éthique.
+      </p>
+    </div>
+    <div slot="decide">
+      <p>
+        Qui dit qu'une licence est libre ? Personne n'en a le monopole. La FSF tient sa liste, l'OSI approuve les
+        licences qu'on lui soumet. Ce sont deux associations privées américaines. En France, la loi
+        dresse aussi sa propre liste, pour les logiciels de l'administration (voir l'étape
+        <a href="#communs">Au-delà du code</a>).
+      </p>
+    </div>
+    <p slot="mythes">
+      <strong>« Le libre, c'est gratuit. »</strong> La GPL, la licence de la FSF, dit qu'on peut faire payer les copies
+      « si on le souhaite », et la définition de l'open source interdit d'empêcher la vente. Des entreprises vivent
+      du libre en vendant du support ou des services. À l'inverse, beaucoup d'applis gratuites ne sont pas libres.
+    </p>
+    <p slot="retenir">
+      Un logiciel est libre s'il donne quatre libertés : l'utiliser, l'étudier et l'adapter, le redistribuer, partager
+      ses modifications. « Open source » désigne presque les mêmes logiciels, avec un accent mis sur la méthode plutôt
+      que sur la liberté. Libre ne veut pas dire gratuit.
+    </p>
+  </Etape>
+
+  <!-- Étape 2 -->
+  <Etape numero={2} titre="Les licences : ce que tu as le droit de faire" ancre="licences">
+    <div slot="observer">
+      <p>
+        Choisis une licence, puis réponds aux cinq questions avant de lire la correction. Commence par MIT, puis passe
+        à la GPL : regarde ce qui change pour « fermer » une version modifiée. Compare enfin la GPL et l'AGPL sur la
+        dernière question, et essaie « Aucune licence ».
+      </p>
+    </div>
+    <Licences slot="animation" />
+    <p slot="decouverte">
+      Quand quelqu'un écrit un programme, le droit d'auteur lui réserve tout : sans autorisation, tu n'as pas le droit
+      de le copier. Une licence, c'est cette autorisation, écrite noir sur blanc. Les licences libres se rangent en
+      deux familles. Les licences <strong>permissives</strong> (MIT, BSD, Apache) laissent presque tout faire, même
+      réutiliser le code dans un logiciel fermé. Les licences <Terme id="copyleft">copyleft</Terme> (GPL) obligent
+      les versions modifiées qu'on distribue à rester libres.
+    </p>
+    <div slot="curieux">
+      <p>
+        Le copyleft retourne le droit d'auteur contre lui-même : il s'en sert pour garantir que personne ne pourra
+        enfermer le logiciel. Le droit français appelle ces licences « avec obligation de réciprocité ». L'AGPL va un
+        cran plus loin : si tu fais tourner une version modifiée sur un serveur, tu dois en proposer le code aux
+        personnes qui l'utilisent par le réseau.
+      </p>
+      <p>
+        Pour les textes, les images ou les vidéos, on utilise plutôt les licences Creative Commons ; l'organisation
+        elle-même déconseille de les employer pour du logiciel. Ce site en est un exemple : ses textes sont sous
+        licence CC BY-SA 4.0 (tu peux les copier, les adapter, même pour un usage commercial, en citant la source et
+        en partageant tes modifications sous la même licence), et son code sous licence MIT.
+      </p>
+    </div>
+    <div slot="ingenieur">
+      <p>
+        Dans la GPL v3 (2007), tout tourne autour du verbe <em>convey</em>, « transmettre » une copie : modifier et
+        faire tourner un programme pour soi se fait « sans condition ». Simplement interagir avec des gens par le
+        réseau n'est pas transmettre, d'où l'article 13 de l'AGPL. La licence Apache 2.0 ajoute une licence de
+        brevets : chaque contributeur·rice autorise l'usage de ses brevets sur sa contribution, et cette autorisation
+        tombe pour qui attaque le logiciel en contrefaçon de brevet.
+      </p>
+      <p>
+        La France a ses propres licences libres, les CeCILL, rédigées pour le droit français ; le code des relations
+        entre le public et l'administration les cite à côté de la GPL, de la MPL, de l'EUPL et de l'EPL (réciprocité),
+        et de BSD, Apache, CeCILL-B et MIT (permissives).
+      </p>
+    </div>
+    <div slot="verifie">
+      <p>
+        Ouvre le <a href="https://github.com/Rouages-du-net/rouages.net">code de ce site sur GitHub</a> : le fichier
+        <code>LICENSE</code> contient la licence MIT, et <code>LICENSE-CONTENU.md</code> celle des textes. Le fichier
+        <code>package-lock.json</code> liste les paquets qu'il faut télécharger pour le construire, chacun avec sa
+        licence : le 25 décembre 2026, il en comptait 379, dont 299 sous licence MIT. Dans Firefox, tape
+        <code>about:license</code> dans la barre d'adresse : la liste des licences du navigateur s'affiche.
+      </p>
+    </div>
+    <p slot="mythes">
+      <strong>« Le code est sur GitHub, donc je peux le reprendre. »</strong> Sans licence, le droit d'auteur
+      s'applique en entier. En publiant sur GitHub, l'auteur·rice accepte seulement que d'autres voient et copient le
+      dépôt sur la plateforme ; cela ne donne pas le droit de l'utiliser, de le modifier ou de le partager ailleurs.
+    </p>
+    <p slot="retenir">
+      Sans licence, rien n'est permis. Les licences permissives (MIT, Apache) laissent presque tout faire, même fermer
+      le code ; les licences copyleft (GPL, AGPL) obligent les versions distribuées à rester libres. Pour les contenus,
+      on utilise plutôt Creative Commons.
+    </p>
+  </Etape>
+
+  <!-- Étape 3 -->
+  <Etape numero={3} titre="Comment se fabrique un logiciel libre" ancre="fabrique">
+    <p slot="decouverte">
+      Le code d'un logiciel libre vit sur une <Terme id="forge">forge</Terme>, un site qui garde chaque version et
+      chaque modification, avec le nom de son auteur·rice. N'importe qui peut proposer un changement : corriger une
+      faute, ajouter une fonction, traduire. Les mainteneur·ses du projet relisent, discutent, puis acceptent ou
+      refusent. La plus grande forge, GitHub, que Microsoft a racheté en 2018, revendiquait plus de 180 millions de
+      développeur·ses en 2025.
+    </p>
+    <div slot="curieux">
+      <p>
+        Qui a le dernier mot ? Ça dépend des projets. Longtemps, Python a eu un « dictateur bienveillant à vie » : son
+        créateur, Guido van Rossum. En juillet 2018, épuisé par un débat, il s'accorde des « vacances permanentes » de
+        ce rôle, sans nommer de successeur. Les développeur·ses principaux de Python élisent depuis un conseil de cinq personnes.
+      </p>
+      <p>
+        Debian, une grande distribution Linux, élit chaque année son ou sa responsable de projet, et se lie par un
+        « contrat social » adopté en 1997 : « Debian restera 100 % libre ». D'autres projets sont confiés à des
+        fondations, qui gèrent l'argent, les noms et les serveurs.
+      </p>
+    </div>
+    <div slot="ingenieur">
+      <p>
+        Le noyau Linux reçoit les contributions de quelque 2 000 développeur·ses par cycle de développement. Personne
+        ne peut tout relire seul : chaque sous-système (réseau, mémoire, pilotes vidéo…) a son mainteneur, qui
+        rassemble les correctifs dans sa propre branche. Linus Torvalds les fusionne pendant une « fenêtre » d'environ
+        deux semaines, en faisant confiance aux mainteneurs : c'est la « chaîne de confiance ». La documentation le
+        rappelle : la plupart des mainteneurs ont aussi un autre travail.
+      </p>
+      <p>
+        Pour gérer ces flux, la communauté du noyau, et en particulier Torvalds, a créé en 2005 l'outil Git, sur
+        lequel reposent aujourd'hui GitHub et bien d'autres forges.
+      </p>
+    </div>
+    <div slot="histoire">
+      <p>
+        Le 16 septembre 2018, Linus Torvalds annonce une pause : il reconnaît que son comportement a blessé des
+        personnes, « et peut-être éloigné » certaines du développement du noyau, et présente ses excuses. Le même
+        message annonce l'ajout au noyau d'un code de conduite.
+      </p>
+      <p>
+        Pour ouvrir ces communautés à celles et ceux qui en sont souvent tenu·es à l'écart, le programme Outreachy finance des stages
+        de trois mois dans des projets libres (7 000 dollars, état au 25 décembre 2026), pour les personnes
+        sous-représentées ou discriminées dans le secteur technique là où elles vivent.
+      </p>
+    </div>
+    <p slot="verifie">
+      Sur la page GitHub d'un projet libre (celui de ce site, ou un logiciel que tu utilises), ouvre l'onglet des
+      <em>commits</em> : chaque modification y figure, avec sa date, son auteur·rice et son explication. L'onglet des
+      <em>pull requests</em> montre les propositions en cours de discussion.
+    </p>
+    <p slot="retenir">
+      Un logiciel libre se fabrique sur une forge : chacun·e propose, les mainteneur·ses relisent et décident. La
+      gouvernance varie : dictateur bienveillant, conseil élu, fondation, ou chaîne de confiance comme pour Linux.
+    </p>
+  </Etape>
+
+  <!-- Étape 4 -->
+  <Etape numero={4} titre="Qui paie ? La brique qui tient tout" ancre="fragile">
+    <div slot="observer">
+      <p>
+        Avance avec « Suivant → » dans l'histoire de xz, puis recommence avec celle de left-pad. Regarde la petite
+        brique jaune, tout en bas : remarque combien de couches reposent sur elle, et ce qui leur arrive quand elle
+        est piégée ou retirée.
+      </p>
+    </div>
+    <Pile slot="animation" />
+    <p slot="decouverte">
+      Un logiciel moderne empile des centaines de briques écrites par d'autres : ses
+      <Terme id="dependance">dépendances</Terme>. Beaucoup sont libres, utilisées par des millions de gens, et
+      entretenues par une poignée de bénévoles. Tout le monde s'en sert, peu de gens les financent. Tant que tout
+      marche, personne ne les voit. Le jour où une brique casse, tout ce qui est posé dessus vacille.
+    </p>
+    <div slot="curieux">
+      <p>
+        <strong>Heartbleed, 2014.</strong> Une erreur dans OpenSSL, une bibliothèque libre de chiffrement utilisée
+        par une grande partie des serveurs HTTPS, permet de lire la mémoire des serveurs, clés secrètes comprises. Introduite en décembre
+        2011, diffusée à partir de mars 2012, elle est corrigée le 7 avril 2014. Les serveurs web Apache et nginx, qui
+        utilisent OpenSSL, faisaient tourner plus de 66 % des sites actifs.
+      </p>
+      <p>
+        Quelques jours plus tard, Steve Marquess, de la fondation qui collecte l'argent d'OpenSSL, écrit qu'elle reçoit
+        « environ 2 000 dollars par an » de dons, et qu'il faudrait au moins six personnes à plein temps sur OpenSSL,
+        « pas une seule ». Le « mystère », ajoute-t-il, n'est pas que quelques bénévoles débordés aient raté cette
+        erreur, mais que ça n'arrive pas plus souvent. Pour xz, en 2024, l'histoire est celle de l'animation (voir
+        aussi <a href="/modules/se-proteger/#mises-a-jour">Se protéger</a>).
+      </p>
+    </div>
+    <div slot="ingenieur">
+      <p>
+        Qui paie, alors ? Des bénévoles, sur leur temps libre ; des entreprises, qui emploient des développeur·ses
+        pour contribuer aux logiciels dont elles dépendent ; des contrats de support ; et de plus en plus des fonds
+        publics. En Allemagne, le Sovereign Tech Fund a lancé ses financements en octobre 2022 ; devenu la Sovereign
+        Tech Agency, filiale de l'agence fédérale pour l'innovation de rupture (SPRIND), il investit dans des
+        composants libres dont dépendent beaucoup d'autres logiciels (Let's Encrypt, KDE, Mastodon…), pour des travaux d'au moins 50 000 euros.
+        Aux Pays-Bas, la fondation NLnet, héritière du premier grand réseau public européen (EUnet, 1982), distribue
+        des microsubventions, notamment dans le cadre du programme NGI Zero, rattaché à l'initiative « Next
+        Generation Internet » de la Commission européenne. État au 25 décembre 2026.
+      </p>
+      <p>
+        La porte dérobée de xz porte l'identifiant CVE-2024-3094, avec la note de gravité maximale, 10 sur 10.
+        L'attaque visait la chaîne d'approvisionnement : le déclencheur n'apparaissait que dans les archives publiées,
+        et la charge se cachait dans des fichiers de test déguisés.
+      </p>
+    </div>
+    <div slot="decide">
+      <p>
+        Faut-il que les États paient ? La Sovereign Tech Agency le justifie ainsi : l'écosystème libre est
+        « de plus en plus fragile », car « beaucoup plus de gens utilisent ces logiciels qu'ils n'y contribuent ».
+        D'autres préfèrent que les entreprises qui en profitent paient elles-mêmes, ou craignent qu'un financeur
+        unique pèse trop sur un projet. Le dessin <a href="https://xkcd.com/2347/">« Dependency » de xkcd</a> (en
+        anglais) résume la situation : « toute l'infrastructure numérique moderne » posée sur « un projet
+        qu'une personne quelconque, au Nebraska, maintient sans être remerciée depuis 2003 » (traduction des
+        Rouages du net).
+      </p>
+    </div>
+    <p slot="retenir">
+      Des briques libres, parfois minuscules et tenues par une ou deux personnes, portent une grande partie du
+      numérique. Heartbleed, xz ou left-pad l'ont montré : quand elles cassent, tout ce qui repose dessus est touché.
+      Les financements, privés et publics, restent très inférieurs à l'usage qui en est fait.
+    </p>
+  </Etape>
+
+  <!-- Étape 5 -->
+  <Etape numero={5} titre="Les communs au-delà du code" ancre="communs">
+    <p slot="decouverte">
+      L'idée du logiciel libre a gagné bien d'autres domaines. Wikipédia est écrite sous licence libre : tu peux
+      recopier un article, à condition de citer la source et de garder la même licence. La carte d'OpenStreetMap,
+      dessinée par des bénévoles, est une base de données libre. Ce sont des <Terme id="communs">communs</Terme> :
+      des ressources partagées, gérées par celles et ceux qui les font vivre (voir <a
+      href="/modules/construire-ensemble/">Construire ensemble</a>, et <a href="/modules/savoirs/">Savoirs</a> pour
+      les articles scientifiques en accès ouvert).
+    </p>
+    <div slot="curieux">
+      <p>
+        Wikipédia utilise la licence CC BY-SA 4.0, qui permet même un usage commercial. OpenStreetMap a choisi l'ODbL,
+        une licence faite pour les bases de données. Les administrations publient aussi leurs données en
+        <em>open data</em>, souvent sous la « Licence ouverte » de l'État.
+      </p>
+      <p>
+        En France, la loi pour une République numérique du 7 octobre 2016 a rangé les codes sources parmi les
+        documents administratifs : comme un rapport ou une circulaire, le code d'un logiciel public peut être demandé
+        par n'importe qui. La même loi demande aux administrations d'« encourager » les logiciels libres et les
+        formats ouverts. L'État tient le SILL, une liste de logiciels libres recommandés, établie par des agents
+        publics volontaires : sa liste comptait 672 logiciels le 25 décembre 2026, de LibreOffice à VLC.
+      </p>
+    </div>
+    <div slot="ingenieur">
+      <p>
+        Le texte de 2016 est l'article L300-2 du code des relations entre le public et l'administration, qui cite
+        désormais les « codes sources ». Un décret liste les licences qu'une administration peut utiliser : Licence
+        ouverte et ODbL pour les données, et pour les logiciels des licences permissives et « avec obligation de
+        réciprocité ». Depuis septembre 2024, le pôle Open Source et Communs numériques de la DINUM accompagne les
+        administrations ; il a pris la suite de la mission logiciels libres créée par une circulaire du Premier
+        ministre du 27 avril 2021.
+      </p>
+      <p>
+        Le code aussi a sa bibliothèque : Software Heritage, infrastructure internationale à but non lucratif soutenue
+        par l'UNESCO et l'Inria, cofondée par Roberto Di Cosmo, veut archiver tout le code source public. Le 25
+        décembre 2026, elle gardait plus de 32 milliards de fichiers sources et 6,5 milliards de modifications, venus de
+        plus de 468 millions de dépôts.
+      </p>
+    </div>
+    <p slot="verifie">
+      Sur <a href="https://code.gouv.fr/sill/">code.gouv.fr/sill</a>, cherche un logiciel que tu utilises : tu
+      sauras s'il est recommandé à l'administration et sous quelle licence. Sur <a
+      href="https://archive.softwareheritage.org/">archive.softwareheritage.org</a>, cherche le nom d'un projet libre
+      pour retrouver son code archivé.
+    </p>
+    <p slot="retenir">
+      Wikipédia, OpenStreetMap et les données ouvertes appliquent l'idée du libre aux textes, aux cartes et aux
+      données. En France, depuis 2016, le code source d'un logiciel public est un document administratif qu'on peut
+      demander, et l'État recommande des logiciels libres.
+    </p>
+  </Etape>
+
+  <!-- Étape 6 -->
+  <Etape numero={6} titre="Changements de licence, IA, sécurité : les débats" ancre="debats">
+    <p slot="decouverte">
+      Le libre a gagné, mais il se dispute. Des entreprises qui avaient publié leur logiciel sous licence libre ont
+      changé de licence, au grand dam d'une partie de leur communauté. Des entreprises d'IA appellent « open source »
+      des modèles dont on ne connaît pas les données. Et une question revient sans cesse : un logiciel libre est-il
+      plus sûr, ou moins sûr ?
+    </p>
+    <div slot="curieux">
+      <p>
+        <strong>Les changements de licence.</strong> En octobre 2018, MongoDB passe sa base de données sous une
+        nouvelle licence, la SSPL : selon l'entreprise, les grands fournisseurs de cloud pouvaient « capter toute la
+        valeur » d'un projet libre « sans rien rendre ». L'OSI n'a pas approuvé la SSPL. Elastic fait de même en
+        janvier 2021 ; son fondateur reconnaîtra qu'il visait Amazon. En 2023, HashiCorp passe son outil Terraform
+        de la licence libre MPL 2.0 à la « Business Source License » ; en mars 2024, Redis adopte deux licences
+        « source disponible ».
+      </p>
+      <p>
+        La réponse des communautés : la <em>fourche</em>, une copie du dernier code libre, qui continue sa vie sans
+        l'entreprise. OpenTofu reprend Terraform, Valkey reprend Redis, toutes deux sous l'égide de la Linux
+        Foundation ; Valkey est soutenue par Amazon, Google ou Oracle. Puis le vent tourne : Elastic ajoute en août
+        2024 la licence libre AGPL, et Redis en mai 2025. Le fondateur d'Elastic, Shay Banon, assume : changer de
+        licence « a marché », et la confusion avec l'offre d'Amazon est (presque) dissipée.
+      </p>
+    </div>
+    <div slot="ingenieur">
+      <p>
+        <strong>L'IA « open source ».</strong> En octobre 2024, l'OSI publie sa définition de l'IA open source : un
+        système doit pouvoir être utilisé, étudié, modifié et partagé. Elle exige le code d'entraînement, les
+        paramètres, et une description assez détaillée des données pour qu'une personne compétente reconstruise un
+        système équivalent, mais pas les données elles-mêmes. L'OSI le justifie : certaines données ne peuvent pas être
+        partagées légalement (santé, vie privée, savoirs autochtones). La FSF annonce au contraire, le même mois,
+        qu'une application d'apprentissage automatique libre devra fournir aussi ses données d'entraînement brutes.
+        Voir aussi <a href="/modules/ia-texte/">Les IA qui écrivent</a> sur les modèles « à poids ouverts ».
+      </p>
+    </div>
+    <div slot="decide">
+      <p>
+        <strong>Libre et sécurité.</strong> Dans <em>La Cathédrale et le Bazar</em>, à la fin des années 1990, Eric Raymond résume une idée qu'il prête à Linus Torvalds :
+        « avec assez d'yeux, tous les bugs sont superficiels ». Le code ouvert permet à chacun·e de chercher des
+        failles, et c'est en lisant le code et les scripts de xz qu'Andres Freund a compris l'attaque. Mais Heartbleed
+        est restée deux ans dans un code que tout le monde pouvait lire : encore faut-il que quelqu'un le lise. Les
+        logiciels fermés ont aussi leurs failles, et seuls leurs éditeurs peuvent les corriger.
+      </p>
+    </div>
+    <p slot="mythes">
+      <strong>« Le libre est plus sûr » (ou « moins sûr »).</strong> Ni l'un ni l'autre par nature. Ouvrir le code
+      rend la relecture possible, pas certaine. La sécurité dépend des gens qui relisent, testent et corrigent, et du
+      temps qu'on leur donne pour le faire.
+    </p>
+    <p slot="retenir">
+      Des entreprises ont quitté les licences libres pour se protéger du cloud, et des communautés ont répondu par des
+      fourches ; la définition de l'IA open source divise sur les données ; et le code ouvert permet la relecture sans
+      la garantir.
+    </p>
+  </Etape>
+
+  <!-- Étape 7 -->
+  <Etape numero={7} titre="Qui a fait le libre ?" ancre="histoire">
+    <p slot="decouverte">
+      Personne seul. Le partage de programmes existait dès les années 1950. En 1983, Richard Stallman lance le projet
+      GNU, un système d'exploitation entièrement libre ; en 1991, Linus Torvalds y ajoute le noyau Linux (voir <a
+      href="/modules/linux/">Linux</a>). Mais des milliers de personnes, sur tous les continents, ont écrit les
+      logiciels libres qu'on utilise aujourd'hui.
+    </p>
+    <div slot="curieux">
+      <p>
+        Au Brésil, à l'université pontificale catholique de Rio de Janeiro (PUC-Rio), Roberto Ierusalimschy, Luiz Henrique de Figueiredo et
+        Waldemar Celes créent en 1993 le langage Lua, pour des logiciels de la compagnie pétrolière Petrobras. Sa
+        première licence interdisait l'usage commercial : « ça n'a pas marché », racontent-ils, et Lua 2.1 devient
+        libre en 1995. Au Japon, Yukihiro Matsumoto publie la même année le langage Ruby, devenu en 2011 une norme industrielle japonaise. Au Sri Lanka, après le
+        tsunami de 2004, des informaticien·nes écrivent Sahana (« secours » en cinghalais), un logiciel libre de
+        gestion des catastrophes. Au Kenya, Ushahidi naît en 2008 (voir <a
+        href="/modules/construire-ensemble/#cartographier">Construire ensemble</a>).
+      </p>
+      <p>
+        Aujourd'hui, l'Inde est le premier pays d'origine des nouveaux comptes sur GitHub : plus de 5,2 millions en
+        2025, devant le Brésil et l'Indonésie, qui ont plus que quadruplé leur nombre de développeur·ses depuis 2020.
+      </p>
+    </div>
+    <div slot="ingenieur">
+      <p>
+        <strong>Les controverses autour de Richard Stallman.</strong> En septembre 2019, après des messages sur une
+        liste de diffusion du MIT où il défendait l'informaticien Marvin Minsky, cité dans l'affaire Epstein, Stallman
+        démissionne du MIT et de la présidence de la FSF. Il parle de « malentendus » et de « déformations ». En mars
+        2021, son retour au conseil d'administration de la FSF déclenche une lettre ouverte, signée notamment par
+        un ancien membre de ce conseil et d'anciens responsables de Debian, de l'OSI ou de la fondation GNOME : elle l'accuse de misogynie, de
+        validisme et de transphobie, et demande son départ de toute fonction dirigeante. Une contre-lettre le défend,
+        en dénonçant des « attaques ignobles » contre lui pour ses opinions.
+      </p>
+      <p>
+        Le 12 avril 2021, le conseil de la FSF maintient sa décision. Stallman publie le même jour un texte où il
+        reconnaît avoir mis mal à l'aise ou blessé des personnes, « surtout des femmes », s'en excuse, et admet qu'il
+        aurait dû rappeler le tort fait par Epstein à ses victimes. Le 25 décembre 2026, la première lettre affichait
+        environ 3 000 signatures individuelles, la seconde 6 876.
+      </p>
+    </div>
+    <p slot="mythes">
+      <strong>« Le libre, c'est une affaire d'Américains. »</strong> Le projet GNU et la FSF sont nés aux États-Unis,
+      Linux en Finlande, mais Lua vient du Brésil, Ruby du Japon, Sahana du Sri Lanka, Ushahidi du Kenya, et l'Inde
+      fournit aujourd'hui le plus de nouveaux développeur·ses sur GitHub.
+    </p>
+    <p slot="retenir">
+      Le libre n'a pas d'inventeur unique : partage des années 1950, projet GNU en 1983, Linux en 1991, puis des
+      milliers de contributions du monde entier. Ses figures fondatrices ont aussi leurs controverses, qu'on peut
+      présenter avec toutes leurs parties.
+    </p>
+  </Etape>
+
+  <section class="final" id="bilan" data-ecran aria-labelledby="titre-final">
+    <h2 id="titre-final">Ce qu'il faut retenir</h2>
+    <ol class="questions">
+      <li><strong>Un programme est un texte</strong>, son code source ; le lire permet de vérifier, corriger, adapter.</li>
+      <li><strong>Quatre libertés font un logiciel libre</strong> : utiliser, étudier, redistribuer, partager ses modifications. Libre ne veut pas dire gratuit.</li>
+      <li><strong>La licence dit ce qui est permis</strong> : presque tout avec MIT ou Apache, rester libre avec la GPL, rien sans licence.</li>
+      <li><strong>Le libre se fabrique à plusieurs</strong>, sur des forges, avec des règles de décision variées.</li>
+      <li><strong>De petites briques portent tout</strong>, souvent tenues par quelques bénévoles mal financés.</li>
+      <li><strong>L'idée dépasse le code</strong> : Wikipédia, OpenStreetMap, données ouvertes, codes sources publics.</li>
+      <li><strong>Les débats sont vifs</strong> : changements de licence, IA « open source », sécurité.</li>
+      <li><strong>Le libre est une œuvre mondiale</strong>, sans inventeur unique.</li>
+    </ol>
+    <p>
+      Pour aller plus loin : <a href="/modules/ordinateur/">Comment marche un ordinateur</a> (du code source au
+      binaire), <a href="/modules/linux/">Linux</a>, <a href="/modules/construire-ensemble/">Construire ensemble</a>
+      (les communs et leurs règles), <a href="/modules/savoirs/">Savoirs</a> (l'accès ouvert), <a
+      href="/modules/se-proteger/">Se protéger</a> (mises à jour et xz), <a href="/modules/economie/">Entreprises et
+      économie du net</a>.
+    </p>
+
+  <TesteToi slug="libre" />
+
+  <Sources
+    verifie="2026-12-25"
+    sources={[
+      { auteur: 'Free Software Foundation', titre: 'Qu’est-ce que le logiciel libre ? (définition, quatre libertés)', url: 'https://www.gnu.org/philosophy/free-sw.fr.html', type: 'primaire', langue: 'fr' },
+      { auteur: 'Free Software Foundation', titre: 'What is free software and why is it so important for society?', url: 'https://www.fsf.org/about/what-is-free-software', archive: 'https://web.archive.org/web/20261212193506/https://www.fsf.org/about/what-is-free-software', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'Open Source Initiative', titre: 'The Open Source Definition (version 1.9)', url: 'https://opensource.org/osd', archive: 'https://web.archive.org/web/20261223075244/https://opensource.org/osd', type: 'primaire', annee: 2007, langue: 'en' },
+      { auteur: 'Open Source Initiative', titre: 'History of the Open Source Initiative', url: 'https://opensource.org/about/history-of-the-open-source-initiative', archive: 'https://web.archive.org/web/20261218021051/https://opensource.org/about/history-of-the-open-source-initiative', type: 'primaire', langue: 'en' },
+      { auteur: 'C. Peterson (Opensource.com)', titre: 'How I coined the term « open source »', url: 'https://opensource.com/article/18/2/coining-term-open-source-software', archive: 'https://web.archive.org/web/20261207174508/https://opensource.com/article/18/2/coining-term-open-source-software', type: 'primaire', annee: 2018, langue: 'en' },
+      { auteur: 'Debian', titre: 'Contrat social de Debian et principes du logiciel libre selon Debian', url: 'https://www.debian.org/social_contract', archive: 'https://web.archive.org/web/20261223082142/https://www.debian.org/social_contract', type: 'primaire', annee: 2004, langue: 'en' },
+      { auteur: 'Free Software Foundation (via OSI)', titre: 'GNU General Public License, version 3', url: 'https://opensource.org/license/gpl-3-0', archive: 'https://web.archive.org/web/20260227132321/https://opensource.org/license/gpl-3-0', type: 'primaire', annee: 2007, langue: 'en' },
+      { auteur: 'Free Software Foundation (via OSI)', titre: 'GNU Affero General Public License, version 3', url: 'https://opensource.org/license/agpl-v3', archive: 'https://web.archive.org/web/20260226031911/https://opensource.org/license/agpl-v3', type: 'primaire', annee: 2007, langue: 'en' },
+      { auteur: 'Open Source Initiative', titre: 'The MIT License', url: 'https://opensource.org/license/mit', archive: 'https://web.archive.org/web/20261224144412/https://opensource.org/license/MIT', type: 'primaire', langue: 'en' },
+      { auteur: 'Apache Software Foundation', titre: 'Apache License, Version 2.0', url: 'https://www.apache.org/licenses/LICENSE-2.0', archive: 'https://web.archive.org/web/20261224125807/https://www.apache.org/licenses/LICENSE-2.0', type: 'primaire', annee: 2004, langue: 'en' },
+      { auteur: 'Creative Commons', titre: 'Attribution - Partage dans les mêmes conditions 4.0 International (CC BY-SA 4.0)', url: 'https://creativecommons.org/licenses/by-sa/4.0/deed.fr', archive: 'https://web.archive.org/web/20261224130651/https://creativecommons.org/licenses/by-sa/4.0/deed.fr', type: 'primaire', langue: 'fr' },
+      { auteur: 'Creative Commons', titre: 'FAQ : Can I apply a Creative Commons license to software?', url: 'https://creativecommons.org/faq/', type: 'primaire', langue: 'en' },
+      { auteur: 'GitHub', titre: 'No License (choosealicense.com)', url: 'https://choosealicense.com/no-permission/', archive: 'https://web.archive.org/web/20261224024601/https://choosealicense.com/no-permission/', type: 'primaire', langue: 'en' },
+      { auteur: 'Computer History Museum', titre: 'Software Becomes a Product (SHARE, 1955 ; dégroupage d’IBM, 1969)', url: 'https://www.computerhistory.org/revolution/mainframe-computers/7/172', type: 'site', langue: 'en' },
+      { auteur: 'W. H. Gates III (Homebrew Computer Club Newsletter, via DigiBarn)', titre: 'An Open Letter to Hobbyists (3 février 1976)', url: 'https://www.digibarn.com/collections/newsletters/homebrew/V2_01/gatesletter.html', type: 'primaire', annee: 1976, langue: 'en' },
+      { auteur: 'GitHub', titre: 'Octoverse : a new developer joins GitHub every second', url: 'https://github.blog/news-insights/octoverse/octoverse-a-new-developer-joins-github-every-second-as-ai-leads-typescript-to-1/', archive: 'https://web.archive.org/web/20261201140923/https://github.blog/news-insights/octoverse/octoverse-a-new-developer-joins-github-every-second-as-ai-leads-typescript-to-1/', type: 'primaire', annee: 2025, langue: 'en' },
+      { auteur: 'Microsoft', titre: 'Microsoft to acquire GitHub for $7.5 billion (4 juin 2018)', url: 'https://news.microsoft.com/source/2018/06/04/microsoft-to-acquire-github-for-7-5-billion/', archive: 'https://web.archive.org/web/20261219011252/https://news.microsoft.com/source/2018/06/04/microsoft-to-acquire-github-for-7-5-billion/', type: 'primaire', annee: 2018, langue: 'en' },
+      { auteur: 'G. van Rossum (python-committers)', titre: 'Transfer of power (12 juillet 2018)', url: 'https://mail.python.org/pipermail/python-committers/2018-July/005664.html', archive: 'https://web.archive.org/web/20261208112746/https://mail.python.org/pipermail/python-committers/2018-July/005664.html', type: 'primaire', annee: 2018, langue: 'en' },
+      { auteur: 'Python Software Foundation', titre: 'PEP 13 : Python Language Governance', url: 'https://peps.python.org/pep-0013/', archive: 'https://web.archive.org/web/20261126111913/https://peps.python.org/pep-0013/', type: 'primaire', langue: 'en' },
+      { auteur: 'Debian', titre: 'Constitution du projet Debian', url: 'https://www.debian.org/devel/constitution', type: 'primaire', langue: 'en' },
+      { auteur: 'Documentation du noyau Linux', titre: 'How the development process works', url: 'https://docs.kernel.org/process/2.Process.html', type: 'primaire', langue: 'en' },
+      { auteur: 'S. Chacon, B. Straub (Pro Git)', titre: 'A Short History of Git', url: 'https://git-scm.com/book/en/v2/Getting-Started-A-Short-History-of-Git', archive: 'https://web.archive.org/web/20261222160832/https://git-scm.com/book/en/v2/Getting-Started-A-Short-History-of-Git', type: 'site', langue: 'en' },
+      { auteur: 'L. Torvalds (LKML)', titre: 'Linux 4.19-rc4 released, an apology, and a maintainership note (16 septembre 2018)', url: 'https://lore.kernel.org/lkml/CA+55aFy+Hv9O5citAawS+mVZO+ywCKd9NQ2wxUmGsz9ZJzqgJQ@mail.gmail.com/', archive: 'https://web.archive.org/web/20260817183049/https://lore.kernel.org/lkml/CA+55aFy+Hv9O5citAawS+mVZO+ywCKd9NQ2wxUmGsz9ZJzqgJQ@mail.gmail.com/', type: 'primaire', annee: 2018, langue: 'en' },
+      { auteur: 'Outreachy', titre: 'Internships Supporting Diversity in Tech', url: 'https://www.outreachy.org/', archive: 'https://web.archive.org/web/20261218062141/https://www.outreachy.org/', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'Synopsys (Codenomicon)', titre: 'The Heartbleed Bug', url: 'https://heartbleed.com/', archive: 'https://web.archive.org/web/20261224010658/https://heartbleed.com/', type: 'primaire', annee: 2014, langue: 'en' },
+      { auteur: 'NIST, National Vulnerability Database', titre: 'CVE-2014-0160 (Heartbleed)', url: 'https://nvd.nist.gov/vuln/detail/CVE-2014-0160', archive: 'https://web.archive.org/web/20261224022003/https://nvd.nist.gov/vuln/detail/cve-2014-0160', type: 'primaire', annee: 2014, langue: 'en' },
+      { auteur: 'S. Marquess (OpenSSL Software Foundation)', titre: 'Of Money, Responsibility, and Pride (12 avril 2014)', url: 'https://veridicalsystems.com/blog/of-money-responsibility-and-pride/', archive: 'https://web.archive.org/web/20261029012039/http://veridicalsystems.com/blog/of-money-responsibility-and-pride/', type: 'primaire', annee: 2014, langue: 'en' },
+      { auteur: 'A. Freund (oss-security)', titre: 'backdoor in upstream xz/liblzma leading to ssh server compromise (29 mars 2024)', url: 'https://www.openwall.com/lists/oss-security/2024/03/29/4', type: 'primaire', annee: 2024, langue: 'en' },
+      { auteur: 'L. Collin (xz-devel)', titre: 'Message du 8 juin 2022', url: 'https://www.mail-archive.com/xz-devel@tukaani.org/msg00567.html', archive: 'https://web.archive.org/web/20261214022341/https://www.mail-archive.com/xz-devel@tukaani.org/msg00567.html', type: 'primaire', annee: 2022, langue: 'en' },
+      { auteur: 'L. Collin (Tukaani)', titre: 'XZ Utils backdoor', url: 'https://tukaani.org/xz-backdoor/', archive: 'https://web.archive.org/web/20261215075654/https://tukaani.org/xz-backdoor/', type: 'primaire', annee: 2024, langue: 'en' },
+      { auteur: 'NIST, National Vulnerability Database', titre: 'CVE-2024-3094 (xz)', url: 'https://nvd.nist.gov/vuln/detail/CVE-2024-3094', archive: 'https://web.archive.org/web/20261211041433/https://nvd.nist.gov/vuln/detail/cve-2024-3094', type: 'primaire', annee: 2024, langue: 'en' },
+      { auteur: 'npm, Inc.', titre: 'kik, left-pad, and npm (23 mars 2016)', url: 'https://blog.npmjs.org/post/141577284765/kik-left-pad-and-npm', archive: 'https://web.archive.org/web/20261113153132/https://blog.npmjs.org/post/141577284765/kik-left-pad-and-npm', type: 'primaire', annee: 2016, langue: 'en' },
+      { auteur: 'R. Munroe (xkcd)', titre: 'Dependency (n° 2347)', url: 'https://xkcd.com/2347/', archive: 'https://web.archive.org/web/20261215180614/https://xkcd.com/2347/', type: 'site', langue: 'en' },
+      { auteur: 'Sovereign Tech Agency', titre: 'Accueil, programme Sovereign Tech Fund, FAQ et page presse', url: 'https://www.sovereign.tech/', archive: 'https://web.archive.org/web/20261221184123/https://www.sovereign.tech/', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'NLnet', titre: 'The NLnet foundation', url: 'https://nlnet.nl/foundation/', archive: 'https://web.archive.org/web/20261216002606/https://nlnet.nl/foundation/', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'NLnet', titre: 'NGI Zero', url: 'https://nlnet.nl/NGI0/', archive: 'https://web.archive.org/web/20261207191232/https://nlnet.nl/NGI0/', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'Wikimedia Foundation', titre: 'Terms of Use (licences CC BY-SA 4.0 et GFDL)', url: 'https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use', type: 'primaire', langue: 'en' },
+      { auteur: 'OpenStreetMap', titre: 'Droit d’auteur et licence (ODbL)', url: 'https://www.openstreetmap.org/copyright/fr', archive: 'https://web.archive.org/web/20261208145648/https://www.openstreetmap.org/copyright/fr', type: 'primaire', langue: 'fr' },
+      { auteur: 'Légifrance', titre: 'Loi n° 2016-1321 du 7 octobre 2016 pour une République numérique, article 16', url: 'https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000033205068', type: 'primaire', annee: 2016, langue: 'fr' },
+      { auteur: 'Légifrance', titre: 'Code des relations entre le public et l’administration, article L300-2', url: 'https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000033218936', archive: 'https://web.archive.org/web/20250304092829/https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000033218936', type: 'primaire', annee: 2016, langue: 'fr' },
+      { auteur: 'Légifrance', titre: 'Code des relations entre le public et l’administration, article D323-2-1 (licences)', url: 'https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000044403448', archive: 'https://web.archive.org/web/20250126175110/https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000044403448', type: 'primaire', annee: 2021, langue: 'fr' },
+      { auteur: 'DINUM', titre: 'Pôle open source et communs numériques (code.gouv.fr)', url: 'https://code.gouv.fr/fr/', archive: 'https://web.archive.org/web/20261218025217/https://code.gouv.fr/fr/', type: 'primaire', annee: 2026, langue: 'fr' },
+      { auteur: 'DINUM', titre: 'Socle interministériel de logiciels libres (SILL), données', url: 'https://code.gouv.fr/sill/api/sill.json', archive: 'https://web.archive.org/web/20261216143724/https://code.gouv.fr/sill/api/sill.json', type: 'primaire', annee: 2026, langue: 'fr' },
+      { auteur: 'DINUM (data.gouv.fr)', titre: 'Socle interministériel de logiciels libres (jeu de données)', url: 'https://www.data.gouv.fr/datasets/socle-interministeriel-de-logiciels-libres/', type: 'primaire', annee: 2026, langue: 'fr' },
+      { auteur: 'Software Heritage', titre: 'Mission, À propos, et compteurs de l’archive', url: 'https://www.softwareheritage.org/mission/', archive: 'https://web.archive.org/web/20261007064121/https://www.softwareheritage.org/mission/', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'MongoDB', titre: 'Server Side Public License FAQ', url: 'https://www.mongodb.com/legal/licensing/server-side-public-license/faq', archive: 'https://web.archive.org/web/20261213130546/https://www.mongodb.com/legal/licensing/server-side-public-license/faq', type: 'primaire', annee: 2018, langue: 'en' },
+      { auteur: 'Elastic', titre: 'Upcoming licensing changes to Elasticsearch and Kibana (14 janvier 2021)', url: 'https://www.elastic.co/blog/licensing-change', type: 'primaire', annee: 2021, langue: 'en' },
+      { auteur: 'S. Banon (Elastic)', titre: 'Elasticsearch is Open Source. Again! (29 août 2024)', url: 'https://www.elastic.co/blog/elasticsearch-is-open-source-again', archive: 'https://web.archive.org/web/20261203213153/https://www.elastic.co/blog/elasticsearch-is-open-source-again', type: 'primaire', annee: 2024, langue: 'en' },
+      { auteur: 'Linux Foundation', titre: 'Linux Foundation Launches OpenTofu (20 septembre 2023)', url: 'https://www.linuxfoundation.org/press/announcing-opentofu', type: 'primaire', annee: 2023, langue: 'en' },
+      { auteur: 'Redis', titre: 'Redis adopts dual source-available licensing (20 mars 2024)', url: 'https://redis.io/blog/redis-adopts-dual-source-available-licensing/', archive: 'https://web.archive.org/web/20261130130721/https://redis.io/blog/redis-adopts-dual-source-available-licensing/', type: 'primaire', annee: 2024, langue: 'en' },
+      { auteur: 'Linux Foundation', titre: 'Linux Foundation Launches Open Source Valkey Community (28 mars 2024)', url: 'https://www.linuxfoundation.org/press/linux-foundation-launches-open-source-valkey-community', archive: 'https://web.archive.org/web/20261210192306/https://www.linuxfoundation.org/press/linux-foundation-launches-open-source-valkey-community', type: 'primaire', annee: 2024, langue: 'en' },
+      { auteur: 'Redis', titre: 'Redis is now available under the AGPLv3 open source license (1er mai 2025)', url: 'https://redis.io/blog/agplv3/', type: 'primaire', annee: 2025, langue: 'en' },
+      { auteur: 'Open Source Initiative', titre: 'The Open Source AI Definition 1.0', url: 'https://opensource.org/ai/open-source-ai-definition', type: 'primaire', annee: 2024, langue: 'en' },
+      { auteur: 'Open Source Initiative', titre: 'The Open Source AI Definition 1.0 : FAQ', url: 'https://opensource.org/ai/faq', archive: 'https://web.archive.org/web/20261221152308/https://opensource.org/ai/faq', type: 'primaire', annee: 2024, langue: 'en' },
+      { auteur: 'Free Software Foundation', titre: 'FSF is working on freedom in machine learning applications (22 octobre 2024)', url: 'https://www.fsf.org/news/fsf-is-working-on-freedom-in-machine-learning-applications', archive: 'https://web.archive.org/web/20261221153003/https://www.fsf.org/news/fsf-is-working-on-freedom-in-machine-learning-applications', type: 'primaire', annee: 2024, langue: 'en' },
+      { auteur: 'E. S. Raymond', titre: 'The Cathedral and the Bazaar, chapitre « Release Early, Release Often »', url: 'http://www.catb.org/~esr/writings/cathedral-bazaar/cathedral-bazaar/ar01s04.html', archive: 'https://web.archive.org/web/20261205201316/http://www.catb.org/~esr/writings/cathedral-bazaar/cathedral-bazaar/ar01s04.html', type: 'primaire', annee: 2000, langue: 'en' },
+      { auteur: 'R. Ierusalimschy, L. H. de Figueiredo, W. Celes', titre: 'The Evolution of an Extension Language: A History of Lua', url: 'https://www.lua.org/history.html', archive: 'https://web.archive.org/web/20261210115536/https://www.lua.org/history.html', type: 'recherche', annee: 2001, langue: 'en' },
+      { auteur: 'ruby-lang.org', titre: 'About Ruby', url: 'https://www.ruby-lang.org/en/about/', archive: 'https://web.archive.org/web/20261214135842/https://www.ruby-lang.org/en/about/', type: 'primaire', langue: 'en' },
+      { auteur: 'Impress Watch', titre: 'Le langage Ruby, né au Japon, devient une norme JIS (titre traduit)', url: 'https://cloud.watch.impress.co.jp/docs/news/434381.html', type: 'presse', annee: 2011, langue: 'ja' },
+      { auteur: 'Sahana Software Foundation', titre: 'History', url: 'https://sahanafoundation.org/about-us/history/', archive: 'https://web.archive.org/web/20260313015005/https://sahanafoundation.org/about-us/history/', type: 'primaire', langue: 'en' },
+      { auteur: 'Free Software Foundation', titre: 'Richard M. Stallman resigns (16 septembre 2019)', url: 'https://www.fsf.org/news/richard-m-stallman-resigns', archive: 'https://web.archive.org/web/20261205113200/https://www.fsf.org/news/richard-m-stallman-resigns', type: 'primaire', annee: 2019, langue: 'en' },
+      { auteur: 'S. Karpoor, The Tech (journal étudiant du MIT)', titre: 'Richard Stallman resigns from MIT after facing backlash over Minsky comments (19 septembre 2019)', url: 'https://thetech.com/2019/09/19/richard-stallman-resigns', type: 'presse', annee: 2019, langue: 'en' },
+      { auteur: 'R. Stallman', titre: 'Resignation (16 septembre 2019), archives de stallman.org', url: 'https://stallman.org/archives/2019-jul-oct.html', archive: 'https://web.archive.org/web/20261222135257/https://stallman.org/archives/2019-jul-oct.html', type: 'primaire', annee: 2019, langue: 'en' },
+      { auteur: 'Signataires', titre: 'An open letter to remove Richard M. Stallman from all leadership positions (23 mars 2021)', url: 'https://rms-open-letter.github.io/', type: 'primaire', annee: 2021, langue: 'en' },
+      { auteur: 'Signataires', titre: 'An open letter in support of Richard M. Stallman (23 mars 2021)', url: 'https://rms-support-letter.github.io/', type: 'primaire', annee: 2021, langue: 'en' },
+      { auteur: 'Free Software Foundation', titre: 'Statement of FSF board on election of Richard Stallman (12 avril 2021)', url: 'https://www.fsf.org/news/statement-of-fsf-board-on-election-of-richard-stallman', archive: 'https://web.archive.org/web/20261206173513/https://www.fsf.org/news/statement-of-fsf-board-on-election-of-richard-stallman', type: 'primaire', annee: 2021, langue: 'en' },
+      { auteur: 'R. Stallman (FSF)', titre: 'RMS addresses the free software community (12 avril 2021)', url: 'https://www.fsf.org/news/rms-addresses-the-free-software-community', archive: 'https://web.archive.org/web/20261203185319/https://www.fsf.org/news/rms-addresses-the-free-software-community', type: 'primaire', annee: 2021, langue: 'en' },
+    ]}
+  />
+  </section>
+</Base>
+
+<style>
+  .chapo { font-size: 1.15rem; max-width: var(--mesure); }
+  .reglages { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin: 2rem 0 2.5rem; }
+  .reglages .tag { margin: 0; }
+  .final { padding: 3.5rem 0 2rem; border-top: 2px solid var(--fg); scroll-margin-top: 4.5rem; }
+  .final > p, .questions { max-width: var(--mesure); }
+  .questions li { margin-bottom: 0.5rem; }
+</style>

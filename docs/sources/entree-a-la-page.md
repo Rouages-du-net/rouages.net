@@ -777,7 +777,7 @@ l'opérateur. Destination : `109.234.166.10`, annoncée par l'AS 50474
 (O2SWITCH SAS) d'après RIPEstat (`prefix-overview`, consulté le 22/12/2026).
 Phrase ajoutée à l'encart « Vérifie toi-même » de l'étape « Le voyage ».
 
-Sondes TCP vers le port 443 (`traceroute -T -p 443`, paquet `traceroute` de
+Sondes TCP vers le port 443 (relevé du 24 décembre 2026 ; `traceroute -T -p 443`, paquet `traceroute` de
 Debian, sous WSL ; la version GNU inetutils installée d'abord ne connaît pas
 `-T`) : le saut 1 (passerelle virtuelle de WSL) répond, les sauts 2 à 8 restent
 muets, puis `109.234.166.10` (nom inverse `109-234-166-10.reverse.odns.fr`)
@@ -790,7 +790,8 @@ n'est pas comparable à celui de `tracert` (couche de virtualisation).
 
 À faire depuis une connexion ordinaire : certificat vu dans un navigateur
 (émetteur, dates : le certificat Let's Encrypt du 25 novembre expire le
-23 février 2027 et doit avoir été renouvelé avant) et `traceroute rouages.net`.
+23 février 2027 et doit avoir été renouvelé avant). Le `traceroute` est fait
+(22 et 24 décembre 2026, ci-dessus).
 
 ## Relecture du 28 novembre 2026 (première passe de correction)
 

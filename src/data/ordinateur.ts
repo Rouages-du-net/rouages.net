@@ -7,3 +7,12 @@ export const ECHELLE_TRANSISTORS = [
   { nom: 'Apple M3 Max', annee: 2023, transistors: 92_000_000_000, texte: "Processeur d'ordinateur portable." },
   { nom: 'Nvidia Blackwell', annee: 2024, transistors: 208_000_000_000, texte: "Processeur graphique conçu pour l'intelligence artificielle." },
 ];
+
+// Textes de l'échelle pour la page anglaise (src/pages/en/modules/ordinateur.astro),
+// une entrée par puce de ECHELLE_TRANSISTORS (clé : son nom).
+export const TEXTES_ECHELLE_EN: Record<string, string> = {
+  'Intel 4004': 'Often described as the first microprocessor.',
+  ARM1: 'The first ARM processor, designed at Acorn (Sophie Wilson, Steve Furber).',
+  'Apple M3 Max': 'Laptop processor.',
+  'Nvidia Blackwell': 'Graphics processor designed for artificial intelligence.',
+};

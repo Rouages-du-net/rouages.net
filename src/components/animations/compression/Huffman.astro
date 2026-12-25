@@ -1,0 +1,173 @@
+---
+// Animation « Des codes courts pour les lettres fréquentes » (module
+// Compression, étape 3) : construction d'un arbre de Huffman pas à pas sur un
+// texte tapé (fusion des deux arbres les plus légers), puis lecture des codes,
+// comparés à 8 bits par lettre et à l'entropie de Shannon.
+// Calculs : src/lib/compression.ts.
+---
+<div class="anim huffman" data-huffman>
+  <div class="anim-repli">
+    <p>
+      Dans « abracadabra » (11 lettres), a apparaît 5 fois, b et r 2 fois, c et d une fois. On fusionne
+      toujours les deux arbres les plus légers : c (1) et d (1) donnent un nœud de poids 2 ; b (2) et r (2) un
+      nœud de 4 ; puis 2 et 4 donnent 6 ; enfin a (5) et 6 donnent la racine, 11. En lisant 0 à gauche et 1 à
+      droite : a = 0, c = 100, d = 101, b = 110, r = 111. Le mot tient en 23 bits au lieu de 88 (8 bits par
+      lettre). L'entropie de Shannon donne la limite : environ 2,04 bits par lettre, soit 22,4 bits.
+    </p>
+  </div>
+
+  <div class="anim-scene" hidden>
+    <div class="anim-cadre">
+      <label class="saisie">Ton texte (30 caractères au plus)
+        <input type="text" maxlength="30" spellcheck="false" autocomplete="off" data-texte value="abracadabra" />
+      </label>
+      <div class="exemples" role="group" aria-label="Exemples">
+        <button type="button" class="anim-bouton" data-exemple="abracadabra">abracadabra</button>
+        <button type="button" class="anim-bouton" data-exemple="les rouages du net">les rouages du net</button>
+        <button type="button" class="anim-bouton" data-exemple="abcdefgh">8 lettres différentes</button>
+      </div>
+      <svg class="arbre" data-arbre aria-hidden="true" viewBox="0 0 100 60"></svg>
+      <div data-table></div>
+      <p class="anim-legende" aria-live="polite"></p>
+      <div class="anim-commandes">
+        <button type="button" data-action="precedent">◀ Précédent</button>
+        <span class="anim-compteur"></span>
+        <button type="button" data-action="suivant">Suivant ▶</button>
+        <button type="button" data-action="recommencer">↺ Recommencer</button>
+        <button type="button" data-fin>Aller à la fin ⏭</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { activerScene, pasAPas } from '../../../lib/pasapas';
+  import { bitsCodes, codes, entropie, etapesHuffman, frequences, type Noeud } from '../../../lib/compression';
+
+  const SVG = 'http://www.w3.org/2000/svg';
+  const nomCar = (c: string) => (c === ' ' ? '␣' : c);
+  const dire = (c: string) => (c === ' ' ? 'l’espace' : `« ${c} »`);
+  const nf = (x: number, d = 2) => x.toLocaleString('fr-FR', { maximumFractionDigits: d });
+  const DX = 46, DY = 56, MARGE = 26;
+
+  function el<K extends keyof SVGElementTagNameMap>(nom: K, attrs: Record<string, string | number>, texte?: string) {
+    const e = document.createElementNS(SVG, nom);
+    for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, String(v));
+    if (texte !== undefined) e.textContent = texte;
+    return e;
+  }
+  const decrire = (n: Noeud): string => (n.symbole !== undefined ? `${dire(n.symbole)} (${n.poids})` : `un nœud de poids ${n.poids}`);
+
+  document.querySelectorAll<HTMLElement>('[data-huffman]').forEach((racine) => {
+    activerScene(racine);
+    const champ = racine.querySelector<HTMLInputElement>('[data-texte]')!;
+    const svg = racine.querySelector<SVGSVGElement>('[data-arbre]')!;
+    const zoneTable = racine.querySelector<HTMLElement>('[data-table]')!;
+    let calcul = calculer();
+
+    function calculer() {
+      const f = frequences(champ.value);
+      const etapes = f.size ? etapesHuffman(f) : [];
+      return { f, etapes };
+    }
+
+    function dessiner(foret: Noeud[], nouveau: number | null, final: boolean) {
+      const { etapes } = calcul;
+      const arbreFinal = etapes.at(-1)![0];
+      // Ordre des feuilles : celui de l'arbre final, lu de gauche à droite (pas de croisement).
+      const ordre = new Map<number, number>();
+      const hauteurMax = (function parcourir(n: Noeud): number {
+        if (n.symbole !== undefined) { ordre.set(n.id, ordre.size); return 0; }
+        return 1 + Math.max(parcourir(n.gauche!), parcourir(n.droite!));
+      })(arbreFinal);
+      const largeur = 2 * MARGE + Math.max(0, ordre.size - 1) * DX;
+      const hauteur = 2 * MARGE + hauteurMax * DY + 10;
+      svg.setAttribute('viewBox', `0 0 ${largeur} ${hauteur}`);
+      svg.style.maxWidth = `${largeur * 1.1}px`;
+      svg.replaceChildren();
+      const pos = (n: Noeud): { x: number; y: number; niveau: number } => {
+        if (n.symbole !== undefined) return { x: MARGE + ordre.get(n.id)! * DX, y: MARGE + hauteurMax * DY, niveau: 0 };
+        const g = pos(n.gauche!), d = pos(n.droite!);
+        const niveau = 1 + Math.max(g.niveau, d.niveau);
+        return { x: (g.x + d.x) / 2, y: MARGE + (hauteurMax - niveau) * DY, niveau };
+      };
+      const traits = el('g', {}), noeuds = el('g', {});
+      const tracer = (n: Noeud) => {
+        const p = pos(n);
+        if (n.symbole === undefined) {
+          for (const [enfant, bit] of [[n.gauche!, '0'], [n.droite!, '1']] as const) {
+            const q = pos(enfant);
+            traits.append(el('line', { x1: p.x, y1: p.y, x2: q.x, y2: q.y, class: 'trait' }));
+            traits.append(el('text', { x: (p.x + q.x) / 2 + (bit === '0' ? -8 : 8), y: (p.y + q.y) / 2, class: 'bit', 'text-anchor': 'middle' }, bit));
+            tracer(enfant);
+          }
+        }
+        const g = el('g', { class: `noeud${n.symbole !== undefined ? ' feuille' : ''}${n.id === nouveau ? ' nouveau' : ''}` });
+        g.append(el('circle', { cx: p.x, cy: p.y, r: 17 }));
+        if (n.symbole !== undefined) {
+          g.append(el('text', { x: p.x, y: p.y + 1, 'text-anchor': 'middle', 'dominant-baseline': 'middle', class: 'symbole' }, nomCar(n.symbole)));
+          g.append(el('text', { x: p.x, y: p.y + 31, 'text-anchor': 'middle', class: 'poids' }, final ? '' : String(n.poids)));
+        } else {
+          g.append(el('text', { x: p.x, y: p.y + 1, 'text-anchor': 'middle', 'dominant-baseline': 'middle', class: 'poids-interne' }, String(n.poids)));
+        }
+        noeuds.append(g);
+      };
+      foret.forEach(tracer);
+      svg.append(traits, noeuds);
+    }
+
+    function table() {
+      const { f, etapes } = calcul;
+      const c = codes(etapes.at(-1)![0]);
+      const lignes = [...f].sort((a, b) => b[1] - a[1]).map(([s, n]) =>
+        `<tr><td><code>${nomCar(s).replace(/</g, '&lt;')}</code></td><td>${n}</td><td><code>${c.get(s)}</code></td><td>${n * c.get(s)!.length}</td></tr>`);
+      zoneTable.innerHTML = `<table class="codes"><caption>Codes lus sur l’arbre</caption><thead><tr><th scope="col">Lettre</th><th scope="col">Fois</th><th scope="col">Code</th><th scope="col">Bits</th></tr></thead><tbody>${lignes.join('')}</tbody></table>`;
+      return c;
+    }
+
+    const total = () => (calcul.etapes.length ? calcul.etapes.length + 1 : 1);
+    const anim = pasAPas(racine, total, (etape) => {
+      const { f, etapes } = calcul;
+      zoneTable.replaceChildren();
+      if (!etapes.length) { svg.replaceChildren(); return 'Tape un texte pour construire son arbre.'; }
+      const n = [...champ.value].length;
+      if (etape === 1) {
+        dessiner(etapes[0], null, false);
+        const liste = [...f].map(([s, k]) => `${dire(s)} ${k} fois`).join(', ');
+        return `${n} lettres, ${f.size} différentes : ${liste}. Chaque lettre devient une feuille, pesée par son nombre d’apparitions.`;
+      }
+      if (etape <= etapes.length) {
+        const foret = etapes[etape - 1];
+        const nouveau = foret.at(-1)!;
+        dessiner(foret, nouveau.id, false);
+        return `On prend les deux arbres les plus légers, ${decrire(nouveau.gauche!)} et ${decrire(nouveau.droite!)}, et on les réunit sous un nœud de poids ${nouveau.poids}. Il reste ${foret.length} arbre${foret.length > 1 ? 's' : ''}.`;
+      }
+      dessiner(etapes.at(-1)!, null, true);
+      const c = table();
+      const bits = bitsCodes(f, c), h = entropie(f);
+      return `Fini. On lit le code de chaque lettre en descendant de la racine : 0 à gauche, 1 à droite. Les lettres fréquentes sont près de la racine, donc courtes. Le texte tient en ${bits} bits au lieu de ${8 * n} (8 bits par lettre), soit ${nf(bits / n)} bits par lettre. La limite de Shannon pour ces fréquences : ${nf(h)} bits par lettre (${nf(h * n, 1)} bits). Aucun code n’est le début d’un autre : on sait où chaque lettre s’arrête.`;
+    });
+
+    champ.addEventListener('input', () => { calcul = calculer(); anim.aller(1); });
+    racine.querySelectorAll<HTMLButtonElement>('[data-exemple]').forEach((b) => b.addEventListener('click', () => { champ.value = b.dataset.exemple!; calcul = calculer(); anim.aller(1); }));
+    racine.querySelector('[data-fin]')!.addEventListener('click', () => anim.aller(total()));
+    anim.aller(1);
+  });
+</script>
+
+<style>
+  .saisie { display: grid; gap: 0.3rem; font-weight: 600; }
+  .saisie input { font: inherit; font-family: var(--police-mono); font-weight: 400; padding: 0.35rem 0.5rem; border: 2px solid var(--fg); border-radius: 0.5rem; background: var(--bg); color: var(--fg); max-width: 100%; }
+  .exemples { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.6rem 0; }
+  .arbre { display: block; width: 100%; height: auto; margin: 0.5rem auto; }
+  :global(.huffman .trait) { stroke: var(--ill-reseau); stroke-width: 2; stroke-linecap: round; }
+  :global(.huffman .bit) { fill: var(--accent-2); font-family: var(--police-mono); font-size: 13px; font-weight: 700; }
+  :global(.huffman .noeud circle) { fill: var(--card); stroke: var(--ill-reseau); stroke-width: 2; }
+  :global(.huffman .noeud.feuille circle) { stroke: var(--ill-client); }
+  :global(.huffman .noeud.nouveau circle) { stroke: var(--ill-paquet); stroke-width: 4; }
+  :global(.huffman .symbole) { fill: var(--fg); font-family: var(--police-mono); font-size: 16px; font-weight: 700; }
+  :global(.huffman .poids), :global(.huffman .poids-interne) { fill: var(--fg); font-family: var(--police-mono); font-size: 13px; }
+  :global(.huffman .codes) { border-collapse: collapse; margin: 0.5rem 0; font-size: 0.95rem; }
+  :global(.huffman .codes caption) { text-align: left; font-weight: 600; margin-bottom: 0.25rem; }
+  :global(.huffman .codes th), :global(.huffman .codes td) { border: 1px solid var(--border); padding: 0.15rem 0.6rem; text-align: left; }
+</style>

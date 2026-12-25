@@ -3,6 +3,10 @@
 // « Comment marche un ordinateur ») : un transistor MOS schématisé dont on
 // commande la grille ; puis une échelle du nombre de transistors par puce.
 // Les chiffres de l'échelle sont fournis par la page (sourcés).
+// Bilingue (src/i18n) : textes du balisage selon l'adresse de la page, textes
+// du script selon <html lang>. La page anglaise fournit l'échelle avec ses
+// textes traduits (TEXTES_ECHELLE_EN, src/data/ordinateur.ts).
+import { langueDe, nombreLisible, traduire } from '../../i18n';
 
 interface Echelon {
   nom: string;
@@ -14,46 +18,55 @@ interface Props {
   echelle: Echelon[];
 }
 const { echelle } = Astro.props;
-const fmt = (n: number) => n.toLocaleString('fr-FR');
+const langue = langueDe(Astro.url);
+const t = traduire(langue);
+const fmt = (n: number) => nombreLisible(n, langue);
 ---
 <div class="anim transistor" data-transistor data-echelle={JSON.stringify(echelle)}>
   <div class="anim-repli">
+    {t(
     <p>
       Un transistor MOS a trois bornes : la source, le drain et la grille. Sans tension sur la
       grille, le courant ne passe pas entre la source et le drain (0). Avec une tension, un
       canal s'ouvre et le courant passe (1).
-    </p>
+    </p>,
+    <p>
+      A MOS transistor has three terminals: the source, the drain and the gate. With no voltage on
+      the gate, no current flows between the source and the drain (0). With a voltage, a channel
+      opens and the current flows (1).
+    </p>,
+    )}
     <ul>
-      {echelle.map((e) => <li>{e.nom} ({e.annee}) : {fmt(e.transistors)} transistors. {e.texte}</li>)}
+      {echelle.map((e) => t(<li>{e.nom} ({e.annee}) : {fmt(e.transistors)} transistors. {e.texte}</li>, <li>{e.nom} ({e.annee}): {fmt(e.transistors)} transistors. {e.texte}</li>))}
     </ul>
   </div>
 
   <div class="anim-scene" hidden>
     <div class="anim-cadre schema">
       <svg viewBox="0 0 360 200" role="img" aria-labelledby="transistor-titre">
-        <title id="transistor-titre">Transistor MOS : source, grille et drain sur du silicium.</title>
+        <title id="transistor-titre">{t('Transistor MOS : source, grille et drain sur du silicium.', 'MOS transistor: source, gate and drain on silicon.')}</title>
         <rect x="20" y="110" width="320" height="70" rx="8" class="silicium" />
-        <text x="180" y="168" class="etiq">silicium</text>
+        <text x="180" y="168" class="etiq">{t('silicium', 'silicon')}</text>
         <rect x="40" y="95" width="70" height="30" rx="4" class="borne" />
         <text x="75" y="88" class="etiq">source</text>
         <rect x="250" y="95" width="70" height="30" rx="4" class="borne" />
         <text x="285" y="88" class="etiq">drain</text>
         <rect x="120" y="98" width="120" height="8" class="oxyde" />
         <rect x="120" y="70" width="120" height="28" rx="4" class="grille" />
-        <text x="180" y="62" class="etiq">grille</text>
+        <text x="180" y="62" class="etiq">{t('grille', 'gate')}</text>
         <rect x="110" y="112" width="140" height="12" class="canal" />
         <g class="electrons">
           {[0, 1, 2, 3, 4].map((i) => <circle cx={110 + i * 30} cy="118" r="4" style={`animation-delay: ${i * -0.4}s`} />)}
         </g>
       </svg>
       <div class="commande">
-        <button type="button" class="anim-bouton principal" data-grille aria-pressed="false">Mettre une tension sur la grille</button>
+        <button type="button" class="anim-bouton principal" data-grille aria-pressed="false">{t('Mettre une tension sur la grille', 'Put a voltage on the gate')}</button>
         <p class="etat" aria-live="polite"></p>
       </div>
     </div>
 
     <div class="anim-cadre echelle">
-      <h4>Combien de transistors dans une puce ?</h4>
+      <h4>{t('Combien de transistors dans une puce ?', 'How many transistors in a chip?')}</h4>
       <ol>
         {echelle.map((e) => (
           <li>
@@ -64,13 +77,16 @@ const fmt = (n: number) => n.toLocaleString('fr-FR');
           </li>
         ))}
       </ol>
-      <p class="anim-note">Les barres suivent une échelle logarithmique : à l'échelle normale, celle du 4004 serait 90 millions de fois plus courte que la dernière, donc invisible.</p>
+      <p class="anim-note">{t("Les barres suivent une échelle logarithmique : à l'échelle normale, celle du 4004 serait 90 millions de fois plus courte que la dernière, donc invisible.", 'The bars follow a logarithmic scale: on a normal scale, the 4004’s bar would be 90 million times shorter than the last one, so invisible.')}</p>
     </div>
   </div>
 </div>
 
 <script>
   import { activerScene } from '../../lib/pasapas';
+  import { langueDocument, traduire } from '../../i18n/navigateur';
+
+  const t = traduire(langueDocument());
 
   document.querySelectorAll<HTMLElement>('[data-transistor]').forEach((racine) => {
     activerScene(racine);
@@ -79,10 +95,15 @@ const fmt = (n: number) => n.toLocaleString('fr-FR');
     const maj = () => {
       const on = bouton.getAttribute('aria-pressed') === 'true';
       racine.classList.toggle('passant', on);
-      bouton.textContent = on ? 'Couper la tension de la grille' : 'Mettre une tension sur la grille';
+      bouton.textContent = on
+        ? t('Couper la tension de la grille', 'Turn off the gate voltage')
+        : t('Mettre une tension sur la grille', 'Put a voltage on the gate');
       etat.textContent = on
-        ? 'Tension sur la grille : un canal s’ouvre sous l’oxyde, le courant passe de la source au drain. C’est un 1.'
-        : 'Pas de tension sur la grille : pas de canal, le courant ne passe pas. C’est un 0.';
+        ? t(
+            'Tension sur la grille : un canal s’ouvre sous l’oxyde, le courant passe de la source au drain. C’est un 1.',
+            'Voltage on the gate: a channel opens under the oxide and the current flows from the source to the drain. That’s a 1.',
+          )
+        : t('Pas de tension sur la grille : pas de canal, le courant ne passe pas. C’est un 0.', 'No voltage on the gate: no channel, no current. That’s a 0.');
     };
     bouton.addEventListener('click', () => {
       bouton.setAttribute('aria-pressed', bouton.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');

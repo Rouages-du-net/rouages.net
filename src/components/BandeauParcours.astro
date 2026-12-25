@@ -1,0 +1,130 @@
+---
+// Bandeau « Parcours X : halte 2 sur 5 — suivante : … » au début et à la fin
+// de la halte, sur un module ouvert depuis un parcours guidé (lien en ?parcours=<id>, voir
+// src/data/parcours.ts). Le bandeau est caché tant que le script n'a pas lu
+// l'adresse : sans JavaScript, ou sans parcours dans l'adresse, la page reste
+// telle quelle. Rien n'est stocké : le parcours ne vit que dans l'adresse.
+// Quand un module revient plusieurs fois dans un parcours, la halte est celle
+// dont une étape correspond à l'ancre de l'adresse.
+import { PARCOURS, etapesHalte, lienHalte, titreModule } from '../data/parcours';
+
+interface Props { module: string }
+const { module } = Astro.props;
+
+const donnees = Object.fromEntries(
+  PARCOURS.filter((p) => p.haltes.some((h) => h.module === module)).map((p) => [
+    p.id,
+    {
+      titre: p.titre,
+      lien: `/parcours/${p.id}/`,
+      haltes: p.haltes.map((h) => {
+        const etapes = etapesHalte(h);
+        return {
+          module: h.module,
+          etapes: h.etapes ?? [],
+          lien: lienHalte(h, p.id),
+          titre: etapes.length ? `« ${etapes[0].titre} » (${titreModule(h.module)})` : titreModule(h.module),
+        };
+      }),
+    },
+  ]),
+);
+const utile = Object.keys(donnees).length > 0;
+---
+{utile && (
+  <div class="bandeau-parcours" hidden data-module={module} data-parcours={JSON.stringify(donnees)} data-pagefind-ignore>
+    <p>
+      <span aria-hidden="true">🧭 </span><a class="bp-parcours" href="/parcours/"></a> · <span class="bp-position"></span>
+      <span class="bp-suite"></span>
+    </p>
+  </div>
+)}
+
+<script>
+  // Deux exemplaires du bandeau : au début de la halte (en haut du module, ou
+  // sous le titre de sa première étape) et à sa fin (fin de sa dernière étape,
+  // ou bilan du module avant les sources), là où l'on cherche la suite.
+  interface HalteB { module: string; etapes: string[]; lien: string; titre: string }
+  interface ParcoursB { titre: string; lien: string; haltes: HalteB[] }
+
+  const debut = document.querySelector<HTMLElement>('.bandeau-parcours');
+  const id = new URLSearchParams(location.search).get('parcours');
+  let donnees: Record<string, ParcoursB> = {};
+  try { donnees = JSON.parse(debut?.dataset.parcours ?? '{}'); } catch { /* données illisibles : pas de bandeau */ }
+  const parcours = id && Object.hasOwn(donnees, id) ? donnees[id] : null;
+
+  if (debut && parcours) {
+    const module = debut.dataset.module;
+    const fin = debut.cloneNode(true) as HTMLElement;
+    fin.removeAttribute('data-parcours');
+    fin.classList.add('bp-fin');
+    const haut = { parent: debut.parentElement!, suivant: debut.nextSibling };
+    const ici = parcours.haltes.map((h, i) => ({ h, i })).filter(({ h }) => h.module === module);
+    let courante = ici[0]?.i ?? -1;
+
+    const remplir = (b: HTMLElement) => {
+      const lien = b.querySelector<HTMLAnchorElement>('.bp-parcours')!;
+      lien.textContent = `Parcours « ${parcours.titre} »`;
+      lien.href = parcours.lien;
+      b.querySelector('.bp-position')!.textContent = `halte ${courante + 1} sur ${parcours.haltes.length}`;
+      const suite = b.querySelector<HTMLElement>('.bp-suite')!;
+      suite.replaceChildren();
+      const suivante = parcours.haltes[courante + 1];
+      const a = document.createElement('a');
+      if (suivante) {
+        suite.append(' — suivante : ');
+        a.href = suivante.lien;
+        a.textContent = suivante.titre;
+      } else {
+        suite.append(' — dernière halte. ');
+        a.href = parcours.lien;
+        a.textContent = 'Revenir au parcours';
+      }
+      suite.append(a);
+      b.hidden = false;
+    };
+
+    const placer = () => {
+      const h = parcours.haltes[courante];
+      const sections = h.etapes.map((e) => document.getElementById(e)).filter((s): s is HTMLElement => !!s);
+      if (sections.length) {
+        const premiere = sections[0];
+        (premiere.querySelector(':scope > header') ?? premiere.querySelector('h2') ?? premiere).after(debut);
+        sections[sections.length - 1].append(fin);
+      } else {
+        haut.parent.insertBefore(debut, haut.suivant);
+        const bilan = document.getElementById('bilan');
+        const sources = bilan?.querySelector(':scope > aside.sources');
+        if (sources) sources.before(fin);
+        else (bilan ?? haut.parent).append(fin);
+      }
+    };
+
+    const maj = () => {
+      const ancre = location.hash.slice(1);
+      const trouvee = ici.find(({ h }) => h.etapes.includes(ancre));
+      if (trouvee) courante = trouvee.i;
+      if (courante < 0) return;
+      remplir(debut);
+      remplir(fin);
+      placer();
+    };
+    maj();
+    addEventListener('hashchange', maj);
+  }
+</script>
+
+<style>
+  .bandeau-parcours {
+    max-width: var(--mesure);
+    margin: 1rem 0;
+    padding: 0.5rem 0.9rem;
+    border: 2px solid var(--fg);
+    border-radius: 0.7rem;
+    background: var(--card);
+    box-shadow: var(--ombre);
+    font-size: 0.95rem;
+  }
+  .bandeau-parcours p { margin: 0; }
+  @media print { .bandeau-parcours { display: none; } }
+</style>

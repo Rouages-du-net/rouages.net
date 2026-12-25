@@ -1,0 +1,118 @@
+---
+// Exercice « Que puis-je faire avec ce code ? » (module Le logiciel libre,
+// étape 2) : pour une licence choisie, cinq actions ; on répond « Oui »,
+// « Oui, à condition… » ou « Non », puis la correction s'affiche, tirée du
+// texte de la licence. Sans score. Données : src/lib/libre.ts ; sources :
+// docs/sources/libre.md.
+import { ACTIONS, LICENCES, NOMS_REPONSES } from '../../../lib/libre';
+---
+<div class="anim licences" data-licences data-licences-json={JSON.stringify(LICENCES)}>
+  <div class="anim-repli">
+    {LICENCES.map((l) => (
+      <>
+        <p><strong>{l.nom}</strong> ({l.famille})</p>
+        <ul>
+          {ACTIONS.map((a) => <li>{a.texte} : <strong>{NOMS_REPONSES[l.reponses[a.cle].r]}</strong>. {l.reponses[a.cle].pourquoi}</li>)}
+        </ul>
+      </>
+    ))}
+  </div>
+  <div class="anim-scene" hidden>
+    <div class="anim-cadre">
+      <div class="choix" role="group" aria-label="Licence">
+        {LICENCES.map((l, i) => (
+          <button type="button" class="anim-bouton" data-licence={l.cle} aria-pressed={String(i === 0)}>{l.nom}</button>
+        ))}
+      </div>
+      <p class="famille">Famille : <strong data-famille></strong></p>
+      <ol class="actions">
+        {ACTIONS.map((a) => (
+          <li data-action-cle={a.cle}>
+            <p class="question">{a.texte} ?</p>
+            <div class="reponses" role="group" aria-label={`Ta réponse : ${a.texte}`}>
+              {(['oui', 'condition', 'non'] as const).map((r) => (
+                <button type="button" class="anim-bouton" data-reponse={r}>{NOMS_REPONSES[r]}</button>
+              ))}
+            </div>
+            <p class="correction" data-correction hidden></p>
+          </li>
+        ))}
+      </ol>
+      <div class="anim-commandes">
+        <button type="button" data-action="tout-voir">Voir toutes les réponses</button>
+        <button type="button" data-action="effacer">↺ Effacer mes réponses</button>
+      </div>
+      <p class="anim-legende" aria-live="polite"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { activerScene } from '../../../lib/pasapas';
+  import { NOMS_REPONSES, type Licence, type Reponse } from '../../../lib/libre';
+
+  document.querySelectorAll<HTMLElement>('[data-licences]').forEach((racine) => {
+    activerScene(racine);
+    const licences: Licence[] = JSON.parse(racine.dataset.licencesJson!);
+    const legende = racine.querySelector<HTMLElement>('.anim-legende')!;
+    let courante = licences[0];
+
+    function corriger(li: HTMLElement, choix?: Reponse) {
+      const cle = li.dataset.actionCle as keyof Licence['reponses'];
+      const bonne = courante.reponses[cle];
+      const p = li.querySelector<HTMLElement>('[data-correction]')!;
+      const debut = choix === undefined ? '' : choix === bonne.r ? 'Bien vu. ' : 'Pas tout à fait. ';
+      p.textContent = `${debut}Réponse : ${NOMS_REPONSES[bonne.r]}. ${bonne.pourquoi}`;
+      p.hidden = false;
+      li.dataset.resultat = choix === undefined ? 'vu' : choix === bonne.r ? 'juste' : 'faux';
+      li.querySelectorAll<HTMLButtonElement>('[data-reponse]').forEach((b) => {
+        b.classList.toggle('bonne', b.dataset.reponse === bonne.r);
+        b.setAttribute('aria-pressed', String(b.dataset.reponse === choix));
+      });
+      return `${courante.nom}, ${li.querySelector('.question')!.textContent} ${p.textContent}`;
+    }
+
+    function effacer() {
+      racine.querySelectorAll<HTMLElement>('[data-action-cle]').forEach((li) => {
+        delete li.dataset.resultat;
+        li.querySelector<HTMLElement>('[data-correction]')!.hidden = true;
+        li.querySelectorAll<HTMLButtonElement>('[data-reponse]').forEach((b) => { b.classList.remove('bonne'); b.setAttribute('aria-pressed', 'false'); });
+      });
+    }
+
+    function choisirLicence(cle: string) {
+      courante = licences.find((l) => l.cle === cle)!;
+      racine.querySelectorAll<HTMLButtonElement>('[data-licence]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.licence === cle)));
+      racine.querySelector('[data-famille]')!.textContent = courante.famille;
+      effacer();
+      legende.textContent = `Licence choisie : ${courante.nom} (${courante.famille}). Réponds aux cinq questions.`;
+    }
+
+    racine.querySelectorAll<HTMLButtonElement>('[data-licence]').forEach((b) => b.addEventListener('click', () => choisirLicence(b.dataset.licence!)));
+    racine.querySelectorAll<HTMLElement>('[data-action-cle]').forEach((li) =>
+      li.querySelectorAll<HTMLButtonElement>('[data-reponse]').forEach((b) =>
+        b.addEventListener('click', () => { legende.textContent = corriger(li, b.dataset.reponse as Reponse); }),
+      ),
+    );
+    racine.querySelector('[data-action="tout-voir"]')!.addEventListener('click', () => {
+      racine.querySelectorAll<HTMLElement>('[data-action-cle]').forEach((li) => { if (!li.dataset.resultat) corriger(li); });
+      legende.textContent = `Toutes les réponses pour la licence ${courante.nom} sont affichées.`;
+    });
+    racine.querySelector('[data-action="effacer"]')!.addEventListener('click', () => { effacer(); legende.textContent = 'Réponses effacées.'; });
+    choisirLicence(courante.cle);
+  });
+</script>
+
+<style>
+  .choix { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.6rem; }
+  .choix [aria-pressed='true'] { background: var(--soleil); color: var(--sur-soleil); }
+  .famille { margin: 0 0 0.6rem; font-size: 0.95rem; }
+  .actions { margin: 0; padding-left: 1.4rem; display: grid; gap: 0.7rem; }
+  .actions li { padding: 0.3rem 0 0.5rem; border-bottom: 1px solid var(--border); }
+  .question { margin: 0 0 0.35rem; font-weight: 600; }
+  .reponses { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .reponses [aria-pressed='true'] { outline: 3px solid var(--accent); outline-offset: 1px; }
+  .reponses :global(.bonne) { background: var(--soleil); color: var(--sur-soleil); }
+  .correction { margin: 0.4rem 0 0; padding-left: 0.6rem; border-left: 4px solid var(--ill-secret-b); max-width: var(--mesure); }
+  li[data-resultat='faux'] .correction { border-left-color: var(--accent-2); }
+</style>

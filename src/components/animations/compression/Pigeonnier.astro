@@ -1,0 +1,92 @@
+---
+// Animation « On ne peut pas tout compresser » (module Compression, étape 4) :
+// l'argument du pigeonnier. Il y a 2^n messages de n bits, mais seulement
+// 2^n − 1 messages plus courts (le message vide compris) : un compresseur sans
+// perte ne peut pas tous les raccourcir. Calculs : src/lib/compression.ts.
+---
+<div class="anim pigeonnier" data-pigeonnier>
+  <div class="anim-repli">
+    <p>
+      Il existe 8 messages de 3 bits (000, 001, 010, 011, 100, 101, 110, 111). Les messages plus courts sont
+      le message vide, 0, 1, 00, 01, 10 et 11 : 7 en tout. Pour raccourcir les 8 messages, il faudrait 8
+      messages courts différents (deux messages ne peuvent pas partager le même, sinon on ne saurait pas
+      lequel retrouver). Il n'y en a que 7 : au moins un message de 3 bits ne peut pas rétrécir. C'est vrai
+      pour toutes les longueurs : 2<sup>n</sup> messages de n bits, 2<sup>n</sup> − 1 messages plus courts.
+    </p>
+  </div>
+
+  <div class="anim-scene" hidden>
+    <div class="anim-cadre">
+      <label class="longueur">Longueur des messages
+        <input type="range" min="1" max="4" value="3" data-n />
+        <output data-n-sortie>3 bits</output>
+      </label>
+      <div class="rangees" aria-hidden="true">
+        <p class="titre-rangee">Messages à compresser</p>
+        <div class="rangee" data-pigeons></div>
+        <p class="titre-rangee">Messages plus courts (les « cases »)</p>
+        <div class="rangee" data-cases></div>
+      </div>
+      <p class="anim-legende" aria-live="polite"></p>
+      <div class="anim-commandes">
+        <button type="button" data-action="precedent">◀ Précédent</button>
+        <span class="anim-compteur"></span>
+        <button type="button" data-action="suivant">Suivant ▶</button>
+        <button type="button" data-action="recommencer">↺ Recommencer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { activerScene, pasAPas } from '../../../lib/pasapas';
+  import { messages, tousLesMessages } from '../../../lib/compression';
+
+  document.querySelectorAll<HTMLElement>('[data-pigeonnier]').forEach((racine) => {
+    activerScene(racine);
+    const champ = racine.querySelector<HTMLInputElement>('[data-n]')!;
+    const sortie = racine.querySelector<HTMLOutputElement>('[data-n-sortie]')!;
+    const zonePigeons = racine.querySelector<HTMLElement>('[data-pigeons]')!;
+    const zoneCases = racine.querySelector<HTMLElement>('[data-cases]')!;
+    const n = () => Number(champ.value);
+    const plusCourts = () => Array.from({ length: n() }, (_, k) => tousLesMessages(k)).flat();
+    const puce = (texte: string, classe: string) => Object.assign(document.createElement('span'), { className: `puce ${classe}`, textContent: texte === '' ? '∅' : texte });
+
+    const anim = pasAPas(racine, () => 3, (etape) => {
+      const pigeons = tousLesMessages(n()), cases = plusCourts();
+      const { deNBits, plusCourts: nb } = messages(n());
+      zonePigeons.replaceChildren(...pigeons.map((m, i) => {
+        const classe = etape < 3 ? '' : i < cases.length ? 'case-trouvee' : 'sans-case';
+        const p = puce(m, classe);
+        if (etape === 3) p.append(Object.assign(document.createElement('small'), { textContent: i < cases.length ? ` → ${cases[i] || '∅'}` : ' → ?' }));
+        return p;
+      }));
+      zoneCases.replaceChildren(...(etape >= 2 ? cases.map((m) => puce(m, etape === 3 ? 'occupee' : 'libre')) : []));
+      if (etape === 1) return `Il y a ${deNBits} messages de ${n()} bit${n() > 1 ? 's' : ''} : chaque bit vaut 0 ou 1, donc ${Array(n()).fill('2').join(' × ')} = ${deNBits}.`;
+      if (etape === 2) {
+        if (n() === 1) return 'Un seul message est plus court : le message vide (∅). Il y en a 1, un de moins.';
+        return `Les messages plus courts, du message vide (∅) à ${n() - 1} bit${n() > 2 ? 's' : ''} : ${cases.map((c) => c || '∅').join(', ')}. Il y en a ${nb}, un de moins.`;
+      }
+      return `Pour compresser sans perte, chaque message doit recevoir son propre message plus court : deux messages ne peuvent pas partager la même case, sinon on ne saurait pas lequel retrouver. ${nb} cases pour ${deNBits} messages : au moins un message (${pigeons.at(-1)}) ne peut pas rétrécir. Et si un compresseur raccourcit certains fichiers, il doit en allonger d’autres.`;
+    });
+
+    champ.addEventListener('input', () => {
+      sortie.textContent = `${champ.value} bit${n() > 1 ? 's' : ''}`;
+      anim.aller(1);
+    });
+    anim.aller(1);
+  });
+</script>
+
+<style>
+  .longueur { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem; }
+  .longueur input { width: 8rem; accent-color: var(--accent); }
+  .longueur output { font-family: var(--police-mono); font-weight: 700; }
+  .titre-rangee { margin: 0.6rem 0 0.3rem; font-size: 0.95rem; color: var(--muted); }
+  .rangee { display: flex; flex-wrap: wrap; gap: 0.3rem; min-height: 2rem; }
+  :global(.pigeonnier .puce) { font-family: var(--police-mono); padding: 0.1rem 0.45rem; border: 2px solid var(--ill-client); border-radius: 0.4rem; background: var(--card); color: var(--fg); }
+  :global(.pigeonnier .puce small) { font-size: 0.8rem; }
+  :global(.pigeonnier .puce.libre) { border-style: dashed; border-color: var(--ill-reseau); }
+  :global(.pigeonnier .puce.occupee) { border-color: var(--ill-reseau); }
+  :global(.pigeonnier .puce.sans-case) { border-color: var(--ill-paquet); border-width: 3px; font-weight: 700; }
+</style>

@@ -11,12 +11,15 @@ automatiquement). Les passages entre crochets `[…]` sont à compléter.
 
 ## Avant de lancer
 
+Liste technique complète, avec preuves : [`../LANCEMENT.md`](../LANCEMENT.md).
+
+
 - [x] Moyen de contact : contact@rouages.net (page À propos).
 - [x] Aperçus de partage : chaque page a son image (titre et rubrique), générée par `npm run og` ; l'accueil garde `public/og.png`. Vérifier une fois en collant un lien dans Mastodon ou une messagerie.
 - [x] Mesure d'audience Umami en place : on verra d'où viennent les visites après chaque annonce.
 - [x] Dépôt public, licences (code MIT, contenus CC BY-SA 4.0), mentions légales.
 - [ ] Valider au moins les modules mis en avant (Entrée à la page, Adresses IP, Linux) : grilles `docs/relecture/`, points « à trancher ».
-- [ ] Publier la première revue de veille (fusionner sa PR).
+- [x] Publier la première revue de veille : semaines 51 et 52 en ligne (vérifié le 24 décembre 2026).
 
 ## Après
 

@@ -5,7 +5,15 @@ import '@fontsource-variable/bricolage-grotesque';
 import '@fontsource/silkscreen';
 import '../styles/global.css';
 import '../styles/impression.css';
+// Polices du texte, des titres et du menu (sous-ensemble latin) préchargées :
+// sans cela, la page s'affiche d'abord avec la police de secours puis se décale
+// quand elles arrivent (le menu en Silkscreen change la hauteur de l'en-tête :
+// décalage de mise en page de 0,31 mesuré par Lighthouse sur /jeux/).
+import policeTitres from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url';
+import policeMenu from '@fontsource/silkscreen/files/silkscreen-latin-400-normal.woff2?url';
+import policeTexte from '@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2?url';
 import Rouage from '../components/Rouage.astro';
+import BandeauParcours from '../components/BandeauParcours.astro';
 import { AUDIENCE_ACTIVE, UMAMI_SRC, UMAMI_WEBSITE_ID } from '../lib/audience';
 import { existsSync } from 'node:fs';
 import { ficheProf } from '../data/profs';
@@ -16,6 +24,7 @@ interface Props {
   title?: string;
   description?: string;
   indexer?: boolean; // false : page exclue de la recherche (Pagefind)
+  interne?: boolean; // true : page de travail, non indexée par les moteurs (noindex)
 }
 
 // Langue de la page d'après son adresse (/en/… : anglais), voir docs/TRADUCTION.md.
@@ -26,6 +35,7 @@ const {
   title,
   description = t.descriptionSite,
   indexer = true,
+  interne = false,
 } = Astro.props;
 const fullTitle = title ? `${title} · Les rouages du net` : 'Les rouages du net';
 const canonique = new URL(Astro.url.pathname, Astro.site).href;
@@ -36,12 +46,16 @@ const autreVersion = traduite ? traduite[en ? 'fr' : 'en'] : null;
 // La fiche pour les profs (en français) vaut aussi pour la traduction anglaise du module.
 const fichePourProfs = ficheProf(Astro.url.pathname.match(/^(?:\/en)?\/modules\/([^/]+)\/?$/)?.[1] ?? '');
 const pageErreur = /^\/404\/?$/.test(Astro.url.pathname);
+// Module français : il peut faire partie d'un parcours guidé (src/data/parcours.ts).
+const moduleFr = Astro.url.pathname.match(/^\/modules\/([^/]+)\/?$/)?.[1];
 // Image d'aperçu propre à la page (scripts/og/pages.mjs), sinon celle du site.
 const nomImage = Astro.url.pathname.split('/').filter(Boolean).join('-');
 const imagePage = nomImage && existsSync(`public/og/pages/${nomImage}.png`) ? `/og/pages/${nomImage}.png` : null;
 const imageOg = new URL(imagePage ?? '/og.png', Astro.site).href;
 const altOg = imagePage
-  ? `${title ?? 'Les rouages du net'} : titre sur papier millimétré, avec les rouages du site.`
+  ? en
+    ? `${title ?? 'Les rouages du net'}: title on graph paper, with the site's gears.`
+    : `${title ?? 'Les rouages du net'} : titre sur papier millimétré, avec les rouages du site.`
   : en
     ? 'Les rouages du net: a computer, gears and a server joined by a wire, on graph paper.'
     : 'Les rouages du net : un ordinateur, des rouages et un serveur reliés par un fil, sur papier millimétré.';
@@ -65,7 +79,9 @@ const donnees = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    {interne && <meta name="robots" content="noindex" />}
     {!pageErreur && <link rel="canonical" href={canonique} />}
+    {pageErreur && <meta name="robots" content="noindex" />}
     {traduite && (
       <>
         <link rel="alternate" hreflang="fr" href={new URL(traduite.fr, Astro.site).href} />
@@ -93,6 +109,9 @@ const donnees = {
     {/* Couleur de la barre du navigateur : valeurs de --bg (global.css), une balise meta ne lit pas les variables CSS. */}
     <meta name="theme-color" content="#f5f7ff" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0d1230" media="(prefers-color-scheme: dark)" />
+    <link rel="preload" href={policeTexte} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={policeTitres} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={policeMenu} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -124,6 +143,7 @@ const donnees = {
       </div>
     </header>
     <main class="wrap" data-pagefind-body={indexer ? '' : undefined}>
+      {moduleFr && <BandeauParcours module={moduleFr} />}
       <slot />
       {fichePourProfs && en && (
         <aside class="pour-profs" aria-label="For teachers" data-pagefind-ignore>
@@ -155,7 +175,7 @@ const donnees = {
       </div>
       ) : (
       <div class="wrap">
-        <p>Les rouages du net — contenus sous licence CC BY-SA 4.0. Sans publicité, sans cookie{AUDIENCE_ACTIVE ? <>, avec une <a href="/a-propos/#confidentialite">mesure d'audience anonyme</a></> : ', sans mesure d’audience'}. <a href="/a-propos/">À propos</a> · <a href="https://github.com/Rouages-du-net/rouages.net">Code source</a> · <a href="/mentions-legales/">Mentions légales</a> · <a href="/profs/">Coin des profs</a> · <a href="/labos/">Labos</a> · <a href="/veille/">Veille</a> · <a href="/veille/revues.xml">Flux Atom</a></p>
+        <p>Les rouages du net — contenus sous licence CC BY-SA 4.0. Sans publicité, sans cookie{AUDIENCE_ACTIVE ? <>, avec une <a href="/a-propos/#confidentialite">mesure d'audience anonyme</a></> : ', sans mesure d’audience'}. <a href="/a-propos/">À propos</a> · <a href="https://github.com/Rouages-du-net/rouages.net">Code source</a> · <a href="/mentions-legales/">Mentions légales</a> · <a href="/parcours/">Parcours guidés</a> · <a href="/profs/">Coin des profs</a> · <a href="/labos/">Labos</a> · <a href="/veille/">Veille</a> · <a href="/veille/revues.xml">Flux Atom</a></p>
         <p class="clin">Fabriqué avec des rouages, des RFC et beaucoup de curiosité. Il paraît que des secrets se cachent ici et là… ↑ ↑ ↓ ↓</p>
       </div>
       )}

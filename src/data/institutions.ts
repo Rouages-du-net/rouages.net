@@ -297,7 +297,7 @@ export const FICHES: Fiche[] = [
       { auteur: 'UIT', titre: 'Élection de la secrétaire générale (12 novembre 2026)', url: 'https://www.itu.int/en/mediacentre/Pages/PR-2026-11-12-SG-Election.aspx', archive: 'https://web.archive.org/web/20261122184255/https://www.itu.int/en/mediacentre/Pages/PR-2026-11-12-SG-Election.aspx', type: 'primaire', annee: 2026, langue: 'en' },
       { auteur: 'UIT', titre: 'Élection des directeur·rices (13 novembre 2026)', url: 'https://www.itu.int/en/mediacentre/Pages/PR-2026-11-13-Directors-Election.aspx', archive: 'https://web.archive.org/web/20261119194606/https://www.itu.int/en/mediacentre/Pages/PR-2026-11-13-Directors-Election.aspx', type: 'primaire', annee: 2026, langue: 'en' },
       { auteur: 'UIT', titre: 'Élection du vice-secrétaire général (13 novembre 2026)', url: 'https://www.itu.int/en/mediacentre/Pages/PR-2026-11-13-DSG-Election.aspx', type: 'primaire', annee: 2026, langue: 'en' },
-      { auteur: 'UIT', titre: 'PP-26 in Doha strengthens global digital cooperation and sets priorities (communiqué de clôture, 27 novembre 2026)', url: 'https://www.itu.int/en/mediacentre/Pages/PR-2026-11-27-PP26-closing.aspx', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'UIT', titre: 'PP-26 in Doha strengthens global digital cooperation and sets priorities (communiqué de clôture, 27 novembre 2026)', url: 'https://www.itu.int/en/mediacentre/Pages/PR-2026-11-27-PP26-closing.aspx', archive: 'https://web.archive.org/web/20261219041932/https://www.itu.int/en/mediacentre/Pages/PR-2026-11-27-PP26-closing.aspx', type: 'primaire', annee: 2026, langue: 'en' },
       { auteur: 'UIT', titre: 'Conférence de plénipotentiaires 2026', url: 'https://pp.itu.int/2026/en/', archive: 'https://web.archive.org/web/20261129204258/https://pp.itu.int/2026/en/', type: 'primaire', annee: 2026, langue: 'en' },
     ],
   },
@@ -315,7 +315,7 @@ export const FICHES: Fiche[] = [
     module: GOUV,
     sources: [
       { auteur: 'Assemblée générale des Nations unies', titre: 'Résolution A/RES/80/173 (SMSI+20)', url: 'https://digitallibrary.un.org/record/4097834/files/A_RES_80_173-EN.pdf', type: 'primaire', annee: 2025, langue: 'en' },
-      { auteur: 'Kenya News Agency', titre: 'CS Kabogo leads Kenya’s push for global digital cooperation (ouverture du FGI 2026, 14 décembre 2026)', url: 'https://www.kenyanews.go.ke/cs-kabogo-leads-kenyas-push-for-global-digital-cooperation/', type: 'presse', annee: 2026, langue: 'en' },
+      { auteur: 'Kenya News Agency', titre: 'CS Kabogo leads Kenya’s push for global digital cooperation (ouverture du FGI 2026, 14 décembre 2026)', url: 'https://www.kenyanews.go.ke/cs-kabogo-leads-kenyas-push-for-global-digital-cooperation/', archive: 'https://web.archive.org/web/20261220231326/https://www.kenyanews.go.ke/cs-kabogo-leads-kenyas-push-for-global-digital-cooperation/', type: 'presse', annee: 2026, langue: 'en' },
       { auteur: 'SMSI', titre: 'Agenda de Tunis pour la société de l’information', url: 'https://www.itu.int/net/wsis/docs2/tunis/off/6rev1.html', archive: 'https://web.archive.org/web/20261120020104/https://www.itu.int/net/wsis/docs2/tunis/off/6rev1.html', type: 'primaire', annee: 2005, langue: 'en' },
       ISOC_2025,
       { auteur: 'Nations unies', titre: 'FGI 2026, Nairobi (Indico)', url: 'https://indico.un.org/event/1024890/', archive: 'https://web.archive.org/web/20261130063518/https://indico.un.org/event/1024890/', type: 'primaire', annee: 2026, langue: 'en' },

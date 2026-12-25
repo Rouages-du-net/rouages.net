@@ -1,0 +1,150 @@
+---
+// Animation « Le dialogue SMTP » (module Le voyage d'un e-mail, étape 0) :
+// pas à pas, la soumission d'un message par le logiciel de messagerie d'Alex à
+// son serveur d'envoi, sur le port 587 (RFC 6409), avec STARTTLS (RFC 3207),
+// identification AUTH (RFC 4954, réponse 235) et les commandes de RFC 5321
+// (EHLO, MAIL FROM, RCPT TO, DATA, QUIT ; réponses 220, 250, 354, 221).
+// Noms et adresses réservés à la documentation (RFC 2606, RFC 5737) ; le
+// mot de passe est masqué. Voir docs/sources/courriel.md.
+const ETAPES = [
+  {
+    lignes: [
+      { de: 'info', texte: 'Connexion TCP à smtp.example.org, port 587' },
+      { de: 'S', texte: '220 smtp.example.org ESMTP prêt' },
+    ],
+    canal: 'clair',
+    texte: 'Le logiciel de messagerie d’Alex ouvre une connexion vers son serveur d’envoi, sur le port 587, celui de la « soumission ». Le serveur se présente par un code : 220, « prêt ».',
+  },
+  {
+    lignes: [
+      { de: 'C', texte: 'EHLO portable-alex' },
+      { de: 'S', texte: '250-smtp.example.org bonjour\n250-STARTTLS\n250 SIZE 52428800' },
+    ],
+    canal: 'clair',
+    texte: 'Le client dit bonjour (EHLO). Le serveur répond par la liste de ce qu’il sait faire : ici, passer au chiffrement (STARTTLS) et accepter des messages de 52 428 800 octets au plus (50 Mio).',
+  },
+  {
+    lignes: [
+      { de: 'C', texte: 'STARTTLS' },
+      { de: 'S', texte: '220 On chiffre' },
+      { de: 'info', texte: '🔒 Négociation TLS : la suite de la conversation est chiffrée' },
+    ],
+    canal: 'chiffre',
+    texte: 'Avant d’envoyer le moindre mot de passe, le client demande le chiffrement. Après la négociation TLS, plus personne sur le réseau ne peut lire la conversation.',
+  },
+  {
+    lignes: [
+      { de: 'C', texte: 'EHLO portable-alex' },
+      { de: 'S', texte: '250-smtp.example.org bonjour\n250 AUTH PLAIN LOGIN' },
+      { de: 'C', texte: 'AUTH PLAIN ••••••••••••' },
+      { de: 'S', texte: '235 2.7.0 Authentication successful' },
+    ],
+    canal: 'chiffre',
+    texte: 'Le client se présente à nouveau, puis s’identifie avec le compte et le mot de passe d’Alex (AUTH). Code 235 : identité acceptée. Sans cela, n’importe qui pourrait envoyer du courrier par ce serveur.',
+  },
+  {
+    lignes: [
+      { de: 'C', texte: 'MAIL FROM:<alex@example.org>' },
+      { de: 'S', texte: '250 2.1.0 OK' },
+      { de: 'C', texte: 'RCPT TO:<sam@example.net>' },
+      { de: 'S', texte: '250 2.1.5 OK' },
+    ],
+    canal: 'chiffre',
+    texte: 'Voici l’enveloppe : l’adresse de retour (MAIL FROM) et le destinataire (RCPT TO). C’est elle que les serveurs lisent pour acheminer le message, pas ce qui est écrit dans la lettre.',
+  },
+  {
+    lignes: [
+      { de: 'C', texte: 'DATA' },
+      { de: 'S', texte: '354 Envoyez le message, terminez par une ligne avec un seul point' },
+      { de: 'C', texte: 'From: Alex <alex@example.org>\nTo: Sam <sam@example.net>\nSubject: Rendez-vous jeudi\nDate: Tue, 24 Nov 2026 09:14:00 +0100\n\nSalut Sam, on se voit jeudi à 18 h ?\n.' },
+    ],
+    canal: 'chiffre',
+    texte: 'Puis la lettre elle-même : des en-têtes (From, To, Subject, Date), une ligne vide, le texte. Un point seul sur sa ligne marque la fin. Le « From: » affiché par ta messagerie vient d’ici, pas de l’enveloppe.',
+  },
+  {
+    lignes: [
+      { de: 'S', texte: '250 2.0.0 OK : message accepté, file d’attente 4F2A1' },
+      { de: 'C', texte: 'QUIT' },
+      { de: 'S', texte: '221 2.0.0 Au revoir' },
+    ],
+    canal: 'chiffre',
+    texte: 'Le serveur accepte le message et lui donne un numéro de file d’attente. C’est lui, désormais, qui doit le faire voyager jusqu’à Sam. Alex peut fermer son ordinateur.',
+  },
+];
+const ETIQUETTE: Record<string, string> = { C: 'Client', S: 'Serveur', info: '' };
+---
+<div class="anim dialogue" data-dialogue data-etapes={JSON.stringify(ETAPES)}>
+  <div class="anim-repli">
+    <ol>
+      {ETAPES.map((e) => (
+        <li>
+          <p>{e.texte}</p>
+          <pre>{e.lignes.map((l) => `${l.de === 'info' ? '— ' : l.de + ': '}${l.texte}`).join('\n')}</pre>
+        </li>
+      ))}
+    </ol>
+  </div>
+  <div class="anim-scene" hidden>
+    <div class="anim-cadre">
+      <div class="machines" aria-hidden="true">
+        <div class="machine">💻 Messagerie d’Alex <span>client</span></div>
+        <div class="canal" data-canal="clair">port 587</div>
+        <div class="machine">🗄️ smtp.example.org <span>serveur d’envoi</span></div>
+      </div>
+      <div class="sortie" data-sortie aria-hidden="true"></div>
+      <p class="anim-note">« C: » : le client parle ; « S: » : le serveur répond. Noms et adresses d’exemple ; le mot de passe est masqué.</p>
+      <div class="anim-commandes">
+        <button type="button" data-action="precedent">← Précédent</button>
+        <button type="button" data-action="suivant">Suivant →</button>
+        <button type="button" data-action="recommencer">↺ Recommencer</button>
+        <span class="anim-compteur"></span>
+      </div>
+      <p class="anim-legende" aria-live="polite"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { activerScene, pasAPas } from '../../../lib/pasapas';
+
+  interface Ligne { de: string; texte: string }
+  interface EtapeDialogue { lignes: Ligne[]; canal: string; texte: string }
+
+  document.querySelectorAll<HTMLElement>('[data-dialogue]').forEach((racine) => {
+    activerScene(racine);
+    const etapes: EtapeDialogue[] = JSON.parse(racine.dataset.etapes!);
+    const sortie = racine.querySelector<HTMLElement>('[data-sortie]')!;
+    const canal = racine.querySelector<HTMLElement>('[data-canal]')!;
+    pasAPas(racine, () => etapes.length, (n) => {
+      sortie.replaceChildren();
+      etapes.slice(0, n).forEach((e, i) => {
+        for (const l of e.lignes) {
+          const p = document.createElement('p');
+          p.className = `ligne-${l.de}${i === n - 1 ? ' nouveau' : ''}`;
+          p.textContent = (l.de === 'info' ? '— ' : `${l.de}: `) + l.texte;
+          sortie.append(p);
+        }
+      });
+      sortie.scrollTop = sortie.scrollHeight;
+      const e = etapes[n - 1];
+      canal.dataset.canal = e.canal;
+      canal.textContent = e.canal === 'chiffre' ? '🔒 port 587, chiffré' : 'port 587, en clair';
+      return e.texte;
+    }).aller(1);
+  });
+</script>
+
+<style>
+  .machines { display: grid; grid-template-columns: 1fr minmax(6rem, 10rem) 1fr; gap: 0.5rem; align-items: center; margin-bottom: 0.7rem; }
+  @media (max-width: 40rem) { .machines { grid-template-columns: 1fr; } }
+  .machine { border: 2px solid var(--fg); border-radius: 0.6rem; background: var(--bg); padding: 0.4rem 0.6rem; font-weight: 700; min-width: 0; overflow-wrap: anywhere; }
+  .machine span { display: block; font-weight: 400; font-size: 0.85rem; color: var(--muted); }
+  .canal { text-align: center; font-size: 0.85rem; font-weight: 700; padding: 0.4rem 0.2rem; border-top: 3px dashed var(--ill-paquet); border-bottom: 3px dashed var(--ill-paquet); color: var(--ill-paquet); }
+  .canal[data-canal='chiffre'] { border-color: var(--ill-secret-b); border-style: solid; color: var(--ill-secret-b); }
+  .sortie { background: var(--terminal-bg); color: var(--terminal-fg); font-family: var(--police-mono); font-size: 0.85rem; border-radius: 0.5rem; padding: 0.6rem 0.8rem; min-height: 8rem; max-height: 18rem; overflow-y: auto; margin-bottom: 0.5rem; }
+  .sortie :global(p) { margin: 0 0 0.15rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .sortie :global(.ligne-C) { color: var(--terminal-invite); }
+  .sortie :global(.ligne-info) { font-style: italic; }
+  .sortie :global(p.nouveau) { border-left: 3px solid var(--terminal-invite); padding-left: 0.4rem; }
+  .anim-repli pre { white-space: pre-wrap; font-size: 0.85rem; overflow-wrap: anywhere; }
+</style>

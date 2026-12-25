@@ -8,6 +8,7 @@ import type { Langue } from './index';
 export const TRADUCTIONS: { fr: string; en: string }[] = [
   { fr: '/', en: '/en/' },
   { fr: '/modules/entree-a-la-page/', en: '/en/modules/entree-a-la-page/' },
+  { fr: '/modules/ordinateur/', en: '/en/modules/ordinateur/' },
   { fr: '/glossaire/', en: '/en/glossary/' },
   { fr: '/recherche/', en: '/en/search/' },
 ];

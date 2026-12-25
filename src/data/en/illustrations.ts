@@ -32,4 +32,16 @@ export const ILLUSTRATIONS_EN: Record<string, { alt: string; legende: string }> 
     alt: 'Nii Quaynor, with glasses and a grey beard, in a blue polo shirt and dark jacket, smiles.',
     legende: 'Nii Quaynor, who connected Ghana to the internet, at the African Peering and Interconnection Forum in Accra in 2023. Cropped photo.',
   },
+  'masatoshi-shima-stan-mazor': {
+    alt: 'Two older men in dinner jackets, each with a red rose in his buttonhole, pose in front of an exhibition panel titled “Intel 4004 Team”.',
+    legende: 'Masatoshi Shima (left) and Stan Mazor, two of the designers of the Intel 4004, at the Computer History Museum in October 2009.',
+  },
+  'sophie-wilson': {
+    alt: 'A woman with blonde hair, in a grey jacket, points at a large blow-up of a microchip’s layout.',
+    legende: 'Sophie Wilson in front of a blow-up of the first ARM processor, in 2013.',
+  },
+  'grace-hopper': {
+    alt: 'Official portrait of an older woman in a naval officer’s uniform and cap, arms folded, in front of a United States flag.',
+    legende: 'Grace Hopper, then a commodore in the US Navy, in 1984.',
+  },
 };

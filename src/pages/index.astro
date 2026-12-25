@@ -4,6 +4,7 @@ import Cartes from '../components/Cartes.astro';
 import Accueil from '../components/Accueil.astro';
 import { THEMES } from '../data/jeux';
 import { FICHES } from '../data/vrai-ou-faux';
+import { PARCOURS, dureeParcours } from '../data/parcours';
 
 // Comptes calculés à partir des données, pour qu'ils suivent les ajouts.
 const nbJeux = THEMES.reduce((n, t) => n + t.jeux.length, 0);
@@ -26,8 +27,10 @@ const sections: Section[] = [
         modules: [
           ["L'ordinateur", "Du transistor au programme, pas à pas.", '/modules/ordinateur/'],
           ['Binaire, octal, hexadécimal', "Compter par paquets, faire tourner des roues, passer d'une base à l'autre.", '/modules/bases/'],
+          ['La compression', "Faire tenir plus dans moins : répétitions, dictionnaire, codes de Huffman, la limite de Shannon, puis JPEG, MP3 et vidéo.", '/modules/compression/'],
           ['Adresses IP et masques', "IPv4 en binaire, IPv6 en hexadécimal, et les masques sous leurs trois formes : /24, 255.255.255.0, 11111111…", '/modules/adresses-ip/'],
           ['Découper en sous-réseaux', "Parts égales, plan d'adressage à la bonne taille (VLSM), exercices corrigés, et IPv6.", '/modules/sous-reseaux/'],
+          ['Les couches du réseau', "OSI et TCP/IP : une requête emballée couche par couche (ports, adresses IP, TTL, adresses MAC), puis où approfondir chaque couche sur le site.", '/modules/couches/'],
           ['Client et serveur', "Qui demande, qui répond : ports, URL et fichiers, HTTP et HTTPS, FTP, FTPS et SFTP.", '/modules/client-serveur/'],
           ['Linux : fichiers, droits, SSH', "L'arborescence et ses dossiers, chemins, comptes et groupes, droits rwx (ls -l, 750, chmod), root et sudo, SSH et rebonds par un bastion.", '/modules/linux/'],
         ],
@@ -36,6 +39,8 @@ const sections: Section[] = [
         titre: 'Internet au quotidien',
         modules: [
           ["De l'Entrée à la page", 'Ce qui se passe quand on tape une adresse : DNS, TLS, BGP, câbles, serveurs.', '/modules/entree-a-la-page/'],
+          ["Le voyage d'un e-mail", "Du bouton « Envoyer » à la boîte de réception : SMTP, enregistrements MX, en-têtes Received:, SPF, DKIM et DMARC, spam, et qui peut lire tes messages.", '/modules/courriel/'],
+          ['Les ondes : Wi-Fi, 4G, 5G', "Fréquences et QAM, canaux Wi-Fi et « écouter avant de parler », cellules et antennes-relais, qui attribue les fréquences, ta position et ce que disent les autorités sanitaires.", '/modules/ondes/'],
           ['Se protéger', "Mots de passe et phrases de passe, double authentification, arnaques, chiffrement d'al-Kindi à Signal, mises à jour et sauvegardes.", '/modules/se-proteger/'],
           ['La matérialité', 'Câbles sous-marins, centres de données, électricité, eau, métaux, déchets : ce que pèse vraiment le numérique.', '/modules/materialite/'],
           ['Le dark net', "Ce que c'est vraiment, comment Tor fonctionne, qui l'utilise et pourquoi.", '/modules/dark-net/'],
@@ -60,6 +65,7 @@ const sections: Section[] = [
       ['États et régulation', 'RGPD, DSA, AI Act, neutralité du net, blocages et coupures d’internet : qui fait les lois du numérique ?', '/modules/etats-regulation/'],
       ['Entreprises et économie', "Qui paie les câbles, le cloud, une pub vendue aux enchères en 120 ms, d'où vient l'argent de Google, Meta et Amazon, monopoles et régulateurs.", '/modules/economie/'],
       ['Savoirs', "À qui appartient la connaissance ? Qui paie la recherche et sa lecture, l'accès ouvert, le savoir vu du Sud, Sci-Hub, les bibliothèques de l'ombre et l'IA.", '/modules/savoirs/'],
+      ['Le logiciel libre', "Code source, quatre libertés et open source, licences GPL, MIT et Creative Commons, forges, qui paie les briques dont tout dépend (Heartbleed, xz), communs numériques et débats.", '/modules/libre/'],
     ],
   },
   {
@@ -88,6 +94,14 @@ const sections: Section[] = [
 <Base>
   <Accueil />
 
+  <section class="commencer" aria-labelledby="par-ou-commencer">
+    <h2 id="par-ou-commencer">Par où commencer ?</h2>
+    <p>Des <a href="/parcours/">parcours guidés</a> choisissent pour toi quelques modules ou étapes, dans le bon ordre :</p>
+    <ul>
+      {PARCOURS.map((p) => <li><a href={`/parcours/${p.id}/`}>{p.titre}</a> <span class="duree">({dureeParcours(p)})</span></li>)}
+    </ul>
+  </section>
+
   {sections.map((s) => (
     <section>
       <h2 class="titre-section"><span class="kicker" aria-hidden="true">{'>_'}</span> {s.titre}</h2>
@@ -104,6 +118,11 @@ const sections: Section[] = [
 </Base>
 
 <style>
+  .commencer { max-width: var(--mesure); padding: 0.8rem 1.1rem; border: 2px dashed var(--border); border-radius: 0.8rem; }
+  .commencer h2 { margin: 0 0 0.3rem; font-size: 1.2rem; }
+  .commencer p { margin: 0 0 0.3rem; }
+  .commencer ul { margin: 0; padding-left: 1.2rem; }
+  .commencer .duree { color: var(--muted); font-size: 0.9rem; }
   .titre-section { margin-top: 3rem; font-size: 1.9rem; }
   .kicker { font-family: var(--police-pixel); font-weight: 400; font-size: 0.6em; color: var(--accent-2); vertical-align: 0.2em; }
   .groupe { margin-top: 1.5rem; }

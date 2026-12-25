@@ -105,8 +105,8 @@ const etapes = [
     <p slot="ingenieur">
       URL parsing (scheme, host, path). If the domain is on the HSTS preload list, or has already sent a
       <code>Strict-Transport-Security</code> header (RFC 6797), the browser forces HTTPS without ever trying HTTP
-      (as of 20 December 2026: <code>rouages.net</code> sends this header with a short duration, one day, to begin
-      with, and is not on the preload list). Some browsers resolve the name, open a connection, or even prerender
+      (as of 25 December 2026: <code>rouages.net</code> sends this header with a duration of one year, after one
+      day to begin with, and is not on the preload list). Some browsers resolve the name, open a connection, or even prerender
       the page before Enter is pressed (prediction, <i>prerender</i>).
     </p>
     <p slot="mythes">

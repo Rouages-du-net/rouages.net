@@ -276,7 +276,7 @@ export const GLOSSAIRE: Record<string, Entree> = {
   arcep: {
     terme: 'Arcep',
     definition:
-      "Autorité française de régulation des télécommunications. Elle veille notamment à la neutralité du net ; elle ne bloque pas de sites.",
+      "Autorité française de régulation des télécommunications. Elle veille notamment à la neutralité du net et attribue aux opérateurs leurs fréquences mobiles ; elle ne bloque pas de sites.",
   },
   arcom: {
     terme: 'Arcom',
@@ -543,6 +543,35 @@ export const GLOSSAIRE: Record<string, Entree> = {
     terme: 'Logiciel libre',
     definition:
       "Logiciel que chacun·e a le droit d'utiliser, d'étudier, de modifier et de redistribuer, modifié ou non. Son code source est donc public. On parle aussi d'« open source », avec une nuance de philosophie.",
+    voirAussi: ['open-source', 'copyleft'],
+  },
+  'code-source': {
+    terme: 'Code source',
+    definition:
+      "Le texte d'un programme, écrit par des humains dans un langage de programmation, avant sa traduction en binaire pour le processeur. C'est la « recette » : sans lui, on peut faire tourner un programme, mais pas vraiment le comprendre ni le modifier.",
+    voirAussi: ['compilateur', 'logiciel-libre'],
+  },
+  'open-source': {
+    terme: 'Open source',
+    definition:
+      "« Code source ouvert » : terme proposé en 1998 pour désigner les logiciels libres en insistant sur la méthode de développement plutôt que sur la liberté. L'Open Source Initiative en tient la définition, en dix critères.",
+    voirAussi: ['logiciel-libre'],
+  },
+  'copyleft': {
+    terme: 'Copyleft',
+    definition:
+      "Clause d'une licence libre qui oblige les versions modifiées qu'on distribue à rester sous la même licence, code source compris. La GNU GPL en est l'exemple le plus connu ; le droit français parle de licence « avec obligation de réciprocité ».",
+    voirAussi: ['logiciel-libre'],
+  },
+  'forge': {
+    terme: 'Forge (logicielle)',
+    definition:
+      "Site qui héberge le code de projets logiciels avec tout son historique, et où l'on propose, discute et accepte des modifications : GitHub, GitLab, Codeberg…",
+  },
+  'dependance': {
+    terme: 'Dépendance (logicielle)',
+    definition:
+      "Morceau de logiciel écrit par d'autres, dont un programme a besoin pour fonctionner : une bibliothèque, un paquet. Les dépendances ont elles-mêmes des dépendances, et forment une pile parfois très haute.",
   },
   'noyau': {
     terme: "Noyau (d'un système d'exploitation)",
@@ -695,6 +724,168 @@ export const GLOSSAIRE: Record<string, Entree> = {
     definition:
       "Machine d'entrée unique et surveillée d'un réseau : pour administrer les serveurs internes, on se connecte d'abord à elle, puis on « rebondit » vers eux (avec SSH : ssh -J).",
     voirAussi: ['ssh'],
+  },
+  smtp: {
+    terme: 'SMTP',
+    definition:
+      "Simple Mail Transfer Protocol : le protocole qui transporte les e-mails, de ton logiciel à ton serveur d'envoi (port 587), puis de serveur en serveur (port 25). Il ne sert pas à relever son courrier : c'est le rôle d'IMAP ou de POP.",
+    voirAussi: ['mx', 'imap'],
+  },
+  mx: {
+    terme: 'Enregistrement MX',
+    definition:
+      "Fiche du DNS qui indique quels serveurs reçoivent le courrier d'un domaine, chacun avec un nombre de préférence : le plus petit est essayé d'abord, les autres servent de secours.",
+    voirAussi: ['dns', 'smtp'],
+  },
+  starttls: {
+    terme: 'STARTTLS',
+    definition:
+      "Commande qui fait passer une connexion déjà ouverte (SMTP, IMAP…) en chiffrement TLS. Entre serveurs de courrier, elle est souvent « opportuniste » : si l'autre côté ne sait pas faire, ou si un attaquant efface l'offre, le message part en clair.",
+    voirAussi: ['tls', 'smtp'],
+  },
+  spf: {
+    terme: 'SPF',
+    definition:
+      "Sender Policy Framework : un domaine publie dans le DNS la liste des machines autorisées à envoyer du courrier en son nom. Le contrôle porte sur l'adresse de l'enveloppe, pas sur l'expéditeur affiché.",
+    voirAussi: ['dkim', 'dmarc'],
+  },
+  dkim: {
+    terme: 'DKIM',
+    definition:
+      "DomainKeys Identified Mail : le serveur d'envoi signe chaque e-mail avec une clé secrète ; le destinataire vérifie la signature grâce à la clé publique publiée dans le DNS du domaine signataire.",
+    voirAussi: ['spf', 'dmarc'],
+  },
+  dmarc: {
+    terme: 'DMARC',
+    definition:
+      "Règle publiée dans le DNS par le domaine de l'expéditeur affiché : un e-mail n'est accepté comme authentique que si SPF ou DKIM réussit pour ce même domaine. Le domaine indique aussi quoi faire en cas d'échec (rien, quarantaine ou rejet).",
+    voirAussi: ['spf', 'dkim'],
+  },
+  imap: {
+    terme: 'IMAP et POP',
+    definition:
+      "Protocoles pour relever son courrier sur le serveur. IMAP laisse les messages sur le serveur et synchronise tous tes appareils ; POP, plus ancien, les télécharge, souvent en les effaçant du serveur.",
+    voirAussi: ['smtp'],
+  },
+  spam: {
+    terme: 'Spam',
+    definition:
+      "Message non sollicité envoyé en masse : publicité, arnaque, logiciel malveillant. Près de la moitié des e-mails envoyés dans le monde en 2025, selon l'éditeur de sécurité Kaspersky.",
+    voirAussi: ['hameconnage', 'faux-positif'],
+  },
+  compression: {
+    terme: 'Compression',
+    definition:
+      "Écrire la même information avec moins de bits. Sans perte (ZIP, PNG, pages web), on retrouve exactement l'original ; avec perte (JPEG, MP3, vidéo), on jette ce que l'œil ou l'oreille remarquent le moins.",
+    voirAussi: ['lz77', 'codage-huffman', 'entropie', 'dct'],
+  },
+  entropie: {
+    terme: 'Entropie (de Shannon)',
+    definition:
+      "Mesure, en bits par symbole, de l'imprévisibilité d'une source de messages (Claude Shannon, 1948). Aucune compression sans perte ne descend en moyenne sous cette limite.",
+    voirAussi: ['compression', 'bit'],
+  },
+  'codage-huffman': {
+    terme: 'Codage de Huffman',
+    definition:
+      "Méthode (David Huffman, 1952) qui donne des codes binaires courts aux symboles fréquents et longs aux symboles rares, en réunissant toujours les deux plus rares dans un arbre. Aucun code n'est le début d'un autre.",
+    voirAussi: ['compression', 'entropie'],
+  },
+  lz77: {
+    terme: 'LZ77, DEFLATE',
+    definition:
+      "LZ77 (Abraham Lempel et Jacob Ziv, 1977) remplace un morceau déjà écrit par un renvoi « recule de tant, recopie tant ». DEFLATE, le format de ZIP, gzip et PNG, combine LZ77 et le codage de Huffman.",
+    voirAussi: ['compression', 'codage-huffman'],
+  },
+  dct: {
+    terme: 'DCT (transformée en cosinus discrète)',
+    definition:
+      "Calcul qui réécrit un bloc de pixels (8 × 8 en JPEG) comme un mélange de motifs, du plus uni au plus finement rayé. Publiée en 1974 par N. Ahmed, T. Natarajan et K. R. Rao, elle est au cœur du JPEG et de la vidéo.",
+    voirAussi: ['compression'],
+  },
+  codec: {
+    terme: 'Codec',
+    definition:
+      "Contraction de « codeur-décodeur » : logiciel ou circuit qui compresse et décompresse un son ou une vidéo selon une norme (MP3, AAC, H.264…).",
+    voirAussi: ['compression'],
+  },
+  'modele-osi': {
+    terme: 'Modèle OSI',
+    definition:
+      "Modèle de référence qui découpe la communication entre machines en sept couches, de la couche physique (les bits) à la couche application. Normalisé en 1984, révisé en 1994 (ISO/IEC 7498-1, UIT-T X.200). Internet suit un modèle plus simple, à quatre couches (TCP/IP).",
+    voirAussi: ['encapsulation', 'tcp'],
+  },
+  encapsulation: {
+    terme: 'Encapsulation',
+    definition:
+      "Chaque couche du réseau emballe les données de la couche du dessus en y ajoutant son propre en-tête, comme une lettre glissée dans des enveloppes successives. À l'arrivée, chaque couche retire le sien.",
+    voirAussi: ['modele-osi', 'trame', 'paquet'],
+  },
+  'adresse-mac': {
+    terme: 'Adresse MAC',
+    definition:
+      "Adresse de 48 bits d'une carte réseau (Ethernet, Wi-Fi), écrite en hexadécimal (ex. 00:00:5e:00:53:01). Elle sert à passer d'une machine à sa voisine sur le même réseau local ; elle ne traverse pas les routeurs.",
+    voirAussi: ['adresse-ip', 'arp', 'trame'],
+  },
+  trame: {
+    terme: 'Trame',
+    definition:
+      "Unité de données de la couche liaison (couche 2) : un paquet emballé avec les adresses MAC de départ et d'arrivée sur le réseau local et un code de contrôle d'erreur. Chaque routeur en fabrique une nouvelle.",
+    voirAussi: ['ethernet', 'adresse-mac', 'encapsulation'],
+  },
+  ethernet: {
+    terme: 'Ethernet',
+    definition:
+      "Famille de normes (IEEE 802.3) pour les réseaux locaux filaires : les câbles et les signaux (couche 1) et le format des trames avec leurs adresses MAC (couche 2).",
+    voirAussi: ['trame', 'adresse-mac', 'commutateur'],
+  },
+  arp: {
+    terme: 'ARP',
+    definition:
+      "Address Resolution Protocol (RFC 826, 1982) : une machine demande à tout le réseau local « qui a l'adresse IP 192.0.2.1 ? », et la machine concernée répond avec son adresse MAC. En IPv6, NDP joue ce rôle.",
+    voirAussi: ['adresse-mac', 'adresse-ip'],
+  },
+  'onde-radio': {
+    terme: 'Onde radio',
+    definition:
+      "Champ électrique et magnétique qui oscille et se propage à la vitesse de la lumière, sans support matériel. Le Wi-Fi, la 4G, la 5G, le Bluetooth et la radio FM en utilisent, chacun sur ses fréquences.",
+    voirAussi: ['frequence', 'modulation'],
+  },
+  frequence: {
+    terme: 'Fréquence',
+    definition:
+      "Nombre d'oscillations d'une onde par seconde, en hertz (Hz). Le Wi-Fi à 2,4 GHz oscille 2,4 milliards de fois par seconde. Plus la fréquence est haute, plus la longueur d'onde est courte.",
+    voirAussi: ['onde-radio', 'anfr'],
+  },
+  modulation: {
+    terme: 'Modulation',
+    definition:
+      "Façon d'inscrire des données sur une onde en modifiant son amplitude, sa fréquence ou sa phase. La QAM, utilisée par le Wi-Fi et la 4G, règle à la fois l'amplitude et la phase pour porter plusieurs bits par symbole.",
+    voirAussi: ['onde-radio', 'bit'],
+  },
+  wifi: {
+    terme: 'Wi-Fi',
+    definition:
+      "Marque de la Wi-Fi Alliance pour les réseaux locaux sans fil conformes aux normes IEEE 802.11. En France, le Wi-Fi émet dans des bandes libres autour de 2,4, 5 et 6 GHz.",
+    voirAussi: ['csma-ca', 'box'],
+  },
+  'csma-ca': {
+    terme: 'CSMA/CA',
+    definition:
+      "« Écoute du canal avant d'émettre, avec évitement des collisions » : règle d'accès du Wi-Fi. Un appareil vérifie que personne ne parle, attend un délai tiré au hasard, puis émet ; sans accusé de réception, il retente avec un délai plus long.",
+    voirAussi: ['wifi', 'paquet'],
+  },
+  'antenne-relais': {
+    terme: 'Antenne-relais',
+    definition:
+      "Station de base d'un réseau mobile : elle relie par radio les téléphones d'une zone, la cellule, au reste du réseau de l'opérateur. Celles de plus de 5 watts sont autorisées par l'ANFR et figurent sur Cartoradio.",
+    voirAussi: ['anfr', 'frequence'],
+  },
+  anfr: {
+    terme: 'ANFR',
+    definition:
+      "Agence nationale des fréquences : établissement public qui répartit les bandes de fréquences entre leurs utilisateurs en France, autorise les antennes, contrôle l'exposition du public aux ondes et traite les brouillages.",
+    voirAussi: ['arcep', 'frequence'],
   },
 };
 

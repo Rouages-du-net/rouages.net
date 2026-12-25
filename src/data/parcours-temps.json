@@ -1,0 +1,1969 @@
+{
+  "modules": {
+    "adresses-ip": {
+      "titre": "Adresses IP et masques",
+      "mots": 917,
+      "animations": 3,
+      "etapes": {
+        "ipv4": {
+          "titre": "Une adresse IPv4, quatre octets",
+          "mots": 170,
+          "animations": 1
+        },
+        "ipv6": {
+          "titre": "IPv6 : huit groupes en hexadécimal",
+          "mots": 162,
+          "animations": 1
+        },
+        "masque": {
+          "titre": "Le masque : où s'arrête le réseau",
+          "mots": 205,
+          "animations": 1
+        },
+        "bilan": {
+          "titre": "Ce qu'il faut retenir",
+          "mots": 141,
+          "animations": 0
+        }
+      }
+    },
+    "apprendre": {
+      "titre": "Comment apprend une machine",
+      "mots": 1193,
+      "animations": 5,
+      "etapes": {
+        "neurone": {
+          "titre": "Un neurone artificiel",
+          "mots": 173,
+          "animations": 1
+        },
+        "erreur": {
+          "titre": "Apprendre en se trompant",
+          "mots": 161,
+          "animations": 1
+        },
+        "couches": {
+          "titre": "Plusieurs couches",
+          "mots": 163,
+          "animations": 1
+        },
+        "examen": {
+          "titre": "Par cœur ou compris ?",
+          "mots": 168,
+          "animations": 1
+        },
+        "donnees": {
+          "titre": "Les données font le modèle",
+          "mots": 144,
+          "animations": 1
+        },
+        "bilan": {
+          "titre": "Trois (et demie) façons d'apprendre",
+          "mots": 126,
+          "animations": 0
+        }
+      }
+    },
+    "avant-algorithmes": {
+      "titre": "Avant les algorithmes",
+      "mots": 817,
+      "animations": 2,
+      "etapes": {
+        "ranger": {
+          "titre": "Ranger, c'est recommander",
+          "mots": 159,
+          "animations": 1
+        },
+        "guides": {
+          "titre": "Guides, critiques et jurys",
+          "mots": 166,
+          "animations": 0
+        },
+        "palmares": {
+          "titre": "La recette d'un hit-parade",
+          "mots": 144,
+          "animations": 1
+        },
+        "bilan": {
+          "titre": "Hier et aujourd'hui",
+          "mots": 168,
+          "animations": 0
+        }
+      }
+    },
+    "bases": {
+      "titre": "Compter en binaire, octal et hexadécimal",
+      "mots": 996,
+      "animations": 4,
+      "etapes": {
+        "paquets": {
+          "titre": "Compter par paquets",
+          "mots": 176,
+          "animations": 1
+        },
+        "rouages": {
+          "titre": "Le compteur à rouages",
+          "mots": 168,
+          "animations": 1
+        },
+        "conversion": {
+          "titre": "Passer d'une base à l'autre",
+          "mots": 138,
+          "animations": 1
+        },
+        "raccourcis": {
+          "titre": "Les raccourcis : hexadécimal et octal",
+          "mots": 165,
+          "animations": 1
+        },
+        "bilan": {
+          "titre": "Ce qu'il faut retenir",
+          "mots": 141,
+          "animations": 0
+        }
+      }
+    },
+    "choix-moraux": {
+      "titre": "Les choix moraux",
+      "mots": 749,
+      "animations": 3,
+      "etapes": {
+        "tramway": {
+          "titre": "Le dilemme du tramway",
+          "mots": 140,
+          "animations": 1
+        },
+        "moral-machine": {
+          "titre": "Moral Machine",
+          "mots": 135,
+          "animations": 1
+        },
+        "voile": {
+          "titre": "Le voile d’ignorance",
+          "mots": 157,
+          "animations": 1
+        },
+        "bilan": {
+          "titre": "Qui décide de la morale des machines ?",
+          "mots": 138,
+          "animations": 0
+        }
+      }
+    },
+    "classer-notes": {
+      "titre": "Classer par les notes",
+      "mots": 1092,
+      "animations": 4,
+      "etapes": {
+        "moyenne": {
+          "titre": "La moyenne trompe",
+          "mots": 139,
+          "animations": 1
+        },
+        "prudence": {
+          "titre": "Combien d'avis pour être sûr ?",
+          "mots": 145,
+          "animations": 1
+        },
+        "tendance": {
+          "titre": "Ce qui est frais",
+          "mots": 141,
+          "animations": 1
+        },
+        "j": {
+          "titre": "Les avis en J",
+          "mots": 136,
+          "animations": 1
+        },
+        "faux": {
+          "titre": "Les faux avis",
+          "mots": 96,
+          "animations": 0
+        },
+        "bilan": {
+          "titre": "Lire une note sans se faire avoir",
+          "mots": 195,
+          "animations": 0
+        }
+      }
+    },
+    "client-serveur": {
+      "titre": "Client et serveur : protocoles, ports, URL",
+      "mots": 1528,
+      "animations": 7,
+      "etapes": {
+        "qui-demande": {
+          "titre": "Qui demande, qui répond",
+          "mots": 145,
+          "animations": 1
+        },
+        "ports": {
+          "titre": "Une adresse, plusieurs portes : les ports",
+          "mots": 137,
+          "animations": 1
+        },
+        "url": {
+          "titre": "Lire une URL",
+          "mots": 133,
+          "animations": 1
+        },
+        "fichiers": {
+          "titre": "De l'URL au fichier",
+          "mots": 143,
+          "animations": 1
+        },
+        "trois-chemins": {
+          "titre": "Un fichier, trois chemins",
+          "mots": 192,
+          "animations": 1
+        },
+        "transferts": {
+          "titre": "Transférer des fichiers : FTP, FTPS, SFTP",
+          "mots": 153,
+          "animations": 1
+        },
+        "http": {
+          "titre": "Une conversation HTTP",
+          "mots": 156,
+          "animations": 1
+        },
+        "bilan": {
+          "titre": "Ce qu'il faut retenir",
+          "mots": 178,
+          "animations": 0
+        }
+      }
+    },
+    "compression": {
+      "titre": "Faire tenir plus dans moins : la compression",
+      "mots": 1814,
+      "animations": 7,
+      "etapes": {
+        "pourquoi": {
+          "titre": "Pourquoi compresser ?",
+          "mots": 157,
+          "animations": 1
+        },
+        "repetitions": {
+          "titre": "Les répétitions",
+          "mots": 145,
+          "animations": 1
+        },
+        "dictionnaire": {
+          "titre": "Le dictionnaire : réutiliser ce qui est déjà écrit",
+          "mots": 170,
+          "animations": 1
+        },
+        "huffman": {
+          "titre": "Des codes courts pour les lettres fréquentes",
+          "mots": 196,
+          "animations": 1
+        },
+        "limite": {
+          "titre": "On ne peut pas tout compresser",
+          "mots": 150,
+          "animations": 1
+        },
+        "perte": {
+          "titre": "Avec perte : ce que l'œil ne remarque pas",
+          "mots": 186,
+          "animations": 1
+        },
+        "son-video": {
+          "titre": "Le son et la vidéo",
+          "mots": 160,
+          "animations": 1
+        },
+        "quotidien": {
+          "titre": "La compression autour de toi",
+          "mots": 130,
+          "animations": 0
+        },
+        "bilan": {
+          "titre": "Ce qu'il faut retenir",
+          "mots": 207,
+          "animations": 0
+        }
+      }
+    },
+    "construire-ensemble": {
+      "titre": "Construire ensemble",
+      "mots": 1076,
+      "animations": 3,
+      "etapes": {
+        "ecrire": {
+          "titre": "Écrire ensemble",
+          "mots": 188,
+          "animations": 1
+        },
+        "cartographier": {
+          "titre": "Cartographier ensemble",
+          "mots": 88,
+          "animations": 0
+        },
+        "galaxies": {
+          "titre": "Classer des galaxies",
+          "mots": 143,
+          "animations": 1
+        },
+        "communs": {
+          "titre": "Des règles pour durer",
+          "mots": 131,
+          "animations": 1
+        },
+        "qui-participe": {
+          "titre": "Qui participe ?",
+          "mots": 123,
+          "animations": 0
+        },
+        "bilan": {
+          "titre": "Ce qui fait tenir un commun",
+          "mots": 184,
+          "animations": 0
+        }
+      }
+    },
+    "couches": {
+      "titre": "Les couches du réseau : OSI et TCP/IP",
+      "mots": 1841,
+      "animations": 2,
+      "etapes": {
+        "pourquoi": {
+          "titre": "Pourquoi des couches ?",
+          "mots": 133,
+          "animations": 0
+        },
+        "osi": {
+          "titre": "Les sept couches du modèle OSI",
+          "mots": 235,
+          "animations": 0
+        },
+        "tcp-ip": {
+          "titre": "Le modèle d'internet : TCP/IP",
+          "mots": 110,
+          "animations": 0
+        },
+        "encapsulation": {
+          "titre": "L'enveloppe dans l'enveloppe",
+          "mots": 184,
+          "animations": 1
+        },
+        "classer": {
+          "titre": "À chacun sa couche",
+          "mots": 128,
+          "animations": 1
+        },
+        "debords": {
+          "titre": "Quand les couches débordent",
+          "mots": 111,
+          "animations": 0
+        },
+        "histoire": {
+          "titre": "La guerre des protocoles",
+          "mots": 128,
+          "animations": 0
+        },
+        "carte": {
+          "titre": "Chaque couche sur le site",
+          "mots": 337,
+          "animations": 0
+        },
+        "bilan": {
+          "titre": "Ce qu'il faut retenir",
+          "mots": 205,
+          "animations": 0
+        }
+      }
+    },
+    "courriel": {
+      "titre": "Le voyage d'un e-mail",
+      "mots": 1518,
+      "animations": 4,
+      "etapes": {
+        "envoyer": {
+          "titre": "Écrire et envoyer",
+          "mots": 176,
+          "animations": 1
+        },
+        "mx": {
+          "titre": "Trouver le serveur du destinataire",
+          "mots": 145,
+          "animations": 1
+        },
+        "transport": {
+          "titre": "De serveur en serveur",
+          "mots": 141,
+          "animations": 1
+        },
+        "preuves": {
+          "titre": "Prouver qui envoie : SPF, DKIM, DMARC",
+          "mots": 164,
+          "animations": 1
+        },
+        "spam": {
+          "titre": "Spam et hameçonnage",
+          "mots": 96,
+          "animations": 0
+        },
+        "relever": {
+          "titre": "Relever son courrier",
+          "mots": 88,
+          "animations": 0
+        },
+        "qui-lit": {
+          "titre": "Qui peut lire tes e-mails ?",
+          "mots": 118,
+          "animations": 0
+        },
+        "histoire": {
+          "titre": "Qui a inventé l'e-mail ?",
+          "mots": 113,
+          "animations": 0
+        },
+        "bilan": {
+          "titre": "Ce qu'il faut retenir",
+          "mots": 180,
+          "animations": 0
+        }
+      }
+    },
+    "dark-net": {
+      "titre": "Le dark net, sans fantasme",
+      "mots": 818,
+      "animations": 1,
+      "etapes": {
+        "termes": {
+          "titre": "Web profond, dark web",
+          "mots": 115,
+          "animations": 0
+        },
+        "oignon": {
+          "titre": "Un oignon à trois couches",
+          "mots": 158,
+          "animations": 1
+        },
+        "onion": {
+          "titre": "Des sites sans adresse",
+          "mots": 98,
+          "animations": 0
+        },
+        "limites": {
+          "titre": "Ce que Tor ne protège pas",
+          "mots": 72,
+          "animations": 0
+        },
+        "bilan": {
+          "titre": "Ce qu'il faut retenir",
+          "mots": 131,
+          "animations": 0
+        }
+      }
+    },
+    "deliberer": {
+      "titre": "Délibérer avec des algorithmes",
+      "mots": 1036,
+      "animations": 3,
+      "etapes": {
+        "polis": {
+          "titre": "Cartographier les opinions",
+          "mots": 163,
+          "animations": 1
+        },
+        "notes": {
+          "titre": "Des notes qui font le pont",
+          "mots": 162,
+          "animations": 1
+        },
+        "tirage": {
+          "titre": "Tirer au sort",
+          "mots": 142,
+          "animations": 1
+        },
+        "porto-alegre": {
+          "titre": "Le budget en assemblée",
+          "mots": 130,
+          "animations": 0
+        },
+        "bilan": {
+          "titre": "Ce que fait l'algorithme, et ce qu'il ne fait pas",
+          "mots": 227,
+          "animations": 0
+        }
+      }
+    },
+    "economie": {
+      "titre": "Entreprises et économie du net",
+      "mots": 1197,
+      "animations": 3,
+      "etapes": {
+        "tuyaux": {
+          "titre": "Qui paie les tuyaux ?",
+          "mots": 146,
+          "animations": 1
+        },
+        "cloud": {
+          "titre": "Le cloud, des ordinateurs à louer",
+          "mots": 86,
+          "animations": 0
+        },
+        "enchere": {
+          "titre": "Une publicité vendue aux enchères en 120 millisecondes",
+          "mots": 148,
+          "animations": 1
+        },
+        "argent": {
+          "titre": "D'où vient l'argent ?",
+          "mots": 117,
+          "animations": 1
+        },
+        "gratuit": {
+          "titre": "Gratuit, vraiment ?",
+          "mots": 98,
+          "animations": 0
+        },
+        "monopoles": {
+          "titre": "Monopoles et règles",
+          "mots": 74,
+          "animations": 0
+        },
+        "normes": {
+          "titre": "Quand une entreprise écrit la règle",
+          "mots": 85,
+          "animations": 0
+        },
+        "bilan": {
+          "titre": "Ce qu'il faut retenir",
+          "mots": 174,
+          "animations": 0
+        }
+      }
+    },
+    "entree-a-la-page": {
+      "titre": "De l'Entrée à la page",
+      "mots": 2417,
+      "animations": 9,
+      "etapes": {
+        "avant": {
+          "titre": "Avant même d'appuyer sur Entrée",
+          "mots": 131,
+          "animations": 1
+        },
+        "nom": {
+          "titre": "Le nom devient une adresse",
+          "mots": 469,
+          "animations": 1
+        },
+        "box": {
+          "titre": "Ta box et ton réseau local",
+          "mots": 158,
+          "animations": 1
+        },
+        "liaison": {
+          "titre": "Ouvrir la liaison",
+          "mots": 135,
+          "animations": 1
+        },
+        "cadenas": {
+          "titre": "Le cadenas",
+          "mots": 371,
+          "animations": 1
+        },
+        "voyage": {
+          "titre": "Le voyage des paquets",
+          "mots": 337,
+          "animations": 1
+        },
+        "serveur": {
+          "titre": "Le serveur répond",
+          "mots": 135,
+          "animations": 1
+        },
+        "retour": {
+          "titre": "Le retour, et tout ce qui manque encore",
+          "mots": 129,
+          "animations": 1
+        },
+        "affichage": {
+          "titre": "L'affichage",
+          "mots": 115,
+          "animations": 1
+        },
+        "bilan": {
+          "titre": "Et si ça ne marche pas ?",
+          "mots": 142,
+          "animations": 0
+        }
+      }
+    },
+    "etats-regulation": {
+      "titre": "États et régulation : qui fait les lois du numérique ?",
+      "mots": 1773,
+      "animations": 7,
+      "etapes": {
+        "non-droit": {
+          "titre": "Internet, zone de non-droit ?",
+          "mots": 216,
+          "animations": 1
+        },
+        "donnees": {
+          "titre": "Tes données : le RGPD",
+          "mots": 181,
+          "animations": 1
+        },
+        "plateformes": {
+          "titre": "Les plateformes : DSA et DMA",
+          "mots": 196,
+          "animations": 1
+        },
+        "ia": {
+          "titre": "L'IA : l'AI Act et les autres",
+          "mots": 150,
+          "animations": 1
+        },
+        "neutralite": {
+          "titre": "La neutralité du net",
+          "mots": 137,
+          "animations": 1
+        },
+        "bloquer": {
+          "titre": "Bloquer",
+          "mots": 191,
+          "animations": 1
+        },
+        "couper": {
+          "titre": "Couper",
+          "mots": 227,
+          "animations": 1
+        },
+        "bilan": {
+          "titre": "Ce qu'il faut retenir",
+          "mots": 166,
+          "animations": 0
+        }
+      }
+    },
+    "gouvernance-technique": {
+      "titre": "Gouvernance technique : qui écrit les règles du réseau ?",
+      "mots": 1491,
+      "animations": 7,
+      "etapes": {
+        "couches": {
+          "titre": "Qui dirige internet ?",
+          "mots": 128,
+          "animations": 1
+        },
+        "rfc": {
+          "titre": "Les RFC : des règles qui demandent l'avis",
+          "mots": 140,
+          "animations": 1
+        },
+        "consensus": {
+          "titre": "Ni rois, ni présidents, ni votes",
+          "mots": 149,
+          "animations": 1
+        },
+        "salle": {
+          "titre": "Ouvert à tous… vraiment ?",
+          "mots": 151,
+          "animations": 1
+        },
+        "adresses": {
+          "titre": "D'où vient ton adresse IP ?",
+          "mots": 236,
+          "animations": 1
+        },
+        "racine": {
+          "titre": "Les noms et la racine",
+          "mots": 141,
+          "animations": 1
+        },
+        "etats": {
+          "titre": "Et les États ?",
+          "mots": 110,
+          "animations": 1
+        },
+        "bilan": {
+          "titre": "Ce qu'il faut retenir",
+          "mots": 158,
+          "animations": 0
+        }
+      }
+    },
+    "histoire-ia": {
+      "titre": "Histoire de l’IA",
+      "mots": 4685,
+      "animations": 1,
+      "etapes": {
+        "frise": {
+          "titre": "Deux mille ans de machines",
+          "mots": 3752,
+          "animations": 1
+        },
+        "avant": {
+          "titre": "Avant le mot",
+          "mots": 86,
+          "animations": 0
+        },
+        "deux-voies": {
+          "titre": "Deux façons de faire",
+          "mots": 121,
+          "animations": 0
+        },
+        "hivers": {
+          "titre": "Hivers et critiques",
+          "mots": 119,
+          "animations": 0
+        },
+        "donnees": {
+          "titre": "L'ère des données",
+          "mots": 118,
+          "animations": 0
+        },
+        "qui-decide": {
+          "titre": "Qui décide ?",
+          "mots": 107,
+          "animations": 0
+        },
+        "bilan": {
+          "titre": "Ce qu'il faut retenir",
+          "mots": 126,
+          "animations": 0
+        }
+      }
+    },
+    "histoire-informatique": {
+      "titre": "Histoire de l’informatique",
+      "mots": 5464,
+      "animations": 1,
+      "etapes": {
+        "frise": {
+          "titre": "Deux mille ans de calcul",
+          "mots": 4508,
+          "animations": 1
+        },
+        "avant": {
+          "titre": "Calculer avant les machines",
+          "mots": 131,
+          "animations": 0
+        },
+        "machines": {
+          "titre": "Des machines partout dans le monde",
+          "mots": 122,
+          "animations": 0
+        },
+        "programmer": {
+          "titre": "Programmer",
+          "mots": 105,
+          "animations": 0
+        },
+        "puces": {
+          "titre": "Puces et petites mains",
+          "mots": 113,
+          "animations": 0
+        },
+        "choix": {
+          "titre": "Des choix politiques",
+          "mots": 106,
+          "animations": 0
+        },
+        "bilan": {
+          "titre": "Ce qu'il faut retenir",
+          "mots": 146,
+          "animations": 0
+        }
+      }
+    },
+    "histoire-internet": {
+      "titre": "Histoire d’internet",
+      "mots": 2551,
+      "animations": 1,
+      "etapes": {
+        "frise": {
+          "titre": "Un siècle et demi de réseaux",
+          "mots": 1751,
+          "animations": 1
+        },
+        "reseau": {
+          "titre": "Un réseau de réseaux",
+          "mots": 114,
+          "animations": 0
+        },
+        "noms": {
+          "titre": "Des noms plutôt que des numéros",
+          "mots": 109,
+          "animations": 0
+        },
+        "web": {
+          "titre": "Le web n’est pas internet",
+          "mots": 126,
+          "animations": 0
+        },
+        "ailleurs": {
+          "titre": "Internet ailleurs",
+          "mots": 108,
+          "animations": 0
+        },
+        "bilan": {
+          "titre": "Ce qu'il faut retenir",
+          "mots": 117,
+          "animations": 0
+        }
+      }
+    },
+    "ia": {
+      "titre": "L'IA, c'est quoi ?",
+      "mots": 1538,
+      "animations": 6,
+      "etapes": {
+        "definir": {
+          "titre": "IA ou pas ?",
+          "mots": 137,
+          "animations": 1
+        },
+        "regles": {
+          "titre": "Deux façons de faire : des règles ou des exemples",
+          "mots": 170,
+          "animations": 1
+        },
+        "groupes": {
+          "titre": "Apprendre sans professeur",
+          "mots": 124,
+          "animations": 1
+        },
+        "recompenses": {
+          "titre": "Apprendre par essais et erreurs",
+          "mots": 142,
+          "animations": 1
+        },
+        "carte": {
+          "titre": "La carte des IA",
+          "mots": 180,
+          "animations": 1
+        },
+        "saisons": {
+          "titre": "Des printemps et des hivers",
+          "mots": 383,
+          "animations": 1
+        },
+        "bilan": {
+          "titre": "Et toi, quelles IA croises-tu dans ta journée ?",
+          "mots": 121,
+          "animations": 0
+        }
+      }
+    },
+    "ia-agir": {
+      "titre": "Les IA qui agissent",
+      "mots": 788,
+      "animations": 2,
+      "etapes": {
+        "boucle": {
+          "titre": "Percevoir, décider, agir",
+          "mots": 160,
+          "animations": 1
+        },
+        "freiner": {
+          "titre": "Voir n’est pas comprendre",
+          "mots": 141,
+          "animations": 1
+        },
+        "robotaxis": {
+          "titre": "Plus sûrs que nous ?",
+          "mots": 65,
+          "animations": 0
+        },
+        "armes": {
+          "titre": "Des machines qui tirent ?",
+          "mots": 71,
+          "animations": 0
+        },
+        "bilan": {
+          "titre": "Questions à poser à une machine qui agit",
+          "mots": 124,
+          "animations": 0
+        }
+      }
+    },
+    "ia-chercher": {
+      "titre": "Les IA qui cherchent et optimisent",
+      "mots": 1227,
+      "animations": 5,
+      "etapes": {
+        "chemin": {
+          "titre": "Le plus court chemin",
+          "mots": 162,
+          "animations": 1
+        },
+        "astar": {
+          "titre": "Chercher malin : A*",
+          "mots": 159,
+          "animations": 1
+        },
+        "tournee": {
+          "titre": "Trop de tournées",
+          "mots": 178,
+          "animations": 1
+        },
+        "fourmis": {
+          "titre": "S'inspirer des fourmis",
+          "mots": 153,
+          "animations": 1
+        },
+        "evolution": {
+          "titre": "S'inspirer de l'évolution",
+          "mots": 141,
+          "animations": 1
+        },
+        "bilan": {
+          "titre": "Qui choisit ce qu'on optimise ?",
+          "mots": 213,
+          "animations": 0
+        }
+      }
+    },
+    "ia-classer": {
+      "titre": "Les IA qui classent",
+      "mots": 1054,
+      "animations": 5,
+      "etapes": {
+        "trier": {
+          "titre": "Trier, c'est décider",
+          "mots": 111,
+          "animations": 1
+        },
+        "bayes": {
+          "titre": "Compter les mots",
+          "mots": 154,
+          "animations": 1
+        },
+        "seuil": {
+          "titre": "Le seuil : quelle erreur préfères-tu ?",
+          "mots": 145,
+          "animations": 1
+        },
+        "arbre": {
+          "titre": "Un arbre qui s'explique",
+          "mots": 142,
+          "animations": 1
+        },
+        "personnes": {
+          "titre": "Quand on classe des personnes",
+          "mots": 136,
+          "animations": 1
+        },
+        "bilan": {
+          "titre": "Qui te classe, et dans quelle case ?",
+          "mots": 136,
+          "animations": 0
+        }
+      }
+    },
+    "ia-collective": {
+      "titre": "L'IA, fruit d'une intelligence collective",
+      "mots": 1099,
+      "animations": 3,
+      "etapes": {
+        "donnees": {
+          "titre": "Des milliards de pages",
+          "mots": 145,
+          "animations": 1
+        },
+        "recaptcha": {
+          "titre": "Un mot pour un livre",
+          "mots": 160,
+          "animations": 1
+        },
+        "annoter": {
+          "titre": "Étiqueter le monde",
+          "mots": 83,
+          "animations": 0
+        },
+        "preferer": {
+          "titre": "Préférer une réponse",
+          "mots": 160,
+          "animations": 1
+        },
+        "mediatrice": {
+          "titre": "L’IA médiatrice ?",
+          "mots": 82,
+          "animations": 0
+        },
+        "bilan": {
+          "titre": "Qui fait l'IA ?",
+          "mots": 203,
+          "animations": 0
+        }
+      }
+    },
+    "ia-creer": {
+      "titre": "Les IA qui créent",
+      "mots": 983,
+      "animations": 3,
+      "etapes": {
+        "bruit": {
+          "titre": "Du bruit à la forme",
+          "mots": 148,
+          "animations": 1
+        },
+        "image": {
+          "titre": "Une image qui sort du bruit",
+          "mots": 139,
+          "animations": 1
+        },
+        "musique": {
+          "titre": "Composer une mélodie",
+          "mots": 136,
+          "animations": 1
+        },
+        "auteur": {
+          "titre": "À qui appartient l'œuvre ?",
+          "mots": 105,
+          "animations": 0
+        },
+        "bilan": {
+          "titre": "Reconnaître une création d'IA",
+          "mots": 225,
+          "animations": 0
+        }
+      }
+    },
+    "ia-decident": {
+      "titre": "Les IA qui décident pour nous",
+      "mots": 873,
+      "animations": 3,
+      "etapes": {
+        "score": {
+          "titre": "Un score qui décide",
+          "mots": 142,
+          "animations": 1
+        },
+        "equite": {
+          "titre": "Juste, mais selon quelle définition ?",
+          "mots": 153,
+          "animations": 1
+        },
+        "controles": {
+          "titre": "Qui est contrôlé ?",
+          "mots": 145,
+          "animations": 1
+        },
+        "droit": {
+          "titre": "Le droit de comprendre",
+          "mots": 78,
+          "animations": 0
+        },
+        "bilan": {
+          "titre": "Cinq questions à poser à un algorithme qui décide",
+          "mots": 134,
+          "animations": 0
+        }
+      }
+    },
+    "ia-entendre": {
+      "titre": "Les IA qui entendent et parlent",
+      "mots": 1078,
+      "animations": 4,
+      "etapes": {
+        "nombres": {
+          "titre": "Le son en nombres",
+          "mots": 170,
+          "animations": 1
+        },
+        "spectre": {
+          "titre": "Voir le son",
+          "mots": 145,
+          "animations": 1
+        },
+        "reconnaitre": {
+          "titre": "Reconnaître une voyelle",
+          "mots": 146,
+          "animations": 1
+        },
+        "parler": {
+          "titre": "Faire parler une machine",
+          "mots": 136,
+          "animations": 1
+        },
+        "voix": {
+          "titre": "Ta voix, une donnée sensible",
+          "mots": 82,
+          "animations": 0
+        },
+        "bilan": {
+          "titre": "Les IA qui entendent et parlent, autour de toi",
+          "mots": 130,
+          "animations": 0
+        }
+      }
+    },
+    "ia-jouent": {
+      "titre": "Les IA qui jouent",
+      "mots": 1013,
+      "animations": 3,
+      "etapes": {
+        "arbre": {
+          "titre": "L’arbre des coups",
+          "mots": 151,
+          "animations": 1
+        },
+        "apprendre": {
+          "titre": "Apprendre en jouant",
+          "mots": 143,
+          "animations": 1
+        },
+        "go": {
+          "titre": "Le go et le hasard",
+          "mots": 185,
+          "animations": 1
+        },
+        "cartes-cachees": {
+          "titre": "Cartes cachées",
+          "mots": 73,
+          "animations": 0
+        },
+        "angles-morts": {
+          "titre": "Pas invincibles",
+          "mots": 65,
+          "animations": 0
+        },
+        "bilan": {
+          "titre": "Chercher ou apprendre",
+          "mots": 160,
+          "animations": 0
+        }
+      }
+    },
+    "ia-predire": {
+      "titre": "Les IA qui prédisent",
+      "mots": 933,
+      "animations": 3,
+      "etapes": {
+        "meteo": {
+          "titre": "Prévoir le temps",
+          "mots": 149,
+          "animations": 0
+        },
+        "consommation": {
+          "titre": "Prévoir la consommation",
+          "mots": 154,
+          "animations": 1
+        },
+        "correlation": {
+          "titre": "Prédire n’est pas expliquer",
+          "mots": 128,
+          "animations": 1
+        },
+        "police": {
+          "titre": "Prédire les délits ?",
+          "mots": 158,
+          "animations": 1
+        },
+        "bilan": {
+          "titre": "Questions à poser à une prédiction",
+          "mots": 122,
+          "animations": 0
+        }
+      }
+    },
+    "ia-recommander": {
+      "titre": "Les IA qui recommandent",
+      "mots": 1224,
+      "animations": 4,
+      "etapes": {
+        "voisins": {
+          "titre": "Les gens qui te ressemblent",
+          "mots": 144,
+          "animations": 1
+        },
+        "gouts": {
+          "titre": "Des goûts cachés",
+          "mots": 142,
+          "animations": 1
+        },
+        "objectif": {
+          "titre": "Ce qu'on optimise",
+          "mots": 142,
+          "animations": 1
+        },
+        "boucle": {
+          "titre": "La boucle de popularité",
+          "mots": 131,
+          "animations": 1
+        },
+        "bulle": {
+          "titre": "Une bulle autour de toi ?",
+          "mots": 107,
+          "animations": 0
+        },
+        "bilan": {
+          "titre": "Reprendre la main",
+          "mots": 295,
+          "animations": 0
+        }
+      }
+    },
+    "ia-surveiller": {
+      "titre": "Les IA qui surveillent",
+      "mots": 706,
+      "animations": 2,
+      "etapes": {
+        "fraude": {
+          "titre": "Repérer la fraude",
+          "mots": 156,
+          "animations": 1
+        },
+        "cameras": {
+          "titre": "Des caméras qui signalent",
+          "mots": 150,
+          "animations": 1
+        },
+        "interdits": {
+          "titre": "Ce que la loi interdit",
+          "mots": 70,
+          "animations": 0
+        },
+        "bilan": {
+          "titre": "Questions à poser à une surveillance",
+          "mots": 118,
+          "animations": 0
+        }
+      }
+    },
+    "ia-texte": {
+      "titre": "Les IA qui écrivent",
+      "mots": 1446,
+      "animations": 6,
+      "etapes": {
+        "prediction": {
+          "titre": "Deviner le mot suivant",
+          "mots": 159,
+          "animations": 1
+        },
+        "tokens": {
+          "titre": "Découper le texte en tokens",
+          "mots": 149,
+          "animations": 1
+        },
+        "plongements": {
+          "titre": "Les mots deviennent des points",
+          "mots": 138,
+          "animations": 1
+        },
+        "attention": {
+          "titre": "L'attention",
+          "mots": 131,
+          "animations": 1
+        },
+        "generation": {
+          "titre": "Écrire : un peu de hasard",
+          "mots": 134,
+          "animations": 1
+        },
+        "apprentissage": {
+          "titre": "Apprendre : des milliards de réglages",
+          "mots": 129,
+          "animations": 0
+        },
+        "fabrication": {
+          "titre": "Les coulisses : des humains et des machines",
+          "mots": 134,
+          "animations": 1
+        },
+        "bilan": {
+          "titre": "Et quand tu parles à un assistant ?",
+          "mots": 125,
+          "animations": 0
+        }
+      }
+    },
+    "ia-trompe": {
+      "titre": "Les IA qu'on trompe exprès",
+      "mots": 909,
+      "animations": 3,
+      "etapes": {
+        "pixels": {
+          "titre": "Quelques pixels",
+          "mots": 141,
+          "animations": 1
+        },
+        "monde-reel": {
+          "titre": "Dans le monde réel",
+          "mots": 79,
+          "animations": 0
+        },
+        "injection": {
+          "titre": "Des instructions cachées",
+          "mots": 128,
+          "animations": 1
+        },
+        "empoisonnement": {
+          "titre": "Empoisonner l’apprentissage",
+          "mots": 134,
+          "animations": 1
+        },
+        "defenses": {
+          "titre": "Se défendre",
+          "mots": 67,
+          "animations": 0
+        },
+        "bilan": {
+          "titre": "Trois façons de tromper une IA",
+          "mots": 135,
+          "animations": 0
+        }
+      }
+    },
+    "ia-voir": {
+      "titre": "Les IA qui voient",
+      "mots": 1028,
+      "animations": 4,
+      "etapes": {
+        "pixels": {
+          "titre": "Une image, ce sont des nombres",
+          "mots": 141,
+          "animations": 1
+        },
+        "filtres": {
+          "titre": "Des filtres pour voir les bords",
+          "mots": 141,
+          "animations": 1
+        },
+        "reseau": {
+          "titre": "Un réseau qui apprend ses filtres",
+          "mots": 161,
+          "animations": 1
+        },
+        "visages": {
+          "titre": "Quand l'image est un visage",
+          "mots": 203,
+          "animations": 1
+        },
+        "bilan": {
+          "titre": "Les IA qui voient, autour de toi",
+          "mots": 143,
+          "animations": 0
+        }
+      }
+    },
+    "libre": {
+      "titre": "Le logiciel libre et les communs numériques",
+      "mots": 1558,
+      "animations": 3,
+      "etapes": {
+        "code": {
+          "titre": "Le code source, la recette du programme",
+          "mots": 121,
+          "animations": 0
+        },
+        "libertes": {
+          "titre": "Quatre libertés, deux mouvements",
+          "mots": 154,
+          "animations": 1
+        },
+        "licences": {
+          "titre": "Les licences : ce que tu as le droit de faire",
+          "mots": 166,
+          "animations": 1
+        },
+        "fabrique": {
+          "titre": "Comment se fabrique un logiciel libre",
+          "mots": 111,
+          "animations": 0
+        },
+        "fragile": {
+          "titre": "Qui paie ? La brique qui tient tout",
+          "mots": 159,
+          "animations": 1
+        },
+        "communs": {
+          "titre": "Les communs au-delà du code",
+          "mots": 121,
+          "animations": 0
+        },
+        "debats": {
+          "titre": "Changements de licence, IA, sécurité : les débats",
+          "mots": 110,
+          "animations": 0
+        },
+        "histoire": {
+          "titre": "Qui a fait le libre ?",
+          "mots": 99,
+          "animations": 0
+        },
+        "bilan": {
+          "titre": "Ce qu'il faut retenir",
+          "mots": 180,
+          "animations": 0
+        }
+      }
+    },
+    "linux": {
+      "titre": "Linux : fichiers, droits, comptes et SSH",
+      "mots": 1841,
+      "animations": 8,
+      "etapes": {
+        "racine": {
+          "titre": "Tout part de la racine",
+          "mots": 174,
+          "animations": 1
+        },
+        "chemins": {
+          "titre": "Se déplacer : chemins absolus et relatifs",
+          "mots": 158,
+          "animations": 1
+        },
+        "comptes": {
+          "titre": "Comptes et groupes",
+          "mots": 181,
+          "animations": 1
+        },
+        "droits": {
+          "titre": "Les droits et leurs écritures",
+          "mots": 157,
+          "animations": 1
+        },
+        "qui-peut": {
+          "titre": "Qui peut faire quoi ?",
+          "mots": 151,
+          "animations": 1
+        },
+        "root-sudo": {
+          "titre": "root et sudo : administrer sans tout risquer",
+          "mots": 166,
+          "animations": 1
+        },
+        "ssh": {
+          "titre": "Se connecter à distance : SSH",
+          "mots": 178,
+          "animations": 1
+        },
+        "rebonds": {
+          "titre": "Rebondir de machine en machine",
+          "mots": 159,
+          "animations": 1
+        },
+        "bilan": {
+          "titre": "Ce qu'il faut retenir",
+          "mots": 184,
+          "animations": 0
+        }
+      }
+    },
+    "machine-pense": {
+      "titre": "Une machine peut-elle penser ?",
+      "mots": 836,
+      "animations": 3,
+      "etapes": {
+        "imitation": {
+          "titre": "Le jeu de l’imitation",
+          "mots": 82,
+          "animations": 0
+        },
+        "eliza": {
+          "titre": "L’illusion d’ELIZA",
+          "mots": 116,
+          "animations": 1
+        },
+        "chambre": {
+          "titre": "La chambre chinoise",
+          "mots": 134,
+          "animations": 1
+        },
+        "perroquets": {
+          "titre": "Des perroquets ?",
+          "mots": 139,
+          "animations": 1
+        },
+        "bilan": {
+          "titre": "Ce que la question demande vraiment",
+          "mots": 160,
+          "animations": 0
+        }
+      }
+    },
+    "materialite": {
+      "titre": "La matérialité du numérique",
+      "mots": 1125,
+      "animations": 5,
+      "etapes": {
+        "cables": {
+          "titre": "Où passe ton message ?",
+          "mots": 175,
+          "animations": 1
+        },
+        "centres": {
+          "titre": "L'usine à calcul",
+          "mots": 148,
+          "animations": 1
+        },
+        "telephone": {
+          "titre": "Ce que pèse un téléphone avant d'être allumé",
+          "mots": 126,
+          "animations": 1
+        },
+        "combien": {
+          "titre": "Une requête, combien ?",
+          "mots": 139,
+          "animations": 1
+        },
+        "apres": {
+          "titre": "Et après ?",
+          "mots": 138,
+          "animations": 1
+        },
+        "bilan": {
+          "titre": "Ce qu'il faut retenir",
+          "mots": 133,
+          "animations": 0
+        }
+      }
+    },
+    "objectifs-mal-poses": {
+      "titre": "Les objectifs mal posés",
+      "mots": 952,
+      "animations": 3,
+      "etapes": {
+        "souhait": {
+          "titre": "Un souhait exaucé à la lettre",
+          "mots": 92,
+          "animations": 0
+        },
+        "trombones": {
+          "titre": "Le maximiseur de trombones",
+          "mots": 135,
+          "animations": 1
+        },
+        "mesure": {
+          "titre": "Quand la mesure devient un objectif",
+          "mots": 139,
+          "animations": 1
+        },
+        "bateau": {
+          "titre": "Des IA qui trichent ?",
+          "mots": 137,
+          "animations": 1
+        },
+        "debat": {
+          "titre": "Un risque, lequel ?",
+          "mots": 83,
+          "animations": 0
+        },
+        "bilan": {
+          "titre": "Dire ce qu'on veut, vraiment",
+          "mots": 132,
+          "animations": 0
+        }
+      }
+    },
+    "ondes": {
+      "titre": "Les ondes : Wi-Fi, 4G, 5G",
+      "mots": 1796,
+      "animations": 5,
+      "etapes": {
+        "onde": {
+          "titre": "Une onde, c'est quoi ?",
+          "mots": 160,
+          "animations": 1
+        },
+        "modulation": {
+          "titre": "Mettre des bits sur une onde",
+          "mots": 173,
+          "animations": 1
+        },
+        "canaux": {
+          "titre": "Partager l'air : bandes et canaux",
+          "mots": 176,
+          "animations": 1
+        },
+        "ecouter": {
+          "titre": "Écouter avant de parler",
+          "mots": 176,
+          "animations": 1
+        },
+        "cellules": {
+          "titre": "Le réseau mobile : cellules et antennes",
+          "mots": 147,
+          "animations": 1
+        },
+        "frequences": {
+          "titre": "Qui attribue les fréquences ?",
+          "mots": 123,
+          "animations": 0
+        },
+        "position": {
+          "titre": "Ce que le réseau sait de ta position",
+          "mots": 107,
+          "animations": 0
+        },
+        "sante": {
+          "titre": "Les ondes et la santé",
+          "mots": 121,
+          "animations": 0
+        },
+        "bilan": {
+          "titre": "Ce qu'il faut retenir",
+          "mots": 235,
+          "animations": 0
+        }
+      }
+    },
+    "ordinateur": {
+      "titre": "Comment marche un ordinateur",
+      "mots": 1473,
+      "animations": 8,
+      "etapes": {
+        "binaire": {
+          "titre": "Tout est nombre",
+          "mots": 143,
+          "animations": 1
+        },
+        "transistor": {
+          "titre": "Le transistor, un interrupteur sans doigt",
+          "mots": 202,
+          "animations": 1
+        },
+        "portes": {
+          "titre": "Les portes logiques",
+          "mots": 116,
+          "animations": 1
+        },
+        "calcul": {
+          "titre": "Calculer : l'additionneur",
+          "mots": 121,
+          "animations": 1
+        },
+        "memoire": {
+          "titre": "Se souvenir : la mémoire",
+          "mots": 126,
+          "animations": 1
+        },
+        "horloge": {
+          "titre": "L'horloge",
+          "mots": 114,
+          "animations": 1
+        },
+        "processeur": {
+          "titre": "Le processeur : chercher, décoder, exécuter",
+          "mots": 126,
+          "animations": 1
+        },
+        "langages": {
+          "titre": "Du langage humain aux instructions",
+          "mots": 122,
+          "animations": 1
+        },
+        "bilan": {
+          "titre": "Et ton ordinateur à toi ?",
+          "mots": 132,
+          "animations": 0
+        }
+      }
+    },
+    "pagerank": {
+      "titre": "PageRank : les liens comme des votes",
+      "mots": 1217,
+      "animations": 3,
+      "etapes": {
+        "voix": {
+          "titre": "Un lien, une voix ?",
+          "mots": 173,
+          "animations": 1
+        },
+        "surfeur": {
+          "titre": "Le surfeur aléatoire",
+          "mots": 165,
+          "animations": 1
+        },
+        "ferme": {
+          "titre": "Les fermes de liens",
+          "mots": 153,
+          "animations": 1
+        },
+        "avant": {
+          "titre": "Bien avant Google",
+          "mots": 247,
+          "animations": 0
+        },
+        "concurrence": {
+          "titre": "Un classement, des milliards en jeu",
+          "mots": 75,
+          "animations": 0
+        },
+        "bilan": {
+          "titre": "Et aujourd'hui ?",
+          "mots": 147,
+          "animations": 0
+        }
+      }
+    },
+    "regards-ailleurs": {
+      "titre": "Des regards venus d'ailleurs",
+      "mots": 856,
+      "animations": 1,
+      "etapes": {
+        "ubuntu": {
+          "titre": "Je suis parce que nous sommes",
+          "mots": 125,
+          "animations": 0
+        },
+        "cosmotechniques": {
+          "titre": "Plusieurs techniques, plusieurs mondes",
+          "mots": 104,
+          "animations": 0
+        },
+        "donnees": {
+          "titre": "À qui sont les données ?",
+          "mots": 163,
+          "animations": 1
+        },
+        "extraction": {
+          "titre": "Ce que l’IA prend",
+          "mots": 111,
+          "animations": 0
+        },
+        "bilan": {
+          "titre": "Élargir les questions",
+          "mots": 150,
+          "animations": 0
+        }
+      }
+    },
+    "sagesse-des-foules": {
+      "titre": "La sagesse des foules",
+      "mots": 968,
+      "animations": 4,
+      "etapes": {
+        "boeuf": {
+          "titre": "Le bœuf de Galton",
+          "mots": 146,
+          "animations": 1
+        },
+        "erreur-commune": {
+          "titre": "Une erreur partagée",
+          "mots": 126,
+          "animations": 1
+        },
+        "jury": {
+          "titre": "Le jury de Condorcet",
+          "mots": 142,
+          "animations": 1
+        },
+        "cascade": {
+          "titre": "Quand on se copie",
+          "mots": 152,
+          "animations": 1
+        },
+        "bilan": {
+          "titre": "Faire confiance à la foule ?",
+          "mots": 198,
+          "animations": 0
+        }
+      }
+    },
+    "savoirs": {
+      "titre": "Savoirs : à qui appartient la connaissance ?",
+      "mots": 1424,
+      "animations": 4,
+      "etapes": {
+        "voyage": {
+          "titre": "Le voyage d'un article",
+          "mots": 144,
+          "animations": 1
+        },
+        "qui-paie": {
+          "titre": "Payer pour lire, payer pour publier",
+          "mots": 133,
+          "animations": 1
+        },
+        "deposer": {
+          "titre": "Le droit de déposer ses articles",
+          "mots": 172,
+          "animations": 1
+        },
+        "sud": {
+          "titre": "Le savoir vu du Sud",
+          "mots": 130,
+          "animations": 0
+        },
+        "sci-hub": {
+          "titre": "Sci-Hub et Alexandra Elbakyan",
+          "mots": 97,
+          "animations": 0
+        },
+        "ombre": {
+          "titre": "Bibliothèques de l'ombre et IA",
+          "mots": 76,
+          "animations": 0
+        },
+        "communs": {
+          "titre": "Les communs de la connaissance",
+          "mots": 156,
+          "animations": 1
+        },
+        "bilan": {
+          "titre": "Ce qu'il faut retenir",
+          "mots": 214,
+          "animations": 0
+        }
+      }
+    },
+    "se-proteger": {
+      "titre": "Se protéger : mots de passe, hameçonnage, chiffrement, mises à jour",
+      "mots": 1786,
+      "animations": 8,
+      "etapes": {
+        "mot-de-passe": {
+          "titre": "Ton mot de passe",
+          "mots": 165,
+          "animations": 1
+        },
+        "comptes": {
+          "titre": "Tes comptes : quand les mots de passe fuient",
+          "mots": 169,
+          "animations": 1
+        },
+        "double-authentification": {
+          "titre": "Double authentification et passkeys",
+          "mots": 150,
+          "animations": 1
+        },
+        "arnaques": {
+          "titre": "Hameçonnage et arnaques",
+          "mots": 155,
+          "animations": 1
+        },
+        "chiffrer": {
+          "titre": "Chiffrer : plus de deux mille ans d'histoire",
+          "mots": 139,
+          "animations": 1
+        },
+        "cle-publique": {
+          "titre": "La clé publique : un secret partagé en public",
+          "mots": 154,
+          "animations": 1
+        },
+        "qui-voit": {
+          "titre": "Qui voit quoi ?",
+          "mots": 163,
+          "animations": 1
+        },
+        "mises-a-jour": {
+          "titre": "Mettre à jour et sauvegarder",
+          "mots": 165,
+          "animations": 1
+        },
+        "bilan": {
+          "titre": "Ce qu'il faut retenir",
+          "mots": 212,
+          "animations": 0
+        }
+      }
+    },
+    "sous-reseaux": {
+      "titre": "Découper un réseau en sous-réseaux",
+      "mots": 946,
+      "animations": 4,
+      "etapes": {
+        "parts-egales": {
+          "titre": "Couper en parts égales",
+          "mots": 161,
+          "animations": 1
+        },
+        "vlsm": {
+          "titre": "Des parts à la bonne taille",
+          "mots": 163,
+          "animations": 1
+        },
+        "exercices": {
+          "titre": "Exercices corrigés",
+          "mots": 121,
+          "animations": 1
+        },
+        "ipv6": {
+          "titre": "Et en IPv6 ?",
+          "mots": 132,
+          "animations": 1
+        },
+        "bilan": {
+          "titre": "Ce qu'il faut retenir",
+          "mots": 157,
+          "animations": 0
+        }
+      }
+    },
+    "surveillance-vie-privee": {
+      "titre": "Surveillance et vie privée",
+      "mots": 786,
+      "animations": 3,
+      "etapes": {
+        "panoptique": {
+          "titre": "Le panoptique",
+          "mots": 129,
+          "animations": 1
+        },
+        "rien-a-cacher": {
+          "titre": "« Je n’ai rien à cacher »",
+          "mots": 89,
+          "animations": 0
+        },
+        "unique": {
+          "titre": "Unique dans la foule",
+          "mots": 114,
+          "animations": 1
+        },
+        "metadonnees": {
+          "titre": "Rien que des métadonnées",
+          "mots": 105,
+          "animations": 1
+        },
+        "bilan": {
+          "titre": "Ce que protège la vie privée",
+          "mots": 140,
+          "animations": 0
+        }
+      }
+    },
+    "technique-neutre": {
+      "titre": "La technique est-elle neutre ?",
+      "mots": 1118,
+      "animations": 4,
+      "etapes": {
+        "kranzberg": {
+          "titre": "Ni bonne, ni mauvaise, ni neutre",
+          "mots": 98,
+          "animations": 0
+        },
+        "artefacts": {
+          "titre": "Les objets font-ils de la politique ?",
+          "mots": 128,
+          "animations": 1
+        },
+        "code": {
+          "titre": "Le code est la loi",
+          "mots": 130,
+          "animations": 1
+        },
+        "jevons": {
+          "titre": "Plus efficace, plus consommé",
+          "mots": 129,
+          "animations": 1
+        },
+        "collingridge": {
+          "titre": "Trop tôt pour savoir, trop tard pour changer",
+          "mots": 158,
+          "animations": 1
+        },
+        "mcluhan": {
+          "titre": "Le médium est le message",
+          "mots": 92,
+          "animations": 0
+        },
+        "bilan": {
+          "titre": "Questions à poser à une technique",
+          "mots": 146,
+          "animations": 0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,98 @@
+---
+// Un parcours guidé : ses haltes dans l'ordre, la durée de chacune, ce qu'on
+// y gagne. Données et durées : src/data/parcours.ts. Les liens portent
+// ?parcours=<id> : le module affiche alors un bandeau « halte n sur N »
+// (composant BandeauParcours).
+import Base from '../../layouts/Base.astro';
+import {
+  PARCOURS, type Halte, type Parcours, duree, dureeParcours, etapesHalte, lienHalte, minutesHalte, titreModule,
+} from '../../data/parcours';
+
+export function getStaticPaths() {
+  return PARCOURS.map((p) => ({ params: { id: p.id }, props: { parcours: p } }));
+}
+
+const { parcours } = Astro.props as { parcours: Parcours };
+const p = parcours;
+
+// Haltes regroupées par intertitre consécutif (thèmes du programme pour la SNT).
+const groupes: { titre?: string; haltes: { h: Halte; n: number }[] }[] = [];
+p.haltes.forEach((h, i) => {
+  const dernier = groupes[groupes.length - 1];
+  if (dernier && dernier.titre === h.groupe) dernier.haltes.push({ h, n: i + 1 });
+  else groupes.push({ titre: h.groupe, haltes: [{ h, n: i + 1 }] });
+});
+const avecGroupes = groupes.some((g) => g.titre);
+const H = avecGroupes ? 'h3' : 'h2';
+const idGroupe = (i: number) => `groupe-${i + 1}`;
+---
+<Base title={`${p.titre} · Parcours guidé`} description={`${p.resume} Durée : ${dureeParcours(p)}.`}>
+  <p class="tag" data-pagefind-ignore><a href="/parcours/">Parcours guidés</a></p>
+  <h1>{p.titre}</h1>
+  <p class="meta"><span>⏱ {dureeParcours(p)} de lecture au niveau 🟢</span> · <span>{p.haltes.length} haltes</span></p>
+  <p class="chapo">{p.resume}</p>
+  <p class="public"><strong>Pour qui :</strong> {p.public}</p>
+  <p><a class="commencer" href={lienHalte(p.haltes[0], p.id)}>Commencer le parcours →</a></p>
+
+  {groupes.map((g, gi) => (
+    <section class="groupe" aria-labelledby={g.titre ? idGroupe(gi) : undefined}>
+      {g.titre && <h2 id={idGroupe(gi)}>{g.titre}</h2>}
+      <ol class="haltes" start={g.haltes[0].n}>
+        {g.haltes.map(({ h, n }) => {
+          const etapes = etapesHalte(h, p.id);
+          return (
+            <li class="halte">
+              <span class="numero" aria-hidden="true">{n}</span>
+              <H class="titre-halte">
+                <a href={lienHalte(h, p.id)}>{titreModule(h.module)}</a>
+              </H>
+              <p class="duree">⏱ {duree(minutesHalte(h))} · {etapes.length === 0 ? 'module entier' : etapes.length === 1 ? 'une étape' : `${etapes.length} étapes`}</p>
+              <p>{h.pourquoi}</p>
+              {etapes.length > 0 && (
+                <ul class="etapes">
+                  {etapes.map((e) => <li><a href={e.lien}>{e.titre}</a></li>)}
+                </ul>
+              )}
+            </li>
+          );
+        })}
+      </ol>
+    </section>
+  ))}
+
+  {p.ensuite && (
+    <p class="ensuite"><strong>Et après ?</strong> <a href={p.ensuite.lien}>{p.ensuite.texte}</a></p>
+  )}
+  <p class="note">
+    Durées : lecture au niveau 🟢 à 200 mots par minute, plus 2 minutes par animation, sans les encarts repliés ;
+    comptez davantage aux niveaux 🟡 et 🔴. <a href="/parcours/">Tous les parcours</a>
+  </p>
+</Base>
+
+<style>
+  .tag a { color: inherit; }
+  .meta { margin: 0 0 1rem; font-family: var(--police-pixel); font-size: 0.8rem; color: var(--muted); }
+  .chapo { font-size: 1.15rem; max-width: var(--mesure); }
+  .public, .note, .ensuite { max-width: var(--mesure); }
+  .public, .note { color: var(--muted); font-size: 0.95rem; }
+  .commencer {
+    display: inline-block; padding: 0.45rem 0.9rem; border: 2px solid var(--fg); border-radius: 0.7rem;
+    background: var(--soleil); color: var(--sur-soleil); font-weight: 700; text-decoration: none; box-shadow: var(--ombre);
+  }
+  .commencer:hover, .commencer:focus-visible { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--fg); }
+  .groupe { margin-top: 2rem; }
+  .groupe h2 { margin-bottom: 0.6rem; }
+  .haltes { list-style: none; padding: 0; margin: 1rem 0 0; max-width: var(--mesure); }
+  .halte { position: relative; padding: 0 0 1.4rem 3rem; border-left: 2px dashed var(--border); margin-left: 1rem; }
+  .halte:last-child { border-left-color: transparent; }
+  .numero {
+    position: absolute; left: -1.05rem; top: 0; width: 2rem; height: 2rem; display: grid; place-items: center;
+    border: 2px solid var(--fg); border-radius: 50%; background: var(--card); font-family: var(--police-pixel); font-size: 0.85rem;
+  }
+  .titre-halte { margin: 0.1rem 0 0.2rem; font-size: 1.2rem; }
+  .duree { margin: 0 0 0.4rem; font-size: 0.9rem; color: var(--muted); }
+  .halte p { margin-top: 0; }
+  .etapes { margin: 0; padding-left: 1.2rem; }
+  .etapes li { margin-bottom: 0.2rem; }
+  .ensuite { margin-top: 2rem; }
+</style>

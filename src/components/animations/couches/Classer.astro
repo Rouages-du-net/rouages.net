@@ -1,0 +1,91 @@
+---
+// Exercice « Range dans la bonne couche » (module Les couches du réseau) :
+// un élément à la fois (câble, adresse MAC, port, TLS…), on choisit sa couche
+// OSI, la correction explique. Plusieurs réponses sont acceptées quand il n'y a
+// pas de case nette (Wi-Fi, ARP, TLS). Pas de score : un récapitulatif.
+// Données : src/lib/couches.ts (testé). Sources : docs/sources/couches.md.
+import { COUCHES_OSI, ELEMENTS, ecrireAccepte } from '../../../lib/couches';
+---
+<div class="anim classer" data-classer data-elements={JSON.stringify(ELEMENTS)}>
+  <div class="anim-repli">
+    <p>Chaque élément, sa couche et pourquoi :</p>
+    <ul>
+      {ELEMENTS.map((e) => <li><strong>{e.nom}</strong> : {ecrireAccepte(e.accepte)}. {e.explication}</li>)}
+    </ul>
+  </div>
+  <div class="anim-scene" hidden>
+    <div class="anim-cadre">
+      <p class="question"><span class="anim-compteur" data-compteur></span> Dans quelle couche ranges-tu : <strong data-nom></strong> ?</p>
+      <div class="couches" role="group" aria-label="Couches du modèle OSI">
+        {COUCHES_OSI.map((c) => <button type="button" class="anim-bouton" data-couche={c.n}>{c.n} · {c.nom}</button>)}
+      </div>
+      <p class="anim-legende" aria-live="polite" data-correction></p>
+      <div class="anim-commandes">
+        <button type="button" class="principal" data-action="element-suivant" disabled>Élément suivant →</button>
+        <button type="button" data-action="reprendre">↺ Recommencer</button>
+      </div>
+      <ol class="recap" data-recap></ol>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { activerScene } from '../../../lib/pasapas';
+  import { corriger, ecrireAccepte, type Element } from '../../../lib/couches';
+
+  document.querySelectorAll<HTMLElement>('[data-classer]').forEach((racine) => {
+    activerScene(racine);
+    const elements: Element[] = JSON.parse(racine.dataset.elements!);
+    const nom = racine.querySelector<HTMLElement>('[data-nom]')!;
+    const compteur = racine.querySelector<HTMLElement>('[data-compteur]')!;
+    const correction = racine.querySelector<HTMLElement>('[data-correction]')!;
+    const recap = racine.querySelector<HTMLElement>('[data-recap]')!;
+    const suivant = racine.querySelector<HTMLButtonElement>('[data-action="element-suivant"]')!;
+    const boutons = [...racine.querySelectorAll<HTMLButtonElement>('[data-couche]')];
+    let i = 0;
+
+    function montrer() {
+      const e = elements[i];
+      compteur.textContent = `${i + 1} / ${elements.length}`;
+      nom.textContent = e.nom;
+      correction.textContent = '';
+      delete correction.dataset.verdict;
+      boutons.forEach((b) => { b.disabled = false; b.removeAttribute('aria-pressed'); });
+      suivant.disabled = true;
+      suivant.textContent = i + 1 < elements.length ? 'Élément suivant →' : 'Terminé';
+    }
+
+    boutons.forEach((b) => b.addEventListener('click', () => {
+      const e = elements[i];
+      const n = Number(b.dataset.couche);
+      const { verdict, explication } = corriger(e.id, n);
+      boutons.forEach((x) => { x.disabled = true; });
+      b.setAttribute('aria-pressed', 'true');
+      correction.dataset.verdict = verdict;
+      correction.textContent = `${verdict === 'juste' ? '✓ Oui.' : '✗ Non.'} ${explication}`;
+      const li = document.createElement('li');
+      li.dataset.verdict = verdict;
+      li.textContent = `${verdict === 'juste' ? '✓' : '✗'} ${e.nom} : ta réponse, ${n} ; attendu : ${ecrireAccepte(e.accepte)}`;
+      recap.append(li);
+      suivant.disabled = i + 1 >= elements.length;
+      if (i + 1 >= elements.length) suivant.textContent = 'Terminé : relis le récapitulatif';
+    }));
+
+    suivant.addEventListener('click', () => { if (i + 1 < elements.length) { i++; montrer(); boutons[0].focus(); } });
+    racine.querySelector('[data-action="reprendre"]')!.addEventListener('click', () => { i = 0; recap.replaceChildren(); montrer(); });
+    montrer();
+  });
+</script>
+
+<style>
+  .question { margin: 0 0 0.6rem; font-size: 1.05rem; }
+  .question .anim-compteur { margin-right: 0.4rem; }
+  .couches { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 0.4rem; }
+  .couches [aria-pressed='true'] { background: var(--soleil); color: var(--sur-soleil); opacity: 1; }
+  /* Boutons désactivés : lisibles (pas d'opacité qui casse le contraste). */
+  .couches button:disabled { opacity: 1; color: var(--muted); border-style: dashed; }
+  .couches button[aria-pressed='true']:disabled { color: var(--sur-soleil); border-style: solid; }
+  [data-correction][data-verdict='juste']::first-letter, .recap [data-verdict='juste'] { color: var(--ill-secret-b); }
+  [data-correction][data-verdict='faux']::first-letter, .recap [data-verdict='faux'] { color: var(--accent-2); }
+  .recap { margin: 0.6rem 0 0; padding-left: 1.3rem; font-size: 0.92rem; }
+</style>

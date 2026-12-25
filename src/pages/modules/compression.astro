@@ -1,0 +1,567 @@
+---
+import EnConstruction from '../../components/EnConstruction.astro';
+import Base from '../../layouts/Base.astro';
+import Etape from '../../components/Etape.astro';
+import Terme from '../../components/Terme.astro';
+import SelecteurNiveau from '../../components/SelecteurNiveau.astro';
+import Sources from '../../components/Sources.astro';
+import MiseAJour from '../../components/MiseAJour.astro';
+import Frise from '../../components/Frise.astro';
+import ModeLecture from '../../components/ModeLecture.astro';
+import EnBref from '../../components/EnBref.astro';
+import TesteToi from '../../components/TesteToi.astro';
+import Tailles from '../../components/animations/compression/Tailles.astro';
+import Plages from '../../components/animations/compression/Plages.astro';
+import Dictionnaire from '../../components/animations/compression/Dictionnaire.astro';
+import Huffman from '../../components/animations/compression/Huffman.astro';
+import Pigeonnier from '../../components/animations/compression/Pigeonnier.astro';
+import Jpeg from '../../components/animations/compression/Jpeg.astro';
+import Video from '../../components/animations/compression/Video.astro';
+
+// Faits sourcés : docs/sources/compression.md. Calculs : src/lib/compression.ts.
+const etapes = [
+  { ancre: 'pourquoi', court: 'Pourquoi compresser ?' },
+  { ancre: 'repetitions', court: 'Les répétitions' },
+  { ancre: 'dictionnaire', court: 'Le dictionnaire' },
+  { ancre: 'huffman', court: 'Des codes courts' },
+  { ancre: 'limite', court: 'On ne peut pas tout compresser' },
+  { ancre: 'perte', court: 'Avec perte : l’œil' },
+  { ancre: 'son-video', court: 'Le son et la vidéo' },
+  { ancre: 'quotidien', court: 'Autour de toi' },
+  { ancre: 'bilan', court: 'Ce qu’il faut retenir', pastille: '✓' },
+];
+---
+<Base
+  title="Faire tenir plus dans moins : la compression"
+  description="Comment une photo, une chanson ou une page web rétrécissent : répétitions, dictionnaire de Lempel et Ziv, codes de Huffman, la limite de Shannon, puis JPEG, MP3 et la vidéo, qui jettent ce que l'œil et l'oreille ne remarquent pas. Avec des animations qui compressent pour de vrai."
+>
+  <p class="tag" data-pagefind-ignore>Comment ça marche<EnConstruction /></p>
+  <h1>Faire tenir plus dans moins : la compression</h1>
+  <MiseAJour date="2026-12-24" />
+  <p class="chapo seulement-debut">
+    Brute, une photo de 12 mégapixels pèserait 36 mégaoctets. Celle que tu envoies en pèse quelques-uns.
+    Où sont passés les autres ? Personne ne les a volés : on les a fait tenir dans moins de place. Parfois sans
+    rien perdre, parfois en jetant ce que tes yeux et tes oreilles ne remarquent pas. Tu vas compresser un texte,
+    construire un code secret très efficace, buter sur une limite mathématique, puis abîmer une image exprès.
+  </p>
+
+  <EnBref>
+    <p>
+      Compresser, c'est écrire la même information avec moins de bits. Sans perte, on traque ce qui se répète
+      et ce qui revient souvent : on retrouve alors exactement le fichier de départ. Mais aucune méthode ne
+      peut tout raccourcir, et un fichier déjà compressé ne rétrécit plus. Avec perte, on va plus loin en
+      jetant ce que l'œil et l'oreille ne remarquent pas : c'est le cas des photos, de la musique et de la
+      vidéo. Le module finit par la compression que tu utilises sans le savoir, à commencer par cette page.
+    </p>
+    <ol start="0">
+      <li><a href="#pourquoi">Pourquoi compresser ?</a> : combien pèsent une photo, une chanson ou une page avant et après compression ?</li>
+      <li><a href="#repetitions">Les répétitions</a> : comment écrire plus court ce qui se répète à la suite ?</li>
+      <li><a href="#dictionnaire">Le dictionnaire : réutiliser ce qui est déjà écrit</a> : comment remplacer un mot déjà vu par un renvoi en arrière ?</li>
+      <li><a href="#huffman">Des codes courts pour les lettres fréquentes</a> : pourquoi donner moins de bits aux lettres les plus courantes ?</li>
+      <li><a href="#limite">On ne peut pas tout compresser</a> : pourquoi aucune méthode sans perte ne peut raccourcir tous les fichiers ?</li>
+      <li><a href="#perte">Avec perte : ce que l'œil ne remarque pas</a> : que jette une photo JPEG, et pourquoi ne le vois-tu presque pas ?</li>
+      <li><a href="#son-video">Le son et la vidéo</a> : que jettent un MP3 et une vidéo, et pourquoi ?</li>
+      <li><a href="#quotidien">La compression autour de toi</a> : où la croises-tu tous les jours, et qui en a décidé les règles ?</li>
+    </ol>
+  </EnBref>
+
+  <div class="reglages" data-pagefind-ignore>
+    <SelecteurNiveau />
+    <ModeLecture />
+    <p class="tag" data-pagefind-ignore>Choisis ton niveau et ta façon de lire : tu peux en changer à tout moment.</p>
+  </div>
+
+  <Frise etapes={etapes} />
+
+  <!-- Étape 0 -->
+  <Etape numero={0} titre="Pourquoi compresser ?" ancre="pourquoi">
+    <div slot="observer">
+      <p>
+        Choisis un objet (une photo, une chanson, une page de ce site), puis fais glisser le débit de ta
+        connexion. Compare les deux barres : en haut la taille brute, en bas la taille compressée. Lis la
+        légende : à faible débit, la différence se compte en secondes, voire en minutes.
+      </p>
+    </div>
+    <Tailles slot="animation" />
+    <p slot="decouverte">
+      Une photo, c'est une grille de pixels, et chaque pixel prend 3 <Terme id="octet">octets</Terme> (rouge,
+      vert, bleu). Une photo de 12 millions de pixels ferait donc 36 mégaoctets. Une chanson de 3 minutes,
+      environ 32. Ta galerie de photos remplirait vite ton téléphone, et chaque envoi prendrait une
+      éternité. La <Terme id="compression">compression</Terme> les fait tenir dans 10 fois moins de place,
+      parfois bien plus.
+    </p>
+    <p slot="curieux">
+      Les tailles brutes se calculent. Le son d'un CD, c'est 44 100 mesures par seconde, sur 2 canaux, de
+      2 octets chacune : 176 400 octets par seconde (voir <a href="/modules/ia-entendre/">Les IA qui entendent
+      et parlent</a>). Compressé en MP3, le même son prend environ dix fois moins de place, selon l'institut
+      allemand qui l'a mis au point. Pour une photo, la norme JPEG vise 1,5 à 2 <Terme id="bit">bits</Terme>
+      par pixel pour un résultat « souvent impossible à distinguer de l'original », au lieu de 24.
+    </p>
+    <p slot="ingenieur">
+      On distingue la compression <strong>sans perte</strong> (on retrouve exactement les mêmes octets : texte,
+      programmes, PNG, ZIP) et la compression <strong>avec perte</strong> (on retrouve un fichier différent mais
+      jugé équivalent par l'œil ou l'oreille : JPEG, MP3, vidéo). La page « Binaire, octal, hexadécimal » de ce
+      site fait 99 186 octets de <Terme id="html">HTML</Terme> ; le <Terme id="serveur">serveur</Terme> l'envoie
+      compressée en 20 823 octets (mesure du 24 décembre 2026, voir la dernière étape).
+    </p>
+    <p slot="mythes">
+      <strong>« Compresser, c'est forcément abîmer. »</strong> Non : un fichier ZIP ou une page web
+      compressée redonnent exactement les mêmes octets. Seules certaines méthodes, conçues pour les images,
+      les sons et les vidéos, jettent volontairement de l'information.
+    </p>
+    <p slot="retenir">
+      Brutes, les photos, les sons et les vidéos sont énormes. Compresser, c'est écrire la même
+      information avec moins de bits : sans perte, on retrouve exactement l'original ; avec perte, on
+      obtient une copie que l'œil ou l'oreille jugent presque identique.
+    </p>
+  </Etape>
+
+  <!-- Étape 1 -->
+  <Etape numero={1} titre="Les répétitions" ancre="repetitions">
+    <div slot="observer">
+      <p>
+        Tape un texte ou choisis un exemple, puis avance avec « Suivant ». Chaque plage de caractères identiques
+        devient un nombre suivi du caractère. Compare à la fin la taille avant et après. Essaie ensuite
+        « Mot ordinaire » : sans répétitions, le résultat est deux fois plus long.
+      </p>
+    </div>
+    <Plages slot="animation" />
+    <p slot="decouverte">
+      Pour dicter « AAAAAAAA », tu ne dis pas huit fois « A » : tu dis « huit A ». C'est toute l'idée du
+      codage par plages. Sur une page de fax, presque tout est blanc : au lieu d'envoyer chaque point, on
+      envoie « 10 blancs, 4 noirs, 12 blancs… ». Mais sur un mot sans répétition, comme « banane », l'astuce
+      fait l'inverse : « 1b1a1n1a1n1e », deux fois plus long.
+    </p>
+    <p slot="curieux">
+      Les fax du « groupe 3 », normalisés par le CCITT (aujourd'hui l'UIT-T, l'organisme international des
+      télécommunications), découpent chaque ligne de 1 728 points en plages blanches et noires, qui alternent. Ils ne
+      transmettent que la longueur de chaque plage. Et ces longueurs n'ont pas toutes un code de même taille :
+      une plage noire d'un seul point s'écrit en 3 bits, une plage blanche vide en 8. Des codes de longueurs
+      différentes : une idée qu'on retrouvera à l'étape des codes de Huffman.
+    </p>
+    <p slot="ingenieur">
+      En anglais, c'est le <em>run-length encoding</em> (RLE). La recommandation UIT-T T.4 commence chaque
+      ligne par une plage blanche (de longueur zéro si la ligne commence par du noir) ; les plages de 0 à 63
+      points ont un code « terminal », les plus longues un code de « constitution » suivi d'un code terminal,
+      avec des tables différentes pour le blanc et le noir. Dans l'animation, on compte plus simplement une case
+      pour le compte et une pour le caractère.
+    </p>
+    <div slot="histoire">
+      <p>
+        Joan L. Mitchell, physicienne entrée chez IBM en 1974, a participé à la mise au point de la norme de
+        compression des fax du groupe 3 en 1978-1979. Quelques années plus tard, de 1987 à 1994, elle fait
+        partie du comité international qui crée le JPEG, dont elle est l'éditrice de la première partie
+        (voir l'étape « Avec perte »).
+      </p>
+    </div>
+    <p slot="retenir">
+      Le codage par plages remplace une suite de caractères identiques par leur nombre. Il marche très
+      bien quand les répétitions se suivent (une page de fax presque blanche), mais il allonge un texte
+      sans répétitions.
+    </p>
+  </Etape>
+
+  <!-- Étape 2 -->
+  <Etape numero={2} titre="Le dictionnaire : réutiliser ce qui est déjà écrit" ancre="dictionnaire">
+    <div slot="observer">
+      <p>
+        Avance jeton par jeton avec « Suivant ». Quand un morceau a déjà été écrit plus tôt, il est encadré en
+        pointillés et remplacé par une référence ‹recul,longueur› : « recule de tant, recopie tant de
+        caractères ». Essaie « Tic tac » : une seule référence recopie presque tout le texte, parce qu'elle a
+        le droit de recopier ce qu'elle est en train d'écrire.
+      </p>
+    </div>
+    <Dictionnaire slot="animation" />
+    <p slot="decouverte">
+      « Un chasseur sachant chasser sait chasser sans son chien » : les mêmes morceaux reviennent sans cesse,
+      mais pas à la suite. L'astuce : quand un morceau a déjà été écrit, on le remplace par un renvoi, du genre
+      « recule de 17 lettres et recopie-en 7 ». Celui qui décompresse n'a qu'à suivre les renvois pour
+      retrouver le texte exact.
+    </p>
+    <p slot="curieux">
+      C'est l'idée d'Abraham Lempel et Jacob Ziv, deux chercheurs du Technion, l'institut de technologie
+      d'Israël, publiée en 1977. Leur méthode, appelée LZ77 (leurs initiales et l'année), n'a besoin
+      d'aucune connaissance préalable du texte : elle se fabrique son « dictionnaire » au fil de la lecture.
+      Une seconde méthode suit en 1978 (LZ78), et une variante de Terry Welch (LZW, 1984) se répand
+      partout, notamment dans les images GIF.
+    </p>
+    <p slot="ingenieur">
+      Le format <Terme id="lz77">DEFLATE</Terme> (RFC 1951, celui de ZIP, gzip et PNG) cherche les répétitions dans
+      les 32 768 octets précédents, avec des longueurs de 3 à 258 octets. L'animation suit la même règle, en
+      gloutonne : à chaque position, la plus longue répétition trouvée. Elle compte simplement 1 octet par lettre
+      et 2 par référence ; DEFLATE code ensuite lettres, longueurs et reculs avec des codes de Huffman (étape
+      suivante). Brotli (RFC 7932) ajoute un dictionnaire de mots courants fourni d'avance.
+    </p>
+    <div slot="histoire">
+      <p>
+        Jacob Ziv, né en 1931 à Tibériade, spécialiste de la théorie de l'information, et Abraham Lempel,
+        informaticien, se sont associés parce que leurs savoirs se complétaient. Ils cherchaient une méthode
+        qui marche sur n'importe quelles données et approche la meilleure compression possible. En 2004, l'IEEE
+        a fait de leur algorithme un « jalon » de l'histoire de l'ingénierie ; Ziv a reçu sa médaille d'honneur
+        en 2021, et il est mort en mars 2023, à 91 ans.
+      </p>
+    </div>
+    <div slot="decide">
+      <p>
+        Sperry Rand, l'employeur de Lempel aux États-Unis, a fait breveter un circuit qui réalisait LZ78, puis la
+        variante de Welch. Ce brevet sur LZW, utilisé par les images GIF, a poussé des développeur·ses à créer
+        un format d'image « libre de brevets » : PNG, publié en RFC en 1997. PNG utilise DEFLATE, choisi
+        justement parce qu'on pouvait l'implémenter sans brevet.
+      </p>
+    </div>
+    <p slot="mythes">
+      <strong>« Un logiciel de compression a un dictionnaire de tous les mots. »</strong> Pas LZ77 : son
+      dictionnaire, c'est le texte déjà lu. C'est pour cela qu'il marche aussi sur une image, un programme ou
+      une langue qu'il n'a jamais vue.
+    </p>
+    <p slot="retenir">
+      Les méthodes de Lempel et Ziv remplacent un morceau déjà écrit par un renvoi en arrière (« recule de
+      tant, recopie tant »). Le dictionnaire, c'est le texte lui-même : la méthode marche sur toutes les
+      données, et elle est au cœur de ZIP, gzip et PNG.
+    </p>
+  </Etape>
+
+  <!-- Étape 3 -->
+  <Etape numero={3} titre="Des codes courts pour les lettres fréquentes" ancre="huffman">
+    <div slot="observer">
+      <p>
+        Avance avec « Suivant » : à chaque pas, les deux arbres les plus légers (entourés en couleur) sont
+        réunis sous un nouveau nœud. À la fin, lis le code de chaque lettre en descendant de la racine : 0 à
+        gauche, 1 à droite. Remarque que la lettre la plus fréquente a le code le plus court. Compare le total
+        à 8 bits par lettre, puis essaie « 8 lettres différentes », où toutes sont aussi fréquentes.
+      </p>
+    </div>
+    <Huffman slot="animation" />
+    <p slot="decouverte">
+      En informatique, chaque lettre prend souvent 8 bits, qu'elle soit fréquente ou rare. C'est du
+      gâchis : certaines lettres reviennent bien plus souvent que d'autres. En anglais, le « e » représente
+      environ 12 lettres sur 100, le « q » presque aucune. Le morse avait déjà
+      compris : le « e » s'écrit d'un seul point, le « q » de quatre signes. Le codage de Huffman fait pareil
+      avec des 0 et des 1, de la meilleure façon possible.
+    </p>
+    <p slot="curieux">
+      La recette est simple. On compte les lettres. On réunit les deux plus rares sous un nœud, qui pèse
+      leur total, et on recommence jusqu'à n'avoir qu'un arbre. Les lettres fréquentes finissent près de la
+      racine, avec des codes courts. Et aucun code n'est le début d'un autre : on sait toujours où une
+      lettre s'arrête, sans séparateur. C'est la grande différence avec le morse, qui a besoin de silences
+      entre les lettres.
+    </p>
+    <p slot="ingenieur">
+      Le <Terme id="codage-huffman">codage de Huffman</Terme> donne la longueur moyenne la plus courte possible
+      parmi les codes qui attribuent un nombre entier de bits à chaque symbole. Il prend à chaque pas la fusion
+      la moins coûteuse : c'est un algorithme glouton. DEFLATE et JPEG l'utilisent pour leur dernière étape ;
+      le codage arithmétique, prévu en option par la norme JPEG, s'affranchit de la limite d'un nombre entier de
+      bits par symbole.
+    </p>
+    <div slot="histoire">
+      <p>
+        En 1951, au MIT, le professeur Robert Fano propose à ses étudiant·es un choix : un examen final, ou un
+        mémoire sur un problème ouvert, trouver le code binaire le plus efficace. Claude Shannon et Fano avaient
+        chacun proposé une méthode, mais elle n'était pas toujours la meilleure. David Huffman cherche pendant des
+        mois ; il s'apprête à jeter ses notes pour réviser l'examen quand la solution lui vient : construire
+        l'arbre en partant des lettres les plus rares. Son article paraît en 1952. Il racontera plus tard qu'il
+        n'aurait sans doute pas essayé s'il avait su que son professeur butait lui-même sur le problème.
+      </p>
+      <p>
+        Pour le morse, on ne sait pas exactement qui a choisi les signes : certain·es historien·nes donnent le
+        rôle principal à Alfred Vail, l'associé de Samuel Morse, d'autres jugent que rien ne le prouve. Shannon,
+        lui, citait déjà en 1948 le point unique du « e » comme exemple de bon codage.
+      </p>
+    </div>
+    <p slot="mythes">
+      <strong>« En informatique, une lettre prend toujours 8 bits. »</strong> Dans un fichier texte ordinaire,
+      souvent (voir <a href="/modules/ordinateur/">Comment marche un ordinateur</a>). Mais dès qu'on compresse,
+      une lettre fréquente peut tenir en 2 ou 3 bits, et une lettre rare en prendre davantage.
+    </p>
+    <p slot="retenir">
+      Le codage de Huffman donne des codes courts aux symboles fréquents et longs aux symboles rares, en
+      réunissant toujours les deux plus rares dans un arbre. Aucun code n'est le début d'un autre, ce qui
+      permet de les coller sans séparateur.
+    </p>
+  </Etape>
+
+  <!-- Étape 4 -->
+  <Etape numero={4} titre="On ne peut pas tout compresser" ancre="limite">
+    <div slot="observer">
+      <p>
+        Choisis une longueur de message, puis avance avec « Suivant ». Compte les messages à compresser (en
+        haut) et les messages plus courts disponibles (en bas). Au dernier pas, chaque message cherche sa
+        propre case : regarde celui qui reste sans case, entouré en couleur.
+      </p>
+    </div>
+    <Pigeonnier slot="animation" />
+    <p slot="decouverte">
+      Imagine un compresseur magique qui raccourcit tous les fichiers. Tu compresses, tu recompresses le
+      résultat, encore et encore… jusqu'à faire tenir toute ta bibliothèque dans un seul bit ? Impossible.
+      L'animation montre pourquoi : il y a toujours plus de messages longs que de messages courts. Si une
+      méthode raccourcit certains fichiers, elle en allonge forcément d'autres.
+    </p>
+    <p slot="curieux">
+      C'est l'argument du pigeonnier : 8 pigeons ne peuvent pas loger seuls dans 7 cases. Les compresseurs
+      sans perte ne gagnent que sur des fichiers prévisibles, où quelque chose se répète ou revient souvent.
+      Un fichier déjà compressé ne l'est plus : le compresser à nouveau ne fait presque rien gagner, et peut
+      même ajouter quelques octets. La spécification de DEFLATE le dit : dans le pire des cas, ses données
+      grossissent de 5 octets par bloc de 32 Ko.
+    </p>
+    <p slot="ingenieur">
+      En 1948, Claude Shannon définit l'<Terme id="entropie">entropie</Terme> d'une source : H = −Σ p·log₂ p
+      bits par symbole, où p est la probabilité de chaque symbole. Aucun code sans perte ne descend en moyenne
+      sous H, et l'on peut s'en approcher autant qu'on veut. Pour l'anglais, Shannon estime la redondance à
+      environ 50 % (en tenant compte des liens entre lettres sur huit lettres environ) : la moitié de ce qu'on
+      écrit est imposée par la langue. L'animation de l'étape précédente affiche H à côté du résultat de Huffman.
+    </p>
+    <div slot="verifie">
+      <p>
+        Sur un ordinateur avec un terminal, crée un fichier puis compresse-le deux fois :
+        <code>gzip -k fichier.txt</code>, puis <code>gzip -c fichier.txt.gz &gt; double.gz</code>. Compare les
+        tailles avec <code>ls -l</code> : le second passage ne gagne rien, ou grossit un peu.
+      </p>
+    </div>
+    <p slot="mythes">
+      <strong>« Avec un bon logiciel, on peut compresser n'importe quoi. »</strong> Non, c'est
+      mathématiquement impossible. Un fichier tiré au hasard, ou déjà compressé, ne rétrécit pas. Méfie-toi
+      des promesses de compression « infinie ».
+    </p>
+    <p slot="retenir">
+      Il y a plus de messages longs que de messages courts : aucune méthode sans perte ne peut tout
+      raccourcir. On ne gagne que sur ce qui est prévisible, et l'entropie de Shannon fixe la limite. Un
+      fichier déjà compressé ne rétrécit plus.
+    </p>
+  </Etape>
+
+  <!-- Étape 5 -->
+  <Etape numero={5} titre="Avec perte : ce que l'œil ne remarque pas" ancre="perte">
+    <div slot="observer">
+      <p>
+        Fais glisser le curseur de qualité. À droite, l'image vient d'être vraiment compressée par ton
+        navigateur : lis sa taille. Descends sous 20 et regarde apparaître des carrés de 8 × 8 pixels et des
+        bavures autour de la palissade. En bas, le bloc encadré en couleur à la loupe : compte ses
+        coefficients gardés (entourés) quand la qualité baisse.
+      </p>
+    </div>
+    <Jpeg slot="animation" />
+    <p slot="decouverte">
+      Pour une photo, on peut aller beaucoup plus loin que sans perte, à condition d'accepter que l'image
+      revienne un peu différente. L'astuce de JPEG : ton œil voit très bien les grandes zones et les
+      contrastes doux, mais mal les détails très fins et les petites variations rapides. On garde donc avec
+      soin les premiers, et on simplifie les seconds. Tu ne vois presque pas la différence ; le fichier,
+      lui, fond.
+    </p>
+    <p slot="curieux">
+      JPEG découpe l'image en carrés de 8 × 8 pixels. Pour chaque carré, une formule, la transformée en
+      cosinus discrète, réécrit les 64 pixels comme un mélange de 64 motifs, du plus uni au plus finement
+      rayé. Ensuite, chaque coefficient est divisé par un nombre, d'autant plus grand que le motif est fin, et
+      arrondi. La plupart deviennent zéro. C'est cette étape, et elle seule, qui perd de l'information : ce qui
+      est arrondi ne revient jamais.
+    </p>
+    <p slot="ingenieur">
+      La <Terme id="dct">DCT</Terme> 8 × 8 (norme UIT-T T.81, aussi ISO/IEC 10918-1) est suivie d'une
+      quantification par une table de 64 pas, choisie par le logiciel ; la norme en donne une en exemple, tirée
+      d'expériences de perception. Le réglage « qualité de 1 à 100 » n'est pas dans la norme : c'est une
+      convention de la bibliothèque libjpeg, qui multiplie la table d'exemple (×1 à qualité 50). Les
+      coefficients sont ensuite lus en zigzag et codés par Huffman.
+    </p>
+    <div slot="histoire">
+      <p>
+        En 1972, Nasir Ahmed, ingénieur né en 1940 à Bangalore (Inde) et installé aux États-Unis, demande une
+        bourse pour étudier une nouvelle façon de compresser les images. Refusée : l'idée paraît « trop simple ».
+        Il continue sur ses économies, et publie en 1974 avec T. Natarajan et K. R. Rao la transformée en
+        cosinus discrète.
+      </p>
+      <p>
+        Le JPEG, lui, n'a pas d'inventeur unique. Le <em>Joint Photographic Experts Group</em>, comité commun
+        de l'ISO, de la CEI et de l'UIT, commence en 1986. En 1987, il compare à l'aveugle douze méthodes
+        proposées, en garde trois, puis choisit en 1988 celle fondée sur la DCT 8 × 8. Il faut ensuite trois ans
+        pour s'entendre sur tous les détails : la norme est approuvée en septembre 1992. Joan L. Mitchell,
+        d'IBM, est l'éditrice de sa première partie.
+      </p>
+    </div>
+    <p slot="mythes">
+      <strong>« JPEG a été inventé par une seule personne. »</strong> Nasir Ahmed a apporté la transformée,
+      mais la norme est le travail de dizaines de spécialistes de plusieurs pays, réuni·es dans un comité
+      pendant six ans, qui ont comparé et testé une douzaine de propositions.
+    </p>
+    <p slot="retenir">
+      La compression avec perte jette ce que l'œil remarque le moins. JPEG réécrit chaque carré de 8 × 8
+      pixels en motifs (la DCT), puis arrondit grossièrement les motifs fins : c'est l'arrondi qui perd de
+      l'information, pour toujours. Trop compressée, l'image montre des carrés et des bavures.
+    </p>
+  </Etape>
+
+  <!-- Étape 6 -->
+  <Etape numero={6} titre="Le son et la vidéo" ancre="son-video">
+    <div slot="observer">
+      <p>
+        Avance image par image avec « Image suivante ». La première image est envoyée entière ; ensuite, seuls les
+        pixels encadrés sont envoyés. Compare les deux compteurs : images entières d'un côté, image clé et
+        différences de l'autre. L'écart grandit à chaque image.
+      </p>
+    </div>
+    <Video slot="animation" />
+    <p slot="decouverte">
+      Pour la musique, le MP3 joue un tour à ton oreille : un son fort cache les sons plus faibles de hauteur
+      voisine, que tu n'entends tout simplement pas. Inutile de les enregistrer avec soin. Pour la vidéo,
+      d'une image à l'autre, presque rien ne change : le décor reste, seul ce qui bouge est nouveau. On envoie
+      de temps en temps une image complète, puis seulement les différences.
+    </p>
+    <p slot="curieux">
+      Ce phénomène s'appelle le masquage, et il a été mesuré par la psychoacoustique, la science de
+      l'audition. Le MP3 découpe le son en bandes de fréquences et, dans chacune, n'enregistre avec précision
+      que ce qui dépasse le seuil de masquage. Résultat : un fichier jusqu'à dix fois plus petit, presque sans
+      différence audible. En vidéo, les normes MPEG distinguent les images clés (I), qu'on peut décoder seules,
+      les images prédites à partir d'une image passée (P), et celles prédites à partir d'une image passée et
+      d'une image future (B), les plus compactes.
+    </p>
+    <p slot="ingenieur">
+      MPEG-1 Audio couche III (ISO/IEC 11172-3), le nom complet du MP3, combine un banc de filtres, un modèle
+      psychoacoustique qui calcule le seuil de masquage dans chaque bande critique, et un codage de Huffman.
+      En vidéo, on ne se contente pas de repérer les pixels qui changent : on cherche où chaque bloc de l'image
+      précédente s'est déplacé (compensation de mouvement), et l'on code ce déplacement et la petite erreur
+      restante, avec une DCT comme en JPEG. Une image clé régulière permet de sauter au milieu d'une vidéo.
+      Le <Terme id="codec">codec</Terme> H.264 de l'UIT, très répandu, repose sur ces mêmes principes.
+    </p>
+    <div slot="histoire">
+      <p>
+        Le MP3 est né à Erlangen, en Allemagne, à partir de travaux de l'université d'Erlangen-Nuremberg, puis
+        de l'institut Fraunhofer IIS : Dieter Seitzer voulait transmettre de la musique par le téléphone, et
+        l'équipe comptait notamment Karlheinz Brandenburg, Bernhard Grill, Harald Popp et Jürgen Herre. Le
+        format a été normalisé par le comité MPEG de l'ISO, et l'institut lui-même précise que d'autres
+        laboratoires et d'autres développeur·ses y ont contribué. L'équipe a longtemps buté sur une chanson a
+        cappella de Suzanne Vega, <em>Tom's Diner</em> : une voix seule ne cache presque rien, et le moindre
+        défaut s'entend. Le nom « mp3 » a été choisi par un vote interne, le 14 juillet 1995.
+      </p>
+      <p>
+        Le comité MPEG, lui, s'est réuni à partir de 1988 pour la vidéo. Didier Le Gall, qui présidait alors le
+        groupe vidéo de MPEG, en a décrit les trois types d'images en 1991.
+      </p>
+    </div>
+    <p slot="mythes">
+      <strong>« Le MP3 a un inventeur. »</strong> On cite souvent un seul nom, mais c'est une équipe, qui s'est
+      appuyée sur des décennies de recherches en psychoacoustique, puis un comité international qui a comparé
+      plusieurs propositions et fixé la norme.
+    </p>
+    <p slot="retenir">
+      Le MP3 jette les sons masqués par des sons plus forts, que l'oreille n'entend pas. La vidéo envoie de
+      temps en temps une image clé complète, puis seulement ce qui change d'une image à l'autre : c'est là que
+      se gagne l'essentiel de la place.
+    </p>
+  </Etape>
+
+  <!-- Étape 7 -->
+  <Etape numero={7} titre="La compression autour de toi" ancre="quotidien">
+    <p slot="decouverte">
+      Tu compresses tous les jours sans le savoir. Ce site, par exemple : quand ton <Terme
+      id="navigateur">navigateur</Terme> demande une page, il précise les méthodes qu'il sait décompresser,
+      et le serveur envoie la page compressée. La page « Binaire, octal, hexadécimal » passe ainsi de 99 186 à
+      20 823 octets, près de cinq fois moins, et ton navigateur la remet en état avant de l'afficher. Les fichiers ZIP,
+      les photos, les vidéos en ligne : tout est compressé.
+    </p>
+    <p slot="curieux">
+      Un conseil pratique : PNG (sans perte) pour une capture d'écran, un schéma ou un logo, avec de grands
+      aplats et des bords nets ; JPEG (avec perte) pour une photo. Et évite de retoucher et réenregistrer
+      sans cesse le même JPEG : ce qui a été arrondi est perdu, et chaque passage avec perte ajoute ses
+      propres approximations. Garde un original.
+    </p>
+    <p slot="ingenieur">
+      En <Terme id="http">HTTP</Terme>, le navigateur envoie par exemple <code>Accept-Encoding: gzip, br</code> ;
+      le serveur répond avec <code>Content-Encoding</code> (RFC 9110, § 8.4). Le 24 décembre 2026, rouages.net
+      répondait <code>Content-Encoding: br</code> (Brotli) : 20 823 octets pour la page des bases, contre 27 251
+      en gzip et 99 186 sans compression. gzip et le format ZIP reposent sur DEFLATE (RFC 1951 et 1952, 1996) ;
+      Brotli a été publié par des ingénieurs de Google en 2016 (RFC 7932), Zstandard par Facebook en 2018 (RFC
+      8478, remplacée en 2021 par la RFC 8878).
+    </p>
+    <div slot="decide">
+      <p>
+        Les formats de compression sont décidés par des comités (JPEG et MPEG à l'ISO, l'UIT pour le fax et
+        la vidéo) ou publiés par des entreprises à l'IETF (Brotli par Jyrki Alakuijala et Zoltán Szabadka chez
+        Google, Zstandard par Yann Collet chez Facebook). Les brevets pèsent lourd : celui sur LZW a
+        fait naître PNG, et ceux du MP3 ont rapporté des centaines de millions d'euros à l'institut Fraunhofer
+        jusqu'à la fin de son programme de licences, le 23 avril 2017.
+      </p>
+    </div>
+    <div slot="verifie">
+      <p>
+        Dans un terminal : <code>curl -sI --compressed https://rouages.net/</code> affiche les en-têtes de la
+        réponse ; cherche la ligne <code>content-encoding</code>. Dans un navigateur, les outils de développement
+        (onglet Réseau) montrent pour chaque fichier sa taille transférée et sa taille réelle.
+      </p>
+    </div>
+    <p slot="mythes">
+      <strong>« Zipper une vidéo la rend plus légère. »</strong> Presque pas : une vidéo, une photo JPEG ou un
+      MP3 sont déjà compressés. Le ZIP ne gagne presque rien sur eux (étape « On ne peut pas tout
+      compresser »). Il est utile pour les textes, les tableurs ou les programmes.
+    </p>
+    <p slot="retenir">
+      Le web est compressé en permanence : le navigateur annonce ce qu'il sait décompresser, le serveur
+      choisit (gzip, Brotli…). PNG pour les schémas, JPEG pour les photos, et toujours garder un original.
+      Les formats sont décidés par des comités et des entreprises, et les brevets ont pesé sur leur histoire.
+    </p>
+  </Etape>
+
+  <section class="final" id="bilan" data-ecran aria-labelledby="titre-final">
+    <h2 id="titre-final">Ce qu'il faut retenir</h2>
+    <ol class="questions">
+      <li><strong>Compresser, c'est écrire la même information avec moins de bits</strong>, sans perte (on retrouve tout) ou avec perte (on retrouve une copie jugée équivalente).</li>
+      <li><strong>Les répétitions se résument</strong> : « huit A » au lieu de « AAAAAAAA ».</li>
+      <li><strong>Ce qui a déjà été écrit se remplace par un renvoi</strong> : c'est LZ77, au cœur de ZIP, gzip et PNG.</li>
+      <li><strong>Les symboles fréquents reçoivent des codes courts</strong> : c'est le codage de Huffman.</li>
+      <li><strong>On ne peut pas tout compresser</strong> : il y a plus de messages longs que de courts, et l'entropie fixe la limite.</li>
+      <li><strong>JPEG, MP3 et la vidéo jettent ce que l'œil et l'oreille ne remarquent pas</strong>, et ce qui est jeté ne revient pas.</li>
+      <li><strong>Ce sont des équipes et des comités</strong>, pas des génies solitaires, qui ont fait ces formats.</li>
+    </ol>
+    <p>
+      Pour aller plus loin : <a href="/modules/bases/">Binaire, octal, hexadécimal</a> pour les bits et les
+      octets, <a href="/modules/ia-entendre/">Les IA qui entendent et parlent</a> pour la numérisation du son,
+      <a href="/modules/ia-texte/">Les IA qui écrivent</a>, dont le découpage en tokens vient d'une méthode de
+      compression, et <a href="/modules/entree-a-la-page/">De l'Entrée à la page</a> pour le voyage d'une page
+      web.
+    </p>
+
+  <TesteToi slug="compression" />
+
+  <Sources
+    verifie="2026-12-24"
+    sources={[
+      { auteur: 'C. E. Shannon', titre: 'A Mathematical Theory of Communication (Bell System Technical Journal 27)', url: 'https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf', archive: 'https://web.archive.org/web/20261129103142/https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf', type: 'primaire', annee: 1948, langue: 'en' },
+      { auteur: 'D. A. Huffman', titre: 'A Method for the Construction of Minimum-Redundancy Codes (Proceedings of the IRE 40-9), fac-similé', url: 'http://compression.ru/download/articles/huff/huffman_1952_minimum-redundancy-codes.pdf', archive: 'https://web.archive.org/web/20261127152234/http://compression.ru/download/articles/huff/huffman_1952_minimum-redundancy-codes.pdf', type: 'primaire', annee: 1952, langue: 'en' },
+      { auteur: 'J. Ziv, A. Lempel', titre: 'A Universal Algorithm for Sequential Data Compression (IEEE Transactions on Information Theory 23-3)', url: 'https://doi.org/10.1109/TIT.1977.1055714', type: 'primaire', annee: 1977, langue: 'en' },
+      { auteur: 'J. Ziv, A. Lempel', titre: 'Compression of Individual Sequences via Variable-Rate Coding (IEEE Transactions on Information Theory 24-5)', url: 'https://doi.org/10.1109/TIT.1978.1055934', type: 'primaire', annee: 1978, langue: 'en' },
+      { auteur: 'N. Ahmed, T. Natarajan, K. R. Rao', titre: 'Discrete Cosine Transform (IEEE Transactions on Computers C-23)', url: 'https://doi.org/10.1109/T-C.1974.223784', type: 'primaire', annee: 1974, langue: 'en' },
+      { auteur: 'UIT-T', titre: 'Recommandation T.81 : compression numérique des images fixes à tons continus (JPEG), 09/92', url: 'https://www.itu.int/rec/T-REC-T.81-199209-I/en', type: 'primaire', annee: 1992, langue: 'en' },
+      { auteur: 'G. K. Wallace', titre: 'The JPEG Still Picture Compression Standard (version révisée pour IEEE Transactions on Consumer Electronics)', url: 'https://www.comp.nus.edu.sg/~cs5342/readings/wallace.pdf', type: 'recherche', annee: 1992, langue: 'en' },
+      { auteur: 'JPEG (ISO/IEC JTC 1/SC 29/WG 1)', titre: 'Overview of JPEG 1', url: 'https://jpeg.org/jpeg/index.html', archive: 'https://web.archive.org/web/20261201181704/https://jpeg.org/jpeg/index.html', type: 'site', langue: 'en' },
+      { auteur: 'JPEG (ISO/IEC JTC 1/SC 29/WG 1)', titre: 'About JPEG', url: 'https://jpeg.org/about.html', type: 'site', langue: 'en' },
+      { auteur: 'UIT-T', titre: 'Recommandation T.4 : télécopieurs du groupe 3 (07/03), codage des longueurs de plages', url: 'https://www.itu.int/rec/T-REC-T.4/en', archive: 'https://web.archive.org/web/20261006161043/https://www.itu.int/rec/T-REC-T.4/en', type: 'primaire', annee: 2003, langue: 'en' },
+      { auteur: 'UIT-R', titre: 'Recommandation M.1677-1 : code Morse international', url: 'https://www.itu.int/rec/R-REC-M.1677-1-200910-I/en', type: 'primaire', annee: 2009, langue: 'en' },
+      { auteur: 'P. Deutsch (IETF)', titre: 'RFC 1951 : DEFLATE Compressed Data Format Specification 1.3', url: 'https://www.rfc-editor.org/rfc/rfc1951', archive: 'https://web.archive.org/web/20260513034416/https://www.rfc-editor.org/rfc/rfc1951', type: 'primaire', annee: 1996, langue: 'en' },
+      { auteur: 'P. Deutsch (IETF)', titre: 'RFC 1952 : GZIP file format specification 4.3', url: 'https://www.rfc-editor.org/rfc/rfc1952', archive: 'https://web.archive.org/web/20260517023118/https://www.rfc-editor.org/rfc/rfc1952', type: 'primaire', annee: 1996, langue: 'en' },
+      { auteur: 'Greg Roelofs (PNG Development Group)', titre: 'History of the Portable Network Graphics (PNG) Format (accord CompuServe-Unisys sur les redevances GIF annoncé le 28 décembre 1994, premier brouillon de PNG le 4 janvier 1995)', url: 'http://www.libpng.org/pub/png/pnghist.html', type: 'primaire', annee: 1997, langue: 'en' },
+      { auteur: 'T. Boutell et al. (IETF)', titre: 'RFC 2083 : PNG (Portable Network Graphics) Specification', url: 'https://www.rfc-editor.org/rfc/rfc2083', archive: 'https://web.archive.org/web/20260513034151/https://www.rfc-editor.org/rfc/rfc2083', type: 'primaire', annee: 1997, langue: 'en' },
+      { auteur: 'J. Alakuijala, Z. Szabadka (IETF)', titre: 'RFC 7932 : Brotli Compressed Data Format', url: 'https://www.rfc-editor.org/rfc/rfc7932', archive: 'https://web.archive.org/web/20260515175304/https://www.rfc-editor.org/rfc/rfc7932', type: 'primaire', annee: 2016, langue: 'en' },
+      { auteur: 'Y. Collet, M. Kucherawy (IETF)', titre: 'RFC 8878 : Zstandard Compression and the application/zstd Media Type', url: 'https://www.rfc-editor.org/rfc/rfc8878', type: 'primaire', annee: 2021, langue: 'en' },
+      { auteur: 'R. Fielding, M. Nottingham, J. Reschke (IETF)', titre: 'RFC 9110 : HTTP Semantics (§ 8.4 Content-Encoding, § 12.5.3 Accept-Encoding)', url: 'https://www.rfc-editor.org/rfc/rfc9110', archive: 'https://web.archive.org/web/20260520194653/https://www.rfc-editor.org/rfc/rfc9110', type: 'primaire', annee: 2022, langue: 'en' },
+      { auteur: 'P. Noll', titre: 'MPEG Digital Audio Coding (IEEE Signal Processing Magazine, septembre 1997)', url: 'https://www.csd.uoc.gr/~hy474/bibliography/MPEG_Audio.pdf', archive: 'https://web.archive.org/web/20221024101106/https://www.csd.uoc.gr/~hy474/bibliography/MPEG_Audio.pdf', type: 'recherche', annee: 1997, langue: 'en' },
+      { auteur: 'D. Le Gall', titre: 'MPEG: A Video Compression Standard for Multimedia Applications (Communications of the ACM 34-4)', url: 'https://sites.cs.ucsb.edu/~almeroth/classes/W10.290F/papers/legall-acm-91.pdf', archive: 'https://web.archive.org/web/20240919134214/https://sites.cs.ucsb.edu/~almeroth/classes/W10.290F/papers/legall-acm-91.pdf', type: 'recherche', annee: 1991, langue: 'en' },
+      { auteur: 'UIT-T', titre: 'Recommandation H.264 : codage vidéo avancé', url: 'https://www.itu.int/rec/T-REC-H.264', archive: 'https://web.archive.org/web/20261224023629/https://www.itu.int/rec/T-REC-H.264', type: 'primaire', langue: 'en' },
+      { auteur: 'Fraunhofer IIS', titre: '30 Years of .mp3: Three Letters That Changed the World', url: 'https://www.iis.fraunhofer.de/en/magazin/panorama/2025/30-years-of-mp3.html', archive: 'https://web.archive.org/web/20261121091206/https://www.iis.fraunhofer.de/en/magazin/panorama/2025/30-years-of-mp3.html', type: 'site', annee: 2025, langue: 'en' },
+      { auteur: 'Fraunhofer IIS', titre: 'mp3 (fin du programme de licences, 23 avril 2017)', url: 'https://www.iis.fraunhofer.de/en/ff/amm/consumer-electronics/mp3.html', archive: 'https://web.archive.org/web/20261221141810/https://www.iis.fraunhofer.de/en/ff/amm/consumer-electronics/mp3.html', type: 'site', langue: 'en' },
+      { auteur: 'I. Pivkina (New Mexico State University)', titre: 'Discovery of Huffman Codes (cite G. Stix, Scientific American, septembre 1991)', url: 'https://www.cs.nmsu.edu/historical-projects/Projects/18920140825Huffman.pdf', archive: 'https://web.archive.org/web/20261019224241/https://www.cs.nmsu.edu/historical-projects/Projects/18920140825Huffman.pdf', type: 'recherche', langue: 'en' },
+      { auteur: 'W. D. Jones (IEEE Spectrum)', titre: 'Nasir Ahmed: An Unsung Hero of Digital Media', url: 'https://spectrum.ieee.org/compression-algorithms', archive: 'https://web.archive.org/web/20261220122510/https://spectrum.ieee.org/compression-algorithms', type: 'presse', annee: 2024, langue: 'en' },
+      { auteur: 'A. Davis (IEEE Spectrum)', titre: 'Remembering Data Compression Pioneer Jacob Ziv', url: 'https://spectrum.ieee.org/remembering-jacob-ziv', archive: 'https://web.archive.org/web/20261123153712/https://spectrum.ieee.org/remembering-jacob-ziv', type: 'presse', annee: 2023, langue: 'en' },
+      { auteur: 'IEEE Spectrum', titre: 'From WinZips to Cat GIFs, Jacob Ziv’s Algorithms Have Powered Decades of Compression', url: 'https://spectrum.ieee.org/from-winzips-to-cat-gifs-jacob-zivs-algorithms-have-powered-decades-of-compression', archive: 'https://web.archive.org/web/20261124002251/https://spectrum.ieee.org/from-winzips-to-cat-gifs-jacob-zivs-algorithms-have-powered-decades-of-compression', type: 'presse', annee: 2021, langue: 'en' },
+      { auteur: 'UIT-T', titre: 'Biographie de Joan L. Mitchell, atelier VICA, Genève, juillet 2005', url: 'https://itu.int/ITU-T/worksem/vica/docs/bios/S4_bio1_mitchell.pdf', archive: 'https://web.archive.org/web/20261008145631/https://www.itu.int/ITU-T/worksem/vica/docs/bios/S4_bio1_mitchell.pdf', type: 'site', annee: 2005, langue: 'en' },
+      { auteur: 'W. B. Ashworth (Linda Hall Library)', titre: 'Scientist of the Day : Alfred Vail', url: 'https://www.lindahall.org/about/news/scientist-of-the-day/alfred-vail/', type: 'site', langue: 'en' },
+      { auteur: 'libjpeg-turbo', titre: 'jcparam.c : table de luminance et mise à l’échelle de la qualité', url: 'https://github.com/libjpeg-turbo/libjpeg-turbo/blob/main/src/jcparam.c', type: 'primaire', langue: 'en' },
+    ]}
+  />
+  </section>
+</Base>
+
+<style>
+  .chapo { font-size: 1.15rem; max-width: var(--mesure); }
+  .reglages { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin: 2rem 0 2.5rem; }
+  .reglages .tag { margin: 0; }
+  .final { padding: 3.5rem 0 2rem; border-top: 1px solid var(--border); scroll-margin-top: 4.5rem; }
+  .final > p, .questions { max-width: var(--mesure); }
+  .questions li { margin-bottom: 0.5rem; }
+</style>

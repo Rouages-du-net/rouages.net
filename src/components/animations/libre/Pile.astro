@@ -1,0 +1,105 @@
+---
+// Animation « La brique qui tient tout » (module Le logiciel libre, étape 4) :
+// deux vraies piles de dépendances, pas à pas. xz (2024) : sshd, patché par
+// des distributions, charge libsystemd, qui dépend de liblzma (A. Freund,
+// oss-security, 29 mars 2024). left-pad (2016) : un petit paquet npm retiré
+// par son auteur (blog de npm, 23 mars 2016). Données : src/lib/libre.ts ;
+// sources : docs/sources/libre.md.
+import { PILES } from '../../../lib/libre';
+---
+<div class="anim pile" data-pile data-piles={JSON.stringify(PILES)}>
+  <div class="anim-repli">
+    {PILES.map((p) => (
+      <>
+        <p><strong>{p.titre}</strong>. Du haut vers le bas : {[...p.couches].reverse().map((c, i) => <>{i > 0 && ' ← '}{c.nom} ({c.role})</>)}.</p>
+        <ol>{p.etapes.map((e) => <li>{e.texte}</li>)}</ol>
+      </>
+    ))}
+  </div>
+  <div class="anim-scene" hidden>
+    <div class="anim-cadre">
+      <div class="choix" role="group" aria-label="Histoire">
+        {PILES.map((p, i) => (
+          <button type="button" class="anim-bouton" data-pile-cle={p.cle} aria-pressed={String(i === 0)}>{p.titre}</button>
+        ))}
+      </div>
+      <ol class="tour" reversed aria-hidden="true" data-tour></ol>
+      <div class="anim-commandes">
+        <button type="button" data-action="precedent">← Précédent</button>
+        <button type="button" data-action="suivant">Suivant →</button>
+        <button type="button" data-action="recommencer">↺ Recommencer</button>
+        <span class="anim-compteur"></span>
+      </div>
+      <p class="anim-legende" aria-live="polite"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { activerScene, pasAPas } from '../../../lib/pasapas';
+  import type { Pile } from '../../../lib/libre';
+
+  const ETATS: Record<string, string> = { normale: '', seule: '👤 1 mainteneur', piegee: '⚠ piégée', retiree: '✖ retirée', reparee: '✔ réparée' };
+
+  document.querySelectorAll<HTMLElement>('[data-pile]').forEach((racine) => {
+    activerScene(racine);
+    const piles: Pile[] = JSON.parse(racine.dataset.piles!);
+    const tour = racine.querySelector<HTMLElement>('[data-tour]')!;
+    let courante = piles[0];
+
+    function construire() {
+      // Du haut vers le bas : la dernière couche (la plus haute) en premier.
+      tour.replaceChildren(...[...courante.couches].reverse().map((c, i, t) => {
+        const li = document.createElement('li');
+        li.dataset.couche = c.cle;
+        li.classList.toggle('brique', i === t.length - 1);
+        li.append(
+          Object.assign(document.createElement('strong'), { textContent: c.nom }),
+          Object.assign(document.createElement('span'), { className: 'role', textContent: c.role }),
+          Object.assign(document.createElement('span'), { className: 'etat', textContent: '' }),
+        );
+        return li;
+      }));
+    }
+
+    const pas = pasAPas(racine, () => courante.etapes.length, (n) => {
+      const e = courante.etapes[n - 1];
+      tour.querySelectorAll<HTMLElement>('li').forEach((li) => {
+        const brique = li.classList.contains('brique');
+        li.classList.toggle('active', e.actives.includes(li.dataset.couche!));
+        li.dataset.etat = brique ? e.brique : e.touche ? 'touchee' : 'normale';
+        li.querySelector('.etat')!.textContent = brique ? ETATS[e.brique] : e.touche ? (e.brique === 'piegee' ? '⚠ exposé' : '✖ en panne') : '';
+      });
+      return e.texte;
+    });
+
+    racine.querySelectorAll<HTMLButtonElement>('[data-pile-cle]').forEach((b) =>
+      b.addEventListener('click', () => {
+        courante = piles.find((p) => p.cle === b.dataset.pileCle)!;
+        racine.querySelectorAll<HTMLButtonElement>('[data-pile-cle]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        construire();
+        pas.aller(1);
+      }),
+    );
+    construire();
+    pas.aller(1);
+  });
+</script>
+
+<style>
+  .choix { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.8rem; }
+  .choix [aria-pressed='true'] { background: var(--soleil); color: var(--sur-soleil); }
+  .tour { list-style: none; margin: 0 auto; padding: 0; display: grid; gap: 0.35rem; max-width: 34rem; }
+  .tour :global(li) { display: grid; grid-template-columns: 1fr auto; gap: 0.1rem 0.6rem; padding: 0.5rem 0.7rem; border: 2px solid var(--border); border-radius: 0.5rem; background: var(--bg); color: var(--fg); transition: box-shadow 0.25s ease-out; }
+  .tour :global(li .role) { grid-column: 1; font-size: 0.88rem; color: var(--muted); }
+  .tour :global(li .etat) { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-weight: 700; white-space: nowrap; }
+  /* La petite brique : étroite, en bas, couleur des éléments partagés. */
+  .tour :global(li.brique) { width: 60%; justify-self: center; border-color: var(--fg); background: var(--ill-commun); color: var(--sur-soleil); }
+  .tour :global(li.brique .role) { color: var(--sur-soleil); }
+  .tour :global(li.active) { border-color: var(--fg); box-shadow: 3px 3px 0 var(--fg); }
+  .tour :global(li[data-etat='touchee']) { border-style: dashed; border-color: var(--accent-2); }
+  .tour :global(li[data-etat='touchee'] .etat) { color: var(--accent-2); }
+  .tour :global(li.brique[data-etat='piegee']), .tour :global(li.brique[data-etat='retiree']) { border-style: dashed; border-width: 3px; }
+  @media (max-width: 40rem) { .tour :global(li.brique) { width: 85%; } .tour :global(li) { grid-template-columns: 1fr; } .tour :global(li .etat) { grid-column: 1; grid-row: auto; } }
+  @media (prefers-reduced-motion: reduce) { .tour :global(li) { transition: none; } }
+</style>

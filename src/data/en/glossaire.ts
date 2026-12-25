@@ -213,6 +213,58 @@ export const GLOSSAIRE_EN: Record<string, Entree> = {
     terme: 'Arcep',
     definition: 'The French telecommunications regulator. In particular, it oversees net neutrality; it does not block sites.',
   },
+  // Module « Comment marche un ordinateur ».
+  bit: {
+    terme: 'Bit',
+    definition:
+      'The smallest possible piece of information: 0 or 1. In a computer, it is a low or high voltage on a wire. Eight bits make a byte.',
+    voirAussi: ['octet'],
+  },
+  octet: {
+    terme: 'Byte',
+    definition: 'The basic unit of data: 8 bits, so a number between 0 and 255. A simple letter fits in one byte.',
+  },
+  transistor: {
+    terme: 'Transistor',
+    definition:
+      'A tiny switch controlled by electricity, with no moving parts. A recent chip holds tens of billions of them; combined, they form logic gates.',
+    voirAussi: ['porte-logique'],
+  },
+  'porte-logique': {
+    terme: 'Logic gate',
+    definition:
+      'A small circuit of a few transistors that combines bits according to a simple rule: AND, OR, NOT… All the electronics that do calculations are made of gates.',
+    voirAussi: ['transistor', 'bit'],
+  },
+  processeur: {
+    terme: 'Processor',
+    definition:
+      'The chip that runs programs: it fetches an instruction from memory, decodes it, executes it, then moves on to the next one, billions of times a second.',
+    voirAussi: ['registre-processeur', 'horloge'],
+  },
+  'registre-processeur': {
+    terme: 'Register (processor)',
+    definition:
+      'A small, very fast memory cell inside the processor itself, where it keeps the numbers it is working on. Not to be confused with a domain name registry.',
+    voirAussi: ['processeur'],
+  },
+  horloge: {
+    terme: 'Clock (frequency)',
+    definition:
+      'The signal that beats time for the processor: at every tick, its circuits move one step forward. It is measured in hertz; 3 GHz means 3 billion ticks per second.',
+    voirAussi: ['processeur'],
+  },
+  'memoire-vive': {
+    terme: 'RAM (random-access memory)',
+    definition:
+      'The computer’s working memory, made of numbered cells (the addresses). Fast, but wiped when the power goes off, unlike storage (a disk, flash memory).',
+  },
+  compilateur: {
+    terme: 'Compiler',
+    definition:
+      'A program that translates, before the program runs, a text written in a readable language (C, Rust…) into instructions for a specific processor.',
+    voirAussi: ['processeur'],
+  },
 };
 
 /** Entrée anglaise d'un terme ; un terme non traduit fait échouer la construction. */

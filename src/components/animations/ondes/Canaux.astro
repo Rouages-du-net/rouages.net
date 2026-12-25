@@ -1,0 +1,109 @@
+---
+// Animation « Partager l'air : bandes et canaux » (module Ondes, étape 2) : les
+// 13 canaux Wi-Fi de la bande 2,4 GHz en France (centres à 2 407 + 5n MHz,
+// espacés de 5 MHz, larges d'environ 20 MHz) ; on place son réseau et celui du
+// voisin et on mesure leur recouvrement. Calculs : src/lib/ondes.ts.
+// Sources : docs/sources/ondes.md.
+import { LARGEUR_CANAL, centreCanal, fr } from '../../../lib/ondes';
+const X0 = 2400, X1 = 2483.5;
+const px = (f: number) => 20 + ((f - X0) / (X1 - X0)) * 560;
+---
+<div class="anim canaux" data-canaux data-largeur={LARGEUR_CANAL}>
+  <div class="anim-repli">
+    <p>
+      La bande Wi-Fi des 2,4 GHz va de 2 400 à 2 483,5 MHz. On y compte 13 canaux, dont les centres sont espacés
+      de 5 MHz seulement (canal 1 : {fr(centreCanal(1))} MHz ; canal 6 : {fr(centreCanal(6))} MHz ; canal 13 :
+      {fr(centreCanal(13))} MHz), alors qu'un réseau Wi-Fi occupe environ 20 MHz. Deux réseaux sur des canaux
+      voisins se chevauchent donc. Sur le même canal, ils s'entendent et attendent leur tour ; sur des canaux qui
+      se chevauchent en partie, ils se brouillent sans pouvoir se coordonner. Les canaux 1, 6 et 11 ne se
+      chevauchent pas.
+    </p>
+  </div>
+
+  <div class="anim-scene" hidden>
+    <div class="anim-cadre">
+      <div class="curseurs">
+        <label>Ton réseau : canal
+          <input type="range" min="1" max="13" value="1" data-toi />
+          <output data-toi-sortie>1</output>
+        </label>
+        <label>Le réseau du voisin : canal
+          <input type="range" min="1" max="13" value="3" data-voisin />
+          <output data-voisin-sortie>3</output>
+        </label>
+      </div>
+      <svg class="bande" viewBox="0 0 600 175" aria-hidden="true">
+        <rect class="fond" x="20" y="20" width="560" height="90" rx="4" />
+        {Array.from({ length: 13 }, (_, k) => (
+          <g>
+            <line class="repere" x1={px(centreCanal(k + 1))} y1="110" x2={px(centreCanal(k + 1))} y2="118" />
+            <text x={px(centreCanal(k + 1))} y="138" text-anchor="middle">{k + 1}</text>
+          </g>
+        ))}
+        <path class="canal voisin" data-forme-voisin d="" />
+        <path class="canal toi" data-forme-toi d="" />
+        <text x="20" y="170" class="petit">2 400 MHz</text>
+        <text x="580" y="170" class="petit" text-anchor="end">2 483,5 MHz</text>
+      </svg>
+      <ul class="cles" aria-hidden="true">
+        <li><span class="cle toi"></span> ton réseau</li>
+        <li><span class="cle voisin"></span> le réseau du voisin (pointillés)</li>
+      </ul>
+      <p class="anim-legende" aria-live="polite"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { activerScene } from '../../../lib/pasapas';
+  import { centreCanal, fr, recouvrement } from '../../../lib/ondes';
+
+  document.querySelectorAll<HTMLElement>('[data-canaux]').forEach((racine) => {
+    activerScene(racine);
+    const largeur = Number(racine.dataset.largeur);
+    const toi = racine.querySelector<HTMLInputElement>('[data-toi]')!;
+    const voisin = racine.querySelector<HTMLInputElement>('[data-voisin]')!;
+    const legende = racine.querySelector<HTMLElement>('.anim-legende')!;
+    const px = (f: number) => 20 + ((f - 2400) / 83.5) * 560;
+    // Forme en cloche aplatie : le signal occupe ~20 MHz et déborde un peu sur les bords.
+    const forme = (n: number, haut: number) => {
+      const c = centreCanal(n), a = px(c - largeur / 2), b = px(c + largeur / 2);
+      return `M${px(c - largeur / 2 - 2)},110 L${a},${haut} L${b},${haut} L${px(c + largeur / 2 + 2)},110 Z`;
+    };
+
+    function rendre() {
+      const t = Number(toi.value), v = Number(voisin.value);
+      racine.querySelector('[data-toi-sortie]')!.textContent = String(t);
+      racine.querySelector('[data-voisin-sortie]')!.textContent = String(v);
+      racine.querySelector('[data-forme-toi]')!.setAttribute('d', forme(t, 34));
+      racine.querySelector('[data-forme-voisin]')!.setAttribute('d', forme(v, 50));
+      const r = recouvrement(t, v, largeur);
+      const ecart = Math.abs(centreCanal(t) - centreCanal(v));
+      const debut = `Canal ${t} (centré sur ${fr(centreCanal(t))} MHz) et canal ${v} (${fr(centreCanal(v))} MHz) : ${fr(ecart)} MHz d’écart.`;
+      if (t === v) legende.textContent = `${debut} Même canal : vos deux réseaux s’entendent. Chacun attend que l’autre ait fini avant de parler : rien ne se brouille, mais le temps de parole se partage.`;
+      else if (r > 0) legende.textContent = `${debut} Les deux réseaux se recouvrent sur environ ${fr(r)} MHz. Ils ne se comprennent pas, donc ne s’attendent pas : chacun reçoit une partie du signal de l’autre comme du bruit, des trames sont abîmées et le débit baisse. C’est le pire cas.`;
+      else legende.textContent = `${debut} Aucun recouvrement : chacun a sa part de la bande. En France, on peut caser 1, 6 et 11 sans aucun chevauchement, ou 1, 5, 9 et 13 en acceptant un léger débordement.`;
+    }
+    toi.addEventListener('input', rendre);
+    voisin.addEventListener('input', rendre);
+    rendre();
+  });
+</script>
+
+<style>
+  .curseurs { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; }
+  .curseurs label { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+  .curseurs input { width: 10rem; accent-color: var(--accent); }
+  .curseurs output { font-family: var(--police-mono); font-weight: 700; min-width: 1.5rem; }
+  .bande { width: 100%; height: auto; display: block; margin-top: 0.6rem; }
+  .fond { fill: none; stroke: var(--border); stroke-width: 2; }
+  .repere { stroke: var(--muted); stroke-width: 2; }
+  .bande text { fill: var(--fg); font-size: 20px; font-family: var(--police-mono); }
+  .bande .petit { font-size: 18px; fill: var(--muted); }
+  .canal { stroke-width: 2.5; stroke-linejoin: round; }
+  .canal.toi { fill: none; stroke: var(--ill-client); stroke-width: 3.5; }
+  .canal.voisin { fill: var(--card); stroke: var(--ill-paquet); stroke-dasharray: 6 4; }
+  .cles { display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; list-style: none; padding: 0; margin: 0.3rem 0 0; font-size: 0.9rem; }
+  .cle { display: inline-block; width: 1.4rem; height: 0.8rem; vertical-align: -0.05rem; border-top: 3.5px solid var(--ill-client); }
+  .cle.voisin { border-top: 2.5px dashed var(--ill-paquet); }
+</style>

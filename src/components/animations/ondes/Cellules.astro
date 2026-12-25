@@ -1,0 +1,115 @@
+---
+// Animation « Cellules et antennes-relais » (module Ondes, étape 4) : un
+// téléphone roule le long de trois antennes ; à chaque position, il mesure le
+// niveau reçu de chacune, et le réseau le fait passer à une voisine quand elle
+// dépasse l'actuelle d'une marge de 3 dB. Modèle d'affaiblissement simplifié
+// (espace libre à 1 km selon UIT-R P.525-5, puis 35 dB par décade).
+// Calculs : src/lib/ondes.ts. Sources : docs/sources/ondes.md.
+import { ANTENNES, MARGE, fr, trajet } from '../../../lib/ondes';
+const POSITIONS = trajet();
+const bascules = POSITIONS.filter((p) => p.bascule);
+---
+<div class="anim cellules" data-cellules data-positions={JSON.stringify(POSITIONS)} data-antennes={JSON.stringify(ANTENNES)} data-marge={MARGE}>
+  <div class="anim-repli">
+    <p>
+      Trois antennes, A, B et C, sont plantées tous les 4 km le long d'une route de 8 km. Un téléphone roule de A
+      vers C. Il mesure sans cesse le niveau reçu de chaque antenne et le signale au réseau. Le réseau le fait
+      passer à une voisine quand elle dépasse l'antenne actuelle d'au moins {MARGE} dB.
+    </p>
+    <p>
+      Calcul : {bascules.map((p, i) => `${i ? ' ; ' : ''}passage à l'antenne ${ANTENNES[p.servie].nom} au kilomètre ${fr(p.x, 1)}`)}.
+      À mi-chemin entre deux antennes, les deux niveaux sont égaux : la marge évite de basculer sans cesse de
+      l'une à l'autre.
+    </p>
+  </div>
+
+  <div class="anim-scene" hidden>
+    <div class="anim-cadre">
+      <svg class="route" viewBox="0 0 600 120" aria-hidden="true">
+        <line class="chaussee" x1="20" y1="90" x2="580" y2="90" />
+        {ANTENNES.map((a) => (
+          <g data-antenne={a.nom}>
+            <path class="mat" d={`M${20 + a.x * 70},60 L${12 + a.x * 70},84 M${20 + a.x * 70},60 L${28 + a.x * 70},84 M${20 + a.x * 70},56 L${20 + a.x * 70},84`} />
+            <text x={20 + a.x * 70} y="44" text-anchor="middle">{a.nom}</text>
+          </g>
+        ))}
+        <line class="lien" data-lien x1="0" y1="0" x2="0" y2="0" />
+        <rect class="telephone" data-telephone x="14" y="94" width="12" height="20" rx="3" />
+        {[0, 2, 4, 6, 8].map((k) => <text class="petit" x={20 + k * 70} y="118" text-anchor="middle">{k} km</text>)}
+      </svg>
+      <div class="niveaux" data-niveaux aria-hidden="true"></div>
+      <p class="anim-legende" aria-live="polite"></p>
+      <div class="anim-commandes">
+        <button type="button" data-action="precedent">◀ Reculer</button>
+        <span class="anim-compteur"></span>
+        <button type="button" data-action="suivant">Avancer de 500 m ▶</button>
+        <button type="button" data-action="recommencer">↺ Recommencer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { activerScene, pasAPas } from '../../../lib/pasapas';
+  import { fr, type Antenne, type Position } from '../../../lib/ondes';
+
+  document.querySelectorAll<HTMLElement>('[data-cellules]').forEach((racine) => {
+    activerScene(racine);
+    const positions: Position[] = JSON.parse(racine.dataset.positions!);
+    const antennes: Antenne[] = JSON.parse(racine.dataset.antennes!);
+    const marge = Number(racine.dataset.marge);
+    const tel = racine.querySelector<SVGRectElement>('[data-telephone]')!;
+    const lien = racine.querySelector<SVGLineElement>('[data-lien]')!;
+    const zone = racine.querySelector<HTMLElement>('[data-niveaux]')!;
+    const MIN = -100, MAX = -20;
+    const largeur = (dbm: number) => Math.max(2, Math.min(100, ((dbm - MIN) / (MAX - MIN)) * 100));
+
+    pasAPas(racine, () => positions.length, (etape) => {
+      const p = positions[etape - 1];
+      const x = 20 + p.x * 70;
+      tel.setAttribute('x', String(x - 6));
+      const a = antennes[p.servie];
+      lien.setAttribute('x1', String(x)); lien.setAttribute('y1', '94');
+      lien.setAttribute('x2', String(20 + a.x * 70)); lien.setAttribute('y2', '58');
+      racine.querySelectorAll<SVGGElement>('[data-antenne]').forEach((g) => g.classList.toggle('servie', g.dataset.antenne === a.nom));
+      zone.replaceChildren(...p.niveaux.map((n, k) => {
+        const ligne = document.createElement('div');
+        ligne.className = `ligne${k === p.servie ? ' servie' : ''}`;
+        const nom = Object.assign(document.createElement('span'), { className: 'nom', textContent: `Antenne ${antennes[k].nom}${k === p.servie ? ' (en cours)' : ''}` });
+        const barre = document.createElement('span'); barre.className = 'barre';
+        const plein = document.createElement('span'); plein.className = 'plein'; plein.style.width = `${largeur(n)}%`;
+        barre.append(plein);
+        const val = Object.assign(document.createElement('span'), { className: 'val', textContent: `${fr(n)} dBm` });
+        ligne.append(nom, barre, val);
+        return ligne;
+      }));
+      const autre = p.niveaux.map((n, k) => ({ n, k })).filter((o) => o.k !== p.servie).sort((u, v) => v.n - u.n)[0];
+      const ecart = autre.n - p.niveaux[p.servie];
+      const lecture = p.niveaux.map((n, k) => `${antennes[k].nom} ${fr(n)} dBm`).join(', ');
+      let texte = `Kilomètre ${fr(p.x, 1)} : le téléphone mesure ${lecture}. `;
+      if (p.bascule) texte += `L’antenne ${a.nom} dépasse l’ancienne de plus de ${marge} dB : le réseau fait passer la communication sur ${a.nom}, sans couper.`;
+      else if (Math.abs(ecart) < 0.5) texte += `Les antennes ${a.nom} et ${antennes[autre.k].nom} arrivent à égalité. Sans marge, le téléphone sauterait sans cesse de l’une à l’autre : le réseau garde ${a.nom} tant que l’autre n’est pas meilleure d’au moins ${marge} dB.`;
+      else if (ecart > 0) texte += `L’antenne ${antennes[autre.k].nom} est déjà un peu meilleure, mais de moins de ${marge} dB : le réseau garde ${a.nom}, pour ne pas basculer sans cesse.`;
+      else texte += `Le téléphone reste sur l’antenne ${a.nom}, la meilleure.`;
+      return texte;
+    }).aller(1);
+  });
+</script>
+
+<style>
+  .route { width: 100%; height: auto; display: block; }
+  .chaussee { stroke: var(--ill-reseau); stroke-width: 6; stroke-linecap: round; }
+  .mat { stroke: var(--ill-reseau); stroke-width: 2.5; stroke-linecap: round; fill: none; }
+  :global(.cellules .servie .mat) { stroke: var(--ill-serveur); stroke-width: 3.5; }
+  .route text { fill: var(--fg); font-size: 15px; font-family: var(--police-mono); font-weight: 700; }
+  .route .petit { font-size: 11px; font-weight: 400; fill: var(--muted); }
+  .lien { stroke: var(--ill-paquet); stroke-width: 2; stroke-dasharray: 5 4; }
+  .telephone { fill: var(--ill-client); stroke: var(--fg); stroke-width: 2; }
+  .niveaux { display: grid; gap: 0.35rem; margin-top: 0.5rem; }
+  :global(.cellules .ligne) { display: grid; grid-template-columns: minmax(7.5rem, auto) 1fr 4.5rem; gap: 0.5rem; align-items: center; font-size: 0.9rem; }
+  :global(.cellules .ligne.servie) { font-weight: 700; }
+  :global(.cellules .barre) { height: 0.8rem; border: 2px solid var(--fg); border-radius: 0.3rem; overflow: hidden; }
+  :global(.cellules .plein) { display: block; height: 100%; background: var(--ill-reseau); }
+  :global(.cellules .servie .plein) { background: var(--ill-serveur); }
+  :global(.cellules .val) { font-family: var(--police-mono); text-align: right; }
+</style>

@@ -1,0 +1,153 @@
+---
+// Animation « Mettre des bits sur une onde » (module Ondes, étape 1) : une
+// constellation QAM (4, 16 ou 64 symboles, code de Gray), des symboles envoyés
+// un par un, le bruit qui les déplace, et la décision « au plus proche » du
+// récepteur. Hasard reproductible (même graine à chaque fois). Calculs :
+// src/lib/ondes.ts. Sources : docs/sources/ondes.md.
+import { fr, snrDb, transmettre } from '../../../lib/ondes';
+const NB = 12;
+const BRUITS = [0.03, 0.08, 0.14, 0.2];
+const exemples = [4, 16, 64].map((m) => ({ m, erreurs: transmettre(m, 0.14, NB, 3).filter((s) => s.decode !== s.envoye).length }));
+---
+<div class="anim constellation" data-constellation data-nb={NB} data-bruits={JSON.stringify(BRUITS)}>
+  <div class="anim-repli">
+    <p>
+      La QAM règle à la fois l'amplitude et la phase de l'onde : chaque réglage possible est un point d'une
+      grille, et chaque point porte quelques bits. Avec 4 points, chaque symbole porte 2 bits ; avec 16 points,
+      4 bits ; avec 64 points, 6 bits. Mais plus il y a de points, plus ils sont serrés, et plus le bruit risque
+      de faire confondre un point avec son voisin.
+    </p>
+    <p>
+      Exemple calculé : 12 symboles envoyés avec un bruit moyen (rapport signal sur bruit de {fr(snrDb(0.14))} dB).
+      {exemples.map((e) => ` ${e.m} points : ${e.erreurs} symbole${e.erreurs > 1 ? 's' : ''} mal décodé${e.erreurs > 1 ? 's' : ''} sur 12.`)}
+    </p>
+  </div>
+
+  <div class="anim-scene" hidden>
+    <div class="anim-cadre">
+      <div class="reglages-qam">
+        <fieldset class="choix">
+          <legend>Nombre de points</legend>
+          {[4, 16, 64].map((m, i) => (
+            <label><input type="radio" name="qam-m" value={m} checked={i === 1} /> {m}-QAM</label>
+          ))}
+        </fieldset>
+        <label class="curseur">Bruit
+          <input type="range" min="0" max={BRUITS.length - 1} value="1" step="1" data-bruit />
+          <output data-bruit-sortie></output>
+        </label>
+      </div>
+      <div class="plan">
+        <svg viewBox="-150 -150 300 300" data-plan aria-hidden="true">
+          <line class="axe" x1="-145" y1="0" x2="145" y2="0" />
+          <line class="axe" x1="0" y1="-145" x2="0" y2="145" />
+          <g data-points></g>
+          <g data-recus></g>
+        </svg>
+        <ul class="cles" aria-hidden="true">
+          <li><span class="cle-point"></span> point prévu</li>
+          <li><span class="cle-ok"></span> reçu, bien décodé</li>
+          <li><span class="cle-faux">×</span> reçu, confondu avec un voisin</li>
+        </ul>
+      </div>
+      <p class="compteurs" data-compteurs></p>
+      <p class="anim-legende" aria-live="polite"></p>
+      <div class="anim-commandes">
+        <button type="button" data-action="precedent">◀ Précédent</button>
+        <span class="anim-compteur"></span>
+        <button type="button" data-action="suivant">Envoyer le symbole suivant ▶</button>
+        <button type="button" data-action="recommencer">↺ Recommencer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { activerScene, pasAPas } from '../../../lib/pasapas';
+  import { bitsParSymbole, constellation, fr, snrDb, transmettre } from '../../../lib/ondes';
+
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (nom: string, attrs: Record<string, string | number>, texte?: string) => {
+    const e = document.createElementNS(NS, nom);
+    for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, String(v));
+    if (texte) e.textContent = texte;
+    return e;
+  };
+
+  document.querySelectorAll<HTMLElement>('[data-constellation]').forEach((racine) => {
+    activerScene(racine);
+    const nb = Number(racine.dataset.nb);
+    const bruits: number[] = JSON.parse(racine.dataset.bruits!);
+    const curseur = racine.querySelector<HTMLInputElement>('[data-bruit]')!;
+    const sortie = racine.querySelector<HTMLOutputElement>('[data-bruit-sortie]')!;
+    const zonePoints = racine.querySelector<SVGGElement>('[data-points]')!;
+    const zoneRecus = racine.querySelector<SVGGElement>('[data-recus]')!;
+    const compteurs = racine.querySelector<HTMLElement>('[data-compteurs]')!;
+    const ECHELLE = 100;
+    const NOMS = ['très faible', 'faible', 'moyen', 'fort'];
+    const m = () => Number(racine.querySelector<HTMLInputElement>('input[name="qam-m"]:checked')!.value);
+    const bruit = () => bruits[Number(curseur.value)];
+
+    const anim = pasAPas(racine, () => nb, (etape) => {
+      const M = m();
+      const points = constellation(M);
+      const symboles = transmettre(M, bruit(), nb, 3);
+      sortie.textContent = `${NOMS[Number(curseur.value)]} (signal/bruit ${fr(snrDb(bruit()))} dB)`;
+      zonePoints.replaceChildren(...points.flatMap((p) => {
+        const x = p.i * ECHELLE, y = -p.q * ECHELLE;
+        const c = M === 64 ? 4 : 7;
+        const g = [el('rect', { class: 'point', x: x - c, y: y - c, width: 2 * c, height: 2 * c, rx: 2 })];
+        if (M <= 16) g.push(el('text', { class: 'etiquette', x, y: y + (M === 4 ? 24 : 19), 'text-anchor': 'middle' }, p.bits));
+        return g;
+      }));
+      const vus = symboles.slice(0, etape);
+      zoneRecus.replaceChildren(...vus.map((s, k) => {
+        const x = s.i * ECHELLE, y = -s.q * ECHELLE;
+        const dernier = k === etape - 1;
+        if (s.decode === s.envoye) return el('circle', { class: `recu${dernier ? ' dernier' : ''}`, cx: x, cy: y, r: dernier ? 6 : 4 });
+        const d = dernier ? 7 : 5;
+        return el('path', { class: `faux${dernier ? ' dernier' : ''}`, d: `M${x - d},${y - d}L${x + d},${y + d}M${x - d},${y + d}L${x + d},${y - d}` });
+      }));
+      const erreurs = vus.filter((s) => s.decode !== s.envoye).length;
+      const bitsFaux = vus.reduce((t, s) => t + s.bitsFaux, 0);
+      const b = bitsParSymbole(M);
+      compteurs.textContent = `${b} bits par symbole · ${etape * b} bits envoyés · ${erreurs} symbole${erreurs > 1 ? 's' : ''} mal décodé${erreurs > 1 ? 's' : ''} (${bitsFaux} bit${bitsFaux > 1 ? 's' : ''} faux)`;
+      const s = vus[etape - 1];
+      const verdict = s.decode === s.envoye
+        ? `le point le plus proche est bien ${s.envoye.bits} : décodé sans erreur.`
+        : `le bruit l’a poussé plus près du point ${s.decode.bits} : le récepteur lit ${s.decode.bits} au lieu de ${s.envoye.bits}, soit ${s.bitsFaux} bit${s.bitsFaux > 1 ? 's' : ''} faux.`;
+      const fin = etape === nb
+        ? ` Bilan : ${nb * b} bits en ${nb} symboles, ${bitsFaux} faux. Essaie un autre nombre de points ou un autre niveau de bruit.`
+        : '';
+      return `Symbole ${etape} : l’émetteur envoie ${s.envoye.bits} (${M} points, ${b} bits par symbole). En chemin, ${verdict}${fin}`;
+    });
+
+    racine.querySelectorAll('input[name="qam-m"]').forEach((e) => e.addEventListener('change', () => anim.aller(1)));
+    curseur.addEventListener('input', () => anim.redessiner());
+    anim.aller(1);
+  });
+</script>
+
+<style>
+  .reglages-qam { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; align-items: center; }
+  .choix { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; border: none; padding: 0; margin: 0; }
+  .choix legend { font-weight: 700; margin-bottom: 0.3rem; }
+  .choix label { min-height: 24px; display: inline-flex; align-items: center; gap: 0.3rem; }
+  .curseur { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+  .curseur input { width: 8rem; accent-color: var(--accent); }
+  .curseur output { font-family: var(--police-mono); font-size: 0.9rem; }
+  .plan { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; align-items: center; margin-top: 0.6rem; }
+  .plan svg { width: min(100%, 20rem); height: auto; border: 2px solid var(--border); border-radius: 0.6rem; }
+  .axe { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 3 5; }
+  :global(.constellation .point) { fill: none; stroke: var(--fg); stroke-width: 2; }
+  :global(.constellation .etiquette) { fill: var(--muted); font-size: 11px; font-family: var(--police-mono); }
+  :global(.constellation .recu) { fill: var(--ill-client); }
+  :global(.constellation .faux) { stroke: var(--ill-paquet); stroke-width: 3; stroke-linecap: round; fill: none; }
+  :global(.constellation .dernier) { stroke: var(--fg); stroke-width: 2; }
+  :global(.constellation path.faux.dernier) { stroke: var(--ill-paquet); stroke-width: 4; }
+  .cles { list-style: none; padding: 0; margin: 0; font-size: 0.9rem; display: grid; gap: 0.3rem; }
+  .cle-point { display: inline-block; width: 0.8rem; height: 0.8rem; border: 2px solid var(--fg); border-radius: 2px; vertical-align: -0.1rem; }
+  .cle-ok { display: inline-block; width: 0.7rem; height: 0.7rem; background: var(--ill-client); border-radius: 50%; vertical-align: -0.05rem; }
+  .cle-faux { color: var(--ill-paquet); font-weight: 700; }
+  .compteurs { font-family: var(--police-mono); font-size: 0.9rem; margin: 0.5rem 0 0; }
+</style>

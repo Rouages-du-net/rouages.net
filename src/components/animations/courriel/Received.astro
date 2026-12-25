@@ -1,0 +1,127 @@
+---
+// Animation « Les en-têtes Received: » (module Le voyage d'un e-mail, étape 2) :
+// le message passe de serveur en serveur ; chacun ajoute EN HAUT une ligne
+// « Received: » (RFC 5321, § 4.4 : les serveurs doivent ajouter cette ligne au
+// début, sans modifier ni supprimer les précédentes ; la clause « from » donne
+// le nom annoncé et l'adresse IP de la machine précédente). « with ESMTPSA » :
+// ESMTP avec TLS et authentification, « ESMTPS » : avec TLS (RFC 3848).
+// DKIM-Signature : RFC 6376 ; Authentication-Results : RFC 8601. Noms,
+// adresses et identifiants d'exemple (RFC 2606, RFC 5737) ; signatures
+// abrégées. Voir docs/sources/courriel.md.
+const ENTETES_ALEX = [
+  'From: Alex <alex@example.org>',
+  'To: Sam <sam@example.net>',
+  'Subject: Rendez-vous jeudi',
+  'Date: Tue, 24 Nov 2026 09:14:00 +0100',
+  'Message-ID: <a1b2c3@portable-alex.example.org>',
+];
+const ETAPES = [
+  {
+    ou: 0,
+    ajout: [] as string[],
+    texte: 'Sur l’ordinateur d’Alex, le message ne porte que les en-têtes écrits par son logiciel : expéditeur, destinataire, sujet, date, et un identifiant unique.',
+  },
+  {
+    ou: 1,
+    ajout: ['Received: from portable-alex (unknown [192.0.2.10])\n  by smtp.example.org with ESMTPSA id 4F2A1\n  for <sam@example.net>; Tue, 24 Nov 2026 09:14:02 +0100'],
+    texte: 'Premier serveur : smtp.example.org. Il ajoute en haut une ligne « Received: » : de qui il a reçu le message (avec son adresse IP), quand, et comment (ESMTPSA : chiffré et après identification).',
+  },
+  {
+    ou: 1,
+    ajout: ['DKIM-Signature: v=1; a=rsa-sha256; d=example.org; s=nov2026;\n  h=from:to:subject:date; bh=K7f…; b=Xq9…'],
+    texte: 'Avant d’envoyer le message dehors, le serveur d’example.org le signe : l’en-tête DKIM-Signature contient une signature chiffrée calculée sur le texte et sur certains en-têtes. On la vérifiera à l’arrivée (étape suivante du module).',
+  },
+  {
+    ou: 2,
+    ajout: ['Received: from smtp.example.org (smtp.example.org [203.0.113.5])\n  by mx1.example.net with ESMTPS id 9C3B7\n  for <sam@example.net>; Tue, 24 Nov 2026 09:14:04 +0100'],
+    texte: 'Le message traverse internet jusqu’à mx1.example.net, le serveur de réception trouvé grâce au MX. Lui aussi ajoute sa ligne, au-dessus de la précédente. ESMTPS : la connexion entre les deux serveurs était chiffrée par TLS.',
+  },
+  {
+    ou: 2,
+    ajout: ['Authentication-Results: mx1.example.net;\n  spf=pass smtp.mailfrom=example.org;\n  dkim=pass header.d=example.org; dmarc=pass'],
+    texte: 'Le serveur de réception vérifie qui a vraiment envoyé le message (SPF, DKIM, DMARC) et note le résultat dans un en-tête. Ici, tout est « pass ».',
+  },
+  {
+    ou: 3,
+    ajout: [],
+    texte: 'Le message est rangé dans la boîte de Sam. En affichant « l’original », Sam voit tout l’empilement. Pour refaire le trajet, on lit les lignes Received: de bas en haut : la plus basse est la plus ancienne. Les heures montrent où le message a traîné.',
+  },
+];
+const LIEUX = ['💻 Ordinateur d’Alex', '🗄️ smtp.example.org', '🗄️ mx1.example.net', '📥 Boîte de Sam'];
+---
+<div class="anim received" data-received data-etapes={JSON.stringify(ETAPES)} data-base={JSON.stringify(ENTETES_ALEX)}>
+  <div class="anim-repli">
+    <ol>{ETAPES.map((e) => <li><strong>{LIEUX[e.ou]}</strong> : {e.texte}{e.ajout.length > 0 && <pre>{e.ajout.join('\n')}</pre>}</li>)}</ol>
+    <p>En-têtes d’origine, écrits par le logiciel d’Alex :</p>
+    <pre>{ENTETES_ALEX.join('\n')}</pre>
+  </div>
+  <div class="anim-scene" hidden>
+    <div class="anim-cadre">
+      <ol class="trajet" aria-hidden="true">
+        {LIEUX.map((l, i) => <li data-lieu={i}>{l}</li>)}
+      </ol>
+      <div class="entetes" aria-hidden="true">
+        <p class="titre-entetes">En-têtes du message <span>(les ajouts apparaissent en haut)</span></p>
+        <div data-pile></div>
+      </div>
+      <p class="anim-note">Noms, adresses et identifiants d’exemple ; signatures abrégées.</p>
+      <div class="anim-commandes">
+        <button type="button" data-action="precedent">← Précédent</button>
+        <button type="button" data-action="suivant">Suivant →</button>
+        <button type="button" data-action="recommencer">↺ Recommencer</button>
+        <span class="anim-compteur"></span>
+      </div>
+      <p class="anim-legende" aria-live="polite"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { activerScene, pasAPas } from '../../../lib/pasapas';
+
+  type Etape = { ou: number; ajout: string[]; texte: string };
+
+  document.querySelectorAll<HTMLElement>('[data-received]').forEach((racine) => {
+    activerScene(racine);
+    const etapes: Etape[] = JSON.parse(racine.dataset.etapes!);
+    const base: string[] = JSON.parse(racine.dataset.base!);
+    const pile = racine.querySelector<HTMLElement>('[data-pile]')!;
+    pasAPas(racine, () => etapes.length, (n) => {
+      pile.replaceChildren();
+      const lignes: { texte: string; neuf: boolean }[] = base.map((t) => ({ texte: t, neuf: false }));
+      etapes.slice(0, n).forEach((e, i) => {
+        // Chaque ajout se place au-dessus des précédents (RFC 5321, § 4.4).
+        for (const a of e.ajout) lignes.unshift({ texte: a, neuf: i === n - 1 });
+      });
+      for (const l of lignes) {
+        const p = document.createElement('p');
+        p.textContent = l.texte;
+        if (l.neuf) p.className = 'neuf';
+        else if (l.texte.startsWith('Received:')) p.className = 'recu';
+        pile.append(p);
+      }
+      const e = etapes[n - 1];
+      racine.querySelectorAll<HTMLElement>('[data-lieu]').forEach((li) => {
+        const k = Number(li.dataset.lieu);
+        li.classList.toggle('ici', k === e.ou);
+        li.classList.toggle('passe', k < e.ou);
+      });
+      return e.texte;
+    }).aller(1);
+  });
+</script>
+
+<style>
+  .trajet { list-style: none; margin: 0 0 0.8rem; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.4rem; }
+  @media (max-width: 40rem) { .trajet { grid-template-columns: 1fr 1fr; } }
+  .trajet li { border: 2px dashed var(--border); border-radius: 0.6rem; padding: 0.35rem 0.5rem; font-size: 0.9rem; color: var(--muted); overflow-wrap: anywhere; }
+  .trajet li:global(.passe) { border-style: solid; border-color: var(--fg); color: var(--fg); }
+  .trajet li:global(.ici) { border-style: solid; border-color: var(--fg); background: var(--soleil); color: var(--sur-soleil); font-weight: 700; box-shadow: 3px 3px 0 var(--fg); }
+  .entetes { background: var(--terminal-bg); color: var(--terminal-fg); border-radius: 0.5rem; padding: 0.6rem 0.8rem; font-family: var(--police-mono); font-size: 0.82rem; margin-bottom: 0.5rem; }
+  .titre-entetes { margin: 0 0 0.4rem; font-weight: 700; font-family: var(--police); }
+  .titre-entetes span { font-weight: 400; }
+  .entetes :global(p) { margin: 0 0 0.3rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .entetes :global(p.recu) { color: var(--terminal-invite); }
+  .entetes :global(p.neuf) { color: var(--terminal-invite); border-left: 3px solid var(--terminal-invite); padding-left: 0.4rem; font-weight: 700; }
+  .anim-repli pre { white-space: pre-wrap; font-size: 0.85rem; overflow-wrap: anywhere; }
+</style>

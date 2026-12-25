@@ -1,0 +1,623 @@
+---
+import EnConstruction from '../../components/EnConstruction.astro';
+import Base from '../../layouts/Base.astro';
+import Etape from '../../components/Etape.astro';
+import Terme from '../../components/Terme.astro';
+import SelecteurNiveau from '../../components/SelecteurNiveau.astro';
+import Sources from '../../components/Sources.astro';
+import MiseAJour from '../../components/MiseAJour.astro';
+import Frise from '../../components/Frise.astro';
+import ModeLecture from '../../components/ModeLecture.astro';
+import EnBref from '../../components/EnBref.astro';
+import TesteToi from '../../components/TesteToi.astro';
+import Onde from '../../components/animations/ondes/Onde.astro';
+import Constellation from '../../components/animations/ondes/Constellation.astro';
+import Canaux from '../../components/animations/ondes/Canaux.astro';
+import Csma from '../../components/animations/ondes/Csma.astro';
+import Cellules from '../../components/animations/ondes/Cellules.astro';
+
+// Faits sourcés : docs/sources/ondes.md. Calculs : src/lib/ondes.ts.
+const etapes = [
+  { ancre: 'onde', court: 'Une onde, c’est quoi ?' },
+  { ancre: 'modulation', court: 'Des bits sur une onde' },
+  { ancre: 'canaux', court: 'Bandes et canaux' },
+  { ancre: 'ecouter', court: 'Écouter avant de parler' },
+  { ancre: 'cellules', court: 'Cellules et antennes' },
+  { ancre: 'frequences', court: 'Qui attribue les fréquences ?' },
+  { ancre: 'position', court: 'Ta position' },
+  { ancre: 'sante', court: 'Les ondes et la santé' },
+  { ancre: 'bilan', court: 'Ce qu’il faut retenir', pastille: '✓' },
+];
+---
+<Base
+  title="Les ondes : Wi-Fi, 4G, 5G"
+  description="Comment tes données voyagent sans fil : ce qu'est une onde radio, comment on y met des bits (QAM), comment le Wi-Fi partage l'air (canaux, « écouter avant de parler »), comment marchent les cellules de la 4G et de la 5G, qui attribue les fréquences, ce que le réseau sait de ta position et ce que disent les autorités sanitaires."
+>
+  <p class="tag" data-pagefind-ignore>Comment ça marche<EnConstruction /></p>
+  <h1>Les ondes : Wi-Fi, 4G, 5G</h1>
+  <MiseAJour date="2026-12-25" evolutif="chiffres des antennes, expertises sanitaires en cours" />
+  <p class="chapo seulement-debut">
+    Ton téléphone n'a aucun fil, et pourtant il reçoit une vidéo en quelques secondes. Entre lui et la box, ou
+    l'antenne au bout de la rue, il n'y a que de l'air. Comment des 0 et des 1 traversent-ils ce vide ? Tu vas
+    dessiner des ondes, envoyer des bits à travers du bruit, régler le canal de ton Wi-Fi, faire la queue avec
+    les autres appareils de la maison, puis rouler d'une antenne à l'autre. On finira par deux questions qu'on
+    se pose souvent : qui sait où tu es, et est-ce dangereux ?
+  </p>
+
+  <EnBref>
+    <p>
+      Le Wi-Fi, la 4G et la 5G transportent tes données par des ondes radio : un champ électrique et magnétique
+      qui oscille des milliards de fois par seconde. On y inscrit des bits en réglant l'amplitude et le moment
+      des oscillations. L'air est partagé : il faut des règles pour ne pas tous parler en même temps, et des
+      autorités qui répartissent les fréquences. Le réseau mobile découpe le territoire en cellules, ce qui lui
+      apprend aussi, en gros, où tu te trouves. Quant à la santé, les autorités n'ont pas établi de danger aux
+      niveaux autorisés, mais certaines questions restent étudiées.
+    </p>
+    <ol start="0">
+      <li><a href="#onde">Une onde, c'est quoi ?</a> : qu'est-ce qu'une fréquence, une longueur d'onde, et pourquoi les hautes fréquences portent-elles moins loin ?</li>
+      <li><a href="#modulation">Mettre des bits sur une onde</a> : comment une onde transporte-t-elle des 0 et des 1, et pourquoi le bruit limite-t-il le débit ?</li>
+      <li><a href="#canaux">Partager l'air : bandes et canaux</a> : sur quelles fréquences le Wi-Fi a-t-il le droit d'émettre, et pourquoi le canal choisi compte-t-il ?</li>
+      <li><a href="#ecouter">Écouter avant de parler</a> : comment des appareils qui partagent le même canal évitent-ils de parler en même temps ?</li>
+      <li><a href="#cellules">Le réseau mobile : cellules et antennes</a> : comment ton téléphone passe-t-il d'une antenne à l'autre, et qu'apportent la 4G et la 5G ?</li>
+      <li><a href="#frequences">Qui attribue les fréquences ?</a> : à qui appartiennent les ondes, et comment les opérateurs obtiennent-ils les leurs ?</li>
+      <li><a href="#position">Ce que le réseau sait de ta position</a> : que sait ton opérateur de l'endroit où tu es, et qui peut y accéder ?</li>
+      <li><a href="#sante">Les ondes et la santé</a> : que disent les autorités sanitaires, et quelles questions restent ouvertes ?</li>
+    </ol>
+  </EnBref>
+
+  <div class="reglages" data-pagefind-ignore>
+    <SelecteurNiveau />
+    <ModeLecture />
+    <p class="tag" data-pagefind-ignore>Choisis ton niveau et ta façon de lire : tu peux en changer à tout moment.</p>
+  </div>
+
+  <Frise etapes={etapes} />
+
+  <!-- Étape 0 -->
+  <Etape numero={0} titre="Une onde, c'est quoi ?" ancre="onde">
+    <div slot="observer">
+      <p>
+        Choisis un service radio. Compte combien d'ondes tiennent dans la règle de 30 cm : plus la fréquence
+        monte, plus elles sont serrées. Lis ensuite la perte à 100 m dans la légende : elle grandit avec la
+        fréquence.
+      </p>
+    </div>
+    <Onde slot="animation" />
+    <p slot="decouverte">
+      Jette un caillou dans l'eau : des vagues s'éloignent, alors que l'eau, elle, ne fait que monter et descendre.
+      Une <Terme id="onde-radio">onde radio</Terme>, c'est pareil, mais sans eau : un champ électrique et magnétique
+      qui oscille et se propage à la vitesse de la lumière. Ton Wi-Fi oscille environ 2,4 milliards de fois par
+      seconde : c'est sa <Terme id="frequence">fréquence</Terme>, 2,4 gigahertz. La distance entre deux crêtes,
+      la longueur d'onde, mesure alors 12 cm.
+    </p>
+    <p slot="curieux">
+      Longueur d'onde et fréquence sont liées : la longueur d'onde vaut la vitesse de la lumière (près de
+      300 000 km par seconde) divisée par la fréquence. La radio FM, à 100 MHz, fait des ondes de 3 m ; la 5G à
+      26 GHz, d'à peine plus d'un centimètre. Plus la fréquence est haute, plus le signal s'affaiblit vite avec la
+      distance et moins il traverse bien les obstacles. C'est pourquoi le Wi-Fi à 5 ou 6 GHz porte moins loin que
+      celui à 2,4 GHz.
+    </p>
+    <p slot="ingenieur">
+      λ = c / f, avec c = 299 792 458 m/s (valeur exacte, qui définit le mètre). L'animation calcule
+      l'affaiblissement en espace libre entre deux antennes isotropes selon la Recommandation UIT-R P.525-5 :
+      L = 32,4 + 20 log₁₀ f(MHz) + 20 log₁₀ d(km) dB. À distance égale, multiplier la fréquence par 10 ajoute
+      20 dB, soit une puissance reçue divisée par 100. En pratique, les antennes plus petites des hautes fréquences
+      et la traversée des murs changent le bilan ; le modèle sert à comparer, pas à prévoir une couverture.
+    </p>
+    <p slot="mythes">
+      <strong>« Les ondes du Wi-Fi, c'est comme des rayons X. »</strong> Ce sont toutes des ondes
+      électromagnétiques, mais pas de la même famille. Les rayons X sont des rayonnements ionisants : ils ont assez
+      d'énergie pour arracher des électrons aux atomes. Les ondes radio, bien moins énergétiques, sont des rayonnements
+      non ionisants. Leur effet connu sur le corps, à forte puissance, est de chauffer (voir
+      la dernière étape).
+    </p>
+    <p slot="retenir">
+      Une onde radio est un champ électromagnétique qui oscille et se propage à la vitesse de la lumière. Sa
+      fréquence (le nombre d'oscillations par seconde) fixe sa longueur d'onde. Plus la fréquence est haute, plus
+      les ondes sont courtes et plus le signal s'affaiblit vite.
+    </p>
+  </Etape>
+
+  <!-- Étape 1 -->
+  <Etape numero={1} titre="Mettre des bits sur une onde" ancre="modulation">
+    <div slot="observer">
+      <p>
+        Envoie des symboles un par un avec « Envoyer le symbole suivant ». Chaque point reçu (rond plein) devrait
+        tomber sur un carré de la grille ; le bruit le décale. Passe de 4 à 64 points, puis monte le bruit :
+        regarde quand les croix, les symboles mal décodés, apparaissent.
+      </p>
+    </div>
+    <Constellation slot="animation" />
+    <p slot="decouverte">
+      Une onde régulière ne dit rien : il faut la modifier pour y glisser un message. C'est la <Terme
+      id="modulation">modulation</Terme>. On peut changer sa force (l'amplitude), sa fréquence, ou décaler le moment
+      de ses crêtes (la phase). Le Wi-Fi et la 4G combinent amplitude et phase : chaque réglage possible est un
+      point d'une grille, et chaque point vaut quelques <Terme id="bit">bits</Terme>. Avec 16 points, chaque
+      « symbole » envoyé porte 4 bits.
+    </p>
+    <p slot="curieux">
+      Plus la grille a de points, plus chaque symbole porte de bits… mais plus les points sont serrés. Or le
+      signal arrive toujours un peu brouillé par du bruit : celui des autres appareils, de l'électronique, des
+      échos sur les murs. Si le bruit pousse un point plus près de son voisin, le récepteur se trompe. Ton
+      téléphone choisit donc la grille selon la qualité du signal : très dense quand tu es près de la box, plus
+      simple quand tu t'éloignes. C'est une des raisons pour lesquelles le débit baisse avec la distance.
+    </p>
+    <p slot="ingenieur">
+      C'est la modulation d'amplitude en quadrature (<abbr title="Quadrature Amplitude Modulation">QAM</abbr>) :
+      deux porteuses décalées d'un quart de période (I et Q) dont on règle les amplitudes. Une M-QAM porte
+      log₂ M bits par symbole ; les étiquettes suivent un code de Gray, pour qu'une confusion avec un voisin ne coûte
+      qu'un bit. La 5G (3GPP TS 38.300, version 17) descend jusqu'à 1024-QAM ; le Wi-Fi 6 utilise la 1024-QAM et le
+      Wi-Fi 7 la 4096-QAM (12 bits par symbole). Pour résister aux échos, le Wi-Fi et la 4G répartissent les données
+      sur des centaines de sous-porteuses étroites émises ensemble : c'est l'OFDM.
+    </p>
+    <div slot="histoire">
+      <p>
+        Au début des années 1990, à Sydney, une équipe du CSIRO, l'organisme public de recherche australien, cherche
+        à faire marcher un réseau sans fil rapide en intérieur, où les ondes rebondissent sur les murs et arrivent en
+        plusieurs exemplaires décalés. John O'Sullivan, Terry Percival, Diet Ostry, Graham Daniels et John Deane
+        viennent de la radioastronomie. Leur idée : répartir les données sur de nombreux canaux de fréquence
+        étroits, peu sensibles aux échos. Le brevet, déposé en Australie en 1992, est accordé aux États-Unis en 1996.
+      </p>
+    </div>
+    <div slot="decide">
+      <p>
+        Le CSIRO se présente comme l'inventeur de cette technologie et a fait payer les industriels : 205 millions de
+        dollars en 2009, au terme de procès contre 14 entreprises, puis plus de 220 millions en 2012, soit plus de
+        430 millions au total. La controverse est vive. Pour certains spécialistes, c'est un « patent troll »
+        financé par l'État, qui n'a pas participé à la première norme Wi-Fi et a choisi un tribunal texan réputé
+        favorable aux plaignants ; d'autres chercheur·ses et entreprises travaillaient au même problème, et une entreprise
+        canadienne détenait un brevet antérieur proche. Pour d'autres, c'est un organisme de recherche qui défend un brevet valide, resté debout après
+        plusieurs contestations. Ce qui est sûr : son idée a été reprise dans les normes 802.11a et 802.11g, et
+        personne n'a « inventé le Wi-Fi » seul.
+      </p>
+    </div>
+    <p slot="mythes">
+      <strong>« Le débit, c'est la vitesse des ondes. »</strong> Toutes les ondes radio vont à la même vitesse, celle
+      de la lumière. Le débit dépend du nombre de bits par symbole (la grille), du nombre de symboles par seconde et
+      de la largeur de fréquences utilisée : un canal plus large transporte plus de bits.
+    </p>
+    <p slot="retenir">
+      On inscrit des bits sur une onde en réglant son amplitude et sa phase : chaque réglage possible est un point
+      d'une grille. Plus de points, c'est plus de bits par symbole, mais plus de risques d'erreur dans le bruit : le
+      débit dépend donc de la qualité du signal.
+    </p>
+  </Etape>
+
+  <!-- Étape 2 -->
+  <Etape numero={2} titre="Partager l'air : bandes et canaux" ancre="canaux">
+    <div slot="observer">
+      <p>
+        Fais glisser les deux curseurs pour placer ton réseau et celui du voisin. Essaie le même canal, puis deux
+        canaux voisins (1 et 3), puis 1 et 6. Lis la légende : le pire cas n'est pas celui que l'on croit.
+      </p>
+    </div>
+    <Canaux slot="animation" />
+    <p slot="decouverte">
+      Le <Terme id="wifi">Wi-Fi</Terme> n'a pas le droit d'émettre n'importe où : en France, il dispose de quelques
+      tranches de fréquences, autour de 2,4 GHz, 5 GHz et 6 GHz. Chaque tranche est découpée en canaux, comme une
+      route en voies. Ta <Terme id="box">box</Terme> en choisit un. Si le voisin est sur le même canal, vous partagez
+      la voie ; s'il est sur un canal qui chevauche le tien, c'est pire : vos signaux se brouillent.
+    </p>
+    <p slot="curieux">
+      La bande des 2,4 GHz est étroite : 83,5 MHz, découpés en 13 canaux dont les centres ne sont espacés que de
+      5 MHz, alors qu'un réseau Wi-Fi en occupe environ 20. Seuls trois canaux ne se chevauchent pas : 1, 6 et 11.
+      Sur le même canal, les appareils s'entendent et attendent leur tour (étape suivante) ; sur des canaux qui se
+      recouvrent en partie, ils ne se comprennent pas et se gênent sans pouvoir s'organiser. Les bandes des 5 et
+      6 GHz offrent bien plus de place : elles portent moins loin, mais on y trouve plus facilement un canal libre.
+    </p>
+    <p slot="ingenieur">
+      En France, l'Arcep ouvre au Wi-Fi les bandes 2 400-2 483,5 MHz (intérieur et extérieur), 5 150-5 350 MHz
+      (intérieur, extérieur sous conditions), 5 470-5 725 MHz et, depuis sa décision n° 2021-2184, 5 945-6 425 MHz
+      (en application de la décision européenne 2021/1067). Ce sont des « bandes libres » : pas de licence, mais des
+      conditions techniques (puissance maximale, partage). Le canal n à 2,4 GHz est centré sur 2 407 + 5n MHz (c'est
+      la formule qu'utilise le noyau Linux). Le Wi-Fi 7 peut utiliser des canaux de 320 MHz
+      dans la bande des 6 GHz.
+    </p>
+    <div slot="histoire">
+      <p>
+        On attribue souvent l'invention du Wi-Fi à l'actrice Hedy Lamarr. Le 10 juin 1941, avec le compositeur George
+        Antheil, elle dépose un brevet, accordé le 11 août 1942 (brevet américain n° 2 292 387, au nom de Hedy Kiesler
+        Markey, son nom légal d'alors). Il décrit un « système de communication secret » pour guider une torpille par
+        radio sans que l'ennemi brouille le signal : l'émetteur et le récepteur changent de fréquence en même temps,
+        en suivant deux rouleaux perforés identiques, comme ceux d'un piano mécanique. Un rouleau de 88 rangées
+        permettrait 88 fréquences (l'exemple détaillé du brevet en utilise 7). C'est le saut de fréquence. Leur
+        travail a été salué tardivement : prix de l'Electronic Frontier Foundation en 1997, entrée d'Hedy Lamarr au
+        National Inventors Hall of Fame en 2014.
+      </p>
+    </div>
+    <div slot="verifie">
+      <p>
+        Sur Linux, dans un terminal : <code>nmcli device wifi list</code> affiche les réseaux autour de toi, avec leur
+        canal (colonne <code>CHAN</code>) et la force de leur signal (<code>SIGNAL</code>). Sur Windows :
+        <code>netsh wlan show interfaces</code> donne le canal et le signal du réseau auquel tu es connecté·e, et
+        <code>netsh wlan show networks mode=bssid</code> ceux des voisins. Compte combien partagent ton canal.
+      </p>
+    </div>
+    <p slot="mythes">
+      <strong>« Hedy Lamarr a inventé le Wi-Fi. »</strong> Elle a co-inventé, avec George Antheil, un des premiers
+      systèmes brevetés de saut de fréquence, et les historiens de la radio citent d'autres travaux antérieurs ou
+      parallèles. La première norme Wi-Fi (1997) proposait bien une version à saut de fréquence, parmi deux radios ;
+      mais le Wi-Fi actuel repose sur d'autres techniques (OFDM). Le Bluetooth, lui, saute toujours de fréquence,
+      sur 79 ou 40 canaux. Sa vraie histoire est celle d'une inventrice longtemps ignorée, pas d'une « mère du
+      Wi-Fi ».
+    </p>
+    <p slot="retenir">
+      Le Wi-Fi émet dans des bandes de fréquences libres (2,4, 5 et 6 GHz en France), découpées en canaux. À
+      2,4 GHz, les canaux se chevauchent : deux réseaux sur des canaux voisins se brouillent, alors que sur le même
+      canal ils se partagent le temps. Les bandes de 5 et 6 GHz ont plus de place.
+    </p>
+  </Etape>
+
+  <!-- Étape 3 -->
+  <Etape numero={3} titre="Écouter avant de parler" ancre="ecouter">
+    <div slot="observer">
+      <p>
+        Avance tour par tour. Chaque appareil a un compteur : quand le canal est libre, tous décomptent, et le
+        premier à zéro parle. Repère les collisions (deux appareils à zéro en même temps) et la fenêtre qui double.
+        Va jusqu'au bilan, puis compare 2, 4 et 8 appareils.
+      </p>
+    </div>
+    <Csma slot="animation" />
+    <p slot="decouverte">
+      Dans une classe, si tout le monde parle en même temps, personne ne comprend rien. Le Wi-Fi a la même règle que
+      les élèves polis : écouter avant de parler. Un appareil qui veut envoyer un <Terme id="paquet">paquet</Terme>
+      vérifie d'abord que personne n'émet. Puis il attend encore un petit temps tiré au hasard, pour ne pas démarrer
+      pile en même temps qu'un autre. Et quand la box a bien reçu, elle répond « reçu ».
+    </p>
+    <p slot="curieux">
+      Pourquoi le hasard ? Si deux appareils attendaient la fin d'une émission pour parler tout de suite, ils
+      parleraient toujours ensemble. En tirant chacun un délai, l'un passe presque toujours avant l'autre. Quand
+      deux tirages tombent quand même pareil, leurs messages se brouillent, aucun « reçu » ne revient, et chacun
+      retente avec un délai tiré dans une fenêtre deux fois plus grande. Le prix à payer : le canal est partagé.
+      Avec dix appareils actifs, chacun n'a qu'environ un dixième du temps de parole, et le Wi-Fi ralentit.
+    </p>
+    <p slot="ingenieur">
+      C'est la fonction de coordination distribuée de l'IEEE 802.11, un accès <Terme id="csma-ca">CSMA/CA</Terme> :
+      détection de porteuse, attente d'un intervalle fixe (DIFS), puis décompte aléatoire tiré dans une fenêtre
+      de contention, gelé quand le canal s'occupe ; accusé de réception après un intervalle court (SIFS) ; fenêtre
+      doublée après un échec (par exemple de 32 à 1 024 créneaux selon la radio). Une radio ne peut pas écouter
+      pendant qu'elle émet : on évite les collisions au lieu de les détecter, comme le faisait l'Ethernet filaire.
+      Contre le « terminal caché » (deux appareils qui entendent la box mais pas l'un l'autre), un échange RTS/CTS
+      peut réserver le canal. L'animation simplifie : fenêtre de 16 à 1 024, trame de 10 créneaux.
+    </p>
+    <div slot="histoire">
+      <p>
+        Ce partage de l'air vient de Hawaï. À l'université d'Hawaï, Norman Abramson et son équipe veulent relier des
+        terminaux dispersés sur plusieurs îles à un ordinateur central, par radio. En 1970, il décrit leur
+        méthode : chaque terminal envoie son paquet quand il veut, sur un canal commun ; s'il ne reçoit pas d'accusé
+        de réception, il réessaie après un délai, différent pour chacun. Abramson calcule que, sans aucune
+        coordination, le canal ne peut être utile qu'environ 18 % du temps. Le réseau, baptisé ALOHA, fonctionne en
+        juin 1971. Il a inspiré l'Ethernet, puis les réseaux sans fil, du GSM au Wi-Fi.
+      </p>
+    </div>
+    <div slot="decide">
+      <p>
+        Le Wi-Fi n'a pas d'inventeur unique : c'est une famille de normes écrites par un comité de l'IEEE,
+        l'association internationale d'ingénieurs, le groupe de travail 802.11. Sa première norme est approuvée le
+        26 juin 1997 ; le Wi-Fi 6 (802.11ax) en 2021, le Wi-Fi 7 (802.11be) en 2024. Des ingénieur·es d'entreprises du monde
+        entier y travaillent ensemble ; le groupe a été présidé notamment par Vic Hayes jusqu'en 2000 et par
+        Dorothy Stanley jusqu'en 2024. Le nom « Wi-Fi », lui, est une marque, adoptée en 2000 par l'association
+        d'industriels qui certifie les appareils, la Wi-Fi Alliance, créée en 1999.
+      </p>
+    </div>
+    <p slot="mythes">
+      <strong>« Mon Wi-Fi est à moi : ce que font les voisins n'y change rien. »</strong> Si leur réseau est sur
+      ton canal et à portée, tes appareils l'entendent et lui laissent la parole, comme à un membre de la famille.
+      Changer de canal ou passer à 5 GHz peut accélérer ton Wi-Fi sans rien changer à ton abonnement.
+    </p>
+    <p slot="retenir">
+      Les appareils qui partagent un canal Wi-Fi écoutent avant de parler et tirent au hasard un délai d'attente.
+      Les collisions restent possibles : on retente alors avec un délai tiré dans une fenêtre plus grande. Le temps
+      de parole se partage, d'où le ralentissement quand il y a du monde.
+    </p>
+  </Etape>
+
+  <!-- Étape 4 -->
+  <Etape numero={4} titre="Le réseau mobile : cellules et antennes" ancre="cellules">
+    <div slot="observer">
+      <p>
+        Avance de 500 m en 500 m. Compare les trois barres : le niveau de l'antenne qui s'éloigne baisse, celui de la
+        suivante monte. Repère le moment où le téléphone change d'antenne : ce n'est pas exactement à mi-chemin.
+      </p>
+    </div>
+    <Cellules slot="animation" />
+    <p slot="decouverte">
+      Une box couvre un appartement ; pour couvrir un pays, il faut des dizaines de milliers d'<Terme
+      id="antenne-relais">antennes-relais</Terme>. Chacune dessert une zone, la cellule, d'où le nom de téléphone
+      « cellulaire ». Quand tu te déplaces en parlant, ton téléphone mesure les antennes voisines et le réseau le
+      fait passer de l'une à l'autre sans couper la communication.
+    </p>
+    <p slot="curieux">
+      Le réseau ne bascule pas dès qu'une voisine devient meilleure : il attend qu'elle le soit nettement. Sinon, à
+      mi-chemin, ton téléphone sauterait sans cesse d'une antenne à l'autre. La 4G et la 5G suivent ce principe. La 5G peut aller plus vite, surtout dans la bande des 3,5 GHz : chaque opérateur y
+      dispose de 70 à 90 MHz, et un canal plus large transporte plus de données. Mais à cette fréquence, le signal
+      porte moins loin. Les basses fréquences (700 MHz) couvrent les campagnes et pénètrent les bâtiments ; les
+      hautes apportent le débit.
+    </p>
+    <p slot="ingenieur">
+      Le téléphone mesure les cellules selon une configuration envoyée par la station de base, et lui renvoie des
+      rapports de mesure ; la station de base décide le transfert (handover) et le prépare avec la cellule cible
+      (3GPP TS 38.300, § 9.2.3). L'animation simule cette décision avec une marge de 3 dB et un modèle simplifié :
+      perte en espace libre à 1 km (UIT-R P.525) puis 35 dB par décade de distance, à 1 800 MHz. Au 1er septembre
+      2026, l'ANFR recensait 54 698 sites 5G autorisés en métropole, dans les bandes 700 MHz, 2,1 GHz et 3,5 GHz,
+      et 68 817 sites 4G. La bande 26 GHz, prévue pour la 5G, n'y figurait pas encore.
+    </p>
+    <div slot="histoire">
+      <p>
+        Au début des années 1980 commence en Europe le travail sur une téléphonie cellulaire harmonisée, la même
+        d'un pays à l'autre. Sous l'égide de la CEPT, la Conférence européenne des administrations des postes et
+        télécommunications, un groupe de travail, le Groupe spécial mobile (GSM), prépare la norme. En 1987, un
+        protocole d'accord sur le GSM est signé ; en janvier 1988, la CEPT crée l'ETSI, l'institut européen des normes
+        de télécommunications, qui reprend le travail, et les premières spécifications sortent la même année. Le
+        secrétariat travaillait à Paris, puis à Sophia Antipolis.
+      </p>
+    </div>
+    <div slot="decide">
+      <p>
+        Depuis 1998, la 3G, la 4G et la 5G sont écrites par le 3GPP, qui réunit sept organismes de normalisation :
+        l'ARIB et le TTC (Japon), l'ATIS (États-Unis), le CCSA (Chine), l'ETSI (Europe), le TSDSI (Inde) et le TTA
+        (Corée du Sud). Les entreprises membres y déposent des propositions, discutées en groupes de travail, et les
+        normes sortent par « versions » successives. Aucune personne n'a « inventé la 4G » : c'est le résultat de
+        milliers de contributions.
+      </p>
+    </div>
+    <p slot="mythes">
+      <strong>« La 5G, ce sont forcément des ondes nouvelles à très haute fréquence. »</strong> En France, une bonne
+      partie des antennes 5G émettent dans des bandes déjà utilisées par la 3G et la 4G (700 MHz, 2,1 GHz). La bande
+      des 3,5 GHz est nouvelle pour le mobile, et celle des 26 GHz n'est pas encore utilisée.
+    </p>
+    <p slot="retenir">
+      Le réseau mobile découpe le territoire en cellules, chacune desservie par une antenne. Le téléphone mesure
+      les antennes voisines et le réseau le fait passer à une meilleure, avec une marge pour éviter les
+      allers-retours. Basses fréquences pour la portée, hautes fréquences pour le débit.
+    </p>
+  </Etape>
+
+  <!-- Étape 5 -->
+  <Etape numero={5} titre="Qui attribue les fréquences ?" ancre="frequences">
+    <p slot="decouverte">
+      Les ondes radio ne sont à personne… ou plutôt, à tout le monde : en France, les fréquences appartiennent au
+      domaine public de l'État. Il faut donc des règles pour que la radio, les avions, l'armée, la météo, les
+      opérateurs mobiles et ton Wi-Fi ne se marchent pas dessus. Deux organismes s'en occupent : l'<Terme
+      id="anfr">ANFR</Terme> répartit les grandes tranches entre les utilisateurs et contrôle les antennes ;
+      l'<Terme id="arcep">Arcep</Terme> attribue aux opérateurs les fréquences qui lui reviennent.
+    </p>
+    <p slot="curieux">
+      Les fréquences des opérateurs mobiles sont rares et précieuses : l'État les attribue, souvent aux enchères,
+      contre paiement et en échange d'engagements, par exemple couvrir des zones peu peuplées. Pour la 5G, en 2020,
+      chacun des quatre opérateurs a d'abord obtenu un bloc de 50 MHz pour 350 millions d'euros, en s'engageant à
+      couvrir le territoire. Puis une enchère a réparti le reste : elle a rapporté 2,786 milliards d'euros. Le
+      Wi-Fi, lui, utilise des bandes libres : pas besoin de demander, à condition de respecter les règles de
+      puissance.
+    </p>
+    <p slot="ingenieur">
+      Le code des postes et des communications électroniques confie la gestion du spectre à l'ANFR, qui tient le
+      tableau national de répartition des bandes de fréquences (déclinaison française du Règlement des
+      radiocommunications de l'UIT) entre sept administrations et deux autorités indépendantes, l'Arcom et l'Arcep.
+      Bande 3,4-3,8 GHz : appel à candidatures le 31 décembre 2019, enchère principale du 29 septembre au
+      1er octobre 2020 (17 tours, prix final de 126 millions d'euros le bloc de 10 MHz, 11 blocs), enchère de
+      position le 20 octobre, autorisations délivrées le 12 novembre 2020. Résultat : Orange 90 MHz, SFR 80 MHz,
+      Bouygues Telecom et Free Mobile 70 MHz chacun.
+    </p>
+    <div slot="decide">
+      <p>
+        État au 25 décembre 2026. Le partage du spectre se décide d'abord au niveau mondial, dans le Règlement des
+        radiocommunications de l'Union internationale des télécommunications (UIT), que l'ANFR décline en France,
+        puis au niveau européen (une décision de 2021 a par exemple imposé d'ouvrir la bande des 6 GHz au Wi-Fi). En France,
+        l'ANFR autorise chaque antenne de plus de 5 watts et vérifie qu'elle respecte les valeurs limites
+        d'exposition ; l'Arcep consulte le secteur sur les prochaines attributions de fréquences mobiles.
+      </p>
+    </div>
+    <div slot="verifie">
+      <p>
+        Sur <a href="https://www.cartoradio.fr/">Cartoradio</a>, le site de l'ANFR, tape ton adresse : la carte
+        montre les antennes de plus de 5 watts autour de toi, leurs opérateurs, leurs technologies (4G, 5G…) et leurs
+        bandes de fréquences, ainsi que les mesures d'exposition déjà faites dans le quartier.
+      </p>
+    </div>
+    <p slot="mythes">
+      <strong>« Les opérateurs sont propriétaires de leurs ondes. »</strong> Non : ils obtiennent une autorisation
+      d'utiliser certaines fréquences, pour une durée limitée et à des conditions fixées par l'État. Les fréquences
+      restent dans le domaine public.
+    </p>
+    <p slot="retenir">
+      Les fréquences appartiennent au domaine public de l'État. L'ANFR répartit les bandes et contrôle les
+      antennes ; l'Arcep attribue aux opérateurs, souvent aux enchères et avec des obligations de couverture, les
+      fréquences mobiles. Le Wi-Fi utilise des bandes libres, ouvertes à tous sous conditions.
+    </p>
+  </Etape>
+
+  <!-- Étape 6 -->
+  <Etape numero={6} titre="Ce que le réseau sait de ta position" ancre="position">
+    <p slot="decouverte">
+      Pour t'appeler, le réseau doit savoir vers quelle antenne envoyer l'appel. Ton opérateur connaît donc, à tout
+      moment, la cellule à laquelle ton téléphone est accroché, même si tu as coupé le GPS. C'est une position
+      approximative : quelques centaines de mètres en ville, parfois plusieurs kilomètres à la campagne, où les
+      cellules sont plus grandes.
+    </p>
+    <p slot="curieux">
+      La loi encadre ces données. En principe, l'opérateur ne peut utiliser ta localisation que pour acheminer tes
+      communications ; pour s'en servir à autre chose, il lui faut ton consentement, que tu peux retirer. Un appel
+      aux secours vaut consentement, le temps de te porter secours. Mais certaines données doivent être conservées
+      pour les enquêtes, et l'État peut, en cas de menace grave pour la sécurité nationale, imposer de conserver
+      pendant un an des données de localisation. Ton téléphone, de son côté, se localise bien plus précisément
+      (GPS, bornes Wi-Fi voisines) et partage cette position avec les applications que tu autorises.
+    </p>
+    <p slot="ingenieur">
+      Article L34-1 du code des postes et des communications électroniques (version en vigueur depuis le
+      15 juin 2025) : effacement ou anonymisation des données de communication, sauf exceptions ; conservation
+      d'un an des données techniques identifiant la source d'une connexion (II bis, 3°) ; injonction possible du
+      Premier ministre de conserver un an des données de trafic et de localisation (III) ; hors de ces cas, la
+      localisation ne sert qu'à l'acheminement, sauf consentement (V). Le contenu des communications n'est jamais
+      conservé à ce titre (VI). La précision dépend de la taille de la cellule et des mesures disponibles (niveau
+      reçu, délai d'aller-retour, antennes voisines).
+    </p>
+    <div slot="decide">
+      <p>
+        État au 25 décembre 2026. Deux besoins se font face : les enquêtes, pour lesquelles savoir où se trouvait un
+        téléphone peut être décisif, et la vie privée, puisque ces données racontent tes déplacements. En France, la
+        loi actuelle tranche ainsi : la localisation ne sert qu'à acheminer tes communications, sauf ton
+        consentement ; elle n'est conservée qu'en cas de menace grave pour la sécurité nationale, sur injonction du
+        Premier ministre. Le débat reste ouvert entre services d'enquête et défenseur·ses des libertés.
+      </p>
+    </div>
+    <div slot="verifie">
+      <p>
+        Sur ton téléphone, ouvre les réglages de localisation (rubrique « Confidentialité » ou « Localisation ») :
+        regarde quelles applications ont accès à ta position, et si c'est « toujours » ou « seulement pendant
+        l'utilisation ». Tu peux aussi consulter et effacer l'historique de localisation que ton compte enregistre
+        peut-être.
+      </p>
+    </div>
+    <p slot="mythes">
+      <strong>« Si je coupe le GPS, personne ne sait où je suis. »</strong> Tant que ton téléphone est allumé et
+      connecté au réseau mobile, l'opérateur sait à quelle antenne il est accroché. Le mode avion coupe cette
+      connexion.
+    </p>
+    <p slot="retenir">
+      Le réseau mobile connaît la cellule de ton téléphone, donc ta position approximative, GPS coupé ou non. La loi
+      limite l'usage de ces données à l'acheminement, sauf consentement, appel d'urgence ou obligations de
+      conservation pour les enquêtes et la sécurité nationale.
+    </p>
+  </Etape>
+
+  <!-- Étape 7 -->
+  <Etape numero={7} titre="Les ondes et la santé" ancre="sante">
+    <p slot="decouverte">
+      Beaucoup de gens s'inquiètent des antennes et du Wi-Fi. Que disent les autorités ? D'abord, que les niveaux
+      mesurés en France sont très inférieurs aux limites fixées par la loi. Ensuite, que les études n'ont pas
+      établi d'effet sur la santé à ces niveaux. Mais aussi que certaines questions restent étudiées, notamment
+      pour les usages intensifs du téléphone collé à l'oreille, les enfants, et les nouvelles fréquences.
+    </p>
+    <p slot="curieux">
+      En 2011, le Centre international de recherche sur le cancer (CIRC, une agence de l'OMS) a classé les champs
+      radiofréquences « peut-être cancérogènes pour l'homme » (groupe 2B), à cause d'indices limités chez les gros
+      utilisateurs de téléphone portable. Depuis, une vaste revue de 63 études, commandée par l'OMS et publiée en
+      2024, n'a trouvé aucun lien entre téléphone portable et cancer du cerveau, même après dix ans d'usage. En
+      2024 aussi, un groupe d'experts a recommandé au CIRC de réévaluer ce classement en priorité, au vu des
+      nouvelles études. En France, l'Anses juge « peu probable » que la 5G à 3,5 GHz présente de nouveaux risques,
+      mais estime les données insuffisantes pour conclure sur la bande des 26 GHz.
+    </p>
+    <p slot="ingenieur">
+      Valeurs limites (décret n° 2002-775, d'après l'ICNIRP 1998) : champ électrique de 28 V/m entre 10 et 400 MHz,
+      1,375 × √f V/m entre 400 et 2 000 MHz (36 V/m à 700 MHz, 41 V/m à 900 MHz, 58 V/m à 1 800 MHz), 61 V/m au-delà
+      de 2 GHz ; débit d'absorption spécifique (DAS) limité à 2 W/kg pour la tête. Ces limites protègent contre
+      l'échauffement des tissus, l'effet établi. Mesures de l'ANFR en 2024 (2 373 lieux) : médiane 0,48 V/m,
+      moyenne 1,2 V/m, 3,8 % des mesures au-dessus de 6 V/m (au-delà de ce seuil, on parle de « points
+      atypiques », que l'ANFR recense).
+    </p>
+    <div slot="decide">
+      <p>
+        État au 25 décembre 2026. Les inquiétudes sont réelles et portées par des associations, qui jugeaient par
+        exemple « stupéfiante » l'incertitude laissée par l'expertise sur la 5G en 2021 ; des villes, comme Lille,
+        ont voté un moratoire. Des personnes se disent
+        électro-hypersensibles : en 2018, l'Anses a reconnu leur souffrance, sans trouver de preuve expérimentale
+        solide d'un lien de causalité avec les ondes. La loi de 2015 sur l'exposition aux ondes applique une forme
+        de précaution : pas de borne Wi-Fi dans les espaces des crèches dédiés aux enfants de moins de trois ans, et
+        Wi-Fi coupé dans les classes de primaire quand on ne s'en sert pas. L'Anses recommande de poursuivre les
+        recherches et de suivre l'exposition à mesure que les antennes se multiplient.
+      </p>
+    </div>
+    <div slot="verifie">
+      <p>
+        Les résultats des mesures d'exposition sont publiés sur <a href="https://www.cartoradio.fr/">Cartoradio</a>.
+        Toute personne peut demander une mesure gratuite chez elle ou dans un lieu public, réalisée par un
+        laboratoire accrédité : la démarche est décrite sur le site de l'ANFR (environ 3 000 mesures par an).
+      </p>
+    </div>
+    <p slot="mythes">
+      <strong>« L'OMS a dit que le portable donne le cancer. »</strong> Le classement 2B du CIRC signifie que des
+      indices limités ne permettent pas d'écarter un risque, pas qu'un risque est démontré : le président du
+      groupe d'experts disait en 2011 qu'il « pourrait y avoir un risque » et qu'il fallait surveiller. Les études publiées depuis sont
+      plutôt rassurantes, et le CIRC prévoit de réexaminer la question. Le conseil de l'époque reste simple : un kit
+      mains libres éloigne le téléphone de la tête.
+    </p>
+    <p slot="retenir">
+      En France, l'exposition mesurée est très inférieure aux limites légales, et les autorités n'ont pas établi
+      d'effet sur la santé aux niveaux autorisés. Le classement « peut-être cancérogène » de 2011 doit être
+      réexaminé ; les recherches continuent, notamment sur les nouvelles bandes de la 5G et les usages intensifs.
+    </p>
+  </Etape>
+
+  <section class="final" id="bilan" data-ecran aria-labelledby="titre-final">
+    <h2 id="titre-final">Ce qu'il faut retenir</h2>
+    <ol class="questions">
+      <li><strong>Une onde radio oscille et voyage à la vitesse de la lumière</strong> ; plus sa fréquence est haute, plus elle est courte et s'affaiblit vite.</li>
+      <li><strong>On y inscrit des bits en réglant amplitude et phase</strong> (QAM) : plus de points, plus de débit, mais plus sensible au bruit.</li>
+      <li><strong>Le Wi-Fi partage l'air</strong> : des bandes libres découpées en canaux, et la règle « écouter avant de parler ».</li>
+      <li><strong>Le réseau mobile découpe le territoire en cellules</strong> et fait passer ton téléphone d'une antenne à l'autre.</li>
+      <li><strong>Les fréquences appartiennent à l'État</strong>, qui les répartit (ANFR) et les attribue aux opérateurs (Arcep, enchères).</li>
+      <li><strong>Ton opérateur connaît ta cellule</strong>, donc ta position approximative ; la loi encadre l'usage de ces données.</li>
+      <li><strong>Les niveaux mesurés sont très inférieurs aux limites</strong> ; aucun effet n'est établi à ces niveaux, et la recherche continue.</li>
+      <li><strong>Pas d'inventeur unique</strong> : du saut de fréquence d'Hedy Lamarr et George Antheil à ALOHA, au CSIRO et aux comités du GSM, de l'IEEE et du 3GPP.</li>
+    </ol>
+    <p>
+      Pour aller plus loin : <a href="/modules/entree-a-la-page/">De l'Entrée à la page</a> pour le voyage complet
+      d'une page web, <a href="/modules/materialite/">La matérialité du numérique</a> pour les câbles et les
+      antennes, <a href="/modules/surveillance-vie-privee/">Surveillance et vie privée</a> pour les données de
+      localisation, et <a href="/modules/compression/">La compression</a>, qui fait tenir les vidéos dans les ondes.
+    </p>
+
+  <TesteToi slug="ondes" />
+
+  <Sources
+    verifie="2026-12-25"
+    sources={[
+      { auteur: 'UIT-R', titre: 'Recommandation P.525-5 : calcul de l’affaiblissement en espace libre (11/2024)', url: 'https://www.itu.int/rec/R-REC-P.525/en', archive: 'https://web.archive.org/web/20261124191028/https://www.itu.int/rec/R-REC-P.525/en', type: 'primaire', annee: 2024 },
+      { auteur: 'IEEE Standards Association', titre: 'IEEE 802.11-1997 : Wireless LAN Medium Access Control (MAC) and Physical Layer (PHY) specifications (fiche, approbation du 26 juin 1997)', url: 'https://standards.ieee.org/ieee/802.11/1163/', archive: 'http://web.archive.org/web/20260322153634/https://standards.ieee.org/ieee/802.11/1163/', type: 'primaire', annee: 1997, langue: 'en' },
+      { auteur: 'IEEE Standards Association', titre: 'IEEE 802.11ax-2021 : Enhancements for High-Efficiency WLAN (fiche)', url: 'https://standards.ieee.org/ieee/802.11ax/7180/', archive: 'https://web.archive.org/web/20261113164302/https://standards.ieee.org/ieee/802.11ax/7180/', type: 'primaire', annee: 2021, langue: 'en' },
+      { auteur: 'IEEE Standards Association', titre: 'IEEE 802.11be-2024 : Enhancements for Extremely High Throughput (fiche)', url: 'https://standards.ieee.org/ieee/802.11be/7516/', archive: 'https://web.archive.org/web/20261215150355/https://standards.ieee.org/ieee/802.11be/7516/', type: 'primaire', annee: 2024, langue: 'en' },
+      { auteur: 'IEEE 802.11 Working Group', titre: 'Officer Honor Roll (présidences du groupe de travail)', url: 'https://www.ieee802.org/11/80211_honor_roll.html', type: 'primaire', langue: 'en' },
+      { auteur: '3GPP / ETSI', titre: 'TS 38.300 version 17.0.0 : NR, Overall description (§ 5.1 modulations, § 9.2.3 handover)', url: 'https://www.etsi.org/deliver/etsi_ts/138300_138399/138300/17.00.00_60/ts_138300v170000p.pdf', archive: 'https://web.archive.org/web/20261206084300/https://www.etsi.org/deliver/etsi_ts/138300_138399/138300/17.00.00_60/ts_138300v170000p.pdf', type: 'primaire', annee: 2022, langue: 'en' },
+      { auteur: '3GPP', titre: 'Introducing 3GPP', url: 'https://www.3gpp.org/about-us/introducing-3gpp', type: 'site', langue: 'en' },
+      { auteur: '3GPP', titre: 'GSM history', url: 'https://www.3gpp.org/specifications/gsm-history', archive: 'https://web.archive.org/web/20231208223905/https://www.3gpp.org/specifications/gsm-history/', type: 'site', langue: 'en' },
+      { auteur: 'ETSI', titre: 'Our history', url: 'https://www.etsi.org/about/history', archive: 'https://web.archive.org/web/20261208091715/https://www.etsi.org/about/history/', type: 'site', langue: 'en' },
+      { auteur: 'Wi-Fi Alliance', titre: 'Wi-Fi CERTIFIED 7 (1024-QAM du Wi-Fi 6, 4096-QAM et canaux de 320 MHz du Wi-Fi 7)', url: 'https://www.wi-fi.org/discover-wi-fi/wi-fi-certified-7', type: 'site', langue: 'en' },
+      { auteur: 'Wi-Fi Alliance', titre: 'History', url: 'https://www.wi-fi.org/who-we-are/history', archive: 'https://web.archive.org/web/20250526171146/https://www.wi-fi.org/who-we-are/history', type: 'site', langue: 'en' },
+      { auteur: 'Bluetooth SIG', titre: 'Bluetooth Technology Overview (saut de fréquence, 79 et 40 canaux)', url: 'https://www.bluetooth.com/learn-about-bluetooth/tech-overview/', archive: 'https://web.archive.org/web/20261224001140/https://www.bluetooth.com/learn-about-bluetooth/tech-overview/', type: 'site', langue: 'en' },
+      { auteur: 'Noyau Linux', titre: 'net/wireless/util.c : ieee80211_channel_to_freq_khz (numéro de canal et fréquence)', url: 'https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/net/wireless/util.c', type: 'primaire', langue: 'en' },
+      { auteur: 'D. Coleman (Extreme Networks)', titre: '2.4 GHz Channel Planning', url: 'https://www.extremenetworks.com/resources/blogs/2-4-ghz-channel-planning', archive: 'https://web.archive.org/web/20261115220328/https://www.extremenetworks.com/resources/blogs/2-4-ghz-channel-planning', type: 'site', langue: 'en' },
+      { auteur: 'K. Park (Université Purdue)', titre: 'CS 422 : IEEE 802.11 MAC (cours : CSMA/CA, DIFS, fenêtre de contention, terminal caché, RTS/CTS)', url: 'https://cs.purdue.edu/homes/park/cs422-wireless-2-06s.pdf', archive: 'https://web.archive.org/web/20241028022521/https://www.cs.purdue.edu/homes/park/cs422-wireless-2-06s.pdf', type: 'recherche', langue: 'en' },
+      { auteur: 'N. Abramson', titre: 'The ALOHA System : Another alternative for computer communications (Fall Joint Computer Conference)', url: 'https://people.eecs.berkeley.edu/~pister/290Q/Papers/MAC%20protocols/ALOHA%20abramson%201970.pdf', type: 'primaire', annee: 1970, langue: 'en' },
+      { auteur: 'N. Abramson', titre: 'Development of the ALOHANET (IEEE Transactions on Information Theory 31-2)', url: 'https://www.eng.hawaii.edu/wp-content/uploads/2020/06/abramson1985-Development-of-the-ALOHANET.pdf', archive: 'https://web.archive.org/web/20260917122930/https://www.eng.hawaii.edu/wp-content/uploads/2020/06/abramson1985-Development-of-the-ALOHANET.pdf', type: 'primaire', annee: 1985, langue: 'en' },
+      { auteur: 'Computer History Museum', titre: 'Revolution : Connections, Local Networks (ALOHAnet et Ethernet)', url: 'https://www.computerhistory.org/revolution/networking/19/381', archive: 'https://web.archive.org/web/20261026223047/https://www.computerhistory.org/revolution/networking/19/381', type: 'site', langue: 'en' },
+      { auteur: 'H. K. Markey, G. Antheil', titre: 'Secret Communication System, brevet US 2 292 387', url: 'https://patents.google.com/patent/US2292387A/en', archive: 'http://web.archive.org/web/20260920030004/https://patents.google.com/patent/US2292387A/en', type: 'primaire', annee: 1942, langue: 'en' },
+      { auteur: 'National Inventors Hall of Fame', titre: 'Hedy Lamarr : Frequency Hopping Communication System', url: 'https://www.invent.org/inductees/hedy-lamarr', type: 'site', langue: 'en' },
+      { auteur: 'J. Norrie (The Conversation)', titre: 'Patently Australian : CSIRO settles suits over Wi-Fi', url: 'https://theconversation.com/patently-australian-csiro-settles-suits-over-wi-fi-6184', archive: 'https://web.archive.org/web/20260807103230/https://theconversation.com/patently-australian-csiro-settles-suits-over-wi-fi-6184', type: 'presse', annee: 2012, langue: 'en' },
+      { auteur: 'M. Summerfield (Patentology)', titre: 'The Story Behind CSIRO’s Wi-Fi Patent ‘Windfall’', url: 'https://blog.patentology.com.au/2012/04/story-behind-csiros-wi-fi-patent.html', archive: 'https://web.archive.org/web/20261121113727/https://blog.patentology.com.au/2012/04/story-behind-csiros-wi-fi-patent.html', type: 'presse', annee: 2012, langue: 'en' },
+      { auteur: 'iTnews', titre: 'Defining the patent troll (accusations et défense du CSIRO)', url: 'https://www.itnews.com.au/news/defining-the-patent-troll-302655/page2', archive: 'https://web.archive.org/web/20260817231423/https://www.itnews.com.au/news/defining-the-patent-troll-302655/page2', type: 'presse', annee: 2012, langue: 'en' },
+      { auteur: 'Arcep', titre: 'Les fréquences en France (domaine public, rôle de l’ANFR et de l’Arcep, bandes libres)', url: 'https://www.arcep.fr/la-regulation/grands-dossiers-reseaux-mobiles/les-frequences-en-france.html', archive: 'https://web.archive.org/web/20251229110445/https://www.arcep.fr/la-regulation/grands-dossiers-reseaux-mobiles/les-frequences-en-france.html', type: 'primaire' },
+      { auteur: 'Arcep', titre: 'Attribution des fréquences 5G en métropole (bande 3,4-3,8 GHz)', url: 'https://www.arcep.fr/la-regulation/grands-dossiers-reseaux-mobiles/la-5g/attribution-des-frequences-en-metropole.html', archive: 'https://web.archive.org/web/20261219171552/https://www.arcep.fr/la-regulation/grands-dossiers-reseaux-mobiles/la-5g/attribution-des-frequences-en-metropole.html', type: 'primaire', annee: 2020 },
+      { auteur: 'Arcep', titre: 'Fin de l’enchère principale 5G (communiqué du 1er octobre 2020)', url: 'https://www.arcep.fr/actualites/actualites-et-communiques/detail/n/5g-011020.html', type: 'primaire', annee: 2020 },
+      { auteur: 'Arcep', titre: 'Bandes libres : RLAN en bande 6 GHz (décision n° 2021-2184)', url: 'https://www.arcep.fr/actualites/actualites-et-communiques/detail/n/bandes-libres-rlan-bande-6-ghz-131221.html', archive: 'https://web.archive.org/web/20260722140908/https://www.arcep.fr/actualites/actualites-et-communiques/detail/n/bandes-libres-rlan-bande-6-ghz-131221.html', type: 'primaire', annee: 2021 },
+      { auteur: 'Arcep', titre: 'Consultation publique sur la transposition de la décision (UE) 2025/913, Wi-Fi 6 GHz (bandes RLAN en vigueur)', url: 'https://www.arcep.fr/uploads/tx_gspublication/consultation-transposition-decision-UE-2025-0913-Wifi-6-GHz_sept2025.pdf', archive: 'https://web.archive.org/web/20250929221639/https://www.arcep.fr/uploads/tx_gspublication/consultation-transposition-decision-UE-2025-0913-Wifi-6-GHz_sept2025.pdf', type: 'primaire', annee: 2025 },
+      { auteur: 'ANFR', titre: 'Observatoire du déploiement des réseaux mobiles en métropole au 1er septembre 2026', url: 'https://www.anfr.fr/fileadmin/mediatheque/documents/Observatoire/0926/Observatoire_mobile_Metropole_1er_sept_2026.pdf', type: 'primaire', annee: 2026 },
+      { auteur: 'ANFR', titre: 'L’exposition du public aux ondes (brochure : valeurs limites, DAS, Cartoradio, mesures gratuites)', url: 'https://www.anfr.fr/fileadmin/mediatheque/documents/expace/ANFR-Brochure-exposition-aux-ondes.pdf', archive: 'https://web.archive.org/web/20240217224116/https://www.anfr.fr/fileadmin/mediatheque/documents/expace/ANFR-Brochure-exposition-aux-ondes.pdf', type: 'primaire' },
+      { auteur: 'ANFR', titre: 'Analyse des résultats des mesures d’exposition réalisées en 2024', url: 'https://www.anfr.fr/fileadmin/user_upload/2025_Analyse_mesures_2024_vf.pdf', archive: 'https://web.archive.org/web/20260610151321/https://www.anfr.fr/fileadmin/user_upload/2025_Analyse_mesures_2024_vf.pdf', type: 'primaire', annee: 2025 },
+      { auteur: 'ANFR', titre: 'Cartoradio', url: 'https://www.cartoradio.fr/', type: 'site' },
+      { auteur: 'Légifrance', titre: 'Décret n° 2002-775 du 3 mai 2002 relatif aux valeurs limites d’exposition du public aux champs électromagnétiques, annexe', url: 'https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000006427413', type: 'primaire', annee: 2002 },
+      { auteur: 'Légifrance', titre: 'Code des postes et des communications électroniques, article L34-1', url: 'https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000051741279', type: 'primaire', annee: 2025 },
+      { auteur: 'Légifrance', titre: 'Loi n° 2015-136 du 9 février 2015 (sobriété, transparence et concertation en matière d’exposition aux ondes), article 7', url: 'https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000030214114', archive: 'https://web.archive.org/web/20250115135632/https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000030214114', type: 'primaire', annee: 2015 },
+      { auteur: 'Assemblée nationale', titre: 'Question écrite n° 28047 et réponse du ministère de l’Intérieur (géolocalisation par les relais, 27 janvier 2009)', url: 'https://www.assemblee-nationale.fr/dyn/13/questions/QANR5L13QE28047', type: 'primaire', annee: 2009 },
+      { auteur: 'Assemblée nationale', titre: 'Question écrite n° 17569 et réponse du ministère des Solidarités et de la Santé (avis de l’Anses sur l’électro-hypersensibilité, 14 mai 2019)', url: 'https://www.assemblee-nationale.fr/dyn/15/questions/QANR5L15QE17569', type: 'primaire', annee: 2019 },
+      { auteur: 'CIRC (OMS)', titre: 'Communiqué n° 208 : le CIRC classe les champs électromagnétiques de radiofréquences comme peut-être cancérogènes pour l’homme', url: 'https://www.iarc.who.int/wp-content/uploads/2018/07/pr208_E.pdf', archive: 'https://web.archive.org/web/20261207034721/https://www.iarc.who.int/wp-content/uploads/2018/07/pr208_E.pdf', type: 'primaire', annee: 2011, langue: 'en' },
+      { auteur: 'Groupe consultatif des Monographies du CIRC (Lancet Oncology)', titre: 'Advisory Group recommendations on priorities for the IARC Monographs (2025-2029)', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12640648/', type: 'recherche', annee: 2024, langue: 'en' },
+      { auteur: 'S. Loughran, K. Karipidis (The Conversation, repris par l’université de Wollongong)', titre: 'Mobile phones are not linked to brain cancer (revue systématique commandée par l’OMS, Environment International, 2024)', url: 'https://www.uow.edu.au/media/2024/mobile-phones-are-not-linked-to-brain-cancer.php', archive: 'https://web.archive.org/web/20260811235005/https://www.uow.edu.au/media/2024/mobile-phones-are-not-linked-to-brain-cancer.php', type: 'presse', annee: 2024, langue: 'en' },
+      { auteur: 'Maire-info', titre: '5G : son déploiement ne présente à ce stade « pas de risques nouveaux sur la santé », selon l’Anses (21 avril 2021)', url: 'https://www.maire-info.com/imprimer2.php?param=25246', type: 'presse', annee: 2021 },
+      { auteur: 'Siècle Digital', titre: 'L’Anses confirme que la 5G n’entraînera pas de nouveaux risques pour la santé (18 février 2022)', url: 'https://siecledigital.fr/2022/02/18/lanses-confirme-que-la-5g-nentrainera-pas-de-nouveaux-risques-pour-la-sante/', type: 'presse', annee: 2022 },
+      { auteur: 'NetworkManager', titre: 'nmcli : command-line tool for controlling NetworkManager (device wifi list)', url: 'https://networkmanager.dev/docs/api/latest/nmcli.html', archive: 'https://web.archive.org/web/20261218220309/https://networkmanager.dev/docs/api/latest/nmcli.html', type: 'primaire', langue: 'en' },
+      { auteur: 'Microsoft', titre: 'Netsh Commands for Wireless Local Area Network (WLAN)', url: 'https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/cc755301(v=ws.10)', archive: 'https://web.archive.org/web/20260215081802/https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/cc755301(v=ws.10)', type: 'primaire', langue: 'en' },
+      { auteur: 'Ministère de l’Éducation nationale', titre: 'Programme de sciences numériques et technologie de seconde (thèmes « Internet » et « Localisation, cartographie et mobilité »)', url: 'https://cache.media.education.gouv.fr/file/SP1-MEN-22-1-2019/08/5/spe641_annexe_1063085.pdf', type: 'primaire', annee: 2019 },
+    ]}
+  />
+  </section>
+</Base>
+
+<style>
+  .chapo { font-size: 1.15rem; max-width: var(--mesure); }
+  .reglages { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin: 2rem 0 2.5rem; }
+  .reglages .tag { margin: 0; }
+  .final { padding: 3.5rem 0 2rem; border-top: 1px solid var(--border); scroll-margin-top: 4.5rem; }
+  .final > p, .questions { max-width: var(--mesure); }
+  .questions li { margin-bottom: 0.5rem; }
+</style>

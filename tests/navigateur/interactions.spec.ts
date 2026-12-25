@@ -345,6 +345,114 @@ test('économie : tuyaux, enchère, argent', async ({ page }) => {
   expect(err).toEqual([]);
 });
 
+test('courriel : dialogue SMTP, MX en panne, Received:, contrôle DMARC', async ({ page }) => {
+  const err = erreurs(page);
+  await page.goto('/modules/courriel/');
+  const d = page.locator('[data-dialogue]');
+  for (let i = 0; i < 2; i++) await d.locator('[data-action="suivant"]').click();
+  await expect(d.locator('[data-canal]')).toHaveAttribute('data-canal', 'chiffre');
+  const m = page.locator('[data-mx]');
+  await m.locator('[data-scenario="panne"]').click();
+  for (let i = 0; i < 3; i++) await m.locator('[data-action="suivant"]').click();
+  await expect(m.locator('[data-etat="mx2"]')).toContainText('220');
+  const r = page.locator('[data-received]');
+  for (let i = 0; i < 3; i++) await r.locator('[data-action="suivant"]').click();
+  // La ligne ajoutée par mx1 est en haut de la pile.
+  await expect(r.locator('[data-pile] p').first()).toContainText('by mx1.example.net');
+  const c = page.locator('[data-controle]');
+  await c.locator('[data-scenario="usurpation"]').click();
+  for (let i = 0; i < 3; i++) await c.locator('[data-action="suivant"]').click();
+  await expect(c.locator('[data-cle="spf"]')).toHaveAttribute('data-resultat', 'pass');
+  await expect(c.locator('[data-cle="dmarc"]')).toHaveAttribute('data-resultat', 'fail');
+  expect(err).toEqual([]);
+});
+
+test('compression : plages, LZ77, Huffman, pigeonnier, JPEG, vidéo', async ({ page }) => {
+  const err = erreurs(page);
+  await page.goto('/modules/compression/');
+  const p = page.locator('[data-plages]');
+  await p.locator('[data-fin]').click();
+  await expect(p.locator('[data-code]')).toHaveText('10B 4N 12B 2N 8B');
+  await p.locator('[data-texte]').fill('banane');
+  await p.locator('[data-fin]').click();
+  await expect(p.locator('.anim-legende')).toContainText('soit 12 cases');
+  const d = page.locator('[data-dictionnaire]');
+  await d.locator('[data-fin]').click();
+  await expect(d.locator('.anim-legende')).toContainText('35 octets au lieu de 55');
+  await expect(d.locator('.jeton.ref')).toHaveCount(5);
+  const h = page.locator('[data-huffman]');
+  await h.locator('[data-fin]').click();
+  await expect(h.locator('.anim-legende')).toContainText('23 bits au lieu de 88');
+  await expect(h.locator('table.codes tbody tr')).toHaveCount(5);
+  const g = page.locator('[data-pigeonnier]');
+  await jusquAuBout(g);
+  await expect(g.locator('.puce.sans-case')).toHaveCount(1);
+  const j = page.locator('[data-jpeg]');
+  await expect(j.locator('.anim-legende')).toContainText('Qualité 50');
+  await j.locator('[data-qualite]').fill('10');
+  await expect(j.locator('.anim-legende')).toContainText('Qualité 10');
+  const v = page.locator('[data-video]');
+  await jusquAuBout(v);
+  await expect(v.locator('.anim-legende')).toContainText('296 pixels au lieu de 1920');
+  expect(err).toEqual([]);
+});
+
+test('logiciel libre : quatre libertés, licences, pile de dépendances', async ({ page }) => {
+  const err = erreurs(page);
+  await page.goto('/modules/libre/');
+  const l = page.locator('[data-libertes]');
+  await expect(l).toHaveAttribute('data-verdict', 'pas-libre');
+  await l.locator('[data-situation="gpl-vendu"]').click();
+  await expect(l).toHaveAttribute('data-verdict', 'libre');
+  const c = page.locator('[data-licences]');
+  await c.locator('[data-licence="gpl"]').click();
+  const fermer = c.locator('[data-action-cle="fermer"]');
+  await fermer.locator('[data-reponse="oui"]').click();
+  await expect(fermer).toHaveAttribute('data-resultat', 'faux');
+  await expect(fermer.locator('[data-correction]')).toContainText('copyleft');
+  await c.locator('[data-licence="agpl"]').click();
+  await expect(fermer.locator('[data-correction]')).toBeHidden();
+  const service = c.locator('[data-action-cle="service"]');
+  await service.locator('[data-reponse="non"]').click();
+  await expect(service).toHaveAttribute('data-resultat', 'juste');
+  const p = page.locator('[data-pile]');
+  for (let i = 0; i < 4; i++) await p.locator('[data-action="suivant"]').click();
+  await expect(p.locator('[data-couche="liblzma"]')).toHaveAttribute('data-etat', 'piegee');
+  await expect(p.locator('[data-couche="sshd"]')).toHaveAttribute('data-etat', 'touchee');
+  await p.locator('[data-pile-cle="left-pad"]').click();
+  await expect(p.locator('[data-couche="left-pad"]')).toHaveAttribute('data-etat', 'normale');
+  expect(err).toEqual([]);
+});
+
+test('ondes : longueur d’onde, QAM, canaux, CSMA/CA, cellules', async ({ page }) => {
+  const err = erreurs(page);
+  await page.goto('/modules/ondes/');
+  const o = page.locator('[data-onde]');
+  await expect(o.locator('.anim-legende')).toContainText('12,3 cm');
+  await o.getByLabel('Radio FM (100 MHz)').check();
+  await expect(o.locator('.anim-legende')).toContainText('C’est la référence');
+  const q = page.locator('[data-constellation]');
+  await q.getByLabel('64-QAM').check();
+  await expect(q.locator('[data-points] rect')).toHaveCount(64);
+  await jusquAuBout(q);
+  await expect(q.locator('.anim-legende')).toContainText('Bilan : 72 bits en 12 symboles');
+  const c = page.locator('[data-canaux]');
+  await c.locator('[data-voisin]').fill('1');
+  await expect(c.locator('.anim-legende')).toContainText('Même canal');
+  await c.locator('[data-voisin]').fill('6');
+  await expect(c.locator('.anim-legende')).toContainText('Aucun recouvrement');
+  const m = page.locator('[data-csma]');
+  await m.getByLabel('8', { exact: true }).check();
+  await jusquAuBout(m);
+  await expect(m.locator('.anim-legende')).toContainText('Bilan de 200 prises de parole avec 8 appareils : 46 collisions');
+  await expect(m.locator('tbody tr')).toHaveCount(8);
+  const g = page.locator('[data-cellules]');
+  await jusquAuBout(g);
+  await expect(g.locator('.anim-legende')).toContainText('Kilomètre 8');
+  await expect(g.locator('.ligne.servie .nom')).toHaveText('Antenne C (en cours)');
+  expect(err).toEqual([]);
+});
+
 test('question au cours : définition du glossaire et passages des modules', async ({ page }) => {
   const err = erreurs(page);
   await page.goto('/question/?q=' + encodeURIComponent('Pourquoi mon adresse IP change-t-elle ?'));
@@ -355,5 +463,25 @@ test('question au cours : définition du glossaire et passages des modules', asy
   for (const href of await page.locator('.passages .titre').evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).pathname))) {
     expect(href).not.toMatch(/^\/(glossaire\/)?$/);
   }
+  expect(err).toEqual([]);
+});
+
+test('couches : encapsulation (routeur : TTL et MAC), exercice de classement', async ({ page }) => {
+  const err = erreurs(page);
+  await page.goto('/modules/couches/');
+  const e = page.locator('[data-encapsulation]');
+  for (let i = 0; i < 7; i++) await e.locator('[data-action="suivant"]').click();
+  // Étape 8 : nouvelle trame après le routeur, TTL à 63 et MAC du serveur surlignées.
+  await expect(e.locator('.anim-compteur')).toHaveText('8 / 12');
+  await expect(e.locator('[data-colis] .change')).toContainText(['00:00:5e:00:53:50']);
+  await expect(e.locator('[data-colis] .boite-ip')).toContainText('63');
+  const c = page.locator('[data-classer]');
+  await c.locator('[data-couche="1"]').click();
+  await expect(c.locator('[data-correction]')).toHaveAttribute('data-verdict', 'juste');
+  await c.locator('[data-action="element-suivant"]').click();
+  await expect(c.locator('[data-nom]')).toHaveText('Une adresse MAC');
+  await c.locator('[data-couche="3"]').click();
+  await expect(c.locator('[data-correction]')).toHaveAttribute('data-verdict', 'faux');
+  await expect(c.locator('[data-recap] li')).toHaveCount(2);
   expect(err).toEqual([]);
 });

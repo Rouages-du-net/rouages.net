@@ -1,0 +1,125 @@
+---
+// Animation « Écouter avant de parler » (module Ondes, étape 3) : accès au
+// canal façon CSMA/CA (Wi-Fi), simplifié. Chaque appareil tire un compteur
+// d'attente ; le canal libre, tous décomptent ; le premier à zéro parle ; deux
+// à zéro ensemble : collision, fenêtre doublée. Hasard reproductible.
+// Calculs : src/lib/ondes.ts. Sources : docs/sources/ondes.md.
+import { CW_MIN, DUREE_TRAME, efficacite, fr, simulerCsma } from '../../../lib/ondes';
+const TOURS = 8;
+const BILAN = 200;
+const resumes = [2, 4, 8].map((n) => {
+  const s = simulerCsma(n, BILAN);
+  return { n, collisions: s.collisions, eff: efficacite(s), min: Math.min(...s.reussites), max: Math.max(...s.reussites) };
+});
+---
+<div class="anim csma" data-csma data-tours={TOURS} data-bilan={BILAN}>
+  <div class="anim-repli">
+    <p>
+      Chaque appareil qui veut parler écoute d'abord le canal. Il tire au hasard un compteur (entre 0 et
+      {CW_MIN - 1} créneaux au départ). Tant que le canal est libre, tous décomptent ; quand quelqu'un parle, les
+      autres figent leur compteur. Le premier qui arrive à zéro émet sa trame (ici {DUREE_TRAME} créneaux) et
+      attend l'accusé de réception. Si deux appareils arrivent à zéro en même temps, leurs trames se brouillent :
+      pas d'accusé, ils doublent leur fenêtre de tirage et recommencent.
+    </p>
+    <p>Simulation de {BILAN} prises de parole, tous les appareils ayant toujours quelque chose à envoyer :</p>
+    <ul>
+      {resumes.map((r) => (
+        <li>{r.n} appareils : {r.collisions} collisions ; trames réussies par appareil entre {r.min} et {r.max} ; canal utile {fr(r.eff * 100)} % du temps.</li>
+      ))}
+    </ul>
+  </div>
+
+  <div class="anim-scene" hidden>
+    <div class="anim-cadre">
+      <fieldset class="choix">
+        <legend>Appareils sur le même canal</legend>
+        {[2, 4, 8].map((n, i) => (
+          <label><input type="radio" name="csma-n" value={n} checked={i === 1} /> {n}</label>
+        ))}
+      </fieldset>
+      <table class="appareils">
+        <caption class="visuellement-cache">État de chaque appareil pendant ce tour</caption>
+        <thead><tr><th scope="col">Appareil</th><th scope="col">Compteur</th><th scope="col">Ce qu’il fait</th><th scope="col">Fenêtre</th></tr></thead>
+        <tbody data-lignes></tbody>
+      </table>
+      <p class="compteurs" data-compteurs></p>
+      <p class="anim-legende" aria-live="polite"></p>
+      <div class="anim-commandes">
+        <button type="button" data-action="precedent">◀ Précédent</button>
+        <span class="anim-compteur"></span>
+        <button type="button" data-action="suivant">Tour suivant ▶</button>
+        <button type="button" data-action="recommencer">↺ Recommencer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { activerScene, pasAPas } from '../../../lib/pasapas';
+  import { DUREE_TRAME, efficacite, fr, simulerCsma } from '../../../lib/ondes';
+
+  const NOMS = ['Ordi A', 'Tél. B', 'Console C', 'Tablette D', 'Télé E', 'Tél. F', 'Ordi G', 'Enceinte H'];
+
+  document.querySelectorAll<HTMLElement>('[data-csma]').forEach((racine) => {
+    activerScene(racine);
+    const tours = Number(racine.dataset.tours);
+    const bilan = Number(racine.dataset.bilan);
+    const lignes = racine.querySelector<HTMLElement>('[data-lignes]')!;
+    const compteurs = racine.querySelector<HTMLElement>('[data-compteurs]')!;
+    const n = () => Number(racine.querySelector<HTMLInputElement>('input[name="csma-n"]:checked')!.value);
+    const cellule = (texte: string, classe = '') => Object.assign(document.createElement('td'), { textContent: texte, className: classe });
+
+    const anim = pasAPas(racine, () => tours + 1, (etape) => {
+      const N = n();
+      if (etape === tours + 1) {
+        const s = simulerCsma(N, bilan);
+        lignes.replaceChildren(...s.reussites.map((r, k) => {
+          const tr = document.createElement('tr');
+          tr.append(Object.assign(document.createElement('th'), { scope: 'row', textContent: NOMS[k] }), cellule('—'), cellule(`${r} trames réussies sur ${bilan} tours`), cellule('—'));
+          return tr;
+        }));
+        compteurs.textContent = `Sur ${bilan} tours : ${s.collisions} collisions · canal utile ${fr(efficacite(s) * 100)} % du temps`;
+        const part = 100 / N;
+        return `Bilan de ${bilan} prises de parole avec ${N} appareils : ${s.collisions} collisions. Chacun n’a en moyenne qu’environ ${fr(part)} % du temps de parole, et le partage n’est pas toujours équitable sur une courte durée (de ${Math.min(...s.reussites)} à ${Math.max(...s.reussites)} trames réussies). Plus il y a d’appareils, plus la part de chacun fond : c’est pour cela que le Wi-Fi ralentit quand il y a du monde.`;
+      }
+      const s = simulerCsma(N, tours);
+      const t = s.tours[etape - 1];
+      const collision = t.emetteurs.length > 1;
+      lignes.replaceChildren(...t.avant.map((c, k) => {
+        const tr = document.createElement('tr');
+        const emet = t.emetteurs.includes(k);
+        tr.className = emet ? (collision ? 'collision' : 'parle') : '';
+        const reste = c - t.attente;
+        const action = emet
+          ? (collision ? '✗ émet en même temps qu’un autre : collision' : '✓ émet sa trame, reçoit l’accusé de réception')
+          : `attend, compteur gelé à ${reste}`;
+        tr.append(Object.assign(document.createElement('th'), { scope: 'row', textContent: NOMS[k] }), cellule(`${c} → ${reste}`, 'nombre'), cellule(action), cellule(String(t.fenetres[k]), 'nombre'));
+        return tr;
+      }));
+      const reussies = s.tours.slice(0, etape).filter((x) => x.emetteurs.length === 1).length;
+      compteurs.textContent = `Tour ${etape} · trames réussies : ${reussies} · collisions : ${etape - reussies}`;
+      const qui = t.emetteurs.map((k) => NOMS[k]).join(' et ');
+      const silence = t.attente === 0 ? 'Personne n’attend' : `Le canal reste libre ${t.attente} créneau${t.attente > 1 ? 'x' : ''} : chacun décompte`;
+      return collision
+        ? `${silence}, puis ${qui} arrivent à zéro ensemble et parlent en même temps. Leurs trames se brouillent, aucun accusé de réception ne revient : ils doublent leur fenêtre de tirage et retirent un compteur.`
+        : `${silence}, puis ${qui} arrive à zéro le premier et parle pendant ${DUREE_TRAME} créneaux. Les autres l’entendent et figent leur compteur. Trame reçue : l’accusé de réception revient.`;
+    });
+
+    racine.querySelectorAll('input[name="csma-n"]').forEach((e) => e.addEventListener('change', () => anim.aller(1)));
+    anim.aller(1);
+  });
+</script>
+
+<style>
+  .choix { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; border: none; padding: 0; margin: 0 0 0.6rem; }
+  .choix legend { font-weight: 700; margin-bottom: 0.3rem; }
+  .choix label { min-height: 24px; display: inline-flex; align-items: center; gap: 0.3rem; }
+  .appareils { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  .appareils th, .appareils td { overflow-wrap: normal; word-break: normal; hyphens: manual; }
+  .appareils th, .appareils td { text-align: left; padding: 0.3rem 0.4rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .appareils thead th { color: var(--muted); font-weight: 600; }
+  :global(.csma .nombre) { font-family: var(--police-mono); white-space: nowrap; }
+  :global(.csma tr.parle) { box-shadow: inset 4px 0 0 var(--ill-client); font-weight: 700; }
+  :global(.csma tr.collision) { box-shadow: inset 4px 0 0 var(--ill-paquet); font-weight: 700; }
+  .compteurs { font-family: var(--police-mono); font-size: 0.9rem; margin: 0.5rem 0 0; }
+</style>

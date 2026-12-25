@@ -103,9 +103,9 @@ const etapes = [
     <p slot="ingenieur">
       Analyse de l'URL (schéma, hôte, chemin). Si le domaine figure dans la liste HSTS
       préchargée, ou a déjà envoyé un en-tête <code>Strict-Transport-Security</code>
-      (RFC 6797), le navigateur force HTTPS sans jamais tenter HTTP (état au 20 décembre 2026 :
-      <code>rouages.net</code> envoie cet en-tête avec une durée courte, un jour, pour commencer, et ne figure pas dans
-      la liste préchargée). Certains navigateurs
+      (RFC 6797), le navigateur force HTTPS sans jamais tenter HTTP (état au 25 décembre 2026 :
+      <code>rouages.net</code> envoie cet en-tête avec une durée d'un an, après un jour pour commencer, et ne figure pas
+      dans la liste préchargée). Certains navigateurs
       résolvent le nom, ouvrent une connexion, voire préaffichent la page avant l'appui
       sur Entrée (prédiction, <i>prerender</i>).
     </p>

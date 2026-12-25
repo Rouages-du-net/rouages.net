@@ -1,0 +1,118 @@
+---
+// Animation « Le dictionnaire » (module Compression, étape 2) : compression
+// LZ77 d'un texte tapé, jeton par jeton. Chaque répétition est remplacée par
+// une référence « recule de d, copie l » vers ce qui a déjà été écrit.
+// Calculs : src/lib/compression.ts (recherche gloutonne, comme DEFLATE).
+const DEFAUT = 'un chasseur sachant chasser sait chasser sans son chien';
+---
+<div class="anim dictionnaire" data-dictionnaire>
+  <div class="anim-repli">
+    <p>
+      « un chasseur sachant chasser sait chasser sans son chien » (55 caractères) devient :
+      <code>un chasseur sa‹11,3›nt‹17,7›‹16,4›i‹13,12›ns so‹47,4›ien</code>. Chaque ‹recul,longueur›
+      veut dire « recule de tant de caractères et recopie-en tant ». Par exemple ‹17,7› recopie
+      « chasse » (7 caractères, avec l'espace devant), écrit 17 caractères plus tôt, et ‹13,12› recopie
+      « t chasser sa » d'un seul coup. En comptant un octet
+      par lettre et deux par référence : 35 octets au lieu de 55.
+    </p>
+  </div>
+
+  <div class="anim-scene" hidden>
+    <div class="anim-cadre">
+      <label class="saisie">Ton texte (80 caractères au plus)
+        <input type="text" maxlength="80" spellcheck="false" autocomplete="off" data-texte value={DEFAUT} />
+      </label>
+      <div class="exemples" role="group" aria-label="Exemples">
+        <button type="button" class="anim-bouton" data-exemple={DEFAUT}>Virelangue</button>
+        <button type="button" class="anim-bouton" data-exemple="tic tac tic tac tic tac tic tac">Tic tac</button>
+        <button type="button" class="anim-bouton" data-exemple="Les rouages du net">Sans répétition</button>
+      </div>
+      <div class="cases" data-cases aria-hidden="true"></div>
+      <div class="sortie"><span class="etiquette">Compressé :</span> <span class="jetons" data-jetons></span></div>
+      <p class="anim-legende" aria-live="polite"></p>
+      <div class="anim-commandes">
+        <button type="button" data-action="precedent">◀ Précédent</button>
+        <span class="anim-compteur"></span>
+        <button type="button" data-action="suivant">Suivant ▶</button>
+        <button type="button" data-action="recommencer">↺ Recommencer</button>
+        <button type="button" data-fin>Aller à la fin ⏭</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { activerScene, pasAPas } from '../../../lib/pasapas';
+  import { lz77, tailleLz77, type Jeton } from '../../../lib/compression';
+
+  const nomCar = (c: string) => (c === ' ' ? '␣' : c);
+
+  document.querySelectorAll<HTMLElement>('[data-dictionnaire]').forEach((racine) => {
+    activerScene(racine);
+    const champ = racine.querySelector<HTMLInputElement>('[data-texte]')!;
+    const cases = racine.querySelector<HTMLElement>('[data-cases]')!;
+    const sortieJetons = racine.querySelector<HTMLElement>('[data-jetons]')!;
+    const jetons = () => lz77(champ.value);
+
+    function puce(j: Jeton, actif: boolean) {
+      const s = document.createElement('span');
+      s.className = `jeton ${j.type}${actif ? ' actif' : ''}`;
+      s.textContent = j.type === 'lettre' ? nomCar(j.c) : `‹${j.recul},${j.longueur}›`;
+      return s;
+    }
+
+    const anim = pasAPas(racine, () => jetons().length + 1, (etape) => {
+      const texte = [...champ.value];
+      const liste = jetons();
+      const k = etape - 1; // jeton en cours (ou fin si k = liste.length)
+      const courant = liste[k];
+      const lu = courant ? courant.pos : texte.length;
+      cases.replaceChildren(...texte.map((c, i) => {
+        const s = Object.assign(document.createElement('span'), { className: 'case', textContent: nomCar(c) });
+        if (i < lu) s.classList.add('lu');
+        if (courant?.type === 'lettre' && i === courant.pos) s.classList.add('nouveau');
+        if (courant?.type === 'ref') {
+          if (i >= courant.pos && i < courant.pos + courant.longueur) s.classList.add('copie');
+          if (i >= courant.pos - courant.recul && i < courant.pos - courant.recul + courant.longueur) s.classList.add('origine');
+        }
+        return s;
+      }));
+      sortieJetons.replaceChildren(...liste.slice(0, Math.min(k + 1, liste.length)).map((j, i) => puce(j, i === k)));
+      if (!liste.length) return 'Tape un texte pour le compresser.';
+      if (courant?.type === 'lettre') {
+        return `Position ${courant.pos + 1} : « ${nomCar(courant.c)} » n’apparaît pas dans une répétition d’au moins 3 caractères déjà écrite. On l’écrit telle quelle.`;
+      }
+      if (courant?.type === 'ref') {
+        const morceau = texte.slice(courant.pos, courant.pos + courant.longueur).join('');
+        const chevauche = courant.recul < courant.longueur ? ' La copie déborde sur ce qu’elle est en train d’écrire : c’est permis, et c’est ainsi qu’une répétition se recopie elle-même.' : '';
+        return `Position ${courant.pos + 1} : « ${morceau} » a déjà été écrit ${courant.recul} caractères plus tôt (encadré en pointillés). On écrit ‹${courant.recul},${courant.longueur}› : « recule de ${courant.recul}, copie ${courant.longueur} ».${chevauche}`;
+      }
+      const refs = liste.filter((j) => j.type === 'ref').length;
+      const avant = texte.length, apres = tailleLz77(liste);
+      return `Fini : ${liste.length - refs} lettre${liste.length - refs > 1 ? 's' : ''} et ${refs} référence${refs > 1 ? 's' : ''}. En comptant un octet par lettre et deux par référence : ${apres} octets au lieu de ${avant}${apres < avant ? `, soit ${Math.round(100 - (100 * apres) / avant)} % de moins` : ', aucun gain'}.`;
+    });
+
+    champ.addEventListener('input', () => anim.aller(1));
+    racine.querySelectorAll<HTMLButtonElement>('[data-exemple]').forEach((b) => b.addEventListener('click', () => { champ.value = b.dataset.exemple!; anim.aller(1); }));
+    racine.querySelector('[data-fin]')!.addEventListener('click', () => anim.aller(jetons().length + 1));
+    anim.aller(1);
+  });
+</script>
+
+<style>
+  .saisie { display: grid; gap: 0.3rem; font-weight: 600; }
+  .saisie input { font: inherit; font-family: var(--police-mono); font-weight: 400; padding: 0.35rem 0.5rem; border: 2px solid var(--fg); border-radius: 0.5rem; background: var(--bg); color: var(--fg); max-width: 100%; }
+  .exemples { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.6rem 0; }
+  .cases { display: flex; flex-wrap: wrap; gap: 2px; margin: 0.75rem 0; min-height: 2rem; }
+  :global(.dictionnaire .case) { display: inline-grid; place-items: center; width: 1.3rem; height: 1.7rem; font-family: var(--police-mono); border: 2px solid transparent; border-radius: 0.25rem; background: var(--bg); color: var(--fg); }
+  :global(.dictionnaire .case.lu) { background: var(--card); border-color: var(--border); }
+  :global(.dictionnaire .case.nouveau) { border-color: var(--fg); box-shadow: 2px 2px 0 var(--fg); }
+  :global(.dictionnaire .case.origine) { border: 2px dashed var(--ill-client); }
+  :global(.dictionnaire .case.copie) { border: 2px solid var(--ill-paquet); font-weight: 700; }
+  .sortie { margin: 0.5rem 0 0; line-height: 2; display: flex; flex-wrap: wrap; gap: 0 0.5rem; }
+  .jetons { display: flex; flex-wrap: wrap; gap: 0 1px; min-width: 0; }
+  .sortie .etiquette { font-weight: 600; }
+  :global(.dictionnaire .jeton) { font-family: var(--police-mono); padding: 0 0.1rem; border-radius: 0.25rem; }
+  :global(.dictionnaire .jeton.ref) { color: var(--ill-paquet); font-weight: 700; white-space: nowrap; }
+  :global(.dictionnaire .jeton.actif) { outline: 2px solid var(--fg); }
+</style>

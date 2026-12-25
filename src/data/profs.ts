@@ -437,6 +437,73 @@ export const FICHES_PROFS: FicheProf[] = [
     }
   },
   {
+    "slug": "compression",
+    "titre": "Faire tenir plus dans moins : la compression",
+    "duree": "1 h 30",
+    "public": [
+      "SNT (2de)",
+      "NSI 1re",
+      "NSI Tle"
+    ],
+    "programme": [
+      {
+        "prog": "snt",
+        "theme": "La photographie numérique",
+        "intitule": "Identifier les étapes de la construction de l’image finale."
+      },
+      {
+        "prog": "nsi1",
+        "theme": "Algorithmique",
+        "intitule": "Résoudre un problème grâce à un algorithme glouton."
+      },
+      {
+        "prog": "nsit",
+        "theme": "Structures de données",
+        "intitule": "Identifier des situations nécessitant une structure de données arborescente."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Comment LZ77 compresse-t-il « un chasseur sachant chasser » sans dictionnaire préparé à l'avance ?",
+        "etape": "dictionnaire",
+        "r": "Quand un morceau a déjà été écrit plus tôt, il le remplace par un renvoi « recule de tant, recopie tant de caractères ». Son dictionnaire, c'est le texte déjà lu : la méthode marche donc sur n'importe quelles données. Celui qui décompresse suit les renvois et retrouve le texte exact."
+      },
+      {
+        "q": "Pourquoi aucun logiciel ne peut-il compresser sans perte tous les fichiers ?",
+        "etape": "limite",
+        "r": "Parce qu'il y a plus de messages longs que de messages courts : 8 messages de 3 bits, mais seulement 7 messages plus courts. Chaque message devrait avoir son propre message court, donc au moins un ne peut pas rétrécir. Si une méthode raccourcit certains fichiers, elle en allonge d'autres ; un fichier déjà compressé ne rétrécit plus."
+      },
+      {
+        "q": "Que jette une photo JPEG, et à quelle étape l'information est-elle perdue ?",
+        "etape": "perte",
+        "r": "JPEG réécrit chaque carré de 8 × 8 pixels en 64 motifs (la DCT), puis divise chaque coefficient par un pas, plus grand pour les motifs fins que l'œil remarque mal, et arrondit. La plupart deviennent zéro. C'est cet arrondi, et lui seul, qui perd de l'information, pour toujours."
+      }
+    ],
+    "etapes": [
+      {
+        "ancre": "repetitions",
+        "titre": "Les répétitions"
+      },
+      {
+        "ancre": "huffman",
+        "titre": "Des codes courts pour les lettres fréquentes"
+      },
+      {
+        "ancre": "limite",
+        "titre": "On ne peut pas tout compresser"
+      },
+      {
+        "ancre": "perte",
+        "titre": "Avec perte : ce que l'œil ne remarque pas"
+      }
+    ],
+    "titresEtapes": {
+      "dictionnaire": "Le dictionnaire : réutiliser ce qui est déjà écrit",
+      "limite": "On ne peut pas tout compresser",
+      "perte": "Avec perte : ce que l'œil ne remarque pas"
+    }
+  },
+  {
     "slug": "construire-ensemble",
     "titre": "Construire ensemble",
     "duree": "1 h 30",
@@ -487,6 +554,132 @@ export const FICHES_PROFS: FicheProf[] = [
       "ecrire": "Écrire ensemble",
       "cartographier": "Cartographier ensemble",
       "communs": "Des règles pour durer"
+    }
+  },
+  {
+    "slug": "couches",
+    "titre": "Les couches du réseau : OSI et TCP/IP",
+    "duree": "1 h à 2 h",
+    "public": [
+      "SNT (2de)",
+      "NSI 1re",
+      "BTS SIO"
+    ],
+    "programme": [
+      {
+        "prog": "snt",
+        "theme": "Internet",
+        "intitule": "Distinguer le rôle des protocoles IP et TCP."
+      },
+      {
+        "prog": "nsi1",
+        "theme": "Architectures matérielles et systèmes d’exploitation",
+        "intitule": "Mettre en évidence l’intérêt du découpage des données en paquets et de leur encapsulation."
+      },
+      {
+        "prog": "bts-sio",
+        "theme": "Bloc n° 2 – Option « Solutions d’infrastructure, systèmes et réseaux »",
+        "intitule": "Concevoir une solution d’infrastructure réseau"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Pourquoi découpe-t-on le réseau en couches ?",
+        "etape": "pourquoi",
+        "r": "Pour que chaque couche fasse un seul métier et rende service à celle du dessus, sans connaître les autres. On peut alors changer une couche, par exemple passer du câble au Wi-Fi, sans toucher aux autres : le navigateur ne voit pas la différence."
+      },
+      {
+        "q": "Quand ta requête traverse un routeur, qu'est-ce qui change dans ses en-têtes, et qu'est-ce qui ne change pas ?",
+        "etape": "encapsulation",
+        "r": "Le routeur jette l'en-tête Ethernet et en fabrique un neuf, avec de nouvelles adresses MAC de départ et d'arrivée, et il diminue le TTL de 1. Les adresses IP, les ports TCP et la requête HTTP ne changent pas (sauf traduction d'adresse par une box)."
+      },
+      {
+        "q": "Internet suit-il le modèle OSI à sept couches ?",
+        "etape": "tcp-ip",
+        "r": "Non : internet suit le modèle TCP/IP, à quatre couches (liaison, internet, transport, application). Les couches 5 et 6 d'OSI n'y ont pas de case à elles : les applications font ce travail. On garde les numéros d'OSI comme vocabulaire commun."
+      }
+    ],
+    "etapes": [
+      {
+        "ancre": "pourquoi",
+        "titre": "Pourquoi des couches ?"
+      },
+      {
+        "ancre": "encapsulation",
+        "titre": "L'enveloppe dans l'enveloppe"
+      },
+      {
+        "ancre": "classer",
+        "titre": "À chacun sa couche"
+      }
+    ],
+    "titresEtapes": {
+      "pourquoi": "Pourquoi des couches ?",
+      "encapsulation": "L'enveloppe dans l'enveloppe",
+      "tcp-ip": "Le modèle d'internet : TCP/IP"
+    }
+  },
+  {
+    "slug": "courriel",
+    "titre": "Le voyage d'un e-mail",
+    "duree": "2 × 1 h",
+    "public": [
+      "SNT (2de)",
+      "NSI Tle",
+      "BTS SIO"
+    ],
+    "programme": [
+      {
+        "prog": "snt",
+        "theme": "Internet",
+        "intitule": "Sur des exemples réels, retrouver une adresse IP à partir d’une adresse symbolique et inversement."
+      },
+      {
+        "prog": "nsit",
+        "theme": "Architectures matérielles, systèmes d’exploitation et réseaux",
+        "intitule": "Décrire les principes de chiffrement symétrique (clef partagée) et asymétrique (avec clef privée/clef publique)."
+      },
+      {
+        "prog": "bts-sio",
+        "theme": "Bloc de compétences n°3 - Cybersécurité des services informatiques",
+        "intitule": "Sécuriser les équipements et les usages des utilisateurs"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Comment le serveur d'envoi sait-il à quel serveur livrer un message adressé à sam@example.net ?",
+        "etape": "mx",
+        "r": "Il lit le domaine après le @, example.net, et demande au DNS ses enregistrements MX : la liste des serveurs de réception, chacun avec une préférence. Il essaie d'abord celui qui a le plus petit nombre ; si aucun ne répond, il garde le message et réessaie pendant plusieurs jours."
+      },
+      {
+        "q": "Pourquoi un message d'usurpation peut-il réussir les contrôles SPF et DKIM, et que vérifie DMARC en plus ?",
+        "etape": "preuves",
+        "r": "Parce que l'escroc peut envoyer depuis son propre domaine, autorisé par SPF et signé par DKIM, tout en affichant l'adresse d'une banque dans le From:. DMARC exige qu'au moins une des deux preuves porte sur le domaine affiché dans le From: ; sinon le message échoue, et la banque peut demander son rejet."
+      },
+      {
+        "q": "Pourquoi ton fournisseur de messagerie peut-il lire tes e-mails, même si la connexion est chiffrée ?",
+        "etape": "qui-lit",
+        "r": "TLS ne protège que chaque trajet entre deux machines : à chaque serveur, le message est déchiffré, puis stocké. Seul un chiffrement de bout en bout, fait sur les appareils de l'expéditeur et du destinataire (PGP, S/MIME), le cache aux serveurs, et il reste rare car difficile à utiliser."
+      }
+    ],
+    "etapes": [
+      {
+        "ancre": "mx",
+        "titre": "Trouver le serveur du destinataire"
+      },
+      {
+        "ancre": "transport",
+        "titre": "De serveur en serveur"
+      },
+      {
+        "ancre": "preuves",
+        "titre": "Prouver qui envoie : SPF, DKIM, DMARC"
+      }
+    ],
+    "titresEtapes": {
+      "mx": "Trouver le serveur du destinataire",
+      "preuves": "Prouver qui envoie : SPF, DKIM, DMARC",
+      "qui-lit": "Qui peut lire tes e-mails ?"
     }
   },
   {
@@ -1727,6 +1920,80 @@ export const FICHES_PROFS: FicheProf[] = [
     }
   },
   {
+    "slug": "libre",
+    "titre": "Le logiciel libre et les communs numériques",
+    "duree": "2 × 1 h",
+    "public": [
+      "SNT (2de)",
+      "NSI 1re",
+      "BTS SIO",
+      "EMC"
+    ],
+    "programme": [
+      {
+        "prog": "snt",
+        "theme": "Le Web",
+        "intitule": "Connaître certaines notions juridiques (licence, droit d’auteur, droit d’usage, valeur d’un bien)."
+      },
+      {
+        "prog": "snt",
+        "theme": "Localisation, cartographie et mobilité",
+        "intitule": "Contribuer à OpenStreetMap de façon collaborative."
+      },
+      {
+        "prog": "nsi1",
+        "theme": "Architectures matérielles et systèmes d’exploitation",
+        "intitule": "Identifier les fonctions d’un système d’exploitation."
+      },
+      {
+        "prog": "nsi1",
+        "theme": "Histoire de l’informatique",
+        "intitule": "Situer dans le temps les principaux événements de l’histoire de l’informatique et leurs protagonistes."
+      },
+      {
+        "prog": "bts-sio",
+        "theme": "Bloc n° 1 – Support et mise à disposition de services informatiques",
+        "intitule": "Gérer le patrimoine informatique"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Une appli gratuite est-elle forcément un logiciel libre ? Et un logiciel libre est-il forcément gratuit ?",
+        "etape": "libertes",
+        "r": "Non dans les deux cas. Un logiciel est libre s'il donne quatre libertés : l'utiliser, l'étudier et l'adapter, le redistribuer, partager ses modifications. Une appli gratuite au code fermé n'en donne presque aucune. À l'inverse, la GPL permet de faire payer les copies : « libre » parle de liberté, pas de prix."
+      },
+      {
+        "q": "Tu modifies un programme sous licence GPL et tu distribues ta version. Peux-tu garder ton code secret ? Et s'il était sous licence MIT ?",
+        "etape": "licences",
+        "r": "Avec la GPL, non : une version modifiée qu'on distribue doit rester sous GPL, avec son code source ; c'est le copyleft. Avec la licence MIT, permissive, oui : il suffit de garder la mention de l'auteur d'origine et le texte de la licence."
+      },
+      {
+        "q": "Pourquoi une petite bibliothèque comme xz a-t-elle pu mettre en danger des serveurs du monde entier ?",
+        "etape": "fragile",
+        "r": "Parce que d'autres logiciels en dépendent, souvent sans le savoir : des distributions font charger à sshd la bibliothèque libsystemd, qui dépend de liblzma, la bibliothèque de xz. Tenue presque seule par un bénévole, elle a reçu en 2024 une porte dérobée d'un contributeur devenu de confiance, découverte de justesse par Andres Freund."
+      }
+    ],
+    "etapes": [
+      {
+        "ancre": "libertes",
+        "titre": "Quatre libertés, deux mouvements"
+      },
+      {
+        "ancre": "licences",
+        "titre": "Les licences : ce que tu as le droit de faire"
+      },
+      {
+        "ancre": "fragile",
+        "titre": "Qui paie ? La brique qui tient tout"
+      }
+    ],
+    "titresEtapes": {
+      "fragile": "Qui paie ? La brique qui tient tout",
+      "libertes": "Quatre libertés, deux mouvements",
+      "licences": "Les licences : ce que tu as le droit de faire"
+    }
+  },
+  {
     "slug": "linux",
     "titre": "Linux : fichiers, droits, comptes et SSH",
     "duree": "2 × 1 h",
@@ -1937,6 +2204,70 @@ export const FICHES_PROFS: FicheProf[] = [
       "souhait": "Un souhait exaucé à la lettre",
       "mesure": "Quand la mesure devient un objectif",
       "bateau": "Des IA qui trichent ?"
+    }
+  },
+  {
+    "slug": "ondes",
+    "titre": "Les ondes : Wi-Fi, 4G, 5G",
+    "duree": "1 h 30",
+    "public": [
+      "SNT (2de)"
+    ],
+    "programme": [
+      {
+        "prog": "snt",
+        "theme": "Internet",
+        "intitule": "Caractériser quelques types de réseaux physiques : obsolètes ou actuels, rapides ou lents, filaires ou non."
+      },
+      {
+        "prog": "snt",
+        "theme": "Localisation, cartographie et mobilité",
+        "intitule": "Régler les paramètres de confidentialité d’un téléphone pour partager ou non sa position."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Pourquoi ton Wi-Fi ralentit-il quand beaucoup d'appareils l'utilisent en même temps ?",
+        "etape": "ecouter",
+        "r": "Sur un même canal, une seule radio peut parler à la fois. Chaque appareil écoute avant d'émettre et tire au hasard un temps d'attente ; s'il y a collision, il recommence avec une attente plus longue. Le temps de parole se partage : avec dix appareils actifs, chacun n'en a qu'environ un dixième, et les collisions en font perdre encore un peu."
+      },
+      {
+        "q": "Pourquoi la 64-QAM donne-t-elle plus de débit que la 4-QAM, et pourquoi ne l'utilise-t-on pas tout le temps ?",
+        "etape": "modulation",
+        "r": "Avec 64 points, chaque symbole porte 6 bits au lieu de 2. Mais les points sont plus serrés : le bruit qui brouille le signal pousse plus facilement un point reçu vers son voisin, et le récepteur se trompe. On n'utilise donc les grilles denses que quand le signal est bon, par exemple près de la box."
+      },
+      {
+        "q": "Ton GPS est coupé. Ton opérateur sait-il quand même où tu te trouves ?",
+        "etape": "position",
+        "r": "Oui, approximativement : pour t'acheminer appels et messages, le réseau sait à quelle antenne ton téléphone est accroché. La précision va de quelques centaines de mètres en ville à plusieurs kilomètres à la campagne. La loi limite l'usage de ces données à l'acheminement, sauf consentement, appel d'urgence ou obligations de conservation. Le mode avion coupe cette connexion."
+      }
+    ],
+    "etapes": [
+      {
+        "ancre": "modulation",
+        "titre": "Mettre des bits sur une onde"
+      },
+      {
+        "ancre": "canaux",
+        "titre": "Partager l'air : bandes et canaux"
+      },
+      {
+        "ancre": "ecouter",
+        "titre": "Écouter avant de parler"
+      },
+      {
+        "ancre": "cellules",
+        "titre": "Le réseau mobile : cellules et antennes"
+      },
+      {
+        "ancre": "position",
+        "titre": "Ce que le réseau sait de ta position"
+      }
+    ],
+    "titresEtapes": {
+      "ecouter": "Écouter avant de parler",
+      "modulation": "Mettre des bits sur une onde",
+      "position": "Ce que le réseau sait de ta position"
     }
   },
   {

@@ -11,7 +11,10 @@ export const TITRES_MODULES: Record<string, string> = {
   "choix-moraux": "Les choix moraux",
   "classer-notes": "Classer par les notes",
   "client-serveur": "Client et serveur : protocoles, ports, URL",
+  "compression": "Faire tenir plus dans moins : la compression",
   "construire-ensemble": "Construire ensemble",
+  "couches": "Les couches du réseau : OSI et TCP/IP",
+  "courriel": "Le voyage d'un e-mail",
   "dark-net": "Le dark net, sans fantasme",
   "deliberer": "Délibérer avec des algorithmes",
   "economie": "Entreprises et économie du net",
@@ -36,10 +39,12 @@ export const TITRES_MODULES: Record<string, string> = {
   "ia-trompe": "Les IA qu'on trompe exprès",
   "ia-voir": "Les IA qui voient",
   "ia": "L'IA, c'est quoi ?",
+  "libre": "Le logiciel libre et les communs numériques",
   "linux": "Linux : fichiers, droits, comptes et SSH",
   "machine-pense": "Une machine peut-elle penser ?",
   "materialite": "La matérialité du numérique",
   "objectifs-mal-poses": "Les objectifs mal posés",
+  "ondes": "Les ondes : Wi-Fi, 4G, 5G",
   "ordinateur": "Comment marche un ordinateur",
   "pagerank": "PageRank : les liens comme des votes",
   "regards-ailleurs": "Des regards venus d'ailleurs",
@@ -402,6 +407,90 @@ export const LABOS: Labo[] = [
     ]
   },
   {
+    "id": "compression-pourquoi",
+    "module": "compression",
+    "cle": "pourquoi",
+    "ancre": "pourquoi",
+    "numero": 0,
+    "titre": "Pourquoi compresser ?",
+    "consigne": "<p> Choisis un objet (une photo, une chanson, une page de ce site), puis fais glisser le débit de ta connexion. Compare les deux barres : en haut la taille brute, en bas la taille compressée. Lis la légende : à faible débit, la différence se compte en secondes, voire en minutes. </p>",
+    "composants": [
+      "Tailles"
+    ]
+  },
+  {
+    "id": "compression-repetitions",
+    "module": "compression",
+    "cle": "repetitions",
+    "ancre": "repetitions",
+    "numero": 1,
+    "titre": "Les répétitions",
+    "consigne": "<p> Tape un texte ou choisis un exemple, puis avance avec « Suivant ». Chaque plage de caractères identiques devient un nombre suivi du caractère. Compare à la fin la taille avant et après. Essaie ensuite « Mot ordinaire » : sans répétitions, le résultat est deux fois plus long. </p>",
+    "composants": [
+      "Plages"
+    ]
+  },
+  {
+    "id": "compression-dictionnaire",
+    "module": "compression",
+    "cle": "dictionnaire",
+    "ancre": "dictionnaire",
+    "numero": 2,
+    "titre": "Le dictionnaire : réutiliser ce qui est déjà écrit",
+    "consigne": "<p> Avance jeton par jeton avec « Suivant ». Quand un morceau a déjà été écrit plus tôt, il est encadré en pointillés et remplacé par une référence ‹recul,longueur› : « recule de tant, recopie tant de caractères ». Essaie « Tic tac » : une seule référence recopie presque tout le texte, parce qu'elle a le droit de recopier ce qu'elle est en train d'écrire. </p>",
+    "composants": [
+      "Dictionnaire"
+    ]
+  },
+  {
+    "id": "compression-huffman",
+    "module": "compression",
+    "cle": "huffman",
+    "ancre": "huffman",
+    "numero": 3,
+    "titre": "Des codes courts pour les lettres fréquentes",
+    "consigne": "<p> Avance avec « Suivant » : à chaque pas, les deux arbres les plus légers (entourés en couleur) sont réunis sous un nouveau nœud. À la fin, lis le code de chaque lettre en descendant de la racine : 0 à gauche, 1 à droite. Remarque que la lettre la plus fréquente a le code le plus court. Compare le total à 8 bits par lettre, puis essaie « 8 lettres différentes », où toutes sont aussi fréquentes. </p>",
+    "composants": [
+      "Huffman"
+    ]
+  },
+  {
+    "id": "compression-limite",
+    "module": "compression",
+    "cle": "limite",
+    "ancre": "limite",
+    "numero": 4,
+    "titre": "On ne peut pas tout compresser",
+    "consigne": "<p> Choisis une longueur de message, puis avance avec « Suivant ». Compte les messages à compresser (en haut) et les messages plus courts disponibles (en bas). Au dernier pas, chaque message cherche sa propre case : regarde celui qui reste sans case, entouré en couleur. </p>",
+    "composants": [
+      "Pigeonnier"
+    ]
+  },
+  {
+    "id": "compression-perte",
+    "module": "compression",
+    "cle": "perte",
+    "ancre": "perte",
+    "numero": 5,
+    "titre": "Avec perte : ce que l'œil ne remarque pas",
+    "consigne": "<p> Fais glisser le curseur de qualité. À droite, l'image vient d'être vraiment compressée par ton navigateur : lis sa taille. Descends sous 20 et regarde apparaître des carrés de 8 × 8 pixels et des bavures autour de la palissade. En bas, le bloc encadré en couleur à la loupe : compte ses coefficients gardés (entourés) quand la qualité baisse. </p>",
+    "composants": [
+      "Jpeg"
+    ]
+  },
+  {
+    "id": "compression-son-video",
+    "module": "compression",
+    "cle": "son-video",
+    "ancre": "son-video",
+    "numero": 6,
+    "titre": "Le son et la vidéo",
+    "consigne": "<p> Avance image par image avec « Image suivante ». La première image est envoyée entière ; ensuite, seuls les pixels encadrés sont envoyés. Compare les deux compteurs : images entières d'un côté, image clé et différences de l'autre. L'écart grandit à chaque image. </p>",
+    "composants": [
+      "Video"
+    ]
+  },
+  {
     "id": "construire-ensemble-ecrire",
     "module": "construire-ensemble",
     "cle": "ecrire",
@@ -435,6 +524,78 @@ export const LABOS: Labo[] = [
     "consigne": "<p> Choisis une des trois règles du groupe, puis clique sur « Jouer trente saisons ». Suis le nombre de poissons dans le lac, saison après saison, et lis le bilan : la saison où le lac se vide, ou ce qui reste après trente saisons, et la pêche totale du groupe. Compare les trois réglages : le quota seul ne suffit pas. </p>",
     "composants": [
       "Communs"
+    ]
+  },
+  {
+    "id": "couches-encapsulation",
+    "module": "couches",
+    "cle": "encapsulation",
+    "ancre": "encapsulation",
+    "numero": 3,
+    "titre": "L'enveloppe dans l'enveloppe",
+    "consigne": "<p> Avance avec « Suivant → ». Chez toi, regarde les boîtes s'emboîter : chaque couche ajoute la sienne <strong>autour</strong> des autres. Au commutateur, remarque que rien ne change. Au routeur, cherche les valeurs surlignées : le TTL baisse de 1, et les adresses MAC sont toutes neuves, alors que les adresses IP n'ont pas bougé. Chez le serveur, les boîtes s'ouvrent une à une. </p>",
+    "composants": [
+      "Encapsulation"
+    ]
+  },
+  {
+    "id": "couches-classer",
+    "module": "couches",
+    "cle": "classer",
+    "ancre": "classer",
+    "numero": 4,
+    "titre": "À chacun sa couche",
+    "consigne": "<p> Pour chaque élément, clique sur la couche où tu le ranges, puis lis la correction avant de passer au suivant. Attention : pour trois éléments, il n'y a pas de case nette, et plusieurs réponses sont acceptées. Lesquels ? </p>",
+    "composants": [
+      "Classer"
+    ]
+  },
+  {
+    "id": "courriel-envoyer",
+    "module": "courriel",
+    "cle": "envoyer",
+    "ancre": "envoyer",
+    "numero": 0,
+    "titre": "Écrire et envoyer",
+    "consigne": "<p> Avance avec « Suivant → » et lis la conversation entre le logiciel d'Alex (« C: ») et son serveur (« S: »). Chaque réponse du serveur commence par un code à trois chiffres. Remarque le moment où la conversation passe au chiffrement, avant le mot de passe, et la différence entre l'enveloppe (<code>MAIL FROM</code>, <code>RCPT TO</code>) et la lettre (<code>From:</code>, <code>To:</code>). </p>",
+    "composants": [
+      "Dialogue"
+    ]
+  },
+  {
+    "id": "courriel-mx",
+    "module": "courriel",
+    "cle": "mx",
+    "ancre": "mx",
+    "numero": 1,
+    "titre": "Trouver le serveur du destinataire",
+    "consigne": "<p> Avance pas à pas avec « Tout va bien », puis recommence avec « mx1 en panne ». Regarde la réponse du DNS : deux serveurs, chacun précédé d'un nombre. Remarque lequel est essayé en premier, et ce qui arrive quand il ne répond pas. </p>",
+    "composants": [
+      "Mx"
+    ]
+  },
+  {
+    "id": "courriel-transport",
+    "module": "courriel",
+    "cle": "transport",
+    "ancre": "transport",
+    "numero": 2,
+    "titre": "De serveur en serveur",
+    "consigne": "<p> Avance avec « Suivant → » et regarde le bloc des en-têtes : à chaque serveur, une nouvelle ligne apparaît <strong>en haut</strong>. À la dernière étape, lis les lignes <code>Received:</code> de bas en haut et compare les heures : tu refais le trajet du message dans l'ordre. </p>",
+    "composants": [
+      "Received"
+    ]
+  },
+  {
+    "id": "courriel-preuves",
+    "module": "courriel",
+    "cle": "preuves",
+    "ancre": "preuves",
+    "numero": 3,
+    "titre": "Prouver qui envoie : SPF, DKIM, DMARC",
+    "consigne": "<p> Choisis un scénario, puis avance contrôle par contrôle. Commence par « Message authentique », puis « Usurpation » : remarque que SPF et DKIM y réussissent quand même, et que tout se joue sur l'alignement. Termine par « Transfert automatique », où c'est SPF qui échoue pour un message pourtant légitime. </p>",
+    "composants": [
+      "Controle"
     ]
   },
   {
@@ -1509,6 +1670,42 @@ export const LABOS: Labo[] = [
     ]
   },
   {
+    "id": "libre-libertes",
+    "module": "libre",
+    "cle": "libertes",
+    "ancre": "libertes",
+    "numero": 1,
+    "titre": "Quatre libertés, deux mouvements",
+    "consigne": "<p> Clique sur chaque situation et regarde les quatre libertés, numérotées de 0 à 3. Remarque qu'une appli gratuite peut n'en donner aucune, qu'un code visible n'est pas forcément libre, et qu'un logiciel vendu peut l'être. Il suffit d'une liberté manquante pour que le verdict tombe. </p>",
+    "composants": [
+      "Libertes"
+    ]
+  },
+  {
+    "id": "libre-licences",
+    "module": "libre",
+    "cle": "licences",
+    "ancre": "licences",
+    "numero": 2,
+    "titre": "Les licences : ce que tu as le droit de faire",
+    "consigne": "<p> Choisis une licence, puis réponds aux cinq questions avant de lire la correction. Commence par MIT, puis passe à la GPL : regarde ce qui change pour « fermer » une version modifiée. Compare enfin la GPL et l'AGPL sur la dernière question, et essaie « Aucune licence ». </p>",
+    "composants": [
+      "Licences"
+    ]
+  },
+  {
+    "id": "libre-fragile",
+    "module": "libre",
+    "cle": "fragile",
+    "ancre": "fragile",
+    "numero": 4,
+    "titre": "Qui paie ? La brique qui tient tout",
+    "consigne": "<p> Avance avec « Suivant → » dans l'histoire de xz, puis recommence avec celle de left-pad. Regarde la petite brique jaune, tout en bas : remarque combien de couches reposent sur elle, et ce qui leur arrive quand elle est piégée ou retirée. </p>",
+    "composants": [
+      "Pile"
+    ]
+  },
+  {
     "id": "linux-racine",
     "module": "linux",
     "cle": "racine",
@@ -1734,6 +1931,66 @@ export const LABOS: Labo[] = [
     "consigne": "<p> Choisis ce qui rapporte des points au bateau, puis clique sur « Entraîner puis regarder ». Lis le trajet appris et le nombre de points. Récompensé pour chaque cible, le bateau fait des allers-retours entre les cibles sans jamais finir la course. Recommence avec « Seulement franchir l'arrivée » : il va droit au but. Seule la récompense a changé. </p>",
     "composants": [
       "Bateau"
+    ]
+  },
+  {
+    "id": "ondes-onde",
+    "module": "ondes",
+    "cle": "onde",
+    "ancre": "onde",
+    "numero": 0,
+    "titre": "Une onde, c'est quoi ?",
+    "consigne": "<p> Choisis un service radio. Compte combien d'ondes tiennent dans la règle de 30 cm : plus la fréquence monte, plus elles sont serrées. Lis ensuite la perte à 100 m dans la légende : elle grandit avec la fréquence. </p>",
+    "composants": [
+      "Onde"
+    ]
+  },
+  {
+    "id": "ondes-modulation",
+    "module": "ondes",
+    "cle": "modulation",
+    "ancre": "modulation",
+    "numero": 1,
+    "titre": "Mettre des bits sur une onde",
+    "consigne": "<p> Envoie des symboles un par un avec « Envoyer le symbole suivant ». Chaque point reçu (rond plein) devrait tomber sur un carré de la grille ; le bruit le décale. Passe de 4 à 64 points, puis monte le bruit : regarde quand les croix, les symboles mal décodés, apparaissent. </p>",
+    "composants": [
+      "Constellation"
+    ]
+  },
+  {
+    "id": "ondes-canaux",
+    "module": "ondes",
+    "cle": "canaux",
+    "ancre": "canaux",
+    "numero": 2,
+    "titre": "Partager l'air : bandes et canaux",
+    "consigne": "<p> Fais glisser les deux curseurs pour placer ton réseau et celui du voisin. Essaie le même canal, puis deux canaux voisins (1 et 3), puis 1 et 6. Lis la légende : le pire cas n'est pas celui que l'on croit. </p>",
+    "composants": [
+      "Canaux"
+    ]
+  },
+  {
+    "id": "ondes-ecouter",
+    "module": "ondes",
+    "cle": "ecouter",
+    "ancre": "ecouter",
+    "numero": 3,
+    "titre": "Écouter avant de parler",
+    "consigne": "<p> Avance tour par tour. Chaque appareil a un compteur : quand le canal est libre, tous décomptent, et le premier à zéro parle. Repère les collisions (deux appareils à zéro en même temps) et la fenêtre qui double. Va jusqu'au bilan, puis compare 2, 4 et 8 appareils. </p>",
+    "composants": [
+      "Csma"
+    ]
+  },
+  {
+    "id": "ondes-cellules",
+    "module": "ondes",
+    "cle": "cellules",
+    "ancre": "cellules",
+    "numero": 4,
+    "titre": "Le réseau mobile : cellules et antennes",
+    "consigne": "<p> Avance de 500 m en 500 m. Compare les trois barres : le niveau de l'antenne qui s'éloigne baisse, celui de la suivante monte. Repère le moment où le téléphone change d'antenne : ce n'est pas exactement à mi-chemin. </p>",
+    "composants": [
+      "Cellules"
     ]
   },
   {

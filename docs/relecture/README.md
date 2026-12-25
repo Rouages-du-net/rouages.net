@@ -22,6 +22,101 @@ module de zéro.
 Un test (`tests/unit/relecture.test.ts`) bloque la validation d'un module
 tant que sa grille n'existe pas ou qu'il y reste une case vide.
 
+## Par où commencer
+
+L'ordre ci-dessous sert le lancement public : d'abord ce que les visiteur·ses
+verront en premier, puis ce que les profs utiliseront en classe, puis le reste.
+
+Les rangs, et l'ordre dans chaque rang, sont calculés par
+`src/lib/relecture-etat.ts` : les liens avec les programmes viennent des fiches
+de `src/data/profs.ts`, et l'ordre les suit quand elles changent.
+
+**Temps estimé** : les mots du texte visible, tous niveaux confondus (encarts,
+version texte des animations et réponses de « Teste-toi » comprises, sources
+exclues), lus à 200 mots par minute, plus 2 minutes par animation pour la
+jouer une fois en entier. C'est un ordre de grandeur : ouvrir les sources prend
+plus de temps.
+
+**Outils**
+
+- Page d'avancement : [`/relecture/`](https://rouages.net/relecture/) (page
+  interne, non indexée), cases cochées et statut de chaque module, dans cet
+  ordre ; elle se met à jour à chaque déploiement.
+- Version à annoter : `npm run build && npm run relecture:texte` écrit dans
+  `relecture-texte/` (ignoré par git) un fichier par module, avec le texte de
+  tous les niveaux, les encarts dépliés, la version texte des animations, les
+  sources et leur adresse, puis la grille. Les paragraphes sont numérotés :
+  un retour peut dire « §12 : … ».
+- Le tableau ci-dessous est généré par `npm run relecture:etat` (après
+  `npm run build`), qui met aussi à jour `src/data/relecture-etat.json`, lu par
+  la page d'avancement. Le relancer quand un module est ajouté ou nettement
+  modifié.
+
+<!-- relecture:ordre:debut -->
+<!-- Généré par scripts/relecture/etat.mjs : ne pas modifier à la main. -->
+
+- **1. Lancement.** Le module phare : la porte « Je découvre » de l’accueil y mène, et le lancement public l’attend.
+- **2. Accueil.** La porte « L’IA m’intrigue » de l’accueil mène à la page L’IA, qui commence par ce module.
+- **3. SNT.** Le Coin des profs le relie au programme de SNT (seconde), le public scolaire le plus large ; les modules qui traitent le plus de points passent d’abord.
+- **4. NSI, BTS SIO.** Le Coin des profs le relie au programme de NSI ou du BTS SIO.
+- **5. Le reste.** Aucun programme scolaire : du plus court au plus long, pour valider vite le plus de modules.
+
+Temps total estimé : 22 h 37 pour 50 modules.
+
+| Ordre | Module | Rang | Temps estimé | Mots | Animations | Cases | Sources | Relu le |
+|---|---|---|---|---|---|---|---|---|
+| 1 | [De l'Entrée à la page](entree-a-la-page.md) | 1. Lancement | 47 min | 5654 | 9 | 145 | 88 | — |
+| 2 | [L'IA, c'est quoi ?](ia.md) | 2. Accueil | 30 min | 3549 | 6 | 66 | 33 | — |
+| 3 | [Client et serveur : protocoles, ports, URL](client-serveur.md) | 3. SNT | 37 min | 4559 | 7 | 102 | 36 | — |
+| 4 | [La matérialité du numérique](materialite.md) | 3. SNT | 26 min | 3002 | 5 | 52 | 38 | — |
+| 5 | [Le logiciel libre et les communs numériques](libre.md) | 3. SNT | 37 min | 6130 | 3 | 53 | 67 | — |
+| 6 | [Les ondes : Wi-Fi, 4G, 5G](ondes.md) | 3. SNT | 40 min | 5911 | 5 | 45 | 45 | — |
+| 7 | [Les IA qui agissent](ia-agir.md) | 3. SNT | 16 min | 2347 | 2 | 35 | 16 | — |
+| 8 | [Surveillance et vie privée](surveillance-vie-privee.md) | 3. SNT | 18 min | 2270 | 3 | 20 | 8 | — |
+| 9 | [Les IA qui créent](ia-creer.md) | 3. SNT | 21 min | 2979 | 3 | 37 | 58 | — |
+| 10 | [Histoire d’internet](histoire-internet.md) | 3. SNT | 22 min | 3837 | 1 | 35 | 37 | — |
+| 11 | [PageRank : les liens comme des votes](pagerank.md) | 3. SNT | 22 min | 3025 | 3 | 35 | 24 | — |
+| 12 | [Classer par les notes](classer-notes.md) | 3. SNT | 23 min | 2995 | 4 | 36 | 19 | — |
+| 13 | [Construire ensemble](construire-ensemble.md) | 3. SNT | 23 min | 3310 | 3 | 40 | 25 | — |
+| 14 | [Entreprises et économie du net](economie.md) | 3. SNT | 23 min | 3303 | 3 | 34 | 45 | — |
+| 15 | [Les IA qui voient](ia-voir.md) | 3. SNT | 23 min | 2816 | 4 | 30 | 33 | — |
+| 16 | [Les IA qui cherchent et optimisent](ia-chercher.md) | 3. SNT | 28 min | 3412 | 5 | 38 | 34 | — |
+| 17 | [Les IA qui recommandent](ia-recommander.md) | 3. SNT | 28 min | 3955 | 4 | 41 | 50 | — |
+| 18 | [Savoirs : à qui appartient la connaissance ?](savoirs.md) | 3. SNT | 29 min | 4174 | 4 | 48 | 48 | — |
+| 19 | [Les couches du réseau : OSI et TCP/IP](couches.md) | 3. SNT | 32 min | 5543 | 2 | 45 | 32 | — |
+| 20 | [Le voyage d'un e-mail](courriel.md) | 3. SNT | 35 min | 5212 | 4 | 38 | 38 | — |
+| 21 | [Faire tenir plus dans moins : la compression](compression.md) | 3. SNT | 39 min | 4983 | 7 | 52 | 30 | — |
+| 22 | [Se protéger : mots de passe, hameçonnage, chiffrement, mises à jour](se-proteger.md) | 3. SNT | 44 min | 5569 | 8 | 69 | 96 | — |
+| 23 | [Adresses IP et masques](adresses-ip.md) | 4. NSI, BTS SIO | 21 min | 2465 | 4 | 60 | 28 | — |
+| 24 | [Comment marche un ordinateur](ordinateur.md) | 4. NSI, BTS SIO | 37 min | 4152 | 8 | 73 | 31 | — |
+| 25 | [Linux : fichiers, droits, comptes et SSH](linux.md) | 4. NSI, BTS SIO | 49 min | 6511 | 8 | 144 | 61 | — |
+| 26 | [Compter en binaire, octal et hexadécimal](bases.md) | 4. NSI, BTS SIO | 20 min | 2308 | 4 | 43 | 9 | — |
+| 27 | [Découper un réseau en sous-réseaux](sous-reseaux.md) | 4. NSI, BTS SIO | 21 min | 2497 | 4 | 60 | 14 | — |
+| 28 | [Histoire de l’informatique](histoire-informatique.md) | 4. NSI, BTS SIO | 45 min | 8557 | 1 | 57 | 112 | — |
+| 29 | [Les IA qui jouent](ia-jouent.md) | 4. NSI, BTS SIO | 21 min | 2890 | 3 | 37 | 18 | — |
+| 30 | [Comment apprend une machine](apprendre.md) | 4. NSI, BTS SIO | 27 min | 3284 | 5 | 47 | 34 | — |
+| 31 | [Histoire de l’IA](histoire-ia.md) | 4. NSI, BTS SIO | 33 min | 6005 | 1 | 51 | 60 | — |
+| 32 | [États et régulation : qui fait les lois du numérique ?](etats-regulation.md) | 4. NSI, BTS SIO | 43 min | 5632 | 7 | 59 | 99 | — |
+| 33 | [Le dark net, sans fantasme](dark-net.md) | 5. Le reste | 14 min | 2400 | 1 | 35 | 25 | — |
+| 34 | [Avant les algorithmes](avant-algorithmes.md) | 5. Le reste | 15 min | 2141 | 2 | 30 | 15 | — |
+| 35 | [Des regards venus d'ailleurs](regards-ailleurs.md) | 5. Le reste | 15 min | 2487 | 1 | 19 | 9 | — |
+| 36 | [Les IA qui surveillent](ia-surveiller.md) | 5. Le reste | 16 min | 2354 | 2 | 33 | 18 | — |
+| 37 | [Les choix moraux](choix-moraux.md) | 5. Le reste | 17 min | 2110 | 3 | 22 | 7 | — |
+| 38 | [Une machine peut-elle penser ?](machine-pense.md) | 5. Le reste | 18 min | 2338 | 3 | 34 | 9 | — |
+| 39 | [Les IA qui décident pour nous](ia-decident.md) | 5. Le reste | 20 min | 2646 | 3 | 30 | 14 | — |
+| 40 | [Les objectifs mal posés](objectifs-mal-poses.md) | 5. Le reste | 20 min | 2752 | 3 | 30 | 10 | — |
+| 41 | [Délibérer avec des algorithmes](deliberer.md) | 5. Le reste | 21 min | 2824 | 3 | 30 | 13 | — |
+| 42 | [Les IA qui prédisent](ia-predire.md) | 5. Le reste | 21 min | 2825 | 3 | 34 | 17 | — |
+| 43 | [Les IA qu'on trompe exprès](ia-trompe.md) | 5. Le reste | 21 min | 2856 | 3 | 32 | 15 | — |
+| 44 | [La sagesse des foules](sagesse-des-foules.md) | 5. Le reste | 21 min | 2421 | 4 | 26 | 8 | — |
+| 45 | [L'IA, fruit d'une intelligence collective](ia-collective.md) | 5. Le reste | 22 min | 3053 | 3 | 33 | 13 | — |
+| 46 | [Les IA qui entendent et parlent](ia-entendre.md) | 5. Le reste | 25 min | 3242 | 4 | 47 | 49 | — |
+| 47 | [Les IA qui classent](ia-classer.md) | 5. Le reste | 27 min | 3371 | 5 | 39 | 35 | — |
+| 48 | [La technique est-elle neutre ?](technique-neutre.md) | 5. Le reste | 27 min | 3671 | 4 | 27 | 15 | — |
+| 49 | [Les IA qui écrivent](ia-texte.md) | 5. Le reste | 34 min | 4295 | 6 | 45 | 38 | — |
+| 50 | [Gouvernance technique : qui écrit les règles du réseau ?](gouvernance-technique.md) | 5. Le reste | 43 min | 5711 | 7 | 60 | 111 | — |
+<!-- relecture:ordre:fin -->
+
 ## Les sections d'une grille
 
 | Section | Contenu | Conseil |
@@ -73,56 +168,10 @@ y répond en bloc (« tout OK sauf D12 »).
 
 ## État
 
-Total de cases et lignes portant un point « à trancher » (décision humaine). La
-date de relecture se remplit à la validation (`src/data/relecture.ts`).
-
-| Module | Grille | Cases | À trancher | Relu le |
-|---|---|---|---|---|
-| Adresses IP et masques | [adresses-ip.md](adresses-ip.md) | 60 | 0 | — |
-| Avant les algorithmes | [avant-algorithmes.md](avant-algorithmes.md) | 30 | 1 | — |
-| Classer par les notes | [classer-notes.md](classer-notes.md) | 36 | 1 | — |
-| Client et serveur : protocoles, ports, URL | [client-serveur.md](client-serveur.md) | 102 | 1 | — |
-| Comment apprend une machine | [apprendre.md](apprendre.md) | 47 | 1 | — |
-| Comment marche un ordinateur | [ordinateur.md](ordinateur.md) | 72 | 1 | — |
-| Compter en binaire, octal et hexadécimal | [bases.md](bases.md) | 43 | 1 | — |
-| Construire ensemble | [construire-ensemble.md](construire-ensemble.md) | 40 | 1 | — |
-| De l'Entrée à la page | [entree-a-la-page.md](entree-a-la-page.md) | 144 | 0 | — |
-| Découper un réseau en sous-réseaux | [sous-reseaux.md](sous-reseaux.md) | 60 | 0 | — |
-| Délibérer avec des algorithmes | [deliberer.md](deliberer.md) | 30 | 1 | — |
-| Des regards venus d'ailleurs | [regards-ailleurs.md](regards-ailleurs.md) | 19 | 0 | — |
-| Entreprises et économie du net | [economie.md](economie.md) | 34 | 0 | — |
-| États et régulation : qui fait les lois du numérique ? | [etats-regulation.md](etats-regulation.md) | 59 | 0 | — |
-| Gouvernance technique : qui écrit les règles du réseau ? | [gouvernance-technique.md](gouvernance-technique.md) | 59 | 0 | — |
-| Histoire de l’IA | [histoire-ia.md](histoire-ia.md) | 51 | 0 | — |
-| Histoire de l’informatique | [histoire-informatique.md](histoire-informatique.md) | 57 | 1 | — |
-| Histoire d’internet | [histoire-internet.md](histoire-internet.md) | 35 | 1 | — |
-| L'IA, c'est quoi ? | [ia.md](ia.md) | 66 | 0 | — |
-| L'IA, fruit d'une intelligence collective | [ia-collective.md](ia-collective.md) | 33 | 1 | — |
-| La matérialité du numérique | [materialite.md](materialite.md) | 52 | 1 | — |
-| La sagesse des foules | [sagesse-des-foules.md](sagesse-des-foules.md) | 26 | 1 | — |
-| La technique est-elle neutre ? | [technique-neutre.md](technique-neutre.md) | 27 | 0 | — |
-| Le dark net, sans fantasme | [dark-net.md](dark-net.md) | 35 | 1 | — |
-| Les choix moraux | [choix-moraux.md](choix-moraux.md) | 22 | 0 | — |
-| Les IA qu'on trompe exprès | [ia-trompe.md](ia-trompe.md) | 32 | 0 | — |
-| Les IA qui agissent | [ia-agir.md](ia-agir.md) | 35 | 0 | — |
-| Les IA qui cherchent et optimisent | [ia-chercher.md](ia-chercher.md) | 38 | 0 | — |
-| Les IA qui classent | [ia-classer.md](ia-classer.md) | 39 | 0 | — |
-| Les IA qui créent | [ia-creer.md](ia-creer.md) | 37 | 0 | — |
-| Les IA qui décident pour nous | [ia-decident.md](ia-decident.md) | 30 | 0 | — |
-| Les IA qui écrivent | [ia-texte.md](ia-texte.md) | 45 | 0 | — |
-| Les IA qui entendent et parlent | [ia-entendre.md](ia-entendre.md) | 47 | 0 | — |
-| Les IA qui jouent | [ia-jouent.md](ia-jouent.md) | 37 | 0 | — |
-| Les IA qui prédisent | [ia-predire.md](ia-predire.md) | 34 | 0 | — |
-| Les IA qui recommandent | [ia-recommander.md](ia-recommander.md) | 41 | 0 | — |
-| Les IA qui surveillent | [ia-surveiller.md](ia-surveiller.md) | 33 | 0 | — |
-| Les IA qui voient | [ia-voir.md](ia-voir.md) | 30 | 0 | — |
-| Les objectifs mal posés | [objectifs-mal-poses.md](objectifs-mal-poses.md) | 30 | 1 | — |
-| Linux : fichiers, droits, comptes et SSH | [linux.md](linux.md) | 144 | 0 | — |
-| PageRank : les liens comme des votes | [pagerank.md](pagerank.md) | 35 | 1 | — |
-| Savoirs : à qui appartient la connaissance ? | [savoirs.md](savoirs.md) | 41 | 0 | — |
-| Se protéger : mots de passe, hameçonnage, chiffrement, mises à jour | [se-proteger.md](se-proteger.md) | 69 | 1 | — |
-| Surveillance et vie privée | [surveillance-vie-privee.md](surveillance-vie-privee.md) | 20 | 0 | — |
-| Une machine peut-elle penser ? | [machine-pense.md](machine-pense.md) | 34 | 0 | — |
+L'état des modules (cases, temps, date de validation) est dans le tableau de
+« [Par où commencer](#par-où-commencer) » et, cases cochées comprises, sur la
+page [`/relecture/`](https://rouages.net/relecture/). La date de relecture se
+remplit à la validation (`src/data/relecture.ts`).
 
 ### Autres pages
 
