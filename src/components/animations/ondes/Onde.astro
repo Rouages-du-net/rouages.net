@@ -87,7 +87,7 @@ const t = traduire(langue);
       );
       const nbOndes = fois >= 1
         ? t(`${fr(fois, fois < 10 ? 1 : 0)} ondes tiennent dans la règle de 30 cm`, `${fr(fois, fois < 10 ? 1 : 0)} waves fit on the 30 cm ruler`)
-        : t(`il faudrait ${fr(1 / fois, 0)} règles de 30 cm pour une seule onde`, `it would take ${fr(1 / fois, 0)} ruler${fr(1 / fois, 0) === '1' ? '' : 's'} of 30 cm for a single wave`);
+        : t(`il faudrait ${fr(1 / fois, 0)} règle${fr(1 / fois, 0) === '1' ? '' : 's'} de 30 cm pour une seule onde`, `it would take ${fr(1 / fois, 0)} ruler${fr(1 / fois, 0) === '1' ? '' : 's'} of 30 cm for a single wave`);
       const ecart = perte - reference;
       const fois2 = fr(Number((10 ** (ecart / 10)).toPrecision(ecart < 10 ? 1 : 2)), 0);
       const compare = ecart < 0.5
