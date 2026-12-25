@@ -39,6 +39,7 @@ export const TITRES_MODULES: Record<string, string> = {
   "ia-trompe": "Les IA qu'on trompe exprès",
   "ia-voir": "Les IA qui voient",
   "ia": "L'IA, c'est quoi ?",
+  "libre": "Le logiciel libre et les communs numériques",
   "linux": "Linux : fichiers, droits, comptes et SSH",
   "machine-pense": "Une machine peut-elle penser ?",
   "materialite": "La matérialité du numérique",
@@ -1665,6 +1666,42 @@ export const LABOS: Labo[] = [
     "consigne": "<p> Utilise les boutons « Printemps » et « Hivers » pour filtrer la frise, puis « Tout » pour tout revoir. Remarque que les hivers arrivent après des périodes de grandes promesses, et que les progrès reprennent ensuite. </p>",
     "composants": [
       "Saisons"
+    ]
+  },
+  {
+    "id": "libre-libertes",
+    "module": "libre",
+    "cle": "libertes",
+    "ancre": "libertes",
+    "numero": 1,
+    "titre": "Quatre libertés, deux mouvements",
+    "consigne": "<p> Clique sur chaque situation et regarde les quatre libertés, numérotées de 0 à 3. Remarque qu'une appli gratuite peut n'en donner aucune, qu'un code visible n'est pas forcément libre, et qu'un logiciel vendu peut l'être. Il suffit d'une liberté manquante pour que le verdict tombe. </p>",
+    "composants": [
+      "Libertes"
+    ]
+  },
+  {
+    "id": "libre-licences",
+    "module": "libre",
+    "cle": "licences",
+    "ancre": "licences",
+    "numero": 2,
+    "titre": "Les licences : ce que tu as le droit de faire",
+    "consigne": "<p> Choisis une licence, puis réponds aux cinq questions avant de lire la correction. Commence par MIT, puis passe à la GPL : regarde ce qui change pour « fermer » une version modifiée. Compare enfin la GPL et l'AGPL sur la dernière question, et essaie « Aucune licence ». </p>",
+    "composants": [
+      "Licences"
+    ]
+  },
+  {
+    "id": "libre-fragile",
+    "module": "libre",
+    "cle": "fragile",
+    "ancre": "fragile",
+    "numero": 4,
+    "titre": "Qui paie ? La brique qui tient tout",
+    "consigne": "<p> Avance avec « Suivant → » dans l'histoire de xz, puis recommence avec celle de left-pad. Regarde la petite brique jaune, tout en bas : remarque combien de couches reposent sur elle, et ce qui leur arrive quand elle est piégée ou retirée. </p>",
+    "composants": [
+      "Pile"
     ]
   },
   {

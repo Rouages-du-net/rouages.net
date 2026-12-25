@@ -210,6 +210,12 @@
       "animations": 4,
       "sources": 33
     },
+    "libre": {
+      "titre": "Le logiciel libre et les communs numériques",
+      "mots": 6130,
+      "animations": 3,
+      "sources": 66
+    },
     "linux": {
       "titre": "Linux : fichiers, droits, comptes et SSH",
       "mots": 6511,

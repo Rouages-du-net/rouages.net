@@ -543,6 +543,35 @@ export const GLOSSAIRE: Record<string, Entree> = {
     terme: 'Logiciel libre',
     definition:
       "Logiciel que chacun·e a le droit d'utiliser, d'étudier, de modifier et de redistribuer, modifié ou non. Son code source est donc public. On parle aussi d'« open source », avec une nuance de philosophie.",
+    voirAussi: ['open-source', 'copyleft'],
+  },
+  'code-source': {
+    terme: 'Code source',
+    definition:
+      "Le texte d'un programme, écrit par des humains dans un langage de programmation, avant sa traduction en binaire pour le processeur. C'est la « recette » : sans lui, on peut faire tourner un programme, mais pas vraiment le comprendre ni le modifier.",
+    voirAussi: ['compilateur', 'logiciel-libre'],
+  },
+  'open-source': {
+    terme: 'Open source',
+    definition:
+      "« Code source ouvert » : terme proposé en 1998 pour désigner les logiciels libres en insistant sur la méthode de développement plutôt que sur la liberté. L'Open Source Initiative en tient la définition, en dix critères.",
+    voirAussi: ['logiciel-libre'],
+  },
+  'copyleft': {
+    terme: 'Copyleft',
+    definition:
+      "Clause d'une licence libre qui oblige les versions modifiées qu'on distribue à rester sous la même licence, code source compris. La GNU GPL en est l'exemple le plus connu ; le droit français parle de licence « avec obligation de réciprocité ».",
+    voirAussi: ['logiciel-libre'],
+  },
+  'forge': {
+    terme: 'Forge (logicielle)',
+    definition:
+      "Site qui héberge le code de projets logiciels avec tout son historique, et où l'on propose, discute et accepte des modifications : GitHub, GitLab, Codeberg…",
+  },
+  'dependance': {
+    terme: 'Dépendance (logicielle)',
+    definition:
+      "Morceau de logiciel écrit par d'autres, dont un programme a besoin pour fonctionner : une bibliothèque, un paquet. Les dépendances ont elles-mêmes des dépendances, et forment une pile parfois très haute.",
   },
   'noyau': {
     terme: "Noyau (d'un système d'exploitation)",

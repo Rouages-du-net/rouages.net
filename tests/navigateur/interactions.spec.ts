@@ -397,6 +397,33 @@ test('compression : plages, LZ77, Huffman, pigeonnier, JPEG, vidéo', async ({ p
   expect(err).toEqual([]);
 });
 
+test('logiciel libre : quatre libertés, licences, pile de dépendances', async ({ page }) => {
+  const err = erreurs(page);
+  await page.goto('/modules/libre/');
+  const l = page.locator('[data-libertes]');
+  await expect(l).toHaveAttribute('data-verdict', 'pas-libre');
+  await l.locator('[data-situation="gpl-vendu"]').click();
+  await expect(l).toHaveAttribute('data-verdict', 'libre');
+  const c = page.locator('[data-licences]');
+  await c.locator('[data-licence="gpl"]').click();
+  const fermer = c.locator('[data-action-cle="fermer"]');
+  await fermer.locator('[data-reponse="oui"]').click();
+  await expect(fermer).toHaveAttribute('data-resultat', 'faux');
+  await expect(fermer.locator('[data-correction]')).toContainText('copyleft');
+  await c.locator('[data-licence="agpl"]').click();
+  await expect(fermer.locator('[data-correction]')).toBeHidden();
+  const service = c.locator('[data-action-cle="service"]');
+  await service.locator('[data-reponse="non"]').click();
+  await expect(service).toHaveAttribute('data-resultat', 'juste');
+  const p = page.locator('[data-pile]');
+  for (let i = 0; i < 4; i++) await p.locator('[data-action="suivant"]').click();
+  await expect(p.locator('[data-couche="liblzma"]')).toHaveAttribute('data-etat', 'piegee');
+  await expect(p.locator('[data-couche="sshd"]')).toHaveAttribute('data-etat', 'touchee');
+  await p.locator('[data-pile-cle="left-pad"]').click();
+  await expect(p.locator('[data-couche="left-pad"]')).toHaveAttribute('data-etat', 'normale');
+  expect(err).toEqual([]);
+});
+
 test('question au cours : définition du glossaire et passages des modules', async ({ page }) => {
   const err = erreurs(page);
   await page.goto('/question/?q=' + encodeURIComponent('Pourquoi mon adresse IP change-t-elle ?'));

@@ -1920,6 +1920,80 @@ export const FICHES_PROFS: FicheProf[] = [
     }
   },
   {
+    "slug": "libre",
+    "titre": "Le logiciel libre et les communs numériques",
+    "duree": "2 × 1 h",
+    "public": [
+      "SNT (2de)",
+      "NSI 1re",
+      "BTS SIO",
+      "EMC"
+    ],
+    "programme": [
+      {
+        "prog": "snt",
+        "theme": "Le Web",
+        "intitule": "Connaître certaines notions juridiques (licence, droit d’auteur, droit d’usage, valeur d’un bien)."
+      },
+      {
+        "prog": "snt",
+        "theme": "Localisation, cartographie et mobilité",
+        "intitule": "Contribuer à OpenStreetMap de façon collaborative."
+      },
+      {
+        "prog": "nsi1",
+        "theme": "Architectures matérielles et systèmes d’exploitation",
+        "intitule": "Identifier les fonctions d’un système d’exploitation."
+      },
+      {
+        "prog": "nsi1",
+        "theme": "Histoire de l’informatique",
+        "intitule": "Situer dans le temps les principaux événements de l’histoire de l’informatique et leurs protagonistes."
+      },
+      {
+        "prog": "bts-sio",
+        "theme": "Bloc n° 1 – Support et mise à disposition de services informatiques",
+        "intitule": "Gérer le patrimoine informatique"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Une appli gratuite est-elle forcément un logiciel libre ? Et un logiciel libre est-il forcément gratuit ?",
+        "etape": "libertes",
+        "r": "Non dans les deux cas. Un logiciel est libre s'il donne quatre libertés : l'utiliser, l'étudier et l'adapter, le redistribuer, partager ses modifications. Une appli gratuite au code fermé n'en donne presque aucune. À l'inverse, la GPL permet de faire payer les copies : « libre » parle de liberté, pas de prix."
+      },
+      {
+        "q": "Tu modifies un programme sous licence GPL et tu distribues ta version. Peux-tu garder ton code secret ? Et s'il était sous licence MIT ?",
+        "etape": "licences",
+        "r": "Avec la GPL, non : une version modifiée qu'on distribue doit rester sous GPL, avec son code source ; c'est le copyleft. Avec la licence MIT, permissive, oui : il suffit de garder la mention de l'auteur d'origine et le texte de la licence."
+      },
+      {
+        "q": "Pourquoi une petite bibliothèque comme xz a-t-elle pu mettre en danger des serveurs du monde entier ?",
+        "etape": "fragile",
+        "r": "Parce que d'autres logiciels en dépendent, souvent sans le savoir : des distributions font charger à sshd la bibliothèque libsystemd, qui dépend de liblzma, la bibliothèque de xz. Tenue presque seule par un bénévole, elle a reçu en 2024 une porte dérobée d'un contributeur devenu de confiance, découverte de justesse par Andres Freund."
+      }
+    ],
+    "etapes": [
+      {
+        "ancre": "libertes",
+        "titre": "Quatre libertés, deux mouvements"
+      },
+      {
+        "ancre": "licences",
+        "titre": "Les licences : ce que tu as le droit de faire"
+      },
+      {
+        "ancre": "fragile",
+        "titre": "Qui paie ? La brique qui tient tout"
+      }
+    ],
+    "titresEtapes": {
+      "fragile": "Qui paie ? La brique qui tient tout",
+      "libertes": "Quatre libertés, deux mouvements",
+      "licences": "Les licences : ce que tu as le droit de faire"
+    }
+  },
+  {
     "slug": "linux",
     "titre": "Linux : fichiers, droits, comptes et SSH",
     "duree": "2 × 1 h",

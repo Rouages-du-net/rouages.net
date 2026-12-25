@@ -1,0 +1,81 @@
+---
+// Animation « Libre ou pas ? » (module Le logiciel libre, étape 1) : cinq
+// situations passées au crible des quatre libertés de la définition du
+// logiciel libre (FSF). Données : src/lib/libre.ts ; sources :
+// docs/sources/libre.md.
+import { LIBERTES, SITUATIONS_LIBERTES } from '../../../lib/libre';
+---
+<div class="anim libertes" data-libertes data-situations={JSON.stringify(SITUATIONS_LIBERTES)}>
+  <div class="anim-repli">
+    {SITUATIONS_LIBERTES.map((s) => (
+      <>
+        <p><strong>{s.titre}</strong></p>
+        <ul>
+          {s.libertes.map((l, i) => <li>Liberté {i} ({LIBERTES[i].nom}) : {l.oui ? 'oui' : 'non'}. {l.pourquoi}</li>)}
+        </ul>
+        <p>{s.verdict}</p>
+      </>
+    ))}
+  </div>
+  <div class="anim-scene" hidden>
+    <div class="anim-cadre">
+      <div class="choix" role="group" aria-label="Situation">
+        {SITUATIONS_LIBERTES.map((s, i) => (
+          <button type="button" class="anim-bouton" data-situation={s.cle} aria-pressed={String(i === 0)}>{s.titre}</button>
+        ))}
+      </div>
+      <ol class="grille" start="0" aria-hidden="true">
+        {LIBERTES.map((l) => (
+          <li data-liberte={l.n}>
+            <span class="numero">{l.n}</span>
+            <span class="nom"><strong>{l.nom}</strong> <span class="detail">{l.detail}</span></span>
+            <span class="marque" data-marque></span>
+            <span class="pourquoi" data-pourquoi></span>
+          </li>
+        ))}
+      </ol>
+      <p class="anim-legende" aria-live="polite"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { activerScene } from '../../../lib/pasapas';
+  import type { SituationLibertes } from '../../../lib/libre';
+
+  document.querySelectorAll<HTMLElement>('[data-libertes]').forEach((racine) => {
+    activerScene(racine);
+    const situations: SituationLibertes[] = JSON.parse(racine.dataset.situations!);
+    const legende = racine.querySelector<HTMLElement>('.anim-legende')!;
+    function montrer(cle: string) {
+      const s = situations.find((x) => x.cle === cle)!;
+      racine.querySelectorAll<HTMLElement>('[data-liberte]').forEach((li, i) => {
+        const l = s.libertes[i];
+        li.dataset.oui = String(l.oui);
+        li.querySelector('[data-marque]')!.textContent = l.oui ? '✅ oui' : '❌ non';
+        li.querySelector('[data-pourquoi]')!.textContent = l.pourquoi;
+      });
+      racine.querySelectorAll<HTMLButtonElement>('[data-situation]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.situation === cle)));
+      racine.dataset.verdict = s.libertes.every((l) => l.oui) ? 'libre' : 'pas-libre';
+      const resume = s.libertes.map((l, i) => `liberté ${i} : ${l.oui ? 'oui' : 'non'}`).join(', ');
+      legende.textContent = `${s.titre}. ${resume}. ${s.verdict}`;
+    }
+    racine.querySelectorAll<HTMLButtonElement>('[data-situation]').forEach((b) => b.addEventListener('click', () => montrer(b.dataset.situation!)));
+    montrer(situations[0].cle);
+  });
+</script>
+
+<style>
+  .choix { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.8rem; }
+  .choix [aria-pressed='true'] { background: var(--soleil); color: var(--sur-soleil); }
+  .grille { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
+  .grille li { display: grid; grid-template-columns: 2rem 1fr auto; gap: 0.2rem 0.6rem; align-items: center; padding: 0.45rem 0.6rem; border: 2px solid var(--fg); border-radius: 0.6rem; background: var(--bg); }
+  .grille li[data-oui='false'] { border-style: dashed; }
+  .numero { font: 700 1.1rem var(--police-mono); text-align: center; border: 2px solid var(--fg); border-radius: 50%; width: 1.8rem; height: 1.8rem; line-height: 1.5rem; }
+  .detail { color: var(--muted); font-size: 0.9rem; }
+  .marque { font-weight: 700; white-space: nowrap; }
+  .grille li[data-oui='true'] .marque { color: var(--ill-secret-b); }
+  .grille li[data-oui='false'] .marque { color: var(--accent-2); }
+  .pourquoi { grid-column: 2 / -1; font-size: 0.9rem; }
+  @media (max-width: 40rem) { .grille li { grid-template-columns: 2rem 1fr; } .marque { grid-column: 2; } }
+</style>
