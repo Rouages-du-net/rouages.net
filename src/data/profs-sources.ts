@@ -33,3 +33,8 @@ export const SOURCES_PROFS: Source[] = [
     annee: 2026,
   },
 ];
+
+/** Sources des fiches d'activité de SNT : le programme de 2019 et les textes de sa refonte. */
+export const SOURCES_SNT: Source[] = SOURCES_PROFS.filter(
+  (s) => s.url === PROGRAMMES.find((p) => p.id === 'snt')!.url || !PROGRAMMES.some((p) => p.url === s.url),
+);

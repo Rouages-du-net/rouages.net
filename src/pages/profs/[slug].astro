@@ -6,6 +6,7 @@ import Sources from '../../components/Sources.astro';
 import { FICHES_PROFS, VERIFIE, programme, type FicheProf } from '../../data/profs';
 import { SOURCES_PROFS } from '../../data/profs-sources';
 import { labosDuModule, lienLabo } from '../../lib/labos';
+import { activite } from '../../data/activites';
 
 export function getStaticPaths() {
   return FICHES_PROFS.map((f) => ({ params: { slug: f.slug }, props: { fiche: f } }));
@@ -15,6 +16,7 @@ const { fiche } = Astro.props as { fiche: FicheProf };
 const module = `/modules/${fiche.slug}/`;
 const ids = new Set(fiche.programme.map((c) => c.prog));
 const labos = labosDuModule(fiche.slug);
+const seance = activite(fiche.slug);
 const sources = SOURCES_PROFS.filter((s) => [...ids].some((id) => programme(id)?.url === s.url));
 ---
 <Base title={`${fiche.titre} : fiche pour les profs`} description={`Le module « ${fiche.titre} » en classe : durée, public, points des programmes officiels traités, questions pour la classe.`}>
@@ -22,6 +24,14 @@ const sources = SOURCES_PROFS.filter((s) => [...ids].some((id) => programme(id)?
   <h1>{fiche.titre}</h1>
   <MiseAJour date={VERIFIE} />
   <p class="lien-module"><a href={module}>Ouvrir le module</a> · imprimez-le depuis sa page, au niveau de lecture choisi.</p>
+
+  {seance && (
+    <p class="seance">
+      <strong>Séance de SNT clés en main :</strong> <a href={`/profs/${fiche.slug}/activite/`}>fiche d'activité imprimable</a>
+      (55 minutes, déroulé avec les labos, feuille élève de {seance.questions.length} questions) et son
+      <a href={`/profs/${fiche.slug}/activite/corrige/`}>corrigé</a>.
+    </p>
+  )}
 
   <dl class="identite">
     <div><dt>Durée indicative</dt><dd>{fiche.duree}</dd></div>
@@ -73,7 +83,8 @@ const sources = SOURCES_PROFS.filter((s) => [...ids].some((id) => programme(id)?
 </Base>
 
 <style>
-  .texte, .lien-module { max-width: var(--mesure); }
+  .texte, .lien-module, .seance { max-width: var(--mesure); }
+  .seance { padding: 0.5rem 0.8rem; border-left: 4px solid var(--accent); background: var(--card); }
   .identite { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; margin: 1rem 0; }
   .identite dt { font-size: 0.85rem; color: var(--muted); }
   .identite dd { margin: 0; font-weight: 700; }

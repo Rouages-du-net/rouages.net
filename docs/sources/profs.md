@@ -85,3 +85,24 @@ d'education.gouv.fr, du BO et de Légifrance refusent toujours l'accès automati
 - Les durées sont estimées d'après le nombre et la densité des étapes, pas
   mesurées en classe. Les questions sont tirées du texte des modules, tous
   niveaux de lecture confondus.
+
+## Fiches d'activité de SNT (25 décembre 2026)
+
+Douze modules reliés au programme de SNT ont une fiche d'activité pour une
+séance de 55 minutes (`src/data/activites.ts`, pages `/profs/<module>/activite/`
+et `/profs/<module>/activite/corrige/`) : entree-a-la-page, client-serveur,
+materialite, se-proteger, pagerank, histoire-internet, classer-notes,
+surveillance-vie-privee, ia-recommander, economie, ia-voir, couches.
+
+- Aucune nouvelle source : objectifs, questions, corrigés et traces écrites
+  reprennent le texte des modules (encadrés « À retenir », niveaux 🟢 et 🟡,
+  consignes des animations). Les points de programme sont recopiés des fiches
+  ci-dessus ; `tests/unit/activites.test.ts` le vérifie, avec la durée (55 min),
+  les labos et les étapes citées.
+- Les déroulés minutés sont des propositions, pas des séances testées en
+  classe. Les remarques « À savoir » signalent quand le module ne couvre qu'une
+  partie du point de programme (inspecter le code d'une page, traitement d'image
+  « par programme », définition juridique de la donnée personnelle, tri sur
+  tableur).
+- Restent sans fiche : compression, construire-ensemble, courriel, ia-agir,
+  ia-chercher, ia-creer, libre, ondes, savoirs.
