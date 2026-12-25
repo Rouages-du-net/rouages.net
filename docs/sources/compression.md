@@ -250,3 +250,8 @@ recommandation T.4 ; fac-similé image pour Huffman, lu page 1).
   internationaux (ISO, CEI, UIT). Pas de source trouvée pour d'autres
   contributions (Japon, Afrique, Amérique latine) : piste à creuser
   (membres du comité MPEG, par exemple).
+
+
+## Ajout à l'intégration (24 décembre 2026)
+
+- Greg Roelofs, « History of the Portable Network Graphics (PNG) Format », http://www.libpng.org/pub/png/pnghist.html (lu ; texte de janvier 1997, page modifiée le 20 septembre 2015). Unisys poursuit à partir de 1993 les logiciels qui utilisent LZW ; accord avec CompuServe annoncé le 28 décembre 1994 pour percevoir des redevances sur les logiciels lisant le GIF ; la semaine suivante, tollé sur comp.graphics ; premier brouillon (« PBF ») posté le 4 janvier 1995. Appuie le lien de cause « brevet LZW → PNG » (point V4).

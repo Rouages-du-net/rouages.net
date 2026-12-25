@@ -48,12 +48,13 @@ Redirect 301 /jeux/terminus/ /jeux/quetes-de-sysadmin/
   # seule exception, l'instance Umami (mesure d'audience, src/lib/audience.ts).
   # 'unsafe-inline' : Astro insère de petits scripts et styles dans les pages ;
   # 'wasm-unsafe-eval' : la recherche (Pagefind) utilise WebAssembly ; data: :
-  # petites polices insérées dans le CSS. Vérifiée sur toutes les pages par
+  # petites polices insérées dans le CSS ; blob: : image recompressée par le
+  # navigateur dans l'animation JPEG du module compression. Vérifiée sur toutes les pages par
   # tests/navigateur/csp.spec.ts. Passer à « Content-Security-Policy » une fois
   # vérifié qu'aucun écart n'apparaît en production (docs/LANCEMENT.md) ; si
   # l'instance Umami change d'adresse, mettre à jour script-src et connect-src.
   <FilesMatch "\.html$">
-    Header always set Content-Security-Policy-Report-Only "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://ct.mayetco.fr; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://ct.mayetco.fr; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+    Header always set Content-Security-Policy-Report-Only "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://ct.mayetco.fr; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://ct.mayetco.fr; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
   </FilesMatch>
   # HSTS (RFC 6797) : le navigateur n'essaiera plus HTTP pendant max-age secondes.
   # Durée courte (un jour) pour commencer, à allonger quand tout est vérifié.
