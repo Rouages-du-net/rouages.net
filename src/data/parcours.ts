@@ -286,6 +286,12 @@ export const PARCOURS: Parcours[] = [
       },
       {
         groupe: 'Les données structurées et leur traitement',
+        module: 'cloud',
+        etapes: ['photo'],
+        pourquoi: 'Utiliser un stockage dans le nuage et régler la synchronisation de son téléphone : où vont vraiment les fichiers, en combien de copies, et qui garde la clé.',
+      },
+      {
+        groupe: 'Les données structurées et leur traitement',
         module: 'materialite',
         etapes: ['centres'],
         pourquoi: 'La consommation énergétique des centres de données, ses causes et ses ordres de grandeur.',

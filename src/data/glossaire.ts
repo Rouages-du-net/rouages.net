@@ -887,6 +887,66 @@ export const GLOSSAIRE: Record<string, Entree> = {
       "Agence nationale des fréquences : établissement public qui répartit les bandes de fréquences entre leurs utilisateurs en France, autorise les antennes, contrôle l'exposition du public aux ondes et traite les brouillages.",
     voirAussi: ['arcep', 'frequence'],
   },
+  cloud: {
+    terme: 'Cloud (informatique en nuage)',
+    definition:
+      "Ordinateurs, stockage et logiciels loués à la demande par le réseau, dans les centres de données d'un fournisseur, et payés à l'usage. Le « nuage » vient des schémas où il représentait le réseau.",
+    voirAussi: ['datacenter', 'iaas', 'saas'],
+  },
+  'machine-virtuelle': {
+    terme: 'Machine virtuelle',
+    definition:
+      "Ordinateur simulé par un logiciel (l'hyperviseur) sur une machine réelle : il a son propre système d'exploitation et croit avoir son processeur, sa mémoire et ses disques. Un serveur en fait tourner plusieurs, isolées les unes des autres.",
+    voirAussi: ['hyperviseur', 'conteneur'],
+  },
+  hyperviseur: {
+    terme: 'Hyperviseur',
+    definition:
+      "Logiciel qui découpe un ordinateur physique en machines virtuelles et répartit entre elles le processeur, la mémoire et les disques, en les empêchant de se voir.",
+    voirAussi: ['machine-virtuelle'],
+  },
+  conteneur: {
+    terme: 'Conteneur',
+    definition:
+      "Groupe de programmes à qui le noyau du système montre une vue à part (fichiers, processus, réseau) et une part limitée des ressources. Plus léger qu'une machine virtuelle, car tous les conteneurs d'une machine partagent le même noyau, mais moins isolé.",
+    voirAussi: ['machine-virtuelle', 'noyau'],
+  },
+  iaas: {
+    terme: 'IaaS',
+    definition:
+      "Infrastructure as a Service : location de machines virtuelles, de stockage et de réseau. Le client installe et gère le système d'exploitation et ses logiciels ; le fournisseur gère le matériel et les bâtiments.",
+    voirAussi: ['paas', 'saas', 'cloud'],
+  },
+  paas: {
+    terme: 'PaaS',
+    definition:
+      "Platform as a Service : plateforme qui fait tourner le code d'un client avec les langages et outils qu'elle propose. Le client ne gère plus que son application et ses données.",
+    voirAussi: ['iaas', 'saas'],
+  },
+  saas: {
+    terme: 'SaaS',
+    definition:
+      "Software as a Service : logiciel prêt à l'emploi, utilisé par le réseau (souvent dans le navigateur), comme une messagerie en ligne. Le fournisseur gère tout ; l'utilisateur ne règle que ses préférences et ses données.",
+    voirAussi: ['iaas', 'paas'],
+  },
+  'zone-disponibilite': {
+    terme: 'Zone de disponibilité',
+    definition:
+      "Chez un fournisseur de cloud, un ou plusieurs centres de données d'une même région, avec leur propre électricité et leur propre réseau, séparés des autres zones de plusieurs kilomètres. Copier ses données dans plusieurs zones protège d'une panne locale.",
+    voirAussi: ['datacenter', 'cloud'],
+  },
+  'cloud-act': {
+    terme: 'Cloud Act',
+    definition:
+      "Loi américaine de 2018 : un fournisseur soumis au droit des États-Unis doit remettre, sur décision de justice, les données qu'il contrôle, même si elles sont stockées à l'étranger. Il peut contester la demande dans certains cas.",
+    voirAussi: ['rgpd', 'secnumcloud'],
+  },
+  secnumcloud: {
+    terme: 'SecNumCloud',
+    definition:
+      "Qualification de sécurité délivrée par l'ANSSI à des offres de cloud. Elle exige notamment un prestataire établi dans l'Union européenne et protégé des lois non européennes qui permettraient d'accéder aux données.",
+    voirAussi: ['cloud-act', 'cloud'],
+  },
 };
 
 export function entree(id: string): Entree {

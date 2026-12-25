@@ -1,0 +1,90 @@
+---
+// Animation « Une machine pour plusieurs » (module Le cloud, étape 1) : un
+// serveur physique pour un seul client, puis découpé en machines virtuelles
+// (hyperviseur, un noyau chacune), puis en conteneurs (un seul noyau partagé),
+// puis « serverless ». À chaque pas : ce qui est partagé, ce qui est isolé.
+// Sources : Creasy 1981 (CP-40, CP-67), pages de manuel Linux namespaces(7) et
+// cgroups(7), documentation Docker, annonce d'AWS Lambda (2014).
+// Données : src/lib/cloud.ts (PARTAGE).
+import { PARTAGE } from '../../../lib/cloud';
+---
+<div class="anim partage" data-partage data-etapes={JSON.stringify(PARTAGE)}>
+  <div class="anim-repli">
+    {PARTAGE.map((e) => (
+      <>
+        <p><strong>{e.titre}.</strong> {e.texte}</p>
+        <ul>
+          <li>Partagé : {e.partage}.</li>
+          <li>Isolé : {e.isole}.</li>
+        </ul>
+      </>
+    ))}
+  </div>
+
+  <div class="anim-scene" hidden>
+    <div class="anim-cadre">
+      <p class="titre" data-titre aria-hidden="true"></p>
+      <div class="pile" data-pile aria-hidden="true"></div>
+      <dl class="bilan" aria-hidden="true">
+        <div><dt>Partagé</dt><dd data-partage-txt></dd></div>
+        <div><dt>Isolé</dt><dd data-isole-txt></dd></div>
+      </dl>
+      <div class="anim-commandes">
+        <button type="button" data-action="precedent">← Précédent</button>
+        <button type="button" data-action="suivant">Suivant →</button>
+        <button type="button" data-action="recommencer">↺ Recommencer</button>
+        <span class="anim-compteur"></span>
+      </div>
+      <p class="anim-legende" aria-live="polite"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { activerScene, pasAPas } from '../../../lib/pasapas';
+  import type { EtapePartage } from '../../../lib/cloud';
+
+  document.querySelectorAll<HTMLElement>('[data-partage]').forEach((racine) => {
+    activerScene(racine);
+    const etapes: EtapePartage[] = JSON.parse(racine.dataset.etapes!);
+    const pile = racine.querySelector<HTMLElement>('[data-pile]')!;
+    pasAPas(racine, () => etapes.length, (n) => {
+      const e = etapes[n - 1];
+      racine.querySelector('[data-titre]')!.textContent = e.titre;
+      // Couches affichées de haut en bas : on inverse l'ordre (données de bas en haut).
+      pile.replaceChildren(...[...e.couches].reverse().map((rangee) => {
+        const r = document.createElement('div');
+        r.className = 'rangee';
+        r.style.setProperty('--n', String(rangee.length));
+        for (const b of rangee) {
+          const d = document.createElement('div');
+          d.className = `bloc ${b.type}`;
+          d.textContent = b.nom;
+          r.append(d);
+        }
+        return r;
+      }));
+      racine.querySelector('[data-partage-txt]')!.textContent = e.partage;
+      racine.querySelector('[data-isole-txt]')!.textContent = e.isole;
+      return `${e.titre}. ${e.texte} Partagé : ${e.partage}. Isolé : ${e.isole}.`;
+    }).aller(1);
+  });
+</script>
+
+<style>
+  .titre { margin: 0 0 0.6rem; font-family: var(--police-titre); font-weight: 700; font-size: 1.15rem; }
+  .pile { display: grid; gap: 0.35rem; }
+  :global(.partage .rangee) { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 0.35rem; }
+  :global(.partage .bloc) { padding: 0.4rem 0.5rem; border: 2px solid var(--fg); border-radius: 0.5rem; font-size: 0.9rem; text-align: center; overflow-wrap: anywhere; background: var(--card); color: var(--fg); }
+  :global(.partage .bloc.materiel) { border-color: var(--ill-serveur); border-width: 3px; }
+  :global(.partage .bloc.hyperviseur) { background: var(--soleil); color: var(--sur-soleil); }
+  :global(.partage .bloc.noyau) { border-color: var(--ill-reseau); border-style: double; border-width: 4px; }
+  :global(.partage .bloc.appli) { border-color: var(--ill-client); }
+  :global(.partage .bloc.fonction) { border-color: var(--ill-paquet); border-style: dashed; }
+  :global(.partage .bloc.libre) { border: 2px dashed var(--border); color: var(--muted); }
+  @media (max-width: 40rem) { :global(.partage .rangee) { grid-template-columns: repeat(min(var(--n), 3), minmax(0, 1fr)); } :global(.partage .bloc) { font-size: 0.82rem; } }
+  .bilan { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem 0.8rem; margin: 0.8rem 0 0; }
+  @media (max-width: 40rem) { .bilan { grid-template-columns: 1fr; } }
+  .bilan dt { font-weight: 700; }
+  .bilan dd { margin: 0; }
+</style>

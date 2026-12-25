@@ -1,0 +1,122 @@
+---
+// Animation « Payer à l'usage, encaisser les pics » (module Le cloud, étape 3) :
+// la journée d'un site de billetterie fictif, heure par heure. Comparer un
+// nombre fixe de serveurs, une mise à l'échelle automatique qui réagit à la
+// mesure de l'heure précédente, et la même avec le pic de 10 h prévu.
+// Modèle volontairement simple (un serveur sert 1 000 personnes, marge de 20 %).
+// Calculs : src/lib/cloud.ts (CHARGE, serveurs, bilan).
+import { CHARGE, HEURE_PIC, bilan, fr, serveurs } from '../../../lib/cloud';
+const LIGNES = [
+  { nom: '4 serveurs fixes', b: bilan(serveurs('fixe', 4)) },
+  { nom: '10 serveurs fixes', b: bilan(serveurs('fixe', 10)) },
+  { nom: 'Mise à l’échelle automatique', b: bilan(serveurs('auto')) },
+  { nom: 'Automatique, pic de 10 h prévu', b: bilan(serveurs('prevu')) },
+];
+const MAX = 12;
+const L = 600, H = 230, BAS = 190, X0 = 36;
+const pas = (L - X0 - 10) / CHARGE.length;
+const y = (v: number) => BAS - (v / MAX) * (BAS - 20);
+---
+<div class="anim elasticite" data-elasticite>
+  <div class="anim-repli">
+    <p>
+      Un site de billetterie reçoit peu de monde la nuit, un peu plus en journée, et une foule à {HEURE_PIC} h,
+      quand les places d’un concert sont mises en vente (jusqu’à {fr(Math.max(...CHARGE) * 1000)} personnes en même
+      temps). Un serveur en sert 1 000. Comparaison sur la journée :
+    </p>
+    <ul>
+      {LIGNES.map((l) => (
+        <li>{l.nom} : {l.b.serveursHeures} heures de serveur payées ; {l.b.heuresSaturees} heure(s) saturée(s) ; {fr(l.b.partNonServie * 100, 1)} % de la demande non servie.</li>
+      ))}
+    </ul>
+  </div>
+
+  <div class="anim-scene" hidden>
+    <div class="anim-cadre">
+      <fieldset class="strategies">
+        <legend>Stratégie</legend>
+        <label><input type="radio" name="el-strategie" value="fixe" checked /> Serveurs fixes</label>
+        <label><input type="radio" name="el-strategie" value="auto" /> Mise à l’échelle automatique</label>
+        <label><input type="radio" name="el-strategie" value="prevu" /> Automatique, pic de {HEURE_PIC} h prévu</label>
+      </fieldset>
+      <label class="curseur" data-zone-fixe>
+        Nombre de serveurs fixes : <output data-sortie>4</output>
+        <input type="range" min="1" max={MAX} value="4" data-fixes />
+      </label>
+      <svg viewBox={`0 0 ${L} ${H}`} class="courbe" aria-hidden="true">
+        <line class="axe" x1={X0} y1={BAS} x2={L - 10} y2={BAS} />
+        {[0, 4, 8, 12].map((v) => <text class="petit" x={X0 - 6} y={y(v) + 7} text-anchor="end">{v}</text>)}
+        {CHARGE.map((c, h) => (
+          <rect class="demande" data-heure={h} x={X0 + h * pas + 2} y={y(c)} width={pas - 4} height={BAS - y(c)} />
+        ))}
+        <path class="capacite" data-capacite d="" />
+        {[0, 6, 12, 18].map((h) => <text class="petit" x={X0 + h * pas + pas / 2} y={H - 8} text-anchor="middle">{h} h</text>)}
+      </svg>
+      <p class="cle" aria-hidden="true">
+        <span class="pastille demande-p"></span> visiteur·ses (milliers) · <span class="pastille capacite-p"></span> serveurs allumés · <span class="pastille sature-p"></span> heure saturée
+      </p>
+      <p class="anim-legende" aria-live="polite" data-legende></p>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { activerScene } from '../../../lib/pasapas';
+  import { CHARGE, HEURE_PIC, bilan, fr, serveurs, type Strategie } from '../../../lib/cloud';
+
+  const MAX = 12, L = 600, BAS = 190, X0 = 36;
+  const pas = (L - X0 - 10) / CHARGE.length;
+  const y = (v: number) => BAS - (Math.min(v, MAX) / MAX) * (BAS - 20);
+
+  document.querySelectorAll<HTMLElement>('[data-elasticite]').forEach((racine) => {
+    activerScene(racine);
+    const curseur = racine.querySelector<HTMLInputElement>('[data-fixes]')!;
+    const sortie = racine.querySelector<HTMLOutputElement>('[data-sortie]')!;
+    const zoneFixe = racine.querySelector<HTMLElement>('[data-zone-fixe]')!;
+    const legende = racine.querySelector<HTMLElement>('[data-legende]')!;
+
+    const rendre = () => {
+      const strategie = racine.querySelector<HTMLInputElement>('input[name="el-strategie"]:checked')!.value as Strategie;
+      const fixes = Number(curseur.value);
+      sortie.textContent = String(fixes);
+      zoneFixe.hidden = strategie !== 'fixe';
+      const n = serveurs(strategie, fixes);
+      const d = n.map((v, h) => `${h ? 'L' : 'M'}${X0 + h * pas},${y(v)} L${X0 + (h + 1) * pas},${y(v)}`).join(' ');
+      racine.querySelector('[data-capacite]')!.setAttribute('d', d);
+      racine.querySelectorAll<SVGRectElement>('[data-heure]').forEach((r, h) => r.classList.toggle('sature', CHARGE[h] > n[h]));
+      const b = bilan(n);
+      const debut = strategie === 'fixe'
+        ? `${fixes} serveur${fixes > 1 ? 's' : ''} allumé${fixes > 1 ? 's' : ''} jour et nuit`
+        : strategie === 'auto'
+          ? `Mise à l’échelle automatique (de ${Math.min(...n)} à ${b.maxServeurs} serveurs)`
+          : `Automatique avec le pic de ${HEURE_PIC} h prévu (de ${Math.min(...n)} à ${b.maxServeurs} serveurs)`;
+      let fin: string;
+      if (b.heuresSaturees === 0) fin = 'Personne n’est refusé.';
+      else if (strategie === 'auto') fin = `À ${HEURE_PIC} h, la foule arrive d’un coup : le système réagit à ce qu’il a mesuré, il faut quelques minutes pour allumer des serveurs, et le pic passe avant.`;
+      else fin = `Le site est saturé ${b.heuresSaturees} heure${b.heuresSaturees > 1 ? 's' : ''} : des personnes attendent ou sont refusées.`;
+      legende.textContent = `${debut} : ${b.serveursHeures} heures de serveur payées, ${b.heuresSaturees} heure(s) saturée(s), ${fr(b.partNonServie * 100, 1)} % de la demande non servie. ${fin}`;
+    };
+    racine.querySelectorAll('input').forEach((i) => i.addEventListener('input', rendre));
+    rendre();
+  });
+</script>
+
+<style>
+  .strategies { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; margin: 0 0 0.6rem; padding: 0.4rem 0.7rem; border: 2px solid var(--border); border-radius: 0.6rem; }
+  .strategies legend { font-weight: 700; padding: 0 0.3rem; }
+  .strategies label { display: inline-flex; align-items: center; gap: 0.3rem; min-height: 24px; cursor: pointer; }
+  .strategies input { accent-color: var(--accent); width: 1.1rem; height: 1.1rem; margin: 0; }
+  .curseur { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-bottom: 0.4rem; }
+  .curseur[hidden] { display: none; }
+  .curseur input { flex: 1 1 10rem; min-height: 24px; accent-color: var(--accent); }
+  .courbe { width: 100%; height: auto; display: block; }
+  .axe { stroke: var(--fg); stroke-width: 2; }
+  .courbe .petit { fill: var(--muted); font-size: 20px; font-family: var(--police-mono); }
+  .demande { fill: var(--card); stroke: var(--ill-client); stroke-width: 2; }
+  .demande:global(.sature) { fill: var(--ill-paquet); stroke: var(--ill-paquet); }
+  .capacite { fill: none; stroke: var(--ill-serveur); stroke-width: 3; stroke-linejoin: round; }
+  .cle { margin: 0.3rem 0 0; font-size: 0.9rem; color: var(--muted); }
+  .pastille { display: inline-block; width: 0.9rem; height: 0.9rem; vertical-align: middle; border: 2px solid var(--ill-client); border-radius: 0.2rem; }
+  .capacite-p { border: none; border-top: 3px solid var(--ill-serveur); height: 0; border-radius: 0; }
+  .sature-p { background: var(--ill-paquet); border-color: var(--ill-paquet); }
+</style>

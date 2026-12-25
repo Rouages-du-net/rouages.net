@@ -437,6 +437,72 @@ export const FICHES_PROFS: FicheProf[] = [
     }
   },
   {
+    "slug": "cloud",
+    "titre": "Le cloud : l'ordinateur de quelqu'un d'autre",
+    "duree": "1 h 30",
+    "public": [
+      "SNT (2de)",
+      "BTS SIO"
+    ],
+    "programme": [
+      {
+        "prog": "snt",
+        "theme": "Les données structurées et leur traitement",
+        "intitule": "Utiliser un support de stockage dans le nuage."
+      },
+      {
+        "prog": "snt",
+        "theme": "Les données structurées et leur traitement",
+        "intitule": "Partager des fichiers, paramétrer des modes de synchronisation."
+      },
+      {
+        "prog": "bts-sio",
+        "theme": "Bloc n° 1 – Support et mise à disposition de services informatiques",
+        "intitule": "Mettre à disposition des utilisateurs un service informatique"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Ta photo est copiée dans trois zones d'une région. Pourquoi peut-elle quand même devenir inaccessible ?",
+        "etape": "photo",
+        "r": "Les trois copies protègent contre la perte d'un bâtiment : si une zone brûle, il en reste deux. Mais si une erreur touche toute la région, par exemple un logiciel qui la rend injoignable, les copies sont intactes et pourtant illisibles. Seules des copies placées dans une autre région, ou une sauvegarde ailleurs, restent accessibles."
+      },
+      {
+        "q": "Quelle différence entre une machine virtuelle et un conteneur ?",
+        "etape": "partager",
+        "r": "Une machine virtuelle simule un ordinateur entier grâce à l'hyperviseur : elle démarre son propre système, avec son propre noyau. Les conteneurs d'une machine partagent tous le même noyau, qui montre à chacun une vue à part. Ils sont plus légers et démarrent plus vite, mais ils sont moins bien isolés les uns des autres."
+      },
+      {
+        "q": "Tes données sont stockées en France chez un fournisseur américain. La justice américaine peut-elle y accéder ?",
+        "etape": "droit",
+        "r": "Oui, c'est possible : le Cloud Act oblige un fournisseur américain à remettre, sur décision de justice, les données qu'il contrôle, même stockées à l'étranger. Il peut contester la demande dans certains cas. C'est pourquoi la France a créé la qualification SecNumCloud, qui exige notamment un prestataire européen, pour se protéger de ces lois."
+      }
+    ],
+    "etapes": [
+      {
+        "ancre": "photo",
+        "titre": "Où va ta photo ?"
+      },
+      {
+        "ancre": "partager",
+        "titre": "Une machine pour plusieurs"
+      },
+      {
+        "ancre": "modeles",
+        "titre": "IaaS, PaaS, SaaS : qui gère quoi ?"
+      },
+      {
+        "ancre": "droit",
+        "titre": "À qui sont les serveurs, et quelle loi s'applique ?"
+      }
+    ],
+    "titresEtapes": {
+      "photo": "Où va ta photo ?",
+      "partager": "Une machine pour plusieurs",
+      "droit": "À qui sont les serveurs, et quelle loi s'applique ?"
+    }
+  },
+  {
     "slug": "compression",
     "titre": "Faire tenir plus dans moins : la compression",
     "duree": "1 h 30",

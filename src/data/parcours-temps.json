@@ -234,6 +234,53 @@
         }
       }
     },
+    "cloud": {
+      "titre": "Le cloud : l'ordinateur de quelqu'un d'autre",
+      "mots": 1529,
+      "animations": 4,
+      "etapes": {
+        "photo": {
+          "titre": "Où va ta photo ?",
+          "mots": 166,
+          "animations": 1
+        },
+        "partager": {
+          "titre": "Une machine pour plusieurs",
+          "mots": 159,
+          "animations": 1
+        },
+        "modeles": {
+          "titre": "IaaS, PaaS, SaaS : qui gère quoi ?",
+          "mots": 172,
+          "animations": 1
+        },
+        "elasticite": {
+          "titre": "Payer à l'usage, encaisser les pics",
+          "mots": 184,
+          "animations": 1
+        },
+        "pannes": {
+          "titre": "Quand une région tombe",
+          "mots": 103,
+          "animations": 0
+        },
+        "droit": {
+          "titre": "À qui sont les serveurs, et quelle loi s'applique ?",
+          "mots": 119,
+          "animations": 0
+        },
+        "histoire": {
+          "titre": "D'où vient le cloud ?",
+          "mots": 110,
+          "animations": 0
+        },
+        "bilan": {
+          "titre": "Ce qu'il faut retenir",
+          "mots": 182,
+          "animations": 0
+        }
+      }
+    },
     "compression": {
       "titre": "Faire tenir plus dans moins : la compression",
       "mots": 1814,
