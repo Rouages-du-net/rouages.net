@@ -2,19 +2,22 @@
 // Animation « Ce que pèse un téléphone avant d'être allumé » (module « La
 // matérialité du numérique », étape 2) : on « démonte » un téléphone, chaque
 // pièce révèle sa matière et sa provenance. Données : src/data/materialite.ts.
-import { PIECES } from '../../../data/materialite';
+import { PIECES, PIECES_EN } from '../../../data/materialite';
+import { langueDe, traduire } from '../../../i18n';
+const t = traduire(langueDe(Astro.url));
+const pieces = t(PIECES, PIECES_EN);
 ---
 <div class="anim telephone" data-telephone>
   <div class="anim-repli">
     <dl>
-      {PIECES.map((p) => <><dt>{p.piece} : {p.matiere}</dt><dd>{p.texte}</dd></>)}
+      {pieces.map((p) => <><dt>{p.piece}{t(' : ', ': ')}{p.matiere}</dt><dd>{p.texte}</dd></>)}
     </dl>
   </div>
 
   <div class="anim-scene" hidden>
     <div class="anim-cadre deux-colonnes">
-      <div class="boitier" role="group" aria-label="Pièces du téléphone">
-        {PIECES.map((p, i) => (
+      <div class="boitier" role="group" aria-label={t('Pièces du téléphone', 'Parts of the phone')}>
+        {pieces.map((p, i) => (
           <button type="button" class={`piece p${i}`} data-i={i} aria-pressed={i === 0 ? 'true' : 'false'}>
             <span class="nom">{p.piece}</span>
             <span class="matiere">{p.matiere}</span>
@@ -31,7 +34,11 @@ import { PIECES } from '../../../data/materialite';
 
 <script>
   import { activerScene } from '../../../lib/pasapas';
-  import { PIECES } from '../../../data/materialite';
+  import { langueDocument, traduire } from '../../../i18n/navigateur';
+  import { PIECES, PIECES_EN } from '../../../data/materialite';
+
+  const t = traduire(langueDocument());
+  const pieces = t(PIECES, PIECES_EN);
 
   document.querySelectorAll<HTMLElement>('[data-telephone]').forEach((racine) => {
     activerScene(racine);
@@ -40,8 +47,8 @@ import { PIECES } from '../../../data/materialite';
     const texte = racine.querySelector<HTMLElement>('[data-texte]')!;
     const montrer = (i: number) => {
       boutons.forEach((b, j) => b.setAttribute('aria-pressed', String(i === j)));
-      titre.textContent = `${PIECES[i].piece} : ${PIECES[i].matiere}`;
-      texte.textContent = PIECES[i].texte;
+      titre.textContent = `${pieces[i].piece}${t(' : ', ': ')}${pieces[i].matiere}`;
+      texte.textContent = pieces[i].texte;
     };
     boutons.forEach((b) => b.addEventListener('click', () => montrer(Number(b.dataset.i))));
     montrer(0);

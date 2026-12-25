@@ -5,6 +5,13 @@
  *
  *   npm run build && npm run parcours:temps
  *
+ * Avec `--en` (npm run parcours:temps:en), même mesure sur les traductions
+ * anglaises (dist/en/modules/<slug>/, modules de src/pages/en/modules/) :
+ * écrit src/data/en/parcours-temps.json, d'où les parcours anglais (/en/paths/)
+ * tirent leurs durées et les titres anglais des étapes. Même vitesse de
+ * lecture (200 mots par minute) : un texte anglais compte un peu moins de mots
+ * que son original français, ses durées sont donc un peu plus courtes.
+ *
  * Contrairement au temps de relecture (src/lib/relecture-etat.ts, qui compte
  * les trois niveaux, les encarts et la version texte des animations), on
  * mesure ici ce que lit un·e visiteur·se au niveau 🟢 : le texte commun et le
@@ -26,8 +33,10 @@ import { fileURLToPath } from 'node:url';
 import { analyser, blocs, compterMots, trouver, tous } from '../relecture/extraire.mjs';
 
 const racine = fileURLToPath(new URL('../../', import.meta.url));
-const DIST = join(racine, 'dist/modules');
-const JSON_TEMPS = join(racine, 'src/data/parcours-temps.json');
+const EN = process.argv.includes('--en');
+const DIST = join(racine, EN ? 'dist/en/modules' : 'dist/modules');
+const SOURCES = join(racine, EN ? 'src/pages/en/modules' : 'src/pages/modules');
+const JSON_TEMPS = join(racine, EN ? 'src/data/en/parcours-temps.json' : 'src/data/parcours-temps.json');
 
 const classes = (n) => (n.attrs?.class ?? '').split(/\s+/).filter(Boolean);
 const a = (n, c) => classes(n).includes(c);
@@ -69,10 +78,10 @@ export function tempsModule(html) {
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   if (!existsSync(DIST)) {
-    console.error('dist/modules/ introuvable : lancer d’abord npm run build.');
+    console.error(`${DIST} introuvable : lancer d’abord npm run build.`);
     process.exit(1);
   }
-  const slugs = readdirSync(join(racine, 'src/pages/modules'))
+  const slugs = readdirSync(SOURCES)
     .filter((f) => f.endsWith('.astro'))
     .map((f) => f.replace(/\.astro$/, ''))
     .sort();
@@ -86,5 +95,5 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     modules[slug] = tempsModule(readFileSync(page, 'utf8'));
   }
   writeFileSync(JSON_TEMPS, JSON.stringify({ modules }, null, 2) + '\n');
-  console.log(`${slugs.length} modules mesurés → src/data/parcours-temps.json`);
+  console.log(`${slugs.length} modules mesurés → ${JSON_TEMPS.replace(racine, '')}`);
 }

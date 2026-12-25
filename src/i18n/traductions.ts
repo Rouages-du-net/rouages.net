@@ -15,6 +15,8 @@ export const TRADUCTIONS: { fr: string; en: string }[] = [
   { fr: '/modules/client-serveur/', en: '/en/modules/client-serveur/' },
   { fr: '/glossaire/', en: '/en/glossary/' },
   { fr: '/recherche/', en: '/en/search/' },
+  { fr: '/modules/materialite/', en: '/en/modules/materialite/' },
+  { fr: '/parcours/', en: '/en/paths/' },
 ];
 
 /** Chemin normalisé avec une barre finale (/en → /en/). */

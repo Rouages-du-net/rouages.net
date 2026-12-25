@@ -68,7 +68,7 @@ Temps total estimé : 22 h 37 pour 50 modules.
 | 1 | [De l'Entrée à la page](entree-a-la-page.md) | 1. Lancement | 47 min | 5654 | 9 | 145 | 88 | — |
 | 2 | [L'IA, c'est quoi ?](ia.md) | 2. Accueil | 30 min | 3549 | 6 | 66 | 33 | — |
 | 3 | [Client et serveur : protocoles, ports, URL](client-serveur.md) | 3. SNT | 37 min | 4559 | 7 | 102 | 36 | — |
-| 4 | [La matérialité du numérique](materialite.md) | 3. SNT | 26 min | 3002 | 5 | 52 | 38 | — |
+| 4 | [La matérialité du numérique](materialite.md) | 3. SNT | 26 min | 3002 | 5 | 53 | 38 | — |
 | 5 | [Le logiciel libre et les communs numériques](libre.md) | 3. SNT | 37 min | 6130 | 3 | 53 | 67 | — |
 | 6 | [Les ondes : Wi-Fi, 4G, 5G](ondes.md) | 3. SNT | 40 min | 5911 | 5 | 46 | 45 | — |
 | 7 | [Les IA qui agissent](ia-agir.md) | 3. SNT | 16 min | 2347 | 2 | 35 | 16 | — |

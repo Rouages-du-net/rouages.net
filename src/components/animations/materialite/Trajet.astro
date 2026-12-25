@@ -3,28 +3,34 @@
 // numérique », étape 0). Pas à pas, un message va de Paris à Lagos par des
 // objets bien réels ; la dernière étape coupe un câble. Schéma simplifié :
 // le trajet réel dépend des opérateurs. Données : src/data/materialite.ts.
-import { TRAJET } from '../../../data/materialite';
+import { TRAJET, TRAJET_EN } from '../../../data/materialite';
+import { langueDe, traduire } from '../../../i18n';
+const t = traduire(langueDe(Astro.url));
+const trajet = t(TRAJET, TRAJET_EN);
 ---
 <div class="anim trajet" data-trajet>
   <div class="anim-repli">
     <ol>
-      {TRAJET.map((t) => <li><strong>{t.lieu}</strong> : {t.quoi}</li>)}
-      <li><strong>Si un câble est coupé</strong> : le trafic passe par d'autres câbles, plus chargés ; en 2024, une réparation a pris 51 jours en moyenne.</li>
+      {trajet.map((e) => <li><strong>{e.lieu}</strong>{t(' : ', ': ')}{e.quoi}</li>)}
+      {t(
+        <li><strong>Si un câble est coupé</strong> : le trafic passe par d'autres câbles, plus chargés ; en 2024, une réparation a pris 51 jours en moyenne.</li>,
+        <li><strong>If a cable is cut</strong>: traffic goes through other, busier cables; in 2024, a repair took 51 days on average.</li>,
+      )}
     </ol>
   </div>
 
   <div class="anim-scene" hidden>
     <div class="anim-cadre">
       <ol class="etapes-trajet" data-etapes aria-hidden="true">
-        {TRAJET.map((t, i) => <li data-i={i}><span class="point"></span><span class="lieu">{t.lieu}</span></li>)}
+        {trajet.map((e, i) => <li data-i={i}><span class="point"></span><span class="lieu">{e.lieu}</span></li>)}
       </ol>
       <p class="detail" data-detail></p>
       <p class="anim-legende" aria-live="polite"></p>
       <div class="anim-commandes">
-        <button type="button" data-action="precedent">◀ Précédent</button>
+        <button type="button" data-action="precedent">{t('◀ Précédent', '◀ Previous')}</button>
         <span class="anim-compteur"></span>
-        <button type="button" data-action="suivant">Suivant ▶</button>
-        <button type="button" data-action="recommencer">↺ Recommencer</button>
+        <button type="button" data-action="suivant">{t('Suivant ▶', 'Next ▶')}</button>
+        <button type="button" data-action="recommencer">{t('↺ Recommencer', '↺ Start again')}</button>
       </div>
     </div>
   </div>
@@ -32,14 +38,18 @@ import { TRAJET } from '../../../data/materialite';
 
 <script>
   import { activerScene, pasAPas } from '../../../lib/pasapas';
-  import { TRAJET } from '../../../data/materialite';
+  import { langueDocument, traduire } from '../../../i18n/navigateur';
+  import { TRAJET, TRAJET_EN } from '../../../data/materialite';
+
+  const t = traduire(langueDocument());
+  const trajet = t(TRAJET, TRAJET_EN);
 
   document.querySelectorAll<HTMLElement>('[data-trajet]').forEach((racine) => {
     activerScene(racine);
     const etapes = [...racine.querySelectorAll<HTMLElement>('[data-etapes] li')];
     const detail = racine.querySelector<HTMLElement>('[data-detail]')!;
-    pasAPas(racine, () => TRAJET.length + 1, (n) => {
-      const coupure = n > TRAJET.length;
+    pasAPas(racine, () => trajet.length + 1, (n) => {
+      const coupure = n > trajet.length;
       etapes.forEach((li, i) => {
         li.classList.toggle('passe', i < n);
         li.classList.toggle('ici', i === n - 1);
@@ -48,11 +58,14 @@ import { TRAJET } from '../../../data/materialite';
       racine.classList.toggle('en-panne', coupure);
       if (coupure) {
         detail.textContent = '';
-        return 'Un câble est coupé, le plus souvent par une ancre ou un chalut (environ deux pannes sur trois). Le trafic bascule sur d’autres câbles, plus chargés. Il faut envoyer l’un des quelque soixante navires câbliers du monde : en 2024, une réparation a pris 51 jours en moyenne.';
+        return t(
+          'Un câble est coupé, le plus souvent par une ancre ou un chalut (environ deux pannes sur trois). Le trafic bascule sur d’autres câbles, plus chargés. Il faut envoyer l’un des quelque soixante navires câbliers du monde : en 2024, une réparation a pris 51 jours en moyenne.',
+          'A cable is cut, most often by an anchor or a trawl net (about two faults in three). Traffic switches to other, busier cables. One of the sixty or so cable ships in the world has to be sent: in 2024, a repair took 51 days on average.',
+        );
       }
-      const t = TRAJET[n - 1];
-      detail.textContent = t.quoi;
-      return `${t.lieu}.`;
+      const e = trajet[n - 1];
+      detail.textContent = e.quoi;
+      return `${e.lieu}.`;
     });
   });
 </script>

@@ -15,7 +15,8 @@
     "og": "node scripts/og/pages.mjs",
     "relecture:etat": "node scripts/relecture/etat.mjs",
     "relecture:texte": "node scripts/relecture/texte.mjs",
-    "parcours:temps": "node scripts/parcours/temps.mjs"
+    "parcours:temps": "node scripts/parcours/temps.mjs",
+    "parcours:temps:en": "node scripts/parcours/temps.mjs --en"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",

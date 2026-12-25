@@ -3,26 +3,35 @@
 // numérique », étape 3). Les estimations publiées pour une action en ligne,
 // avec leur année, leur auteur et leur périmètre : c'est le périmètre qui
 // explique la plupart des écarts. Barres d'énergie en échelle logarithmique.
-import { ESTIMATIONS } from '../../../data/materialite';
-const actions = [...new Set(ESTIMATIONS.map((e) => e.action))];
+import { ESTIMATIONS, ESTIMATIONS_EN } from '../../../data/materialite';
+import { langueDe, traduire } from '../../../i18n';
+const t = traduire(langueDe(Astro.url));
+const estimations = t(ESTIMATIONS, ESTIMATIONS_EN);
+const actions = [...new Set(estimations.map((e) => e.action))];
 ---
 <div class="anim estimations" data-estimations>
   <div class="anim-repli">
     <ul>
-      {ESTIMATIONS.map((e) => <li><strong>{e.action}</strong> : {e.valeur} ({e.annee}, {e.qui} ; périmètre : {e.perimetre}).</li>)}
+      {estimations.map((e) => t(
+        <li><strong>{e.action}</strong> : {e.valeur} ({e.annee}, {e.qui} ; périmètre : {e.perimetre}).</li>,
+        <li><strong>{e.action}</strong>: {e.valeur} ({e.annee}, {e.qui}; scope: {e.perimetre}).</li>,
+      ))}
     </ul>
   </div>
 
   <div class="anim-scene" hidden>
     <div class="anim-cadre">
-      <label class="choix-action">Action
+      <label class="choix-action">{t('Action', 'Action')}
         <select data-action-choix>
-          <option value="">toutes les estimations</option>
+          <option value="">{t('toutes les estimations', 'all the estimates')}</option>
           {actions.map((a) => <option value={a}>{a}</option>)}
         </select>
       </label>
       <ol class="liste-est" data-liste></ol>
-      <p class="anim-note">Barre : énergie par action, quand elle est donnée, en échelle logarithmique, de 0,1 à 100 Wh : chaque tiers de la largeur vaut dix fois plus. Les cadres en pointillés n’ont pas de valeur en Wh. « Partie prenante » : chiffre publié par l’entreprise elle-même.</p>
+      {t(
+        <p class="anim-note">Barre : énergie par action, quand elle est donnée, en échelle logarithmique, de 0,1 à 100 Wh : chaque tiers de la largeur vaut dix fois plus. Les cadres en pointillés n’ont pas de valeur en Wh. « Partie prenante » : chiffre publié par l’entreprise elle-même.</p>,
+        <p class="anim-note">Bar: energy per action, when it is given, on a logarithmic scale from 0.1 to 100 Wh: each third of the width is worth ten times more. Dotted boxes have no value in Wh. “Interested party”: a figure published by the company itself.</p>,
+      )}
       <p class="anim-legende" aria-live="polite"></p>
     </div>
   </div>
@@ -30,7 +39,11 @@ const actions = [...new Set(ESTIMATIONS.map((e) => e.action))];
 
 <script>
   import { activerScene } from '../../../lib/pasapas';
-  import { ESTIMATIONS } from '../../../data/materialite';
+  import { langueDocument, traduire } from '../../../i18n/navigateur';
+  import { ESTIMATIONS, ESTIMATIONS_EN } from '../../../data/materialite';
+
+  const t = traduire(langueDocument());
+  const estimations = t(ESTIMATIONS, ESTIMATIONS_EN);
 
   document.querySelectorAll<HTMLElement>('[data-estimations]').forEach((racine) => {
     activerScene(racine);
@@ -42,30 +55,42 @@ const actions = [...new Set(ESTIMATIONS.map((e) => e.action))];
 
     function rendre() {
       const a = choix.value;
-      const choisies = ESTIMATIONS.filter((e) => !a || e.action === a);
+      const choisies = estimations.filter((e) => !a || e.action === a);
       liste.replaceChildren(
         ...choisies.map((e) => {
           const li = document.createElement('li');
           const tete = document.createElement('p');
           tete.className = 'tete';
-          tete.append(Object.assign(document.createElement('strong'), { textContent: e.action }), document.createTextNode(` : ${e.valeur}`));
+          tete.append(Object.assign(document.createElement('strong'), { textContent: e.action }), document.createTextNode(`${t(' : ', ': ')}${e.valeur}`));
           const barre = document.createElement('span');
           barre.className = 'barre-est';
           if (e.wh !== undefined) barre.style.width = largeur(e.wh);
           else barre.classList.add('vide');
           const meta = document.createElement('p');
           meta.className = 'meta';
-          meta.textContent = `${e.annee} · ${e.qui}${e.partiePrenante ? ' · partie prenante' : ''} · périmètre : ${e.perimetre}`;
+          meta.textContent = t(
+            `${e.annee} · ${e.qui}${e.partiePrenante ? ' · partie prenante' : ''} · périmètre : ${e.perimetre}`,
+            `${e.annee} · ${e.qui}${e.partiePrenante ? ' · interested party' : ''} · scope: ${e.perimetre}`,
+          );
           const src = Object.assign(document.createElement('a'), { href: e.source.url, textContent: e.source.titre, className: 'src' });
           li.append(tete, barre, meta, src);
           return li;
         }),
       );
-      legende.textContent = a.startsWith('Une question à ChatGPT')
-        ? 'Trois estimations, de 0,3 à 3 Wh : l’écart vient surtout de l’année (des modèles et des puces plus efficaces) et des hypothèses. Aucune ne compte ton téléphone ni la fabrication des serveurs.'
+      legende.textContent = a === estimations[1].action
+        ? t(
+          'Trois estimations, de 0,3 à 3 Wh : l’écart vient surtout de l’année (des modèles et des puces plus efficaces) et des hypothèses. Aucune ne compte ton téléphone ni la fabrication des serveurs.',
+          'Three estimates, from 0.3 to 3 Wh: the gap comes mostly from the year (more efficient models and chips) and from the assumptions. None of them counts your phone or the making of the servers.',
+        )
         : !a
-          ? 'Ces chiffres ne s’additionnent pas et se comparent mal : chacun a son année, son auteur et son périmètre. Google annonce 0,26 mL d’eau par question, Mistral 45 mL : Mistral compte aussi la fabrication et l’eau utilisée pour produire l’électricité.'
-          : `${choisies.length} estimation${choisies.length > 1 ? 's' : ''} pour « ${a} ». Regarde toujours qui publie, en quelle année, et ce qui est compté.`;
+          ? t(
+            'Ces chiffres ne s’additionnent pas et se comparent mal : chacun a son année, son auteur et son périmètre. Google annonce 0,26 mL d’eau par question, Mistral 45 mL : Mistral compte aussi la fabrication et l’eau utilisée pour produire l’électricité.',
+            'These figures do not add up and are hard to compare: each has its own year, author and scope. Google reports 0.26 mL of water per question, Mistral 45 mL: Mistral also counts manufacturing and the water used to produce the electricity.',
+          )
+          : t(
+            `${choisies.length} estimation${choisies.length > 1 ? 's' : ''} pour « ${a} ». Regarde toujours qui publie, en quelle année, et ce qui est compté.`,
+            `${choisies.length} estimate${choisies.length > 1 ? 's' : ''} for “${a}”. Always look at who publishes, in which year, and what is counted.`,
+          );
     }
 
     choix.addEventListener('change', rendre);

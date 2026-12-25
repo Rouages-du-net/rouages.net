@@ -57,4 +57,8 @@ export const ILLUSTRATIONS_EN: Record<string, { alt: string; legende: string }> 
     alt: 'Beige front panel of a machine with two rows of lights and switches, and a plate reading “Interface Message Processor”.',
     legende: 'Front panel of an IMP, the ARPANET router built by Bolt Beranek and Newman, photographed in 2011. The first file transfers went through these machines.',
   },
+  'cables-sous-marins': {
+    alt: 'Four cut sections of submarine cable standing upright, from the thickest (with steel armour) to the thinnest; in the centre of each you can see the tube that protects the fibres.',
+    legende: 'Samples of submarine telecommunications cables: from double-armoured cable, laid near the coast, to the light cable used in deep water.',
+  },
 };

@@ -76,3 +76,63 @@ export const DECHETS = {
 };
 // Fabrication d'un smartphone (ADEME, Base Empreinte) : 80,2 kg CO₂e dont 99 % pour la fabrication.
 export const SMARTPHONE_KG = 80.2;
+
+// ——— Version anglaise (page /en/modules/materialite/) ———
+// Mêmes faits, mêmes chiffres, mêmes dates, dans le même ordre que les
+// tableaux français ci-dessus : à mettre à jour en même temps qu'eux
+// (tests/unit/traductions.test.ts vérifie que les longueurs et les nombres
+// correspondent). Voir docs/TRADUCTION.md.
+
+export const TRAJET_EN: typeof TRAJET = [
+  { lieu: 'Your phone', quoi: 'The message leaves through Wi-Fi or a 4G/5G mast.' },
+  { lieu: 'Fibre on land', quoi: 'Cables buried along roads and railway lines carry it to the coast.' },
+  { lieu: 'Landing station (Marseille)', quoi: 'The submarine cable comes out of the sea into a discreet building near the beach, where it joins the network on land.' },
+  { lieu: 'Submarine cable', quoi: 'On the ocean floor, a cable the size of a garden hose, laid straight on the seabed, with fibres as thin as a hair.' },
+  { lieu: 'Arrival (Lagos)', quoi: 'The cable lands on the other side, then the message reaches a data centre or the phone of the person you are writing to.' },
+];
+
+export const ELEC_MONDE_EN: typeof ELEC_MONDE = [
+  { annee: '2024', twh: 415, note: 'estimate' },
+  { annee: '2025', twh: 485, note: 'estimate' },
+  { annee: '2030', twh: 950, note: 'scenario: base case' },
+];
+export const ELEC_FRANCE_EN: typeof ELEC_FRANCE = [
+  { annee: '2024', twh: 10, note: 'model estimate (data centres in France)' },
+  { annee: '2035', twh: 36.7, note: 'scenario: “Tendanciel” (current trends), no transition policy' },
+];
+
+export const PIECES_EN: typeof PIECES = [
+  {
+    piece: 'The battery', matiere: 'Cobalt',
+    texte: 'In 2025, about 73% of the cobalt mined in the world came from the Democratic Republic of the Congo, ahead of Indonesia (14%). China is the leading refiner. Cobalt goes mostly into batteries, more and more into those of electric cars. In 2016, Amnesty International documented child labour, sometimes by children aged 7, in artisanal mines; the artisanal share of Congolese cobalt has fallen sharply since, according to the USGS.',
+  },
+  {
+    piece: 'The vibration motor and speakers', matiere: 'Rare earths',
+    texte: 'Their small magnets contain rare earths. In 2025, China mined about 69% of them and tightened its export controls. Rare earths are not rare in the Earth’s crust: it is deposits worth mining that are. Less than 1% of demand is met by recycling.',
+  },
+  {
+    piece: 'The capacitors', matiere: 'Tantalum (coltan)',
+    texte: 'Tantalum, taken from coltan, goes into capacitors. In 2025, the DRC supplied about 52% of it and Rwanda 16%. In 2025, a report by UN experts, quoted by the AP news agency, accused Rwanda of smuggling coltan out of areas held by the M23 rebellion; Rwanda denies it (as of 6 November 2026).',
+  },
+  {
+    piece: 'The chip', matiere: 'Silicon and water',
+    texte: 'The finest chips are mostly made in Taiwan, by TSMC, with machines that only one manufacturer in the world knows how to build (ASML). It takes a lot of very pure water: 129 million m³ in 2024 for TSMC’s Taiwanese plants, according to the company. During the 2021 drought, it bought water delivered by tanker lorries.',
+  },
+];
+
+// Textes anglais des estimations (action, valeur, auteur, périmètre, titre de
+// la source), dans l'ordre d'ESTIMATIONS ; année, chiffre et lien restent les leurs.
+const TEXTES_ESTIMATIONS_EN = [
+  { action: 'A Google search', valeur: '0.3 Wh', qui: 'Google', perimetre: 'servers and indexing, not your device (an old figure, never publicly updated)', titre: 'U. Hölzle, “Powering a Google search” (2009)' },
+  { action: 'A question to ChatGPT', valeur: 'about 3 Wh', qui: 'A. de Vries (outside estimate)', perimetre: 'servers, based on 2023 assumptions', titre: 'J. You (Epoch AI), “How much energy does ChatGPT use?” (2025), quoting de Vries 2023' },
+  { action: 'A question to ChatGPT', valeur: 'about 0.3 Wh', qui: 'Epoch AI (outside estimate)', perimetre: 'servers, GPT-4o model', titre: 'J. You (Epoch AI), “How much energy does ChatGPT use?” (2025)' },
+  { action: 'A question to ChatGPT', valeur: '0.34 Wh', qui: 'Sam Altman (OpenAI)', perimetre: 'not stated, method not published', titre: 'S. Altman, “The Gentle Singularity” (2025)' },
+  { action: 'A question to Gemini (text)', valeur: '0.24 Wh, 0.26 mL of water', qui: 'Google', perimetre: 'measured in production, on-site cooling water, not your device', titre: 'A. Vahdat, J. Dean (Google), “How much energy does Google’s AI use?” (2025)' },
+  { action: 'An answer from Le Chat (Mistral)', valeur: '1.14 g CO₂e, 45 mL of water', qui: 'Mistral, with Carbone 4 and ADEME', perimetre: 'life cycle: making the servers and the water used to produce the electricity included', titre: 'Mistral AI, “Our contribution to a global environmental standard for AI” (2025)' },
+  { action: 'An AI “agent” task', valeur: 'several tens of Wh', qui: 'International Energy Agency', perimetre: 'order of magnitude read off a chart, no exact value', titre: 'N. Kauf (IEA), “Key questions on energy and AI” (2026)' },
+  { action: 'An hour of online video', valeur: '36 g CO₂', qui: 'International Energy Agency (G. Kamiya)', perimetre: 'electricity only, world average (estimate revised in 2020)', titre: 'G. Kamiya, Carbon Brief (2020)' },
+];
+export const ESTIMATIONS_EN: Estimation[] = ESTIMATIONS.map((e, i) => {
+  const { titre, ...textes } = TEXTES_ESTIMATIONS_EN[i];
+  return { ...e, ...textes, source: { ...e.source, titre } };
+});

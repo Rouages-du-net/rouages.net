@@ -3,23 +3,32 @@
 // étape 1) : consommation électrique des centres de données, monde (AIE) ou
 // France (ADEME), en barres. Les projections sont des scénarios. Monde : une
 // seule édition de l'AIE (avril 2026), voir src/data/materialite.ts.
-import { ELEC_FRANCE, ELEC_MONDE } from '../../../data/materialite';
+import { ELEC_FRANCE, ELEC_FRANCE_EN, ELEC_MONDE, ELEC_MONDE_EN } from '../../../data/materialite';
+import { langueDe, traduire } from '../../../i18n';
+const t = traduire(langueDe(Astro.url));
 ---
-<div class="anim electricite" data-electricite data-monde={JSON.stringify(ELEC_MONDE)} data-france={JSON.stringify(ELEC_FRANCE)}>
+<div class="anim electricite" data-electricite data-monde={JSON.stringify(t(ELEC_MONDE, ELEC_MONDE_EN))} data-france={JSON.stringify(t(ELEC_FRANCE, ELEC_FRANCE_EN))}>
   <div class="anim-repli">
-    <p>
-      Monde (Agence internationale de l'énergie, rapport d'avril 2026) : environ 415 TWh en 2024, 485 TWh en 2025,
-      950 TWh en 2030 dans le scénario de référence ; pour 2035, entre 700 et 1 700 TWh selon les scénarios.
-      France (ADEME) : environ 10 TWh en 2024, 36,7 TWh en 2035 sans politique de transition.
-    </p>
+    {t(
+      <p>
+        Monde (Agence internationale de l'énergie, rapport d'avril 2026) : environ 415 TWh en 2024, 485 TWh en 2025,
+        950 TWh en 2030 dans le scénario de référence ; pour 2035, entre 700 et 1 700 TWh selon les scénarios.
+        France (ADEME) : environ 10 TWh en 2024, 36,7 TWh en 2035 sans politique de transition.
+      </p>,
+      <p>
+        World (International Energy Agency, April 2026 report): about 415 TWh in 2024, 485 TWh in 2025,
+        950 TWh in 2030 in the base case; for 2035, between 700 and 1,700 TWh depending on the scenario.
+        France (ADEME, the French environment agency): about 10 TWh in 2024, 36.7 TWh in 2035 with no transition policy.
+      </p>,
+    )}
   </div>
 
   <div class="anim-scene" hidden>
     <div class="anim-cadre">
       <fieldset class="choix-elec">
-        <legend>Échelle</legend>
-        <label><input type="radio" name="elec-echelle" value="monde" checked /> le monde</label>
-        <label><input type="radio" name="elec-echelle" value="france" /> la France</label>
+        <legend>{t('Échelle', 'Scale')}</legend>
+        <label><input type="radio" name="elec-echelle" value="monde" checked /> {t('le monde', 'the world')}</label>
+        <label><input type="radio" name="elec-echelle" value="france" /> {t('la France', 'France')}</label>
       </fieldset>
       <ol class="barres" data-barres aria-hidden="true"></ol>
       <p class="anim-legende" aria-live="polite"></p>
@@ -29,13 +38,16 @@ import { ELEC_FRANCE, ELEC_MONDE } from '../../../data/materialite';
 
 <script>
   import { activerScene } from '../../../lib/pasapas';
+  import { langueDocument, traduire } from '../../../i18n/navigateur';
+
+  const t = traduire(langueDocument());
 
   document.querySelectorAll<HTMLElement>('[data-electricite]').forEach((racine) => {
     activerScene(racine);
     const donnees = { monde: JSON.parse(racine.dataset.monde!), france: JSON.parse(racine.dataset.france!) } as Record<string, { annee: string; twh: number; note: string }[]>;
     const barres = racine.querySelector<HTMLElement>('[data-barres]')!;
     const legende = racine.querySelector<HTMLElement>('.anim-legende')!;
-    const fr = (n: number) => n.toLocaleString('fr-FR');
+    const nombre = (n: number) => n.toLocaleString(t('fr-FR', 'en-GB'));
 
     function rendre() {
       const ech = racine.querySelector<HTMLInputElement>('input[name="elec-echelle"]:checked')!.value;
@@ -45,16 +57,22 @@ import { ELEC_FRANCE, ELEC_MONDE } from '../../../data/materialite';
         ...liste.map((d) => {
           const li = document.createElement('li');
           const etiquette = Object.assign(document.createElement('span'), { className: 'annee', textContent: d.annee });
-          const barre = Object.assign(document.createElement('span'), { className: d.note.startsWith('scénario') ? 'barre projection' : 'barre' });
+          const barre = Object.assign(document.createElement('span'), { className: d.note.startsWith(t('scénario', 'scenario')) ? 'barre projection' : 'barre' });
           barre.style.width = `${(d.twh / max) * 100}%`;
-          const valeur = Object.assign(document.createElement('span'), { className: 'valeur', textContent: `${fr(d.twh)} TWh (${d.note})` });
+          const valeur = Object.assign(document.createElement('span'), { className: 'valeur', textContent: `${nombre(d.twh)} TWh (${d.note})` });
           li.append(etiquette, barre, valeur);
           return li;
         }),
       );
       legende.textContent = ech === 'monde'
-        ? 'En 2025, les centres de données du monde ont consommé environ 485 TWh, un peu plus de 1,5 % de l’électricité mondiale, soit plus de 15 % de plus qu’en 2024. L’AIE prévoit environ 950 TWh en 2030 dans son scénario de référence, surtout à cause de l’IA ; pour 2035, elle ne donne qu’une fourchette, de 700 à 1 700 TWh selon les scénarios. Les barres hachurées sont des projections.'
-        : 'En France, 352 centres de données ont été recensés en 2024, soit environ 10 TWh avec les salles informatiques des entreprises (estimation de modèle). Sans politique de transition, l’ADEME prévoit 3,7 fois plus en 2035. Plus de la moitié des usages français sont hébergés à l’étranger.';
+        ? t(
+          'En 2025, les centres de données du monde ont consommé environ 485 TWh, un peu plus de 1,5 % de l’électricité mondiale, soit plus de 15 % de plus qu’en 2024. L’AIE prévoit environ 950 TWh en 2030 dans son scénario de référence, surtout à cause de l’IA ; pour 2035, elle ne donne qu’une fourchette, de 700 à 1 700 TWh selon les scénarios. Les barres hachurées sont des projections.',
+          'In 2025, the world’s data centres used about 485 TWh, a little over 1.5% of the world’s electricity, more than 15% up on 2024. The IEA expects about 950 TWh in 2030 in its base case, mostly because of AI; for 2035, it only gives a range, from 700 to 1,700 TWh depending on the scenario. The hatched bars are projections.',
+        )
+        : t(
+          'En France, 352 centres de données ont été recensés en 2024, soit environ 10 TWh avec les salles informatiques des entreprises (estimation de modèle). Sans politique de transition, l’ADEME prévoit 3,7 fois plus en 2035. Plus de la moitié des usages français sont hébergés à l’étranger.',
+          'In France, 352 data centres were counted in 2024: about 10 TWh, including companies’ own server rooms (model estimate). With no transition policy, ADEME expects 3.7 times more in 2035. More than half of what people in France use online is hosted abroad.',
+        );
     }
 
     racine.querySelectorAll('input[name="elec-echelle"]').forEach((r) => r.addEventListener('change', rendre));

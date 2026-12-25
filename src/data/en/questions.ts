@@ -155,4 +155,28 @@ export const QUESTIONS_EN: Record<string, QuestionsTraduites> = {
       http: 'An HTTP conversation',
     },
   },
+  materialite: {
+    questions: [
+      {
+        q: 'Which way does a message sent from Paris to Lagos travel?',
+        etape: 'cables',
+        r: 'Not through space: it rushes through optical fibres, under the roads, then through cables laid on the seabed. Satellites carry only a tiny share of the capacity (0.37% of the international capacity of the United States).',
+      },
+      {
+        q: 'According to ADEME, what share of a smartphone’s carbon footprint comes from making it?',
+        etape: 'telephone',
+        r: '99% according to ADEME: almost all of a smartphone’s carbon footprint comes from making it (mining the metals, etching the chips, assembling, transporting), before it is even switched on.',
+      },
+      {
+        q: 'Why do published figures for the cost of a request vary from 1 to more than 100?',
+        etape: 'combien',
+        r: 'Because they do not all count the same thing. Figures change with the scope (server alone, or also network, screen, manufacturing), the year, the electricity used, the task and who publishes. Before believing a figure, ask: who publishes it, in which year, and what is counted?',
+      },
+    ],
+    titresEtapes: {
+      cables: 'Where does your message go?',
+      telephone: 'What a phone weighs before it is switched on',
+      combien: 'One request: how much?',
+    },
+  },
 };

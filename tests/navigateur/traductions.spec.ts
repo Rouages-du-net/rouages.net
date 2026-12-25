@@ -243,6 +243,104 @@ test('module anglais « How a computer works » : sans JavaScript, les replis so
   await contexte.close();
 });
 
+test('module anglais « The material side of digital technology » : chaque animation parle anglais', async ({ page }) => {
+  await lectureContinue(page);
+  const err = erreurs(page);
+  await page.goto('/en/modules/materialite/');
+  await expect(page.locator('h1')).toHaveText('The material side of digital technology');
+  const FRANCAIS = /\b(Étape|Suivant|Précédent|Recommencer|Échelle|monde|câbles?|centres de|téléphone|batterie|terres|estimations?|périmètre|partie prenante|déchets|recyclées|\d+ ans?|Fabrication|À retenir|À observer|Idées reçues)\b/;
+
+  // Étape 0 : trajet du message, puis la coupure.
+  const trajet = page.locator('[data-trajet]');
+  await trajet.locator('[data-action="suivant"]').click();
+  await expect(trajet.locator('.anim-legende')).toContainText('Step 2 of 6: Fibre on land.');
+  for (let i = 0; i < 4; i++) await trajet.locator('[data-action="suivant"]').click();
+  await expect(trajet.locator('.anim-legende')).toContainText('Step 6 of 6: A cable is cut, most often by an anchor or a trawl net');
+  await trajet.locator('[data-action="recommencer"]').click();
+  await expect(trajet.locator('.anim-legende')).toContainText('Step 1 of 6: Your phone.');
+  await expect(trajet.locator('[data-detail]')).toHaveText('The message leaves through Wi-Fi or a 4G/5G mast.');
+  await expect(trajet.locator('[data-action="recommencer"]')).toHaveText('↺ Start again');
+
+  // Étape 1 : électricité des centres de données.
+  const elec = page.locator('[data-electricite]');
+  await expect(elec.locator('.barres li').last()).toHaveText(/950 TWh \(scenario: base case\)/);
+  await expect(elec.locator('.barre.projection')).toHaveCount(1);
+  await expect(elec.locator('.anim-legende')).toContainText('the world’s data centres used about 485 TWh');
+  await elec.locator('input[value="france"]').check();
+  await expect(elec.locator('.barres li').last()).toContainText('36.7 TWh (scenario: “Tendanciel”');
+  await expect(elec.locator('.barre.projection')).toHaveCount(1);
+  await expect(elec.locator('.anim-legende')).toContainText('In France, 352 data centres were counted in 2024');
+
+  // Étape 2 : les pièces du téléphone.
+  const tel = page.locator('[data-telephone]');
+  await expect(tel.locator('[data-titre]')).toHaveText('The battery: Cobalt');
+  await tel.locator('.piece[data-i="2"]').click();
+  await expect(tel.locator('[data-titre]')).toHaveText('The capacitors: Tantalum (coltan)');
+  await expect(tel.locator('[data-texte]')).toContainText('(as of 6 November 2026)');
+  await expect(tel.locator('.boitier')).toHaveAttribute('aria-label', 'Parts of the phone');
+
+  // Étape 3 : estimations, avec leur périmètre.
+  const est = page.locator('[data-estimations]');
+  await expect(est.locator('.anim-legende')).toContainText('These figures do not add up');
+  await est.locator('select').selectOption('A question to ChatGPT');
+  await expect(est.locator('.liste-est li')).toHaveCount(3);
+  await expect(est.locator('.anim-legende')).toContainText('Three estimates, from 0.3 to 3 Wh');
+  await expect(est.locator('.meta').last()).toHaveText('2025 · Sam Altman (OpenAI) · interested party · scope: not stated, method not published');
+  await est.locator('select').selectOption('An hour of online video');
+  await expect(est.locator('.anim-legende')).toHaveText('1 estimate for “An hour of online video”. Always look at who publishes, in which year, and what is counted.');
+
+  // Étape 4 : déchets et durée d'usage.
+  const dechets = page.locator('[data-dechets]');
+  await expect(dechets.locator('.titre-flux')).toHaveText('The world’s electronic waste in 2022: 62 million tonnes');
+  await dechets.locator('[data-duree]').fill('1');
+  await expect(dechets.locator('[data-annees]')).toHaveText('1 year');
+  await dechets.locator('[data-duree]').fill('5');
+  await expect(dechets.locator('[data-empreinte]')).toHaveText('Manufacturing spread over 5 years: about 16 kg of CO₂e per year of use (simple sum: 80.2 kg to make a smartphone according to ADEME, divided by how long it is used).');
+
+  for (const zone of ['[data-trajet]', '[data-electricite]', '[data-telephone]', '[data-estimations]', '[data-dechets]', '.niveaux', '.reperes', '.encarts', '.frise', '.teste-toi', '.sources']) {
+    for (const texte of await page.locator(zone).allInnerTexts()) {
+      const t = zone === '.sources' ? texte.replace(/[^\n]*\((in French|in Finnish)[^\n]*/g, '') : texte;
+      expect(t, `${zone} : texte français oublié`).not.toMatch(FRANCAIS);
+    }
+  }
+  expect(err).toEqual([]);
+});
+
+test('module anglais « The material side of digital technology » : sans JavaScript, les replis sont en anglais', async ({ browser }) => {
+  const contexte = await browser.newContext({ javaScriptEnabled: false });
+  const page = await contexte.newPage();
+  await page.goto('/en/modules/materialite/');
+  const replis = (await page.locator('.anim-repli').allInnerTexts()).join('\n');
+  for (const attendu of ['Landing station (Marseille)', 'If a cable is cut: traffic goes through other, busier cables', 'World (International Energy Agency, April 2026 report)', 'The capacitors: Tantalum (coltan)', 'A Google search: 0.3 Wh (2009, Google; scope:', 'In 2022, the world produced 62 million tonnes of electronic waste (7.8 kg per person)']) {
+    expect(replis).toContain(attendu);
+  }
+  expect(replis).not.toMatch(/\b(Ton téléphone|câble|Monde|batterie|périmètre|déchets|millions de tonnes)\b/);
+  await contexte.close();
+});
+
+test('parcours guidés anglais : la page dit ce qui est disponible et renvoie aux parcours français', async ({ page }) => {
+  await page.goto('/en/paths/');
+  await expect(page.locator('h1')).toHaveText('Guided paths');
+  const lienFr = page.locator('main a[href="/parcours/"][hreflang="fr"]');
+  await expect(lienFr).toHaveCount(1);
+  await expect(lienFr.locator('span[lang="fr"]')).toHaveText('Parcours guidés');
+  // Chaque parcours publié en anglais ne mène qu'à des modules anglais, avec le bandeau anglais.
+  const parcours = await page.locator('.liste-parcours h2 a').evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).pathname));
+  if (parcours.length === 0) await expect(page.locator('.vide')).toContainText('No guided path is available in English yet');
+  for (const chemin of parcours) {
+    expect(chemin).toMatch(/^\/en\/paths\/[a-z0-9-]+\/$/);
+    await page.goto(chemin);
+    const haltes = await page.locator('.titre-halte a').evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).getAttribute('href')!));
+    for (const h of haltes) expect(h).toMatch(/^\/en\/modules\//);
+    await page.locator('.commencer').click();
+    await expect(page.locator('.bandeau-parcours:visible').first()).toContainText(`stop 1 of ${haltes.length}`);
+    await expect(page.locator('.bandeau-parcours:visible').first()).toContainText('next:');
+  }
+  // Un parcours inconnu sur un module anglais ne casse rien.
+  await page.goto('/en/modules/materialite/?parcours=couches#cables');
+  if (!parcours.includes('/en/paths/couches/')) await expect(page.locator('.bandeau-parcours:visible')).toHaveCount(0);
+});
+
 test('recherche anglaise : seulement des pages anglaises', async ({ page }) => {
   await page.goto('/en/search/?q=resolver');
   const liens = page.locator('[data-resultats] a.titre');

@@ -2,7 +2,7 @@
 
 Le site est en français ; une version anglaise commence (décembre 2026) avec un
 module pilote, « De l'Entrée à la page », suivi de « Comment marche un
-ordinateur ». Ce document dit comment elle est construite et comment traduire
+ordinateur » et de « La matérialité du numérique ». Ce document dit comment elle est construite et comment traduire
 un autre module.
 
 ## Principes
@@ -123,6 +123,28 @@ Une bibliothèque partagée par une animation et le navigateur (exemple :
 propres à la page anglaise qui viennent de données (échelle des transistors)
 sont rangés à côté des données françaises (`TEXTES_ECHELLE_EN` dans
 `src/data/ordinateur.ts`) et passés au composant par la page anglaise.
+
+Les données d'une animation lues par son script (`src/data/materialite.ts`)
+ont leur version anglaise à côté, dans le même ordre (`TRAJET_EN`,
+`PIECES_EN`, `ESTIMATIONS_EN`…) : le balisage choisit avec la langue de la
+page, le script avec `langueDocument()`. Les chiffres restent ceux du
+français, écrits à l'anglaise (`0.3 Wh`, `1,700 TWh`).
+
+## Parcours guidés
+
+`/en/paths/` et `/en/paths/<id>/` ne sont pas déclarés un par un : un parcours
+de `src/data/parcours.ts` y apparaît tout seul dès que **chacune de ses haltes
+est un module traduit** (déclaré dans `src/i18n/traductions.ts`), avec ses
+textes anglais (champ `en` du parcours et de chaque halte). Le test
+`tests/unit/parcours.test.ts` échoue si un parcours devient traduisible sans
+ces textes : les écrire en même temps que la traduction du dernier module.
+Les liens « hreflang » `/parcours/<id>/` ↔ `/en/paths/<id>/` sont calculés de
+même (`versionsParcours`). Les durées et les titres d'étapes anglais viennent
+de `npm run parcours:temps:en` (même mesure que `parcours:temps`, sur les pages
+`/en/modules/`, écrit `src/data/en/parcours-temps.json`) : à relancer après
+`npm run build` quand un module est traduit. Le bandeau « halte n sur N »
+parle anglais sur les modules `/en/`. Tant qu'aucun parcours n'est complet,
+`/en/paths/` le dit et renvoie aux parcours français.
 
 ## Recherche
 

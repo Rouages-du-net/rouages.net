@@ -50,7 +50,9 @@ describe('version anglaise', () => {
 
   it('chaque page anglaise est déclarée, avec un équivalent français qui existe', () => {
     expect(PAGES_EN.length).toBeGreaterThan(0);
-    for (const f of PAGES_EN) {
+    // Les routes dynamiques (/en/paths/[id]) sont calculées, pas déclarées :
+    // voir versionsParcours dans tests/unit/parcours.test.ts.
+    for (const f of PAGES_EN.filter((p) => !p.includes('['))) {
       const r = route(f);
       const v = versions(r);
       expect(v?.en, `${f} (${r}) absente de src/i18n/traductions.ts`).toBe(r);
