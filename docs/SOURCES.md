@@ -119,6 +119,7 @@ Wikipédia, points d'attention) sont rangées par thème dans `docs/sources/` :
 - [Module « Faire tenir plus dans moins : la compression » (RLE et fax, Lempel-Ziv, Huffman, entropie de Shannon, JPEG et DCT, MP3, vidéo MPEG, gzip et Brotli)](sources/compression.md)
 - [Module « Les couches du réseau : OSI et TCP/IP » (X.200, RFC 1122, encapsulation, TTL et adresses MAC, guerre des protocoles, GOSIP, X.509 et IS-IS)](sources/couches.md)
 - [Module « Le logiciel libre et les communs numériques » (quatre libertés, open source, licences GPL, MIT, Apache et Creative Commons, gouvernance, Heartbleed, xz et left-pad, financements publics, codes sources publics en France, changements de licence, IA open source, Stallman)](sources/libre.md)
+- [Module « Les ondes : Wi-Fi, 4G, 5G » (longueur d'onde, QAM, canaux Wi-Fi, CSMA/CA et ALOHA, cellules et handover, GSM et 3GPP, ANFR, Arcep et enchères 5G, localisation et L34-1, valeurs limites, CIRC, ANSES, Hedy Lamarr, CSIRO)](sources/ondes.md)
 
 ## Dater ce qui bouge vite
 

@@ -2207,6 +2207,70 @@ export const FICHES_PROFS: FicheProf[] = [
     }
   },
   {
+    "slug": "ondes",
+    "titre": "Les ondes : Wi-Fi, 4G, 5G",
+    "duree": "1 h 30",
+    "public": [
+      "SNT (2de)"
+    ],
+    "programme": [
+      {
+        "prog": "snt",
+        "theme": "Internet",
+        "intitule": "Caractériser quelques types de réseaux physiques : obsolètes ou actuels, rapides ou lents, filaires ou non."
+      },
+      {
+        "prog": "snt",
+        "theme": "Localisation, cartographie et mobilité",
+        "intitule": "Régler les paramètres de confidentialité d’un téléphone pour partager ou non sa position."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Pourquoi ton Wi-Fi ralentit-il quand beaucoup d'appareils l'utilisent en même temps ?",
+        "etape": "ecouter",
+        "r": "Sur un même canal, une seule radio peut parler à la fois. Chaque appareil écoute avant d'émettre et tire au hasard un temps d'attente ; s'il y a collision, il recommence avec une attente plus longue. Le temps de parole se partage : avec dix appareils actifs, chacun n'en a qu'environ un dixième, et les collisions en font perdre encore un peu."
+      },
+      {
+        "q": "Pourquoi la 64-QAM donne-t-elle plus de débit que la 4-QAM, et pourquoi ne l'utilise-t-on pas tout le temps ?",
+        "etape": "modulation",
+        "r": "Avec 64 points, chaque symbole porte 6 bits au lieu de 2. Mais les points sont plus serrés : le bruit qui brouille le signal pousse plus facilement un point reçu vers son voisin, et le récepteur se trompe. On n'utilise donc les grilles denses que quand le signal est bon, par exemple près de la box."
+      },
+      {
+        "q": "Ton GPS est coupé. Ton opérateur sait-il quand même où tu te trouves ?",
+        "etape": "position",
+        "r": "Oui, approximativement : pour t'acheminer appels et messages, le réseau sait à quelle antenne ton téléphone est accroché. La précision va de quelques centaines de mètres en ville à plusieurs kilomètres à la campagne. La loi limite l'usage de ces données à l'acheminement, sauf consentement, appel d'urgence ou obligations de conservation. Le mode avion coupe cette connexion."
+      }
+    ],
+    "etapes": [
+      {
+        "ancre": "modulation",
+        "titre": "Mettre des bits sur une onde"
+      },
+      {
+        "ancre": "canaux",
+        "titre": "Partager l'air : bandes et canaux"
+      },
+      {
+        "ancre": "ecouter",
+        "titre": "Écouter avant de parler"
+      },
+      {
+        "ancre": "cellules",
+        "titre": "Le réseau mobile : cellules et antennes"
+      },
+      {
+        "ancre": "position",
+        "titre": "Ce que le réseau sait de ta position"
+      }
+    ],
+    "titresEtapes": {
+      "ecouter": "Écouter avant de parler",
+      "modulation": "Mettre des bits sur une onde",
+      "position": "Ce que le réseau sait de ta position"
+    }
+  },
+  {
     "slug": "ordinateur",
     "titre": "Comment marche un ordinateur",
     "duree": "2 × 1 h",

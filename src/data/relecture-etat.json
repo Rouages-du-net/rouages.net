@@ -240,6 +240,12 @@
       "animations": 3,
       "sources": 10
     },
+    "ondes": {
+      "titre": "Les ondes : Wi-Fi, 4G, 5G",
+      "mots": 5911,
+      "animations": 5,
+      "sources": 45
+    },
     "ordinateur": {
       "titre": "Comment marche un ordinateur",
       "mots": 4152,

@@ -276,7 +276,7 @@ export const GLOSSAIRE: Record<string, Entree> = {
   arcep: {
     terme: 'Arcep',
     definition:
-      "Autorité française de régulation des télécommunications. Elle veille notamment à la neutralité du net ; elle ne bloque pas de sites.",
+      "Autorité française de régulation des télécommunications. Elle veille notamment à la neutralité du net et attribue aux opérateurs leurs fréquences mobiles ; elle ne bloque pas de sites.",
   },
   arcom: {
     terme: 'Arcom',
@@ -844,6 +844,48 @@ export const GLOSSAIRE: Record<string, Entree> = {
     definition:
       "Address Resolution Protocol (RFC 826, 1982) : une machine demande à tout le réseau local « qui a l'adresse IP 192.0.2.1 ? », et la machine concernée répond avec son adresse MAC. En IPv6, NDP joue ce rôle.",
     voirAussi: ['adresse-mac', 'adresse-ip'],
+  },
+  'onde-radio': {
+    terme: 'Onde radio',
+    definition:
+      "Champ électrique et magnétique qui oscille et se propage à la vitesse de la lumière, sans support matériel. Le Wi-Fi, la 4G, la 5G, le Bluetooth et la radio FM en utilisent, chacun sur ses fréquences.",
+    voirAussi: ['frequence', 'modulation'],
+  },
+  frequence: {
+    terme: 'Fréquence',
+    definition:
+      "Nombre d'oscillations d'une onde par seconde, en hertz (Hz). Le Wi-Fi à 2,4 GHz oscille 2,4 milliards de fois par seconde. Plus la fréquence est haute, plus la longueur d'onde est courte.",
+    voirAussi: ['onde-radio', 'anfr'],
+  },
+  modulation: {
+    terme: 'Modulation',
+    definition:
+      "Façon d'inscrire des données sur une onde en modifiant son amplitude, sa fréquence ou sa phase. La QAM, utilisée par le Wi-Fi et la 4G, règle à la fois l'amplitude et la phase pour porter plusieurs bits par symbole.",
+    voirAussi: ['onde-radio', 'bit'],
+  },
+  wifi: {
+    terme: 'Wi-Fi',
+    definition:
+      "Marque de la Wi-Fi Alliance pour les réseaux locaux sans fil conformes aux normes IEEE 802.11. En France, le Wi-Fi émet dans des bandes libres autour de 2,4, 5 et 6 GHz.",
+    voirAussi: ['csma-ca', 'box'],
+  },
+  'csma-ca': {
+    terme: 'CSMA/CA',
+    definition:
+      "« Écoute du canal avant d'émettre, avec évitement des collisions » : règle d'accès du Wi-Fi. Un appareil vérifie que personne ne parle, attend un délai tiré au hasard, puis émet ; sans accusé de réception, il retente avec un délai plus long.",
+    voirAussi: ['wifi', 'paquet'],
+  },
+  'antenne-relais': {
+    terme: 'Antenne-relais',
+    definition:
+      "Station de base d'un réseau mobile : elle relie par radio les téléphones d'une zone, la cellule, au reste du réseau de l'opérateur. Celles de plus de 5 watts sont autorisées par l'ANFR et figurent sur Cartoradio.",
+    voirAussi: ['anfr', 'frequence'],
+  },
+  anfr: {
+    terme: 'ANFR',
+    definition:
+      "Agence nationale des fréquences : établissement public qui répartit les bandes de fréquences entre leurs utilisateurs en France, autorise les antennes, contrôle l'exposition du public aux ondes et traite les brouillages.",
+    voirAussi: ['arcep', 'frequence'],
   },
 };
 

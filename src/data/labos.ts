@@ -44,6 +44,7 @@ export const TITRES_MODULES: Record<string, string> = {
   "machine-pense": "Une machine peut-elle penser ?",
   "materialite": "La matérialité du numérique",
   "objectifs-mal-poses": "Les objectifs mal posés",
+  "ondes": "Les ondes : Wi-Fi, 4G, 5G",
   "ordinateur": "Comment marche un ordinateur",
   "pagerank": "PageRank : les liens comme des votes",
   "regards-ailleurs": "Des regards venus d'ailleurs",
@@ -1930,6 +1931,66 @@ export const LABOS: Labo[] = [
     "consigne": "<p> Choisis ce qui rapporte des points au bateau, puis clique sur « Entraîner puis regarder ». Lis le trajet appris et le nombre de points. Récompensé pour chaque cible, le bateau fait des allers-retours entre les cibles sans jamais finir la course. Recommence avec « Seulement franchir l'arrivée » : il va droit au but. Seule la récompense a changé. </p>",
     "composants": [
       "Bateau"
+    ]
+  },
+  {
+    "id": "ondes-onde",
+    "module": "ondes",
+    "cle": "onde",
+    "ancre": "onde",
+    "numero": 0,
+    "titre": "Une onde, c'est quoi ?",
+    "consigne": "<p> Choisis un service radio. Compte combien d'ondes tiennent dans la règle de 30 cm : plus la fréquence monte, plus elles sont serrées. Lis ensuite la perte à 100 m dans la légende : elle grandit avec la fréquence. </p>",
+    "composants": [
+      "Onde"
+    ]
+  },
+  {
+    "id": "ondes-modulation",
+    "module": "ondes",
+    "cle": "modulation",
+    "ancre": "modulation",
+    "numero": 1,
+    "titre": "Mettre des bits sur une onde",
+    "consigne": "<p> Envoie des symboles un par un avec « Envoyer le symbole suivant ». Chaque point reçu (rond plein) devrait tomber sur un carré de la grille ; le bruit le décale. Passe de 4 à 64 points, puis monte le bruit : regarde quand les croix, les symboles mal décodés, apparaissent. </p>",
+    "composants": [
+      "Constellation"
+    ]
+  },
+  {
+    "id": "ondes-canaux",
+    "module": "ondes",
+    "cle": "canaux",
+    "ancre": "canaux",
+    "numero": 2,
+    "titre": "Partager l'air : bandes et canaux",
+    "consigne": "<p> Fais glisser les deux curseurs pour placer ton réseau et celui du voisin. Essaie le même canal, puis deux canaux voisins (1 et 3), puis 1 et 6. Lis la légende : le pire cas n'est pas celui que l'on croit. </p>",
+    "composants": [
+      "Canaux"
+    ]
+  },
+  {
+    "id": "ondes-ecouter",
+    "module": "ondes",
+    "cle": "ecouter",
+    "ancre": "ecouter",
+    "numero": 3,
+    "titre": "Écouter avant de parler",
+    "consigne": "<p> Avance tour par tour. Chaque appareil a un compteur : quand le canal est libre, tous décomptent, et le premier à zéro parle. Repère les collisions (deux appareils à zéro en même temps) et la fenêtre qui double. Va jusqu'au bilan, puis compare 2, 4 et 8 appareils. </p>",
+    "composants": [
+      "Csma"
+    ]
+  },
+  {
+    "id": "ondes-cellules",
+    "module": "ondes",
+    "cle": "cellules",
+    "ancre": "cellules",
+    "numero": 4,
+    "titre": "Le réseau mobile : cellules et antennes",
+    "consigne": "<p> Avance de 500 m en 500 m. Compare les trois barres : le niveau de l'antenne qui s'éloigne baisse, celui de la suivante monte. Repère le moment où le téléphone change d'antenne : ce n'est pas exactement à mi-chemin. </p>",
+    "composants": [
+      "Cellules"
     ]
   },
   {

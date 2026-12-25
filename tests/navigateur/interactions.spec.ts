@@ -424,6 +424,35 @@ test('logiciel libre : quatre libertés, licences, pile de dépendances', async 
   expect(err).toEqual([]);
 });
 
+test('ondes : longueur d’onde, QAM, canaux, CSMA/CA, cellules', async ({ page }) => {
+  const err = erreurs(page);
+  await page.goto('/modules/ondes/');
+  const o = page.locator('[data-onde]');
+  await expect(o.locator('.anim-legende')).toContainText('12,3 cm');
+  await o.getByLabel('Radio FM (100 MHz)').check();
+  await expect(o.locator('.anim-legende')).toContainText('C’est la référence');
+  const q = page.locator('[data-constellation]');
+  await q.getByLabel('64-QAM').check();
+  await expect(q.locator('[data-points] rect')).toHaveCount(64);
+  await jusquAuBout(q);
+  await expect(q.locator('.anim-legende')).toContainText('Bilan : 72 bits en 12 symboles');
+  const c = page.locator('[data-canaux]');
+  await c.locator('[data-voisin]').fill('1');
+  await expect(c.locator('.anim-legende')).toContainText('Même canal');
+  await c.locator('[data-voisin]').fill('6');
+  await expect(c.locator('.anim-legende')).toContainText('Aucun recouvrement');
+  const m = page.locator('[data-csma]');
+  await m.getByLabel('8', { exact: true }).check();
+  await jusquAuBout(m);
+  await expect(m.locator('.anim-legende')).toContainText('Bilan de 200 prises de parole avec 8 appareils : 46 collisions');
+  await expect(m.locator('tbody tr')).toHaveCount(8);
+  const g = page.locator('[data-cellules]');
+  await jusquAuBout(g);
+  await expect(g.locator('.anim-legende')).toContainText('Kilomètre 8');
+  await expect(g.locator('.ligne.servie .nom')).toHaveText('Antenne C (en cours)');
+  expect(err).toEqual([]);
+});
+
 test('question au cours : définition du glossaire et passages des modules', async ({ page }) => {
   const err = erreurs(page);
   await page.goto('/question/?q=' + encodeURIComponent('Pourquoi mon adresse IP change-t-elle ?'));

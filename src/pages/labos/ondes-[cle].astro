@@ -1,0 +1,21 @@
+---
+// Fichier généré par scripts/labos/generer.mjs depuis src/pages/modules/ondes.astro :
+// ne pas modifier à la main (relancer le script).
+import Labo from '../../components/Labo.astro';
+import { cheminsLabos, type Labo as DonneesLabo } from '../../lib/labos';
+import Onde from '../../components/animations/ondes/Onde.astro';
+import Constellation from '../../components/animations/ondes/Constellation.astro';
+import Canaux from '../../components/animations/ondes/Canaux.astro';
+import Csma from '../../components/animations/ondes/Csma.astro';
+import Cellules from '../../components/animations/ondes/Cellules.astro';
+
+export const getStaticPaths = () => cheminsLabos('ondes');
+const { labo } = Astro.props as { labo: DonneesLabo };
+---
+<Labo labo={labo}>
+  {labo.cle === 'onde' && <Onde />}
+  {labo.cle === 'modulation' && <Constellation />}
+  {labo.cle === 'canaux' && <Canaux />}
+  {labo.cle === 'ecouter' && <Csma />}
+  {labo.cle === 'cellules' && <Cellules />}
+</Labo>
