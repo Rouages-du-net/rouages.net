@@ -6,9 +6,13 @@ ErrorDocument 404 /404.html
 # Content-Type (jusqu'ici « text/html » sans jeu de caractères).
 AddDefaultCharset utf-8
 
+# Une seule adresse : www.rouages.net renvoie vers rouages.net (même chemin),
+# directement en HTTPS. Avant la règle HTTPS pour éviter deux redirections.
 # HTTPS obligatoire
 <IfModule mod_rewrite.c>
   RewriteEngine On
+  RewriteCond %{HTTP_HOST} ^www\.rouages\.net$ [NC]
+  RewriteRule ^ https://rouages.net%{REQUEST_URI} [L,R=301]
   RewriteCond %{HTTPS} !=on
   RewriteCond %{HTTP:X-Forwarded-Proto} !=https
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
@@ -57,11 +61,13 @@ Redirect 301 /jeux/terminus/ /jeux/quetes-de-sysadmin/
     Header always set Content-Security-Policy-Report-Only "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://ct.mayetco.fr; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://ct.mayetco.fr; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
   </FilesMatch>
   # HSTS (RFC 6797) : le navigateur n'essaiera plus HTTP pendant max-age secondes.
-  # Durée courte (un jour) pour commencer, à allonger quand tout est vérifié.
+  # Un jour au début (décision D88), un an depuis le 25 décembre 2026 : HTTPS
+  # est stable. Si la valeur change, mettre à jour l'« état au » du module De
+  # l'Entrée à la page (étape « Avant Entrée », français et anglais).
   # Pas d'includeSubDomains (sysadmin.rouages.net est un site à part) ni de
   # préchargement. Envoyé seulement en HTTPS : la RFC demande d'ignorer
   # l'en-tête reçu en HTTP.
   <If "%{HTTPS} == 'on' || %{HTTP:X-Forwarded-Proto} == 'https'">
-    Header always set Strict-Transport-Security "max-age=86400"
+    Header always set Strict-Transport-Security "max-age=31536000"
   </If>
 </IfModule>

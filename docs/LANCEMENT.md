@@ -67,12 +67,12 @@ audit (dernière mise en ligne : 22 décembre 2026).
   `/jeux/quetes-de-sysadmin/`.
 - [x] État du déploiement FTP protégé :
   `/.ftp-deploy-sync-state.json` → `403`.
-- [ ] **À décider** : `www` n'est pas redirigé vers l'adresse sans `www`
+- [x] **Décidé le 25/12/2026, ajouté à `public/.htaccess`** (avant la règle HTTPS) : `www` est redirigé vers l'adresse sans `www`. Constat de départ : `www` n'était pas redirigé vers l'adresse sans `www`
   (`curl -sI https://www.rouages.net/` → `200`, `http://www.rouages.net/` →
   `301` vers `https://www.rouages.net/`). La canonique évite le contenu en
   double, mais une seule adresse est plus propre (liens partagés, statistiques).
-  Lignes proposées pour `public/.htaccess`, dans le bloc `mod_rewrite`, avant
-  la règle HTTPS (non ajoutées : à tester après déploiement avec
+  Lignes ajoutées dans le bloc `mod_rewrite`, avant la règle HTTPS (à tester
+  après déploiement avec
   `curl -sI https://www.rouages.net/glossaire/`, qui doit répondre `301` vers
   `https://rouages.net/glossaire/`) :
 
@@ -81,14 +81,18 @@ audit (dernière mise en ligne : 22 décembre 2026).
   RewriteRule ^ https://rouages.net%{REQUEST_URI} [L,R=301]
   ```
 
-  Le certificat de `www` n'a pas pu être vérifié depuis le conteneur (proxy) :
-  le contrôler dans un navigateur avant d'ajouter la règle.
+  Le certificat de `www` n'a pas pu être vérifié depuis le conteneur (proxy).
+  La redirection ne change rien à ce point : en HTTPS, le navigateur vérifie le
+  certificat de `www` avant de recevoir la redirection. À contrôler dans un
+  navigateur (`https://www.rouages.net/` doit s'ouvrir sans alerte, puis
+  arriver sur `https://rouages.net/`).
 
 ## 4. En-têtes HTTP et cache (en ligne, `curl -sI -H 'Accept-Encoding: gzip, br'`)
 
 - [x] `Strict-Transport-Security: max-age=86400` (un jour, décision D88).
-- [ ] **À décider** : allonger HSTS (par exemple `max-age=31536000`, un an)
-  quand HTTPS est jugé stable ; garder l'absence d'`includeSubDomains`
+- [x] **Décidé le 25/12/2026** : HSTS allongé à un an (`max-age=31536000`,
+  `public/.htaccess`), « état au » du module mis à jour (français et anglais) ;
+  à revérifier après déploiement (`curl -sI https://rouages.net/ | grep -i strict`) ; garder l'absence d'`includeSubDomains`
   (`sysadmin.rouages.net`). Si la valeur change, mettre à jour la parenthèse
   « état au » du module De l'Entrée à la page (étape « Avant Entrée »).
 - [x] `X-Content-Type-Options: nosniff` et
