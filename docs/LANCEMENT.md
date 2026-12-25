@@ -112,12 +112,18 @@ audit (dernière mise en ligne : 22 décembre 2026).
   `public/.htaccess`, rien n'est bloqué). Elle est appliquée en mode bloquant
   à chaque page par `tests/navigateur/csp.spec.ts` (158 pages, recherche
   comprise) : aucune ressource refusée.
-- [ ] **À faire après déploiement** : ouvrir quelques pages en production
-  (accueil, un module, un jeu, la recherche) avec la console du navigateur ;
-  si aucun message « Content Security Policy » n'apparaît, remplacer
-  `Content-Security-Policy-Report-Only` par `Content-Security-Policy`.
-  Vérifier aussi que les visites arrivent toujours dans Umami
-  (`ct.mayetco.fr` est autorisé dans `script-src` et `connect-src`).
+- [x] **Vérifié après déploiement (25/12/2026)** : sept pages en production
+  (accueil, De l'Entrée à la page, compression, Casse le code, recherche,
+  parcours, `/en/`) ouvertes dans Chromium : aucun message « Content Security
+  Policy » ; le script Umami et son envoi partent bien vers `ct.mayetco.fr`.
+  En-tête passé de `Content-Security-Policy-Report-Only` à
+  `Content-Security-Policy` (bloquant). À revérifier après ce déploiement :
+  `curl -sI https://rouages.net/ | grep -i content-security`, puis une visite
+  qui apparaît dans Umami.
+- [x] Vérifié en ligne le 25/12/2026 après le déploiement de la PR #109 :
+  `www` → 301 vers `https://rouages.net/…` (HTTP et HTTPS),
+  `strict-transport-security: max-age=31536000`,
+  `content-type: text/html; charset=utf-8`.
 - [ ] **À décider, plus tard** : une CSP sans `'unsafe-inline'` demanderait
   une empreinte (hash) par script inséré dans les pages, différente d'une page
   à l'autre ; Astro sait les produire (option CSP de la configuration), à

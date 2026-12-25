@@ -106,8 +106,8 @@ serveur dans `.ftp-deploy-sync-state.json`).
 `public/.htaccess` active HTTPS forcé, la compression, le cache longue durée
 des fichiers versionnés d'Astro (`/_astro/`), la page 404, l'UTF-8 dans
 l'en-tête `Content-Type`, les en-têtes de sécurité (HSTS, `nosniff`,
-`Referrer-Policy`) et une politique de sécurité du contenu, pour l'instant en
-observation (`Content-Security-Policy-Report-Only`), que
+`Referrer-Policy`) et une politique de sécurité du contenu appliquée
+(`Content-Security-Policy`, bloquante depuis le 25 décembre 2026), que
 `tests/navigateur/csp.spec.ts` applique à chaque page. Le serveur de test ne
 lit pas ce fichier : vérifier un changement après déploiement avec
 `curl -sI`. Liste de contrôle avant l'annonce : [`LANCEMENT.md`](LANCEMENT.md).
