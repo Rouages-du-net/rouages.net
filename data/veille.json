@@ -1,6 +1,20 @@
 {
-  "genere_le": "2026-12-25T12:35:07.624Z",
+  "genere_le": "2026-12-26T11:54:42.140Z",
   "items": [
+    {
+      "titre": "Meeting the Moment: A Global Fight for a Free Internet",
+      "lien": "https://www.eff.org/deeplinks/2026/12/meeting-moment-global-fight-free-internet",
+      "date": "2026-12-25T17:01:59.000Z",
+      "extrait": "The internet is global, and so is EFF’s work defending people’s rights in the digital age. Free speech and digital privacy aren’t regional perks. They are fundamental rights. Whether you’re a teenager in Sydney, a…",
+      "source_id": "eff",
+      "source": "Electronic Frontier Foundation",
+      "themes": [
+        "libertes"
+      ],
+      "modules": [],
+      "langue": "en",
+      "vu_le": "2026-12-26T11:54:42.140Z"
+    },
     {
       "titre": "Meeting the Moment: Standing Up to Online Intimidation",
       "lien": "https://www.eff.org/deeplinks/2026/12/meeting-moment-standing-online-intimidation",

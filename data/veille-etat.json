@@ -1,111 +1,111 @@
 {
   "cnil": {
     "erreurs_consecutives": 0,
-    "dernier_succes": "2026-12-25T12:35:07.624Z",
+    "dernier_succes": "2026-12-26T11:54:42.140Z",
     "dernier_message": "10 entrées lues"
   },
   "arcom": {
     "erreurs_consecutives": 0,
-    "dernier_succes": "2026-12-25T12:35:07.624Z",
+    "dernier_succes": "2026-12-26T11:54:42.140Z",
     "dernier_message": "10 entrées lues",
     "derniere_erreur": "2026-12-20T11:07:04.765Z"
   },
   "cepd": {
     "erreurs_consecutives": 0,
-    "dernier_succes": "2026-12-25T12:35:07.624Z",
+    "dernier_succes": "2026-12-26T11:54:42.140Z",
     "dernier_message": "10 entrées lues"
   },
   "commission-numerique": {
     "erreurs_consecutives": 0,
-    "dernier_succes": "2026-12-25T12:35:07.624Z",
+    "dernier_succes": "2026-12-26T11:54:42.140Z",
     "dernier_message": "10 entrées lues"
   },
   "conseil-etat": {
     "erreurs_consecutives": 0,
-    "dernier_succes": "2026-12-25T12:35:07.624Z",
+    "dernier_succes": "2026-12-26T11:54:42.140Z",
     "dernier_message": "0 entrées lues"
   },
   "ietf": {
     "erreurs_consecutives": 0,
-    "dernier_succes": "2026-12-25T12:35:07.624Z",
+    "dernier_succes": "2026-12-26T11:54:42.140Z",
     "dernier_message": "613 entrées lues"
   },
   "isoc": {
     "erreurs_consecutives": 0,
-    "dernier_succes": "2026-12-25T12:35:07.624Z",
+    "dernier_succes": "2026-12-26T11:54:42.140Z",
     "dernier_message": "20 entrées lues"
   },
   "isoc-pulse": {
     "erreurs_consecutives": 0,
-    "dernier_succes": "2026-12-25T12:35:07.624Z",
+    "dernier_succes": "2026-12-26T11:54:42.140Z",
     "dernier_message": "5 entrées lues",
     "derniere_erreur": "2026-12-14T09:41:58.604Z"
   },
   "ripe-labs": {
     "erreurs_consecutives": 0,
-    "dernier_succes": "2026-12-25T12:35:07.624Z",
+    "dernier_succes": "2026-12-26T11:54:42.140Z",
     "dernier_message": "15 entrées lues"
   },
   "apnic-blog": {
     "erreurs_consecutives": 0,
-    "dernier_succes": "2026-12-25T12:35:07.624Z",
+    "dernier_succes": "2026-12-26T11:54:42.140Z",
     "dernier_message": "30 entrées lues"
   },
   "w3c": {
     "erreurs_consecutives": 0,
-    "dernier_succes": "2026-12-25T12:35:07.624Z",
+    "dernier_succes": "2026-12-26T11:54:42.140Z",
     "dernier_message": "25 entrées lues"
   },
   "cert-fr": {
     "erreurs_consecutives": 0,
-    "dernier_succes": "2026-12-25T12:35:07.624Z",
+    "dernier_succes": "2026-12-26T11:54:42.140Z",
     "dernier_message": "40 entrées lues"
   },
   "cloudflare": {
     "erreurs_consecutives": 0,
-    "dernier_succes": "2026-12-25T12:35:07.624Z",
+    "dernier_succes": "2026-12-26T11:54:42.140Z",
     "dernier_message": "3 entrées lues"
   },
   "coalition-s": {
     "erreurs_consecutives": 0,
-    "dernier_succes": "2026-12-25T12:35:07.624Z",
+    "dernier_succes": "2026-12-26T11:54:42.140Z",
     "dernier_message": "10 entrées lues"
   },
   "internet-archive": {
     "erreurs_consecutives": 0,
-    "dernier_succes": "2026-12-25T12:35:07.624Z",
+    "dernier_succes": "2026-12-26T11:54:42.140Z",
     "dernier_message": "10 entrées lues",
     "derniere_erreur": "2026-12-05T14:40:48.332Z"
   },
   "torrentfreak": {
     "erreurs_consecutives": 0,
-    "dernier_succes": "2026-12-25T12:35:07.624Z",
+    "dernier_succes": "2026-12-26T11:54:42.140Z",
     "dernier_message": "3 entrées lues"
   },
   "algorithmwatch": {
     "erreurs_consecutives": 0,
-    "dernier_succes": "2026-12-25T12:35:07.624Z",
+    "dernier_succes": "2026-12-26T11:54:42.140Z",
     "dernier_message": "10 entrées lues",
     "derniere_erreur": "2026-12-14T23:21:14.066Z"
   },
   "eff": {
     "erreurs_consecutives": 0,
-    "dernier_succes": "2026-12-25T12:35:07.624Z",
+    "dernier_succes": "2026-12-26T11:54:42.140Z",
     "dernier_message": "50 entrées lues"
   },
   "lqdn": {
     "erreurs_consecutives": 0,
-    "dernier_succes": "2026-12-25T12:35:07.624Z",
+    "dernier_succes": "2026-12-26T11:54:42.140Z",
     "dernier_message": "10 entrées lues"
   },
   "next": {
     "erreurs_consecutives": 0,
-    "dernier_succes": "2026-12-25T12:35:07.624Z",
+    "dernier_succes": "2026-12-26T11:54:42.140Z",
     "dernier_message": "50 entrées lues"
   },
   "linuxfr": {
     "erreurs_consecutives": 0,
-    "dernier_succes": "2026-12-25T12:35:07.624Z",
+    "dernier_succes": "2026-12-26T11:54:42.140Z",
     "dernier_message": "15 entrées lues"
   }
 }
