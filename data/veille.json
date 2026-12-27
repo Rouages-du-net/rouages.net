@@ -1,6 +1,35 @@
 {
-  "genere_le": "2026-12-26T11:54:42.140Z",
+  "genere_le": "2026-12-27T12:03:19.101Z",
   "items": [
+    {
+      "titre": "Meeting the Moment: Reclaiming Control of Your Data",
+      "lien": "https://www.eff.org/deeplinks/2026/12/meeting-moment-consumer-privacy",
+      "date": "2026-12-26T13:46:05.000Z",
+      "extrait": "We know that managing your privacy can feel overwhelming in a world where companies are hungry for every scrap of your information. And the truth is you shouldn’t have to work so hard to protect it on your own. That’s…",
+      "source_id": "eff",
+      "source": "Electronic Frontier Foundation",
+      "themes": [
+        "libertes"
+      ],
+      "modules": [],
+      "langue": "en",
+      "vu_le": "2026-12-27T12:03:19.101Z"
+    },
+    {
+      "titre": "Flock : Petit Best-of Vol.1",
+      "lien": "https://next.ink/274046/flock-petit-best-of-vol-1/",
+      "date": "2026-12-26T12:37:00.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-27T12:03:19.101Z"
+    },
     {
       "titre": "Meeting the Moment: A Global Fight for a Free Internet",
       "lien": "https://www.eff.org/deeplinks/2026/12/meeting-moment-global-fight-free-internet",
