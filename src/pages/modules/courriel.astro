@@ -188,7 +188,8 @@ const etapes = [
       <p>
         Chaque ligne <code>Received:</code> doit indiquer le nom annoncé par la machine précédente et, « en principe »
         (<em>SHOULD</em>), son adresse IP vue par la connexion (RFC 5321, § 4.4). Compter ces lignes sert aussi à
-        détecter les boucles : la norme conseille de rejeter un message au-delà d'au moins 100 lignes (§ 6.3). Le mot
+        détecter les boucles : la norme conseille de ne rejeter un message qu'au-delà d'une limite élevée, d'au moins
+        100 lignes en général (§ 6.3). Le mot
         après <code>with</code> dit comment le message est arrivé : <code>ESMTPS</code> avec TLS, <code>ESMTPSA</code>
         avec TLS et identification (RFC 3848).
       </p>

@@ -31,7 +31,7 @@ const ETAPES = [
   {
     ou: 1,
     ajout: ['DKIM-Signature: v=1; a=rsa-sha256; d=example.org; s=nov2026;\n  h=from:to:subject:date; bh=K7f…; b=Xq9…'],
-    texte: t('Avant d’envoyer le message dehors, le serveur d’example.org le signe : l’en-tête DKIM-Signature contient une signature chiffrée calculée sur le texte et sur certains en-têtes. On la vérifiera à l’arrivée (étape suivante du module).', 'Before sending the message out, example.org’s server signs it: the DKIM-Signature header contains a cryptographic signature computed from the text and some of the headers. It will be checked on arrival (next step of the module).'),
+    texte: t('Avant d’envoyer le message dehors, le serveur d’example.org le signe : l’en-tête DKIM-Signature contient une signature cryptographique calculée sur le texte et sur certains en-têtes. On la vérifiera à l’arrivée (étape suivante du module).', 'Before sending the message out, example.org’s server signs it: the DKIM-Signature header contains a cryptographic signature computed from the text and some of the headers. It will be checked on arrival (next step of the module).'),
   },
   {
     ou: 2,

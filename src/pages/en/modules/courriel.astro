@@ -190,7 +190,7 @@ const etapes = [
       <p>
         Each <code>Received:</code> line must give the name announced by the previous machine and, as a rule
         (<em>SHOULD</em>), its IP address as seen from the connection (RFC 5321, § 4.4). Counting these lines also helps
-        to detect loops: the standard advises rejecting a message only beyond a limit of at least 100 lines (§ 6.3). The word after
+        to detect loops: the standard advises rejecting a message only beyond a high limit, normally at least 100 lines (§ 6.3). The word after
         <code>with</code> says how the message arrived: <code>ESMTPS</code> with TLS, <code>ESMTPSA</code> with TLS and
         login (RFC 3848).
       </p>
