@@ -183,6 +183,43 @@
         }
       }
     },
+    "histoire-internet": {
+      "titre": "History of the internet",
+      "mots": 2561,
+      "animations": 1,
+      "etapes": {
+        "frise": {
+          "titre": "A century and a half of networks",
+          "mots": 1740,
+          "animations": 1
+        },
+        "reseau": {
+          "titre": "A network of networks",
+          "mots": 120,
+          "animations": 0
+        },
+        "noms": {
+          "titre": "Names rather than numbers",
+          "mots": 101,
+          "animations": 0
+        },
+        "web": {
+          "titre": "The web is not the internet",
+          "mots": 138,
+          "animations": 0
+        },
+        "ailleurs": {
+          "titre": "The internet elsewhere",
+          "mots": 107,
+          "animations": 0
+        },
+        "bilan": {
+          "titre": "Key points",
+          "mots": 115,
+          "animations": 0
+        }
+      }
+    },
     "materialite": {
       "titre": "The material side of digital technology",
       "mots": 1148,

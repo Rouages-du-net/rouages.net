@@ -579,3 +579,57 @@ test('modules anglais « IP addresses and masks » et « Client and server » : 
   expect(replis).not.toMatch(/\b(serveur|adresse|dossier|fichier|connexion refusée|espion|cours\.example|reseau|eleve)\b/);
   await contexte.close();
 });
+
+test('module anglais « History of the internet » : la frise et ses filtres parlent anglais', async ({ page }) => {
+  await lectureContinue(page);
+  const err = erreurs(page);
+  await page.goto('/en/modules/histoire-internet/');
+  await expect(page.locator('h1')).toHaveText('History of the internet');
+  await page.evaluate(() => document.querySelectorAll('details').forEach((d) => (d.open = true)));
+  // Hors titres de sources en français, aucun mot français.
+  const FRANCAIS = /[àâçèêëîôûœ«»]|\b(Étape|Région|Thème|toutes?|tous|seulement|pionnières|événements?|affichés?|Aucun|Source :|réseaux?|câbles?|le|la|les|des|une|dans|avec|pour|À retenir|À observer|Idées reçues)\b/;
+  const frise = page.locator('[data-frise-histoire]');
+  const compte = frise.locator('[data-compte]');
+  const total = await frise.locator('.evenements > li').count();
+  await expect(compte).toHaveText(`${total} events shown out of ${total}.`);
+  await expect(frise.locator('legend')).toHaveText(['Region', 'Theme']);
+  await expect(frise.locator('.evenements h3').first()).toHaveText('First transatlantic cable');
+  // Une région, puis les pionnières, puis un seul événement, puis aucun.
+  await frise.getByLabel('Africa').check();
+  const africains = await frise.locator('.evenements > li:visible').count();
+  expect(africains).toBeLessThan(total);
+  await expect(compte).toHaveText(`${africains} events shown out of ${total}.`);
+  await frise.getByLabel('only the women pioneers').check();
+  await expect(compte).toHaveText('No event matches these filters.');
+  await frise.getByLabel('Europe').check();
+  await expect(compte).toHaveText('1 event shown.');
+  await expect(frise.locator('.evenements > li:visible h3')).toHaveText('A browser for every terminal');
+  await frise.getByLabel('only the women pioneers').uncheck();
+  await frise.locator('input[value=""]').first().check();
+
+  // Textes de la frise (sans la ligne « Source: », dont les titres d'origine peuvent être français).
+  const textes = await frise.locator('.filtres, .evenements h3, .evenements .corps > p:not(.source), .etiquette').allInnerTexts();
+  for (const x of textes) expect(x.replace(/Télétel|France Télécom/g, ''), 'frise : texte français oublié').not.toMatch(FRANCAIS);
+  for (const x of await frise.locator('.source').allInnerTexts()) {
+    expect(x).toMatch(/^Source: /);
+    if (/annuaire|Louis Pouzin, 1024|Bordeaux/.test(x)) expect(x).toContain('in French)');
+  }
+  for (const zone of ['.en-bref', '.niveaux', '.reperes', '.encarts', '.frise', '.teste-toi']) {
+    for (const x of await page.locator(zone).allInnerTexts()) expect(x.replace(/Vrai ou faux|Télétel|Valérie|Minitel/g, ''), `${zone} : texte français oublié`).not.toMatch(FRANCAIS);
+  }
+  expect(err).toEqual([]);
+});
+
+test('module anglais « History of the internet » : sans JavaScript, la frise complète est en anglais', async ({ browser }) => {
+  const contexte = await browser.newContext({ javaScriptEnabled: false });
+  const page = await contexte.newPage();
+  await page.goto('/en/modules/histoire-internet/');
+  const frise = page.locator('[data-frise-histoire]');
+  await expect(frise.locator('[data-filtres]')).toBeHidden();
+  const fr = await contexte.newPage();
+  await fr.goto('/modules/histoire-internet/');
+  await expect(frise.locator('.evenements > li:visible')).toHaveCount(await fr.locator('.evenements > li').count());
+  await expect(frise.locator('.evenements h3').last()).toHaveText('The core of 2Africa');
+  await expect(frise.locator('.source').first()).toHaveText(/^Source: atlantic-cable\.com/);
+  await contexte.close();
+});

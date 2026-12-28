@@ -179,4 +179,28 @@ export const QUESTIONS_EN: Record<string, QuestionsTraduites> = {
       combien: 'One request: how much?',
     },
   },
+  'histoire-internet': {
+    questions: [
+      {
+        q: 'In Louis Pouzin’s CYCLADES network, who checks that everything has arrived?',
+        etape: 'reseau',
+        r: 'The computers at both ends. The network simply carried independent packets, “datagrams”; an idea taken up by TCP/IP, where TCP numbers the packets, asks again for the missing ones and puts them back in order.',
+      },
+      {
+        q: 'Why was the DNS invented in 1983?',
+        etape: 'noms',
+        r: 'Because the directory of computer names, a single file kept by hand (HOSTS.TXT), was getting too big to manage. The DNS shares out this directory: each domain manages its own names.',
+      },
+      {
+        q: 'What is the difference between the web and the internet?',
+        etape: 'web',
+        r: 'The web is made up of pages connected by links. The internet is the network that carries them, along with many other services: emails, video calls, games, apps. The web was born at CERN on an internet that already existed.',
+      },
+    ],
+    titresEtapes: {
+      reseau: 'A network of networks',
+      noms: 'Names rather than numbers',
+      web: 'The web is not the internet',
+    },
+  },
 };

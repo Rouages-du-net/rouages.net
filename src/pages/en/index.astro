@@ -7,9 +7,9 @@ import Rouage from '../../components/Rouage.astro';
 ---
 <Base
   title="The internet, computing and AI, gear by gear"
-  description="The internet, computing and AI explained with animations, without hiding the real technology. The English version has seven modules so far, from pressing Enter and how a computer works to network layers, IP addresses, radio waves and the material side of digital technology, and a guided path through the network’s layers."
+  description="The internet, computing and AI explained with animations, without hiding the real technology. The English version has eight modules so far, from pressing Enter and how a computer works to network layers, IP addresses, radio waves the material side of digital technology and the history of the internet, and a guided path through the network’s layers."
 >
-  <p class="tag" data-pagefind-ignore>English version · seven modules</p>
+  <p class="tag" data-pagefind-ignore>English version · eight modules</p>
   <h1>Les rouages du net <span class="sous-titre">(“the gears of the net”)</span></h1>
   <MiseAJour date="2026-12-24" />
 
@@ -91,6 +91,16 @@ import Rouage from '../../components/Rouage.astro';
     </p>
   </section>
 
+  <section class="carte" aria-labelledby="titre-module-histoire-internet">
+    <Rouage class="rouage-carte" />
+    <h2 id="titre-module-histoire-internet"><a href="/en/modules/histoire-internet/">History of the internet</a></h2>
+    <p>
+      Nobody invented the internet alone. From the telegraph cables of 1858 to 2Africa, a timeline you can filter by
+      region, by theme and by women pioneers, then the ideas that mattered: a network of networks, names rather than
+      numbers, the web, and the internet in Korea, China, India, Ghana, Brazil and Kenya.
+    </p>
+  </section>
+
   <p>
     <a href="/en/paths/">Guided paths</a>: modules and steps in an order where each one prepares the next. A path
     appears in English as soon as all of its modules are translated.
@@ -104,7 +114,7 @@ import Rouage from '../../components/Rouage.astro';
     was last checked. No ads, no cookies, no third-party resources.
   </p>
   <p>
-    The English version is growing: seven modules so far, enough for a whole <a href="/en/paths/">guided path</a>
+    The English version is growing: eight modules so far, enough for a whole <a href="/en/paths/">guided path</a>
     through the network’s layers, and a <a href="/en/glossary/">glossary</a> of the words they use. Its examples stay those of the French original: some details (French regulators, site blocking
     in France) are about France, and say so.
   </p>

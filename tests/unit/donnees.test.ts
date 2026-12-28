@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { FRISE_INTERNET } from '../../src/data/histoire-internet';
+import { EVENEMENTS, FRISE_INTERNET, FRISE_INTERNET_EN, TEXTES_EN } from '../../src/data/histoire-internet';
 import { FRISE_INFORMATIQUE } from '../../src/data/histoire-informatique';
 import { FRISE_IA } from '../../src/data/histoire-ia';
 import { FICHES } from '../../src/data/vrai-ou-faux';
 import { GLOSSAIRE } from '../../src/data/glossaire';
 
-const FRISES = { internet: FRISE_INTERNET, informatique: FRISE_INFORMATIQUE, ia: FRISE_IA };
+const FRISES = { internet: FRISE_INTERNET, 'internet (anglais)': FRISE_INTERNET_EN, informatique: FRISE_INFORMATIQUE, ia: FRISE_IA };
 const url = (u: string) => /^https?:\/\/[^\s]+$/.test(u);
 
 describe.each(Object.entries(FRISES))('frise %s', (_nom, frise) => {
@@ -20,6 +20,19 @@ describe.each(Object.entries(FRISES))('frise %s', (_nom, frise) => {
   it('n’a pas deux événements au même titre', () => {
     const titres = frise.evenements.map((e) => e.titre);
     expect(new Set(titres).size).toBe(titres.length);
+  });
+});
+
+it('frise internet : chaque événement a son texte anglais, et rien d’autre ne change', () => {
+  const cles = EVENEMENTS.map((e) => e.tri);
+  expect(new Set(cles).size, '`tri` sert de clé : il doit être unique').toBe(cles.length);
+  expect(Object.keys(TEXTES_EN).map(Number).sort((a, b) => a - b)).toEqual([...cles].sort((a, b) => a - b));
+  FRISE_INTERNET_EN.evenements.forEach((e, i) => {
+    const fr = EVENEMENTS[i];
+    expect({ ...e, titre: '', texte: '', source: e.source.url }).toEqual({ ...fr, titre: '', texte: '', source: fr.source.url });
+    // Mêmes nombres (« 45 000 km » → « 45,000 km »).
+    const nombres = (x: string) => [...x.replace(/(\d)[\s,](?=\d{3}\b)/g, '$1').matchAll(/\d+/g)].map((m) => m[0]).filter((n) => n !== '1').sort();
+    expect(nombres(e.texte), e.titre).toEqual(nombres(fr.texte));
   });
 });
 

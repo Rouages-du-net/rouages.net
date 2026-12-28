@@ -1,0 +1,339 @@
+---
+// Traduction anglaise du module « Histoire d'internet »
+// (src/pages/modules/histoire-internet.astro). Mêmes faits, mêmes sources et
+// mêmes dates que l'original : à mettre à jour en même temps que lui.
+// Textes anglais de la frise : TEXTES_EN dans src/data/histoire-internet.ts.
+// Voir docs/TRADUCTION.md.
+import Illustration from '../../../components/Illustration.astro';
+import EnConstruction from '../../../components/EnConstruction.astro';
+import Base from '../../../layouts/Base.astro';
+import Etape from '../../../components/Etape.astro';
+import SelecteurNiveau from '../../../components/SelecteurNiveau.astro';
+import Sources from '../../../components/Sources.astro';
+import MiseAJour from '../../../components/MiseAJour.astro';
+import Frise from '../../../components/Frise.astro';
+import EnBref from '../../../components/EnBref.astro';
+import ModeLecture from '../../../components/ModeLecture.astro';
+import FriseHistoire from '../../../components/FriseHistoire.astro';
+import { FRISE_INTERNET_EN } from '../../../data/histoire-internet';
+import TesteToi from '../../../components/TesteToi.astro';
+import LienTraduit from '../../../components/LienTraduit.astro';
+
+// Faits sourcés : voir docs/sources/internet.md.
+const etapes = [
+  { ancre: 'frise', court: 'A century and a half of networks' },
+  { ancre: 'reseau', court: 'A network of networks' },
+  { ancre: 'noms', court: 'Names rather than numbers' },
+  { ancre: 'web', court: 'The web is not the internet' },
+  { ancre: 'ailleurs', court: 'The internet elsewhere' },
+  { ancre: 'bilan', court: 'Key points', pastille: '✓' },
+];
+---
+<Base
+  title="History of the internet"
+  description="From telegraph cables to 2Africa, from CYCLADES and ARPANET to the web and the Minitel: a world history of the internet, with the people it often forgets. A timeline you can filter by region, by theme and by women pioneers."
+>
+  <p class="tag" data-pagefind-ignore>History<EnConstruction /></p>
+  <h1>History of the internet</h1>
+  <MiseAJour date="2026-11-29" evolutif="submarine cables and who owns them" />
+  <p class="chapo seulement-debut">
+    The internet was not invented by one person, nor in one day, nor in a single country. It is a series of
+    ideas, cables and conventions that came from the United States, France, Korea, China, India, Brazil, Ghana,
+    Kenya… Browse the timeline, filter it, then discover the ideas that mattered.
+  </p>
+
+  <EnBref>
+    <p>
+      The internet has no single inventor: it is a series of ideas, cables and conventions, shared between teams
+      and countries. After an overall timeline, the module follows the ideas that mattered: connecting different
+      networks using packets, keeping a directory of names, then the web, which is only one service among others.
+      It ends far from the United States and Europe, and at the bottom of the oceans, because the internet is
+      also a worldwide, physical story.
+    </p>
+    <ol start="0">
+      <li><a href="#frise">A century and a half of networks</a>: what does the history of the internet show when you look at the whole world?</li>
+      <li><a href="#reseau">A network of networks</a>: how do you get different networks to talk to each other?</li>
+      <li><a href="#noms">Names rather than numbers</a>: how do you find a computer by its name?</li>
+      <li><a href="#web">The web is not the internet</a>: what is the difference between the web and the internet?</li>
+      <li><a href="#ailleurs">The internet elsewhere</a>: how did the internet reach Asia, Africa and Latin America, and which way does it travel?</li>
+    </ol>
+  </EnBref>
+
+  <div class="reglages" data-pagefind-ignore>
+    <SelecteurNiveau />
+    <ModeLecture />
+    <p class="tag" data-pagefind-ignore>Choose your level and how you want to read: you can change at any time.</p>
+  </div>
+
+  <Frise etapes={etapes} />
+
+  <!-- Étape 0 -->
+  <Etape numero={0} titre="A century and a half of networks" ancre="frise">
+    <div slot="observer">
+      <p>
+        Choose a region, then a theme, and watch the counter: how many events are still shown? Tick “only the
+        women pioneers” to see the women who ran the directory, the names or the switches. Notice that every date
+        gives its source, for you to open and check.
+      </p>
+    </div>
+    <FriseHistoire slot="animation" donnees={FRISE_INTERNET_EN} id="internet" />
+    <p slot="decouverte">
+      About thirty dates, from the telegraph cables of 1858 to today’s giant cables. Filter them by region or by
+      theme, or show only the women pioneers. Every date has its source.
+    </p>
+    <p slot="curieux">
+      The best-known accounts are mostly about the United States and a few men. The timeline also shows France,
+      South Korea, China, India, Brazil, Ghana, Kenya, and women whose work still keeps the network running: the
+      directory, the names, the switches, the browser.
+    </p>
+    <p slot="retenir">
+      The history of the internet is not just about the United States and a few men. It runs through France, Asia,
+      Africa and Latin America, and through women whose work still keeps the network running.
+    </p>
+  </Etape>
+
+  <!-- Étape 1 -->
+  <Etape numero={1} titre="A network of networks" ancre="reseau">
+    <p slot="decouverte">
+      The internet is first of all a convention for getting different networks to talk to each other. Your data
+      travels in small packets, each with its own address: more like letters than a phone call. In the early 1970s,
+      in France, Louis Pouzin’s team built CYCLADES on this idea. In 1974, in the United States, Vint Cerf and
+      Bob Kahn drew on it to write the protocol that would become TCP/IP, the internet’s common language.
+    </p>
+    <div slot="curieux">
+      <p>
+        In the 1960s, Paul Baran (RAND) studied a network with no centre, able to survive destruction. In
+        1966, Bob Taylor launched ARPANET so that researchers could share scarce computers. In the early 1970s, in
+        France, Louis Pouzin’s team designed CYCLADES: the network simply carried independent packets,
+        “datagrams”, and it was the computers at both ends that checked that everything had arrived.
+      </p>
+      <p>
+        In 1974, Vint Cerf and Bob Kahn published a protocol for connecting different networks; their article cites
+        CYCLADES, and the December 1974 specification thanks three members of the French team. The protocol was
+        split into IP and TCP in 1981, and ARPANET switched to TCP/IP on 1 January 1983.
+      </p>
+    </div>
+    <p slot="ingenieur">
+      The module <LienTraduit href="/modules/entree-a-la-page/#voyage" fr="De l'Entrée à la page" en="From Enter to the page" /> shows
+      these packets in action. IP carries them from network to network with no guarantee; TCP, at both ends, numbers
+      them, asks again for the missing ones and puts them back in order.
+    </p>
+    <div slot="histoire">
+      <p>
+        CYCLADES did not survive: the French authorities stopped supporting it around 1979 and broke up the team.
+        The historians Andrew L. Russell and Valérie Schafer have devoted an article to this story, which won a
+        prize in 2016.
+      </p>
+    </div>
+    <p slot="mythes">
+      <strong>“The internet was created to withstand a nuclear attack.”</strong> Not ARPANET: the idea comes from
+      Paul Baran’s separate study. See the
+      <LienTraduit href="/vrai-ou-faux/internet-attaque-nucleaire/" fr="Vrai ou faux ?" en="True or false?" /> page on this claim.
+    </p>
+    <p slot="retenir">
+      The internet is a convention for connecting different networks. Data travels in independent packets, and it is
+      the computers at both ends that check that everything has arrived: an idea from CYCLADES, taken up by TCP/IP.
+    </p>
+  </Etape>
+
+  <!-- Étape 2 -->
+  <Etape numero={2} titre="Names rather than numbers" ancre="noms">
+    <p slot="decouverte">
+      Computers find each other by numbers, but you remember names. For years, the network’s directory fitted in a
+      single file, kept up to date in California by the team of Elizabeth “Jake” Feinler. In 1983, the file got too
+      big: the DNS was invented, a directory spread across many servers. That is where .com and .org come from.
+    </p>
+    <div slot="curieux">
+      <p>
+        From 1972 to 1989, at SRI (California), Elizabeth “Jake” Feinler’s team ran ARPANET’s information centre:
+        the directory, the registry of computer names (a simple file, HOSTS.TXT) and the first WHOIS service. In
+        1983, this file was “near the limit of manageability”: P. Mockapetris described the Domain Name System (DNS),
+        and the first domains (.com, .org, .edu…) were defined in 1984; the Internet Hall of Fame credits their
+        scheme to Feinler and her group.
+      </p>
+      <p>
+        In 1985, Radia Perlman published the spanning tree algorithm, which makes it possible to connect large
+        Ethernet networks without messages going round in circles.
+      </p>
+    </div>
+    <p slot="ingenieur">
+      The DNS shares out the directory: each domain manages its own names, and a server knows whom to ask for the
+      rest. The module <LienTraduit href="/modules/entree-a-la-page/#nom" fr="De l'Entrée à la page" en="From Enter to the page" /> follows
+      a DNS question step by step.
+    </p>
+    <p slot="mythes">
+      <strong>“Radia Perlman is the mother of the internet.”</strong> She rejects the nickname herself: nobody
+      invented the internet alone, and the title puts the emphasis on her gender rather than her work. In the same
+      way, Elizabeth Feinler did not “invent the DNS”: her team looked after the names before it existed, and
+      contributed to the domain scheme.
+    </p>
+    <p slot="retenir">
+      Computers find each other by numbers, but we remember names. The directory was first kept by hand, in a single
+      file; once it got too big, it was spread across many servers: that is the DNS.
+    </p>
+  </Etape>
+
+  <!-- Étape 3 -->
+  <Etape numero={3} titre="The web is not the internet" ancre="web">
+    <p slot="decouverte">
+      The web is made up of pages connected by links. The internet is the network that carries them, along with many other
+      things: your emails, your video calls, your games, your apps. The web was born in 1989-1990 at CERN, near
+      Geneva, imagined by Tim Berners-Lee with Robert Cailliau, on an internet that already existed. In France, the
+      Minitel, a small terminal connected to the phone line, had been offering an online service to the whole
+      country since 1983, but on a national, centralised network.
+    </p>
+    <div slot="curieux">
+      <p>
+        In 1989, at CERN, Tim Berners-Lee proposed a hypertext information system, which he still called “Mesh”. In
+        November 1990, with Robert Cailliau, he proposed the “WorldWideWeb” project; at the end of 1990, the first
+        server and the first browser were running. Nicola Pellow, a student on placement, wrote the line-mode
+        browser, which worked on any terminal. On 30 April 1993, CERN put the web’s software in the public domain.
+      </p>
+      <Illustration id="minitel-1" />
+      <p>
+        In France, the Minitel opened in 1983: an online service for the general public on the scale of a whole
+        country, ten years before the web. But it was a centralised, national system, not a network of networks. It
+        shut down on 30 June 2012.
+      </p>
+    </div>
+    <p slot="ingenieur">
+      The Minitel rested on three layers: the terminal (Minitel), the service (Télétel) and the data network
+      (Transpac, opened in 1978). The web, for its part, uses the internet as its transport: since CERN put its
+      software in the public domain, anyone can set up a server or write a browser.
+    </p>
+    <p slot="mythes">
+      <strong>“Tim Berners-Lee invented the internet.”</strong> He invented the web, in 1989-1990, on an internet
+      that already existed. And the first browser that could be used everywhere is Nicola Pellow’s.
+    </p>
+    <p slot="retenir">
+      The web is made up of pages connected by links; the internet is the network that carries them, along with many other
+      services. The web was born at CERN on an internet that already existed, and its software was put in the public
+      domain.
+    </p>
+  </Etape>
+
+  <!-- Étape 4 -->
+  <Etape numero={4} titre="The internet elsewhere" ancre="ailleurs">
+    <p slot="decouverte">
+      The history of the internet is not written only in the United States and Europe. In 1982, in South Korea,
+      Kilnam Chon’s team connected two cities with its own routers. In Ghana, Nii Quaynor’s company went online as
+      early as 1993. In Kenya, M-Pesa has let people send money by phone since 2007. And almost all the traffic between
+      continents goes through cables laid on the ocean floor.
+    </p>
+    <div slot="curieux">
+      <Illustration id="kilnam-chon" />
+      <p>
+        In May 1982, in South Korea, Kilnam Chon’s team connected two cities with its own routers: according to the
+        Internet Hall of Fame, the first TCP/IP network outside the United States and Europe. In Ghana, Nii
+        Quaynor’s company went online in 1993, and the country got a permanent connection in August 1995; Nii
+        Quaynor then chaired the first board of AFRINIC, the registry of IP addresses for Africa. In Kenya, M-Pesa
+        has let people send money by mobile phone since 2007.
+      </p>
+      <p>
+        In China, Wang Yunfeng’s team sent a first email to Germany in 1987, “Go beyond the Great Wall to the
+        World”; the country was fully connected to the internet on 20 April 1994, after Hu Qiheng approached the US
+        National Science Foundation. In India, the research network ERNET was born in 1986, and the state-owned
+        operator VSNL opened the internet to the general public on 15 August 1995. In Brazil, the first signals
+        reached the São Paulo research foundation in January 1991.
+      </p>
+      <p>
+        And almost everything goes through cables under the sea: according to TeleGeography, more than 99% of
+        intercontinental traffic (an estimate, not an exact measurement). So your message to the other side of the
+        world almost always travels under water. In February 2024, three cables cut in the Red Sea disrupted East
+        Africa.
+      </p>
+    </div>
+    <p slot="ingenieur">
+      The cables belong to consortiums of operators and, more and more, to the tech giants: as of 29 November 2026,
+      according to TeleGeography, content and cloud providers accounted for 75% of the capacity used in 2025.
+      Equiano (Google) landed in Lomé in 2022; the core of 2Africa (Meta, Orange, Vodafone, China Mobile, MTN…) was
+      completed in November 2025.
+    </p>
+    <div slot="histoire">
+      <p>
+        According to a study published in <em>Science</em> in 2016, M-Pesa may have lifted 194,000 Kenyan households
+        out of poverty, especially households headed by women. Other researchers dispute these results (2019). The
+        debate shows how hard it is to measure the effect of a technology on poverty.
+      </p>
+    </div>
+    <p slot="mythes">
+      <strong>“Korea was the second country connected to the internet.”</strong> The United Kingdom and Norway were
+      already using TCP/IP, and SDN, the Korean network, remained a national network until its first IP line to the
+      United States, in 1990. Kilnam Chon’s own words are “one of the first countries”. In the same way, Ghana is
+      not the first African country to be connected: South Africa was online before it.
+    </p>
+    <p slot="retenir">
+      The internet was also built in Korea, China, India, Ghana, Brazil and Kenya. And almost all the traffic
+      between continents goes through submarine cables, which belong more and more to the tech giants.
+    </p>
+  </Etape>
+
+  <section class="final" id="bilan" data-ecran aria-labelledby="titre-final">
+    <h2 id="titre-final">Key points</h2>
+    <ol class="questions">
+      <li><strong>Nobody invented the internet alone.</strong> It is a series of ideas shared between teams and countries.</li>
+      <li><strong>A network of networks</strong>, where packets travel and the two ends make things reliable.</li>
+      <li><strong>Names and directories</strong>, first kept by hand, then shared out by the DNS.</li>
+      <li><strong>The web is not the internet</strong>: it is one service among others.</li>
+      <li><strong>A worldwide, physical story</strong>, made of cables, registries and uses all over the planet.</li>
+    </ol>
+    <p>
+      The <LienTraduit href="/vrai-ou-faux/" fr="Vrai ou faux ?" en="True or false?" /> pages return to the nuclear attack and
+      other common misconceptions.
+    </p>
+
+  <TesteToi slug="histoire-internet" />
+
+  <Sources
+    verifie="2026-11-29"
+    sources={[
+      { auteur: 'B. Leiner, V. Cerf, D. Clark, R. Kahn et al.', titre: 'A Brief History of the Internet (Internet Society)', url: 'https://www.internetsociety.org/internet/history-internet/brief-history-internet/', archive: 'https://web.archive.org/web/20261218060113/https://www.internetsociety.org/internet/history-internet/brief-history-internet/', type: 'primaire', annee: 1997, langue: 'en' },
+      { auteur: 'P. Baran', titre: 'On Distributed Communications (RAND RM-3420)', url: 'https://www.rand.org/pubs/research_memoranda/RM3420.html', archive: 'https://web.archive.org/web/20261124062651/https://www.rand.org/pubs/research_memoranda/RM3420.html', type: 'primaire', annee: 1964, langue: 'en' },
+      { auteur: 'J. Pelkey', titre: 'Interview of Robert W. “Bob” Taylor (Computer History Museum)', url: 'https://archive.computerhistory.org/resources/access/text/2017/12/102738691-05-01-acc.pdf', archive: 'https://web.archive.org/web/20260309022642/https://archive.computerhistory.org/resources/access/text/2017/12/102738691-05-01-acc.pdf', type: 'primaire', annee: 1988, langue: 'en' },
+      { auteur: 'C. Marinica, M. Shapiro', titre: 'Du datagramme à la gouvernance de l’Internet. Entretien avec Louis Pouzin (from the datagram to internet governance: interview with Louis Pouzin; 1024 no. 6)', url: 'https://1024.socinfo.fr/2015/07/1024_6_2015_59.pdf', archive: 'https://web.archive.org/web/20251119033909/https://1024.socinfo.fr/2015/07/1024_6_2015_59.pdf', type: 'primaire', annee: 2015 },
+      { auteur: 'A. L. Russell, V. Schafer', titre: 'In the Shadow of ARPANET and Internet: Louis Pouzin and the Cyclades Network in the 1970s (Technology and Culture 55-4), abstract page', url: 'https://doi.org/10.1353/tech.2014.0096', type: 'recherche', annee: 2014, langue: 'en' },
+      { auteur: 'V. Cerf, R. Kahn', titre: 'A Protocol for Packet Network Intercommunication (IEEE Trans. Comm. 22-5)', url: 'https://www.cs.princeton.edu/courses/archive/fall06/cos561/papers/cerf74.pdf', archive: 'https://web.archive.org/web/20261118175035/https://www.cs.princeton.edu/courses/archive/fall06/cos561/papers/cerf74.pdf', type: 'primaire', annee: 1974, langue: 'en' },
+      { auteur: 'V. Cerf, Y. Dalal, C. Sunshine', titre: 'RFC 675', url: 'https://www.rfc-editor.org/rfc/rfc675', archive: 'https://web.archive.org/web/20260417053448/https://www.rfc-editor.org/rfc/rfc675', type: 'primaire', annee: 1974, langue: 'en' },
+      { auteur: 'J. Postel', titre: 'RFC 801, NCP/TCP Transition Plan', url: 'https://www.rfc-editor.org/rfc/rfc801', archive: 'https://web.archive.org/web/20250129040805/https://www.rfc-editor.org/rfc/rfc801', type: 'primaire', annee: 1981, langue: 'en' },
+      { auteur: 'Internet Hall of Fame', titre: 'Elizabeth Feinler', url: 'https://www.internethalloffame.org/inductee/elizabeth-feinler/', archive: 'https://web.archive.org/web/20261111052854/https://www.internethalloffame.org/inductee/elizabeth-feinler/', type: 'site', langue: 'en' },
+      { auteur: 'P. Mockapetris', titre: 'RFC 882, Domain Names – Concepts and Facilities', url: 'https://www.rfc-editor.org/rfc/rfc882.txt', archive: 'https://web.archive.org/web/20261025180247/https://www.rfc-editor.org/rfc/rfc882.txt', type: 'primaire', annee: 1983, langue: 'en' },
+      { auteur: 'J. Postel, J. Reynolds', titre: 'RFC 920, Domain Requirements', url: 'https://www.rfc-editor.org/rfc/rfc920', archive: 'https://web.archive.org/web/20260430111536/https://www.rfc-editor.org/rfc/rfc920', type: 'primaire', annee: 1984, langue: 'en' },
+      { auteur: 'R. Perlman', titre: 'An Algorithm for Distributed Computation of a Spanning Tree in an Extended LAN (SIGCOMM ’85)', url: 'https://prl.khoury.northeastern.edu/img/p-sigcomm-1985.pdf', archive: 'https://web.archive.org/web/20250328115152/https://prl.khoury.northeastern.edu/img/p-sigcomm-1985.pdf', type: 'primaire', annee: 1985, langue: 'en' },
+      { auteur: 'Intel Free Press', titre: 'Intel’s Radia Perlman: Don’t Call Her “Mother Of The Internet”', url: 'https://www.siliconvalleywatcher.com/intels-radia-perlman-dont-call-her-mother-of-the-internet/', archive: 'https://web.archive.org/web/20260822075224/https://www.siliconvalleywatcher.com/intels-radia-perlman-dont-call-her-mother-of-the-internet/', type: 'presse', annee: 2011, langue: 'en' },
+      { auteur: 'T. Berners-Lee', titre: 'Information Management: A Proposal (CERN)', url: 'https://www.w3.org/History/1989/proposal.html', archive: 'https://web.archive.org/web/20261128085115/https://www.w3.org/History/1989/proposal.html', type: 'primaire', annee: 1989, langue: 'en' },
+      { auteur: 'CERN', titre: 'A short history of the Web', url: 'https://home.cern/science/computing/the-birth-of-the-web/short-history-web/', archive: 'https://web.archive.org/web/20261123001652/https://home.cern/science/computing/the-birth-of-the-web/short-history-web/', type: 'site', langue: 'en' },
+      { auteur: 'WWW Project (CERN)', titre: 'Nicola Pellow', url: 'https://www.w3.org/History/19921103-hypertext/hypertext/WWW/People/Pellow.html', archive: 'https://web.archive.org/web/20261022211706/https://www.w3.org/History/19921103-hypertext/hypertext/WWW/People/Pellow.html', type: 'primaire', annee: 1992, langue: 'en' },
+      { auteur: 'T. Smith, F. Flückiger (CERN)', titre: 'Licensing the Web', url: 'https://home.cern/science/computing/the-birth-of-the-web/licensing-web/', archive: 'https://web.archive.org/web/20261113081919/https://home.cern/science/computing/the-birth-of-the-web/licensing-web/', type: 'site', langue: 'en' },
+      { auteur: 'L. Laborie', titre: 'Jalons de la télématique et du Minitel en France jusqu’en 1985 (milestones of telematics and the Minitel in France up to 1985; Univ. Bordeaux Montaigne)', url: 'https://resendem.u-bordeaux-montaigne.fr/IMG/pdf/Chronologie_telematique_France.pdf', type: 'recherche', annee: 2012 },
+      { auteur: 'D. Hardy', titre: 'Minitel et annuaire électronique (the Minitel and the electronic phone directory; Encyclopædia Universalis)', url: 'https://www.universalis.fr/encyclopedie/minitel-et-annuaire-electronique/', archive: 'https://web.archive.org/web/20261029203727/https://www.universalis.fr/encyclopedie/minitel-et-annuaire-electronique/', type: 'site' },
+      { auteur: 'K. Chon et al.', titre: 'A History of Computer Networking and the Internet in Korea (IEEE Communications Magazine 51-2)', url: 'https://doi.org/10.1109/MCOM.2013.6461175', type: 'primaire', annee: 2013, langue: 'en' },
+      { auteur: 'Internet Hall of Fame', titre: 'Asian Internet Traces Roots To Kilnam Chon', url: 'https://www.internethalloffame.org/2012/06/26/asian-internet-traces-roots-kilnam-chon/', archive: 'https://web.archive.org/web/20261111065357/https://www.internethalloffame.org/2012/06/26/asian-internet-traces-roots-kilnam-chon/', type: 'site', annee: 2012, langue: 'en' },
+      { auteur: 'W. Tevie, N. N. Quaynor, A. Bulley', titre: 'Development of the Internet in Ghana (INET’96, archive)', url: 'http://web.archive.org/web/20180301012959/http://www.isoc.org/inet96/proceedings/g6/g6_4.htm', type: 'primaire', annee: 1996, langue: 'en' },
+      { auteur: 'Internet Hall of Fame', titre: 'Nii Quaynor', url: 'https://www.internethalloffame.org/inductee/nii-quaynor/', archive: 'https://web.archive.org/web/20261111052944/https://www.internethalloffame.org/inductee/nii-quaynor/', type: 'site', langue: 'en' },
+      { auteur: 'Hu Qiheng', titre: 'The Introduction of the Internet into China and International Cooperation in Science and Technology (speech, 2009, archived by KIT)', url: 'https://www.informatik.kit.edu/downloads/HuQiheng-Spoeech_on_ChineseInternet-Beijing.23Jul2009.pdf', archive: 'https://web.archive.org/web/20240416032315/https://www.informatik.kit.edu/downloads/HuQiheng-Spoeech_on_ChineseInternet-Beijing.23Jul2009.pdf', type: 'primaire', annee: 2009, langue: 'en' },
+      { auteur: 'Research Matters', titre: 'The ERNET project: genesis of the internet in India', url: 'https://researchmatters.in/article/ernet-project-genesis-internet-india', archive: 'https://web.archive.org/web/20251111195955/https://researchmatters.in/article/ernet-project-genesis-internet-india', type: 'presse', langue: 'en' },
+      { auteur: 'B. K. Syngal, S. Deb', titre: 'Telecom Man (excerpt published by ThePrint)', url: 'https://theprint.in/pageturner/excerpt/how-vsnl-launched-internet-services-in-india-in-1995-when-even-china-hadnt/361722/', archive: 'https://web.archive.org/web/20260310102648/https://theprint.in/pageturner/excerpt/how-vsnl-launched-internet-services-in-india-in-1995-when-even-china-hadnt/361722/', type: 'primaire', annee: 2020, langue: 'en' },
+      { auteur: 'M. de Oliveira (Pesquisa FAPESP)', titre: 'The internet’s early days', url: 'https://revistapesquisa.fapesp.br/en/the-internets-early-days/', archive: 'https://web.archive.org/web/20260818020457/https://revistapesquisa.fapesp.br/en/the-internets-early-days/', type: 'presse', annee: 2011, langue: 'en' },
+      { auteur: 'N. Hughes, S. Lonie', titre: 'M-PESA: Mobile Money for the “Unbanked” (Innovations 2-1/2)', url: 'https://ideas.repec.org/a/tpr/inntgg/v2y2007i1-2p63-81.html', archive: 'https://web.archive.org/web/20241222115000/https://ideas.repec.org/a/tpr/inntgg/v2y2007i1-2p63-81.html', type: 'primaire', annee: 2007, langue: 'en' },
+      { auteur: 'T. Suri, W. Jack', titre: 'The long-run poverty and gender impacts of mobile money (Science 354)', url: 'https://www.findevgateway.org/paper/2016/12/long-run-poverty-and-gender-impacts-mobile-money', archive: 'https://web.archive.org/web/20260717114326/https://www.findevgateway.org/paper/2016/12/long-run-poverty-and-gender-impacts-mobile-money', type: 'recherche', annee: 2016, langue: 'en' },
+      { auteur: 'M. Bateman, M. Duvendack, N. Loubere', titre: 'Contesting Suri and Jack’s M-Pesa findings published in Science (Review of African Political Economy 46)', url: 'https://ueaeprints.uea.ac.uk/id/eprint/71521/1/Accepted_Manuscript.pdf', archive: 'https://web.archive.org/web/20260430153107/https://ueaeprints.uea.ac.uk/id/eprint/71521/1/Accepted_Manuscript.pdf', type: 'recherche', annee: 2019, langue: 'en' },
+      { auteur: 'A. Mauldin (TeleGeography)', titre: 'Do Submarine Cables Account For Over 99% of Intercontinental Data Traffic?', url: 'https://resources.telegeography.com/2023-mythbusting-part-3', archive: 'https://web.archive.org/web/20261122110145/https://resources.telegeography.com/2023-mythbusting-part-3', type: 'primaire', annee: 2023, langue: 'en' },
+      { auteur: 'A. Mauldin (TeleGeography)', titre: 'Connecting the AI Revolution: Long-Haul Networks and Bandwidth Growth', url: 'https://resources.telegeography.com/ai-long-haul-networks-bandwidth-growth', archive: 'https://web.archive.org/web/20261028230257/https://resources.telegeography.com/ai-long-haul-networks-bandwidth-growth', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'N. Harrington, M. Cuddington (LINX)', titre: 'Misinformation in the Red Sea: Investigating Concurrent Failures', url: 'https://www.linx.net/wp-content/uploads/2024/11/Misinformation-in-the-Red-Sea-1.pdf', archive: 'https://web.archive.org/web/20261017164505/https://www.linx.net/wp-content/uploads/2024/11/Misinformation-in-the-Red-Sea-1.pdf', type: 'primaire', annee: 2024, langue: 'en' },
+      { auteur: 'D. Belson (Cloudflare)', titre: 'East African Internet connectivity again impacted by submarine cable cuts', url: 'https://blog.cloudflare.com/east-african-internet-connectivity-again-impacted-by-submarine-cable-cuts/', archive: 'https://web.archive.org/web/20260521171624/https://blog.cloudflare.com/east-african-internet-connectivity-again-impacted-by-submarine-cable-cuts/', type: 'primaire', annee: 2024, langue: 'en' },
+      { auteur: 'Telecom Egypt', titre: 'The Completion of 2Africa (press release)', url: 'https://ir.te.eg/en/CorporateNews/PressRelease/232/The-Completion-of-2Africa-A-Consortium-Milestone-for-Global-Connectivity', archive: 'https://web.archive.org/web/20260516131309/https://ir.te.eg/en/CorporateNews/PressRelease/232/The-Completion-of-2Africa-A-Consortium-Milestone-for-Global-Connectivity', type: 'primaire', annee: 2025, langue: 'en' },
+      { auteur: 'N. Gajria (Google)', titre: 'The Equiano subsea cable has arrived in Togo', url: 'https://blog.google/intl/en-africa/company-news/inside-google/the-equiano-subsea-cable-has-arrived-in/', archive: 'https://web.archive.org/web/20261121192305/https://blog.google/intl/en-africa/company-news/inside-google/the-equiano-subsea-cable-has-arrived-in/', type: 'primaire', annee: 2022, langue: 'en' },
+      { auteur: 'atlantic-cable.com', titre: 'Cable Timeline: Atlantic', url: 'https://atlantic-cable.com/Cables/CableTimeLine/atlantic.htm', archive: 'https://web.archive.org/web/20261006195808/https://atlantic-cable.com/Cables/CableTimeLine/atlantic.htm', type: 'site', langue: 'en' },
+    ]}
+  />
+  </section>
+</Base>
+
+<style>
+  .chapo { font-size: 1.15rem; max-width: var(--mesure); }
+  .reglages { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin: 2rem 0 2.5rem; }
+  .reglages .tag { margin: 0; }
+  .final { padding: 3.5rem 0 2rem; border-top: 1px solid var(--border); scroll-margin-top: 4.5rem; }
+  .final > p, .questions { max-width: var(--mesure); }
+  .questions li { margin-bottom: 0.5rem; }
+</style>

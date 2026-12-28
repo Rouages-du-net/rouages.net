@@ -61,4 +61,13 @@ export const ILLUSTRATIONS_EN: Record<string, { alt: string; legende: string }> 
     alt: 'Four cut sections of submarine cable standing upright, from the thickest (with steel armour) to the thinnest; in the centre of each you can see the tube that protects the fibres.',
     legende: 'Samples of submarine telecommunications cables: from double-armoured cable, laid near the coast, to the light cable used in deep water.',
   },
+  // Module « Histoire d'internet ».
+  'minitel-1': {
+    alt: 'A beige Minitel terminal: a small bulging cathode-ray screen on top of a fold-down keyboard with light-coloured keys.',
+    legende: 'A Minitel 1, the 1982 model, on display at La Défense, near Paris, in 2007.',
+  },
+  'kilnam-chon': {
+    alt: 'Kilnam Chon, balding, with glasses and a grey beard, sitting on a stool, laughs, microphone in hand.',
+    legende: 'Kilnam Chon, who was behind Asia’s first TCP/IP network (South Korea, 1982), at Daum’s DevOn conference in 2012. Cropped photo.',
+  },
 };

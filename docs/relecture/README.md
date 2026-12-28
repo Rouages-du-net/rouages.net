@@ -75,7 +75,7 @@ Temps total estimé : 23 h 11 pour 51 modules.
 | 8 | [Les IA qui agissent](ia-agir.md) | 3. SNT | 16 min | 2347 | 2 | 35 | 16 | — |
 | 9 | [Surveillance et vie privée](surveillance-vie-privee.md) | 3. SNT | 18 min | 2270 | 3 | 20 | 8 | — |
 | 10 | [Les IA qui créent](ia-creer.md) | 3. SNT | 21 min | 2979 | 3 | 37 | 58 | — |
-| 11 | [Histoire d’internet](histoire-internet.md) | 3. SNT | 22 min | 3837 | 1 | 35 | 37 | — |
+| 11 | [Histoire d’internet](histoire-internet.md) | 3. SNT | 22 min | 3837 | 1 | 36 | 37 | — |
 | 12 | [PageRank : les liens comme des votes](pagerank.md) | 3. SNT | 22 min | 3025 | 3 | 35 | 24 | — |
 | 13 | [Classer par les notes](classer-notes.md) | 3. SNT | 23 min | 2995 | 4 | 36 | 19 | — |
 | 14 | [Construire ensemble](construire-ensemble.md) | 3. SNT | 23 min | 3310 | 3 | 40 | 25 | — |

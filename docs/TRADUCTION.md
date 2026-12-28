@@ -130,6 +130,12 @@ ont leur version anglaise à côté, dans le même ordre (`TRAJET_EN`,
 page, le script avec `langueDocument()`. Les chiffres restent ceux du
 français, écrits à l'anglaise (`0.3 Wh`, `1,700 TWh`).
 
+Les frises d'histoire (`src/components/FriseHistoire.astro`) sont bilingues : la
+page anglaise passe au composant des données dont seuls les textes changent
+(`FRISE_INTERNET_EN`, tirée de `TEXTES_EN` dans `src/data/histoire-internet.ts`,
+clé : le champ `tri` de l'événement). Un événement ajouté sans texte anglais fait
+échouer la construction et `tests/unit/donnees.test.ts`.
+
 ## Parcours guidés
 
 `/en/paths/` et `/en/paths/<id>/` ne sont pas déclarés un par un : un parcours

@@ -218,3 +218,198 @@ export const EVENEMENTS: Evenement[] = [
 ];
 
 export const FRISE_INTERNET: DonneesFrise = { regions: REGIONS, themes: THEMES, evenements: EVENEMENTS };
+
+// ——— Version anglaise (page /en/modules/histoire-internet/) ———
+// Seuls les textes sont traduits ; dates, régions, thèmes, personnes et adresses
+// des sources viennent des événements ci-dessus. Clé : `tri` de l'événement
+// (unique). tests/unit/donnees.test.ts vérifie que rien ne manque.
+// Une source qui n'est pas en anglais est signalée dans son titre (« in French »).
+
+export const REGIONS_EN: Record<string, string> = {
+  'amerique-nord': 'North America',
+  'amerique-latine': 'Latin America',
+  europe: 'Europe',
+  asie: 'Asia',
+  afrique: 'Africa',
+  monde: 'Oceans and world',
+};
+
+export const THEMES_EN: Record<string, string> = {
+  reseaux: 'Networks and protocols',
+  noms: 'Names and directories',
+  web: 'Web and services',
+  infra: 'Cables and infrastructure',
+};
+
+export const TEXTES_EN: Record<number, { titre: string; texte: string; source: string }> = {
+  1858: {
+    titre: 'First transatlantic cable',
+    texte: 'A telegraph cable links Ireland to Newfoundland. It works, on and off, for only about three weeks.',
+    source: 'atlantic-cable.com, “1857-58 Atlantic Cable”',
+  },
+  1866: {
+    titre: 'A lasting transatlantic link',
+    texte: 'The ship Great Eastern lays the first transatlantic cable that keeps working; it lands at Heart’s Content (Newfoundland) on 27 July.',
+    source: 'IEEE / ETHW, “Landing of the Transatlantic Cable, 1866”',
+  },
+  1960: {
+    titre: 'A network that survives destruction',
+    texte: 'At RAND, Paul Baran studies a “distributed” network able to survive the destruction of some of its nodes. His work influences packet switching.',
+    source: 'P. Baran, On Distributed Communications (RAND RM-3420)',
+  },
+  1966: {
+    titre: 'The ARPANET project',
+    texte: 'At ARPA, Bob Taylor launches a network to connect communities of researchers and share scarce computers, not to withstand a nuclear attack.',
+    source: 'Interview of Bob Taylor (Computer History Museum, 1988)',
+  },
+  1971: {
+    titre: 'CYCLADES and the datagram',
+    texte: 'In France, Louis Pouzin’s team designs CYCLADES, one of the very first networks to make the computers, not the network, responsible for delivering data reliably. First demonstration in 1973.',
+    source: 'Interview with Louis Pouzin, 1024 no. 6 (Société informatique de France, 2015; in French)',
+  },
+  1972: {
+    titre: 'The ARPANET information centre',
+    texte: 'At SRI, Elizabeth “Jake” Feinler’s team runs the network’s directory and the registry of computer names, and creates the first WHOIS server.',
+    source: 'Internet Hall of Fame, “Elizabeth Feinler”',
+  },
+  1974: {
+    titre: 'Connecting different networks',
+    texte: 'Vint Cerf and Bob Kahn publish “A Protocol for Packet Network Intercommunication”, which cites CYCLADES. In December, RFC 675 thanks three members of the French team.',
+    source: 'RFC 675 (December 1974)',
+  },
+  1978: {
+    titre: 'Transpac',
+    texte: 'The French data network Transpac opens on 21 December. It will carry the Minitel, France’s home online terminal.',
+    source: 'Timeline of telematics in France (Univ. Bordeaux Montaigne; in French)',
+  },
+  1981: {
+    titre: 'IP and TCP split up',
+    texte: 'The protocol is divided in two: IP (RFC 791) carries the packets, TCP (RFC 793) makes delivery reliable.',
+    source: 'RFC 791, “Internet Protocol”',
+  },
+  1982: {
+    titre: 'Asia’s first TCP/IP network',
+    texte: 'In South Korea, in May, Kilnam Chon’s team connects Gumi and Seoul National University with its own TCP/IP routers: according to the Internet Hall of Fame, the first network to use this protocol outside the United States and Europe.',
+    source: 'Internet Hall of Fame, “Asian Internet Traces Roots To Kilnam Chon”',
+  },
+  1983: {
+    titre: 'ARPANET switches to TCP/IP',
+    texte: 'On 1 January, ARPANET moves from the old NCP protocol to TCP/IP. It is one step along the way, not “the birth of the internet”.',
+    source: 'J. Postel, RFC 801, “NCP/TCP Transition Plan”',
+  },
+  1983.1: {
+    titre: 'The Minitel opens',
+    texte: 'On 4 February, the electronic phone directory opens in Ille-et-Vilaine, in Brittany; the Télétel service goes nationwide in the autumn. An online service for the general public, but a centralised one: it is not a network of networks.',
+    source: 'D. Hardy, “Minitel et annuaire électronique”, Encyclopædia Universalis (in French)',
+  },
+  1983.2: {
+    titre: 'The DNS',
+    texte: 'The table of names kept by hand by the information centre is “near the limit of manageability”: Paul Mockapetris describes the Domain Name System.',
+    source: 'P. Mockapetris, RFC 882',
+  },
+  1984: {
+    titre: '.com, .org, .edu…',
+    texte: 'RFC 920 defines the first domains (.gov, .edu, .com, .mil, .org). The Internet Hall of Fame credits the scheme to Elizabeth Feinler and her group.',
+    source: 'J. Postel, J. Reynolds, RFC 920',
+  },
+  1985: {
+    titre: 'The spanning tree',
+    texte: 'Radia Perlman publishes the spanning tree algorithm, which makes it possible to extend Ethernet networks without loops.',
+    source: 'R. Perlman, SIGCOMM ’85 (PDF copy)',
+  },
+  1986: {
+    titre: 'ERNET, India’s research network',
+    texte: 'India’s Department of Electronics and the United Nations Development Programme launch ERNET, which connects major institutes (IISc, five IITs…). In 1992, it becomes the country’s first internet service provider. Chandrika Shridhar works there from 1986 to 2016.',
+    source: 'Research Matters, “The ERNET project: genesis of the internet in India”',
+  },
+  1987: {
+    titre: 'China’s first email',
+    texte: 'In September, Wang Yunfeng’s team sends an email from Beijing to Karlsruhe University (Germany), entitled “Go beyond the Great Wall to the World”: the first sent from a Chinese computer network. The .cn domain is at first run from Karlsruhe.',
+    source: 'Hu Qiheng, “The Introduction of the Internet into China…” (2009 speech, KIT)',
+  },
+  1988: {
+    titre: 'Optical fibre crosses the Atlantic',
+    texte: 'TAT-8, laid by AT&T, BT and France Télécom, is the first transatlantic fibre-optic cable.',
+    source: 'atlantic-cable.com, “Cable Timeline: Atlantic”',
+  },
+  1989: {
+    titre: 'A proposal at CERN',
+    texte: 'Tim Berners-Lee proposes a hypertext system for managing information. The name “World Wide Web” isn’t in it yet: he calls it “Mesh”.',
+    source: 'T. Berners-Lee, “Information Management: A Proposal”',
+  },
+  1990: {
+    titre: 'The first web server',
+    texte: 'On 12 November, Berners-Lee and Robert Cailliau propose the WorldWideWeb project. At the end of 1990, the first server and the first browser are running at CERN.',
+    source: 'CERN, “A short history of the Web”',
+  },
+  1990.5: {
+    titre: 'A browser for every terminal',
+    texte: 'Nicola Pellow, a student on placement at CERN, writes the line-mode browser, which works on any terminal: available at CERN in March 1991.',
+    source: 'WWW Project (CERN), “Nicola Pellow” page (1992)',
+  },
+  1991: {
+    titre: 'Brazil on the internet',
+    texte: 'In January, the first internet signals reach FAPESP, the research foundation of the state of São Paulo, over a line to Fermilab (United States). Demi Getschko’s team had first connected the São Paulo academic network to BITNET in 1989.',
+    source: 'M. de Oliveira, “The internet’s early days”, Pesquisa FAPESP no. 180 (2011)',
+  },
+  1993.3: {
+    titre: 'The web’s software in the public domain',
+    texte: 'On 30 April, CERN puts the line-mode browser, the server and the code library in the public domain.',
+    source: 'CERN, “Licensing the Web”',
+  },
+  1993.5: {
+    titre: 'Ghana goes online',
+    texte: 'Nii Quaynor’s company first connects by dialling in at intervals (1993); in August 1995, Ghana gets a permanent connection, among the first countries in sub-Saharan Africa.',
+    source: 'W. Tevie, N. N. Quaynor, A. Bulley, “Development of the Internet in Ghana” (INET’96)',
+  },
+  1994: {
+    titre: 'China fully connected',
+    texte: 'On 20 April, Beijing’s NCFC network is connected to the internet with all its functions, after Hu Qiheng, the director of its committee, approached the US National Science Foundation. The server for the .cn domain moves to China the same year.',
+    source: 'Hu Qiheng, “The Introduction of the Internet into China…” (2009 speech, KIT)',
+  },
+  1995.6: {
+    titre: 'Internet for the public in India',
+    texte: 'On 15 August, Independence Day, the state-owned operator VSNL opens internet access to the general public, first in five cities: Delhi, Bombay, Calcutta, Madras and Pune.',
+    source: 'B. K. Syngal & S. Deb, Telecom Man (excerpt published by ThePrint, 2020)',
+  },
+  2005: {
+    titre: 'A registry for Africa',
+    texte: 'AFRINIC, which allocates IP addresses in Africa, is recognised in April as the fifth regional internet registry.',
+    source: 'AFRINIC, “History”',
+  },
+  2007: {
+    titre: 'M-Pesa',
+    texte: 'In Kenya, in March, Safaricom launches money transfer by mobile phone, on a very large scale.',
+    source: 'N. Hughes & S. Lonie, “M-PESA: Mobile Money for the ‘Unbanked’”',
+  },
+  2012: {
+    titre: 'The end of the Minitel',
+    texte: 'The Minitel service shuts down on 30 June, after almost thirty years.',
+    source: 'D. Hardy, “Minitel et annuaire électronique”, Encyclopædia Universalis (in French)',
+  },
+  2022: {
+    titre: 'Equiano reaches Lomé',
+    texte: 'The Equiano submarine cable, funded by Google, makes its first landing in Togo, on 18 March.',
+    source: 'Google, “The Equiano subsea cable has arrived in Togo”',
+  },
+  2024: {
+    titre: 'Cables cut in the Red Sea',
+    texte: 'On 24 February, three cables are damaged, very probably by the anchor of a cargo ship hit by a Houthi missile; East Africa is affected.',
+    source: 'LINX, “Misinformation in the Red Sea: Investigating Concurrent Failures”',
+  },
+  2025: {
+    titre: 'The core of 2Africa',
+    texte: 'On 19 November, the core of the 2Africa cable (45,000 km, more than 33 countries) is completed; extensions are still under way.',
+    source: 'Telecom Egypt, “The Completion of 2Africa”',
+  },
+};
+
+export const FRISE_INTERNET_EN: DonneesFrise = {
+  regions: REGIONS_EN,
+  themes: THEMES_EN,
+  evenements: EVENEMENTS.map((e) => {
+    const en = TEXTES_EN[e.tri];
+    if (!en) throw new Error(`Événement sans texte anglais : « ${e.titre} » (TEXTES_EN, src/data/histoire-internet.ts).`);
+    return { ...e, titre: en.titre, texte: en.texte, source: { ...e.source, titre: en.source } };
+  }),
+};
