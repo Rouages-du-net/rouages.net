@@ -104,5 +104,24 @@ surveillance-vie-privee, ia-recommander, economie, ia-voir, couches.
   partie du point de programme (inspecter le code d'une page, traitement d'image
   « par programme », définition juridique de la donnée personnelle, tri sur
   tableur).
-- Restent sans fiche : compression, construire-ensemble, courriel, ia-agir,
-  ia-chercher, ia-creer, libre, ondes, savoirs.
+
+Complément du 28 décembre 2026 : dix fiches de plus, au même format, dans
+`src/data/activites-reseaux.ts` (cloud, compression, courriel, ondes) et
+`src/data/activites-ia-communs.ts` (construire-ensemble, libre, savoirs,
+ia-agir, ia-chercher, ia-creer). Les 22 modules reliés à la SNT ont donc leur
+fiche ; le test unitaire l'exige pour tout nouveau module relié à la SNT.
+
+- Toujours aucune nouvelle source. Chaque corrigé a été relu contre l'étape
+  citée du module, au niveau 🟡 ; les manipulations ont été faites dans chaque
+  labo cité avant d'être décrites.
+- Limites dites dans les remarques « À savoir » : pas d'espace de stockage à
+  manipuler (cloud), la compression seule parmi les étapes de l'image finale
+  (compression), pas de recherche de l'adresse IP vers le nom (courriel), pas
+  de réseaux filaires ni obsolètes (ondes), pas de contribution réelle à
+  OpenStreetMap (construire-ensemble), IHM peu traitée (ia-agir), « valeur d'un
+  bien » non définie (libre, ia-creer).
+- Contenus datés à vérifier avant la séance : affaires de droit d'auteur
+  (ia-creer), procédure contre Sci-Hub en Inde (savoirs), taxis sans conducteur
+  (ia-agir). La fiche « savoirs » ne donne aucune adresse de site illégal.
+- La feuille élève de chaque fiche tient sur une page A4 :
+  `tests/navigateur/impression.spec.ts` le vérifie sur le PDF.

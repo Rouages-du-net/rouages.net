@@ -17,6 +17,7 @@ export function getStaticPaths() {
 
 const { activite: a } = Astro.props as { activite: Activite };
 const fiche = ficheProf(a.slug)!;
+const verifie = a.verifie ?? VERIFIE_ACTIVITES;
 const module = `/modules/${a.slug}/`;
 const titres = titresEtapes(a.slug);
 ---
@@ -28,7 +29,7 @@ const titres = titresEtapes(a.slug);
   <div class="corrige">
     <p class="tag fil" data-pagefind-ignore><a href="/profs/">Coin des profs</a> · <a href={`/profs/${a.slug}/activite/`}>Séance</a> · Corrigé</p>
     <h1>Corrigé : {fiche.titre}</h1>
-    <MiseAJour date={VERIFIE_ACTIVITES} />
+    <MiseAJour date={verifie} />
     <p class="actions seulement-ecran" data-pagefind-ignore>
       <button type="button" class="bouton-imprimer" data-imprimer hidden>Imprimer le corrigé</button>
       <a href={`/profs/${a.slug}/activite/`}>Retour à la fiche d'activité</a>
@@ -49,7 +50,7 @@ const titres = titresEtapes(a.slug);
     </ol>
   </div>
 
-  <Sources sources={SOURCES_SNT} verifie={VERIFIE_ACTIVITES} />
+  <Sources sources={SOURCES_SNT} verifie={verifie} />
 </Base>
 
 <style>

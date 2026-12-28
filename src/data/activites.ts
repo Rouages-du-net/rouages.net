@@ -7,55 +7,20 @@
 //   une mise en commun et une trace écrite ;
 // - les labos cités existent (src/data/labos.ts) et appartiennent au module ;
 // - 4 à 6 questions, chacune renvoie à une étape du module et a son corrigé ;
-// - les points de programme visés sont recopiés de la fiche du module.
+// - les points de programme visés sont recopiés de la fiche du module ;
+// - chaque module relié à la SNT a sa fiche.
 // Le contenu des questions, des corrigés et des traces écrites vient du module
 // seul : aucun fait nouveau ici. Pour un fait, la source est dans le module.
 
-export type TypePhase = 'accroche' | 'manipulation' | 'mise-en-commun' | 'trace-ecrite';
+import { ACTIVITES_RESEAUX } from './activites-reseaux';
+import { ACTIVITES_IA_COMMUNS } from './activites-ia-communs';
+import { NIVEAU_CURIEUX, type Activite, type TypePhase } from './activites-types';
 
-export interface Phase {
-  type: TypePhase;
-  minutes: number;
-  titre: string;
-  /** Ce que fait l'enseignant·e, ce que font les élèves (texte simple). */
-  consignes: string[];
-  /** Labos utilisés (identifiants de src/data/labos.ts). */
-  labos?: string[];
-  /** Questions de la feuille élève traitées pendant la phase (numéros, à partir de 1). */
-  questions?: number[];
-}
-
-export interface QuestionEleve {
-  q: string;
-  /** Ancre de l'étape du module où se trouve la réponse. */
-  etape: string;
-  corrige: string;
-}
-
-export interface Activite {
-  slug: string;
-  /** Intitulés SNT visés, recopiés de la fiche du module (src/data/profs.ts). */
-  programme: string[];
-  /** Ce que les élèves savent faire à la fin de la séance. */
-  objectif: string;
-  prerequis: string[];
-  materiel: {
-    videoprojecteur: boolean;
-    postes: 'aucun' | 'un pour deux' | 'un par élève';
-    complement?: string;
-  };
-  deroule: Phase[];
-  questions: QuestionEleve[];
-  /** Trace écrite à recopier : reprise des encadrés « À retenir » du module. */
-  trace: string[];
-  prolongements: { texte: string; lien: string }[];
-  /** Remarque pour l'enseignant·e (limite du module par rapport au programme…). */
-  note?: string;
-}
+export type { Activite, Phase, QuestionEleve, TypePhase } from './activites-types';
 
 export const DUREE_SEANCE = 55;
 
-/** Date de vérification des fiches d'activité (contenu repris des modules à cette date). */
+/** Date de vérification des fiches d'activité (contenu repris des modules à cette date), sauf date propre à la fiche (`verifie`). */
 export const VERIFIE_ACTIVITES = '2026-12-25';
 
 export const LIBELLES_PHASES: Record<TypePhase, string> = {
@@ -64,8 +29,6 @@ export const LIBELLES_PHASES: Record<TypePhase, string> = {
   'mise-en-commun': 'Mise en commun',
   'trace-ecrite': 'Trace écrite',
 };
-
-const NIVEAU_CURIEUX = 'Niveau de lecture 🟡 « curieux » choisi en haut du module : certaines réponses sont dans ces paragraphes.';
 
 export const ACTIVITES: Activite[] = [
   {
@@ -1342,6 +1305,8 @@ export const ACTIVITES: Activite[] = [
       { texte: 'Le parcours « Préparer un cours de SNT »', lien: '/parcours/snt/' },
     ],
   },
+  ...ACTIVITES_RESEAUX,
+  ...ACTIVITES_IA_COMMUNS,
 ];
 
 export const activite = (slug: string) => ACTIVITES.find((a) => a.slug === slug);

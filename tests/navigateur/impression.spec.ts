@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { ACTIVITES } from '../../src/data/activites';
 
 // Version imprimable d'un module : encarts ouverts, animations remplacées par
 // leur version texte, navigation masquée, niveau choisi conservé, pied
@@ -54,3 +55,18 @@ test('une fiche d’activité s’imprime avec sa feuille élève, sans le corri
   expect(etat).toMatchObject({ entete: false, sources: false, saut: 'page', lignes: true, corrige: false });
   expect(etat.adresse).toContain('rouages.net');
 });
+
+// La feuille élève s'imprime sur une seule page A4, lignes de réponse et pied
+// d'impression compris : on la photocopie pour la classe.
+for (const { slug } of ACTIVITES) {
+  test(`la feuille élève tient sur une page A4 : ${slug}`, async ({ page }) => {
+    await page.goto(`/profs/${slug}/activite/`);
+    // On n'imprime que la feuille : ce qui précède sort sur d'autres pages.
+    await page.addStyleTag({
+      content: '@media print { .activite > :not(.feuille-eleve) { display: none !important; } .feuille-eleve { break-before: auto !important; } }',
+    });
+    const pdf = await page.pdf({ preferCSSPageSize: true });
+    const pages = pdf.toString('latin1').match(/\/Type\s*\/Page\b/g) ?? [];
+    expect(pages.length).toBe(1);
+  });
+}
