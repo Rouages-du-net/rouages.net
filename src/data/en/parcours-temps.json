@@ -76,7 +76,7 @@
     },
     "couches": {
       "titre": "Network layers: OSI and TCP/IP",
-      "mots": 1841,
+      "mots": 1838,
       "animations": 2,
       "etapes": {
         "pourquoi": {
@@ -116,12 +116,64 @@
         },
         "carte": {
           "titre": "Each layer on the site",
-          "mots": 344,
+          "mots": 341,
           "animations": 0
         },
         "bilan": {
           "titre": "Key points",
           "mots": 200,
+          "animations": 0
+        }
+      }
+    },
+    "courriel": {
+      "titre": "The journey of an email",
+      "mots": 1561,
+      "animations": 4,
+      "etapes": {
+        "envoyer": {
+          "titre": "Writing and sending",
+          "mots": 173,
+          "animations": 1
+        },
+        "mx": {
+          "titre": "Finding the recipient’s server",
+          "mots": 158,
+          "animations": 1
+        },
+        "transport": {
+          "titre": "From server to server",
+          "mots": 150,
+          "animations": 1
+        },
+        "preuves": {
+          "titre": "Proving who sends: SPF, DKIM, DMARC",
+          "mots": 178,
+          "animations": 1
+        },
+        "spam": {
+          "titre": "Spam and phishing",
+          "mots": 91,
+          "animations": 0
+        },
+        "relever": {
+          "titre": "Collecting your mail",
+          "mots": 80,
+          "animations": 0
+        },
+        "qui-lit": {
+          "titre": "Who can read your emails?",
+          "mots": 119,
+          "animations": 0
+        },
+        "histoire": {
+          "titre": "Who invented email?",
+          "mots": 109,
+          "animations": 0
+        },
+        "bilan": {
+          "titre": "Key points",
+          "mots": 187,
           "animations": 0
         }
       }
@@ -179,6 +231,53 @@
         "bilan": {
           "titre": "And if it doesn’t work?",
           "mots": 131,
+          "animations": 0
+        }
+      }
+    },
+    "gouvernance-technique": {
+      "titre": "Technical governance: who writes the network’s rules?",
+      "mots": 1534,
+      "animations": 7,
+      "etapes": {
+        "couches": {
+          "titre": "Who runs the internet?",
+          "mots": 126,
+          "animations": 1
+        },
+        "rfc": {
+          "titre": "RFCs: rules that ask for your opinion",
+          "mots": 144,
+          "animations": 1
+        },
+        "consensus": {
+          "titre": "No kings, no presidents, no votes",
+          "mots": 145,
+          "animations": 1
+        },
+        "salle": {
+          "titre": "Open to all… really?",
+          "mots": 154,
+          "animations": 1
+        },
+        "adresses": {
+          "titre": "Where does your IP address come from?",
+          "mots": 254,
+          "animations": 1
+        },
+        "racine": {
+          "titre": "Names and the root",
+          "mots": 147,
+          "animations": 1
+        },
+        "etats": {
+          "titre": "What about governments?",
+          "mots": 125,
+          "animations": 1
+        },
+        "bilan": {
+          "titre": "Key points",
+          "mots": 156,
           "animations": 0
         }
       }

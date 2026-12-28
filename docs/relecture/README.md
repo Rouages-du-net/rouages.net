@@ -75,7 +75,7 @@ Temps total estimé : 23 h 11 pour 51 modules.
 | 8 | [Les IA qui agissent](ia-agir.md) | 3. SNT | 16 min | 2347 | 2 | 35 | 16 | — |
 | 9 | [Surveillance et vie privée](surveillance-vie-privee.md) | 3. SNT | 18 min | 2270 | 3 | 20 | 8 | — |
 | 10 | [Les IA qui créent](ia-creer.md) | 3. SNT | 21 min | 2979 | 3 | 37 | 58 | — |
-| 11 | [Histoire d’internet](histoire-internet.md) | 3. SNT | 22 min | 3837 | 1 | 36 | 37 | — |
+| 11 | [Histoire d’internet](histoire-internet.md) | 3. SNT | 22 min | 3848 | 1 | 36 | 37 | — |
 | 12 | [PageRank : les liens comme des votes](pagerank.md) | 3. SNT | 22 min | 3025 | 3 | 35 | 24 | — |
 | 13 | [Classer par les notes](classer-notes.md) | 3. SNT | 23 min | 2995 | 4 | 36 | 19 | — |
 | 14 | [Construire ensemble](construire-ensemble.md) | 3. SNT | 23 min | 3310 | 3 | 40 | 25 | — |
@@ -85,7 +85,7 @@ Temps total estimé : 23 h 11 pour 51 modules.
 | 18 | [Les IA qui recommandent](ia-recommander.md) | 3. SNT | 28 min | 3955 | 4 | 41 | 50 | — |
 | 19 | [Savoirs : à qui appartient la connaissance ?](savoirs.md) | 3. SNT | 29 min | 4174 | 4 | 48 | 48 | — |
 | 20 | [Les couches du réseau : OSI et TCP/IP](couches.md) | 3. SNT | 32 min | 5543 | 2 | 46 | 32 | — |
-| 21 | [Le voyage d'un e-mail](courriel.md) | 3. SNT | 35 min | 5212 | 4 | 38 | 38 | — |
+| 21 | [Le voyage d'un e-mail](courriel.md) | 3. SNT | 35 min | 5218 | 4 | 39 | 38 | — |
 | 22 | [Faire tenir plus dans moins : la compression](compression.md) | 3. SNT | 39 min | 4983 | 7 | 52 | 30 | — |
 | 23 | [Se protéger : mots de passe, hameçonnage, chiffrement, mises à jour](se-proteger.md) | 3. SNT | 44 min | 5569 | 8 | 69 | 96 | — |
 | 24 | [Adresses IP et masques](adresses-ip.md) | 4. NSI, BTS SIO | 21 min | 2465 | 4 | 61 | 28 | — |
@@ -115,7 +115,7 @@ Temps total estimé : 23 h 11 pour 51 modules.
 | 48 | [Les IA qui classent](ia-classer.md) | 5. Le reste | 27 min | 3371 | 5 | 39 | 35 | — |
 | 49 | [La technique est-elle neutre ?](technique-neutre.md) | 5. Le reste | 27 min | 3671 | 4 | 27 | 15 | — |
 | 50 | [Les IA qui écrivent](ia-texte.md) | 5. Le reste | 34 min | 4295 | 6 | 45 | 38 | — |
-| 51 | [Gouvernance technique : qui écrit les règles du réseau ?](gouvernance-technique.md) | 5. Le reste | 43 min | 5711 | 7 | 60 | 111 | — |
+| 51 | [Gouvernance technique : qui écrit les règles du réseau ?](gouvernance-technique.md) | 5. Le reste | 43 min | 5711 | 7 | 61 | 111 | — |
 <!-- relecture:ordre:fin -->
 
 ## Les sections d'une grille
