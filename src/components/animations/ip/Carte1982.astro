@@ -2,7 +2,7 @@
 // « Tout internet sur une page » : la carte de l'internet du 25 février 1982,
 // redessinée (module « Adresses IP et masques », encart histoire des classes).
 // La topologie (quels réseaux, quelles passerelles, quelles adresses) vient de
-// la carte dessinée à la main par Jon Postel (ISI) ; la mise en page est la
+// la carte dessinée par Jon Postel (ISI) ; la mise en page est la
 // nôtre. Noms des réseaux : RFC 790 (septembre 1981). Classes : RFC 791.
 // Voir docs/sources/bases-ip.md, § « Carte de 1982 ».
 // Bilingue (src/i18n) : textes du balisage selon l'adresse de la page, textes
@@ -59,10 +59,14 @@ const PASSERELLES: Passerelle[] = [
 
 const parId = Object.fromEntries(RESEAUX.map((r) => [r.id, r]));
 // Position de l'étiquette d'adresse : au milieu de la liaison, juste au-dessus.
-// Liaison presque verticale : étiquette à droite du trait.
+// Liaison presque verticale : étiquette à droite du trait, ou à gauche si une
+// autre étiquette occupe déjà la droite.
+const A_GAUCHE = ['bbn4 rcc', 'ndre ndretiu'];
 const etiquette = (p: Passerelle, r: Reseau) =>
   Math.abs(r.x - p.x) < 20
-    ? { x: (p.x + r.x) / 2 + 5, y: (p.y + r.y) / 2 + 3, ancre: 'start' }
+    ? A_GAUCHE.includes(`${p.id} ${r.id}`)
+      ? { x: (p.x + r.x) / 2 - 5, y: (p.y + r.y) / 2 + 3, ancre: 'end' }
+      : { x: (p.x + r.x) / 2 + 5, y: (p.y + r.y) / 2 + 3, ancre: 'start' }
     : { x: (p.x + r.x) / 2, y: (p.y + r.y) / 2 - 4, ancre: 'middle' };
 const desc = t(
   `Carte redessinée de l'internet du 25 février 1982 : ${RESEAUX.length} réseaux et ${PASSERELLES.length} passerelles. ` +
@@ -107,9 +111,9 @@ const desc = t(
     </svg>
     <figcaption>
       {t(
-      <Fragment>Redessinée d'après la carte tracée à la main par Jon Postel le 25 février 1982. Ovales : réseaux, avec leur
+      <Fragment>Redessinée d'après la carte de Jon Postel datée du 25 février 1982. Ovales : réseaux, avec leur
       numéro ; rectangles : passerelles (on dirait aujourd'hui routeurs).</Fragment>,
-      <Fragment>Redrawn from the map drawn by hand by Jon Postel on 25 February 1982. Ovals: networks, with their
+      <Fragment>Redrawn from Jon Postel’s map dated 25 February 1982. Ovals: networks, with their
       number; rectangles: gateways (today we would say routers).</Fragment>,
       )}
     </figcaption>

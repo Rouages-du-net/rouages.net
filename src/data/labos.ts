@@ -89,7 +89,7 @@ export const LABOS: Labo[] = [
     "ancre": "masque",
     "numero": 2,
     "titre": "Le masque : où s'arrête le réseau",
-    "consigne": "<p> Bouge le curseur « Préfixe » ou clique sur /8, /16, /24… et regarde la frontière entre le vert (la partie réseau) et le jaune (la partie machine) se déplacer dans les bits. La troisième ligne, « ET = réseau », montre l'adresse du réseau obtenue bit à bit. Dans la liste en dessous, compare le nombre d'adresses et le nombre de machines : il en manque toujours deux, sauf pour /31 et /32. Tape aussi un masque faux, comme 255.0.255.0, dans le champ « Masque » pour voir pourquoi il est refusé. </p>",
+    "consigne": "<p> Bouge le curseur « Préfixe » ou clique sur /8, /16, /24… et regarde la frontière entre le vert (la partie réseau) et le jaune (la partie machine) se déplacer dans les bits. La troisième ligne, « ET = réseau », montre l'adresse du réseau obtenue bit à bit. Dans la liste en dessous, compare le nombre d'adresses et le nombre de machines : il en manque toujours deux, sauf pour /31, /32 et le cas à part du /0. Tape aussi un masque faux, comme 255.0.255.0, dans le champ « Masque » pour voir pourquoi il est refusé. </p>",
     "composants": [
       "Masque"
     ]
@@ -101,7 +101,7 @@ export const LABOS: Labo[] = [
     "ancre": "masque",
     "numero": 2,
     "titre": "L'internet en février 1982",
-    "consigne": "<p>À quoi ressemblait l'internet des classes ? Le 25 février 1982, Jon Postel le dessine en entier, à la main, sur une seule page. Parcours-la : chaque réseau y a son numéro de classe A.</p>",
+    "consigne": "<p>À quoi ressemblait l'internet des classes ? Le 25 février 1982, Jon Postel le dessine en entier sur une seule page. Parcours-la : chaque réseau y a son numéro de classe A.</p>",
     "composants": [
       "Carte1982"
     ],

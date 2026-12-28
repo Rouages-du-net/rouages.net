@@ -116,7 +116,7 @@ const t = traduire(langueDe(Astro.url));
       if (etape === 3) {
         dessiner(ecrireSansZeros(g).split(':'), z ?? undefined);
         if (!z) return t('On cherche une suite d’au moins deux groupes nuls… il n’y en a pas. Un seul groupe nul ne s’abrège pas avec « :: ».', 'Look for a run of at least two all-zero groups… there isn’t one. A single zero group is not shortened with “::”.');
-        return t(`La plus longue suite de groupes nuls compte ${z.longueur} groupes (du ${z.debut + 1}ᵉ au ${z.debut + z.longueur}ᵉ). S’il y a égalité, on prend la première.`, `The longest run of zero groups has ${z.longueur} groups (from group ${z.debut + 1} to group ${z.debut + z.longueur}). If there is a tie, take the first one.`);
+        return t(`La plus longue suite de groupes nuls compte ${z.longueur} groupes (du ${z.debut + 1}${z.debut === 0 ? 'er' : 'ᵉ'} au ${z.debut + z.longueur}ᵉ). S’il y a égalité, on prend la première.`, `The longest run of zero groups has ${z.longueur} groups (from group ${z.debut + 1} to group ${z.debut + z.longueur}). If there is a tie, take the first one.`);
       }
       dessiner(ecrireSansZeros(g).split(':'), z ?? undefined, true);
       const court = ecrireCourt(g);

@@ -40,6 +40,10 @@ describe('IPv4 et masques', () => {
     expect(nature(ip('239.255.255.255'))).toMatch(/multidiffusion/);
     expect(nature(ip('240.0.0.1'))).toMatch(/réservée/);
     expect(nature(ip('255.255.255.255'))).toMatch(/diffusion limitée/);
+    expect(nature(ip('198.18.0.1'))).toMatch(/tests de matériel/);
+    expect(nature(ip('198.20.0.1'))).toBeNull();
+    expect(nature(ip('192.0.0.1'))).toMatch(/usages techniques/);
+    expect(nature(ip('192.0.1.1'))).toBeNull();
     expect(nature(ip('8.8.8.8'))).toBeNull();
   });
 });
