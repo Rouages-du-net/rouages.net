@@ -1,6 +1,98 @@
 {
-  "genere_le": "2026-12-27T12:03:19.101Z",
+  "genere_le": "2026-12-28T09:42:11.203Z",
   "items": [
+    {
+      "titre": "☕️ Mistral AI a été brièvement piraté : des sandboxes Vibe touchées",
+      "lien": "https://next.ink/brief-article/mistral-ai-a-ete-brievement-pirate-des-sandboxes-vibe-touchees/",
+      "date": "2026-12-28T08:48:59.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-28T09:42:11.203Z"
+    },
+    {
+      "titre": "Starshield : SpaceX reconnaît avoir imposé des restrictions à l’armée ukrainienne",
+      "lien": "https://next.ink/275663/starshield-spacex-reconnait-avoir-impose-des-restrictions-a-larmee-ukrainienne/",
+      "date": "2026-12-28T08:08:23.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-28T09:42:11.203Z"
+    },
+    {
+      "titre": "MATCH Act : Donald Trump dit non à une loi qu’il va laisser passer",
+      "lien": "https://next.ink/275665/match-act-donald-trump-dit-non-a-une-loi-quil-va-laisser-passer/",
+      "date": "2026-12-28T06:53:27.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-28T09:42:11.203Z"
+    },
+    {
+      "titre": "Three of the best: RPKI",
+      "lien": "https://blog.apnic.net/2026/12/28/three-of-the-best-rpki-7/",
+      "date": "2026-12-27T22:45:00.000Z",
+      "extrait": "RPKI is now old enough to be examined rather than promoted. These three posts look at what it does to the routing system, who keeps it running, and what happens when the weak link is a person rather than a protocol.",
+      "source_id": "apnic-blog",
+      "source": "APNIC",
+      "themes": [
+        "reseau"
+      ],
+      "modules": [
+        "adresses-ip",
+        "gouvernance-technique"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-28T09:42:11.203Z"
+    },
+    {
+      "titre": "Agenda du Libre pour la semaine 53 de l'année 2026",
+      "lien": "https://linuxfr.org/news/agenda-du-libre-pour-la-semaine-53-de-l-annee-2026",
+      "date": "2026-12-27T15:58:07.000Z",
+      "extrait": "",
+      "source_id": "linuxfr",
+      "source": "LinuxFr.org",
+      "themes": [
+        "reseau"
+      ],
+      "modules": [
+        "linux"
+      ],
+      "langue": "fr",
+      "vu_le": "2026-12-28T09:42:11.203Z"
+    },
+    {
+      "titre": "Meeting the Moment: Building a Future Without Mass Surveillance",
+      "lien": "https://www.eff.org/deeplinks/2026/12/meeting-moment-building-future-without-mass-surveillance",
+      "date": "2026-12-27T11:48:05.000Z",
+      "extrait": "We live in a world where corporations and the government are constantly collecting information about us and developing new ways to extract even more of our data. In both the physical world and online, rapidly advancing…",
+      "source_id": "eff",
+      "source": "Electronic Frontier Foundation",
+      "themes": [
+        "libertes"
+      ],
+      "modules": [],
+      "langue": "en",
+      "vu_le": "2026-12-28T09:42:11.203Z"
+    },
     {
       "titre": "Meeting the Moment: Reclaiming Control of Your Data",
       "lien": "https://www.eff.org/deeplinks/2026/12/meeting-moment-consumer-privacy",
