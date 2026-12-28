@@ -53,7 +53,9 @@ const exemples = ['rouages.net', t('rouages.net/glossaire/', 'rouages.net/en/glo
 
   // Une suite de « mots » séparés par des points, la dernière partie en lettres
   // (une extension), éventuellement un port et un chemin.
-  const RE_DOMAINE = /^(?:[a-z0-9-]+\.)+[a-z]{2,}(?::\d+)?(?:[/?#].*)?$/i;
+  // Les lettres accentuées sont permises (café.fr) ; le navigateur les convertit.
+  const RE_DOMAINE = /^(?:[\p{L}\p{N}-]+\.)+\p{L}{2,}(?::\d+)?(?:[/?#].*)?$/iu;
+  const RE_IPV4 = /^(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)(?::\d+)?(?:[/?#].*)?$/;
   const RE_LOCAL = /^localhost(?::\d+)?(?:[/?#].*)?$/i;
 
   document.querySelectorAll<HTMLElement>('[data-barre]').forEach((racine) => {
@@ -80,7 +82,7 @@ const exemples = ['rouages.net', t('rouages.net/glossaire/', 'rouages.net/en/glo
         return;
       }
       const aSchema = /^[a-z][a-z0-9+.-]*:\/\//i.test(saisie);
-      const ressembleAdresse = aSchema || (!/\s/.test(saisie) && (RE_DOMAINE.test(saisie) || RE_LOCAL.test(saisie)));
+      const ressembleAdresse = aSchema || (!/\s/.test(saisie) && (RE_DOMAINE.test(saisie) || RE_LOCAL.test(saisie) || RE_IPV4.test(saisie)));
 
       if (!ressembleAdresse) {
         decision.textContent = t('🔎 Recherche', '🔎 Search');
@@ -94,9 +96,11 @@ const exemples = ['rouages.net', t('rouages.net/glossaire/', 'rouages.net/en/glo
         return;
       }
 
-      // Sans schéma, les navigateurs récents essaient d'abord HTTPS.
+      // Sans schéma, les navigateurs récents essaient d'abord HTTPS, sauf pour
+      // localhost et les adresses IP (Chromium Blog, 2021).
+      const ip = RE_IPV4.test(saisie.replace(/^[a-z][a-z0-9+.-]*:\/\//i, ''));
       const local = RE_LOCAL.test(saisie);
-      const avecSchema = aSchema ? saisie : `${local ? 'http' : 'https'}://${saisie}`;
+      const avecSchema = aSchema ? saisie : `${local || ip ? 'http' : 'https'}://${saisie}`;
       let url: URL;
       try {
         url = new URL(avecSchema);
@@ -111,10 +115,12 @@ const exemples = ['rouages.net', t('rouages.net/glossaire/', 'rouages.net/en/glo
       ligne(t('Chemin', 'Path'), url.pathname + url.search + url.hash);
       ligne(t('Adresse complète', 'Full address'), url.href);
       explication.textContent =
-        url.protocol === 'http:' && !local
+        ip
+          ? t("C'est déjà une adresse IP : pas besoin du DNS.", 'This is already an IP address: no need for the DNS.')
+          : url.protocol === 'http:' && !local
           ? t(
-              "Tu as demandé HTTP, sans chiffrement. Des navigateurs comme Chrome essaient quand même HTTPS d'abord ; si le site ne répond qu'en HTTP, la page s'affiche avec la mention « Non sécurisé ». Avec HSTS, le site impose HTTPS sans retour possible.",
-              'You asked for HTTP, without encryption. Browsers such as Chrome still try HTTPS first; if the site only answers over HTTP, the page is shown marked “Not secure”. With HSTS, the site enforces HTTPS with no way back.',
+              "Tu as demandé HTTP, sans chiffrement. Des navigateurs comme Chrome essaient quand même HTTPS d'abord ; si le site ne répond qu'en HTTP, le navigateur t'avertit, ou te demande ton accord avant d'ouvrir la page. Avec HSTS, le site impose HTTPS sans retour possible.",
+              'You asked for HTTP, without encryption. Browsers such as Chrome still try HTTPS first; if the site only answers over HTTP, the browser warns you, or asks for your permission before opening the page. With HSTS, the site enforces HTTPS with no way back.',
             )
           : local
             ? t('« localhost », c’est ta propre machine : pratique pour développer un site.', '“localhost” is your own machine: handy for building a website.')

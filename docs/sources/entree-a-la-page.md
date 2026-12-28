@@ -769,8 +769,8 @@ présente le sien) et `traceroute` (pas d'ICMP ni de datagrammes sortants).
 **`traceroute`, relevé par l'équipe le 22 décembre 2026** depuis une box d'un
 fournisseur d'accès français (`tracert` sous Windows, et `traceroute` sous WSL ;
 adresses et noms des premiers sauts non reproduits, car ils situent l'abonné·e) :
-la box, puis six routeurs de l'opérateur (noms en `…rbci.<opérateur>.net`, dont
-les abréviations évoquent des villes), puis uniquement des étoiles jusqu'au 30ᵉ
+la box, puis six routeurs de l'opérateur (noms dont les abréviations
+évoquent des villes), puis uniquement des étoiles jusqu'au 30ᵉ
 saut (Windows) ou au-delà du 34ᵉ (Linux), alors que le site répond. Les sondes
 ICMP (Windows) comme UDP (Linux) ne reçoivent plus de réponse après le réseau de
 l'opérateur. Destination : `109.234.166.10`, annoncée par l'AS 50474
@@ -782,9 +782,8 @@ Debian, sous WSL ; la version GNU inetutils installée d'abord ne connaît pas
 `-T`) : le saut 1 (passerelle virtuelle de WSL) répond, les sauts 2 à 8 restent
 muets, puis `109.234.166.10` (nom inverse `109-234-166-10.reverse.odns.fr`)
 répond au **9ᵉ saut**, en 62 à 71 ms. En recoupant avec `tracert` (box, puis
-six routeurs de l'opérateur), le chemin compte donc : WSL, box, six routeurs de
-l'opérateur, un routeur inconnu (8ᵉ saut, peut-être chez l'hébergeur ou un
-transitaire), le serveur. Les routeurs intermédiaires ne renvoient pas, ou pas
+six routeurs de l'opérateur), le compte y est : WSL (1), box (2), six routeurs
+de l'opérateur (3 à 8), le serveur (9). Les routeurs intermédiaires ne renvoient pas, ou pas
 jusqu'à WSL, de « Time Exceeded » pour ces sondes ; le temps mesuré sous WSL
 n'est pas comparable à celui de `tracert` (couche de virtualisation).
 
@@ -865,7 +864,8 @@ format Apache (`.htaccess`) », sans nommer le logiciel.
 Pages ouvertes le 14 décembre 2026 (User-Agent générique).
 
 - **Cloudflare**, « Cloudflare's forced withdrawal of 1.1.1.1 from Belgium »,
-  10 décembre 2026 **[lu]** : à partir du 2 janvier 2027, 1.1.1.1 répondra par
+  10 décembre 2026 **[lu]** (relu le 28/12/2026 : date repoussée au 9 janvier
+  2027) : à partir du 2 janvier 2027, 1.1.1.1 répondra par
   une erreur aux adresses IP géolocalisées en Belgique. Le tribunal de commerce
   francophone de Bruxelles, à la demande de DAZN et de The 12th Player, ordonne
   à Cloudflare, Google et Cisco de bloquer des sites via leurs résolveurs
@@ -885,3 +885,15 @@ Pages ouvertes le 14 décembre 2026 (User-Agent générique).
 Changement : l'encart « État au… » de l'étape « Le nom » mentionne Quad9 et le
 retrait belge, avec l'objectif des ayants droit et l'appel de Cloudflare.
 Aucune adresse de site visé n'est citée.
+
+## Contrôle avant relecture (28 décembre 2026)
+
+Sources rouvertes ce jour-là : RFC 9846 (TLS 1.3, juillet 2026, remplace la
+8446), RFC 9162 (remplace la 6962), billet de Cloudflare sur la Belgique (date
+repoussée au 9 janvier 2027), « HTTPS by default » (Google Security Blog : à
+partir de Chrome 154, accord demandé avant un site public sans HTTPS), Chromium
+Blog 2021 (les adresses IP tapées restent en HTTP par défaut), Internet Hall of
+Fame (Feinler : schéma .com, .edu, .gov… attribué à son équipe). Mesuré par
+`curl` : le site répond `content-encoding: br` quand le client l'accepte.
+Chiffres datés laissés tels quels : serveurs racine (2 046 au 28/11/2026) et
+Web Almanac. Non rouverts : atlantic-cable.com, ethw.org et Légifrance (403).

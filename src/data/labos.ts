@@ -822,7 +822,7 @@ export const LABOS: Labo[] = [
     "ancre": "retour",
     "numero": 7,
     "titre": "Le retour, et tout ce qui manque encore",
-    "consigne": "<p> Clique sur « Mesurer cette page maintenant ▶ » : ton navigateur compte les requêtes que cette page a vraiment faites, domaine par domaine. Compare avec la colonne de droite, une page web typique. Regarde surtout s'il y a des services « tiers », c'est-à-dire d'autres serveurs que celui du site. </p>",
+    "consigne": "<p> Clique sur « Mesurer cette page maintenant ▶ » : ton navigateur compte les requêtes que cette page a vraiment faites, domaine par domaine. Compare avec la colonne de droite, une page web typique. Regarde surtout s'il y a des services « tiers », c'est-à-dire fournis par d'autres que l'éditeur du site. </p>",
     "composants": [
       "CompteurRequetes"
     ]

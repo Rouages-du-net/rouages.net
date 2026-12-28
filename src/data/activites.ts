@@ -81,7 +81,7 @@ export const ACTIVITES: Activite[] = [
         titre: 'Le voyage des paquets (routage)',
         consignes: [
           "Envoyer un paquet et suivre la baisse du TTL à chaque routeur ; couper un lien et renvoyer un paquet.",
-          'Choisir la destination « À New York » et comparer les durées.',
+          'Choisir la destination « À New York » et relever la durée minimale de l’aller-retour.',
         ],
         labos: ['entree-a-la-page-voyage'],
         questions: [4, 5],
