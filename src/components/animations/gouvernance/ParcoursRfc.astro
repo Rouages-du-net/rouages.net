@@ -2,31 +2,34 @@
 // Animation « De l'idée à la norme » (module « Gouvernance technique »,
 // étape 1) : un brouillon avance pas à pas jusqu'à la RFC (RFC 2026,
 // RFC 6410). À chaque étape : qui décide. Données : src/data/gouvernance.ts.
-import { PARCOURS_RFC } from '../../../data/gouvernance';
+import { PARCOURS_RFC, PARCOURS_RFC_EN } from '../../../data/gouvernance';
+import { langueDe, traduire } from '../../../i18n';
+const t = traduire(langueDe(Astro.url));
+const parcours = t(PARCOURS_RFC, PARCOURS_RFC_EN);
 ---
 <div class="anim parcours-rfc" data-parcours-rfc>
   <div class="anim-repli">
     <ol>
-      {PARCOURS_RFC.map((p) => <li><strong>{p.etape}</strong> ({p.qui}) : {p.texte}</li>)}
+      {parcours.map((p) => <li><strong>{p.etape}</strong> ({p.qui}){t(' : ', ': ')}{p.texte}</li>)}
     </ol>
   </div>
 
   <div class="anim-scene" hidden>
     <div class="anim-cadre">
       <ol class="etapes" data-etapes aria-hidden="true">
-        {PARCOURS_RFC.map((p) => <li><span class="point"></span><span class="nom">{p.etape}</span></li>)}
+        {parcours.map((p) => <li><span class="point"></span><span class="nom">{p.etape}</span></li>)}
       </ol>
       <div class="document" data-doc aria-hidden="true">
-        <span class="entete" data-entete>draft-dupont-idee-00</span>
+        <span class="entete" data-entete>{t('draft-dupont-idee-00', 'draft-smith-idea-00')}</span>
         <span class="lignes"></span>
       </div>
       <p class="qui" data-qui></p>
       <p class="anim-legende" aria-live="polite"></p>
       <div class="anim-commandes">
-        <button type="button" data-action="precedent">◀ Précédent</button>
+        <button type="button" data-action="precedent">{t('◀ Précédent', '◀ Previous')}</button>
         <span class="anim-compteur"></span>
-        <button type="button" data-action="suivant">Suivant ▶</button>
-        <button type="button" data-action="recommencer">↺ Recommencer</button>
+        <button type="button" data-action="suivant">{t('Suivant ▶', 'Next ▶')}</button>
+        <button type="button" data-action="recommencer">{t('↺ Recommencer', '↺ Start again')}</button>
       </div>
     </div>
   </div>
@@ -34,16 +37,19 @@ import { PARCOURS_RFC } from '../../../data/gouvernance';
 
 <script>
   import { activerScene, pasAPas } from '../../../lib/pasapas';
-  import { PARCOURS_RFC } from '../../../data/gouvernance';
+  import { langueDocument, traduire } from '../../../i18n/navigateur';
+  import { PARCOURS_RFC, PARCOURS_RFC_EN } from '../../../data/gouvernance';
+  const t = traduire(langueDocument());
+  const parcours = t(PARCOURS_RFC, PARCOURS_RFC_EN);
 
   // Nom du document à chaque étape (nom fictif, format réel des brouillons).
   const ENTETES = [
-    'draft-dupont-idee-00',
-    'draft-ietf-groupe-idee-00',
-    'draft-ietf-groupe-idee-07',
-    'draft-ietf-groupe-idee-07',
-    'draft-ietf-groupe-idee-08',
-    'draft-ietf-groupe-idee-09',
+    t('draft-dupont-idee-00', 'draft-smith-idea-00'),
+    t('draft-ietf-groupe-idee-00', 'draft-ietf-group-idea-00'),
+    t('draft-ietf-groupe-idee-07', 'draft-ietf-group-idea-07'),
+    t('draft-ietf-groupe-idee-07', 'draft-ietf-group-idea-07'),
+    t('draft-ietf-groupe-idee-08', 'draft-ietf-group-idea-08'),
+    t('draft-ietf-groupe-idee-09', 'draft-ietf-group-idea-09'),
     'RFC 10123',
     'RFC 10123 · Proposed Standard',
   ];
@@ -54,15 +60,15 @@ import { PARCOURS_RFC } from '../../../data/gouvernance';
     const doc = racine.querySelector<HTMLElement>('[data-doc]')!;
     const entete = racine.querySelector<HTMLElement>('[data-entete]')!;
     const qui = racine.querySelector<HTMLElement>('[data-qui]')!;
-    pasAPas(racine, () => PARCOURS_RFC.length, (n) => {
-      const p = PARCOURS_RFC[n - 1];
+    pasAPas(racine, () => parcours.length, (n) => {
+      const p = parcours[n - 1];
       etapes.forEach((li, i) => {
         li.classList.toggle('passe', i < n);
         li.classList.toggle('ici', i === n - 1);
       });
       entete.textContent = ENTETES[n - 1];
       doc.classList.toggle('publie', n >= 7);
-      qui.textContent = `Qui décide : ${p.qui}.`;
+      qui.textContent = t(`Qui décide : ${p.qui}.`, `Who decides: ${p.qui}.`);
       return `${p.etape}. ${p.texte}`;
     });
   });

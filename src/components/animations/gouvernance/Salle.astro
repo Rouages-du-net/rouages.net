@@ -3,25 +3,30 @@
 // étape 2) : inscriptions par pays à trois réunions de l'IETF (Datatracker),
 // et enquête communautaire 2025 (genre, régions, secteurs ; réponses
 // déclaratives). Données : src/data/gouvernance.ts.
-import { REUNIONS, ENQUETE_2025 } from '../../../data/gouvernance';
-const pc = (n: number) => n.toLocaleString('fr-FR', { maximumFractionDigits: 1 });
+import { REUNIONS, REUNIONS_EN, ENQUETE_2025, ENQUETE_2025_EN } from '../../../data/gouvernance';
+import { langueDe, traduire } from '../../../i18n';
+const t = traduire(langueDe(Astro.url));
+const reunions = t(REUNIONS, REUNIONS_EN);
+const enquete = t(ENQUETE_2025, ENQUETE_2025_EN);
+const pourcent = t(' %', '%');
+const pc = (n: number) => n.toLocaleString(t('fr-FR', 'en-GB'), { maximumFractionDigits: 1 });
 ---
 <div class="anim salle" data-salle>
   <div class="anim-repli">
     <ul>
-      {REUNIONS.map((r) => <li><strong>{r.nom}</strong> : {r.total} inscriptions, dont {r.pays.map(([p, n]) => `${p} ${n}`).join(', ')}.</li>)}
-      <li><strong>Enquête 2025</strong> : {ENQUETE_2025.genre.map(([k, v]) => `${k} ${pc(v)} %`).join(', ')} ; {ENQUETE_2025.regions.map(([k, v]) => `${k} ${pc(v)} %`).join(', ')} ; {ENQUETE_2025.secteurs.map(([k, v]) => `${k} ${pc(v)} %`).join(', ')}.</li>
+      {reunions.map((r) => <li><strong>{r.nom}</strong>{t(` : ${r.total} inscriptions, dont `, `: ${r.total.toLocaleString('en-GB')} registrations, including `)}{r.pays.map(([p, n]) => `${p} ${n}`).join(', ')}.</li>)}
+      <li><strong>{t('Enquête 2025', '2025 survey')}</strong>{t(' : ', ': ')}{enquete.genre.map(([k, v]) => `${k} ${pc(v)}${pourcent}`).join(', ')}{t(' ; ', '; ')}{enquete.regions.map(([k, v]) => `${k} ${pc(v)}${pourcent}`).join(', ')}{t(' ; ', '; ')}{enquete.secteurs.map(([k, v]) => `${k} ${pc(v)}${pourcent}`).join(', ')}.</li>
     </ul>
   </div>
 
   <div class="anim-scene" hidden>
     <div class="anim-cadre">
-      <label class="choix-vue">Afficher
+      <label class="choix-vue">{t('Afficher', 'Show')}
         <select data-vue>
-          {REUNIONS.map((r) => <option value={r.id}>Inscriptions : {r.nom}</option>)}
-          <option value="genre">Enquête 2025 : genre</option>
-          <option value="regions">Enquête 2025 : régions</option>
-          <option value="secteurs">Enquête 2025 : secteurs</option>
+          {reunions.map((r) => <option value={r.id}>{t('Inscriptions : ', 'Registrations: ')}{r.nom}</option>)}
+          <option value="genre">{t('Enquête 2025 : genre', '2025 survey: gender')}</option>
+          <option value="regions">{t('Enquête 2025 : régions', '2025 survey: regions')}</option>
+          <option value="secteurs">{t('Enquête 2025 : secteurs', '2025 survey: sectors')}</option>
         </select>
       </label>
       <ul class="barres" data-barres></ul>
@@ -33,9 +38,14 @@ const pc = (n: number) => n.toLocaleString('fr-FR', { maximumFractionDigits: 1 }
 
 <script>
   import { activerScene } from '../../../lib/pasapas';
-  import { REUNIONS, ENQUETE_2025 } from '../../../data/gouvernance';
+  import { langueDocument, traduire } from '../../../i18n/navigateur';
+  import { REUNIONS, REUNIONS_EN, ENQUETE_2025, ENQUETE_2025_EN } from '../../../data/gouvernance';
+  const t = traduire(langueDocument());
+  const reunions = t(REUNIONS, REUNIONS_EN);
+  const enquete = t(ENQUETE_2025, ENQUETE_2025_EN);
+  const pourcent = t(' %', '%');
 
-  const pc = (n: number) => n.toLocaleString('fr-FR', { maximumFractionDigits: 1 });
+  const pc = (n: number) => n.toLocaleString(t('fr-FR', 'en-GB'), { maximumFractionDigits: 1 });
 
   document.querySelectorAll<HTMLElement>('[data-salle]').forEach((racine) => {
     activerScene(racine);
@@ -46,24 +56,27 @@ const pc = (n: number) => n.toLocaleString('fr-FR', { maximumFractionDigits: 1 }
 
     function rendre() {
       const v = vue.value;
-      const reunion = REUNIONS.find((r) => r.id === v);
+      const reunion = reunions.find((r) => r.id === v);
       let lignes: [string, number, string][];
       if (reunion) {
-        lignes = reunion.pays.map(([p, n]) => [p, (n / reunion.total) * 100, `${n} (${pc((n / reunion.total) * 100)} %)`]);
+        lignes = reunion.pays.map(([p, n]) => [p, (n / reunion.total) * 100, `${n} (${pc((n / reunion.total) * 100)}${pourcent})`]);
         const autres = reunion.total - reunion.pays.reduce((s, [, n]) => s + n, 0);
-        lignes.push(['Autres pays', (autres / reunion.total) * 100, `${autres}`]);
-        note.textContent = `${reunion.total} inscriptions (sur place et à distance), selon le Datatracker de l’IETF.`;
+        lignes.push([t('Autres pays', 'Other countries'), (autres / reunion.total) * 100, `${autres}`]);
+        note.textContent = t(`${reunion.total} inscriptions (sur place et à distance), selon le Datatracker de l’IETF.`, `${pc(reunion.total)} registrations (on site and remote), according to the IETF Datatracker.`);
         const [p1, n1] = reunion.pays[0];
-        legende.textContent = `${reunion.nom} : le premier pays est ${p1}, avec ${pc((n1 / reunion.total) * 100)} % des inscriptions. Le lieu de la réunion change beaucoup qui vient.`;
+        legende.textContent = t(
+          `${reunion.nom} : le premier pays est ${p1}, avec ${pc((n1 / reunion.total) * 100)} % des inscriptions. Le lieu de la réunion change beaucoup qui vient.`,
+          `${reunion.nom}: the top country is ${p1 === 'United States' ? 'the United States' : p1}, with ${pc((n1 / reunion.total) * 100)}% of registrations. Where the meeting is held makes a big difference to who comes.`,
+        );
       } else {
-        const donnees = ENQUETE_2025[v as keyof typeof ENQUETE_2025];
-        lignes = donnees.map(([k, p]) => [k, p, `${pc(p)} %`]);
-        note.textContent = 'Enquête communautaire de l’IETF 2025 : réponses déclaratives des participant·es, pas un recensement.';
+        const donnees = enquete[v as keyof typeof ENQUETE_2025];
+        lignes = donnees.map(([k, p]) => [k, p, `${pc(p)}${pourcent}`]);
+        note.textContent = t('Enquête communautaire de l’IETF 2025 : réponses déclaratives des participant·es, pas un recensement.', 'IETF Community Survey 2025: self-reported answers from participants, not a census.');
         legende.textContent = v === 'genre'
-          ? 'Environ 9 % de femmes parmi les personnes qui ont répondu : « bien moins que la part des femmes dans l’informatique », reconnaissait l’IETF en 2023.'
+          ? t('Environ 9 % de femmes parmi les personnes qui ont répondu : « bien moins que la part des femmes dans l’informatique », reconnaissait l’IETF en 2023.', 'About 9% of the people who answered are women: “even lower than the percentage of women in the IT industry”, the IETF admitted in 2023.')
           : v === 'regions'
-            ? 'L’Europe et l’Amérique du Nord font plus des trois quarts des réponses ; l’Afrique et l’Amérique latine, environ 3 % chacune.'
-            : 'Plus de la moitié des participant·es viennent d’entreprises, même si chacun·e est censé·e parler en son nom propre.';
+            ? t('L’Europe et l’Amérique du Nord font plus des trois quarts des réponses ; l’Afrique et l’Amérique latine, environ 3 % chacune.', 'Europe and North America make up more than three quarters of the answers; Africa and Latin America, about 3% each.')
+            : t('Plus de la moitié des participant·es viennent d’entreprises, même si chacun·e est censé·e parler en son nom propre.', 'More than half of the participants come from companies, even though everyone is supposed to speak in their own name.');
       }
       barres.replaceChildren(...lignes.map(([nom, part, texte]) => {
         const li = document.createElement('li');

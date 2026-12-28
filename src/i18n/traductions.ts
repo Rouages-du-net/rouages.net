@@ -17,6 +17,8 @@ export const TRADUCTIONS: { fr: string; en: string }[] = [
   { fr: '/glossaire/', en: '/en/glossary/' },
   { fr: '/recherche/', en: '/en/search/' },
   { fr: '/modules/materialite/', en: '/en/modules/materialite/' },
+  { fr: '/modules/courriel/', en: '/en/modules/courriel/' },
+  { fr: '/modules/gouvernance-technique/', en: '/en/modules/gouvernance-technique/' },
   { fr: '/parcours/', en: '/en/paths/' },
 ];
 

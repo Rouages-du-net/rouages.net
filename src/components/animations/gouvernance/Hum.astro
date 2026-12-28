@@ -3,21 +3,29 @@
 // groupe de travail fictif choisit entre deux propositions. Illustration de
 // la RFC 7282 (P. Resnick, 2014) : le volume ne décide pas ; ce qui compte,
 // c'est qu'aucune objection ne reste sans réponse.
+import { langueDe, traduire } from '../../../i18n';
+const t = traduire(langueDe(Astro.url));
 ---
 <div class="anim hum" data-hum>
   <div class="anim-repli">
-    <ol>
+    {t(<ol>
       <li>La présidence demande de fredonner (« hum ») pour la proposition A, puis pour la B : A l'emporte nettement.</li>
       <li>Ce n'est pas un vote. La présidence demande : reste-t-il des objections ?</li>
       <li>Une personne objecte : A envoie les mots de passe en clair. Tant que l'objection n'a pas de réponse, il n'y a pas de consensus, même si la majorité préfère A.</li>
       <li>Le groupe corrige A : les mots de passe seront chiffrés. L'objection a reçu une réponse.</li>
       <li>Une personne préfère toujours B, par goût, sans nouvel argument. La présidence constate un consensus approximatif : pas l'unanimité, mais plus d'objection sans réponse.</li>
-    </ol>
+    </ol>, <ol>
+      <li>The chair asks people to hum for proposal A, then for proposal B: A clearly wins.</li>
+      <li>This is not a vote. The chair asks: are there any objections left?</li>
+      <li>One person objects: A sends passwords in the clear. As long as the objection has no answer, there is no consensus, even if the majority prefers A.</li>
+      <li>The group fixes A: passwords will be encrypted. The objection has been answered.</li>
+      <li>One person still prefers B, as a matter of taste, with no new argument. The chair finds that there is rough consensus: not unanimity, but no objection left unanswered.</li>
+    </ol>)}
   </div>
 
   <div class="anim-scene" hidden>
     <div class="anim-cadre">
-      <p class="question">Groupe de travail fictif : « Adopter la proposition A ou la B ? »</p>
+      <p class="question">{t('Groupe de travail fictif : « Adopter la proposition A ou la B ? »', 'Fictional working group: “Adopt proposal A or proposal B?”')}</p>
       <div class="jauges" aria-hidden="true">
         <div class="jauge"><span class="lettre">A</span><span class="barre"><span data-niveau="a"></span></span></div>
         <div class="jauge"><span class="lettre">B</span><span class="barre"><span data-niveau="b"></span></span></div>
@@ -26,10 +34,10 @@
       <p class="etat" data-etat></p>
       <p class="anim-legende" aria-live="polite"></p>
       <div class="anim-commandes">
-        <button type="button" data-action="precedent">◀ Précédent</button>
+        <button type="button" data-action="precedent">{t('◀ Précédent', '◀ Previous')}</button>
         <span class="anim-compteur"></span>
-        <button type="button" data-action="suivant">Suivant ▶</button>
-        <button type="button" data-action="recommencer">↺ Recommencer</button>
+        <button type="button" data-action="suivant">{t('Suivant ▶', 'Next ▶')}</button>
+        <button type="button" data-action="recommencer">{t('↺ Recommencer', '↺ Start again')}</button>
       </div>
     </div>
   </div>
@@ -37,13 +45,15 @@
 
 <script>
   import { activerScene, pasAPas } from '../../../lib/pasapas';
+  import { langueDocument, traduire } from '../../../i18n/navigateur';
+  const t = traduire(langueDocument());
 
   const ETAPES = [
-    { a: 80, b: 25, bulle: '« Hmmmmmm… » (pour A)   « hm… » (pour B)', etat: 'Pas encore de décision', texte: 'La présidence demande à la salle de fredonner (« hum ») pour A, puis pour B. A est nettement plus fort. On fredonne plutôt que lever la main : on entend la tendance sans compter les voix.' },
-    { a: 80, b: 25, bulle: '« Reste-t-il des objections ? »', etat: 'Pas encore de décision', texte: 'Ce n’est pas un vote : « Les hums ne devraient pas servir de votes », dit la RFC 7282. La présidence cherche autre chose : une objection qui n’aurait pas reçu de réponse.' },
-    { a: 80, b: 25, bulle: '« A envoie les mots de passe en clair ! »', etat: 'Pas de consensus : une objection sans réponse', texte: 'Une seule personne objecte, avec un argument technique. Même si la majorité préfère A, il n’y a pas de consensus tant que cette objection n’a pas de réponse. « L’absence de désaccord compte plus que l’accord. »' },
-    { a: 85, b: 20, bulle: '« A chiffrera les mots de passe. »', etat: 'Objection traitée', texte: 'Le groupe modifie A pour chiffrer les mots de passe. L’objection a été vraiment examinée, et elle a reçu une réponse : ici, une correction.' },
-    { a: 85, b: 10, bulle: '« Je préfère quand même B. »', etat: 'Consensus approximatif : A est adoptée', texte: 'Une personne préfère toujours B, par goût, sans nouvel argument. La présidence constate un « consensus approximatif » (rough consensus) : pas l’unanimité, qui donnerait un droit de veto à chacun, mais plus d’objection restée sans réponse.' },
+    { a: 80, b: 25, bulle: t('« Hmmmmmm… » (pour A)   « hm… » (pour B)', '“Hmmmmmm…” (for A)   “hm…” (for B)'), etat: t('Pas encore de décision', 'No decision yet'), texte: t('La présidence demande à la salle de fredonner (« hum ») pour A, puis pour B. A est nettement plus fort. On fredonne plutôt que lever la main : on entend la tendance sans compter les voix.', 'The chair asks the room to hum for A, then for B. A is clearly louder. People hum rather than raise their hands: you can hear the trend without counting votes.') },
+    { a: 80, b: 25, bulle: t('« Reste-t-il des objections ? »', '“Are there any objections left?”'), etat: t('Pas encore de décision', 'No decision yet'), texte: t('Ce n’est pas un vote : « Les hums ne devraient pas servir de votes », dit la RFC 7282. La présidence cherche autre chose : une objection qui n’aurait pas reçu de réponse.', 'This is not a vote: “Hums should not be used as votes”, says RFC 7282. The chair is looking for something else: an objection that has not been answered.') },
+    { a: 80, b: 25, bulle: t('« A envoie les mots de passe en clair ! »', '“A sends passwords in the clear!”'), etat: t('Pas de consensus : une objection sans réponse', 'No consensus: an unanswered objection'), texte: t('Une seule personne objecte, avec un argument technique. Même si la majorité préfère A, il n’y a pas de consensus tant que cette objection n’a pas de réponse. « L’absence de désaccord compte plus que l’accord. »', 'Just one person objects, with a technical argument. Even if the majority prefers A, there is no consensus as long as this objection has no answer. “Lack of disagreement is more important than agreement.”') },
+    { a: 85, b: 20, bulle: t('« A chiffrera les mots de passe. »', '“A will encrypt passwords.”'), etat: t('Objection traitée', 'Objection addressed'), texte: t('Le groupe modifie A pour chiffrer les mots de passe. L’objection a été vraiment examinée, et elle a reçu une réponse : ici, une correction.', 'The group changes A so that passwords are encrypted. The objection has been properly considered, and it has been answered: here, with a fix.') },
+    { a: 85, b: 10, bulle: t('« Je préfère quand même B. »', '“I still prefer B.”'), etat: t('Consensus approximatif : A est adoptée', 'Rough consensus: A is adopted'), texte: t('Une personne préfère toujours B, par goût, sans nouvel argument. La présidence constate un « consensus approximatif » (rough consensus) : pas l’unanimité, qui donnerait un droit de veto à chacun, mais plus d’objection restée sans réponse.', 'One person still prefers B, as a matter of taste, with no new argument. The chair finds that there is “rough consensus”: not unanimity, which would give everyone a veto, but no objection left unanswered.') },
   ];
 
   document.querySelectorAll<HTMLElement>('[data-hum]').forEach((racine) => {

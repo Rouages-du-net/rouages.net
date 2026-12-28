@@ -136,6 +136,9 @@ page anglaise passe au composant des données dont seuls les textes changent
 clé : le champ `tri` de l'événement). Un événement ajouté sans texte anglais fait
 échouer la construction et `tests/unit/donnees.test.ts`.
 
+`src/data/gouvernance.ts` suit la même règle (`COUCHES_EN`, `COUPER_EN`…) ; ses
+citations sont les phrases exactes des originaux anglais, pas des retraductions.
+
 ## Parcours guidés
 
 `/en/paths/` et `/en/paths/<id>/` ne sont pas déclarés un par un : un parcours

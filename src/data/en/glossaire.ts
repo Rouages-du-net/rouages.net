@@ -395,6 +395,95 @@ export const GLOSSAIRE_EN: Record<string, Entree> = {
     definition:
       'Transforming a message, using a key, so that it cannot be read by anyone who does not have the key.',
   },
+  // Module « Le voyage d’un e-mail ».
+  smtp: {
+    terme: 'SMTP',
+    definition:
+      'Simple Mail Transfer Protocol: the protocol that carries emails, from your email program to your outgoing server (port 587), then from server to server (port 25). It is not used to collect your mail: that is the job of IMAP or POP.',
+    voirAussi: ['mx', 'imap'],
+  },
+  mx: {
+    terme: 'MX record',
+    definition:
+      'An entry in the DNS that says which servers receive mail for a domain, each with a preference number: the lowest is tried first, the others are backups.',
+    voirAussi: ['dns', 'smtp'],
+  },
+  starttls: {
+    terme: 'STARTTLS',
+    definition:
+      'A command that switches a connection already open (SMTP, IMAP…) to TLS encryption. Between mail servers, it is often “opportunistic”: if the other side can’t do it, or if an attacker deletes the offer, the message goes in the clear.',
+    voirAussi: ['tls', 'smtp'],
+  },
+  spf: {
+    terme: 'SPF',
+    definition:
+      'Sender Policy Framework: a domain publishes in the DNS the list of machines allowed to send mail in its name. The check applies to the address on the envelope, not to the sender shown.',
+    voirAussi: ['dkim', 'dmarc'],
+  },
+  dkim: {
+    terme: 'DKIM',
+    definition:
+      'DomainKeys Identified Mail: the outgoing server signs each email with a secret key; the recipient checks the signature with the public key published in the DNS of the signing domain.',
+    voirAussi: ['spf', 'dmarc'],
+  },
+  dmarc: {
+    terme: 'DMARC',
+    definition:
+      'A rule published in the DNS by the domain of the sender shown: an email is only accepted as authentic if SPF or DKIM succeeds for that same domain. The domain also says what to do on failure (nothing, quarantine or reject).',
+    voirAussi: ['spf', 'dkim'],
+  },
+  imap: {
+    terme: 'IMAP and POP',
+    definition:
+      'Protocols for collecting your mail from the server. IMAP leaves messages on the server and keeps all your devices in sync; POP, which is older, downloads them, often deleting them from the server.',
+    voirAussi: ['smtp'],
+  },
+  spam: {
+    terme: 'Spam',
+    definition:
+      'An unsolicited message sent in bulk: advertising, scam, malware. Nearly half of the emails sent worldwide in 2025, according to the security company Kaspersky.',
+    voirAussi: ['hameconnage', 'faux-positif'],
+  },
+  'faux-positif': {
+    terme: 'False positive, false negative',
+    definition:
+      'The two errors of a yes/no classification. False positive: the system wrongly says “yes” (a real email filed as spam). False negative: it wrongly says “no” (spam that gets through). Reducing one often increases the other.',
+  },
+  'chiffrement-bout-en-bout': {
+    terme: 'End-to-end encryption',
+    definition:
+      'Only the sender and the recipient have the keys: the service that carries the messages cannot read them. It does, however, see metadata (who, when).',
+    voirAussi: ['chiffrement'],
+  },
+  // Module « Gouvernance technique ».
+  iana: {
+    terme: 'IANA',
+    definition:
+      'Internet Assigned Numbers Authority: the function that keeps the internet’s global lists (the DNS root, large blocks of IP addresses, protocol numbers). It grew out of Jon Postel’s notebook in the 1970s, and is performed today by PTI, a subsidiary of ICANN.',
+    voirAussi: ['icann', 'rir'],
+  },
+  rir: {
+    terme: 'Regional internet registry (RIR)',
+    definition:
+      'An organisation that assigns IP addresses in one region of the world: RIPE NCC (Europe, Middle East), APNIC (Asia-Pacific), ARIN (North America), LACNIC (Latin America and the Caribbean), AFRINIC (Africa). The rules there are written by the community, by consensus.',
+    voirAussi: ['adresse-ip', 'iana'],
+  },
+  w3c: {
+    terme: 'W3C',
+    definition:
+      'World Wide Web Consortium: an organisation founded in 1994 by Tim Berners-Lee, which publishes web standards (CSS, WCAG accessibility…). Unlike the IETF, it has members, mostly companies and universities.',
+  },
+  multipartite: {
+    terme: 'Multistakeholder model',
+    definition:
+      'A way of governing the internet in which companies, the technical community, civil society and governments discuss together, instead of governments deciding alone among themselves (the intergovernmental model, as at the UN).',
+  },
+  anycast: {
+    terme: 'Anycast',
+    definition:
+      'A technique where the same IP address is announced from many places: your request reaches the nearest server. The DNS root servers use it.',
+    voirAussi: ['serveur-racine', 'bgp'],
+  },
 };
 
 /** Entrée anglaise d'un terme ; un terme non traduit fait échouer la construction. */

@@ -80,4 +80,5 @@
 
 - [ ] Toutes les cases ci-dessus sont cochées (corrigées ou validées telles quelles).
 - [ ] Ton, lisibilité, accessibilité : critères communs de `docs/relecture/README.md` vérifiés.
+- [ ] Traduction anglaise (`src/pages/en/modules/gouvernance-technique.astro`, animations comprises, textes anglais de `src/data/gouvernance.ts`) relue par une personne anglophone : mêmes faits, mêmes sources, mêmes dates que le français (voir `docs/TRADUCTION.md`).
 - [ ] Module validé : ajouter `'gouvernance-technique': '<date>'` dans `src/data/relecture.ts`.

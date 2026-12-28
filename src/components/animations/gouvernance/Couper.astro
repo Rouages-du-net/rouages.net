@@ -3,14 +3,16 @@
 // étape 6) : des actions, on devine qui en a le pouvoir, la réponse cite
 // les faits (lettres de l'ICANN et du RIPE NCC en 2022, statuts de l'ICANN,
 // procédure du RIPE, « New IP » à l'UIT). Données : src/data/gouvernance.ts.
-import { COUPER } from '../../../data/gouvernance';
+import { COUPER, COUPER_EN } from '../../../data/gouvernance';
+import { langueDe, traduire } from '../../../i18n';
+const t = traduire(langueDe(Astro.url));
 ---
 <div class="anim couper" data-couper>
   <ul class="cartes">
-    {COUPER.map((c) => (
+    {t(COUPER, COUPER_EN).map((c) => (
       <li>
         <details>
-          <summary>{c.action} : qui peut le faire ?</summary>
+          <summary>{c.action}{t(' : qui peut le faire ?', ': who can do it?')}</summary>
           <p><strong>{c.reponse}.</strong> {c.texte}</p>
         </details>
       </li>

@@ -3,19 +3,22 @@
 // étape 0) : les couches d'internet empilées, de la fibre à l'accessibilité ;
 // on choisit une couche pour voir qui en écrit les règles et comment.
 // Données : src/data/gouvernance.ts.
-import { COUCHES } from '../../../data/gouvernance';
+import { COUCHES, COUCHES_EN } from '../../../data/gouvernance';
+import { langueDe, traduire } from '../../../i18n';
+const t = traduire(langueDe(Astro.url));
+const couches = t(COUCHES, COUCHES_EN);
 ---
 <div class="anim couches" data-couches>
   <div class="anim-repli">
     <dl>
-      {COUCHES.map((c) => <><dt>{c.nom} ({c.exemple})</dt><dd>{c.qui} {c.comment}</dd></>)}
+      {couches.map((c) => <><dt>{c.nom} ({c.exemple})</dt><dd>{c.qui} {c.comment}</dd></>)}
     </dl>
   </div>
 
   <div class="anim-scene" hidden>
     <div class="anim-cadre pile-et-fiche">
-      <div class="pile" role="group" aria-label="Couches d’internet, du haut vers le bas">
-        {COUCHES.map((c, i) => (
+      <div class="pile" role="group" aria-label={t('Couches d’internet, du haut vers le bas', 'Layers of the internet, from top to bottom')}>
+        {couches.map((c, i) => (
           <button type="button" class={`couche c${i}`} data-i={i} aria-pressed={i === 4 ? 'true' : 'false'}>
             <span class="nom">{c.nom}</span>
             <span class="ex">{c.exemple}</span>
@@ -24,8 +27,8 @@ import { COUCHES } from '../../../data/gouvernance';
       </div>
       <div class="fiche-couche">
         <h4 data-titre></h4>
-        <p><strong>Qui ?</strong> <span data-qui></span></p>
-        <p><strong>Comment ?</strong> <span data-comment></span></p>
+        <p><strong>{t('Qui ?', 'Who?')}</strong> <span data-qui></span></p>
+        <p><strong>{t('Comment ?', 'How?')}</strong> <span data-comment></span></p>
       </div>
     </div>
     <p class="anim-legende" aria-live="polite"></p>
@@ -34,7 +37,10 @@ import { COUCHES } from '../../../data/gouvernance';
 
 <script>
   import { activerScene } from '../../../lib/pasapas';
-  import { COUCHES } from '../../../data/gouvernance';
+  import { langueDocument, traduire } from '../../../i18n/navigateur';
+  import { COUCHES, COUCHES_EN } from '../../../data/gouvernance';
+  const t = traduire(langueDocument());
+  const couches = t(COUCHES, COUCHES_EN);
 
   document.querySelectorAll<HTMLElement>('[data-couches]').forEach((racine) => {
     activerScene(racine);
@@ -42,16 +48,16 @@ import { COUCHES } from '../../../data/gouvernance';
     const q = (s: string) => racine.querySelector<HTMLElement>(s)!;
     const legende = q('.anim-legende');
     const montrer = (i: number, annoncer: boolean) => {
-      const c = COUCHES[i];
+      const c = couches[i];
       boutons.forEach((b, j) => b.setAttribute('aria-pressed', String(i === j)));
-      q('[data-titre]').textContent = `${c.nom} : ${c.exemple}`;
+      q('[data-titre]').textContent = `${c.nom}${t(' : ', ': ')}${c.exemple}`;
       q('[data-qui]').textContent = c.qui;
       q('[data-comment]').textContent = c.comment;
       if (annoncer) legende.textContent = `${c.nom}. ${c.qui}`;
     };
     boutons.forEach((b) => b.addEventListener('click', () => montrer(Number(b.dataset.i), true)));
     montrer(4, false);
-    legende.textContent = 'Personne ne dirige tout internet : chaque couche a ses propres règles, écrites par des organisations différentes. Choisis une couche.';
+    legende.textContent = t('Personne ne dirige tout internet : chaque couche a ses propres règles, écrites par des organisations différentes. Choisis une couche.', 'Nobody runs the whole internet: each layer has its own rules, written by different organisations. Choose a layer.');
   });
 </script>
 

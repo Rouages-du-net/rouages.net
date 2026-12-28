@@ -7,9 +7,9 @@ import Rouage from '../../components/Rouage.astro';
 ---
 <Base
   title="The internet, computing and AI, gear by gear"
-  description="The internet, computing and AI explained with animations, without hiding the real technology. The English version has eight modules so far, from pressing Enter and how a computer works to network layers, IP addresses, radio waves the material side of digital technology and the history of the internet, and a guided path through the network’s layers."
+  description="The internet, computing and AI explained with animations, without hiding the real technology. The English version has ten modules so far, from pressing Enter and how a computer works to email, network layers, the history of the internet and who writes its rules, and two guided paths."
 >
-  <p class="tag" data-pagefind-ignore>English version · eight modules</p>
+  <p class="tag" data-pagefind-ignore>English version · ten modules</p>
   <h1>Les rouages du net <span class="sous-titre">(“the gears of the net”)</span></h1>
   <MiseAJour date="2026-12-24" />
 
@@ -101,6 +101,26 @@ import Rouage from '../../components/Rouage.astro';
     </p>
   </section>
 
+  <section class="carte" aria-labelledby="titre-module-courriel">
+    <Rouage class="rouage-carte" />
+    <h2 id="titre-module-courriel"><a href="/en/modules/courriel/">The journey of an email</a></h2>
+    <p>
+      From “Send” to the inbox: listen in on the conversation with your outgoing server, find the recipient’s server in
+      the DNS, watch the message being stamped along the way, then check who really sent it (SPF, DKIM, DMARC). Who can
+      read your emails? And who invented email? Nobody alone. Eight steps, the same three reading levels.
+    </p>
+  </section>
+
+  <section class="carte" aria-labelledby="titre-module-gouvernance-technique">
+    <Rouage class="rouage-carte" />
+    <h2 id="titre-module-gouvernance-technique"><a href="/en/modules/gouvernance-technique/">Technical governance: who writes the network’s rules?</a></h2>
+    <p>
+      Nobody runs the whole internet. Follow an idea until it becomes an RFC, decide without voting (by humming), see who is
+      in the room and who is missing, trace where your IP address comes from, and explore the 13 letters of the DNS root.
+      Then the big question: what about governments? Seven steps and an animation at every step.
+    </p>
+  </section>
+
   <p>
     <a href="/en/paths/">Guided paths</a>: modules and steps in an order where each one prepares the next. A path
     appears in English as soon as all of its modules are translated.
@@ -114,8 +134,8 @@ import Rouage from '../../components/Rouage.astro';
     was last checked. No ads, no cookies, no third-party resources.
   </p>
   <p>
-    The English version is growing: eight modules so far, enough for a whole <a href="/en/paths/">guided path</a>
-    through the network’s layers, and a <a href="/en/glossary/">glossary</a> of the words they use. Its examples stay those of the French original: some details (French regulators, site blocking
+    The English version is growing: ten modules so far, enough for two <a href="/en/paths/">guided paths</a>
+    (the internet in one hour, and the network’s layers), and a <a href="/en/glossary/">glossary</a> of the words they use. Its examples stay those of the French original: some details (French regulators, site blocking
     in France) are about France, and say so.
   </p>
   <p>

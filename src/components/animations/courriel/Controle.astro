@@ -7,66 +7,68 @@
 // RFC 7489 : un « pass » SPF ou DKIM ne compte que si son domaine correspond
 // au domaine du From: ; le destinataire peut tenir compte de p=reject, sans
 // y être obligé). Domaines et adresses d'exemple. Voir docs/sources/courriel.md.
+import { langueDe, traduire } from '../../../i18n';
+const t = traduire(langueDe(Astro.url));
 const SCENARIOS = {
   authentique: {
-    titre: 'Message authentique',
+    titre: t('Message authentique', 'Genuine message'),
     message: { from: 'Alex <alex@example.org>', enveloppe: 'alex@example.org', ip: '203.0.113.5', dkim: 'd=example.org' },
     etapes: [
-      { cle: 'spf', verdict: 'pass', texte: 'SPF : le serveur de Sam lit le domaine de l’enveloppe (example.org) et demande au DNS la liste des machines autorisées à envoyer pour lui : « v=spf1 ip4:203.0.113.0/24 -all ». L’adresse 203.0.113.5 en fait partie : pass.' },
-      { cle: 'dkim', verdict: 'pass', texte: 'DKIM : il va chercher dans le DNS la clé publique d’example.org (nov2026._domainkey.example.org) et vérifie la signature. Le texte et les en-têtes signés n’ont pas bougé : pass.' },
-      { cle: 'alignement', verdict: 'pass', texte: 'Alignement : le domaine du From: affiché (example.org) est bien celui qui a passé SPF et DKIM. Les deux preuves parlent du même expéditeur.' },
-      { cle: 'dmarc', verdict: 'pass', texte: 'DMARC : pass. Le message est bien parti d’un serveur autorisé par example.org. Cela ne dit pas que son contenu est honnête, seulement que le domaine n’a pas été usurpé.' },
+      { cle: 'spf', verdict: 'pass', texte: t('SPF : le serveur de Sam lit le domaine de l’enveloppe (example.org) et demande au DNS la liste des machines autorisées à envoyer pour lui : « v=spf1 ip4:203.0.113.0/24 -all ». L’adresse 203.0.113.5 en fait partie : pass.', 'SPF: Sam’s server reads the domain on the envelope (example.org) and asks the DNS for the list of machines allowed to send for it: “v=spf1 ip4:203.0.113.0/24 -all”. The address 203.0.113.5 is on it: pass.') },
+      { cle: 'dkim', verdict: 'pass', texte: t('DKIM : il va chercher dans le DNS la clé publique d’example.org (nov2026._domainkey.example.org) et vérifie la signature. Le texte et les en-têtes signés n’ont pas bougé : pass.', 'DKIM: it fetches example.org’s public key from the DNS (nov2026._domainkey.example.org) and checks the signature. The text and the signed headers have not changed: pass.') },
+      { cle: 'alignement', verdict: 'pass', texte: t('Alignement : le domaine du From: affiché (example.org) est bien celui qui a passé SPF et DKIM. Les deux preuves parlent du même expéditeur.', 'Alignment: the domain in the displayed From: (example.org) is indeed the one that passed SPF and DKIM. Both proofs are about the same sender.') },
+      { cle: 'dmarc', verdict: 'pass', texte: t('DMARC : pass. Le message est bien parti d’un serveur autorisé par example.org. Cela ne dit pas que son contenu est honnête, seulement que le domaine n’a pas été usurpé.', 'DMARC: pass. The message really did leave from a server authorised by example.org. That does not mean its content is honest, only that the domain was not spoofed.') },
     ],
   },
   usurpation: {
-    titre: 'Usurpation',
-    message: { from: 'Ta banque <alerte@banque.example>', enveloppe: 'x@pirate.example', ip: '192.0.2.66', dkim: 'd=pirate.example' },
+    titre: t('Usurpation', 'Spoofing'),
+    message: { from: t('Ta banque <alerte@banque.example>', 'Your bank <alert@bank.example>'), enveloppe: t('x@pirate.example', 'x@scammer.example'), ip: '192.0.2.66', dkim: t('d=pirate.example', 'd=scammer.example') },
     etapes: [
-      { cle: 'spf', verdict: 'pass', texte: 'SPF : surprise, pass ! L’escroc a mis son propre domaine, pirate.example, dans l’enveloppe, et son serveur est bien autorisé pour pirate.example. SPF ne regarde pas le From: que tu vois.' },
-      { cle: 'dkim', verdict: 'pass', texte: 'DKIM : pass aussi. Le message est signé… par pirate.example, avec sa propre clé. Une signature valide prouve seulement qui a signé.' },
-      { cle: 'alignement', verdict: 'fail', texte: 'Alignement : échec. Le From: affiché dit banque.example, mais les deux preuves parlent de pirate.example. Aucune ne correspond au domaine que tu lis.' },
-      { cle: 'dmarc', verdict: 'fail', texte: 'DMARC : fail. La banque publie dans le DNS « v=DMARC1; p=reject » : elle demande de rejeter ces messages. Le serveur de Sam peut le refuser. Mais l’escroc peut encore jouer sur le nom affiché ou un domaine qui ressemble (banque-example.com…).' },
+      { cle: 'spf', verdict: 'pass', texte: t('SPF : surprise, pass ! L’escroc a mis son propre domaine, pirate.example, dans l’enveloppe, et son serveur est bien autorisé pour pirate.example. SPF ne regarde pas le From: que tu vois.', 'SPF: surprise, pass! The scammer put their own domain, scammer.example, on the envelope, and their server is indeed authorised for scammer.example. SPF does not look at the From: you see.') },
+      { cle: 'dkim', verdict: 'pass', texte: t('DKIM : pass aussi. Le message est signé… par pirate.example, avec sa propre clé. Une signature valide prouve seulement qui a signé.', 'DKIM: pass as well. The message is signed… by scammer.example, with its own key. A valid signature only proves who signed.') },
+      { cle: 'alignement', verdict: 'fail', texte: t('Alignement : échec. Le From: affiché dit banque.example, mais les deux preuves parlent de pirate.example. Aucune ne correspond au domaine que tu lis.', 'Alignment: failure. The displayed From: says bank.example, but both proofs are about scammer.example. Neither matches the domain you read.') },
+      { cle: 'dmarc', verdict: 'fail', texte: t('DMARC : fail. La banque publie dans le DNS « v=DMARC1; p=reject » : elle demande de rejeter ces messages. Le serveur de Sam peut le refuser. Mais l’escroc peut encore jouer sur le nom affiché ou un domaine qui ressemble (banque-example.com…).', 'DMARC: fail. The bank publishes “v=DMARC1; p=reject” in the DNS: it asks for these messages to be rejected. Sam’s server can refuse it. But the scammer can still play with the display name or a lookalike domain (bank-support.example…).') },
     ],
   },
   transfert: {
-    titre: 'Transfert automatique',
-    message: { from: 'Alex <alex@example.org>', enveloppe: 'alex@example.org', ip: '198.51.100.80 (relais.example.com)', dkim: 'd=example.org' },
+    titre: t('Transfert automatique', 'Automatic forwarding'),
+    message: { from: 'Alex <alex@example.org>', enveloppe: 'alex@example.org', ip: t('198.51.100.80 (relais.example.com)', '198.51.100.80 (relay.example.com)'), dkim: 'd=example.org' },
     etapes: [
-      { cle: 'spf', verdict: 'fail', texte: 'SPF : fail. Sam fait suivre automatiquement son courrier depuis une ancienne adresse. Le message arrive donc par relais.example.com, une machine qu’example.org n’a jamais autorisée.' },
-      { cle: 'dkim', verdict: 'pass', texte: 'DKIM : pass. La signature voyage avec le message : tant que personne ne modifie le texte ni les en-têtes signés, elle reste valide, quel que soit le chemin.' },
-      { cle: 'alignement', verdict: 'pass', texte: 'Alignement : la signature DKIM est celle d’example.org, le domaine du From:. Une seule preuve alignée suffit.' },
-      { cle: 'dmarc', verdict: 'pass', texte: 'DMARC : pass, grâce à DKIM. Mais si le relais avait modifié le message (une liste de diffusion qui ajoute [liste] au sujet, par exemple), la signature serait cassée, et le message légitime échouerait.' },
+      { cle: 'spf', verdict: 'fail', texte: t('SPF : fail. Sam fait suivre automatiquement son courrier depuis une ancienne adresse. Le message arrive donc par relais.example.com, une machine qu’example.org n’a jamais autorisée.', 'SPF: fail. Sam automatically forwards mail from an old address. So the message arrives through relay.example.com, a machine that example.org never authorised.') },
+      { cle: 'dkim', verdict: 'pass', texte: t('DKIM : pass. La signature voyage avec le message : tant que personne ne modifie le texte ni les en-têtes signés, elle reste valide, quel que soit le chemin.', 'DKIM: pass. The signature travels with the message: as long as nobody changes the text or the signed headers, it stays valid, whatever the route.') },
+      { cle: 'alignement', verdict: 'pass', texte: t('Alignement : la signature DKIM est celle d’example.org, le domaine du From:. Une seule preuve alignée suffit.', 'Alignment: the DKIM signature is example.org’s, the domain in the From:. A single aligned proof is enough.') },
+      { cle: 'dmarc', verdict: 'pass', texte: t('DMARC : pass, grâce à DKIM. Mais si le relais avait modifié le message (une liste de diffusion qui ajoute [liste] au sujet, par exemple), la signature serait cassée, et le message légitime échouerait.', 'DMARC: pass, thanks to DKIM. But if the relay had changed the message (a mailing list that adds [list] to the subject, for example), the signature would be broken, and the legitimate message would fail.') },
     ],
   },
 };
 const CONTROLES = [
-  { cle: 'spf', nom: 'SPF', question: 'Cette machine a-t-elle le droit d’envoyer pour le domaine de l’enveloppe ?' },
-  { cle: 'dkim', nom: 'DKIM', question: 'La signature est-elle valide ? Qui a signé ?' },
-  { cle: 'alignement', nom: 'Alignement', question: 'Ces domaines sont-ils celui du From: affiché ?' },
-  { cle: 'dmarc', nom: 'DMARC', question: 'Verdict, et que demande le domaine du From: ?' },
+  { cle: 'spf', nom: 'SPF', question: t('Cette machine a-t-elle le droit d’envoyer pour le domaine de l’enveloppe ?', 'Is this machine allowed to send for the domain on the envelope?') },
+  { cle: 'dkim', nom: 'DKIM', question: t('La signature est-elle valide ? Qui a signé ?', 'Is the signature valid? Who signed?') },
+  { cle: 'alignement', nom: t('Alignement', 'Alignment'), question: t('Ces domaines sont-ils celui du From: affiché ?', 'Are these domains the one in the displayed From:?') },
+  { cle: 'dmarc', nom: 'DMARC', question: t('Verdict, et que demande le domaine du From: ?', 'Verdict, and what does the From: domain ask for?') },
 ];
 ---
 <div class="anim controle" data-controle data-scenarios={JSON.stringify(SCENARIOS)}>
   <div class="anim-repli">
     {Object.values(SCENARIOS).map((s) => (
       <>
-        <p><strong>{s.titre}</strong> (From: {s.message.from} ; enveloppe : {s.message.enveloppe} ; machine d’envoi : {s.message.ip} ; signature : {s.message.dkim})</p>
+        <p><strong>{s.titre}</strong> {t(`(From: ${s.message.from} ; enveloppe : ${s.message.enveloppe} ; machine d’envoi : ${s.message.ip} ; signature : ${s.message.dkim})`, `(From: ${s.message.from}; envelope: ${s.message.enveloppe}; sending machine: ${s.message.ip}; signature: ${s.message.dkim})`)}</p>
         <ol>{s.etapes.map((e) => <li>{e.texte}</li>)}</ol>
       </>
     ))}
   </div>
   <div class="anim-scene" hidden>
     <div class="anim-cadre">
-      <div class="choix" role="group" aria-label="Scénario">
+      <div class="choix" role="group" aria-label={t('Scénario', 'Scenario')}>
         {Object.entries(SCENARIOS).map(([cle, s], i) => (
           <button type="button" class="anim-bouton" data-scenario={cle} aria-pressed={String(i === 0)}>{s.titre}</button>
         ))}
       </div>
       <dl class="message" aria-hidden="true">
-        <div><dt>From: affiché</dt><dd data-champ="from"></dd></div>
-        <div><dt>Enveloppe (MAIL FROM)</dt><dd data-champ="enveloppe"></dd></div>
-        <div><dt>Machine d’envoi</dt><dd data-champ="ip"></dd></div>
-        <div><dt>Signature DKIM</dt><dd data-champ="dkim"></dd></div>
+        <div><dt>{t('From: affiché', 'Displayed From:')}</dt><dd data-champ="from"></dd></div>
+        <div><dt>{t('Enveloppe (MAIL FROM)', 'Envelope (MAIL FROM)')}</dt><dd data-champ="enveloppe"></dd></div>
+        <div><dt>{t('Machine d’envoi', 'Sending machine')}</dt><dd data-champ="ip"></dd></div>
+        <div><dt>{t('Signature DKIM', 'DKIM signature')}</dt><dd data-champ="dkim"></dd></div>
       </dl>
       <ol class="controles" aria-hidden="true">
         {CONTROLES.map((c) => (
@@ -74,9 +76,9 @@ const CONTROLES = [
         ))}
       </ol>
       <div class="anim-commandes">
-        <button type="button" data-action="precedent">← Précédent</button>
-        <button type="button" data-action="suivant">Suivant →</button>
-        <button type="button" data-action="recommencer">↺ Recommencer</button>
+        <button type="button" data-action="precedent">{t('← Précédent', '← Previous')}</button>
+        <button type="button" data-action="suivant">{t('Suivant →', 'Next →')}</button>
+        <button type="button" data-action="recommencer">{t('↺ Recommencer', '↺ Start again')}</button>
         <span class="anim-compteur"></span>
       </div>
       <p class="anim-legende" aria-live="polite"></p>
