@@ -125,21 +125,27 @@ const t = traduire(langueDe(Astro.url));
       legende.textContent = (message ? message + ' ' : '') + explication;
     }
 
+    // Saisie refusée : elle reste dans le champ, pour être corrigée ; on dit
+    // de quelle adresse viennent les résultats encore affichés.
+    const refuser = (message: string) => {
+      legende.textContent = `${message} ${t(`Les résultats affichés restent ceux de ${ecrireIPv4(ip)}/${p}.`, `The results shown are still those of ${ecrireIPv4(ip)}/${p}.`)}`;
+    };
+
     curseur.addEventListener('input', () => { p = Number(curseur.value); rendre(); });
     racine.querySelectorAll<HTMLButtonElement>('[data-prefixe]').forEach((b) =>
       b.addEventListener('click', () => { p = Number(b.dataset.prefixe); rendre(); }),
     );
     champM.addEventListener('change', () => {
       const m = lireIPv4(champM.value);
-      if (m === null) return void (legende.textContent = t(`« ${champM.value} » n’est pas écrit comme un masque : quatre nombres de 0 à 255 séparés par des points.`, `“${champM.value}” is not written like a mask: four numbers from 0 to 255 separated by dots.`));
+      if (m === null) return refuser(t(`« ${champM.value} » n’est pas écrit comme un masque : quatre nombres de 0 à 255 séparés par des points.`, `“${champM.value}” is not written like a mask: four numbers from 0 to 255 separated by dots.`));
       const q = prefixe(m);
-      if (q === null) return void (legende.textContent = t(`${champM.value} n’est pas un masque valide : en binaire (${bits32(m).match(/.{8}/g)!.join('.')}), tous les 1 doivent être à gauche, tous les 0 à droite.`, `${champM.value} is not a valid mask: in binary (${bits32(m).match(/.{8}/g)!.join('.')}), all the 1s must be on the left and all the 0s on the right.`));
+      if (q === null) return refuser(t(`${champM.value} n’est pas un masque valide : en binaire (${bits32(m).match(/.{8}/g)!.join('.')}), tous les 1 doivent être à gauche, tous les 0 à droite.`, `${champM.value} is not a valid mask: in binary (${bits32(m).match(/.{8}/g)!.join('.')}), all the 1s must be on the left and all the 0s on the right.`));
       p = q;
       rendre(t(`${champM.value} = /${q} : ${q} bits à 1.`, `${champM.value} = /${q}: ${q} bits set to 1.`));
     });
     champIp.addEventListener('change', () => {
       const v = lireIPv4(champIp.value);
-      if (v === null) return void (legende.textContent = t(`« ${champIp.value} » n’est pas une adresse IPv4 : quatre nombres de 0 à 255 séparés par des points.`, `“${champIp.value}” is not an IPv4 address: four numbers from 0 to 255 separated by dots.`));
+      if (v === null) return refuser(t(`« ${champIp.value} » n’est pas une adresse IPv4 : quatre nombres de 0 à 255 séparés par des points.`, `“${champIp.value}” is not an IPv4 address: four numbers from 0 to 255 separated by dots.`));
       ip = v;
       rendre();
     });

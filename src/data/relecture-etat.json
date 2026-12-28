@@ -2,9 +2,9 @@
   "modules": {
     "adresses-ip": {
       "titre": "Adresses IP et masques",
-      "mots": 2465,
+      "mots": 2490,
       "animations": 4,
-      "sources": 28
+      "sources": 31
     },
     "apprendre": {
       "titre": "Comment apprend une machine",
@@ -92,9 +92,9 @@
     },
     "entree-a-la-page": {
       "titre": "De l'Entrée à la page",
-      "mots": 5654,
+      "mots": 5696,
       "animations": 9,
-      "sources": 88
+      "sources": 91
     },
     "etats-regulation": {
       "titre": "États et régulation : qui fait les lois du numérique ?",
@@ -224,9 +224,9 @@
     },
     "linux": {
       "titre": "Linux : fichiers, droits, comptes et SSH",
-      "mots": 6511,
+      "mots": 6694,
       "animations": 8,
-      "sources": 61
+      "sources": 64
     },
     "machine-pense": {
       "titre": "Une machine peut-elle penser ?",

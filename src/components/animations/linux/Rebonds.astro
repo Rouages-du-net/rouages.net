@@ -21,12 +21,12 @@ const MAIN: Etape[] = [
   },
   {
     lignes: [['alice@bastion:~$ ssh alice@web1', 'tapee']],
-    lien1: '🔒 SSH n° 1', lien2: '🔒 SSH n° 2', voit: 'Tout : c’est son propre programme ssh qui parle à web1.', cle: 'Sur le bastion (copie de la clé privée), ou prêtée par « transfert d’agent » (ssh -A).',
-    texte: 'Depuis le terminal du bastion, elle lance ssh vers web1. Cette deuxième connexion part du bastion : c’est le client ssh du bastion qui doit prouver qui elle est. Il lui faut une clé sur le bastion, ou le transfert d’agent, que le manuel d’OpenSSH demande d’activer « avec prudence ».',
+    lien1: '🔒 SSH n° 1', lien2: '🔒 SSH n° 2', voit: 'Tout : c’est son propre programme ssh qui parle à web1.', cle: 'Sur le bastion (copie de la clé privée), ou prêtée par « transfert d’agent » (ssh -A). Avec un mot de passe, c’est lui que le bastion peut lire.',
+    texte: 'Depuis le terminal du bastion, elle lance ssh vers web1. Cette deuxième connexion part du bastion : c’est le client ssh du bastion qui doit prouver qui elle est. Il lui faut taper son mot de passe (que le bastion peut lire), avoir une clé sur le bastion, ou utiliser le transfert d’agent, que le manuel d’OpenSSH demande d’activer « avec prudence ».',
   },
   {
     lignes: [['alice@web1:~$ ', 'tapee']],
-    lien1: '🔒 SSH n° 1', lien2: '🔒 SSH n° 2', voit: 'Tout ce qu’alice tape et lit, en clair, entre les deux connexions.', cle: 'Exposée sur le bastion.',
+    lien1: '🔒 SSH n° 1', lien2: '🔒 SSH n° 2', voit: 'Tout ce qu’alice tape et lit, en clair, entre les deux connexions.', cle: 'Exposée sur le bastion (elle, ou le mot de passe).',
     texte: 'Ça marche, mais ce sont deux connexions séparées : le bastion déchiffre la première et rechiffre dans la seconde. Quelqu’un qui contrôle le bastion lit tout, et peut se servir de l’agent prêté pour s’authentifier ailleurs au nom d’alice, sans même copier sa clé.',
   },
 ];

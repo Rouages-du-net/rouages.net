@@ -39,7 +39,7 @@ const etapes = [
 >
   <p class="tag" data-pagefind-ignore>Les bases techniques<EnConstruction /></p>
   <h1>Linux : fichiers, droits, comptes et SSH</h1>
-  <MiseAJour date="2026-11-28" evolutif="liste TOP500, mise à jour deux fois par an" />
+  <MiseAJour date="2026-12-28" evolutif="liste TOP500, mise à jour deux fois par an" />
   <p class="chapo seulement-debut">
     Les 500 plus puissants supercalculateurs du monde tournent tous sous <Terme id="linux">Linux</Terme> (liste
     TOP500, état au 28 novembre 2026 ; c'est le cas depuis 2017), et c'est un système courant sur les serveurs. Pour y travailler, il faut savoir où sont les choses, qui a le droit d'y
@@ -102,8 +102,8 @@ const etapes = [
       <code>/home</code>.
     </p>
     <p slot="ingenieur">
-      Cette organisation est décrite par le <em>Filesystem Hierarchy Standard</em> (FHS 3.0, 2015), publié par la
-      Linux Foundation, et résumée dans la page de manuel <code>hier(7)</code>. Depuis, Debian, Ubuntu et Fedora ont
+      Cette organisation est décrite par le <em>Filesystem Hierarchy Standard</em> (FHS 3.0), publié en 2015 par la
+      Linux Foundation et tenu aujourd'hui par freedesktop.org, et résumée dans la page de manuel <code>hier(7)</code>. Depuis, Debian, Ubuntu et Fedora ont
       regroupé les programmes dans <code>/usr</code> : <code>/bin</code>, <code>/sbin</code> et <code>/lib</code> n'y
       sont plus que des liens symboliques vers <code>/usr/bin</code>, <code>/usr/sbin</code> et
       <code>/usr/lib</code>. Certains dossiers ne sont même pas sur le disque : <code>/proc</code> est fabriqué à la
@@ -235,7 +235,7 @@ const etapes = [
       d'un compte.
     </p>
     <p slot="verifie">
-      <code>id</code> pour toi-même ; <code>getent passwd $USER</code> pour ta ligne de <code>/etc/passwd</code> ;
+      <code>id</code> pour toi-même ; sous Linux, <code>getent passwd $USER</code> pour ta ligne de <code>/etc/passwd</code> ;
       <code>ls -l /etc/passwd /etc/shadow</code> pour voir que l'un est lisible par tous, l'autre non.
     </p>
     <p slot="mythes">
@@ -278,9 +278,11 @@ const etapes = [
     <p slot="ingenieur">
       Chaque chiffre octal correspond à trois bits : 750 = 111 101 000 (voir le module
       <a href="/modules/bases/">Binaire, octal, hexadécimal</a>). Sur un <strong>dossier</strong>, r permet de
-      lister son contenu, w d'y créer ou supprimer des fichiers, x d'y entrer et de le traverser. Un quatrième
+      lister son contenu, x d'y entrer et de le traverser, et w (avec x) d'y créer ou supprimer des fichiers, même
+      ceux qu'on ne peut pas modifier. Un quatrième
       chiffre, devant, code trois droits spéciaux : le bit <em>setuid</em> (4000) fait tourner un programme avec les
-      droits de son propriétaire, comme <code>passwd</code> (<code>-rwsr-xr-x</code>) ; le <em>sticky bit</em> (1000)
+      droits de son propriétaire, comme <code>passwd</code> (<code>-rwsr-xr-x</code>) ; le bit <em>setgid</em> (2000), sur un dossier partagé, donne aux nouveaux fichiers
+      le groupe du dossier ; le <em>sticky bit</em> (1000)
       empêche, dans <code>/tmp</code> (<code>drwxrwxrwt</code>), d'effacer les fichiers des autres. Enfin, le masque
       <code>umask</code> (souvent 022, ou 002 quand chaque personne a son propre groupe) retire des droits aux fichiers qu'on crée.
     </p>
@@ -295,7 +297,7 @@ const etapes = [
       </p>
     </div>
     <p slot="verifie">
-      <code>ls -l</code> dans ton dossier ; <code>stat -c '%a %A %n' *</code> affiche les droits en octal et en
+      <code>ls -l</code> dans ton dossier ; sous Linux, <code>stat -c '%a %A %n' *</code> affiche les droits en octal et en
       lettres côte à côte ; <code>ls -ld /tmp</code> montre le sticky bit ; <code>umask</code> affiche ton masque.
     </p>
     <p slot="mythes">
@@ -389,7 +391,8 @@ const etapes = [
       de root dès son lancement, et ne lance la commande demandée qu'après avoir vérifié la règle. On modifie
       <code>/etc/sudoers</code> avec <code>visudo</code>, qui vérifie la syntaxe avant d'enregistrer : une faute de
       frappe pourrait sinon bloquer tout accès administrateur. Une règle peut aussi n'autoriser qu'une commande
-      précise, comme redémarrer le serveur web.
+      précise, comme redémarrer le serveur web. Depuis la version 25.10, Ubuntu installe par défaut
+      {' '}<em>sudo-rs</em>, une réécriture de sudo en langage Rust : même usage, messages un peu différents.
     </p>
     <div slot="histoire">
       <p>
@@ -439,7 +442,8 @@ const etapes = [
       connexion, ssh t'en montre l'empreinte et s'en souvient dans <code>~/.ssh/known_hosts</code>. La fois suivante,
       si l'empreinte a changé, il crie à l'imposteur. Puis c'est ton tour : par mot de passe, ou mieux, par une
       <strong>paire de clés</strong>. La clé publique est déposée sur le serveur ; la clé privée, elle, ne doit
-      jamais quitter ton ordinateur.
+      jamais quitter ton ordinateur. Protège-la par une <strong>phrase de passe</strong>, que <code>ssh-keygen</code> te
+      propose à la création : sans elle, qui vole le fichier entre à ta place.
     </p>
     <p slot="ingenieur">
       Avec une clé, le serveur ne reçoit jamais de secret : le client signe des données propres à la session, et le
@@ -496,7 +500,7 @@ const etapes = [
     </p>
     <p slot="curieux">
       Première façon : se connecter au bastion, puis, de là, au serveur. Simple… mais le bastion voit tout passer en
-      clair, et il faut lui confier sa clé (ou lui prêter son agent, on y revient plus bas). Deuxième façon, plus maligne : <code>ssh -J bastion serveur</code>
+      clair, et il faut lui confier de quoi entrer : ton mot de passe, ta clé, ou ton agent (on y revient plus bas). Deuxième façon, plus maligne : <code>ssh -J bastion serveur</code>
       (<em>ProxyJump</em>). Le bastion ne fait plus que relayer : la connexion SSH va directement du portable au
       serveur, emballée dans la première, et la clé privée reste sur le portable.
     </p>
@@ -512,7 +516,7 @@ const etapes = [
     <div slot="decide">
       <p>
         En France, l'ANSSI publie des guides pour administrer les systèmes. Celui sur OpenSSH (2015) demande de
-        vérifier l'empreinte du serveur, de préférer les clés aux mots de passe, un compte par personne et pas de
+        vérifier l'empreinte du serveur, de préférer les clés aux mots de passe, de protéger la clé privée par une phrase de passe, un compte par personne et pas de
         connexion directe en root. Pour les rebonds, il recommandait le transfert d'agent : c'était avant ProxyJump
         (2016), et le manuel d'OpenSSH conseille aujourd'hui l'inverse.
       </p>
@@ -520,8 +524,9 @@ const etapes = [
         Son guide d'administration sécurisée (2021) distingue deux modèles. Avec « rupture protocolaire », le bastion
         termine la session : il peut tout tracer, mais voit tout et concentre des secrets, ce qui en fait une cible.
         Avec une session « de bout en bout », il ne voit que le chiffré ; un <code>ssh -J</code> relève de ce second
-        modèle. L'ANSSI recommande « d'étudier la mise en œuvre d'une rupture protocolaire » (sa recommandation R25).
-        Le bout en bout garde, lui, l'avantage de ne confier aucun secret au bastion.
+        modèle. Pour la traçabilité, l'ANSSI recommande « d'étudier la mise en œuvre d'une rupture protocolaire » (R25) ; en
+        cas de « besoin fort de confidentialité », et après une analyse de risque, elle demande au contraire de
+        privilégier son absence (R26) : le bout en bout ne confie aucun secret au bastion.
       </p>
     </div>
     <p slot="verifie">
@@ -560,9 +565,10 @@ const etapes = [
   <TesteToi slug="linux" />
 
   <Sources
-    verifie="2026-11-28"
+    verifie="2026-12-28"
     sources={[
       { auteur: 'Linux Foundation', titre: 'Filesystem Hierarchy Standard 3.0', url: 'https://refspecs.linuxfoundation.org/FHS_3.0/fhs/index.html', archive: 'https://web.archive.org/web/20261127142336/https://refspecs.linuxfoundation.org/FHS_3.0/fhs/index.html', type: 'primaire', annee: 2015, langue: 'en' },
+      { auteur: 'freedesktop.org', titre: 'Filesystem Hierarchy Standard (version tenue aujourd’hui)', url: 'https://specifications.freedesktop.org/fhs/latest/', type: 'primaire', annee: 2026, langue: 'en' },
       { auteur: 'Linux man-pages', titre: 'hier(7) : description de l’arborescence', url: 'https://man7.org/linux/man-pages/man7/hier.7.html', archive: 'https://web.archive.org/web/20261123235909/https://man7.org/linux/man-pages/man7/hier.7.html', type: 'primaire', annee: 2026, langue: 'en' },
       { auteur: 'Debian', titre: 'Notes de version de Debian 12 : /usr fusionné, rsyslog plus installé par défaut', url: 'https://www.debian.org/releases/bookworm/amd64/release-notes/ch-information.en.html', archive: 'https://web.archive.org/web/20261109223235/https://www.debian.org/releases/bookworm/amd64/release-notes/ch-information.en.html', type: 'primaire', annee: 2023, langue: 'en' },
       { auteur: 'Fedora', titre: 'Features/UsrMove : /bin, /sbin et /lib dans /usr', url: 'https://fedoraproject.org/wiki/Features/UsrMove', archive: 'https://web.archive.org/web/20261121164240/https://fedoraproject.org/wiki/Features/UsrMove', type: 'primaire', annee: 2012, langue: 'en' },
@@ -591,6 +597,8 @@ const etapes = [
       { auteur: 'GNU', titre: 'bash(1) : invite, « \\$ » vaut # pour root', url: 'https://man7.org/linux/man-pages/man1/bash.1.html', archive: 'https://web.archive.org/web/20261121181140/https://man7.org/linux/man-pages/man1/bash.1.html', type: 'primaire', annee: 2026, langue: 'en' },
       { auteur: 'Projet sudo', titre: 'Histoire de sudo', url: 'https://www.sudo.ws/about/history/', archive: 'https://web.archive.org/web/20261030120724/https://www.sudo.ws/about/history/', type: 'primaire', annee: 2026, langue: 'en' },
       { auteur: 'Projet sudo', titre: 'sudoers(5) : authentification, timestamp_timeout, journalisation', url: 'https://www.sudo.ws/docs/man/sudoers.man/', archive: 'https://web.archive.org/web/20261112101157/https://www.sudo.ws/docs/man/sudoers.man/', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'Debian', titre: 'sudoers(5) : timestamp_timeout de 15 minutes par défaut', url: 'https://manpages.debian.org/trixie/sudo/sudoers.5.en.html', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'Ubuntu', titre: 'From LTS to LTS: two years of Foundations work on Ubuntu (sudo-rs)', url: 'https://discourse.ubuntu.com/t/from-lts-to-lts-two-years-of-foundations-work-on-ubuntu/81259', type: 'primaire', annee: 2026, langue: 'en' },
       { auteur: 'Projet sudo', titre: 'visudo(8) : vérification de la syntaxe', url: 'https://www.sudo.ws/docs/man/visudo.man/', archive: 'https://web.archive.org/web/20260822111611/https://www.sudo.ws/docs/man/visudo.man/', type: 'primaire', annee: 2026, langue: 'en' },
       { auteur: 'Projet sudo', titre: 'Traduction française des messages de sudo (fr.po, version 1.9.16p2)', url: 'https://raw.githubusercontent.com/sudo-project/sudo/SUDO_1_9_16p2/plugins/sudoers/po/fr.po', type: 'primaire', annee: 2026, langue: 'fr' },
       { auteur: 'Canonical', titre: 'Ubuntu Server : User management (root verrouillé, groupe sudo)', url: 'https://documentation.ubuntu.com/server/how-to/security/user-management/', archive: 'https://web.archive.org/web/20260224193542/https://documentation.ubuntu.com/server/how-to/security/user-management/', type: 'primaire', annee: 2026, langue: 'en' },

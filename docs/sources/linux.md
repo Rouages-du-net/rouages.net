@@ -755,7 +755,7 @@ novembre 2017 ; Torvalds le 25 août 1991 ; Ubuntu en 2004 (Shuttleworth).
 - `plugins/sudoers/logging.c` : la phrase « This incident has been reported to the administrator. » n'est
   affichée que si un courriel d'alerte est envoyé (`if (mailit)`).
   https://raw.githubusercontent.com/sudo-project/sudo/main/plugins/sudoers/logging.c [lu]
-- `configure.ac` : `timeout=5` (« minutes before sudo asks for passwd again (def is 5 minutes) »).
+- `configure.ac` : `timeout=5` (« minutes before sudo asks for passwd again (def is 5 minutes) »). Debian et Ubuntu compilent avec 15 : « The default is 15. » (sudoers(5) de Debian trixie, lu le 28/12/2026).
   https://raw.githubusercontent.com/sudo-project/sudo/main/configure.ac [lu]
 
 ## Messages d'erreur en français (bash, coreutils, glibc)
@@ -957,3 +957,13 @@ contrôler. Pas de copie signalée pour le fr.po de sudo (remplacé par un lien 
   Thompson (Ritchie 1984, *The Evolution of the Unix Time-sharing System*,
   section « Origins », lu le 28/11/2026). L'illustration montre un PDP-7 du
   Living Computer Museum (Seattle), pas l'exemplaire des Bell Labs.
+
+## Contrôle avant relecture (28 décembre 2026)
+
+Commandes du module jouées sous Ubuntu 24.04. Sources rouvertes : sudoers(5) de
+Debian (délai de 15 minutes) ; guide d'administration sécurisée de l'ANSSI, R25
+et R26 (PDF lu) ; guide OpenSSH de l'ANSSI, § 4.1.4 (clé privée « protégée par
+un mot de passe connu seulement de l'utilisateur ») ; FHS sur freedesktop.org ;
+annonce Ubuntu (sudo-rs par défaut depuis 25.10). Non rouverts : annonce GNU de
+1983 (gnu.org injoignable), documentation d'Ubuntu Server (429), crédits des
+photos (API Commons en erreur). macOS et WSL : non testés.

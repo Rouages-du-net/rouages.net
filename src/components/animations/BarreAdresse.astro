@@ -124,7 +124,8 @@ const exemples = ['rouages.net', t('rouages.net/glossaire/', 'rouages.net/en/glo
             )
           : local
             ? t('« localhost », c’est ta propre machine : pratique pour développer un site.', '“localhost” is your own machine: handy for building a website.')
-            : t("Prochaine étape : trouver l'adresse IP de « " + url.hostname + ' » grâce au DNS.', `Next step: find the IP address of “${url.hostname}” using the DNS.`);
+            : (url.hostname.includes('xn--') ? t('Le DNS ne connaît que des lettres sans accent : le navigateur convertit le nom. ', 'The DNS only knows letters without accents: the browser converts the name. ') : '') +
+              t("Prochaine étape : trouver l'adresse IP de « " + url.hostname + ' » grâce au DNS.', `Next step: find the IP address of “${url.hostname}” using the DNS.`);
     }
 
     champ.addEventListener('input', analyser);

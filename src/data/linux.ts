@@ -41,11 +41,11 @@ export const ARBRE: Noeud[] = [
   { chemin: '/home/alice/.ssh/known_hosts', fichier: true, role: 'Les empreintes des serveurs déjà rencontrés, pour reconnaître un imposteur.' },
   { chemin: '/home/bob', proprietaire: 'bob', groupe: 'bob', mode: 0o750, role: 'Le dossier personnel de bob. Sur un Ubuntu récent, il est créé en 750 (drwxr-x---) : seul bob y entre.' },
   { chemin: '/lib', lien: '/usr/lib', role: 'Les bibliothèques de base. Sur les systèmes récents, un raccourci vers /usr/lib.' },
-  { chemin: '/media', role: 'Où apparaissent les clés USB et disques amovibles.' },
+  { chemin: '/media', role: 'Où apparaissent les clés USB et disques amovibles sous Debian et Ubuntu (ailleurs, souvent dans /run/media).' },
   { chemin: '/mnt', role: 'Pour monter un disque à la main, temporairement.' },
   { chemin: '/opt', role: 'Les logiciels installés « en bloc », hors du système de paquets.' },
   { chemin: '/proc', role: 'Un dossier virtuel fabriqué par le noyau : un sous-dossier par programme en cours. Rien n’est sur le disque.' },
-  { chemin: '/root', proprietaire: 'root', groupe: 'root', mode: 0o700, role: 'Le dossier personnel de root, l’administrateur, fermé aux autres comptes (700). À ne pas confondre avec la racine « / ».' },
+  { chemin: '/root', proprietaire: 'root', groupe: 'root', mode: 0o700, role: 'Le dossier personnel de root, l’administrateur, fermé aux autres comptes (700 sous Debian et Ubuntu). À ne pas confondre avec la racine « / ».' },
   { chemin: '/sbin', lien: '/usr/sbin', role: 'Les commandes d’administration. Sur les systèmes récents, un raccourci vers /usr/sbin.' },
   { chemin: '/srv', role: 'Les données des services que la machine offre (site web, dépôt de fichiers…).' },
   { chemin: '/tmp', role: 'Les fichiers temporaires : tout le monde peut y écrire, et il est souvent vidé au redémarrage.' },
@@ -77,7 +77,7 @@ export const FICHIERS_DROITS = [
   { chemin: '/srv/cours/tp1.md', proprietaire: 'alice', groupe: 'profs', mode: 0o664, note: 'Un sujet que les profs préparent ensemble, lisible par tous.' },
   { chemin: '/srv/cours/corrige.md', proprietaire: 'bob', groupe: 'profs', mode: 0o640, note: 'Le corrigé : les profs le lisent, les élèves non.' },
   { chemin: '/srv/rendus/eve-tp1.md', proprietaire: 'eve', groupe: 'profs', mode: 0o460, note: 'Le devoir rendu par eve, sans droit w pour elle : elle peut le relire, plus le modifier par erreur ; les profs peuvent l’annoter. Mais il est à elle : elle peut remettre le droit w avec chmod u+w.' },
-  { chemin: '/home/alice/sauvegarde.sh', proprietaire: 'alice', groupe: 'alice', mode: 0o744, note: 'Un script : le x permet de le lancer.' },
+  { chemin: '/srv/cours/sauvegarde.sh', proprietaire: 'alice', groupe: 'alice', mode: 0o744, note: 'Un script : tout le monde peut le lire, mais le x permet à alice seule de le lancer.' },
   { chemin: '/etc/shadow', proprietaire: 'root', groupe: 'shadow', mode: 0o640, note: 'Les mots de passe hachés.' },
 ];
 

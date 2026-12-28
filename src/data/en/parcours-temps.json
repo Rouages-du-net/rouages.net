@@ -2,7 +2,7 @@
   "modules": {
     "adresses-ip": {
       "titre": "IP addresses and masks",
-      "mots": 931,
+      "mots": 938,
       "animations": 3,
       "etapes": {
         "ipv4": {
@@ -17,12 +17,12 @@
         },
         "masque": {
           "titre": "The mask: where the network ends",
-          "mots": 205,
+          "mots": 210,
           "animations": 1
         },
         "bilan": {
           "titre": "Key points",
-          "mots": 144,
+          "mots": 146,
           "animations": 0
         }
       }
@@ -180,7 +180,7 @@
     },
     "entree-a-la-page": {
       "titre": "From Enter to the page",
-      "mots": 2423,
+      "mots": 2426,
       "animations": 9,
       "etapes": {
         "avant": {
@@ -220,7 +220,7 @@
         },
         "retour": {
           "titre": "The way back, and everything still missing",
-          "mots": 122,
+          "mots": 125,
           "animations": 1
         },
         "affichage": {

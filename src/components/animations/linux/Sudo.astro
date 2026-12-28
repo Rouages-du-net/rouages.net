@@ -31,7 +31,7 @@ const ETAPES = [
   {
     lignes: [['alice@machine:~$ sudo whoami', 'tapee'], ['root', '']],
     bandeau: 'whoami tourne en tant que root (UID 0)', root: true,
-    texte: 'Pendant quelques minutes (5 par défaut, réglable), sudo ne redemande pas le mot de passe : la commande suivante passe directement en root. whoami le confirme.',
+    texte: 'Pendant quelques minutes (15 par défaut sous Debian et Ubuntu, réglable), sudo ne redemande pas le mot de passe : la commande suivante passe directement en root. whoami le confirme.',
   },
   {
     lignes: [['alice@machine:~$ sudo journalctl _COMM=sudo', 'tapee'], ['… sudo[2481]:    alice : TTY=pts/0 ; PWD=/home/alice ; USER=root ; COMMAND=/usr/bin/cat /etc/shadow', '']],
