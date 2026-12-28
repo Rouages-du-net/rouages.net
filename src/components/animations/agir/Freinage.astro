@@ -78,7 +78,7 @@
       racine.querySelector('[data-mesure]')!.textContent =
         `Distance jusqu'au point d'impact : ${m(f.dispo)} m · distance de freinage : ${m(f.arret)} m`;
       legende.textContent = f.sArrete
-        ? `La voiture s’arrête ${m(f.marge)} m avant le point d’impact. Il suffisait de freiner au plus tard ${f.tMin.toLocaleString('fr-FR', { maximumFractionDigits: 1 })} s avant.`
+        ? `La voiture s’arrête ${m(f.marge)} m avant le point d’impact. Il suffisait de freiner au plus tard ${(Math.ceil(f.tMin * 10) / 10).toLocaleString('fr-FR')} s avant.`
         : T === 0
           ? `Sans aucun freinage, l’impact a lieu à ${kmh(V0)} km/h.`
           : `Trop tard : la voiture heurte la piétonne à environ ${kmh(f.vImpact)} km/h.`;

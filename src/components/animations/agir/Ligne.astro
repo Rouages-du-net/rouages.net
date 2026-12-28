@@ -62,7 +62,7 @@
           ? 'Le robot zigzague sans fin : il réagit fort à une information déjà périmée, dépasse la ligne, puis corrige trop tard dans l’autre sens.'
           : b.depassement > 0.05
             ? 'Le robot dépasse la ligne avant de s’y stabiliser : le retard de perception le fait corriger trop tard.'
-            : b.rejoint > 40
+            : b.rejoint > 25
               ? 'Le robot rejoint la ligne, mais lentement : sa réaction est trop molle.'
               : 'Le robot rejoint la ligne vite et sans la dépasser : réaction et perception sont bien accordées.';
     }
