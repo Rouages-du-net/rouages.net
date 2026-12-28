@@ -6,48 +6,50 @@
 // § 4.5.4.1 : nouvel essai après au moins 30 minutes, abandon après 4 à 5
 // jours en général). Domaines et adresses réservés à la documentation.
 // Voir docs/sources/courriel.md.
+import { langueDe, traduire } from '../../../i18n';
+const t = traduire(langueDe(Astro.url));
 const SCENARIOS = {
   normal: [
-    { texte: 'Le serveur d’Alex lit ce qui suit le @ de l’adresse sam@example.net : le domaine example.net. Il demande au DNS : « Quels serveurs reçoivent le courrier de example.net ? » C’est une requête de type MX (mail exchanger).', montre: ['question'] },
-    { texte: 'Le DNS répond par deux enregistrements MX. Le nombre devant chaque nom est une préférence : le plus petit passe en premier. Ici, mx1 (10), puis mx2 (20) en secours.', montre: ['question', 'reponse'] },
-    { texte: 'Un nom ne suffit pas pour se connecter : le serveur demande encore l’adresse IP de mx1.example.net (enregistrement A, ou AAAA en IPv6). Réponse : 198.51.100.25.', montre: ['question', 'reponse', 'ip1'] },
-    { texte: 'Il se connecte à mx1, sur le port 25, celui du courrier entre serveurs. mx1 répond « 220 » : le message peut partir. Le voyage continue à l’étape suivante.', montre: ['question', 'reponse', 'ip1', 'mx1-ok'] },
+    { texte: t('Le serveur d’Alex lit ce qui suit le @ de l’adresse sam@example.net : le domaine example.net. Il demande au DNS : « Quels serveurs reçoivent le courrier de example.net ? » C’est une requête de type MX (mail exchanger).', 'Alex’s server reads what comes after the @ in the address sam@example.net: the domain example.net. It asks the DNS: “Which servers receive mail for example.net?” This is an MX (mail exchanger) query.'), montre: ['question'] },
+    { texte: t('Le DNS répond par deux enregistrements MX. Le nombre devant chaque nom est une préférence : le plus petit passe en premier. Ici, mx1 (10), puis mx2 (20) en secours.', 'The DNS answers with two MX records. The number in front of each name is a preference: the lowest goes first. Here, mx1 (10), then mx2 (20) as a backup.'), montre: ['question', 'reponse'] },
+    { texte: t('Un nom ne suffit pas pour se connecter : le serveur demande encore l’adresse IP de mx1.example.net (enregistrement A, ou AAAA en IPv6). Réponse : 198.51.100.25.', 'A name is not enough to connect: the server also asks for the IP address of mx1.example.net (an A record, or AAAA in IPv6). Answer: 198.51.100.25.'), montre: ['question', 'reponse', 'ip1'] },
+    { texte: t('Il se connecte à mx1, sur le port 25, celui du courrier entre serveurs. mx1 répond « 220 » : le message peut partir. Le voyage continue à l’étape suivante.', 'It connects to mx1 on port 25, the one for mail between servers. mx1 answers “220”: the message can go. The journey continues in the next step.'), montre: ['question', 'reponse', 'ip1', 'mx1-ok'] },
   ],
   panne: [
-    { texte: 'Le serveur d’Alex lit ce qui suit le @ de l’adresse sam@example.net : le domaine example.net. Il demande au DNS : « Quels serveurs reçoivent le courrier de example.net ? » C’est une requête de type MX (mail exchanger).', montre: ['question'] },
-    { texte: 'Le DNS répond par deux enregistrements MX. Le nombre devant chaque nom est une préférence : le plus petit passe en premier. Ici, mx1 (10), puis mx2 (20) en secours.', montre: ['question', 'reponse'] },
-    { texte: 'Il demande l’adresse IP de mx1.example.net, puis tente de s’y connecter sur le port 25… Pas de réponse : mx1 est en panne.', montre: ['question', 'reponse', 'ip1', 'mx1-ko'] },
-    { texte: 'Pas de panique : il passe au serveur suivant dans l’ordre des préférences, mx2.example.net (adresse 198.51.100.26). mx2 répond « 220 » : le message part par le secours.', montre: ['question', 'reponse', 'ip1', 'mx1-ko', 'ip2', 'mx2-ok'] },
-    { texte: 'Et si aucun serveur ne répondait ? Le message resterait en file d’attente. La norme demande de réessayer, en général pas avant 30 minutes, et de ne pas abandonner avant 4 ou 5 jours. Alors seulement, Alex recevrait un avis de non-remise.', montre: ['question', 'reponse', 'ip1', 'mx1-ko', 'ip2', 'mx2-ok', 'file'] },
+    { texte: t('Le serveur d’Alex lit ce qui suit le @ de l’adresse sam@example.net : le domaine example.net. Il demande au DNS : « Quels serveurs reçoivent le courrier de example.net ? » C’est une requête de type MX (mail exchanger).', 'Alex’s server reads what comes after the @ in the address sam@example.net: the domain example.net. It asks the DNS: “Which servers receive mail for example.net?” This is an MX (mail exchanger) query.'), montre: ['question'] },
+    { texte: t('Le DNS répond par deux enregistrements MX. Le nombre devant chaque nom est une préférence : le plus petit passe en premier. Ici, mx1 (10), puis mx2 (20) en secours.', 'The DNS answers with two MX records. The number in front of each name is a preference: the lowest goes first. Here, mx1 (10), then mx2 (20) as a backup.'), montre: ['question', 'reponse'] },
+    { texte: t('Il demande l’adresse IP de mx1.example.net, puis tente de s’y connecter sur le port 25… Pas de réponse : mx1 est en panne.', 'It asks for the IP address of mx1.example.net, then tries to connect to it on port 25… No answer: mx1 is down.'), montre: ['question', 'reponse', 'ip1', 'mx1-ko'] },
+    { texte: t('Pas de panique : il passe au serveur suivant dans l’ordre des préférences, mx2.example.net (adresse 198.51.100.26). mx2 répond « 220 » : le message part par le secours.', 'Don’t panic: it moves on to the next server in order of preference, mx2.example.net (address 198.51.100.26). mx2 answers “220”: the message goes through the backup.'), montre: ['question', 'reponse', 'ip1', 'mx1-ko', 'ip2', 'mx2-ok'] },
+    { texte: t('Et si aucun serveur ne répondait ? Le message resterait en file d’attente. La norme demande de réessayer, en général pas avant 30 minutes, et de ne pas abandonner avant 4 ou 5 jours. Alors seulement, Alex recevrait un avis de non-remise.', 'And if no server answered? The message would stay in the queue. The standard says to try again, generally not before 30 minutes, and not to give up before 4 or 5 days. Only then would Alex receive a non-delivery notice.'), montre: ['question', 'reponse', 'ip1', 'mx1-ko', 'ip2', 'mx2-ok', 'file'] },
   ],
 };
 ---
 <div class="anim mx" data-mx data-scenarios={JSON.stringify(SCENARIOS)}>
   <div class="anim-repli">
-    <p><strong>Quand tout va bien :</strong></p>
+    <p><strong>{t('Quand tout va bien :', 'When all goes well:')}</strong></p>
     <ol>{SCENARIOS.normal.map((e) => <li>{e.texte}</li>)}</ol>
-    <p><strong>Quand le premier serveur est en panne :</strong></p>
+    <p><strong>{t('Quand le premier serveur est en panne :', 'When the first server is down:')}</strong></p>
     <ol>{SCENARIOS.panne.map((e) => <li>{e.texte}</li>)}</ol>
   </div>
   <div class="anim-scene" hidden>
     <div class="anim-cadre">
-      <div class="choix" role="group" aria-label="Scénario">
-        <button type="button" class="anim-bouton" data-scenario="normal" aria-pressed="true">Tout va bien</button>
-        <button type="button" class="anim-bouton" data-scenario="panne" aria-pressed="false">mx1 en panne</button>
+      <div class="choix" role="group" aria-label={t('Scénario', 'Scenario')}>
+        <button type="button" class="anim-bouton" data-scenario="normal" aria-pressed="true">{t('Tout va bien', 'All is well')}</button>
+        <button type="button" class="anim-bouton" data-scenario="panne" aria-pressed="false">{t('mx1 en panne', 'mx1 is down')}</button>
       </div>
       <div class="dns" aria-hidden="true">
-        <p data-bloc="question" class="bloc"><span class="qui">Serveur d’Alex → DNS</span><code>example.net.  MX ?</code></p>
-        <p data-bloc="reponse" class="bloc"><span class="qui">DNS → serveur d’Alex</span><code>example.net.  MX  10 mx1.example.net.<br />example.net.  MX  20 mx2.example.net.</code></p>
+        <p data-bloc="question" class="bloc"><span class="qui">{t('Serveur d’Alex → DNS', 'Alex’s server → DNS')}</span><code>example.net.  MX ?</code></p>
+        <p data-bloc="reponse" class="bloc"><span class="qui">{t('DNS → serveur d’Alex', 'DNS → Alex’s server')}</span><code>example.net.  MX  10 mx1.example.net.<br />example.net.  MX  20 mx2.example.net.</code></p>
         <div class="serveurs">
           <p class="bloc serveur" data-bloc="ip1"><strong>mx1.example.net</strong> <code>198.51.100.25</code> <span class="etat" data-etat="mx1"></span></p>
           <p class="bloc serveur" data-bloc="ip2"><strong>mx2.example.net</strong> <code>198.51.100.26</code> <span class="etat" data-etat="mx2"></span></p>
         </div>
-        <p data-bloc="file" class="bloc"><span class="qui">Sinon</span>⏳ file d’attente, nouvel essai dans 30 min… pendant 4 à 5 jours</p>
+        <p data-bloc="file" class="bloc"><span class="qui">{t('Sinon', 'Otherwise')}</span>⏳ {t('file d’attente, nouvel essai dans 30 min… pendant 4 à 5 jours', 'queued, new attempt in 30 min… for 4 to 5 days')}</p>
       </div>
       <div class="anim-commandes">
-        <button type="button" data-action="precedent">← Précédent</button>
-        <button type="button" data-action="suivant">Suivant →</button>
-        <button type="button" data-action="recommencer">↺ Recommencer</button>
+        <button type="button" data-action="precedent">{t('← Précédent', '← Previous')}</button>
+        <button type="button" data-action="suivant">{t('Suivant →', 'Next →')}</button>
+        <button type="button" data-action="recommencer">{t('↺ Recommencer', '↺ Start again')}</button>
         <span class="anim-compteur"></span>
       </div>
       <p class="anim-legende" aria-live="polite"></p>
@@ -57,6 +59,8 @@ const SCENARIOS = {
 
 <script>
   import { activerScene, pasAPas } from '../../../lib/pasapas';
+  import { langueDocument, traduire } from '../../../i18n/navigateur';
+  const t = traduire(langueDocument());
 
   type Etape = { texte: string; montre: string[] };
 
@@ -68,8 +72,8 @@ const SCENARIOS = {
     const pas = pasAPas(racine, () => scenarios[courant].length, (n) => {
       const e = scenarios[courant][n - 1];
       racine.querySelectorAll<HTMLElement>('[data-bloc]').forEach((b) => b.classList.toggle('visible', e.montre.includes(b.dataset.bloc!)));
-      etat('mx1', e.montre.includes('mx1-ok') ? '✅ 220, connecté' : e.montre.includes('mx1-ko') ? '❌ pas de réponse' : '');
-      etat('mx2', e.montre.includes('mx2-ok') ? '✅ 220, connecté' : '');
+      etat('mx1', e.montre.includes('mx1-ok') ? t('✅ 220, connecté', '✅ 220, connected') : e.montre.includes('mx1-ko') ? t('❌ pas de réponse', '❌ no answer') : '');
+      etat('mx2', e.montre.includes('mx2-ok') ? t('✅ 220, connecté', '✅ 220, connected') : '');
       return e.texte;
     });
     racine.querySelectorAll<HTMLButtonElement>('[data-scenario]').forEach((b) =>

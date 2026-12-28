@@ -2,36 +2,39 @@
 // Animation « D'où vient ton adresse IP ? » (module « Gouvernance
 // technique », étape 4) : de l'IANA à ton téléphone, pas à pas, puis le
 // tableau des cinq registres régionaux. Données : src/data/gouvernance.ts.
-import { CHAINE_ADRESSE, RIRS } from '../../../data/gouvernance';
+import { CHAINE_ADRESSE, CHAINE_ADRESSE_EN, RIRS, RIRS_EN } from '../../../data/gouvernance';
+import { langueDe, traduire } from '../../../i18n';
+const t = traduire(langueDe(Astro.url));
+const chaine = t(CHAINE_ADRESSE, CHAINE_ADRESSE_EN);
 ---
 <div class="anim adresse" data-adresse>
   <div class="anim-repli">
     <ol>
-      {CHAINE_ADRESSE.map((c) => <li><strong>{c.qui}</strong> ({c.bloc}) : {c.texte}</li>)}
+      {chaine.map((c) => <li><strong>{c.qui}</strong> ({c.bloc}){t(' : ', ': ')}{c.texte}</li>)}
     </ol>
   </div>
 
   <div class="anim-scene" hidden>
     <div class="anim-cadre">
       <ol class="chaine" data-chaine aria-hidden="true">
-        {CHAINE_ADRESSE.map((c) => <li><span class="qui">{c.qui}</span><span class="bloc">{c.bloc}</span></li>)}
+        {chaine.map((c) => <li><span class="qui">{c.qui}</span><span class="bloc">{c.bloc}</span></li>)}
       </ol>
       <p class="anim-legende" aria-live="polite"></p>
       <div class="anim-commandes">
-        <button type="button" data-action="precedent">◀ Précédent</button>
+        <button type="button" data-action="precedent">{t('◀ Précédent', '◀ Previous')}</button>
         <span class="anim-compteur"></span>
-        <button type="button" data-action="suivant">Suivant ▶</button>
-        <button type="button" data-action="recommencer">↺ Recommencer</button>
+        <button type="button" data-action="suivant">{t('Suivant ▶', 'Next ▶')}</button>
+        <button type="button" data-action="recommencer">{t('↺ Recommencer', '↺ Start again')}</button>
       </div>
     </div>
   </div>
 
   <div class="table-rir">
     <table>
-      <caption>Les cinq registres régionaux (RIR)</caption>
-      <thead><tr><th scope="col">Registre</th><th scope="col">Région</th><th scope="col">Siège</th><th scope="col">Fondé en</th><th scope="col">IPv4</th></tr></thead>
+      <caption>{t('Les cinq registres régionaux (RIR)', 'The five regional internet registries (RIRs)')}</caption>
+      <thead><tr><th scope="col">{t('Registre', 'Registry')}</th><th scope="col">{t('Région', 'Region')}</th><th scope="col">{t('Siège', 'Head office')}</th><th scope="col">{t('Fondé en', 'Founded in')}</th><th scope="col">IPv4</th></tr></thead>
       <tbody>
-        {RIRS.map((r) => <tr><th scope="row">{r.nom}</th><td>{r.region}</td><td>{r.siege}</td><td>{r.fondation}</td><td>{r.ipv4}</td></tr>)}
+        {t(RIRS, RIRS_EN).map((r) => <tr><th scope="row">{r.nom}</th><td>{r.region}</td><td>{r.siege}</td><td>{r.fondation}</td><td>{r.ipv4}</td></tr>)}
       </tbody>
     </table>
   </div>
@@ -39,18 +42,21 @@ import { CHAINE_ADRESSE, RIRS } from '../../../data/gouvernance';
 
 <script>
   import { activerScene, pasAPas } from '../../../lib/pasapas';
-  import { CHAINE_ADRESSE } from '../../../data/gouvernance';
+  import { langueDocument, traduire } from '../../../i18n/navigateur';
+  import { CHAINE_ADRESSE, CHAINE_ADRESSE_EN } from '../../../data/gouvernance';
+  const t = traduire(langueDocument());
+  const chaine = t(CHAINE_ADRESSE, CHAINE_ADRESSE_EN);
 
   document.querySelectorAll<HTMLElement>('[data-adresse]').forEach((racine) => {
     activerScene(racine);
     const maillons = [...racine.querySelectorAll<HTMLElement>('[data-chaine] li')];
-    pasAPas(racine, () => CHAINE_ADRESSE.length, (n) => {
+    pasAPas(racine, () => chaine.length, (n) => {
       maillons.forEach((li, i) => {
         li.classList.toggle('passe', i < n);
         li.classList.toggle('ici', i === n - 1);
       });
-      const c = CHAINE_ADRESSE[n - 1];
-      return `${c.qui} : ${c.bloc}. ${c.texte}`;
+      const c = chaine[n - 1];
+      return `${c.qui}${t(' : ', ': ')}${c.bloc}. ${c.texte}`;
     });
   });
 </script>

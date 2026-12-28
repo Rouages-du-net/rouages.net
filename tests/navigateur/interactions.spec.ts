@@ -380,6 +380,9 @@ test('compression : plages, LZ77, Huffman, pigeonnier, JPEG, vidéo', async ({ p
   await d.locator('[data-fin]').click();
   await expect(d.locator('.anim-legende')).toContainText('35 octets au lieu de 55');
   await expect(d.locator('.jeton.ref')).toHaveCount(5);
+  await d.getByRole('button', { name: 'Sans répétition' }).click();
+  await d.locator('[data-fin]').click();
+  await expect(d.locator('.jeton.ref')).toHaveCount(0);
   const h = page.locator('[data-huffman]');
   await h.locator('[data-fin]').click();
   await expect(h.locator('.anim-legende')).toContainText('23 bits au lieu de 88');
@@ -509,5 +512,34 @@ test('couches : encapsulation (routeur : TTL et MAC), exercice de classement', a
   await c.locator('[data-couche="3"]').click();
   await expect(c.locator('[data-correction]')).toHaveAttribute('data-verdict', 'faux');
   await expect(c.locator('[data-recap] li')).toHaveCount(2);
+  expect(err).toEqual([]);
+});
+
+test('labos : la légende dit ce que montre l’animation (freinage, robot, longueur d’onde)', async ({ page }) => {
+  const err = erreurs(page);
+  await page.goto('/modules/ia-agir/');
+  const f = page.locator('[data-freinage]');
+  const curseur = f.locator('input[type=range]');
+  const legende = f.locator('.anim-legende');
+  // Le temps annoncé, une fois le curseur placé dessus, doit suffire à s'arrêter.
+  for (const n of [0, 1]) {
+    await f.locator('input[type=radio]').nth(n).check();
+    await curseur.fill('5');
+    const temps = (await legende.innerText()).match(/au plus tard ([\d,]+) s/)![1].replace(',', '.');
+    await curseur.fill(temps);
+    await expect(legende).toContainText('La voiture s’arrête');
+  }
+  const r = page.locator('[data-ligne]');
+  await r.locator('[data-g]').fill('0.4');
+  for (const retard of ['0', '8']) {
+    await r.locator('[data-r]').fill(retard);
+    await expect(r.locator('.anim-legende')).toContainText('mais lentement');
+  }
+  await page.goto('/modules/ondes/');
+  const o = page.locator('[data-onde]');
+  await o.locator('input[value="4g700"]').check();
+  await expect(o.locator('.anim-legende')).toContainText('il faudrait 1,4 règle de 30 cm');
+  await o.locator('input[value="fm"]').check();
+  await expect(o.locator('.anim-legende')).toContainText('il faudrait 10 règles de 30 cm');
   expect(err).toEqual([]);
 });

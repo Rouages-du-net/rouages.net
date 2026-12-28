@@ -68,38 +68,51 @@ export const PARCOURS: Parcours[] = [
         module: 'entree-a-la-page',
         pourquoi:
           "Le fil rouge : tout ce qui se passe en une seconde quand tu tapes une adresse. On commence par là, parce que chaque halte suivante zoome sur un morceau de ce voyage.",
+        en: { pourquoi: 'The common thread: everything that happens in one second when you type an address. We start here because each of the following stops zooms in on one piece of this journey.' },
       },
       {
         module: 'client-serveur',
         etapes: ['qui-demande', 'ports', 'url'],
         pourquoi:
           "Tu viens de voir ton navigateur parler à un serveur : ici, tu apprends qui joue quel rôle, à quelle porte il frappe et ce que dit chaque morceau d'une URL.",
+        en: { pourquoi: 'You have just seen your browser talk to a server: here you learn who plays which part, which door it knocks at and what each piece of a URL says.' },
       },
       {
         module: 'courriel',
         etapes: ['envoyer', 'mx', 'transport'],
         pourquoi:
           "Le web n'est qu'un usage d'internet. Suivre un e-mail montre d'autres serveurs, un autre protocole, et la même question posée au DNS que tu connais déjà.",
+        en: { pourquoi: 'The web is only one use of the internet. Following an email shows you other servers, another protocol, and the same question to the DNS that you already know.' },
       },
       {
         module: 'histoire-internet',
         etapes: ['web'],
         pourquoi: "Deux usages, un même réseau : maintenant que tu les as vus, la différence entre le web et internet devient évidente.",
+        en: { pourquoi: 'Two uses, one network: now that you have seen both, the difference between the web and the internet becomes obvious.' },
       },
       {
         module: 'materialite',
         etapes: ['cables', 'centres'],
         pourquoi:
           "Les paquets voyagent par de vrais câbles et arrivent dans des centres de données qui consomment électricité et eau : le « nuage » a un poids.",
+        en: { pourquoi: 'Packets travel through real cables and arrive in data centres that use electricity and water: the “cloud” weighs something.' },
       },
       {
         module: 'gouvernance-technique',
         etapes: ['couches'],
         pourquoi:
           "Pour finir : personne ne « dirige » internet, mais quelqu'un écrit les règles de chaque couche. De quoi comprendre pourquoi tout ce que tu as vu marche ensemble.",
+        en: { pourquoi: 'To finish: nobody “runs” the internet, but somebody writes the rules for each layer. Enough to understand why everything you have seen works together.' },
       },
     ],
     ensuite: { texte: 'Le glossaire, pour retrouver un mot croisé en route', lien: '/glossaire/' },
+    en: {
+      titre: 'Understanding the internet in one hour',
+      public: 'Everyone, no prior knowledge needed.',
+      resume:
+        'A complete journey, from the address bar to the server, then four close-ups: what the browser asks for, another use of the network (email), the physical weight of the internet, and who writes its rules.',
+      ensuite: 'The glossary, to look up a word you met along the way',
+    },
   },
   {
     id: 'ia-sans-mystere',

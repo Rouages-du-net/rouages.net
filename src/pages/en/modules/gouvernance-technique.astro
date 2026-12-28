@@ -1,0 +1,615 @@
+---
+// Traduction anglaise du module « Gouvernance technique : qui écrit les règles
+// du réseau ? » (src/pages/modules/gouvernance-technique.astro). Mêmes faits,
+// mêmes sources et mêmes dates que l'original : à mettre à jour en même temps
+// que lui. Citations : phrases exactes des originaux anglais. Données des
+// animations : constantes *_EN de src/data/gouvernance.ts. Voir docs/TRADUCTION.md.
+import Illustration from '../../../components/Illustration.astro';
+import EnConstruction from '../../../components/EnConstruction.astro';
+import Base from '../../../layouts/Base.astro';
+import Etape from '../../../components/Etape.astro';
+import Terme from '../../../components/Terme.astro';
+import SelecteurNiveau from '../../../components/SelecteurNiveau.astro';
+import Sources from '../../../components/Sources.astro';
+import MiseAJour from '../../../components/MiseAJour.astro';
+import Frise from '../../../components/Frise.astro';
+import EnBref from '../../../components/EnBref.astro';
+import ModeLecture from '../../../components/ModeLecture.astro';
+import Couches from '../../../components/animations/gouvernance/Couches.astro';
+import ParcoursRfc from '../../../components/animations/gouvernance/ParcoursRfc.astro';
+import TriRfc from '../../../components/animations/gouvernance/TriRfc.astro';
+import Hum from '../../../components/animations/gouvernance/Hum.astro';
+import Salle from '../../../components/animations/gouvernance/Salle.astro';
+import Adresse from '../../../components/animations/gouvernance/Adresse.astro';
+import Racine from '../../../components/animations/gouvernance/Racine.astro';
+import Couper from '../../../components/animations/gouvernance/Couper.astro';
+import TesteToi from '../../../components/TesteToi.astro';
+import LienTraduit from '../../../components/LienTraduit.astro';
+
+// Faits sourcés : voir docs/sources/gouvernance-technique.md.
+const etapes = [
+  { ancre: 'couches', court: 'Who runs the internet?' },
+  { ancre: 'rfc', court: 'RFCs' },
+  { ancre: 'consensus', court: 'No kings, no votes' },
+  { ancre: 'salle', court: 'Open to all?' },
+  { ancre: 'adresses', court: 'Addresses' },
+  { ancre: 'racine', court: 'Names and the root' },
+  { ancre: 'etats', court: 'What about governments?' },
+  { ancre: 'bilan', court: 'Key points', pastille: '✓' },
+];
+---
+<Base
+  title="Technical governance: who writes the network’s rules?"
+  description="IETF and RFCs, W3C, ICANN, regional registries, root servers, UN: who writes the internet’s technical rules, how they are decided, and who is missing from the table."
+>
+  <p class="tag" data-pagefind-ignore>Who decides<EnConstruction /></p>
+  <h1>Technical governance: who writes the network’s rules?</h1>
+  <MiseAJour date="2026-12-21" evolutif />
+  <p class="chapo seulement-debut">
+    Your phone talks to a server in Japan without anyone ever having introduced them. For this small miracle, billions of
+    devices follow the same rules: how to cut up messages, how to name sites, who gets which address. Nobody “owns” the
+    internet. But these rules don’t fall from the sky: this module shows who writes them, how they are decided, and who is
+    missing from the table.
+  </p>
+
+  <EnBref>
+    <p>
+      For billions of devices to understand one another, common rules are needed. Nobody runs the whole internet: each layer
+      has its own rules and its own organisations, and these rules are voluntary. They are followed because an incompatible
+      device can’t talk to anyone. The module shows how they are written (RFCs, consensus), who really takes part, who hands
+      out addresses and names, then the place that governments are asking for. Along the way, it shows that a technical
+      choice is often a political choice too.
+    </p>
+    <ol start="0">
+      <li><a href="#couches">Who runs the internet?</a>: who writes the rules of each layer, and why does everyone follow them?</li>
+      <li><a href="#rfc">RFCs: rules that ask for your opinion</a>: how does an idea become a rule of the internet?</li>
+      <li><a href="#consensus">No kings, no presidents, no votes</a>: how do you decide without voting?</li>
+      <li><a href="#salle">Open to all… really?</a>: who actually takes part, and who is missing?</li>
+      <li><a href="#adresses">Where does your IP address come from?</a>: who hands out addresses, and what happens when there are none left?</li>
+      <li><a href="#racine">Names and the root</a>: who looks after the top of the internet’s directory?</li>
+      <li><a href="#etats">What about governments?</a>: should the internet be governed by governments, or by everyone involved together?</li>
+    </ol>
+  </EnBref>
+
+  <div class="reglages" data-pagefind-ignore>
+    <SelecteurNiveau />
+    <ModeLecture />
+    <p class="tag" data-pagefind-ignore>Choose your level and how you want to read: you can change at any time.</p>
+  </div>
+
+  <Frise etapes={etapes} />
+
+  <!-- Étape 0 -->
+  <Etape numero={0} titre="Who runs the internet?" ancre="couches">
+    <div slot="observer">
+      <p>
+        Click on each layer of the stack, from top to bottom. Each time, read “Who?” and “How?”. Notice that the
+        organisation changes from one layer to the next: none of them deals with everything.
+      </p>
+    </div>
+    <Couches slot="animation" />
+    <p slot="decouverte">
+      Who runs the internet? Nobody, at least not alone. The internet is made of layers, and each layer has its own rules,
+      written by different organisations: the <Terme id="ietf">IETF</Terme> for protocols, <Terme id="icann">ICANN</Terme>
+      for domain names, five <Terme id="rir">regional registries</Terme> for addresses, the <Terme id="w3c">W3C</Terme> for
+      part of the web.
+    </p>
+    <p slot="curieux">
+      Almost all of these rules are <strong>voluntary</strong>. “The IETF makes voluntary standards”, it writes, and “in no
+      way does the IETF control, or even patrol, the Internet”. So why does everyone follow them? Because a device that
+      doesn’t speak like the others can’t talk to anyone.
+    </p>
+    <p slot="ingenieur">
+      National laws come on top of these technical rules: data protection, site blocking, radio frequencies. This module is
+      about the technical rules; the laws are in the module
+      <LienTraduit href="/modules/etats-regulation/" fr="États et régulation" en="Governments and regulation" />.
+    </p>
+    <p slot="mythes">
+      <strong>“The internet has no rules.”</strong> It has thousands of them, published and numbered. But no organisation has
+      the power to impose them on its own. <strong>“Tim Berners-Lee invented the internet.”</strong> He proposed the
+      <em>web</em> in 1989 at CERN: an application that runs on the internet. The first RFC dates from 1969, twenty years
+      earlier.
+    </p>
+    <p slot="retenir">
+      Nobody runs the whole internet: each layer has its own rules, written by different organisations. These rules are
+      voluntary; everyone follows them because a device that doesn’t speak like the others can’t talk to anyone.
+    </p>
+  </Etape>
+
+  <!-- Étape 1 -->
+  <Etape numero={1} titre="RFCs: rules that ask for your opinion" ancre="rfc">
+    <div slot="observer">
+      <p>
+        Two animations. In the first, move forward with “Next ▶” and watch the document’s name change, from the draft to the
+        numbered RFC. At each step, read the “Who decides” line. In the second, guess the status of each RFC, then move on to
+        the next: notice that few RFCs are “Internet Standards”.
+      </p>
+    </div>
+    <div slot="animation">
+      <ParcoursRfc />
+      <TriRfc />
+    </div>
+    <p slot="decouverte">
+      The rules of the internet have a modest name: <Terme id="rfc">RFCs</Terme>, for <em>Request for Comments</em>. They are
+      numbered documents, free of charge, that anyone can read, you included. IP, TCP, HTTP, the DNS, TLS: each protocol has
+      its RFCs.
+    </p>
+    <p slot="curieux">
+      An RFC is not necessarily a standard: some are information, some are experiments, and some are even April Fools’ jokes
+      (carrier pigeons, a coffee pot). As of 29 November 2026: nearly 9,900 RFCs published (the numbering, for its part, has
+      passed 10,000, with gaps), of which only 133 hold the highest rank, “Internet Standard”. Most widely used protocols
+      remain “Proposed Standards”.
+    </p>
+    <p slot="ingenieur">
+      An RFC is never corrected once published: a new RFC “updates” it or “obsoletes” it. The process is described by RFC 2026
+      (1996), simplified in 2011 (RFC 6410): two levels of standard instead of three. The documents come with a patent policy
+      that requires people to disclose the patents they know about.
+    </p>
+    <div slot="histoire">
+      <Illustration id="steve-crocker" />
+      <p>
+        On 7 April 1969, Steve Crocker, a student at UCLA, published RFC 1 for the small group preparing the ARPANET, with
+        Steve Carr (Utah) and Jeff Rulifson (SRI). He later recalled: “Most of us were graduate students and we expected that
+        a professional crew would show up eventually to take over the problems we were dealing with.” For fear of offending the
+        “real” designers, he spent a sleepless night finding humble words: <em>Request for Comments</em>.
+      </p>
+      <p>
+        Jon Postel became the editor of the RFCs in 1971. <strong>Joyce K. Reynolds</strong>, a researcher at ISI like him,
+        co-signed essential RFCs with him, did the final quality check of most RFCs, then co-led the series after Postel’s death
+        in 1998, until 2006. At SRI, <strong>Elizabeth Feinler</strong> ran the network’s information centre, which kept the
+        registry of machine names from 1972 to 1989. The domain name system (.com, .edu…) is the result of joint work between
+        her team and ISI.
+      </p>
+    </div>
+    <p slot="mythes">
+      <strong>“An RFC is a law of the internet.”</strong> No: nobody is obliged to follow it. And <strong>“Steve Crocker
+      invented RFCs all by himself”</strong>: he himself describes group work, mostly by students.
+    </p>
+    <p slot="retenir">
+      The rules of the internet are RFCs: numbered documents, free of charge, that everyone can read. An RFC is not a law, and
+      not all of them are standards. A published RFC no longer changes: a new one replaces it.
+    </p>
+  </Etape>
+
+  <!-- Étape 2 -->
+  <Etape numero={2} titre="No kings, no presidents, no votes" ancre="consensus">
+    <div slot="observer">
+      <p>
+        Move forward with “Next ▶” in this fictional working group. Watch gauges A and B, then the status line. At step 3, A is
+        still by far the favourite, but a single technical objection blocks everything. Notice what unblocks the situation: not
+        more votes, but an answer to the objection.
+      </p>
+    </div>
+    <Hum slot="animation" />
+    <p slot="decouverte">
+      At the IETF, there is no voting. Decisions are made by “rough consensus”: not everyone has to agree, but no serious
+      objection may be left unanswered. And to get a sense of the room, people sometimes hum instead of raising their hands.
+    </p>
+    <p slot="curieux">
+      The IETF has no members: anyone can join a working group’s mailing list and propose a draft. Everyone speaks for
+      themselves, even when a company pays them. Everything is public and archived. Only registration for the meetings has to
+      be paid for (with some waivers).
+    </p>
+    <p slot="ingenieur">
+      RFC 7282 (2014) explains rough consensus: “Lack of disagreement is more important than agreement”; “Hums should not be
+      used as votes”. It also admits a drift: “more and more of our actions are now indistinguishable from voting”. The people
+      in charge (IESG, IAB) are chosen by a nominating committee whose ten voting members are <strong>drawn at
+      random</strong> from among volunteers.
+    </p>
+    <div slot="histoire">
+      <p>
+        In July 1992, in Cambridge (Massachusetts), David Clark showed a slide that has remained famous: “We reject: kings,
+        presidents and voting. We believe in: rough consensus and running code.” The phrase came out of a crisis: in June, in
+        Kobe (Japan), the IAB, the architecture board, had seemed to impose a replacement for IP from above. Many people then
+        asked: “Who makes decisions within the Internet community? Who chooses who makes these decisions?”
+      </p>
+    </div>
+    <div slot="decide">
+      <p>
+        A technical decision can be political. In 2000, the IETF refused to design wiretapping features into its protocols: it is
+        not up to an international body to meet the laws of each country, and doing so would weaken everyone’s security (RFC
+        2804). In 2014, after the November 2013 plenary on surveillance, it declared that “Pervasive Monitoring Is an Attack”
+        (RFC 7258).
+      </p>
+      <p>
+        The other point of view is also heard at the IETF: operators have documented what widespread encryption prevents them
+        from doing to manage and protect their networks (RFC 8404, 2018). DNS over HTTPS (DoH, RFC 8484) protects privacy, but
+        gets around some filtering: in 2019, a British association of internet providers nominated Mozilla as an “internet
+        villain” for this, before withdrawing the nomination.
+      </p>
+    </div>
+    <p slot="verifie">
+      All the discussions are public: the list of IETF working groups and their archives are on datatracker.ietf.org, and every
+      RFC can be read free of charge on rfc-editor.org.
+    </p>
+    <p slot="retenir">
+      At the IETF, there is no voting: people look for “rough consensus”. Not everyone has to agree, but no serious objection
+      may be left unanswered. And these technical choices can be political, like the refusal to build wiretapping into the
+      protocols.
+    </p>
+  </Etape>
+
+  <!-- Étape 3 -->
+  <Etape numero={3} titre="Open to all… really?" ancre="salle">
+    <div slot="observer">
+      <p>
+        In the “Show” menu, first choose one meeting, then another: see which country comes out on top and read the sentence
+        underneath. Then choose the views of the 2025 survey: gender, regions, sectors. Notice the tiny bars: those are the
+        people who are missing.
+      </p>
+    </div>
+    <Salle slot="animation" />
+    <p slot="decouverte">
+      Everyone can take part in the IETF. On paper. You need time, you need to speak English (“The IETF conducts its work solely
+      in English”) and often an employer who pays for travel. The result, in the IETF’s 2025 survey: about 9% of the people who
+      answered were women, and more than three quarters came from Europe or North America.
+    </p>
+    <p slot="curieux">
+      The place matters: at the Shenzhen meeting, in March 2026, more than a third of the people registered came from China; in
+      Montreal, in Vienna and in San Francisco (November 2026: 946 people registered from the United States out of 2,132), the
+      United States came first. The share of RFC authors from North America fell from 75% in 2001 to 44% in 2020, while Europe
+      and Asia gained.
+    </p>
+    <p slot="ingenieur">
+      A few companies do a large share of the work: in 2020, about 12% of RFC authors worked at Cisco and 7% at Huawei, according
+      to an academic study. The IETF’s answer is that everyone takes part as an individual, and that objections must receive a
+      technical answer, wherever they come from.
+    </p>
+    <div slot="histoire">
+      <p>
+        Yet women, and people from all over the world, have held key roles. <strong>Lixia Zhang</strong>, who grew up in
+        northern China and taught herself English during the Cultural Revolution, designed the RSVP protocol and served twice on
+        the IAB. <strong>Radia Perlman</strong> invented the algorithm that prevents loops in Ethernet networks. <strong>Jun
+        Murai</strong> had Japan connected as early as 1984. <strong>Christian Huitema</strong>, from France, chaired the IAB
+        from 1993 to 1995, <strong>Leslie Daigle</strong> from 2002 to 2007, and <strong>Alissa Cooper</strong> is the only woman
+        to have chaired the IETF (2017-2021).
+      </p>
+    </div>
+    <div slot="decide">
+      <p>
+        The web has its own homes. The <Terme id="w3c">W3C</Terme>, founded in 1994 by Tim Berners-Lee, wanted a worldwide
+        presence from the start: it was hosted at the same time at MIT, in France (by Inria, then ERCIM), in Japan (Keio
+        University) and, from 2013, in China (Beihang University). Since 2023, it has been an independent public-interest
+        non-profit organisation. Unlike the IETF, it has <em>members</em>, who pay fees.
+      </p>
+      <p>
+        In 2017, the W3C adopted EME, which lets sites stream copy-protected video (DRM) without an external plug-in. In Tim
+        Berners-Lee’s view, browsers would otherwise have done it outside the W3C; the EFF, a digital rights organisation, left
+        the W3C in protest, in the name of security research and accessibility. As for HTML, since 2019 it has been written by
+        the WHATWG, a group founded in 2004 by people from Apple, Mozilla and Opera: there, the browser makers have the last
+        word.
+      </p>
+    </div>
+    <p slot="retenir">
+      Everyone can take part in the IETF, in principle. In practice, you need time, English and often an employer who pays: there
+      are few women, few countries of the Global South, and many companies. Open does not mean equal.
+    </p>
+  </Etape>
+
+  <!-- Étape 4 -->
+  <Etape numero={4} titre="Where does your IP address come from?" ancre="adresses">
+    <div slot="observer">
+      <p>
+        Move forward with “Next ▶” and follow the address from hand to hand: IANA, the regional registry, the operator, your box,
+        your device. Watch the block shrink at each link in the chain. The table underneath shows the five regional registries
+        and the state of their IPv4 addresses.
+      </p>
+    </div>
+    <Adresse slot="animation" />
+    <p slot="decouverte">
+      Your <Terme id="adresse-ip">IP address</Terme> has come a long way to reach your home: it was passed from hand to hand.
+      <Terme id="iana">IANA</Terme> gives large blocks to five regional registries, which give pieces of them to operators, which
+      give one address to your box.
+    </p>
+    <p slot="curieux">
+      On 3 February 2011, IANA handed out its last five large IPv4 blocks, one per registry. The registries ran out one after
+      another; only AFRINIC still assigns small new blocks. Elsewhere, IPv4 addresses are bought and sold: around 20 dollars per
+      address in 2026, according to brokers. Hence the importance of <Terme id="ipv6">IPv6</Terme>.
+    </p>
+    <p slot="ingenieur">
+      The allocation rules are not written by the registries’ staff: anyone can propose a policy on an open mailing list, and it
+      is adopted by consensus of the region’s community. The registries coordinate within the NRO (2003); a global rule has to be
+      adopted in identical terms in all five regions.
+    </p>
+    <div slot="histoire">
+      <Illustration id="nii-quaynor" />
+      <p>
+        The RIPE NCC opened in Amsterdam on 1 April 1992; <strong>Anne Lord</strong> and <strong>Mirjam Kühne</strong> were part
+        of its tiny team as early as 1994. APNIC was born in 1993 in Tokyo, LACNIC in 2002 in Uruguay. AFRINIC, based in
+        Mauritius, was accredited in 2005, after years of effort by African engineers, including the Ghanaian <strong>Nii
+        Quaynor</strong>, chair of its first board, and the South African Alan Barrett.
+      </p>
+    </div>
+    <div slot="decide">
+      <p>
+        <strong>AFRINIC in turmoil (as of 21 December 2026).</strong> In 2021, AFRINIC tried to take back more than six million
+        addresses assigned to Cloud Innovation, a company in the Seychelles, on the grounds that they were being leased and used
+        outside Africa, against the rules. The company replied that its addresses had been obtained legally and that no rule
+        required them to be used in the region; it obtained a court order freezing AFRINIC’s bank accounts (lifted in October
+        2021).
+      </p>
+      <p>
+        Years of court cases in Mauritius followed: no full board of directors from 2022 onwards, a receiver appointed by the
+        court in 2023, an election annulled in 2025, another in September 2025. In July 2025, Cloud Innovation asked for AFRINIC
+        to be wound up; in May 2026, the Supreme Court of Mauritius allowed ICANN to intervene in the proceedings. On 14 December
+        2026, it upheld the board elected in 2025 and ended the receiver’s mandate; but Cloud Innovation has appealed, which
+        suspends the judgment: the receiver stays in place until the court of appeal decides. The company is challenging the 2025
+        election, whose rules, it says, wrongly prohibited proxy voting. A new chief executive is due to take office on 1 January
+        2027. AFRINIC denounces “legal warfare”; ICANN and the other registries support putting the organisation back in order;
+        some African voices are also worried about the influence of a few governments on the new board.
+      </p>
+    </div>
+    <p slot="retenir">
+      Your IP address comes down a chain: IANA gives blocks to five regional registries, which give some to operators, which give
+      one to your box. New IPv4 addresses have almost run out: they are resold, hence the importance of IPv6.
+    </p>
+  </Etape>
+
+  <!-- Étape 5 -->
+  <Etape numero={5} titre="Names and the root" ancre="racine">
+    <div slot="observer">
+      <p>
+        Read the three counters: 13 letters, 12 operators, and more than 2,000 instances. Click on a letter: the dots that belong
+        to it light up, and the sentence says who runs it and how many copies it has. Spot the letters with a thick border: they
+        are the ones run from outside the United States.
+      </p>
+    </div>
+    <Racine slot="animation" />
+    <p slot="decouverte">
+      At the top of the <Terme id="dns">DNS</Terme>, the internet’s directory, is the <Terme id="serveur-racine">root</Terme>: the
+      list of all the extensions (.fr, .com, .africa…). It is coordinated by ICANN, a non-profit organisation founded in 1998, and
+      served by more than 2,000 copies around the world.
+    </p>
+    <p slot="curieux">
+      Why 13 letters? Because at the start, a DNS answer had to fit in 512 bytes: there was only room for 13 server names. Today,
+      each letter is copied hundreds of times thanks to <Terme id="anycast">anycast</Terme>. And the root is signed (DNSSEC): a
+      fake answer can be detected.
+    </p>
+    <p slot="ingenieur">
+      Usually four times a year, a key ceremony signs the root. It brings together trusted representatives from 22 countries, from
+      Mauritius to Brazil, from Palestine to Iceland; none of them works for ICANN. The master key was changed on 11 October 2018,
+      then on 11 October 2026; for this second change, ICANN had not published a review of the few incidents reported; the old key
+      is due to be revoked in January 2027 (as of 29 November 2026).
+    </p>
+    <div slot="histoire">
+      <p>
+        In 1972, Jon Postel started writing down in a notebook the numbers used by the ARPANET: that is where IANA comes from. In
+        1998, the US government entrusted the function to ICANN, under contract; <strong>Esther Dyson</strong> chaired its first
+        board. That contract ended on 1 October 2016: the US government no longer approves each change to the root. On 5 May 2010,
+        the first extensions in a non-Latin script entered the root, all of them in Arabic: Egypt, Saudi Arabia, the Emirates.
+      </p>
+    </div>
+    <div slot="decide">
+      <p>
+        Who is entitled to .amazon: the company, or the eight countries of the Amazon basin? After years of conflict, ICANN gave it
+        to the company (delegated in 2020), with some names reserved for the countries, which considered this insufficient. As for
+        .africa, backed by the African Union, a competitor contested it all the way to the American courts; the extension has been
+        in service since 2017.
+      </p>
+      <p>
+        The imbalance can be seen in the applications for new extensions: in 2012, 911 came from North America and 17 from Africa;
+        in the 2026 round, 864 and 16.
+      </p>
+    </div>
+    <p slot="mythes">
+      <strong>“The internet has 13 root servers.”</strong> It has 13 <em>identities</em>, held by 12 organisations (three of them
+      outside the United States: in Sweden, the Netherlands and Japan), and about 2,000 copies in more than 150 countries.
+      <strong>“The United States controls the internet.”</strong> Until 2016, it had real leverage over the top of the DNS, but
+      not over the cables or the content. Since then, that contract has gone; the fact remains that ICANN is a Californian
+      non-profit, and that ten letters out of thirteen are held by American organisations.
+    </p>
+    <p slot="retenir">
+      At the top of the DNS, the root lists all the extensions. It has 13 identities but about 2,000 copies around the world, and
+      it is signed. ICANN coordinates it, and the choice of extensions sometimes leads to conflict.
+    </p>
+  </Etape>
+
+  <!-- Étape 6 -->
+  <Etape numero={6} titre="What about governments?" ancre="etats">
+    <div slot="observer">
+      <p>
+        For each action, ask yourself who could do it, then open the card to read the answer. Notice how many times the answer is
+        “nobody” or a refusal: no organisation can decide everything on its own.
+      </p>
+    </div>
+    <Couper slot="animation" />
+    <p slot="decouverte">
+      Two visions are opposed. For some, the internet should be governed in a <Terme id="multipartite">multistakeholder</Terme>
+      way: companies, technical people, civil society and governments together. For others, the major public decisions belong to
+      governments, on an equal footing, for example at the UN.
+    </p>
+    <p slot="curieux">
+      The ITU, the UN agency for telecommunications, was born in Paris in 1865, for the telegraph; it presents itself as “the
+      world’s first modern international organization”. It sets rules for radio frequencies and telecoms, and each country has one
+      vote, including to elect its leaders: on 12 November 2026, in Doha, Doreen Bogdan-Martin (United States) was re-elected
+      Secretary-General with 164 votes out of 173. The conference ended on 27 November with a consensus on AI, the resilience of
+      submarine cables and satellites, and the protection of children online, among other things; 158 countries signed its Final Acts. It does not
+      standardise the internet’s protocols: that is the IETF’s role.
+    </p>
+    <p slot="ingenieur">
+      In 2012, in Dubai, an ITU conference revised a treaty on telecommunications; 55 countries, including the United States,
+      refused to sign it, because of the place it gave to the internet. In 2019, Huawei and Chinese operators proposed to the ITU a
+      “New IP” for the networks of 2030, presented as more secure and adaptable to new uses; its critics saw in it a shift of
+      control towards the core of the network, and the ITU did not take it up in 2020.
+    </p>
+    <div slot="histoire">
+      <p>
+        The World Summit on the Information Society (Geneva 2003, Tunis 2005) created the Internet Governance Forum (IGF): a place
+        for discussion, with no decision-making power. In 2013, after the revelations about American surveillance, the technical
+        organisations called for “the globalization of ICANN”; in 2014, Brazil hosted NETmundial in São Paulo. On 17 December 2025,
+        the UN General Assembly, without a vote, made the IGF permanent and reaffirmed the multistakeholder model. The 2026 IGF, its
+        21st meeting and the first since it became permanent, opened in Nairobi on 14 December and ran until 18 December (as of 18
+        December 2026).
+      </p>
+    </div>
+    <div slot="decide">
+      <p>
+        <strong>For a stronger role for governments</strong>: in 2011, China, Russia and other countries wrote to the UN that policy
+        authority over public issues related to the internet “is the sovereign right of States”. The same year, India proposed a
+        UN committee of 50 countries, saying that the intent was not to “control the Internet”. Many countries of the Global South
+        point out that they are poorly represented in the technical bodies, and that ICANN is still subject to American law.
+      </p>
+      <p>
+        <strong>For the multistakeholder model</strong>: decisions are open to everyone and made by consensus; the technical bodies
+        refuse to be used as a political weapon (refusal to cut off Russia in 2022); handing the internet to governments alone would
+        risk censorship and fragmentation. Both sides have their blind spots: being formally open does not prevent a few countries
+        and companies from dominating, and equality between countries says nothing about the citizens of each one.
+      </p>
+    </div>
+    <p slot="mythes">
+      <strong>“The UN governs the internet.”</strong> No: the IGF has “no oversight function” and its conclusions are not binding.
+      <strong>“ICANN can cut off a country.”</strong> In 2022, it refused to do so, pointing out that the internet is a
+      decentralised system: “No one actor has the ability to control it or shut it down.”
+    </p>
+    <p slot="retenir">
+      Two visions are opposed: governing the internet with everyone involved together, or leaving the major decisions to
+      governments, on an equal footing. Each has its blind spots. Today, the UN discusses the internet but does not control it.
+    </p>
+  </Etape>
+
+  <section class="final" id="bilan" data-ecran aria-labelledby="titre-final">
+    <h2 id="titre-final">Key points</h2>
+    <ol class="questions">
+      <li><strong>Nobody runs the whole internet</strong>: each layer has its own rules and organisations (IETF, W3C, ICANN, regional registries, ITU).</li>
+      <li><strong>The rules are voluntary</strong>: an RFC only prevails because it is in everyone’s interest to be compatible.</li>
+      <li><strong>Decisions are made by consensus, not by voting</strong>: no serious objection may be left unanswered.</li>
+      <li><strong>Open does not mean equal</strong>: few women, few countries of the Global South, many companies.</li>
+      <li><strong>Technical choices are political too</strong>: wiretapping, encryption, addresses, names, the place of governments.</li>
+    </ol>
+    <p>
+      To go further: <LienTraduit href="/modules/entree-a-la-page/" fr="De l'Entrée à la page" en="From Enter to the page" /> to see
+      these rules at work (DNS, TLS, BGP), <LienTraduit href="/modules/adresses-ip/" fr="Adresses IP et masques" en="IP addresses and masks" />
+      for how addresses are written, <LienTraduit href="/modules/histoire-internet/" fr="Histoire d'internet" en="History of the internet" />,
+      and the <LienTraduit href="/institutions/" fr="fiches des institutions" en="institution fact sheets" />, with a map of who funds,
+      appoints or controls whom.
+    </p>
+
+  <TesteToi slug="gouvernance-technique" />
+
+  <Sources
+    verifie="2026-12-21"
+    sources={[
+      { auteur: 'S. Crocker', titre: 'RFC 1: Host Software', url: 'https://www.rfc-editor.org/rfc/rfc1', archive: 'https://web.archive.org/web/20260110051437/https://www.rfc-editor.org/rfc/rfc1', type: 'primaire', annee: 1969, langue: 'en' },
+      { auteur: 'J. Reynolds, J. Postel', titre: 'RFC 1000: The Request for Comments Reference Guide (S. Crocker’s account)', url: 'https://www.rfc-editor.org/rfc/rfc1000', archive: 'https://web.archive.org/web/20250608024305/https://www.rfc-editor.org/rfc/rfc1000', type: 'primaire', annee: 1987, langue: 'en' },
+      { auteur: 'H. Flanagan (ed.)', titre: 'RFC 8700: Fifty Years of RFCs', url: 'https://www.rfc-editor.org/rfc/rfc8700', archive: 'https://web.archive.org/web/20251218022152/https://www.rfc-editor.org/rfc/rfc8700', type: 'primaire', annee: 2019, langue: 'en' },
+      { auteur: 'RFC Editor', titre: 'RFC index (counted on the index of 28 November 2026)', url: 'https://www.rfc-editor.org/rfc-index.txt', archive: 'https://web.archive.org/web/20261104093538/https://www.rfc-editor.org/rfc-index.txt', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'S. Bradner', titre: 'RFC 2026: The Internet Standards Process', url: 'https://www.rfc-editor.org/rfc/rfc2026', archive: 'https://web.archive.org/web/20260516200952/https://www.rfc-editor.org/rfc/rfc2026', type: 'primaire', annee: 1996, langue: 'en' },
+      { auteur: 'R. Housley, D. Crocker, E. Burger', titre: 'RFC 6410: Reducing the Standards Track to Two Maturity Levels', url: 'https://www.rfc-editor.org/rfc/rfc6410', archive: 'https://web.archive.org/web/20260309114921/https://www.rfc-editor.org/rfc/rfc6410', type: 'primaire', annee: 2011, langue: 'en' },
+      { auteur: 'D. Waitzman', titre: 'RFC 1149: IP Datagrams on Avian Carriers', url: 'https://www.rfc-editor.org/rfc/rfc1149', archive: 'https://web.archive.org/web/20260516164230/https://www.rfc-editor.org/rfc/rfc1149', type: 'primaire', annee: 1990, langue: 'en' },
+      { auteur: 'L. Masinter', titre: 'RFC 2324: Hyper Text Coffee Pot Control Protocol', url: 'https://www.rfc-editor.org/rfc/rfc2324', archive: 'https://web.archive.org/web/20260308225601/https://www.rfc-editor.org/rfc/rfc2324', type: 'primaire', annee: 1998, langue: 'en' },
+      { auteur: 'IETF', titre: 'Introduction to the IETF', url: 'https://www.ietf.org/about/introduction/', archive: 'https://web.archive.org/web/20261128183140/https://www.ietf.org/about/introduction/', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'IETF', titre: 'RFC 4677: The Tao of IETF', url: 'https://www.rfc-editor.org/rfc/rfc4677', archive: 'https://web.archive.org/web/20251119082932/https://www.rfc-editor.org/rfc/rfc4677', type: 'primaire', annee: 2006, langue: 'en' },
+      { auteur: 'P. Resnick', titre: 'RFC 7282: On Consensus and Humming in the IETF', url: 'https://www.rfc-editor.org/rfc/rfc7282', archive: 'https://web.archive.org/web/20260502204259/https://www.rfc-editor.org/rfc/rfc7282', type: 'primaire', annee: 2014, langue: 'en' },
+      { auteur: 'M. Kucherawy (ed.)', titre: 'RFC 8713: IAB, IESG, IETF Trust and IETF LLC Selection (NomCom)', url: 'https://www.rfc-editor.org/rfc/rfc8713', archive: 'https://web.archive.org/web/20260417120024/https://www.rfc-editor.org/rfc/rfc8713', type: 'primaire', annee: 2020, langue: 'en' },
+      { auteur: 'D. Clark', titre: 'A Cloudy Crystal Ball (proceedings of the 24th IETF meeting, pp. 539-543)', url: 'https://www.ietf.org/proceedings/24.pdf', archive: 'https://web.archive.org/web/20261029025436/https://www.ietf.org/proceedings/24.pdf', type: 'primaire', annee: 1992, langue: 'en' },
+      { auteur: 'S. Crocker', titre: 'RFC 1396: The Process for Organization of Internet Standards Working Group', url: 'https://www.rfc-editor.org/rfc/rfc1396', archive: 'https://web.archive.org/web/20241204020731/https://www.rfc-editor.org/rfc/rfc1396', type: 'primaire', annee: 1993, langue: 'en' },
+      { auteur: 'IAB, IESG', titre: 'RFC 2804: IETF Policy on Wiretapping', url: 'https://www.rfc-editor.org/rfc/rfc2804', archive: 'https://web.archive.org/web/20251214200236/https://www.rfc-editor.org/rfc/rfc2804', type: 'primaire', annee: 2000, langue: 'en' },
+      { auteur: 'S. Farrell, H. Tschofenig', titre: 'RFC 7258: Pervasive Monitoring Is an Attack', url: 'https://www.rfc-editor.org/rfc/rfc7258', archive: 'https://web.archive.org/web/20260515081852/https://www.rfc-editor.org/rfc/rfc7258', type: 'primaire', annee: 2014, langue: 'en' },
+      { auteur: 'K. Moriarty, A. Morton', titre: 'RFC 8404: Effects of Pervasive Encryption on Operators', url: 'https://www.rfc-editor.org/rfc/rfc8404', archive: 'https://web.archive.org/web/20260417115838/https://www.rfc-editor.org/rfc/rfc8404', type: 'primaire', annee: 2018, langue: 'en' },
+      { auteur: 'P. Hoffman, P. McManus', titre: 'RFC 8484: DNS Queries over HTTPS (DoH)', url: 'https://www.rfc-editor.org/rfc/rfc8484', archive: 'https://web.archive.org/web/20260504005750/https://www.rfc-editor.org/rfc/rfc8484', type: 'primaire', annee: 2018, langue: 'en' },
+      { auteur: 'M. Nottingham', titre: 'RFC 8890: The Internet is for End Users', url: 'https://www.rfc-editor.org/rfc/rfc8890', archive: 'https://web.archive.org/web/20260417115843/https://www.rfc-editor.org/rfc/rfc8890', type: 'primaire', annee: 2020, langue: 'en' },
+      { auteur: 'The Register', titre: 'ISPA clears Mozilla of Internet Villain nomination', url: 'https://www.theregister.com/2019/07/10/ispa_clears_mozilla', archive: 'https://web.archive.org/web/20260309125117/https://www.theregister.com/2019/07/10/ispa_clears_mozilla/', type: 'presse', annee: 2019, langue: 'en' },
+      { auteur: 'IETF', titre: 'IETF Snapshot 2025 (community survey)', url: 'https://www.ietf.org/media/documents/IETF-Snapshot-2025.pdf', archive: 'https://web.archive.org/web/20260720193714/https://www.ietf.org/media/documents/IETF-Snapshot-2025.pdf', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'J. Daley (IETF)', titre: 'Report on the experience of women participating in the IETF', url: 'https://www.ietf.org/blog/report-experience-of-women-participating-in-the-ietf/', archive: 'https://web.archive.org/web/20261110231739/https://www.ietf.org/blog/report-experience-of-women-participating-in-the-ietf/', type: 'primaire', annee: 2023, langue: 'en' },
+      { auteur: 'IETF Datatracker', titre: 'Registrations by country, IETF 124 (Montreal)', url: 'https://datatracker.ietf.org/stats/meeting/124/country/', type: 'primaire', annee: 2025, langue: 'en' },
+      { auteur: 'IETF Datatracker', titre: 'Registrations by country, IETF 125 (Shenzhen)', url: 'https://datatracker.ietf.org/stats/meeting/125/country/', archive: 'https://web.archive.org/web/20260615135750/https://datatracker.ietf.org/stats/meeting/125/country/', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'IETF Datatracker', titre: 'Registrations by country, IETF 126 (Vienna)', url: 'https://datatracker.ietf.org/stats/meeting/126/country/', archive: 'https://web.archive.org/web/20261008012244/https://datatracker.ietf.org/stats/meeting/126/country/', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'IETF Datatracker', titre: 'Registrations by country, IETF 127 (San Francisco; figures not final)', url: 'https://datatracker.ietf.org/stats/meeting/127/country/', archive: 'https://web.archive.org/web/20261008004003/https://datatracker.ietf.org/stats/meeting/127/country/', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'ITU', titre: 'ITU Member States re-elect Doreen Bogdan-Martin as Secretary-General (12 November 2026)', url: 'https://www.itu.int/en/mediacentre/Pages/PR-2026-11-12-SG-Election.aspx', archive: 'https://web.archive.org/web/20261122184255/https://www.itu.int/en/mediacentre/Pages/PR-2026-11-12-SG-Election.aspx', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'ICANN', titre: 'Root Zone KSK Rollover Completed as Planned (15 October 2026)', url: 'https://www.icann.org/en/announcements/details/icann-reports-root-zone-ksk-rollover-completed-as-planned-15-10-2026-en', archive: 'https://web.archive.org/web/20261015212814/https://www.icann.org/en/announcements/details/icann-reports-root-zone-ksk-rollover-completed-as-planned-15-10-2026-en', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'S. McQuistin et al.', titre: 'Characterising the IETF Through the Lens of RFC Deployment (ACM IMC)', url: 'https://tysong.github.io/files/IMC21.pdf', type: 'recherche', annee: 2021, langue: 'en' },
+      { auteur: 'IESG', titre: 'Past IESG members (IETF chairs)', url: 'https://www.ietf.org/about/groups/iesg/past-members/', archive: 'https://web.archive.org/web/20261027003035/https://www.ietf.org/about/groups/iesg/past-members/', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'IAB', titre: 'Past IAB members', url: 'https://www.iab.org/about/members/past-iab-members/', archive: 'https://web.archive.org/web/20260903191804/https://www.iab.org/about/members/past-iab-members/', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'Internet Society', titre: 'Bob Braden and Joyce K. Reynolds receive the Postel Award', url: 'https://www.internetsociety.org/news/press-releases/2006/bob-braden-joyce-k-reynolds-receive-postel-award/', archive: 'https://web.archive.org/web/20260417054226/https://www.internetsociety.org/news/press-releases/2006/bob-braden-joyce-k-reynolds-receive-postel-award/', type: 'primaire', annee: 2006, langue: 'en' },
+      { auteur: 'Internet Hall of Fame', titre: 'Elizabeth Feinler', url: 'https://www.internethalloffame.org/inductee/elizabeth-feinler/', archive: 'https://web.archive.org/web/20261111052854/https://www.internethalloffame.org/inductee/elizabeth-feinler/', type: 'site', langue: 'en' },
+      { auteur: 'Internet Hall of Fame', titre: 'Lixia Zhang', url: 'https://www.internethalloffame.org/inductee/lixia-zhang/', archive: 'https://web.archive.org/web/20261111052707/https://www.internethalloffame.org/inductee/lixia-zhang/', type: 'site', langue: 'en' },
+      { auteur: 'Internet Hall of Fame', titre: 'Radia Perlman', url: 'https://www.internethalloffame.org/inductee/radia-perlman/', archive: 'https://web.archive.org/web/20261117211613/https://www.internethalloffame.org/inductee/radia-perlman/', type: 'site', langue: 'en' },
+      { auteur: 'Internet Hall of Fame', titre: 'Jun Murai', url: 'https://www.internethalloffame.org/inductee/jun-murai/', archive: 'https://web.archive.org/web/20261111053144/https://www.internethalloffame.org/inductee/jun-murai/', type: 'site', langue: 'en' },
+      { auteur: 'Internet Hall of Fame', titre: 'Nii Quaynor', url: 'https://www.internethalloffame.org/inductee/nii-quaynor/', archive: 'https://web.archive.org/web/20261111052944/https://www.internethalloffame.org/inductee/nii-quaynor/', type: 'site', langue: 'en' },
+      { auteur: 'W3C', titre: 'History', url: 'https://www.w3.org/about/history/', archive: 'https://web.archive.org/web/20261128083929/https://www.w3.org/about/history/', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'W3C', titre: 'W3C publishes EME as a Recommendation', url: 'https://www.w3.org/press-releases/2017/eme-recommendation/', archive: 'https://web.archive.org/web/20261124165210/https://www.w3.org/press-releases/2017/eme-recommendation/', type: 'primaire', annee: 2017, langue: 'en' },
+      { auteur: 'T. Berners-Lee', titre: 'On EME in HTML5', url: 'https://www.w3.org/blog/2017/02/on-eme-in-html5/', archive: 'https://web.archive.org/web/20230530122527/https://www.w3.org/blog/2017/02/on-eme-in-html5/', type: 'primaire', annee: 2017, langue: 'en' },
+      { auteur: 'EFF (C. Doctorow)', titre: 'An open letter to the W3C Director, CEO, team and membership', url: 'https://www.eff.org/deeplinks/2017/09/open-letter-w3c-director-ceo-team-and-membership', archive: 'https://web.archive.org/web/20260917215318/https://www.eff.org/deeplinks/2017/09/open-letter-w3c-director-ceo-team-and-membership', type: 'primaire', annee: 2017, langue: 'en' },
+      { auteur: 'WHATWG', titre: 'FAQ', url: 'https://whatwg.org/faq', archive: 'https://web.archive.org/web/20261129002155/https://whatwg.org/faq', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'W3C, WHATWG', titre: 'Memorandum of Understanding (28 May 2019)', url: 'https://www.w3.org/2019/04/WHATWG-W3C-MOU.html', archive: 'https://web.archive.org/web/20261127123233/https://www.w3.org/2019/04/WHATWG-W3C-MOU.html', type: 'primaire', annee: 2019, langue: 'en' },
+      { auteur: 'W3C WAI', titre: 'WCAG 2 Overview', url: 'https://www.w3.org/WAI/standards-guidelines/wcag/', archive: 'https://web.archive.org/web/20261128003947/https://www.w3.org/WAI/standards-guidelines/wcag/', type: 'primaire', annee: 2024, langue: 'en' },
+      { auteur: 'ICANN', titre: 'History of ICANN', url: 'https://www.icann.org/history', archive: 'https://web.archive.org/web/20261125212746/https://www.icann.org/history', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'IANA', titre: 'About us', url: 'https://www.iana.org/about', archive: 'https://web.archive.org/web/20261130002007/https://www.iana.org/about', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'ICANN', titre: 'Esther Dyson, Tripti Sinha, Sally Costerton (press release)', url: 'https://www.icann.org/resources/press-material/release-2023-03-08-en', archive: 'https://web.archive.org/web/20240520040141/https://www.icann.org/resources/press-material/release-2023-03-08-en', type: 'primaire', annee: 2023, langue: 'en' },
+      { auteur: 'NTIA (L. Strickling)', titre: 'Statement on IANA Functions Contract', url: 'https://www.ntia.gov/press-release/2016/statement-assistant-secretary-strickling-iana-functions-contract', archive: 'https://web.archive.org/web/20261123012315/https://www.ntia.gov/press-release/2016/statement-assistant-secretary-strickling-iana-functions-contract', type: 'primaire', annee: 2016, langue: 'en' },
+      { auteur: 'ICANN', titre: 'Root Zone Maintainer Service Agreement is now effective', url: 'https://www.icann.org/en/blogs/details/root-zone-maintainer-service-agreement-is-now-effective-20-10-2016-en', archive: 'https://web.archive.org/web/20260104162531/https://www.icann.org/en/blogs/details/root-zone-maintainer-service-agreement-is-now-effective-20-10-2016-en', type: 'primaire', annee: 2016, langue: 'en' },
+      { auteur: 'ICANN', titre: 'Bylaws: GAC advice, Empowered Community, offices', url: 'https://www.icann.org/resources/pages/governance/bylaws-en', archive: 'https://web.archive.org/web/20250207164311/https://www.icann.org/resources/pages/governance/bylaws-en/', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'ICANN', titre: 'Policy Outlook Report ICANN86 (GAC members)', url: 'https://itp.cdn.icann.org/en/files/policy-update/icann86-policy-outlook-report-14-05-2026-en.pdf', archive: 'https://web.archive.org/web/20261103194333/https://itp.cdn.icann.org/en/files/policy-update/icann86-policy-outlook-report-14-05-2026-en.pdf', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'Congressional Research Service', titre: 'Internet Domain Names: Background and Policy Issues (97-868)', url: 'https://www.everycrsreport.com/reports/97-868.html', archive: 'https://web.archive.org/web/20250206040342/https://www.everycrsreport.com/reports/97-868.html', type: 'recherche', annee: 2016, langue: 'en' },
+      { auteur: 'ICANN et al.', titre: 'Montevideo Statement on the Future of Internet Cooperation', url: 'https://www.icann.org/en/announcements/details/montevideo-statement-on-the-future-of-internet-cooperation-7-10-2013-en', archive: 'https://web.archive.org/web/20261127085024/https://www.icann.org/en/announcements/details/montevideo-statement-on-the-future-of-internet-cooperation-7-10-2013-en', type: 'primaire', annee: 2013, langue: 'en' },
+      { auteur: 'Root Server Operators', titre: 'root-servers.org (instances, as of 29 November 2026)', url: 'https://root-servers.org/', archive: 'https://web.archive.org/web/20261128160004/https://root-servers.org/', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'ICANN RSSAC', titre: 'FAQ: why 13 identities, caching, DNSSEC', url: 'https://www.icann.org/en/rssac/faq', archive: 'https://web.archive.org/web/20261014124832/https://www.icann.org/en/rssac/faq', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'IANA', titre: 'Root KSK Ceremonies', url: 'https://www.iana.org/dnssec/ceremonies', archive: 'https://web.archive.org/web/20261127093258/https://www.iana.org/dnssec/ceremonies', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'IANA', titre: 'Trusted Community Representatives', url: 'https://www.iana.org/dnssec/tcrs', archive: 'https://web.archive.org/web/20261126055811/https://www.iana.org/dnssec/tcrs', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'ICANN', titre: 'Root Zone KSK Rollover (2018)', url: 'https://www.icann.org/resources/pages/ksk-rollover-2018-en', archive: 'https://web.archive.org/web/20251207013818/https://www.icann.org/resources/pages/ksk-rollover-2018-en', type: 'primaire', annee: 2018, langue: 'en' },
+      { auteur: 'ICANN', titre: 'ICANN Reports Root Zone KSK Rollover Completed as Planned', url: 'https://www.icann.org/en/announcements/details/icann-reports-root-zone-ksk-rollover-completed-as-planned-15-10-2026-en', archive: 'https://web.archive.org/web/20261015212814/https://www.icann.org/en/announcements/details/icann-reports-root-zone-ksk-rollover-completed-as-planned-15-10-2026-en', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'ICANN', titre: 'First IDN ccTLDs in the root (5 May 2010)', url: 'https://www.icann.org/en/announcements/details/first-idn-cctlds-available-5-5-2010-en', archive: 'https://web.archive.org/web/20261005201434/https://www.icann.org/en/announcements/details/first-idn-cctlds-available-5-5-2010-en', type: 'primaire', annee: 2010, langue: 'en' },
+      { auteur: 'ICANN', titre: 'New gTLD Reveal Day: the 2012 applications', url: 'https://www.icann.org/en/announcements/details/new-gtld-reveal-day---applied-for-strings-13-6-2012-en', archive: 'https://web.archive.org/web/20261030030131/https://www.icann.org/en/announcements/details/new-gtld-reveal-day---applied-for-strings-13-6-2012-en', type: 'primaire', annee: 2012, langue: 'en' },
+      { auteur: 'ICANN', titre: 'ICANN Reveals 2026 Round Applications', url: 'https://icann.org/en/announcements/details/icann-reveals-2026-round-applications-for-new-generic-top-level-domains-07-10-2026-en', archive: 'https://web.archive.org/web/20261130115402/https://www.icann.org/en/announcements/details/icann-reveals-2026-round-applications-for-new-generic-top-level-domains-07-10-2026-en', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'ICANN', titre: 'Resolution on .amazon and ACTO (15 May 2019)', url: 'https://archive.icann.org/historical-resolution-tracking-feature/consideration-amazon-corporations-proposal-acto-member-states-continuing-concerns-re-amazon-new-gtld.html', archive: 'https://web.archive.org/web/20260610215449/https://archive.icann.org/historical-resolution-tracking-feature/consideration-amazon-corporations-proposal-acto-member-states-continuing-concerns-re-amazon-new-gtld.html', type: 'primaire', annee: 2019, langue: 'en' },
+      { auteur: 'IANA', titre: 'Delegation of .amazon', url: 'https://www.iana.org/domains/root/db/amazon.html', archive: 'https://web.archive.org/web/20261124175544/https://www.iana.org/domains/root/db/amazon.html', type: 'primaire', annee: 2020, langue: 'en' },
+      { auteur: 'ICANN', titre: 'Independent Review Panel finds in favour of DCA (.africa)', url: 'https://www.icann.org/en/announcements/details/independent-review-panel-finds-in-favor-of-dca-trust-makes-recommendation-to-icanns-board-to-resume-evaluation-of-dcas-application-10-7-2015-en', archive: 'https://web.archive.org/web/20260709225056/https://www.icann.org/en/announcements/details/independent-review-panel-finds-in-favor-of-dca-trust-makes-recommendation-to-icanns-board-to-resume-evaluation-of-dcas-application-10-7-2015-en', type: 'primaire', annee: 2015, langue: 'en' },
+      { auteur: 'ICANN', titre: 'DCA v. ICANN (proceedings in California)', url: 'https://www.icann.org/resources/pages/dca-v-icann-2016-01-26-en', archive: 'https://web.archive.org/web/20260729004616/https://www.icann.org/resources/pages/dca-v-icann-2016-01-26-en', type: 'primaire', annee: 2019, langue: 'en' },
+      { auteur: 'IANA', titre: 'Delegation of .africa', url: 'https://www.iana.org/domains/root/db/africa.html', archive: 'https://web.archive.org/web/20261124175543/https://www.iana.org/domains/root/db/africa.html', type: 'primaire', annee: 2017, langue: 'en' },
+      { auteur: 'NRO', titre: 'Regional internet registries', url: 'https://www.nro.net/about/rirs/', archive: 'https://web.archive.org/web/20261118150449/https://www.nro.net/about/rirs/', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'NRO', titre: 'Policy development', url: 'https://www.nro.net/policy/', archive: 'https://web.archive.org/web/20261024000836/https://www.nro.net/policy/', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'RIPE NCC', titre: 'RIPE-781: Policy Development Process in RIPE', url: 'https://www.ripe.net/publications/docs/ripe-781/', archive: 'https://web.archive.org/web/20261126133732/https://www.ripe.net/publications/docs/ripe-781/', type: 'primaire', annee: 2022, langue: 'en' },
+      { auteur: 'RIPE NCC', titre: 'Celebrating 25 years of the RIPE NCC', url: 'https://www.ripe.net/about-us/news/celebrating-25-years-of-the-ripe-ncc/', archive: 'https://web.archive.org/web/20261119230828/https://www.ripe.net/about-us/news/celebrating-25-years-of-the-ripe-ncc/', type: 'primaire', annee: 2017, langue: 'en' },
+      { auteur: 'D. Karrenberg', titre: 'Message about the RIPE NCC team (10 November 1994)', url: 'https://lists.ripe.net/pipermail/ripe-org-closed/1994/msg00000.html', type: 'primaire', annee: 1994, langue: 'en' },
+      { auteur: 'AFRINIC', titre: 'History', url: 'https://afrinic.net/history', archive: 'https://web.archive.org/web/20261121171834/https://www.afrinic.net/history', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'AFRINIC', titre: 'In memoriam: Alan Barrett', url: 'https://afrinic.net/memoriam-of-alan-barrett', archive: 'https://web.archive.org/web/20260617042031/https://www.afrinic.net/memoriam-of-alan-barrett', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'ARIN', titre: 'IANA’s last IPv4 blocks (3 February 2011)', url: 'https://www.arin.net/vault/announcements/20110203', archive: 'https://web.archive.org/web/20260607204328/https://www.arin.net/vault/announcements/20110203/', type: 'primaire', annee: 2011, langue: 'en' },
+      { auteur: 'APNIC', titre: 'Keep calm and carry on: the status of IPv4 address allocation', url: 'https://blog.apnic.net/2019/12/13/keep-calm-and-carry-on-the-status-of-ipv4-address-allocation/', archive: 'https://web.archive.org/web/20260828000722/https://blog.apnic.net/2019/12/13/keep-calm-and-carry-on-the-status-of-ipv4-address-allocation/', type: 'primaire', annee: 2019, langue: 'en' },
+      { auteur: 'ARIN', titre: 'ARIN reaches IPv4 depletion', url: 'https://www.arin.net/blog/2015/09/24/arin-reaches-ipv4-depletion/', archive: 'https://web.archive.org/web/20230923103719/https://www.arin.net/blog/2015/09/24/arin-reaches-ipv4-depletion/', type: 'primaire', annee: 2015, langue: 'en' },
+      { auteur: 'RIPE NCC', titre: 'The RIPE NCC has run out of IPv4 addresses', url: 'https://www.ripe.net/ripe/mail/archives/ripe-list/2019-November/001712.html', archive: 'https://web.archive.org/web/20261118142720/https://www.ripe.net/ripe/mail/archives/ripe-list/2019-November/001712.html', type: 'primaire', annee: 2019, langue: 'en' },
+      { auteur: 'AFRINIC', titre: 'IPv4 Exhaustion', url: 'https://afrinic.net/exhaustion', archive: 'https://web.archive.org/web/20261119041423/https://www.afrinic.net/exhaustion', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'IPregistry', titre: 'IPv4 market mid-2026 (brokers’ estimate)', url: 'https://ipregistry.co/blog/ipv4-market-mid-2026', archive: 'https://web.archive.org/web/20260818114229/https://ipregistry.co/blog/ipv4-market-mid-2026', type: 'site', annee: 2026, langue: 'en' },
+      { auteur: 'ICANN', titre: 'ICANN Update on AFRINIC (September 2023)', url: 'https://www.icann.org/en/announcements/details/icann-update-on-afrinic-22-09-2023-en', archive: 'https://web.archive.org/web/20261109021933/https://www.icann.org/en/announcements/details/icann-update-on-afrinic-22-09-2023-en', type: 'primaire', annee: 2023, langue: 'en' },
+      { auteur: 'AFRINIC', titre: 'Member update: organisational stability and ongoing legal challenges', url: 'https://afrinic.net/afrinic-member-update-organisational-stability-and-ongoing-legal-challenges', archive: 'https://web.archive.org/web/20261105204906/https://afrinic.net/afrinic-member-update-organisational-stability-and-ongoing-legal-challenges', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'AFRINIC', titre: 'Communiqué of 15 May 2026', url: 'https://afrinic.net/afrinic-communique-15052026', archive: 'https://web.archive.org/web/20260617040923/https://www.afrinic.net/afrinic-communique-15052026', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'AFRINIC', titre: 'Communiqué of 14 December 2026: Supreme Court judgment (receiver, board)', url: 'https://afrinic.net/afrinic-communique-14122026', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'AFRINIC', titre: 'Communiqué of 16 December 2026: Cloud Innovation’s appeal against the judgment of 14 December', url: 'https://afrinic.net/afrinic-communique-16122026', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'Next (M. Clavey)', titre: 'L’Afrinic retourne sous tutelle, après l’appel de Cloud Innovation (AFRINIC back under receivership after Cloud Innovation’s appeal)', url: 'https://next.ink/brief-article/lafrinic-nest-plus-sous-tutelle/', archive: 'https://web.archive.org/web/20261222035235/https://next.ink/brief-article/lafrinic-nest-plus-sous-tutelle/', type: 'presse', annee: 2026, langue: 'fr' },
+      { auteur: 'AFRINIC', titre: 'Appointment of Mr Mike Silber as CEO-designate', url: 'https://afrinic.net/appointment-of-mr-mike-silber-as-ceo-designate', archive: 'https://web.archive.org/web/20261017145550/https://www.afrinic.net/appointment-of-mr-mike-silber-as-ceo-designate', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'Larus (Lu Heng)', titre: 'Lu Heng on internet governance (Cloud Innovation’s point of view)', url: 'https://larus.net/blog/lu-heng-on-internet-governance/', archive: 'https://web.archive.org/web/20260513012254/https://larus.net/blog/lu-heng-on-internet-governance', type: 'site', annee: 2026, langue: 'en' },
+      { auteur: 'The Register', titre: 'AFRINIC election called: what next?', url: 'https://www.theregister.com/2025/09/15/afrinic_election_called_what_next/', archive: 'https://web.archive.org/web/20260312021810/https://www.theregister.com/2025/09/15/afrinic_election_called_what_next/', type: 'presse', annee: 2025, langue: 'en' },
+      { auteur: 'CircleID (E. Vitus)', titre: 'The February case that could end Africa’s internet registry', url: 'https://circleid.com/posts/the-february-case-that-could-end-africas-internet-registry', archive: 'https://web.archive.org/web/20261116083122/https://circleid.com/posts/the-february-case-that-could-end-africas-internet-registry', type: 'presse', annee: 2026, langue: 'en' },
+      { auteur: 'ITU', titre: 'ITU is born (1865)', url: 'https://www.itu.int/en/history/Pages/ITUBorn1865.aspx', archive: 'https://web.archive.org/web/20261119132102/https://www.itu.int/en/history/Pages/ITUBorn1865.aspx', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'ITU', titre: 'WSIS: Geneva 2003, Tunis 2005', url: 'https://www.itu.int/net/wsis/basic/about.html', archive: 'https://web.archive.org/web/20261030030554/https://www.itu.int/net/wsis/basic/about.html', type: 'primaire', annee: 2006, langue: 'en' },
+      { auteur: 'WSIS', titre: 'Tunis Agenda for the Information Society', url: 'https://www.itu.int/net/wsis/docs2/tunis/off/6rev1.html', archive: 'https://web.archive.org/web/20261120020104/https://www.itu.int/net/wsis/docs2/tunis/off/6rev1.html', type: 'primaire', annee: 2005, langue: 'en' },
+      { auteur: 'United Nations', titre: 'Global Digital Compact', url: 'https://www.un.org/pact-for-the-future/en/annex-i-global-digital-compact', archive: 'https://web.archive.org/web/20261003135947/https://www.un.org/pact-for-the-future/en/annex-i-global-digital-compact', type: 'primaire', annee: 2024, langue: 'en' },
+      { auteur: 'ITU', titre: 'PP-26 in Doha strengthens global digital cooperation and sets priorities (closing press release, 27 November 2026)', url: 'https://www.itu.int/en/mediacentre/Pages/PR-2026-11-27-PP26-closing.aspx', archive: 'https://web.archive.org/web/20261219041932/https://www.itu.int/en/mediacentre/Pages/PR-2026-11-27-PP26-closing.aspx', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'United Nations General Assembly', titre: 'Resolution A/RES/80/173 (WSIS+20 review)', url: 'https://digitallibrary.un.org/record/4097834/files/A_RES_80_173-EN.pdf', type: 'primaire', annee: 2025, langue: 'en' },
+      { auteur: 'W. Kleinwächter (CircleID)', titre: 'WSIS+20: a small light of hope in a darkening political landscape', url: 'https://circleid.com/posts/wsis20-a-small-light-of-hope-in-a-darkening-political-landscape', archive: 'https://web.archive.org/web/20260710172455/https://circleid.com/posts/wsis20-a-small-light-of-hope-in-a-darkening-political-landscape', type: 'presse', annee: 2025, langue: 'en' },
+      { auteur: 'Kenya News Agency', titre: 'CS Kabogo leads Kenya’s push for global digital cooperation (opening of the 2026 IGF, 14 December 2026)', url: 'https://www.kenyanews.go.ke/cs-kabogo-leads-kenyas-push-for-global-digital-cooperation/', archive: 'https://web.archive.org/web/20261220231326/https://www.kenyanews.go.ke/cs-kabogo-leads-kenyas-push-for-global-digital-cooperation/', type: 'presse', annee: 2026, langue: 'en' },
+      { auteur: 'Internet Society', titre: 'The IGF’s Next Chapter Starts in Nairobi', url: 'https://www.internetsociety.org/blog/2026/12/the-igfs-next-chapter-starts-in-nairobi/', archive: 'https://web.archive.org/web/20261213001614/https://www.internetsociety.org/blog/2026/12/the-igfs-next-chapter-starts-in-nairobi/', type: 'site', annee: 2026, langue: 'en' },
+      { auteur: 'United Nations', titre: 'IGF 2026, Nairobi', url: 'https://indico.un.org/event/1024890/', archive: 'https://web.archive.org/web/20261130063518/https://indico.un.org/event/1024890/', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'China, Russia, Tajikistan, Uzbekistan', titre: 'Letter to the UN: International code of conduct for information security (A/66/359)', url: 'https://documents.un.org/api/symbol/access?s=A/66/359&l=en&t=pdf', type: 'primaire', annee: 2011, langue: 'en' },
+      { auteur: 'India', titre: 'Proposal for a United Nations Committee for Internet-Related Policies (CIRP)', url: 'https://itforchange.net/sites/default/files/939/India-UN-CIRP-Proposal-at-UNGA-2011.pdf', archive: 'https://web.archive.org/web/20250528093743/https://itforchange.net/sites/default/files/939/India-UN-CIRP-Proposal-at-UNGA-2011.pdf', type: 'primaire', annee: 2011, langue: 'en' },
+      { auteur: 'ARIN', titre: 'WCIT-12 wrap-up', url: 'https://www.arin.net/vault/blog/2012/12/19/wcit-12-wrap-up-conference-concludes-but-internet-governance-discussions-arent-going-anywhere/', archive: 'https://web.archive.org/web/20260712114415/https://www.arin.net/vault/blog/2012/12/19/wcit-12-wrap-up-conference-concludes-but-internet-governance-discussions-arent-going-anywhere/', type: 'primaire', annee: 2012, langue: 'en' },
+      { auteur: 'Internet Society', titre: 'FAQ on “New IP”', url: 'https://www.internetsociety.org/?p=164792', type: 'site', annee: 2022, langue: 'en' },
+      { auteur: 'M. Hogewoning (RIPE Labs)', titre: 'Do we need a new IP?', url: 'https://labs.ripe.net/author/marco_hogewoning/do-we-need-a-new-ip', archive: 'https://web.archive.org/web/20261108070343/https://labs.ripe.net/author/marco_hogewoning/do-we-need-a-new-ip/', type: 'site', annee: 2020, langue: 'en' },
+      { auteur: 'The Register', titre: 'We have Huawei to make the internet better (New IP)', url: 'https://www.theregister.com/2020/06/04/we_have_huawei_to_make/', archive: 'https://web.archive.org/web/20260120160715/https://www.theregister.com/2020/06/04/we_have_huawei_to_make/', type: 'presse', annee: 2020, langue: 'en' },
+      { auteur: 'G. Marby (ICANN)', titre: 'Reply to Ukraine’s Deputy Prime Minister (2 March 2022)', url: 'https://www.icann.org/en/system/files/correspondence/marby-to-fedorov-02mar22-en.pdf', archive: 'https://web.archive.org/web/20260317160236/https://www.icann.org/en/system/files/correspondence/marby-to-fedorov-02mar22-en.pdf', type: 'primaire', annee: 2022, langue: 'en' },
+      { auteur: 'RIPE NCC', titre: 'Response to request from Ukrainian government', url: 'https://www.ripe.net/about-us/news/ripe-ncc-response-to-request-from-ukrainian-government/', archive: 'https://web.archive.org/web/20261108041041/https://www.ripe.net/about-us/news/ripe-ncc-response-to-request-from-ukrainian-government/', type: 'primaire', annee: 2022, langue: 'en' },
+      { auteur: 'Wikipedia', titre: 'Request for comments (to go further)', url: 'https://fr.wikipedia.org/wiki/Request_for_comments', archive: 'https://web.archive.org/web/20261002234001/https://fr.wikipedia.org/wiki/Request_for_comments', type: 'wikipedia' },
+      { auteur: 'Wikipedia', titre: 'Internet Engineering Task Force (to go further)', url: 'https://fr.wikipedia.org/wiki/Internet_Engineering_Task_Force', archive: 'https://web.archive.org/web/20261118103132/https://fr.wikipedia.org/wiki/Internet_Engineering_Task_Force', type: 'wikipedia' },
+      { auteur: 'S. Jiang (Huawei)', titre: 'New IP Networking for Network 2030 (ITU workshop, October 2019)', url: 'https://www.itu.int/en/ITU-T/Workshops-and-Seminars/2019101416/Documents/Sheng_Jiang_Presentation.pdf', archive: 'https://web.archive.org/web/20261125050351/https://www.itu.int/en/ITU-T/Workshops-and-Seminars/2019101416/Documents/Sheng_Jiang_Presentation.pdf', type: 'primaire', annee: 2019, langue: 'en' },
+    ]}
+  />
+  </section>
+</Base>
+
+<style>
+  .chapo { font-size: 1.15rem; max-width: var(--mesure); }
+  .reglages { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin: 2rem 0 2.5rem; }
+  .reglages .tag { margin: 0; }
+  .final { padding: 3.5rem 0 2rem; border-top: 1px solid var(--border); scroll-margin-top: 4.5rem; }
+  .final > p, .questions { max-width: var(--mesure); }
+  .questions li { margin-bottom: 0.5rem; }
+</style>

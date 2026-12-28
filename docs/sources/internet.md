@@ -383,8 +383,9 @@ d'argent par téléphone mobile à grande échelle (Safaricom/Vodafone).
   Safaricom en mars 2007, avec un financement d'amorçage d'un fonds du DFID
   britannique [1][2].
 - Suri & Jack (*Science*, 2016) estiment que M-Pesa a sorti 194 000 ménages de
-  la pauvreté (2 % des ménages kényans), surtout ceux dirigés par des
-  femmes [3][4] — **étude contestée** par Bateman, Duvendack & Loubere
+  la pauvreté (2 % des ménages kényans), avec des effets plus marqués
+  pour ceux que dirige une femme (« more pronounced for female-headed
+  households », résumé relu le 28/12/2026) [3][4] — **étude contestée** par Bateman, Duvendack & Loubere
   (2019) [5].
 - Banque centrale du Kenya, tous opérateurs : 307 agents en mars 2007 ;
   563 605 agents actifs et 95,31 millions de comptes enregistrés en août

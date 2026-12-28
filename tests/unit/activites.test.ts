@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { ACTIVITES, DUREE_SEANCE, type TypePhase } from '../../src/data/activites';
 import { LABOS } from '../../src/data/labos';
-import { ficheProf } from '../../src/data/profs';
+import { FICHES_PROFS, ficheProf } from '../../src/data/profs';
 
 // Fiches d'activité de SNT (src/data/activites.ts) : une séance de 55 minutes,
 // des labos et des étapes qui existent, une question = un corrigé.
@@ -26,6 +26,11 @@ describe('fiches d’activité', () => {
       expect(fiche, a.slug).toBeDefined();
       expect(fiche!.programme.some((c) => c.prog === 'snt'), a.slug).toBe(true);
     }
+  });
+
+  it('chaque module relié à la SNT a sa fiche', () => {
+    const relies = FICHES_PROFS.filter((f) => f.programme.some((c) => c.prog === 'snt')).map((f) => f.slug);
+    expect(ACTIVITES.map((a) => a.slug).sort()).toEqual(relies.sort());
   });
 
   it('les points de programme visés sont recopiés de la fiche du module', () => {

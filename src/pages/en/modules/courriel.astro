@@ -1,0 +1,531 @@
+---
+// Traduction anglaise du module « Le voyage d'un e-mail »
+// (src/pages/modules/courriel.astro). Mêmes faits, mêmes sources et mêmes
+// dates que l'original : à mettre à jour en même temps que lui. Citations :
+// phrases exactes des originaux anglais. Voir docs/TRADUCTION.md.
+import EnConstruction from '../../../components/EnConstruction.astro';
+import Base from '../../../layouts/Base.astro';
+import Etape from '../../../components/Etape.astro';
+import Terme from '../../../components/Terme.astro';
+import SelecteurNiveau from '../../../components/SelecteurNiveau.astro';
+import Sources from '../../../components/Sources.astro';
+import MiseAJour from '../../../components/MiseAJour.astro';
+import Frise from '../../../components/Frise.astro';
+import EnBref from '../../../components/EnBref.astro';
+import ModeLecture from '../../../components/ModeLecture.astro';
+import Dialogue from '../../../components/animations/courriel/Dialogue.astro';
+import Mx from '../../../components/animations/courriel/Mx.astro';
+import Received from '../../../components/animations/courriel/Received.astro';
+import Controle from '../../../components/animations/courriel/Controle.astro';
+import TesteToi from '../../../components/TesteToi.astro';
+import LienTraduit from '../../../components/LienTraduit.astro';
+
+// Faits sourcés : docs/sources/courriel.md.
+const etapes = [
+  { ancre: 'envoyer', court: 'Writing and sending' },
+  { ancre: 'mx', court: 'Finding the recipient' },
+  { ancre: 'transport', court: 'From server to server' },
+  { ancre: 'preuves', court: 'Proving who sends' },
+  { ancre: 'spam', court: 'Spam and phishing' },
+  { ancre: 'relever', court: 'Collecting your mail' },
+  { ancre: 'qui-lit', court: 'Who can read it?' },
+  { ancre: 'histoire', court: 'Who invented email?' },
+  { ancre: 'bilan', court: 'Key points', pastille: '✓' },
+];
+---
+<Base
+  title="The journey of an email"
+  description="What happens between “Send” and the inbox: SMTP and port 587, the MX record, Received: headers, SPF, DKIM and DMARC, spam, IMAP and POP, end-to-end encryption, and the history of email without a single “inventor”."
+>
+  <p class="tag" data-pagefind-ignore>How it works<EnConstruction /></p>
+  <h1>The journey of an email</h1>
+  <MiseAJour date="2026-12-24" evolutif="spam figures, rules set by the big email providers" />
+  <p class="chapo seulement-debut">
+    You click “Send”, and a second later your message has reached someone on the other side of the world, with
+    another provider, on another continent. Nobody owns email: thousands of servers, run by companies, universities
+    or private individuals, pass messages to one another by following common rules. Let’s follow a message, from
+    Alex to Sam, server after server.
+  </p>
+
+  <EnBref>
+    <p>
+      An email travels like a letter in an envelope: your email program hands it to your outgoing server, which looks
+      up the recipient’s receiving server in the DNS, then passes the message on; each server stamps the message along
+      the way. On arrival, checks make sure that the sender has not been spoofed, and sort out the spam. The recipient
+      then collects their mail. The journey is often encrypted, but the servers can read the messages, unless they are
+      encrypted end to end, which is still rare. And email does not have a single inventor.
+    </p>
+    <ol start="0">
+      <li><a href="#envoyer">Writing and sending</a>: what do your email program and your server say to each other when you click “Send”?</li>
+      <li><a href="#mx">Finding the recipient’s server</a>: how does your server know where to deliver a message addressed to someone@example.net?</li>
+      <li><a href="#transport">From server to server</a>: which route does the message take, and how can you retrace it yourself?</li>
+      <li><a href="#preuves">Proving who sends: SPF, DKIM, DMARC</a>: how can you tell whether a message really comes from the address shown?</li>
+      <li><a href="#spam">Spam and phishing</a>: why do we get so many unwanted messages, and how are they filtered?</li>
+      <li><a href="#relever">Collecting your mail</a>: how does the message get from the server to your phone?</li>
+      <li><a href="#qui-lit">Who can read your emails?</a>: the journey is encrypted, but who can read the content?</li>
+      <li><a href="#histoire">Who invented email?</a>: why this question does not have a single answer.</li>
+    </ol>
+  </EnBref>
+
+  <div class="reglages" data-pagefind-ignore>
+    <SelecteurNiveau />
+    <ModeLecture />
+    <p class="tag" data-pagefind-ignore>Choose your level and how you want to read: you can change at any time.</p>
+  </div>
+
+  <Frise etapes={etapes} />
+
+  <!-- Étape 0 -->
+  <Etape numero={0} titre="Writing and sending" ancre="envoyer">
+    <div slot="observer">
+      <p>
+        Move forward with “Next →” and read the conversation between Alex’s email program (“C:”) and its server
+        (“S:”). Each answer from the server starts with a three-digit code. Notice when the conversation switches to
+        encryption, before the password, and the difference between the envelope (<code>MAIL FROM</code>,
+        <code>RCPT TO</code>) and the letter (<code>From:</code>, <code>To:</code>).
+      </p>
+    </div>
+    <Dialogue slot="animation" />
+    <p slot="decouverte">
+      Your email program, on your computer or your phone, does not send the message straight to Sam. It hands it to
+      your outgoing <Terme id="serveur">server</Terme>, at your email provider, just as you drop a letter off at the
+      post office. They talk in a very simple language, made of English words and codes: the
+      <Terme id="smtp">SMTP</Terme> protocol. The server checks your password first: otherwise, anyone could send
+      messages in your name.
+    </p>
+    <p slot="curieux">
+      An email is a letter in an envelope. The <strong>envelope</strong> gives the return address and the recipient:
+      it is all that servers read to route the message. The <strong>letter</strong> starts with headers
+      (<code>From:</code>, <code>To:</code>, <code>Subject:</code>, <code>Date:</code>), followed by the text. What
+      your email program shows as the sender comes from the letter, not from the envelope: the two can differ. Messages
+      are handed to your server on <Terme id="port">port</Terme> 587, which is reserved for message “submission”.
+    </p>
+    <div slot="ingenieur">
+      <p>
+        Submission is described by RFC 6409 (port 587) and transfer between servers by RFC 5321 (commands
+        <code>EHLO</code>, <code>MAIL FROM</code>, <code>RCPT TO</code>, <code>DATA</code>; replies 2xx for success, 3xx
+        for “go on”, 4xx and 5xx for a temporary or permanent error). The format of the message (headers, empty line,
+        body) is that of RFC 5322. Logging in uses the <code>AUTH</code> command (RFC 4954), after
+        <code>STARTTLS</code> (RFC 3207), which switches the connection to <Terme id="tls">TLS</Terme>.
+      </p>
+      <p>
+        Since 2018, RFC 8314 has also recommended port 465, where TLS starts as soon as the connection opens (“implicit
+        TLS”), and asks programs to offer both during a transition period: properly configured, they are equally good.
+      </p>
+    </div>
+    <p slot="verifie">
+      Open the account settings of your email program (Thunderbird, Mail, Outlook…): in the “outgoing server” or “SMTP”
+      section, you will find the name of the outgoing server and the port, usually 587 or 465.
+    </p>
+    <p slot="retenir">
+      Your email program hands the message to your outgoing server, using SMTP, after logging in over an encrypted
+      connection. The message has an envelope, read by the servers, and a letter, with its headers: the sender you see
+      comes from the letter.
+    </p>
+  </Etape>
+
+  <!-- Étape 1 -->
+  <Etape numero={1} titre="Finding the recipient’s server" ancre="mx">
+    <div slot="observer">
+      <p>
+        Go step by step with “All is well”, then start again with “mx1 is down”. Look at the answer from the DNS: two
+        servers, each with a number in front of it. Notice which one is tried first, and what happens when it does not
+        answer.
+      </p>
+    </div>
+    <Mx slot="animation" />
+    <p slot="decouverte">
+      Your server now has the message for sam@example.net. Where should it take it? All it has to go on is the part after
+      the @: example.net. So it asks the internet’s directory, the <Terme id="dns">DNS</Terme>: “Who receives mail for
+      example.net?” The answer is a list of servers, in order of priority, so that a backup takes over if the first one
+      is down.
+    </p>
+    <p slot="curieux">
+      These entries in the directory are called <Terme id="mx">MX</Terme> records (for <em>mail exchanger</em>). The
+      number in front of each server is a preference: the lowest is tried first. If none of them answers, the message is
+      not lost: it waits in a queue and the server tries again, for several days, before telling the sender that
+      delivery has failed.
+    </p>
+    <p slot="ingenieur">
+      RFC 5321 (§ 5.1) requires the MX lookup; with no MX record, the domain itself acts as an implicit MX with
+      preference 0. The server then asks for the address of the chosen server (an A or AAAA record) and connects on port
+      25, the one for transfer between servers. After a temporary failure, the standard advises waiting at least 30
+      minutes before trying again, and generally not giving up before 4 to 5 days (§ 4.5.4.1). MX records date from 1986
+      (RFC 974, Craig Partridge).
+    </p>
+    <div slot="verifie">
+      <p>
+        In a terminal (Linux, macOS, or WSL on Windows), type <code>dig MX gmail.com +short</code>: you get Gmail’s
+        receiving servers, each with its preference in front. Try it with the domain of your own address. On Windows,
+        <code>nslookup -type=mx gmail.com</code> does the same thing.
+      </p>
+    </div>
+    <p slot="retenir">
+      To deliver a message, the outgoing server reads the domain after the @ and asks the DNS for its MX records: the list
+      of receiving servers, in order of preference. If none of them answers, it keeps trying for days.
+    </p>
+  </Etape>
+
+  <!-- Étape 2 -->
+  <Etape numero={2} titre="From server to server" ancre="transport">
+    <div slot="observer">
+      <p>
+        Move forward with “Next →” and watch the block of headers: at each server, a new line appears <strong>at the
+        top</strong>. At the last step, read the <code>Received:</code> lines from bottom to top and compare the times:
+        you are retracing the message’s journey in order.
+      </p>
+    </div>
+    <Received slot="animation" />
+    <p slot="decouverte">
+      The message hops from server to server, like a letter going from one sorting office to the next. Each server adds a
+      stamp: “received from this machine, at this time”. These stamps pile up at the top of the message. You don’t
+      usually see them, but you can display them, and retrace the journey yourself.
+    </p>
+    <p slot="curieux">
+      These stamps are the <code>Received:</code> headers. The standard forbids changing or deleting them: each server
+      adds its own above the others. Between two servers, the connection is often encrypted, but this encryption is
+      negotiated at the last moment: if one of the two can’t do it, the message goes in the clear.
+    </p>
+    <div slot="ingenieur">
+      <p>
+        Each <code>Received:</code> line must give the name announced by the previous machine and, as a rule
+        (<em>SHOULD</em>), its IP address as seen from the connection (RFC 5321, § 4.4). Counting these lines also helps
+        to detect loops: the standard advises rejecting a message only beyond a high limit, normally at least 100 lines (§ 6.3). The word after
+        <code>with</code> says how the message arrived: <code>ESMTPS</code> with TLS, <code>ESMTPSA</code> with TLS and
+        login (RFC 3848).
+      </p>
+      <p>
+        <Terme id="starttls">STARTTLS</Terme> between servers is “opportunistic”. RFC 3207 says so itself: an attacker
+        sitting on the path can delete the <code>250 STARTTLS</code> announcement, and the conversation carries on in the
+        clear. There are two countermeasures: DANE (RFC 7672, 2015), which publishes the expected certificate in the
+        signed DNS, and MTA-STS (RFC 8461, 2018), where a domain announces over HTTPS that it requires TLS.
+      </p>
+    </div>
+    <div slot="verifie">
+      <p>
+        Open a message you have received and look for “Show original”, “Message source” or “View source” (the name varies
+        from one email program to another). Find the <code>Received:</code> lines, read them from bottom to top, and look
+        for the <code>Authentication-Results:</code> header too: it holds the results of the checks described in the next
+        step.
+      </p>
+    </div>
+    <p slot="retenir">
+      Each server on the way adds a <code>Received:</code> line at the top of the message, which must be neither changed
+      nor deleted: read from bottom to top, these lines retrace the journey. Between servers, encryption is common but not
+      guaranteed.
+    </p>
+  </Etape>
+
+  <!-- Étape 3 -->
+  <Etape numero={3} titre="Proving who sends: SPF, DKIM, DMARC" ancre="preuves">
+    <div slot="observer">
+      <p>
+        Choose a scenario, then go through it check by check. Start with “Genuine message”, then “Spoofing”: notice that
+        SPF and DKIM succeed there all the same, and that everything hinges on alignment. Finish with “Automatic
+        forwarding”, where SPF is the one that fails, for a message that is perfectly legitimate.
+      </p>
+    </div>
+    <Controle slot="animation" />
+    <p slot="decouverte">
+      SMTP was born in a small network of researchers who trusted one another: nothing stops you from writing any sender
+      address you like, exactly as on the back of an envelope. To limit fraud, three checks were added afterwards, which
+      the receiving server carries out on arrival. They verify that the message really comes from a server authorised by
+      the domain shown. Not that it tells the truth.
+    </p>
+    <p slot="curieux">
+      <Terme id="spf">SPF</Terme>: the domain publishes in the DNS the list of machines allowed to send on its behalf.
+      <Terme id="dkim">DKIM</Terme>: the outgoing server signs each message, and the key to check it is in the DNS.
+      <Terme id="dmarc">DMARC</Terme> ties the two to the <code>From:</code> you see, and says what to do on failure:
+      nothing, quarantine, or reject. Since February 2024, Gmail has required SPF or DKIM from all senders, and all three
+      (SPF, DKIM and DMARC) from those who send more than 5,000 messages a day to its users (as of 24 December 2026).
+    </p>
+    <div slot="ingenieur">
+      <p>
+        SPF (RFC 7208, 2014) checks the IP address of the sending machine for the domain on the envelope
+        (<code>MAIL FROM</code>); a record looks like <code>v=spf1 ip4:203.0.113.0/24 -all</code>. DKIM (RFC 6376, 2011)
+        adds a <code>DKIM-Signature</code> header; the public key is published under
+        <code>&lt;selector&gt;._domainkey.&lt;domain&gt;</code>. A “pass” from SPF or DKIM says nothing about the
+        <code>From:</code>: a scammer can sign with their own domain.
+      </p>
+      <p>
+        DMARC requires at least one of the two proofs to be <strong>aligned</strong> with the domain in the
+        <code>From:</code>. Published in 2015 as RFC 7489 (informational, outside the standards process, edited by Murray
+        Kucherawy and Elizabeth Zwicky), DMARC became an IETF standard in May 2026 with RFC 9989. The policy is published
+        under <code>_dmarc.&lt;domain&gt;</code> (<code>p=none</code>, <code>quarantine</code> or <code>reject</code>),
+        but the standard asks receivers not to reject a message for this reason alone: forwarding and mailing lists often
+        break SPF or DKIM.
+      </p>
+    </div>
+    <div slot="verifie">
+      <p>
+        <code>dig TXT _dmarc.gmail.com +short</code> shows Gmail’s DMARC policy, and
+        <code>dig TXT gmail.com +short</code> its records, including the SPF one (it starts with <code>v=spf1</code>). Try
+        it with the domain of your bank or of a public service: do they publish <code>p=reject</code>?
+      </p>
+    </div>
+    <p slot="mythes">
+      <strong>“DMARC passed, so the message can be trusted.”</strong> No: DMARC only proves that the domain in the
+      <code>From:</code> has not been spoofed. A scammer can send messages, in full compliance, from their own domain, with
+      a misleading display name (“Customer service”) or an address that looks like the real one.
+    </p>
+    <p slot="retenir">
+      SPF checks the sending machine, DKIM a signature, and DMARC requires one of the two to match the domain shown in the
+      <code>From:</code>. Together, they prevent anyone from spoofing a domain that publishes them, but not from deceiving
+      people with a lookalike domain or a display name.
+    </p>
+  </Etape>
+
+  <!-- Étape 4 -->
+  <Etape numero={4} titre="Spam and phishing" ancre="spam">
+    <p slot="decouverte">
+      Sending an email costs almost nothing, and a sender address is easy to make up: a paradise for unwanted advertising
+      (<Terme id="spam">spam</Terme>) and for scams (<Terme id="hameconnage">phishing</Terme>). According to the security
+      company Kaspersky, nearly one in two emails sent worldwide in 2025 was spam. Without your email provider’s filters,
+      your mailbox would be unusable.
+    </p>
+    <p slot="curieux">
+      Filters combine several clues: the reputation of the sending machine and domain, the SPF, DKIM and DMARC checks of
+      the previous step, the links in the message, reports from users, and classifiers trained on millions of examples (see
+      <LienTraduit href="/modules/ia-classer/" fr="Les IA qui classent" en="AI that classifies" />). They get it wrong in
+      both directions: spam that gets through, or a real message filed as junk, a
+      <Terme id="faux-positif">false positive</Terme>. Remember to look in your “Junk” folder.
+    </p>
+    <p slot="ingenieur">
+      Kaspersky puts the share of spam in global email traffic at 44.99% in 2025, and says it blocked 554 million attempts
+      to open a fraudulent link (report published on 11 February 2026; a company estimate, based on its own sensors; as of
+      24 December 2026). The big email providers also set rules for bulk senders: since 1 February 2024, Gmail has required
+      them to keep their rate of spam reports below 0.3% and to offer one-click unsubscribe.
+    </p>
+    <div slot="histoire">
+      <p>
+        On 3 May 1978, a message praising the new DEC-20 computer went out to hundreds of addresses on the ARPANET, on the
+        initiative of Gary Thuerk, a salesperson at the company DEC; it was the engineer Carl Gartley who sent it. The
+        program only accepted 320 recipients: the rest spilled over into the text of the message. The military agency that
+        ran the network complained to DEC. It is often cited as the first spam; what is certain is that the reactions were
+        already the same as today’s.
+      </p>
+    </div>
+    <p slot="retenir">
+      Spam and phishing thrive because sending costs nothing and the sender shown can be faked. Filters combine reputation,
+      authenticity checks, content and user reports, but they sometimes get it wrong, in both directions.
+    </p>
+  </Etape>
+
+  <!-- Étape 5 -->
+  <Etape numero={5} titre="Collecting your mail" ancre="relever">
+    <p slot="decouverte">
+      The message has arrived on Sam’s server. It waits there, as in a PO box. To read it, Sam’s phone or computer goes and
+      fetches it. With webmail (in the browser), it doesn’t even move: Sam reads it directly on the server, through a web
+      page.
+    </p>
+    <p slot="curieux">
+      Two protocols are used to collect mail. <strong>POP</strong>, the older one, downloads the messages, often deleting
+      them from the server. <Terme id="imap">IMAP</Terme> leaves them on the server and keeps all your devices in sync: a
+      message read on your phone shows as read on your computer. Webmail, made popular in the late 1990s (Hotmail had more
+      than 9 million members when Microsoft bought it, at the end of 1997), goes through HTTPS instead.
+    </p>
+    <p slot="ingenieur">
+      POP was proposed in 1984 by Joyce K. Reynolds (RFC 918), who later co-led the editing of the RFCs; the current version,
+      POP3, is RFC 1939. IMAP was designed by Mark Crispin (RFC 1064, 1988); its current version, IMAP4rev2, is RFC 9051
+      (2021). RFC 8314 calls for implicit TLS: port 993 for IMAP, 995 for POP.
+    </p>
+    <p slot="verifie">
+      In the account settings of your email program, the “incoming server” section says IMAP or POP, and the port: 993 or 995
+      if the connection is encrypted from the start.
+    </p>
+    <p slot="retenir">
+      The message waits on the recipient’s server. IMAP leaves it on the server and keeps devices in sync, POP downloads it,
+      and webmail displays it in a page.
+    </p>
+  </Etape>
+
+  <!-- Étape 6 -->
+  <Etape numero={6} titre="Who can read your emails?" ancre="qui-lit">
+    <p slot="decouverte">
+      The padlock protects each leg of the journey, from one machine to the next. But at each stop, the message is decrypted:
+      every server on the way can read it, and Alex’s and Sam’s email providers keep it in their mailboxes. For only Alex and
+      Sam to be able to read it, you need <Terme id="chiffrement-bout-en-bout">end-to-end encryption</Terme>, done on their
+      devices. It exists for email, but almost nobody uses it.
+    </p>
+    <div slot="curieux">
+      <p>
+        There are two families of solutions: <strong>PGP</strong>, released for free in 1991 by Phil Zimmermann, and
+        <strong>S/MIME</strong>, used mostly in companies. Both require each person to have a pair of keys and to get hold of
+        the other’s public key. Why is it rare? Because it is hard: in 1999, Alma Whitten and J. D. Tygar asked twelve people
+        to send a secret encrypted with PGP 5.0; three of them sent it in the clear by mistake.
+      </p>
+      <table>
+        <caption>What each party sees, depending on the encryption</caption>
+        <thead><tr><th scope="col">Who</th><th scope="col">TLS only</th><th scope="col">End to end</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Someone on the network</th><td>Nothing, if TLS was properly negotiated</td><td>Nothing</td></tr>
+          <tr><th scope="row">Servers and providers</th><td>The whole message</td><td>The envelope (sender, recipient) and the Received: lines; not the text</td></tr>
+          <tr><th scope="row">Alex and Sam</th><td>Everything</td><td>Everything</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p slot="ingenieur">
+      Zimmermann says he published PGP in reaction to a US bill of 1991 (<em>Senate Bill 266</em>) that aimed to force
+      providers to give access to the content of communications. S/MIME is standardised by the IETF (version 4.0: RFC 8551,
+      2019). In 2018, the Efail team (Damian Poddebniak, Christian Dresen, Jens Müller, Fabian Ising, Sebastian Schinzel and
+      their colleagues) showed that a booby-trapped message could leak the decrypted text of other messages, for example
+      through a remotely loaded image. Even when encrypted, an email leaves its metadata visible: servers need the recipient
+      in order to route it.
+    </p>
+    <p slot="mythes">
+      <strong>“There’s a padlock, so my emails are secret.”</strong> The padlock in your email program protects the journey
+      between your device and the server. Your provider can still read the message, and hand it over to the courts if the law
+      requires it. For a truly private conversation, an end-to-end encrypted messaging app (see
+      <LienTraduit href="/modules/se-proteger/#qui-voit" fr="Se protéger" en="Protecting yourself" />) is often simpler than
+      PGP.
+    </p>
+    <p slot="retenir">
+      TLS protects each leg of the journey, but each server decrypts the message and can read it. Only end-to-end encryption
+      (PGP, S/MIME) hides it from providers, and it is still rare because it is hard to use; the metadata stays visible.
+    </p>
+  </Etape>
+
+  <!-- Étape 7 -->
+  <Etape numero={7} titre="Who invented email?" ancre="histoire">
+    <p slot="decouverte">
+      Nobody alone. As early as the 1960s, on large shared computers, teams created messaging systems to write to each other
+      from one account to another. Then, in the early 1970s, messages started to travel from one computer to another over the
+      ARPANET network, with the @ to separate the person from their machine. Dozens of people, in several countries, then
+      built email as we know it.
+    </p>
+    <div slot="curieux">
+      <p>
+        In 1965, at MIT, Tom Van Vleck and Noel Morris wrote the <code>MAIL</code> command of the CTSS system, which put a
+        message in another user’s “mailbox”. As early as 1963, the Q32 system at the company SDC already let logged-in users
+        exchange messages. In late 1971, Ray Tomlinson, at BBN, got messages from one computer to another over the ARPANET and
+        chose the @. Van Vleck himself sums it up: computer mail and messaging “have probably been independently invented many
+        times”.
+      </p>
+      <p>
+        Then came the standards, which were collective works: in 1973, Abhay Bhushan, Ken Pogran, Ray Tomlinson and Jim White
+        settled the <code>From</code>, <code>Subject</code> and <code>Date</code> headers (RFC 561); in 1980, S. Sluizer and Jon
+        Postel described a mail transfer protocol (RFC 772), later succeeded by SMTP (RFC 821, 1982). On 3 August 1984, the
+        University of Karlsruhe received a welcome message from Laura Breeden, of CSNET: the first email to reach Germany over
+        the internet on a server accessible throughout the country, although electronic messages had already circulated there.
+        In 1987, Wang Yunfeng’s team sent an email from Beijing to Karlsruhe (see
+        <LienTraduit href="/modules/histoire-internet/" fr="Histoire d'internet" en="History of the internet" />).
+      </p>
+    </div>
+    <div slot="ingenieur">
+      <p>
+        <strong>The Ayyadurai controversy.</strong> V. A. Shiva Ayyadurai claims to have invented email in 1978, at the age of
+        14, by writing for the University of Medicine and Dentistry of New Jersey a program called “EMAIL”, with an inbox,
+        drafts, attachments, copies and blind copies. He relies on a copyright registration obtained in 1982 for that program.
+        His website denounces a “falsified” history of email.
+      </p>
+      <p>
+        Historians of computing do not agree with him. For Thomas Haigh, of the learned society SIGCIS, email existed at MIT
+        from 1965 and was used by tens of thousands of people in 1980; Ayyadurai’s system remained internal to the university and had
+        no apparent influence on what followed. A copyright protects the text of a program, not an invention. According to
+        Haigh, the <em>Washington Post</em>, which had presented him as the inventor in 2012, later published a clarification
+        from its ombudsman.
+      </p>
+      <p>
+        In 2017, Ayyadurai sued the website Techdirt, which had called him a fake inventor, for defamation. The federal judge
+        dismissed the claim without settling the history: the question of who invented email “is not subject to one, and only
+        one, ‘true’ answer”, because everything depends on how email is defined. Ayyadurai uses a very specific definition,
+        modelled on office mail; dictionaries have a much broader one.
+      </p>
+    </div>
+    <div slot="histoire">
+      <p>
+        And what about the word? In French, people also say <em lang="fr">courriel</em>, a contraction of
+        <em lang="fr">courrier électronique</em> (“electronic mail”). It comes from Quebec: the Office québécois de la langue
+        française (Quebec’s French language office) promoted it widely from 1997 onwards. In France, the Commission
+        d’enrichissement de la langue française, which recommends French terms, did so in the <em lang="fr">Journal officiel</em>, the official gazette, of 20 June 2003.
+      </p>
+    </div>
+    <p slot="mythes">
+      <strong>“Ray Tomlinson invented email.”</strong> He sent the first messages from one computer to another over the
+      ARPANET and chose the @, which is already a lot. But messaging systems existed before him on shared computers, and
+      today’s email owes just as much to dozens of other people.
+    </p>
+    <p slot="retenir">
+      Email has no single inventor: messaging on shared computers in the 1960s, sending over the ARPANET and the @ in 1971,
+      then standards written by several people. The answer to “who invented it?” depends on the definition you choose.
+    </p>
+  </Etape>
+
+  <section class="final" id="bilan" data-ecran aria-labelledby="titre-final">
+    <h2 id="titre-final">Key points</h2>
+    <ol class="questions">
+      <li><strong>Your email program hands the message to your server</strong>, using SMTP, over an encrypted connection, after logging in.</li>
+      <li><strong>The DNS says where to deliver it</strong>: the MX records of the domain after the @, in order of preference.</li>
+      <li><strong>Each server stamps the message</strong> with a <code>Received:</code> line; read from bottom to top, these lines retrace the journey.</li>
+      <li><strong>SPF, DKIM and DMARC</strong> check that the domain shown has not been spoofed, not that the message tells the truth.</li>
+      <li><strong>Nearly one in two emails is spam</strong>, sorted by filters that sometimes get it wrong.</li>
+      <li><strong>IMAP synchronises, POP downloads</strong>, webmail displays.</li>
+      <li><strong>Servers can read your emails</strong>, unless they are encrypted end to end, which is still rare.</li>
+      <li><strong>Email has no single inventor</strong>: it is a collective work, built over decades.</li>
+    </ol>
+    <p>
+      To go further: <LienTraduit href="/modules/client-serveur/" fr="Client et serveur" en="Client and server" /> (ports and
+      protocols), <LienTraduit href="/modules/entree-a-la-page/" fr="De l'Entrée à la page" en="From Enter to the page" /> (DNS
+      and TLS), <LienTraduit href="/modules/se-proteger/" fr="Se protéger" en="Protecting yourself" /> (phishing, encryption),
+      <LienTraduit href="/modules/ia-classer/" fr="Les IA qui classent" en="AI that classifies" /> (spam filters).
+    </p>
+
+  <TesteToi slug="courriel" />
+
+  <Sources
+    verifie="2026-12-24"
+    sources={[
+      { auteur: 'J. Klensin (IETF)', titre: 'RFC 5321: Simple Mail Transfer Protocol', url: 'https://www.rfc-editor.org/rfc/rfc5321', archive: 'https://web.archive.org/web/20260421205902/https://www.rfc-editor.org/rfc/rfc5321', type: 'primaire', annee: 2008, langue: 'en' },
+      { auteur: 'P. Resnick (IETF)', titre: 'RFC 5322: Internet Message Format', url: 'https://www.rfc-editor.org/rfc/rfc5322', archive: 'https://web.archive.org/web/20260519132039/https://www.rfc-editor.org/rfc/rfc5322', type: 'primaire', annee: 2008, langue: 'en' },
+      { auteur: 'R. Gellens, J. Klensin (IETF)', titre: 'RFC 6409: Message Submission for Mail (port 587)', url: 'https://www.rfc-editor.org/rfc/rfc6409', archive: 'https://web.archive.org/web/20251009183406/https://www.rfc-editor.org/rfc/rfc6409', type: 'primaire', annee: 2011, langue: 'en' },
+      { auteur: 'K. Moore, C. Newman (IETF)', titre: 'RFC 8314: Cleartext Considered Obsolete (TLS for submission and access)', url: 'https://www.rfc-editor.org/rfc/rfc8314', archive: 'https://web.archive.org/web/20260420112048/https://www.rfc-editor.org/rfc/rfc8314', type: 'primaire', annee: 2018, langue: 'en' },
+      { auteur: 'P. Hoffman (IETF)', titre: 'RFC 3207: SMTP Service Extension for Secure SMTP over TLS (STARTTLS)', url: 'https://www.rfc-editor.org/rfc/rfc3207', archive: 'https://web.archive.org/web/20260304071523/https://www.rfc-editor.org/rfc/rfc3207', type: 'primaire', annee: 2002, langue: 'en' },
+      { auteur: 'R. Siemborski, A. Melnikov (IETF)', titre: 'RFC 4954: SMTP Service Extension for Authentication', url: 'https://www.rfc-editor.org/rfc/rfc4954', archive: 'https://web.archive.org/web/20260305065654/https://www.rfc-editor.org/rfc/rfc4954', type: 'primaire', annee: 2007, langue: 'en' },
+      { auteur: 'C. Newman (IETF)', titre: 'RFC 3848: ESMTP and LMTP Transmission Types Registration', url: 'https://www.rfc-editor.org/rfc/rfc3848', archive: 'https://web.archive.org/web/20260518095153/https://www.rfc-editor.org/rfc/rfc3848', type: 'primaire', annee: 2004, langue: 'en' },
+      { auteur: 'C. Partridge', titre: 'RFC 974: Mail Routing and the Domain System', url: 'https://www.rfc-editor.org/rfc/rfc974', archive: 'https://web.archive.org/web/20260411161745/https://www.rfc-editor.org/rfc/rfc974', type: 'primaire', annee: 1986, langue: 'en' },
+      { auteur: 'V. Dukhovni, W. Hardaker (IETF)', titre: 'RFC 7672: SMTP Security via Opportunistic DANE TLS', url: 'https://www.rfc-editor.org/rfc/rfc7672', archive: 'https://web.archive.org/web/20260423223928/https://www.rfc-editor.org/rfc/rfc7672', type: 'primaire', annee: 2015, langue: 'en' },
+      { auteur: 'D. Margolis et al. (IETF)', titre: 'RFC 8461: SMTP MTA Strict Transport Security (MTA-STS)', url: 'https://www.rfc-editor.org/rfc/rfc8461', archive: 'https://web.archive.org/web/20260425042924/https://www.rfc-editor.org/rfc/rfc8461', type: 'primaire', annee: 2018, langue: 'en' },
+      { auteur: 'S. Kitterman (IETF)', titre: 'RFC 7208: Sender Policy Framework (SPF)', url: 'https://www.rfc-editor.org/rfc/rfc7208', archive: 'https://web.archive.org/web/20260511163127/https://www.rfc-editor.org/rfc/rfc7208', type: 'primaire', annee: 2014, langue: 'en' },
+      { auteur: 'D. Crocker, T. Hansen, M. Kucherawy (IETF)', titre: 'RFC 6376: DomainKeys Identified Mail (DKIM) Signatures', url: 'https://www.rfc-editor.org/rfc/rfc6376', archive: 'https://web.archive.org/web/20260511163127/https://www.rfc-editor.org/rfc/rfc6376', type: 'primaire', annee: 2011, langue: 'en' },
+      { auteur: 'M. Kucherawy, E. Zwicky', titre: 'RFC 7489: DMARC (informational version, now obsolete)', url: 'https://www.rfc-editor.org/rfc/rfc7489', archive: 'https://web.archive.org/web/20260511163127/https://www.rfc-editor.org/rfc/rfc7489', type: 'primaire', annee: 2015, langue: 'en' },
+      { auteur: 'T. Herr, J. Levine (IETF)', titre: 'RFC 9989: Domain-Based Message Authentication, Reporting, and Conformance (DMARC)', url: 'https://www.rfc-editor.org/rfc/rfc9989', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'M. Kucherawy (IETF)', titre: 'RFC 8601: Message Header Field for Indicating Message Authentication Status', url: 'https://www.rfc-editor.org/rfc/rfc8601', archive: 'https://web.archive.org/web/20260218155136/https://www.rfc-editor.org/rfc/rfc8601', type: 'primaire', annee: 2019, langue: 'en' },
+      { auteur: 'Google', titre: 'Email sender guidelines (Gmail)', url: 'https://support.google.com/a/answer/81126?hl=en', archive: 'https://web.archive.org/web/20260528232337/https://support.google.com/a/answer/81126?hl=en', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'Kaspersky (Securelist)', titre: 'Spam and phishing in 2025', url: 'https://securelist.com/spam-and-phishing-report-2025/118785/', archive: 'https://web.archive.org/web/20261120134605/https://securelist.com/spam-and-phishing-report-2025/118785/', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'B. Templeton', titre: 'Reaction to the DEC Spam of 1978', url: 'https://www.templetons.com/brad/spamreact.html', archive: 'https://web.archive.org/web/20261212124403/https://www.templetons.com/brad/spamreact.html', type: 'site', langue: 'en' },
+      { auteur: 'J. K. Reynolds', titre: 'RFC 918: Post Office Protocol', url: 'https://www.rfc-editor.org/rfc/rfc918', archive: 'https://web.archive.org/web/20251230125751/https://www.rfc-editor.org/rfc/rfc918', type: 'primaire', annee: 1984, langue: 'en' },
+      { auteur: 'J. Myers, M. Rose', titre: 'RFC 1939: Post Office Protocol, Version 3', url: 'https://www.rfc-editor.org/rfc/rfc1939', archive: 'https://web.archive.org/web/20260505050532/https://www.rfc-editor.org/rfc/rfc1939', type: 'primaire', annee: 1996, langue: 'en' },
+      { auteur: 'M. Crispin', titre: 'RFC 1064: Interactive Mail Access Protocol, Version 2', url: 'https://www.rfc-editor.org/rfc/rfc1064', archive: 'https://web.archive.org/web/20260131041305/https://www.rfc-editor.org/rfc/rfc1064', type: 'primaire', annee: 1988, langue: 'en' },
+      { auteur: 'A. Melnikov, B. Leiba (IETF)', titre: 'RFC 9051: IMAP Version 4rev2', url: 'https://www.rfc-editor.org/rfc/rfc9051', archive: 'https://web.archive.org/web/20260430022724/https://www.rfc-editor.org/rfc/rfc9051', type: 'primaire', annee: 2021, langue: 'en' },
+      { auteur: 'Internet Hall of Fame', titre: 'Joyce Reynolds', url: 'https://www.internethalloffame.org/inductee/joyce-reynolds/', archive: 'https://web.archive.org/web/20261111052525/https://www.internethalloffame.org/inductee/joyce-reynolds/', type: 'site', langue: 'en' },
+      { auteur: 'Microsoft', titre: 'Microsoft Acquires Hotmail (31 December 1997)', url: 'https://news.microsoft.com/source/1997/12/31/microsoft-acquires-hotmail/', archive: 'https://web.archive.org/web/20261030044445/https://news.microsoft.com/source/1997/12/31/microsoft-acquires-hotmail/', type: 'primaire', annee: 1997, langue: 'en' },
+      { auteur: 'P. Zimmermann', titre: 'Why I Wrote PGP', url: 'https://www.philzimmermann.com/EN/essays/WhyIWrotePGP.html', archive: 'https://web.archive.org/web/20261223195847/https://www.philzimmermann.com/EN/essays/WhyIWrotePGP.html', type: 'primaire', annee: 1991, langue: 'en' },
+      { auteur: 'J. Schaad, B. Ramsdell, S. Turner (IETF)', titre: 'RFC 8551: S/MIME Version 4.0 Message Specification', url: 'https://www.rfc-editor.org/rfc/rfc8551', archive: 'https://web.archive.org/web/20260515202134/https://www.rfc-editor.org/rfc/rfc8551', type: 'primaire', annee: 2019, langue: 'en' },
+      { auteur: 'A. Whitten, J. D. Tygar', titre: 'Why Johnny Can’t Encrypt: A Usability Evaluation of PGP 5.0', url: 'https://www.usenix.org/legacy/events/sec99/full_papers/whitten/whitten.pdf', archive: 'https://web.archive.org/web/20260711114619/https://www.usenix.org/legacy/events/sec99/full_papers/whitten/whitten.pdf', type: 'recherche', annee: 1999, langue: 'en' },
+      { auteur: 'D. Poddebniak et al.', titre: 'EFAIL: vulnerabilities in OpenPGP and S/MIME', url: 'https://efail.de/', archive: 'https://web.archive.org/web/20261218110507/https://efail.de/', type: 'recherche', annee: 2018, langue: 'en' },
+      { auteur: 'T. Van Vleck', titre: 'The History of Electronic Mail', url: 'https://www.multicians.org/thvv/mail-history.html', archive: 'https://web.archive.org/web/20261220165856/https://www.multicians.org/thvv/mail-history.html', type: 'primaire', annee: 2026, langue: 'en' },
+      { auteur: 'Internet Hall of Fame', titre: 'Raymond Tomlinson', url: 'https://www.internethalloffame.org/inductee/raymond-tomlinson/', archive: 'https://web.archive.org/web/20261205082827/https://www.internethalloffame.org/inductee/raymond-tomlinson/', type: 'site', langue: 'en' },
+      { auteur: 'A. Bhushan, K. Pogran, R. Tomlinson, J. White', titre: 'RFC 561: Standardizing Network Mail Headers', url: 'https://www.rfc-editor.org/rfc/rfc561', archive: 'https://web.archive.org/web/20260425093129/https://www.rfc-editor.org/rfc/rfc561', type: 'primaire', annee: 1973, langue: 'en' },
+      { auteur: 'S. Sluizer, J. Postel', titre: 'RFC 772: Mail Transfer Protocol', url: 'https://www.rfc-editor.org/rfc/rfc772', archive: 'https://web.archive.org/web/20260427195522/https://www.rfc-editor.org/rfc/rfc772', type: 'primaire', annee: 1980, langue: 'en' },
+      { auteur: 'J. Postel', titre: 'RFC 821: Simple Mail Transfer Protocol', url: 'https://www.rfc-editor.org/rfc/rfc821', archive: 'https://web.archive.org/web/20260415202646/https://www.rfc-editor.org/rfc/rfc821', type: 'primaire', annee: 1982, langue: 'en' },
+      { auteur: 'KIT (Karlsruhe Institute of Technology)', titre: 'Press release 113/2014: 30 years of email in Germany', url: 'https://kit.edu/kit/english/pi_2014_15510.php', archive: 'https://web.archive.org/web/20260213201732/https://www.kit.edu/kit/english/pi_2014_15510.php', type: 'primaire', annee: 2014, langue: 'en' },
+      { auteur: 'V. A. Shiva Ayyadurai', titre: 'The Inventor of Email (personal website)', url: 'https://www.inventorofemail.com/', archive: 'https://web.archive.org/web/20261101061519/https://www.inventorofemail.com/', type: 'site', langue: 'en' },
+      { auteur: 'T. Haigh (SIGCIS)', titre: 'Did V.A. Shiva Ayyadurai Invent Email? A Computer Historian Responds', url: 'https://sigcis.org/2015/08/04/did-v-a-shiva-ayyadurai-invent-email/', archive: 'https://web.archive.org/web/20261120143837/https://sigcis.org/2015/08/04/did-v-a-shiva-ayyadurai-invent-email/', type: 'recherche', annee: 2026, langue: 'en' },
+      { auteur: 'US District Court for the District of Massachusetts', titre: 'Ayyadurai v. Floor64, Inc. et al., 1:17-cv-10011 (6 September 2017)', url: 'https://www.govinfo.gov/app/details/USCOURTS-mad-1_17-cv-10011', archive: 'https://web.archive.org/web/20260706190548/https://www.govinfo.gov/app/details/USCOURTS-mad-1_17-cv-10011', type: 'primaire', annee: 2017, langue: 'en' },
+      { auteur: 'Office québécois de la langue française', titre: 'Grand dictionnaire terminologique : courriel (terminology dictionary: “courriel”)', url: 'https://vitrinelinguistique.oqlf.gouv.qc.ca/fiche-gdt/fiche/8353974/courriel', archive: 'https://web.archive.org/web/20260810020310/https://vitrinelinguistique.oqlf.gouv.qc.ca/fiche-gdt/fiche/8353974/courriel', type: 'primaire', annee: 2023, langue: 'fr' },
+    ]}
+  />
+  </section>
+</Base>
+
+<style>
+  .chapo { font-size: 1.15rem; max-width: var(--mesure); }
+  .reglages { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin: 2rem 0 2.5rem; }
+  .reglages .tag { margin: 0; }
+  .final { padding: 3.5rem 0 2rem; border-top: 2px solid var(--fg); scroll-margin-top: 4.5rem; }
+  .final > p, .questions { max-width: var(--mesure); }
+  .questions li { margin-bottom: 0.5rem; }
+  table { border-collapse: collapse; margin: 1rem 0; max-width: var(--mesure); font-size: 0.95rem; }
+  caption { text-align: left; font-weight: 700; margin-bottom: 0.4rem; }
+  th, td { border: 1px solid var(--border); padding: 0.35rem 0.5rem; text-align: left; vertical-align: top; }
+</style>

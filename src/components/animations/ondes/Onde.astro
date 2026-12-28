@@ -85,9 +85,10 @@ const t = traduire(langue);
         `Fréquence : ${fr(s.f / 1e6, s.f < 1e9 ? 0 : 0)} millions d'oscillations par seconde · longueur d'onde : ${longueur(l)} · affaiblissement à 100 m : ${fr(perte)} dB`,
         `Frequency: ${fr(s.f / 1e6, 0)} million oscillations per second · wavelength: ${longueur(l)} · loss at 100 m: ${fr(perte)} dB`,
       );
+      const regles = fr(1 / fois, 1 / fois < 9.5 ? 1 : 0);
       const nbOndes = fois >= 1
         ? t(`${fr(fois, fois < 10 ? 1 : 0)} ondes tiennent dans la règle de 30 cm`, `${fr(fois, fois < 10 ? 1 : 0)} waves fit on the 30 cm ruler`)
-        : t(`il faudrait ${fr(1 / fois, 0)} règle${fr(1 / fois, 0) === '1' ? '' : 's'} de 30 cm pour une seule onde`, `it would take ${fr(1 / fois, 0)} ruler${fr(1 / fois, 0) === '1' ? '' : 's'} of 30 cm for a single wave`);
+        : t(`il faudrait ${regles} règle${1 / fois < 2 ? '' : 's'} de 30 cm pour une seule onde`, `it would take ${regles} rulers of 30 cm for a single wave`);
       const ecart = perte - reference;
       const fois2 = fr(Number((10 ** (ecart / 10)).toPrecision(ecart < 10 ? 1 : 2)), 0);
       const compare = ecart < 0.5

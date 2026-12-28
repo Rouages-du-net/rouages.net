@@ -579,3 +579,200 @@ test('modules anglais « IP addresses and masks » et « Client and server » : 
   expect(replis).not.toMatch(/\b(serveur|adresse|dossier|fichier|connexion refusée|espion|cours\.example|reseau|eleve)\b/);
   await contexte.close();
 });
+
+test('module anglais « History of the internet » : la frise et ses filtres parlent anglais', async ({ page }) => {
+  await lectureContinue(page);
+  const err = erreurs(page);
+  await page.goto('/en/modules/histoire-internet/');
+  await expect(page.locator('h1')).toHaveText('History of the internet');
+  await page.evaluate(() => document.querySelectorAll('details').forEach((d) => (d.open = true)));
+  // Hors titres de sources en français, aucun mot français.
+  const FRANCAIS = /[àâçèêëîôûœ«»]|\b(Étape|Région|Thème|toutes?|tous|seulement|pionnières|événements?|affichés?|Aucun|Source :|réseaux?|câbles?|le|la|les|des|une|dans|avec|pour|À retenir|À observer|Idées reçues)\b/;
+  const frise = page.locator('[data-frise-histoire]');
+  const compte = frise.locator('[data-compte]');
+  const total = await frise.locator('.evenements > li').count();
+  await expect(compte).toHaveText(`${total} events shown out of ${total}.`);
+  await expect(frise.locator('legend')).toHaveText(['Region', 'Theme']);
+  await expect(frise.locator('.evenements h3').first()).toHaveText('First transatlantic cable');
+  // Une région, puis les pionnières, puis un seul événement, puis aucun.
+  await frise.getByLabel('Africa').check();
+  const africains = await frise.locator('.evenements > li:visible').count();
+  expect(africains).toBeLessThan(total);
+  await expect(compte).toHaveText(`${africains} events shown out of ${total}.`);
+  await frise.getByLabel('only the women pioneers').check();
+  await expect(compte).toHaveText('No event matches these filters.');
+  await frise.getByLabel('Europe').check();
+  await expect(compte).toHaveText('1 event shown.');
+  await expect(frise.locator('.evenements > li:visible h3')).toHaveText('A browser for every terminal');
+  await frise.getByLabel('only the women pioneers').uncheck();
+  await frise.locator('input[value=""]').first().check();
+
+  // Textes de la frise (sans la ligne « Source: », dont les titres d'origine peuvent être français).
+  const textes = await frise.locator('.filtres, .evenements h3, .evenements .corps > p:not(.source), .etiquette').allInnerTexts();
+  for (const x of textes) expect(x.replace(/Télétel|France Télécom/g, ''), 'frise : texte français oublié').not.toMatch(FRANCAIS);
+  for (const x of await frise.locator('.source').allInnerTexts()) {
+    expect(x).toMatch(/^Source: /);
+    if (/annuaire|Louis Pouzin, 1024|Bordeaux/.test(x)) expect(x).toContain('in French)');
+  }
+  for (const zone of ['.en-bref', '.niveaux', '.reperes', '.encarts', '.frise', '.teste-toi']) {
+    for (const x of await page.locator(zone).allInnerTexts()) expect(x.replace(/Vrai ou faux|Télétel|Valérie|Minitel/g, ''), `${zone} : texte français oublié`).not.toMatch(FRANCAIS);
+  }
+  expect(err).toEqual([]);
+});
+
+test('module anglais « The journey of an email » : chaque animation parle anglais', async ({ page }) => {
+  await lectureContinue(page);
+  const err = erreurs(page);
+  await page.goto('/en/modules/courriel/');
+  await expect(page.locator('h1')).toHaveText('The journey of an email');
+  const FRANCAIS = /[«»]|\b(Étape|Suivant|Précédent|Recommencer|serveurs?|messagerie|enveloppe|chiffré|connecté|bonjour|Rendez-vous|Ordinateur|Boîte|portable|banque|pirate|relais|Alignement|Usurpation|expéditeur|courrier|À retenir|À observer|Idées reçues)\b/;
+  const suivant = async (zone: string, fois: number) => {
+    for (let i = 0; i < fois; i++) {
+      await page.locator(zone).locator('[data-action="suivant"]').click();
+      expect(await page.locator(zone).innerText(), `${zone} : texte français oublié`).not.toMatch(FRANCAIS);
+    }
+  };
+
+  // Étape 0 : dialogue SMTP.
+  const d = page.locator('[data-dialogue]');
+  await expect(d.locator('[data-canal]')).toHaveText('port 587, in the clear');
+  await suivant('[data-dialogue]', 2);
+  await expect(d.locator('[data-canal]')).toHaveText('🔒 port 587, encrypted');
+  await suivant('[data-dialogue]', 4);
+  await expect(d.locator('[data-sortie]')).toContainText('S: 250 2.0.0 OK: message accepted, queued as 4F2A1');
+  await expect(d.locator('.anim-legende')).toContainText('Step 7 of 7: The server accepts the message');
+
+  // Étape 1 : MX.
+  const m = page.locator('[data-mx]');
+  await suivant('[data-mx]', 3);
+  await expect(m.locator('[data-etat="mx1"]')).toHaveText('✅ 220, connected');
+  await m.locator('[data-scenario="panne"]').click();
+  await suivant('[data-mx]', 4);
+  await expect(m.locator('[data-etat="mx1"]')).toHaveText('❌ no answer');
+  await expect(m.locator('.anim-legende')).toContainText('And if no server answered?');
+
+  // Étape 2 : en-têtes Received:.
+  const r = page.locator('[data-received]');
+  await suivant('[data-received]', 5);
+  await expect(r.locator('[data-pile]')).toContainText('Received: from alex-laptop');
+  await expect(r.locator('.trajet .ici')).toHaveText('📥 Sam’s mailbox');
+
+  // Étape 3 : SPF, DKIM, DMARC, les trois scénarios.
+  const c = page.locator('[data-controle]');
+  for (const s of ['authentique', 'transfert', 'usurpation']) {
+    await c.locator(`[data-scenario="${s}"]`).click();
+    await suivant('[data-controle]', 3);
+  }
+  await expect(c.locator('[data-champ="from"]')).toHaveText('Your bank <alert@bank.example>');
+  await expect(c.locator('.anim-legende')).toContainText('The bank publishes “v=DMARC1; p=reject” in the DNS');
+
+  for (const zone of ['.niveaux', '.reperes', '.encarts', '.frise', '.teste-toi']) {
+    for (const texte of await page.locator(zone).allInnerTexts()) {
+      expect(texte.replace(/[^\n]*\(in French\)[^\n]*/g, ''), `${zone} : texte français oublié`).not.toMatch(FRANCAIS);
+    }
+  }
+  expect(err).toEqual([]);
+});
+
+test('module anglais « History of the internet » : sans JavaScript, la frise complète est en anglais', async ({ browser }) => {
+  const contexte = await browser.newContext({ javaScriptEnabled: false });
+  const page = await contexte.newPage();
+  await page.goto('/en/modules/histoire-internet/');
+  const frise = page.locator('[data-frise-histoire]');
+  await expect(frise.locator('[data-filtres]')).toBeHidden();
+  const fr = await contexte.newPage();
+  await fr.goto('/modules/histoire-internet/');
+  await expect(frise.locator('.evenements > li:visible')).toHaveCount(await fr.locator('.evenements > li').count());
+  await expect(frise.locator('.evenements h3').last()).toHaveText('The core of 2Africa');
+  await expect(frise.locator('.source').first()).toHaveText(/^Source: atlantic-cable\.com/);
+  await contexte.close();
+});
+
+test('module anglais « Technical governance » : chaque animation parle anglais', async ({ page }) => {
+  await lectureContinue(page);
+  const err = erreurs(page);
+  await page.goto('/en/modules/gouvernance-technique/');
+  await expect(page.locator('h1')).toHaveText('Technical governance: who writes the network’s rules?');
+  const FRANCAIS = /[«»]|\b(Étape|Suivant|Précédent|Recommencer|Qui|Comment|couches?|règles?|norme|Oui|Non(?!-binary)|Bilan|suivante|groupe|inscriptions|États-Unis|Chine|Autres|Enquête|Femmes|Registre|Siège|Fondé|Lettre|lettres|opérateurs|environ|Personne|À retenir|À observer|Idées reçues)\b/;
+  const propre = async (zone: string) => {
+    for (const texte of await page.locator(zone).allInnerTexts()) {
+      expect(texte.replace(/[^\n]*\(in French\)[^\n]*/g, ''), `${zone} : texte français oublié`).not.toMatch(FRANCAIS);
+    }
+  };
+  const suivant = async (zone: string, fois: number) => {
+    for (let i = 0; i < fois; i++) {
+      await page.locator(zone).locator('[data-action="suivant"]').click();
+      await propre(zone);
+    }
+  };
+
+  // Étape 0 : couches.
+  const couches = page.locator('[data-couches]');
+  for (const b of await couches.locator('.couche').all()) {
+    await b.click();
+    await propre('[data-couches]');
+  }
+  await expect(couches.locator('[data-titre]')).toHaveText('Cables and radio waves: optical fibre, 4G, Wi-Fi');
+
+  // Étape 1 : parcours d'une RFC, puis tri.
+  const rfc = page.locator('[data-parcours-rfc]');
+  await suivant('[data-parcours-rfc]', 7);
+  await expect(rfc.locator('[data-qui]')).toHaveText('Who decides: nobody: usage does.');
+  const tri = page.locator('[data-tri-rfc]');
+  await expect(tri.locator('[data-carte]')).toHaveText('RFC 791 (1981): “Internet Protocol”');
+  for (let i = 0; i < 7; i++) {
+    await tri.locator('[data-statut="Internet Standard"]').click();
+    await propre('[data-tri-rfc]');
+    if (i === 1) await expect(tri.locator('.anim-legende')).toContainText('No: it is “Experimental”.');
+    if (i < 6) await tri.locator('[data-action="suivante"]').click();
+  }
+  await expect(tri.locator('.anim-legende')).toContainText('Final score: 1 out of 7. Of nearly 9,900 RFCs published');
+
+  // Étape 2 : hum.
+  await suivant('[data-hum]', 4);
+  await expect(page.locator('[data-hum] [data-etat]')).toHaveText('Rough consensus: A is adopted');
+
+  // Étape 3 : la salle, toutes les vues.
+  const salle = page.locator('[data-salle]');
+  await expect(salle.locator('.anim-legende')).toHaveText('Montreal, November 2025: the top country is the United States, with 37.7% of registrations. Where the meeting is held makes a big difference to who comes.');
+  for (const v of ['125', '126', '127', 'regions', 'secteurs', 'genre']) {
+    await salle.locator('select').selectOption(v);
+    await propre('[data-salle]');
+  }
+  await expect(salle.locator('.barres')).toContainText('9.3%');
+
+  // Étape 4 : adresse et tableau des registres.
+  await suivant('[data-adresse]', 4);
+  await expect(page.locator('[data-adresse] .anim-legende')).toContainText('Your device: 192.168.1.12 (private address)');
+
+  // Étape 5 : racine.
+  const racine = page.locator('[data-racine]');
+  await expect(racine.locator('.lettre.hors-us')).toHaveCount(3);
+  await racine.getByRole('button', { name: 'Letter M' }).click();
+  await expect(racine.locator('.anim-legende')).toHaveText('Letter M: run by WIDE Project (Japan), about 34 instances.');
+
+  // Étape 6 : cartes.
+  await page.locator('[data-couper] summary').first().click();
+  await expect(page.locator('[data-couper] details').first()).toContainText('to ensure that the Internet works, not for its coordination role');
+
+  for (const zone of ['[data-racine]', '[data-couper]', '.niveaux', '.reperes', '.encarts', '.frise', '.teste-toi']) await propre(zone);
+  expect(err).toEqual([]);
+});
+
+test('modules anglais « The journey of an email » et « Technical governance » : sans JavaScript, les replis sont en anglais', async ({ browser }) => {
+  const contexte = await browser.newContext({ javaScriptEnabled: false });
+  const page = await contexte.newPage();
+  await page.goto('/en/modules/courriel/');
+  let replis = (await page.locator('.anim-repli').allInnerTexts()).join('\n');
+  for (const attendu of ['C: EHLO alex-laptop', 'When the first server is down:', 'Original headers, written by Alex’s email program:', '(From: Your bank <alert@bank.example>; envelope: x@scammer.example; sending machine: 192.0.2.66; signature: d=scammer.example)']) {
+    expect(replis).toContain(attendu);
+  }
+  expect(replis).not.toMatch(/[«»]|\b(serveur|enveloppe|courrier|Ordinateur|Boîte|bonjour)\b/);
+  await page.goto('/en/modules/gouvernance-technique/');
+  replis = (await page.locator('.anim-repli').allInnerTexts()).join('\n');
+  for (const attendu of ['Domain names (.fr, .africa, rouages.net)', 'Proposed Standard (nobody: usage does): The RFC', 'RFC 1149, Transmission of IP Datagrams on Avian Carriers (1990): Experimental.', 'This is not a vote. The chair asks', 'Vienna, July 2026: 2,125 registrations, including United States 582', 'IANA (185.0.0.0/8 (16,777,216 addresses)): IANA, run today by PTI', 'served by 2,046 instances around the world (as of 29 November 2026):', 'K: RIPE NCC (Netherlands), about 169 instances.']) {
+    expect(replis).toContain(attendu);
+  }
+  expect(replis).not.toMatch(/[«»]|\b(couche|règles|norme|inscriptions|dont|environ|Suède|Pays-Bas)\b/);
+  await contexte.close();
+});

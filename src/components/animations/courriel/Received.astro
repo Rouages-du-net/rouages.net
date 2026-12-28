@@ -8,51 +8,53 @@
 // DKIM-Signature : RFC 6376 ; Authentication-Results : RFC 8601. Noms,
 // adresses et identifiants d'exemple (RFC 2606, RFC 5737) ; signatures
 // abrégées. Voir docs/sources/courriel.md.
+import { langueDe, traduire } from '../../../i18n';
+const t = traduire(langueDe(Astro.url));
 const ENTETES_ALEX = [
   'From: Alex <alex@example.org>',
   'To: Sam <sam@example.net>',
-  'Subject: Rendez-vous jeudi',
+  t('Subject: Rendez-vous jeudi', 'Subject: Meeting up on Thursday'),
   'Date: Tue, 24 Nov 2026 09:14:00 +0100',
-  'Message-ID: <a1b2c3@portable-alex.example.org>',
+  t('Message-ID: <a1b2c3@portable-alex.example.org>', 'Message-ID: <a1b2c3@alex-laptop.example.org>'),
 ];
 const ETAPES = [
   {
     ou: 0,
     ajout: [] as string[],
-    texte: 'Sur l’ordinateur d’Alex, le message ne porte que les en-têtes écrits par son logiciel : expéditeur, destinataire, sujet, date, et un identifiant unique.',
+    texte: t('Sur l’ordinateur d’Alex, le message ne porte que les en-têtes écrits par son logiciel : expéditeur, destinataire, sujet, date, et un identifiant unique.', 'On Alex’s computer, the message carries only the headers written by the email program: sender, recipient, subject, date, and a unique identifier.'),
   },
   {
     ou: 1,
-    ajout: ['Received: from portable-alex (unknown [192.0.2.10])\n  by smtp.example.org with ESMTPSA id 4F2A1\n  for <sam@example.net>; Tue, 24 Nov 2026 09:14:02 +0100'],
-    texte: 'Premier serveur : smtp.example.org. Il ajoute en haut une ligne « Received: » : de qui il a reçu le message (avec son adresse IP), quand, et comment (ESMTPSA : chiffré et après identification).',
+    ajout: [t('Received: from portable-alex (unknown [192.0.2.10])\n  by smtp.example.org with ESMTPSA id 4F2A1\n  for <sam@example.net>; Tue, 24 Nov 2026 09:14:02 +0100', 'Received: from alex-laptop (unknown [192.0.2.10])\n  by smtp.example.org with ESMTPSA id 4F2A1\n  for <sam@example.net>; Tue, 24 Nov 2026 09:14:02 +0100')],
+    texte: t('Premier serveur : smtp.example.org. Il ajoute en haut une ligne « Received: » : de qui il a reçu le message (avec son adresse IP), quand, et comment (ESMTPSA : chiffré et après identification).', 'First server: smtp.example.org. It adds a “Received:” line at the top: who it received the message from (with the IP address), when, and how (ESMTPSA: encrypted and after logging in).'),
   },
   {
     ou: 1,
     ajout: ['DKIM-Signature: v=1; a=rsa-sha256; d=example.org; s=nov2026;\n  h=from:to:subject:date; bh=K7f…; b=Xq9…'],
-    texte: 'Avant d’envoyer le message dehors, le serveur d’example.org le signe : l’en-tête DKIM-Signature contient une signature chiffrée calculée sur le texte et sur certains en-têtes. On la vérifiera à l’arrivée (étape suivante du module).',
+    texte: t('Avant d’envoyer le message dehors, le serveur d’example.org le signe : l’en-tête DKIM-Signature contient une signature cryptographique calculée sur le texte et sur certains en-têtes. On la vérifiera à l’arrivée (étape suivante du module).', 'Before sending the message out, example.org’s server signs it: the DKIM-Signature header contains a cryptographic signature computed from the text and some of the headers. It will be checked on arrival (next step of the module).'),
   },
   {
     ou: 2,
     ajout: ['Received: from smtp.example.org (smtp.example.org [203.0.113.5])\n  by mx1.example.net with ESMTPS id 9C3B7\n  for <sam@example.net>; Tue, 24 Nov 2026 09:14:04 +0100'],
-    texte: 'Le message traverse internet jusqu’à mx1.example.net, le serveur de réception trouvé grâce au MX. Lui aussi ajoute sa ligne, au-dessus de la précédente. ESMTPS : la connexion entre les deux serveurs était chiffrée par TLS.',
+    texte: t('Le message traverse internet jusqu’à mx1.example.net, le serveur de réception trouvé grâce au MX. Lui aussi ajoute sa ligne, au-dessus de la précédente. ESMTPS : la connexion entre les deux serveurs était chiffrée par TLS.', 'The message crosses the internet to mx1.example.net, the receiving server found thanks to the MX record. It too adds its line, above the previous one. ESMTPS: the connection between the two servers was encrypted with TLS.'),
   },
   {
     ou: 2,
     ajout: ['Authentication-Results: mx1.example.net;\n  spf=pass smtp.mailfrom=example.org;\n  dkim=pass header.d=example.org; dmarc=pass'],
-    texte: 'Le serveur de réception vérifie qui a vraiment envoyé le message (SPF, DKIM, DMARC) et note le résultat dans un en-tête. Ici, tout est « pass ».',
+    texte: t('Le serveur de réception vérifie qui a vraiment envoyé le message (SPF, DKIM, DMARC) et note le résultat dans un en-tête. Ici, tout est « pass ».', 'The receiving server checks who really sent the message (SPF, DKIM, DMARC) and writes the result in a header. Here, everything is “pass”.'),
   },
   {
     ou: 3,
     ajout: [],
-    texte: 'Le message est rangé dans la boîte de Sam. En affichant « l’original », Sam voit tout l’empilement. Pour refaire le trajet, on lit les lignes Received: de bas en haut : la plus basse est la plus ancienne. Les heures montrent où le message a traîné.',
+    texte: t('Le message est rangé dans la boîte de Sam. En affichant « l’original », Sam voit tout l’empilement. Pour refaire le trajet, on lit les lignes Received: de bas en haut : la plus basse est la plus ancienne. Les heures montrent où le message a traîné.', 'The message is filed in Sam’s mailbox. By showing “the original”, Sam can see the whole stack. To retrace the journey, read the Received: lines from bottom to top: the lowest is the oldest. The times show where the message was held up.'),
   },
 ];
-const LIEUX = ['💻 Ordinateur d’Alex', '🗄️ smtp.example.org', '🗄️ mx1.example.net', '📥 Boîte de Sam'];
+const LIEUX = [t('💻 Ordinateur d’Alex', '💻 Alex’s computer'), '🗄️ smtp.example.org', '🗄️ mx1.example.net', t('📥 Boîte de Sam', '📥 Sam’s mailbox')];
 ---
 <div class="anim received" data-received data-etapes={JSON.stringify(ETAPES)} data-base={JSON.stringify(ENTETES_ALEX)}>
   <div class="anim-repli">
-    <ol>{ETAPES.map((e) => <li><strong>{LIEUX[e.ou]}</strong> : {e.texte}{e.ajout.length > 0 && <pre>{e.ajout.join('\n')}</pre>}</li>)}</ol>
-    <p>En-têtes d’origine, écrits par le logiciel d’Alex :</p>
+    <ol>{ETAPES.map((e) => <li><strong>{LIEUX[e.ou]}</strong>{t(' : ', ': ')}{e.texte}{e.ajout.length > 0 && <pre>{e.ajout.join('\n')}</pre>}</li>)}</ol>
+    <p>{t('En-têtes d’origine, écrits par le logiciel d’Alex :', 'Original headers, written by Alex’s email program:')}</p>
     <pre>{ENTETES_ALEX.join('\n')}</pre>
   </div>
   <div class="anim-scene" hidden>
@@ -61,14 +63,14 @@ const LIEUX = ['💻 Ordinateur d’Alex', '🗄️ smtp.example.org', '🗄️ 
         {LIEUX.map((l, i) => <li data-lieu={i}>{l}</li>)}
       </ol>
       <div class="entetes" aria-hidden="true">
-        <p class="titre-entetes">En-têtes du message <span>(les ajouts apparaissent en haut)</span></p>
+        <p class="titre-entetes">{t('En-têtes du message', 'Message headers')} <span>{t('(les ajouts apparaissent en haut)', '(additions appear at the top)')}</span></p>
         <div data-pile></div>
       </div>
-      <p class="anim-note">Noms, adresses et identifiants d’exemple ; signatures abrégées.</p>
+      <p class="anim-note">{t('Noms, adresses et identifiants d’exemple ; signatures abrégées.', 'Example names, addresses and identifiers; signatures shortened.')}</p>
       <div class="anim-commandes">
-        <button type="button" data-action="precedent">← Précédent</button>
-        <button type="button" data-action="suivant">Suivant →</button>
-        <button type="button" data-action="recommencer">↺ Recommencer</button>
+        <button type="button" data-action="precedent">{t('← Précédent', '← Previous')}</button>
+        <button type="button" data-action="suivant">{t('Suivant →', 'Next →')}</button>
+        <button type="button" data-action="recommencer">{t('↺ Recommencer', '↺ Start again')}</button>
         <span class="anim-compteur"></span>
       </div>
       <p class="anim-legende" aria-live="polite"></p>

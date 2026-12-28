@@ -50,7 +50,7 @@ const SERIES = [
       racine.querySelectorAll('[data-annee]').forEach((b) => b.classList.toggle('principal', (b as HTMLElement).dataset.annee === moment));
       legende.textContent = moment === 'avant'
         ? 'Au milieu des années 2010, environ une biographie sur six parle d’une femme.'
-        : 'Grâce notamment à des bénévoles de Women in Red et des sans pagEs, on approche d’une sur cinq : mieux, mais loin de la moitié.';
+        : 'Grâce notamment à des bénévoles de Women in Red et des sans pagEs, on atteint environ une sur cinq : mieux, mais loin de la moitié.';
     }
     racine.querySelectorAll<HTMLButtonElement>('[data-annee]').forEach((b) => b.addEventListener('click', () => montrer(b.dataset.annee as 'avant' | 'apres')));
     montrer('avant');

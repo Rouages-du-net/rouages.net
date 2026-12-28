@@ -6,41 +6,43 @@
 // (EHLO, MAIL FROM, RCPT TO, DATA, QUIT ; réponses 220, 250, 354, 221).
 // Noms et adresses réservés à la documentation (RFC 2606, RFC 5737) ; le
 // mot de passe est masqué. Voir docs/sources/courriel.md.
+import { langueDe, traduire } from '../../../i18n';
+const t = traduire(langueDe(Astro.url));
 const ETAPES = [
   {
     lignes: [
-      { de: 'info', texte: 'Connexion TCP à smtp.example.org, port 587' },
-      { de: 'S', texte: '220 smtp.example.org ESMTP prêt' },
+      { de: 'info', texte: t('Connexion TCP à smtp.example.org, port 587', 'TCP connection to smtp.example.org, port 587') },
+      { de: 'S', texte: t('220 smtp.example.org ESMTP prêt', '220 smtp.example.org ESMTP ready') },
     ],
     canal: 'clair',
-    texte: 'Le logiciel de messagerie d’Alex ouvre une connexion vers son serveur d’envoi, sur le port 587, celui de la « soumission ». Le serveur se présente par un code : 220, « prêt ».',
+    texte: t('Le logiciel de messagerie d’Alex ouvre une connexion vers son serveur d’envoi, sur le port 587, celui de la « soumission ». Le serveur se présente par un code : 220, « prêt ».', 'Alex’s email program opens a connection to its outgoing server, on port 587, the one for “submission”. The server introduces itself with a code: 220, “ready”.'),
   },
   {
     lignes: [
-      { de: 'C', texte: 'EHLO portable-alex' },
-      { de: 'S', texte: '250-smtp.example.org bonjour\n250-STARTTLS\n250 SIZE 52428800' },
+      { de: 'C', texte: t('EHLO portable-alex', 'EHLO alex-laptop') },
+      { de: 'S', texte: t('250-smtp.example.org bonjour\n250-STARTTLS\n250 SIZE 52428800', '250-smtp.example.org hello\n250-STARTTLS\n250 SIZE 52428800') },
     ],
     canal: 'clair',
-    texte: 'Le client dit bonjour (EHLO). Le serveur répond par la liste de ce qu’il sait faire : ici, passer au chiffrement (STARTTLS) et accepter des messages de 52 428 800 octets au plus (50 Mio).',
+    texte: t('Le client dit bonjour (EHLO). Le serveur répond par la liste de ce qu’il sait faire : ici, passer au chiffrement (STARTTLS) et accepter des messages de 52 428 800 octets au plus (50 Mio).', 'The client says hello (EHLO). The server answers with a list of what it can do: here, switch to encryption (STARTTLS) and accept messages of up to 52,428,800 bytes (50 MiB).'),
   },
   {
     lignes: [
       { de: 'C', texte: 'STARTTLS' },
-      { de: 'S', texte: '220 On chiffre' },
-      { de: 'info', texte: '🔒 Négociation TLS : la suite de la conversation est chiffrée' },
+      { de: 'S', texte: t('220 On chiffre', '220 Ready to encrypt') },
+      { de: 'info', texte: t('🔒 Négociation TLS : la suite de la conversation est chiffrée', '🔒 TLS negotiation: the rest of the conversation is encrypted') },
     ],
     canal: 'chiffre',
-    texte: 'Avant d’envoyer le moindre mot de passe, le client demande le chiffrement. Après la négociation TLS, plus personne sur le réseau ne peut lire la conversation.',
+    texte: t('Avant d’envoyer le moindre mot de passe, le client demande le chiffrement. Après la négociation TLS, plus personne sur le réseau ne peut lire la conversation.', 'Before sending any password at all, the client asks for encryption. After the TLS negotiation, nobody on the network can read the conversation any more.'),
   },
   {
     lignes: [
-      { de: 'C', texte: 'EHLO portable-alex' },
-      { de: 'S', texte: '250-smtp.example.org bonjour\n250 AUTH PLAIN LOGIN' },
+      { de: 'C', texte: t('EHLO portable-alex', 'EHLO alex-laptop') },
+      { de: 'S', texte: t('250-smtp.example.org bonjour\n250 AUTH PLAIN LOGIN', '250-smtp.example.org hello\n250 AUTH PLAIN LOGIN') },
       { de: 'C', texte: 'AUTH PLAIN ••••••••••••' },
       { de: 'S', texte: '235 2.7.0 Authentication successful' },
     ],
     canal: 'chiffre',
-    texte: 'Le client se présente à nouveau, puis s’identifie avec le compte et le mot de passe d’Alex (AUTH). Code 235 : identité acceptée. Sans cela, n’importe qui pourrait envoyer du courrier par ce serveur.',
+    texte: t('Le client se présente à nouveau, puis s’identifie avec le compte et le mot de passe d’Alex (AUTH). Code 235 : identité acceptée. Sans cela, n’importe qui pourrait envoyer du courrier par ce serveur.', 'The client introduces itself again, then logs in with Alex’s account and password (AUTH). Code 235: identity accepted. Without this, anyone could send mail through this server.'),
   },
   {
     lignes: [
@@ -50,25 +52,25 @@ const ETAPES = [
       { de: 'S', texte: '250 2.1.5 OK' },
     ],
     canal: 'chiffre',
-    texte: 'Voici l’enveloppe : l’adresse de retour (MAIL FROM) et le destinataire (RCPT TO). C’est elle que les serveurs lisent pour acheminer le message, pas ce qui est écrit dans la lettre.',
+    texte: t('Voici l’enveloppe : l’adresse de retour (MAIL FROM) et le destinataire (RCPT TO). C’est elle que les serveurs lisent pour acheminer le message, pas ce qui est écrit dans la lettre.', 'Here is the envelope: the return address (MAIL FROM) and the recipient (RCPT TO). This is what servers read to route the message, not what is written in the letter.'),
   },
   {
     lignes: [
       { de: 'C', texte: 'DATA' },
-      { de: 'S', texte: '354 Envoyez le message, terminez par une ligne avec un seul point' },
-      { de: 'C', texte: 'From: Alex <alex@example.org>\nTo: Sam <sam@example.net>\nSubject: Rendez-vous jeudi\nDate: Tue, 24 Nov 2026 09:14:00 +0100\n\nSalut Sam, on se voit jeudi à 18 h ?\n.' },
+      { de: 'S', texte: t('354 Envoyez le message, terminez par une ligne avec un seul point', '354 Send the message, end with a line containing a single dot') },
+      { de: 'C', texte: t('From: Alex <alex@example.org>\nTo: Sam <sam@example.net>\nSubject: Rendez-vous jeudi\nDate: Tue, 24 Nov 2026 09:14:00 +0100\n\nSalut Sam, on se voit jeudi à 18 h ?\n.', 'From: Alex <alex@example.org>\nTo: Sam <sam@example.net>\nSubject: Meeting up on Thursday\nDate: Tue, 24 Nov 2026 09:14:00 +0100\n\nHi Sam, shall we meet on Thursday at 6 pm?\n.') },
     ],
     canal: 'chiffre',
-    texte: 'Puis la lettre elle-même : des en-têtes (From, To, Subject, Date), une ligne vide, le texte. Un point seul sur sa ligne marque la fin. Le « From: » affiché par ta messagerie vient d’ici, pas de l’enveloppe.',
+    texte: t('Puis la lettre elle-même : des en-têtes (From, To, Subject, Date), une ligne vide, le texte. Un point seul sur sa ligne marque la fin. Le « From: » affiché par ta messagerie vient d’ici, pas de l’enveloppe.', 'Then the letter itself: headers (From, To, Subject, Date), an empty line, the text. A dot alone on its line marks the end. The “From:” shown by your email program comes from here, not from the envelope.'),
   },
   {
     lignes: [
-      { de: 'S', texte: '250 2.0.0 OK : message accepté, file d’attente 4F2A1' },
+      { de: 'S', texte: t('250 2.0.0 OK : message accepté, file d’attente 4F2A1', '250 2.0.0 OK: message accepted, queued as 4F2A1') },
       { de: 'C', texte: 'QUIT' },
-      { de: 'S', texte: '221 2.0.0 Au revoir' },
+      { de: 'S', texte: t('221 2.0.0 Au revoir', '221 2.0.0 Goodbye') },
     ],
     canal: 'chiffre',
-    texte: 'Le serveur accepte le message et lui donne un numéro de file d’attente. C’est lui, désormais, qui doit le faire voyager jusqu’à Sam. Alex peut fermer son ordinateur.',
+    texte: t('Le serveur accepte le message et lui donne un numéro de file d’attente. C’est lui, désormais, qui doit le faire voyager jusqu’à Sam. Alex peut fermer son ordinateur.', 'The server accepts the message and gives it a queue number. From now on, it is the server’s job to get it to Sam. Alex can close the computer.'),
   },
 ];
 const ETIQUETTE: Record<string, string> = { C: 'Client', S: 'Serveur', info: '' };
@@ -87,16 +89,16 @@ const ETIQUETTE: Record<string, string> = { C: 'Client', S: 'Serveur', info: '' 
   <div class="anim-scene" hidden>
     <div class="anim-cadre">
       <div class="machines" aria-hidden="true">
-        <div class="machine">💻 Messagerie d’Alex <span>client</span></div>
+        <div class="machine">💻 {t('Messagerie d’Alex', 'Alex’s email program')} <span>client</span></div>
         <div class="canal" data-canal="clair">port 587</div>
-        <div class="machine">🗄️ smtp.example.org <span>serveur d’envoi</span></div>
+        <div class="machine">🗄️ smtp.example.org <span>{t('serveur d’envoi', 'outgoing server')}</span></div>
       </div>
       <div class="sortie" data-sortie aria-hidden="true"></div>
-      <p class="anim-note">« C: » : le client parle ; « S: » : le serveur répond. Noms et adresses d’exemple ; le mot de passe est masqué.</p>
+      <p class="anim-note">{t('« C: » : le client parle ; « S: » : le serveur répond. Noms et adresses d’exemple ; le mot de passe est masqué.', '“C:”: the client speaks; “S:”: the server answers. Example names and addresses; the password is hidden.')}</p>
       <div class="anim-commandes">
-        <button type="button" data-action="precedent">← Précédent</button>
-        <button type="button" data-action="suivant">Suivant →</button>
-        <button type="button" data-action="recommencer">↺ Recommencer</button>
+        <button type="button" data-action="precedent">{t('← Précédent', '← Previous')}</button>
+        <button type="button" data-action="suivant">{t('Suivant →', 'Next →')}</button>
+        <button type="button" data-action="recommencer">{t('↺ Recommencer', '↺ Start again')}</button>
         <span class="anim-compteur"></span>
       </div>
       <p class="anim-legende" aria-live="polite"></p>
@@ -106,6 +108,8 @@ const ETIQUETTE: Record<string, string> = { C: 'Client', S: 'Serveur', info: '' 
 
 <script>
   import { activerScene, pasAPas } from '../../../lib/pasapas';
+  import { langueDocument, traduire } from '../../../i18n/navigateur';
+  const t = traduire(langueDocument());
 
   interface Ligne { de: string; texte: string }
   interface EtapeDialogue { lignes: Ligne[]; canal: string; texte: string }
@@ -128,7 +132,7 @@ const ETIQUETTE: Record<string, string> = { C: 'Client', S: 'Serveur', info: '' 
       sortie.scrollTop = sortie.scrollHeight;
       const e = etapes[n - 1];
       canal.dataset.canal = e.canal;
-      canal.textContent = e.canal === 'chiffre' ? '🔒 port 587, chiffré' : 'port 587, en clair';
+      canal.textContent = e.canal === 'chiffre' ? t('🔒 port 587, chiffré', '🔒 port 587, encrypted') : t('port 587, en clair', 'port 587, in the clear');
       return e.texte;
     }).aller(1);
   });

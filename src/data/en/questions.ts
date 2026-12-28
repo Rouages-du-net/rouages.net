@@ -179,4 +179,76 @@ export const QUESTIONS_EN: Record<string, QuestionsTraduites> = {
       combien: 'One request: how much?',
     },
   },
+  'histoire-internet': {
+    questions: [
+      {
+        q: 'In Louis Pouzin’s CYCLADES network, who checks that everything has arrived?',
+        etape: 'reseau',
+        r: 'The computers at both ends. The network simply carried independent packets, “datagrams”; an idea taken up by TCP/IP, where TCP numbers the packets, asks again for the missing ones and puts them back in order.',
+      },
+      {
+        q: 'Why was the DNS invented in 1983?',
+        etape: 'noms',
+        r: 'Because the directory of computer names, a single file kept by hand (HOSTS.TXT), was getting too big to manage. The DNS shares out this directory: each domain manages its own names.',
+      },
+      {
+        q: 'What is the difference between the web and the internet?',
+        etape: 'web',
+        r: 'The web is made up of pages connected by links. The internet is the network that carries them, along with many other services: emails, video calls, games, apps. The web was born at CERN on an internet that already existed.',
+      },
+    ],
+    titresEtapes: {
+      reseau: 'A network of networks',
+      noms: 'Names rather than numbers',
+      web: 'The web is not the internet',
+    },
+  },
+  courriel: {
+    questions: [
+      {
+        q: 'How does the outgoing server know which server to deliver a message addressed to sam@example.net to?',
+        etape: 'mx',
+        r: 'It reads the domain after the @, example.net, and asks the DNS for its MX records: the list of receiving servers, each with a preference. It first tries the one with the lowest number; if none of them answers, it keeps the message and tries again for several days.',
+      },
+      {
+        q: 'Why can a spoofed message pass the SPF and DKIM checks, and what does DMARC check on top of that?',
+        etape: 'preuves',
+        r: 'Because the scammer can send from their own domain, authorised by SPF and signed by DKIM, while showing a bank’s address in the From:. DMARC requires at least one of the two proofs to be about the domain shown in the From:; otherwise the message fails, and the bank can ask for it to be rejected.',
+      },
+      {
+        q: 'Why can your email provider read your emails, even if the connection is encrypted?',
+        etape: 'qui-lit',
+        r: 'TLS only protects each leg between two machines: at each server, the message is decrypted, then stored. Only end-to-end encryption, done on the sender’s and the recipient’s devices (PGP, S/MIME), hides it from the servers, and it is still rare because it is hard to use.',
+      },
+    ],
+    titresEtapes: {
+      mx: 'Finding the recipient’s server',
+      preuves: 'Proving who sends: SPF, DKIM, DMARC',
+      'qui-lit': 'Who can read your emails?',
+    },
+  },
+  'gouvernance-technique': {
+    questions: [
+      {
+        q: 'Why does everyone follow the internet’s technical rules, when almost all of them are voluntary?',
+        etape: 'couches',
+        r: 'Because a device that doesn’t speak like the others can’t talk to anyone. No organisation has the power to impose these rules on its own: they are respected because it is in everyone’s interest to be understood.',
+      },
+      {
+        q: 'How does the IETF make its decisions, since there is no voting?',
+        etape: 'consensus',
+        r: 'By “rough consensus”: not everyone has to agree, but no serious objection may be left unanswered. To get a sense of the room, people sometimes hum instead of raising their hands.',
+      },
+      {
+        q: 'Why do the DNS root servers have 13 letters, and how is each letter copied today?',
+        etape: 'racine',
+        r: 'At the start, a DNS answer had to fit in 512 bytes: there was only room for 13 server names. Today, each letter is copied hundreds of times thanks to anycast, which makes about 2,000 copies around the world.',
+      },
+    ],
+    titresEtapes: {
+      couches: 'Who runs the internet?',
+      consensus: 'No kings, no presidents, no votes',
+      racine: 'Names and the root',
+    },
+  },
 };

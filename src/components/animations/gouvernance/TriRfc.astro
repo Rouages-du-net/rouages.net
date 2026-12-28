@@ -2,26 +2,30 @@
 // Animation « Une RFC, c'est une norme ? » (module « Gouvernance technique »,
 // étape 1) : sept vraies RFC à classer par statut ; la correction donne le
 // vrai statut (index du RFC Editor). Données : src/data/gouvernance.ts.
-import { RFC_ECHANTILLON, STATUTS } from '../../../data/gouvernance';
-const nom = (id: string) => STATUTS.find((s) => s.id === id)!.nom;
+import { RFC_ECHANTILLON, RFC_ECHANTILLON_EN, STATUTS, STATUTS_EN } from '../../../data/gouvernance';
+import { langueDe, traduire } from '../../../i18n';
+const t = traduire(langueDe(Astro.url));
+const statuts = t(STATUTS, STATUTS_EN);
+const echantillon = t(RFC_ECHANTILLON, RFC_ECHANTILLON_EN);
+const nom = (id: string) => statuts.find((s) => s.id === id)!.nom;
 ---
 <div class="anim tri-rfc" data-tri-rfc>
   <div class="anim-repli">
     <ul>
-      {RFC_ECHANTILLON.map((r) => <li><strong>RFC {r.num}</strong>, {r.titre} ({r.annee}) : {nom(r.statut)}. {r.note}</li>)}
+      {echantillon.map((r) => <li><strong>RFC {r.num}</strong>, {r.titre} ({r.annee}){t(' : ', ': ')}{nom(r.statut)}. {r.note}</li>)}
     </ul>
   </div>
 
   <div class="anim-scene" hidden>
     <div class="anim-cadre">
       <p class="carte-rfc" data-carte></p>
-      <p class="consigne">Quel est son statut ?</p>
-      <div class="choix" role="group" aria-label="Statuts possibles">
-        {STATUTS.map((s) => <button type="button" class="anim-bouton" data-statut={s.id} title={s.aide}>{s.nom}</button>)}
+      <p class="consigne">{t('Quel est son statut ?', 'What is its status?')}</p>
+      <div class="choix" role="group" aria-label={t('Statuts possibles', 'Possible statuses')}>
+        {statuts.map((s) => <button type="button" class="anim-bouton" data-statut={s.id} title={s.aide}>{s.nom}</button>)}
       </div>
       <p class="anim-legende" aria-live="polite"></p>
       <div class="anim-commandes">
-        <button type="button" data-action="suivante" class="principal" disabled>RFC suivante ▶</button>
+        <button type="button" data-action="suivante" class="principal" disabled>{t('RFC suivante ▶', 'Next RFC ▶')}</button>
         <span class="score" data-score></span>
       </div>
     </div>
@@ -30,7 +34,11 @@ const nom = (id: string) => STATUTS.find((s) => s.id === id)!.nom;
 
 <script>
   import { activerScene } from '../../../lib/pasapas';
-  import { RFC_ECHANTILLON, STATUTS } from '../../../data/gouvernance';
+  import { langueDocument, traduire } from '../../../i18n/navigateur';
+  import { RFC_ECHANTILLON, RFC_ECHANTILLON_EN, STATUTS, STATUTS_EN } from '../../../data/gouvernance';
+  const t = traduire(langueDocument());
+  const statuts = t(STATUTS, STATUTS_EN);
+  const echantillon = t(RFC_ECHANTILLON, RFC_ECHANTILLON_EN);
 
   document.querySelectorAll<HTMLElement>('[data-tri-rfc]').forEach((racine) => {
     activerScene(racine);
@@ -44,19 +52,19 @@ const nom = (id: string) => STATUTS.find((s) => s.id === id)!.nom;
     let repondu = false;
 
     function montrer() {
-      const r = RFC_ECHANTILLON[i];
-      carte.textContent = `RFC ${r.num} (${r.annee}) : « ${r.titre} »`;
+      const r = echantillon[i];
+      carte.textContent = t(`RFC ${r.num} (${r.annee}) : « ${r.titre} »`, `RFC ${r.num} (${r.annee}): “${r.titre}”`);
       boutons.forEach((b) => { b.disabled = false; b.classList.remove('juste', 'faux'); });
       repondu = false;
       suivante.disabled = true;
-      suivante.textContent = i === RFC_ECHANTILLON.length - 1 ? 'Recommencer ↺' : 'RFC suivante ▶';
-      score.textContent = `${i + 1} / ${RFC_ECHANTILLON.length}`;
+      suivante.textContent = i === echantillon.length - 1 ? t('Recommencer ↺', 'Start again ↺') : t('RFC suivante ▶', 'Next RFC ▶');
+      score.textContent = `${i + 1} / ${echantillon.length}`;
     }
 
     boutons.forEach((b) => b.addEventListener('click', () => {
       if (repondu) return;
       repondu = true;
-      const r = RFC_ECHANTILLON[i];
+      const r = echantillon[i];
       const juste = b.dataset.statut === r.statut;
       if (juste) bons++;
       boutons.forEach((x) => {
@@ -64,16 +72,19 @@ const nom = (id: string) => STATUTS.find((s) => s.id === id)!.nom;
         if (x.dataset.statut === r.statut) x.classList.add('juste');
         else if (x === b) x.classList.add('faux');
       });
-      const vrai = STATUTS.find((s) => s.id === r.statut)!.nom;
-      legende.textContent = `${juste ? 'Oui' : `Non : c’est « ${vrai} »`}. ${r.note}`;
-      if (i === RFC_ECHANTILLON.length - 1) {
-        legende.textContent += ` Bilan : ${bons} sur ${RFC_ECHANTILLON.length}. Sur près de 9 900 RFC publiées, seules 133 sont des « normes d’internet » au sens strict (index du 28 novembre 2026).`;
+      const vrai = statuts.find((s) => s.id === r.statut)!.nom;
+      legende.textContent = `${juste ? t('Oui', 'Yes') : t(`Non : c’est « ${vrai} »`, `No: it is “${vrai}”`)}. ${r.note}`;
+      if (i === echantillon.length - 1) {
+        legende.textContent += t(
+          ` Bilan : ${bons} sur ${echantillon.length}. Sur près de 9 900 RFC publiées, seules 133 sont des « normes d’internet » au sens strict (index du 28 novembre 2026).`,
+          ` Final score: ${bons} out of ${echantillon.length}. Of nearly 9,900 RFCs published, only 133 are “Internet Standards” in the strict sense (index of 28 November 2026).`,
+        );
       }
       suivante.disabled = false;
     }));
 
     suivante.addEventListener('click', () => {
-      if (i === RFC_ECHANTILLON.length - 1) { i = 0; bons = 0; } else i++;
+      if (i === echantillon.length - 1) { i = 0; bons = 0; } else i++;
       legende.textContent = '';
       montrer();
     });

@@ -2,6 +2,8 @@
 """Ajoute un lien d'archive (Wayback Machine) aux sources qui n'en ont pas.
 
     python3 scripts/sources/archiver.py
+    python3 scripts/sources/archiver.py --absentes   # redemande aussi les sources
+                                                     # restées sans capture la dernière fois
 
 1. Recense les sources sans archive : objets { titre/auteur, url: '…' } des
    fichiers .astro et .ts de src/.
@@ -19,6 +21,7 @@ import glob
 import json
 import os
 import re
+import sys
 import time
 import urllib.parse
 import urllib.request
@@ -57,6 +60,8 @@ def chercher(url, jour):
 
 def main():
     cache = json.load(open(CACHE)) if os.path.exists(CACHE) else {}
+    if '--absentes' in sys.argv[1:]:  # des captures apparaissent avec le temps
+        cache = {u: c for u, c in cache.items() if 'absent' not in c}
     urls = {m.group(1) for f in fichiers() for m in OBJET.finditer(open(f).read()) if est_source(m.group(0))}
     a_chercher = sorted(u for u in urls if u not in cache or 'erreur' in cache[u])
     print(f'{len(urls)} sources sans archive ; {len(a_chercher)} à chercher')

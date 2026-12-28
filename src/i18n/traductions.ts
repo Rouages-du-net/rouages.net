@@ -13,9 +13,12 @@ export const TRADUCTIONS: { fr: string; en: string }[] = [
   { fr: '/modules/ondes/', en: '/en/modules/ondes/' },
   { fr: '/modules/adresses-ip/', en: '/en/modules/adresses-ip/' },
   { fr: '/modules/client-serveur/', en: '/en/modules/client-serveur/' },
+  { fr: '/modules/histoire-internet/', en: '/en/modules/histoire-internet/' },
   { fr: '/glossaire/', en: '/en/glossary/' },
   { fr: '/recherche/', en: '/en/search/' },
   { fr: '/modules/materialite/', en: '/en/modules/materialite/' },
+  { fr: '/modules/courriel/', en: '/en/modules/courriel/' },
+  { fr: '/modules/gouvernance-technique/', en: '/en/modules/gouvernance-technique/' },
   { fr: '/parcours/', en: '/en/paths/' },
 ];
 
