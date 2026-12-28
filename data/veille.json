@@ -1,6 +1,97 @@
 {
-  "genere_le": "2026-12-28T09:42:11.203Z",
+  "genere_le": "2026-12-28T14:48:39.757Z",
   "items": [
+    {
+      "titre": "Chez Meta, une réponse de l’IA vaut mieux qu’une « chiée de liens »",
+      "lien": "https://next.ink/275800/chez-meta-une-reponse-de-lia-vaut-mieux-quune-chiee-de-liens/",
+      "date": "2026-12-28T14:23:39.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-28T14:48:39.757Z"
+    },
+    {
+      "titre": "Des fabricants de consoles rétro épinglés pour leur recours à des puces mémoire Flash usagées",
+      "lien": "https://next.ink/275753/des-fabricants-de-consoles-retro-epingles-pour-leur-recours-a-des-puces-memoire-flash-usagees/",
+      "date": "2026-12-28T13:26:34.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-28T14:48:39.757Z"
+    },
+    {
+      "titre": "April, mots croisés, prairie de lamas et soutien financier",
+      "lien": "https://linuxfr.org/news/april-mots-croises-prairie-de-lamas-et-soutien-financier",
+      "date": "2026-12-28T12:41:57.000Z",
+      "extrait": "",
+      "source_id": "linuxfr",
+      "source": "LinuxFr.org",
+      "themes": [
+        "reseau"
+      ],
+      "modules": [
+        "linux"
+      ],
+      "langue": "fr",
+      "vu_le": "2026-12-28T14:48:39.757Z"
+    },
+    {
+      "titre": "L’éditeur scientifique Springer Nature inaccessible depuis 4 jours après un incident cyber",
+      "lien": "https://next.ink/275699/lediteur-scientifique-springer-nature-inaccessible-depuis-4-jours-apres-un-incident-cyber/",
+      "date": "2026-12-28T11:05:26.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-28T14:48:39.757Z"
+    },
+    {
+      "titre": "☕️ Le code source de Windows 3.1, truffé de blagues de dev’ de 1992, a fuité sur archive.org",
+      "lien": "https://next.ink/brief-article/le-code-source-de-windows-3-1-truffe-de-blagues-de-dev-de-1992-a-fuite-sur-archive-org/",
+      "date": "2026-12-28T10:37:33.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-28T14:48:39.757Z"
+    },
+    {
+      "titre": "Amendes.gouv.fr toujours suspendu, quatre jours après une suspicion d’attaque",
+      "lien": "https://next.ink/275689/amendes-gouv-fr-toujours-suspendu-quatre-jours-apres-une-suspicion-dattaque/",
+      "date": "2026-12-28T09:52:25.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-28T14:48:39.757Z"
+    },
     {
       "titre": "☕️ Mistral AI a été brièvement piraté : des sandboxes Vibe touchées",
       "lien": "https://next.ink/brief-article/mistral-ai-a-ete-brievement-pirate-des-sandboxes-vibe-touchees/",
