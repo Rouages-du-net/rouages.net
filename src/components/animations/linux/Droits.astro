@@ -113,13 +113,17 @@ const MODELES = [
       const avant = mode;
       const apres = appliquerChmod(mode, saisie.value);
       if (apres === null) {
+        if (/^\s*[1-7][0-7]{3}\s*$/.test(saisie.value)) {
+          legende.textContent = `Le vrai chmod accepte « ${saisie.value.trim()} » : le premier chiffre code les droits spéciaux (setuid, setgid, sticky bit). Cette animation ne montre que les neuf droits ordinaires : essaie avec trois chiffres.`;
+          return;
+        }
         legende.textContent = `chmod ne comprend pas « ${saisie.value} ». Essaie un nombre octal (640) ou une forme comme u+x, g-w, o=r, a+r.`;
         return;
       }
       mode = apres;
       rendre();
       legende.textContent = `chmod ${saisie.value.trim()} : ${enLettres(avant)} (${enOctal(avant)}) devient ${enLettres(mode)} (${enOctal(mode)}).`
-        + (/^\s*[+\-=]/.test(saisie.value) ? ' Sans u, g, o ou a, chmod agit sur tous mais respecte le masque (umask, souvent 022) : il n’ajoute pas l’écriture pour le groupe et les autres.' : '');
+        + (/^\s*-/.test(saisie.value) ? ' Sans u, g, o ou a, chmod agit sur tous mais respecte le masque (umask, souvent 022) : il ne retire pas l’écriture au groupe ni aux autres. Pour la retirer à tous : a-w.' : /^\s*[+=]/.test(saisie.value) ? ' Sans u, g, o ou a, chmod agit sur tous mais respecte le masque (umask, souvent 022) : il n’ajoute pas l’écriture pour le groupe et les autres.' : '');
     });
     racine.querySelectorAll<HTMLButtonElement>('[data-modele]').forEach((b) => b.addEventListener('click', () => {
       mode = parseInt(b.dataset.modele!, 8);

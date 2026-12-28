@@ -61,11 +61,11 @@ plus de temps.
 - **4. NSI, BTS SIO.** Le Coin des profs le relie au programme de NSI ou du BTS SIO.
 - **5. Le reste.** Aucun programme scolaire : du plus court au plus long, pour valider vite le plus de modules.
 
-Temps total estimé : 23 h 11 pour 51 modules.
+Temps total estimé : 23 h 12 pour 51 modules.
 
 | Ordre | Module | Rang | Temps estimé | Mots | Animations | Cases | Sources | Relu le |
 |---|---|---|---|---|---|---|---|---|
-| 1 | [De l'Entrée à la page](entree-a-la-page.md) | 1. Lancement | 47 min | 5654 | 9 | 145 | 88 | — |
+| 1 | [De l'Entrée à la page](entree-a-la-page.md) | 1. Lancement | 47 min | 5696 | 9 | 145 | 91 | — |
 | 2 | [L'IA, c'est quoi ?](ia.md) | 2. Accueil | 30 min | 3549 | 6 | 66 | 33 | — |
 | 3 | [Client et serveur : protocoles, ports, URL](client-serveur.md) | 3. SNT | 37 min | 4559 | 7 | 103 | 36 | — |
 | 4 | [La matérialité du numérique](materialite.md) | 3. SNT | 26 min | 3002 | 5 | 53 | 38 | — |
@@ -88,9 +88,9 @@ Temps total estimé : 23 h 11 pour 51 modules.
 | 21 | [Le voyage d'un e-mail](courriel.md) | 3. SNT | 35 min | 5218 | 4 | 39 | 38 | — |
 | 22 | [Faire tenir plus dans moins : la compression](compression.md) | 3. SNT | 39 min | 4983 | 7 | 52 | 30 | — |
 | 23 | [Se protéger : mots de passe, hameçonnage, chiffrement, mises à jour](se-proteger.md) | 3. SNT | 44 min | 5569 | 8 | 69 | 96 | — |
-| 24 | [Adresses IP et masques](adresses-ip.md) | 4. NSI, BTS SIO | 21 min | 2465 | 4 | 61 | 28 | — |
+| 24 | [Adresses IP et masques](adresses-ip.md) | 4. NSI, BTS SIO | 21 min | 2490 | 4 | 61 | 31 | — |
 | 25 | [Comment marche un ordinateur](ordinateur.md) | 4. NSI, BTS SIO | 37 min | 4152 | 8 | 73 | 31 | — |
-| 26 | [Linux : fichiers, droits, comptes et SSH](linux.md) | 4. NSI, BTS SIO | 49 min | 6511 | 8 | 144 | 61 | — |
+| 26 | [Linux : fichiers, droits, comptes et SSH](linux.md) | 4. NSI, BTS SIO | 50 min | 6694 | 8 | 144 | 64 | — |
 | 27 | [Compter en binaire, octal et hexadécimal](bases.md) | 4. NSI, BTS SIO | 20 min | 2308 | 4 | 43 | 9 | — |
 | 28 | [Découper un réseau en sous-réseaux](sous-reseaux.md) | 4. NSI, BTS SIO | 21 min | 2497 | 4 | 60 | 14 | — |
 | 29 | [Histoire de l’informatique](histoire-informatique.md) | 4. NSI, BTS SIO | 45 min | 8557 | 1 | 57 | 112 | — |

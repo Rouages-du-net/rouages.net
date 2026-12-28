@@ -276,7 +276,8 @@ d'archive ont été obtenus par l'API de disponibilité d'Internet Archive
 Carte redessinée `src/components/animations/ip/Carte1982.astro` (encart
 histoire « Le masque » du module Adresses IP).
 
-- **Topologie** : carte de l'internet dessinée à la main par Jon Postel,
+- **Topologie** : carte de l'internet dessinée par Jon Postel (« Drawn by Jon
+  Postel » : la page ne dit pas « à la main »),
   datée « POSTEL 25 FEB 82 », lue sur Commons
   (https://commons.wikimedia.org/wiki/File:Internet_map_in_February_82.png).
   L'image elle-même n'est pas reprise : sa justification de domaine public

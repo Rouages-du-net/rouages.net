@@ -108,7 +108,7 @@ const chemins = ['/', '/glossaire/', '/horaires/', '/tournois/', '/page-inexista
       if (fichier) {
         casier.querySelector(`[data-fichier="${fichier}"]`)!.classList.add('trouve');
         reponse.textContent =
-          `:status: 200\ncontent-type: text/html; charset=utf-8\ncontent-encoding: gzip\ncache-control: no-cache\n\n<!doctype html>…  (${fichier})`;
+          `:status: 200\ncontent-type: text/html; charset=utf-8\ncontent-encoding: br\ncache-control: no-cache\n\n<!doctype html>…  (${fichier})`;
         legende.textContent = t(
           `Il trouve ${fichier}, le compresse et le renvoie avec le code 200 : « tout va bien ».`,
           `It finds ${fichier}, compresses it and sends it back with code 200: “all good”.`,

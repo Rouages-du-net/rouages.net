@@ -248,6 +248,9 @@ const etapes = t(
     return labVersHex(moy);
   }
 
+  /** Écart visible entre deux couleurs (distance OKLab ; sous 0,02, l'œil les confond presque). */
+  const ecart = (x: string, y: string) => Math.hypot(...hexVersLab(x).map((v, i) => v - hexVersLab(y)[i]));
+
   const lireVariable = (nom: string) => getComputedStyle(document.documentElement).getPropertyValue(nom).trim();
 
   document.querySelectorAll<HTMLElement>('[data-pots]').forEach((racine) => {
@@ -311,7 +314,9 @@ const etapes = t(
             ? t('✔ Les deux couleurs finales sont identiques.', '✔ The two final colours are identical.')
             : ''
           : etape === 6
-            ? t("✘ La couleur de l'espion est différente de la couleur finale.", '✘ The eavesdropper’s colour is different from the final colour.')
+            ? ecart(espion, finNav) < 0.02
+              ? t("Avec ces couleurs, l'espion tombe presque juste : elles ressemblent trop à la couleur commune. Reviens à l'étape 2 et choisis-en d'autres. En vrai, les nombres sont si grands que ce hasard n'arrive pas.", 'With these colours, the eavesdropper is almost right: they look too much like the common colour. Go back to step 2 and pick others. In reality, the numbers are so large that this kind of luck doesn’t happen.')
+              : t("✘ La couleur de l'espion est différente de la couleur finale.", '✘ The eavesdropper’s colour is different from the final colour.')
             : '';
       compteur.textContent = `${etape} / ${etapes.length}`;
       precedent.disabled = etape === 1;

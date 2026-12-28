@@ -45,7 +45,7 @@ const etapes = [
 >
   <p class="tag" data-pagefind-ignore>How it works<EnConstruction /></p>
   <h1>From Enter to the page</h1>
-  <MiseAJour date="2026-12-14" evolutif="site blocking, cookies, figures" />
+  <MiseAJour date="2026-12-28" evolutif="site blocking, cookies, figures" />
   <p class="chapo seulement-debut">
     You type <code>rouages.net</code> and press <kbd>Enter</kbd>. About a second later, the page is there. In
     between? Dozens of machines, organisations and rules. Let’s follow this site’s home page, from your keyboard
@@ -184,8 +184,8 @@ const etapes = [
         Public resolvers (Google, Cloudflare…) are targeted too: in 2024, Cisco chose to withdraw its OpenDNS
         resolver from France, and Quad9 did the same in November 2026. In Belgium, after a court ordered this
         blocking on pain of 100,000 euros a day, Cloudflare announced it would cut off its 1.1.1.1 resolver for
-        users in Belgium from 2 January 2027; the company has appealed, and the football broadcasters who
-        obtained the ruling want to rein in pirate sites (as of 14 December 2026).
+        users in Belgium from 9 January 2027 (first announced for the 2nd); the company has appealed, and the football broadcasters who
+        obtained the ruling want to rein in pirate sites (as of 28 December 2026).
         The <Terme id="arcep">Arcep</Terme>, the French telecoms regulator, blocks nothing: it oversees net
         neutrality.
       </p>
@@ -202,7 +202,8 @@ const etapes = [
       <p>
         In October 1984, <strong>Jon Postel and Joyce K. Reynolds</strong>, at ISI, set out in RFC 920 the first
         domains at the very “top” of the tree: <code>.gov</code>, <code>.edu</code>, <code>.com</code>,
-        <code>.mil</code>, <code>.org</code>, and a two-letter domain for each country.
+        <code>.mil</code>, <code>.org</code>, and a two-letter domain for each country. The <i>Internet Hall of Fame</i>
+        credits this scheme to Elizabeth Feinler’s team: it was collective work.
       </p>
     </div>
     <p slot="verifie">
@@ -343,11 +344,11 @@ const etapes = [
       signature. Careful, though: the certificate vouches for the site’s name, not for its owner’s honesty.
     </p>
     <p slot="ingenieur">
-      {' '}<Terme id="tls">TLS</Terme> 1.3 (RFC 8446): <code>ClientHello</code> (site name in clear text in the
+      {' '}<Terme id="tls">TLS</Terme> 1.3 (RFC 9846, which replaces RFC 8446): <code>ClientHello</code> (site name in clear text in the
       SNI, unless the site supports ECH, RFC 9849; key share), <code>ServerHello</code>, then encrypted:
       <code>EncryptedExtensions</code>, <code>Certificate</code>, <code>CertificateVerify</code>,
       <code>Finished</code>. Key exchange often X25519, increasingly hybrid post-quantum (X25519MLKEM768).
-      Certificates are logged (<i>Certificate Transparency</i>, RFC 6962) and can be looked up on crt.sh. On
+      Certificates are logged (<i>Certificate Transparency</i>, RFC 6962, then RFC 9162) and can be looked up on crt.sh. On
       cPanel, Let’s Encrypt is the default AutoSSL provider for new installations: short-lived certificates
       (90 days, as of 28 November 2026), renewed automatically.
     </p>
@@ -432,8 +433,9 @@ const etapes = [
       <p>Lines of stars (<code>* * *</code>) do not mean the path is broken: many routers and servers do not answer
         <code>traceroute</code>'s probes, or their answers are filtered. On 22 December 2026, from a home box in France,
         we saw six of the provider's routers, then only stars to the end, while the site loaded perfectly well. On Linux,
-        <code>traceroute -T -p 443 rouages.net</code> sends TCP probes to the HTTPS port, which the server has to accept:
-        they often get further. The same day, they reached the server at hop 9, even though the routers in between
+        <code>sudo traceroute -T -p 443 rouages.net</code> sends TCP probes to the HTTPS port, which the server has to accept:
+        they often get further. On 24 December, from a Linux installed
+        inside Windows, they reached the server at hop 9 (the first being Windows itself), even though the routers in between
         stayed silent.</p>
     </div>
     <ul slot="mythes">
@@ -475,10 +477,10 @@ const etapes = [
       In HTTP/2, there is no <code>GET / HTTP/1.1</code> line but pseudo-headers <code>:method</code>,
       <code>:path</code>, <code>:scheme</code>, <code>:authority</code>. Virtual hosts chosen from the SNI and the
       requested host; site rules in Apache format (<code>.htaccess</code>). <code>200</code> response with
-      <code>content-type</code>, <code>content-encoding: gzip</code>, <code>cache-control</code>.
+      <code>content-type</code>, <code>content-encoding: br</code>, <code>cache-control</code>.
     </p>
     <p slot="decide">
-      The web host; the law, including the European <Terme id="rgpd">GDPR</Terme> (even your IP address counts as
+      The web host; the law, including the European <Terme id="rgpd">GDPR</Terme> (even your IP address can count as
       personal data); the WHATWG, which writes {' '}<Terme id="html">HTML</Terme>; the IETF for HTTP.
     </p>
     <p slot="histoire">
@@ -504,7 +506,7 @@ const etapes = [
       <p>
         Click “Measure this page now ▶”: your browser counts the requests this page actually made, domain by
         domain. Compare with the right-hand column, a typical web page. Look above all for “third-party”
-        services, meaning servers other than the site’s own.
+        services, meaning services provided by someone other than the site’s publisher.
       </p>
     </div>
     <CompteurRequetes slot="animation" />
@@ -587,9 +589,10 @@ const etapes = [
   <TesteToi slug="entree-a-la-page" />
 
   <Sources
-    verifie="2026-12-14"
+    verifie="2026-12-28"
     sources={[
       { auteur: 'Chromium Blog', titre: 'A safer default for navigation: HTTPS (step 0)', url: 'https://blog.chromium.org/2021/03/a-safer-default-for-navigation-https.html', archive: 'https://web.archive.org/web/20261129195931/https://blog.chromium.org/2021/03/a-safer-default-for-navigation-https.html', type: 'primaire', annee: 2021, langue: 'en' },
+      { auteur: 'Google Security Blog', titre: 'HTTPS by default (permission asked before a site without HTTPS, step 0)', url: 'https://security.googleblog.com/2025/10/https-by-default.html', type: 'primaire', annee: 2025, langue: 'en' },
       { auteur: 'RFC Editor', titre: 'RFC 6797 — HTTP Strict Transport Security (HSTS)', url: 'https://www.rfc-editor.org/rfc/rfc6797.html', type: 'primaire', annee: 2012, langue: 'en', archive: 'http://web.archive.org/web/20261002203737/https://www.rfc-editor.org/rfc/rfc6797.html' },
       { auteur: 'Chromium', titre: 'HSTS Preload List Submission', url: 'https://hstspreload.org/', archive: 'https://web.archive.org/web/20261127140959/https://hstspreload.org/', type: 'primaire', langue: 'en' },
       { auteur: 'RFC Editor', titre: 'RFC 5321 — SMTP (sending email)', url: 'https://www.rfc-editor.org/rfc/rfc5321.html', archive: 'https://web.archive.org/web/20261126080455/https://www.rfc-editor.org/rfc/rfc5321.html', type: 'primaire', annee: 2008, langue: 'en' },
@@ -622,10 +625,11 @@ const etapes = [
       { auteur: 'RFC Editor', titre: 'RFC 9000 — QUIC', url: 'https://www.rfc-editor.org/rfc/rfc9000', archive: 'https://web.archive.org/web/20260520194653/https://www.rfc-editor.org/rfc/rfc9000', type: 'primaire', langue: 'en' },
       { auteur: 'RFC Editor', titre: 'RFC 9114 — HTTP/3', url: 'https://www.rfc-editor.org/rfc/rfc9114.html', archive: 'https://web.archive.org/web/20261115205854/https://www.rfc-editor.org/rfc/rfc9114.html', type: 'primaire', annee: 2022, langue: 'en' },
       { auteur: 'RFC Editor', titre: 'RFC 7282 — rough consensus at the IETF', url: 'https://www.rfc-editor.org/rfc/rfc7282.html', archive: 'https://web.archive.org/web/20261126200130/https://www.rfc-editor.org/rfc/rfc7282.html', type: 'primaire', annee: 2014, langue: 'en' },
-      { auteur: 'RFC Editor', titre: 'RFC 8446 — TLS 1.3', url: 'https://www.rfc-editor.org/rfc/rfc8446', archive: 'https://web.archive.org/web/20260515074752/https://www.rfc-editor.org/rfc/rfc8446', type: 'primaire', langue: 'en' },
+      { auteur: 'E. Rescorla (IETF)', titre: 'RFC 9846 — TLS 1.3 (replaces RFC 8446)', url: 'https://www.rfc-editor.org/rfc/rfc9846.html', type: 'primaire', annee: 2026, langue: 'en' },
       { auteur: 'RFC Editor', titre: 'RFC 6066 — SNI extension', url: 'https://www.rfc-editor.org/rfc/rfc6066.html', archive: 'https://web.archive.org/web/20261114173952/https://www.rfc-editor.org/rfc/rfc6066.html', type: 'primaire', annee: 2011, langue: 'en' },
       { auteur: 'RFC Editor', titre: 'RFC 9849 — TLS Encrypted Client Hello', url: 'https://www.rfc-editor.org/rfc/rfc9849.html', archive: 'https://web.archive.org/web/20261114173949/https://www.rfc-editor.org/rfc/rfc9849.html', type: 'primaire', annee: 2026, langue: 'en' },
       { auteur: 'RFC Editor', titre: 'RFC 6962 — Certificate Transparency', url: 'https://www.rfc-editor.org/rfc/rfc6962.html', archive: 'https://web.archive.org/web/20261118203353/https://www.rfc-editor.org/rfc/rfc6962.html', type: 'primaire', annee: 2013, langue: 'en' },
+      { auteur: 'RFC Editor', titre: 'RFC 9162 — Certificate Transparency Version 2.0', url: 'https://www.rfc-editor.org/rfc/rfc9162.html', type: 'primaire', annee: 2021, langue: 'en' },
       { auteur: 'Google Security Blog', titre: 'A new path for Kyber on the web (X25519MLKEM768)', url: 'https://security.googleblog.com/2024/09/a-new-path-for-kyber-on-web.html', archive: 'https://web.archive.org/web/20261128192317/https://security.googleblog.com/2024/09/a-new-path-for-kyber-on-web.html', type: 'primaire', annee: 2024, langue: 'en' },
       { auteur: 'cPanel', titre: 'Manage AutoSSL', url: 'https://docs.cpanel.net/whm/ssl-tls/manage-autossl/', type: 'primaire', langue: 'en', archive: 'http://web.archive.org/web/20260622203903/https://docs.cpanel.net/whm/ssl-tls/manage-autossl/' },
       { auteur: "Let's Encrypt", titre: 'FAQ (90-day certificates, domain validation)', url: 'https://letsencrypt.org/docs/faq/', archive: 'https://web.archive.org/web/20261129204900/https://letsencrypt.org/docs/faq/', type: 'primaire', langue: 'en' },
@@ -674,6 +678,7 @@ const etapes = [
       { auteur: 'IEEE / ETHW', titre: 'Milestones: Landing of the Transatlantic Cable, 1866', url: 'https://ethw.org/Milestones:Landing_of_the_Transatlantic_Cable,_1866', archive: 'https://web.archive.org/web/20260228102638/https://ethw.org/Milestones:Landing_of_the_Transatlantic_Cable,_1866', type: 'site', langue: 'en' },
       { auteur: 'Internet Hall of Fame', titre: 'Kilnam Chon', url: 'https://www.internethalloffame.org/inductee/kilnam-chon/', archive: 'https://web.archive.org/web/20261111052842/https://www.internethalloffame.org/inductee/kilnam-chon/', type: 'site', langue: 'en' },
       { auteur: 'Internet Hall of Fame', titre: 'Nii Quaynor', url: 'https://www.internethalloffame.org/inductee/nii-quaynor/', archive: 'https://web.archive.org/web/20261111052944/https://www.internethalloffame.org/inductee/nii-quaynor/', type: 'site', langue: 'en' },
+      { auteur: 'W. Tevie, N. N. Quaynor, A. Bulley', titre: 'Development of the Internet in Ghana (INET’96, archive)', url: 'http://web.archive.org/web/20180301012959/http://www.isoc.org/inet96/proceedings/g6/g6_4.htm', type: 'primaire', annee: 1996, langue: 'en' },
       { auteur: 'W3C', titre: 'A Little History of the World Wide Web', url: 'https://www.w3.org/History.html', archive: 'https://web.archive.org/web/20261129211922/https://www.w3.org/History.html', type: 'site', langue: 'en' },
       { auteur: 'WWW project (CERN)', titre: 'Nicola Pellow', url: 'https://www.w3.org/History/19921103-hypertext/hypertext/WWW/People/Pellow.html', archive: 'https://web.archive.org/web/20261022211706/https://www.w3.org/History/19921103-hypertext/hypertext/WWW/People/Pellow.html', type: 'primaire', annee: 1992, langue: 'en' },
       { auteur: 'A. J. Han Vinck (attributed diagram), Wikimedia Commons', titre: 'Diffie-Hellman Key Exchange (the paint-pot analogy)', url: 'https://commons.wikimedia.org/wiki/File:Diffie-Hellman_Key_Exchange.svg', archive: 'https://web.archive.org/web/20260921134720/https://commons.wikimedia.org/wiki/File:Diffie-Hellman_Key_Exchange.svg', type: 'site', langue: 'en' },

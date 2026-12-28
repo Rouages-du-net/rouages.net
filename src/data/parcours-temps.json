@@ -2,7 +2,7 @@
   "modules": {
     "adresses-ip": {
       "titre": "Adresses IP et masques",
-      "mots": 917,
+      "mots": 925,
       "animations": 3,
       "etapes": {
         "ipv4": {
@@ -17,12 +17,12 @@
         },
         "masque": {
           "titre": "Le masque : où s'arrête le réseau",
-          "mots": 205,
+          "mots": 211,
           "animations": 1
         },
         "bilan": {
           "titre": "Ce qu'il faut retenir",
-          "mots": 141,
+          "mots": 143,
           "animations": 0
         }
       }
@@ -587,7 +587,7 @@
     },
     "entree-a-la-page": {
       "titre": "De l'Entrée à la page",
-      "mots": 2417,
+      "mots": 2418,
       "animations": 9,
       "etapes": {
         "avant": {
@@ -627,7 +627,7 @@
         },
         "retour": {
           "titre": "Le retour, et tout ce qui manque encore",
-          "mots": 129,
+          "mots": 130,
           "animations": 1
         },
         "affichage": {

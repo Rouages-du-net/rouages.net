@@ -47,6 +47,20 @@ const premiers = ARBRE.filter((n) => n.chemin !== '/' && n.chemin.split('/').len
     const enfants = (c: string) => noeuds.filter((n) => n.chemin !== '/' && parent(n.chemin) === c);
     const nom = (c: string) => (c === '/' ? '/' : c.slice(c.lastIndexOf('/') + 1));
 
+    // Le conseil dépend du nœud : un binaire ne s'affiche pas avec cat, et
+    // certains fichiers et dossiers sont fermés aux comptes ordinaires.
+    const BINAIRES = ['/usr/bin/ls', '/usr/bin/sudo', '/boot/vmlinuz', '/dev/sda'];
+    const RESERVES = ['/etc/shadow', '/etc/sudoers', '/var/log/auth.log'];
+    const FERMES = ['/root', '/home/bob'];
+    const conseil = (n: { chemin: string; fichier?: boolean }) => {
+      if (n.chemin === '/dev/null') return `Chemin absolu : ${n.chemin}. On y envoie ce qu’on ne veut pas voir : commande > ${n.chemin}`;
+      if (BINAIRES.includes(n.chemin)) return `Chemin absolu : ${n.chemin}. Ce n’est pas du texte : cat n’afficherait que des caractères illisibles. On l’observe avec : ls -l ${n.chemin}`;
+      if (RESERVES.includes(n.chemin)) return `Chemin absolu : ${n.chemin}. Un compte ordinaire n’a pas le droit de le lire ; avec les droits d’administration : sudo cat ${n.chemin}`;
+      if (n.fichier) return `Chemin absolu : ${n.chemin}. On l’affiche avec : cat ${n.chemin}`;
+      if (FERMES.includes(n.chemin)) return `Chemin absolu : ${n.chemin}. Pour alice, « cd ${n.chemin} » répond : Permission non accordée.`;
+      return `Pour y aller, de n’importe où : cd ${n.chemin}`;
+    };
+
     function rendre() {
       liste.replaceChildren();
       const ajouter = (n: Noeud, prof: number) => {
@@ -76,9 +90,7 @@ const premiers = ARBRE.filter((n) => n.chemin !== '/' && n.chemin.split('/').len
       const n = noeuds.find((x) => x.chemin === choisi)!;
       racine.querySelector("[data-fiche-chemin]")!.textContent = `${n.fichier ? 'Fichier' : 'Dossier'} ${n.chemin}`;
       racine.querySelector('[data-role]')!.textContent = n.role ?? '';
-      racine.querySelector('[data-cd]')!.textContent = n.fichier
-        ? `Chemin absolu : ${n.chemin}. On l’affiche avec : cat ${n.chemin}`
-        : `Pour y aller, de n’importe où : cd ${n.chemin}`;
+      racine.querySelector('[data-cd]')!.textContent = conseil(n);
     }
     racine.querySelector('[data-action="tout"]')!.addEventListener('click', () => {
       noeuds.forEach((n) => { if (!n.fichier) ouverts.add(n.chemin); });
