@@ -1,6 +1,206 @@
 {
-  "genere_le": "2026-12-28T14:48:39.757Z",
+  "genere_le": "2026-12-29T13:56:01.529Z",
   "items": [
+    {
+      "titre": "En santé, la propension des LLM à approuver les positions de l’utilisateur est dangereuse",
+      "lien": "https://next.ink/275885/en-sante-la-propension-des-llm-a-approuver-les-positions-de-lutilisateur-est-dangereuse/",
+      "date": "2026-12-29T13:01:44.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-29T13:56:01.529Z"
+    },
+    {
+      "titre": "‘I’m a Pirate!’ Unredacted Filing Details Meta’s Torrenting of Millions of Books",
+      "lien": "https://torrentfreak.com/im-a-pirate-unredacted-filing-details-metas-torrenting-of-millions-of-books/",
+      "date": "2026-12-29T11:55:26.000Z",
+      "extrait": "",
+      "source_id": "torrentfreak",
+      "source": "TorrentFreak",
+      "themes": [
+        "savoirs"
+      ],
+      "modules": [
+        "savoirs"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-29T13:56:01.529Z"
+    },
+    {
+      "titre": "Citrix alerte sur un piratage de son service de gestion des terminaux",
+      "lien": "https://next.ink/275892/citrix-alerte-sur-un-piratage-de-son-service-de-gestion-des-terminaux/",
+      "date": "2026-12-29T10:58:51.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-29T13:56:01.529Z"
+    },
+    {
+      "titre": "Avec Codex Cloud, OpenAI permet de prototyper une app iPhone sans Xcode",
+      "lien": "https://next.ink/275873/avec-codex-cloud-openai-permet-de-prototyper-une-app-iphone-sans-xcode/",
+      "date": "2026-12-29T09:13:56.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-29T13:56:01.529Z"
+    },
+    {
+      "titre": "Revue de presse de l’April pour la semaine 52 de l’année 2026",
+      "lien": "https://linuxfr.org/news/revue-de-presse-de-l-april-pour-la-semaine-52-de-l-annee-2026",
+      "date": "2026-12-29T08:54:09.000Z",
+      "extrait": "",
+      "source_id": "linuxfr",
+      "source": "LinuxFr.org",
+      "themes": [
+        "reseau"
+      ],
+      "modules": [
+        "linux"
+      ],
+      "langue": "fr",
+      "vu_le": "2026-12-29T13:56:01.529Z"
+    },
+    {
+      "titre": "pyinfra : votre infrastructure mérite du vrai code Python, pas de la soupe YAML",
+      "lien": "https://linuxfr.org/news/pyinfra-votre-infrastructure-merite-du-vrai-code-python-pas-de-la-soupe-yaml",
+      "date": "2026-12-29T08:48:55.000Z",
+      "extrait": "",
+      "source_id": "linuxfr",
+      "source": "LinuxFr.org",
+      "themes": [
+        "reseau"
+      ],
+      "modules": [
+        "linux"
+      ],
+      "langue": "fr",
+      "vu_le": "2026-12-29T13:56:01.529Z"
+    },
+    {
+      "titre": "[Màj] Anthropic reconnait la collecte des données de configuration d’appareils via Claude",
+      "lien": "https://next.ink/275768/anthropic-collectait-des-donnees-de-configuration-de-certains-ordinateurs-via-claude/",
+      "date": "2026-12-29T07:57:01.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-29T13:56:01.529Z"
+    },
+    {
+      "titre": "Les données des joueurs PlayStation pourront servir à entraîner l’IA de Sony",
+      "lien": "https://next.ink/275863/les-donnees-des-joueurs-playstation-pourront-servir-a-entrainer-lia-de-sony/",
+      "date": "2026-12-29T07:07:00.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-29T13:56:01.529Z"
+    },
+    {
+      "titre": "Liaison, espionnage et puces NVIDIA : la justice singapourienne poursuit Megaspeed",
+      "lien": "https://next.ink/275867/liaison-espionnage-et-puces-nvidia-la-justice-singapourienne-poursuit-megaspeed/",
+      "date": "2026-12-29T06:12:36.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-29T13:56:01.529Z"
+    },
+    {
+      "titre": "Three of the best: Post-quantum cryptography",
+      "lien": "https://blog.apnic.net/2026/12/29/three-of-the-best-post-quantum-cryptography/",
+      "date": "2026-12-28T22:45:00.000Z",
+      "extrait": "In 2026, PQC moved closer to real networks and started appearing in DNSSEC, TLS handshakes, and vendor pilots. These three posts examine what that means for operators.",
+      "source_id": "apnic-blog",
+      "source": "APNIC",
+      "themes": [
+        "reseau"
+      ],
+      "modules": [
+        "adresses-ip",
+        "gouvernance-technique",
+        "se-proteger"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-29T13:56:01.529Z"
+    },
+    {
+      "titre": "☕️ Nouvelle fuite de données à Bercy, cette fois au service de consultation du plan cadastral",
+      "lien": "https://next.ink/brief-article/nouvelle-fuite-de-donnees-a-bercy-cette-fois-au-service-de-consultation-du-plan-cadastral/",
+      "date": "2026-12-28T20:28:14.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-29T13:56:01.529Z"
+    },
+    {
+      "titre": "Meeting the Moment: Building a Future Where Artificial Intelligence Serves All of Us",
+      "lien": "https://www.eff.org/deeplinks/2026/12/meeting-moment-building-future-where-artificial-intelligence-serves-all-us",
+      "date": "2026-12-28T17:31:10.000Z",
+      "extrait": "We’re at an inflection point for AI, and its future is still being decided. The real question isn’t whether AI is good or bad; it’s who gets to decide whether and how it shapes our lives, with what consequences. All of…",
+      "source_id": "eff",
+      "source": "Electronic Frontier Foundation",
+      "themes": [
+        "libertes"
+      ],
+      "modules": [],
+      "langue": "en",
+      "vu_le": "2026-12-29T13:56:01.529Z"
+    },
+    {
+      "titre": "☕️ Un remaster pour le fond d’écran de Windows XP, sans IA ni réunion interminable",
+      "lien": "https://next.ink/brief-article/un-remaster-pour-le-fond-decran-de-windows-xp-sans-ia-ni-reunion-interminable/",
+      "date": "2026-12-28T15:36:11.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-29T13:56:01.529Z"
+    },
     {
       "titre": "Chez Meta, une réponse de l’IA vaut mieux qu’une « chiée de liens »",
       "lien": "https://next.ink/275800/chez-meta-une-reponse-de-lia-vaut-mieux-quune-chiee-de-liens/",
@@ -15,6 +215,22 @@
       "modules": [],
       "langue": "fr",
       "vu_le": "2026-12-28T14:48:39.757Z"
+    },
+    {
+      "titre": "Top 10 Internet Archive News Stories of 2026",
+      "lien": "https://blog.archive.org/2026/12/28/top-10-2026/",
+      "date": "2026-12-28T14:00:00.000Z",
+      "extrait": "From news organizations limiting access to the Wayback Machine to the disappearance of government data, 2026 offered plenty of reminders of why the web needs to be preserved. The following […] The post Top 10 Internet…",
+      "source_id": "internet-archive",
+      "source": "Internet Archive",
+      "themes": [
+        "savoirs"
+      ],
+      "modules": [
+        "savoirs"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-29T13:56:01.529Z"
     },
     {
       "titre": "Des fabricants de consoles rétro épinglés pour leur recours à des puces mémoire Flash usagées",
@@ -7240,6 +7456,24 @@
       ],
       "langue": "en",
       "vu_le": "2026-11-26T18:49:49.832Z"
+    },
+    {
+      "titre": "Developing Political Views with AI: What Election-Related Information Do Google’s AI Overviews Provide?",
+      "lien": "https://algorithmwatch.org/en/google-ai-overviews-state-elections/",
+      "date": "2026-11-17T09:42:03.000Z",
+      "extrait": "In July 2026, AlgorithmWatch investigated how Google's AI Overviews handle questions about election-related content. The result: It's unclear when AI Overviews are displayed, the diversity of sources used is limited,…",
+      "source_id": "algorithmwatch",
+      "source": "AlgorithmWatch",
+      "themes": [
+        "ia",
+        "libertes"
+      ],
+      "modules": [
+        "ia-decident",
+        "ia-surveiller"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-29T13:56:01.529Z"
     },
     {
       "titre": "Commission hosts Apply AI Summit to boost Europe’s AI innovation and uptake",
