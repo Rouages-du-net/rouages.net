@@ -1,6 +1,222 @@
 {
-  "genere_le": "2026-12-29T13:56:01.529Z",
+  "genere_le": "2026-12-30T13:07:50.122Z",
   "items": [
+    {
+      "titre": "MOOC pour se former à l'écoconception logicielle",
+      "lien": "https://linuxfr.org/news/mooc-pour-se-former-a-l-ecoconception-logicielle",
+      "date": "2026-12-30T13:01:30.000Z",
+      "extrait": "",
+      "source_id": "linuxfr",
+      "source": "LinuxFr.org",
+      "themes": [
+        "reseau"
+      ],
+      "modules": [
+        "linux"
+      ],
+      "langue": "fr",
+      "vu_le": "2026-12-30T13:07:50.122Z"
+    },
+    {
+      "titre": "Avec l’IA générative, une littérature scientifique envahie par les citations hallucinées",
+      "lien": "https://next.ink/276084/avec-lia-generative-une-litterature-scientifique-envahie-par-les-citations-hallucinees/",
+      "date": "2026-12-30T11:23:42.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-30T13:07:50.122Z"
+    },
+    {
+      "titre": "Une série d’arrestations décime les chefs présumés du groupe de pirates ShinyHunters",
+      "lien": "https://next.ink/275658/une-serie-darrestations-decime-les-chefs-presumes-du-groupe-de-pirates-shinyhunters/",
+      "date": "2026-12-30T08:09:00.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-30T13:07:50.122Z"
+    },
+    {
+      "titre": "☕️ Le site de l’Assemblée nationale en maintenance après un piratage",
+      "lien": "https://next.ink/brief-article/le-site-de-lassemblee-nationale-en-maintenance-apres-un-piratage/",
+      "date": "2026-12-30T07:45:44.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-30T13:07:50.122Z"
+    },
+    {
+      "titre": "Microsoft raconte comment les agents IA ont réécrit l’interface de Photos",
+      "lien": "https://next.ink/276049/microsoft-raconte-comment-les-agents-ia-ont-reecrit-linterface-de-photos/",
+      "date": "2026-12-30T07:01:54.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-30T13:07:50.122Z"
+    },
+    {
+      "titre": "Association LinuxFr et site LinuxFr.org en 2025/2026",
+      "lien": "https://linuxfr.org/news/association-linuxfr-et-site-linuxfr-org-en-2025-2026",
+      "date": "2026-12-29T22:58:28.000Z",
+      "extrait": "",
+      "source_id": "linuxfr",
+      "source": "LinuxFr.org",
+      "themes": [
+        "reseau"
+      ],
+      "modules": [
+        "linux"
+      ],
+      "langue": "fr",
+      "vu_le": "2026-12-30T13:07:50.122Z"
+    },
+    {
+      "titre": "Rétrospective 2026 du site LinuxFr et du podcast Projets Libres",
+      "lien": "https://linuxfr.org/news/retrospective-2026-du-site-linuxfr-et-du-podcast-projets-libres",
+      "date": "2026-12-29T22:57:44.000Z",
+      "extrait": "",
+      "source_id": "linuxfr",
+      "source": "LinuxFr.org",
+      "themes": [
+        "reseau"
+      ],
+      "modules": [
+        "linux"
+      ],
+      "langue": "fr",
+      "vu_le": "2026-12-30T13:07:50.122Z"
+    },
+    {
+      "titre": "Three of the best: Podcasts",
+      "lien": "https://blog.apnic.net/2026/12/30/three-of-the-best-podcasts-6/",
+      "date": "2026-12-29T22:45:00.000Z",
+      "extrait": "In 2026, the PING podcast covered a wide range: Students taking their first steps in Internet standards, engineers working out how IP networking could work in deep space, security researchers tracking attacks on…",
+      "source_id": "apnic-blog",
+      "source": "APNIC",
+      "themes": [
+        "reseau"
+      ],
+      "modules": [
+        "adresses-ip",
+        "gouvernance-technique"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-30T13:07:50.122Z"
+    },
+    {
+      "titre": "Meeting the Moment: A Better Internet, Not a Smaller One",
+      "lien": "https://www.eff.org/deeplinks/2026/12/meeting-moment-better-internet-not-smaller-one",
+      "date": "2026-12-29T17:27:16.000Z",
+      "extrait": "This year, an unprecedented wave of proposals threatened to make the internet smaller, more surveilled, and less free. EFF fought back. The internet is where we learn, organize, and build community. Yet, across the…",
+      "source_id": "eff",
+      "source": "Electronic Frontier Foundation",
+      "themes": [
+        "libertes"
+      ],
+      "modules": [],
+      "langue": "en",
+      "vu_le": "2026-12-30T13:07:50.122Z"
+    },
+    {
+      "titre": "Meeting the Moment: How EFF Defended The Right To Speak Out Online",
+      "lien": "https://www.eff.org/deeplinks/2026/12/meeting-moment-how-eff-defended-right-speak-out-online",
+      "date": "2026-12-29T17:26:53.000Z",
+      "extrait": "This year, we saw unprecedented attacks on our rights to speak out. EFF fought back to protect all internet users’ free speech, including cases where people were targeted for criticizing the government, documenting…",
+      "source_id": "eff",
+      "source": "Electronic Frontier Foundation",
+      "themes": [
+        "libertes"
+      ],
+      "modules": [],
+      "langue": "en",
+      "vu_le": "2026-12-30T13:07:50.122Z"
+    },
+    {
+      "titre": "Au 20e jour de grève chez OVH, de maigres avancées et des discussions au point mort",
+      "lien": "https://next.ink/275993/au-20e-jour-de-greve-chez-ovh-de-maigres-avancees-et-des-discussions-au-point-mort/",
+      "date": "2026-12-29T16:24:57.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [
+        "materialite"
+      ],
+      "langue": "fr",
+      "vu_le": "2026-12-30T13:07:50.122Z"
+    },
+    {
+      "titre": "La mémoire vive chinoise devient un peu plus fréquentable aux États-Unis",
+      "lien": "https://next.ink/276022/la-memoire-vive-chinoise-devient-un-peu-plus-frequentable-aux-etats-unis/",
+      "date": "2026-12-29T16:11:31.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-30T13:07:50.122Z"
+    },
+    {
+      "titre": "☕️ Google piraté : le code de Gemini 4 Hydrogen et de Gemini 4 Carbon a été récupéré",
+      "lien": "https://next.ink/brief-article/google-pirate-le-code-de-gemini-4-hydrogen-et-de-gemini-4-carbon-a-ete-recupere/",
+      "date": "2026-12-29T15:25:11.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-30T13:07:50.122Z"
+    },
+    {
+      "titre": "Meet The Lockette: Public Domain Day’s Unofficial Ambassador",
+      "lien": "https://blog.archive.org/2026/12/29/meet-the-lockette/",
+      "date": "2026-12-29T14:00:00.000Z",
+      "extrait": "Every January, the Internet Archive celebrates the new creative works entering the public domain in the United States. And for the past few years, one character has been along for […] The post Meet The Lockette: Public…",
+      "source_id": "internet-archive",
+      "source": "Internet Archive",
+      "themes": [
+        "savoirs"
+      ],
+      "modules": [
+        "savoirs"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-30T13:07:50.122Z"
+    },
     {
       "titre": "En santé, la propension des LLM à approuver les positions de l’utilisateur est dangereuse",
       "lien": "https://next.ink/275885/en-sante-la-propension-des-llm-a-approuver-les-positions-de-lutilisateur-est-dangereuse/",
