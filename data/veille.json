@@ -1,6 +1,221 @@
 {
-  "genere_le": "2026-12-30T13:07:50.122Z",
+  "genere_le": "2026-12-31T13:27:42.138Z",
   "items": [
+    {
+      "titre": "En Corée, les employés des centres d’appel pourront raccrocher au nez des agents IA",
+      "lien": "https://next.ink/276406/en-coree-les-employes-des-centres-dappel-pourront-raccrocher-au-nez-des-agents-ia/",
+      "date": "2026-12-31T13:07:10.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-31T13:27:42.138Z"
+    },
+    {
+      "titre": "Parcoursup (encore) piraté : nous avons analysé les 300 Mo de données publiées",
+      "lien": "https://next.ink/276421/parcoursup-encore-pirate-nous-avons-analyse-les-300-mo-de-donnees-publiees/",
+      "date": "2026-12-31T11:26:18.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-31T13:27:42.138Z"
+    },
+    {
+      "titre": "Impots, PayFiP, Ensap… la DGFiP coupe plusieurs services en ligne",
+      "lien": "https://next.ink/276382/impots-payfip-ensap-la-dgfip-coupe-plusieurs-services-en-ligne/",
+      "date": "2026-12-31T09:25:49.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-31T13:27:42.138Z"
+    },
+    {
+      "titre": "Aux origines du second GPU, une bande de fidèles collègues de la Silicon Valley",
+      "lien": "https://linuxfr.org/news/aux-origines-du-second-gpu-une-bande-de-fideles-collegues-de-la-silicon-valley",
+      "date": "2026-12-31T08:35:47.000Z",
+      "extrait": "",
+      "source_id": "linuxfr",
+      "source": "LinuxFr.org",
+      "themes": [
+        "reseau"
+      ],
+      "modules": [
+        "linux"
+      ],
+      "langue": "fr",
+      "vu_le": "2026-12-31T13:27:42.138Z"
+    },
+    {
+      "titre": "Aux États-Unis, Snap va revoir en profondeur Snapchat pour échapper aux procès",
+      "lien": "https://next.ink/276308/aux-etats-unis-snap-va-revoir-en-profondeur-snapchat-pour-echapper-aux-proces/",
+      "date": "2026-12-31T08:33:57.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-31T13:27:42.138Z"
+    },
+    {
+      "titre": "2026 in Review: Anna’s Archive, Cox, HiAnime, AI Torrents, and DNS Piracy Blocking",
+      "lien": "https://torrentfreak.com/2026-in-review-annas-archive-cox-hianime-ai-torrents-and-dns-piracy-blocking/",
+      "date": "2026-12-31T07:54:04.000Z",
+      "extrait": "",
+      "source_id": "torrentfreak",
+      "source": "TorrentFreak",
+      "themes": [
+        "savoirs"
+      ],
+      "modules": [
+        "savoirs"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-31T13:27:42.138Z"
+    },
+    {
+      "titre": "Grok aurait beaucoup appris de Claude, à l’insu d’Anthropic",
+      "lien": "https://next.ink/276350/grok-aurait-beaucoup-appris-de-claude-a-linsu-danthropic/",
+      "date": "2026-12-31T07:49:00.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-31T13:27:42.138Z"
+    },
+    {
+      "titre": "☕️ Après Mistral et Google, Anthropic dans le viseur des pirates",
+      "lien": "https://next.ink/brief-article/apres-mistral-et-google-anthropic-dans-le-viseur-des-pirates/",
+      "date": "2026-12-31T07:10:04.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-31T13:27:42.138Z"
+    },
+    {
+      "titre": "Results of Union Vote",
+      "lien": "https://blog.archive.org/2026/12/30/results-of-union-vote/",
+      "date": "2026-12-30T23:37:25.000Z",
+      "extrait": "Today, eligible Internet Archive employees voted in favor of union representation. We respect our employees’ decision and appreciate everyone who participated in the election and made their voices heard. We […] The…",
+      "source_id": "internet-archive",
+      "source": "Internet Archive",
+      "themes": [
+        "savoirs"
+      ],
+      "modules": [
+        "savoirs"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-31T13:27:42.138Z"
+    },
+    {
+      "titre": "Three of the best: New authors",
+      "lien": "https://blog.apnic.net/2026/12/31/three-of-the-best-new-authors/",
+      "date": "2026-12-30T22:45:00.000Z",
+      "extrait": "Every year brings new voices to the APNIC Blog. These three posts were the first their authors published with us, and each one takes a familiar question somewhere unexpected.",
+      "source_id": "apnic-blog",
+      "source": "APNIC",
+      "themes": [
+        "reseau"
+      ],
+      "modules": [
+        "adresses-ip",
+        "gouvernance-technique"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-31T13:27:42.138Z"
+    },
+    {
+      "titre": "Meeting the Moment and Building the Future in 2027",
+      "lien": "https://www.eff.org/deeplinks/2026/12/meeting-moment-and-building-future-2027",
+      "date": "2026-12-30T16:52:49.000Z",
+      "extrait": "It’s been six months since I became EFF's new Executive Director , and we have hit the ground running in this consequential technological moment. It is truly go time for all of us to work together to ensure artificial…",
+      "source_id": "eff",
+      "source": "Electronic Frontier Foundation",
+      "themes": [
+        "libertes"
+      ],
+      "modules": [],
+      "langue": "en",
+      "vu_le": "2026-12-31T13:27:42.138Z"
+    },
+    {
+      "titre": "How the Public Domain is Bringing “The Joy of Cooking” to New Audiences",
+      "lien": "https://blog.archive.org/2026/12/30/the-joy-of-cooking/",
+      "date": "2026-12-30T16:29:00.000Z",
+      "extrait": "At midnight on January 1, the first edition of Irma S. Rombauer’s The Joy of Cooking will enter the public domain in the United States. The book is one of […] The post How the Public Domain is Bringing “The Joy of…",
+      "source_id": "internet-archive",
+      "source": "Internet Archive",
+      "themes": [
+        "savoirs"
+      ],
+      "modules": [
+        "savoirs"
+      ],
+      "langue": "en",
+      "vu_le": "2026-12-31T13:27:42.138Z"
+    },
+    {
+      "titre": "« Les altruistes efficaces ont raison sur presque tout », avance le patron de l’IA de Meta",
+      "lien": "https://next.ink/276200/les-altruistes-efficaces-ont-raison-sur-presque-tout-avance-le-patron-de-lia-de-meta/",
+      "date": "2026-12-30T16:22:00.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-31T13:27:42.138Z"
+    },
+    {
+      "titre": "Face aux cyberattaques, l’État débranche des sites et prévient que ce n’est pas fini",
+      "lien": "https://next.ink/276188/face-aux-cyberattaques-letat-debranche-des-sites-et-previent-que-ce-nest-pas-fini/",
+      "date": "2026-12-30T16:11:20.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2026-12-31T13:27:42.138Z"
+    },
     {
       "titre": "MOOC pour se former à l'écoconception logicielle",
       "lien": "https://linuxfr.org/news/mooc-pour-se-former-a-l-ecoconception-logicielle",
