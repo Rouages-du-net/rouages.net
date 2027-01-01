@@ -1,6 +1,82 @@
 {
-  "genere_le": "2026-12-31T13:27:42.138Z",
+  "genere_le": "2027-01-01T13:56:00.208Z",
   "items": [
+    {
+      "titre": "Welcome to the Public Domain in 2027",
+      "lien": "https://blog.archive.org/2026/12/31/welcome-to-the-public-domain-in-2027/",
+      "date": "2026-12-31T22:21:04.000Z",
+      "extrait": "Celebrate the public domain with the Internet Archive in the following ways: On January 1, 2027, we celebrate published works from 1931 and published sound recordings from 1926 entering the […] The post Welcome to the…",
+      "source_id": "internet-archive",
+      "source": "Internet Archive",
+      "themes": [
+        "savoirs"
+      ],
+      "modules": [
+        "savoirs"
+      ],
+      "langue": "en",
+      "vu_le": "2027-01-01T13:56:00.208Z"
+    },
+    {
+      "titre": "Toute l’équipe de Next vous souhaite une excellente année 2027 !",
+      "lien": "https://next.ink/276099/toute-lequipe-de-next-vous-souhaite-une-excellente-annee-2027/",
+      "date": "2026-12-31T16:25:26.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2027-01-01T13:56:00.208Z"
+    },
+    {
+      "titre": "Les États-Unis interdisent les paris sur la guerre et la mort",
+      "lien": "https://next.ink/276487/les-etats-unis-interdisent-les-paris-sur-la-guerre-et-la-mort/",
+      "date": "2026-12-31T15:44:52.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2027-01-01T13:56:00.208Z"
+    },
+    {
+      "titre": "Sur Spotify, les « artistes » IA ont perdu des millions d’auditeurs",
+      "lien": "https://next.ink/276471/sur-spotify-les-artistes-ia-ont-perdu-des-millions-dauditeurs/",
+      "date": "2026-12-31T15:07:00.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2027-01-01T13:56:00.208Z"
+    },
+    {
+      "titre": "Les tops 2026 de Next !",
+      "lien": "https://next.ink/276164/les-tops-2026-de-next/",
+      "date": "2026-12-31T14:52:00.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2027-01-01T13:56:00.208Z"
+    },
     {
       "titre": "En Corée, les employés des centres d’appel pourront raccrocher au nez des agents IA",
       "lien": "https://next.ink/276406/en-coree-les-employes-des-centres-dappel-pourront-raccrocher-au-nez-des-agents-ia/",
