@@ -1,6 +1,54 @@
 {
-  "genere_le": "2027-01-01T13:56:00.208Z",
+  "genere_le": "2027-01-02T12:37:15.723Z",
   "items": [
+    {
+      "titre": "Flock : Petit Best-of Vol.2",
+      "lien": "https://next.ink/274069/flock-petit-best-of-vol-2/",
+      "date": "2027-01-02T12:37:00.000Z",
+      "extrait": "",
+      "source_id": "next",
+      "source": "Next",
+      "themes": [
+        "regulation",
+        "ia"
+      ],
+      "modules": [],
+      "langue": "fr",
+      "vu_le": "2027-01-02T12:37:15.723Z"
+    },
+    {
+      "titre": "With Anna’s Archive Gone, Pirate Library WeLib Moves Into the Spotlight",
+      "lien": "https://torrentfreak.com/with-annas-archive-gone-pirate-library-welib-moves-into-the-spotlight/",
+      "date": "2027-01-02T08:41:06.000Z",
+      "extrait": "",
+      "source_id": "torrentfreak",
+      "source": "TorrentFreak",
+      "themes": [
+        "savoirs"
+      ],
+      "modules": [
+        "etats-regulation",
+        "savoirs"
+      ],
+      "langue": "en",
+      "vu_le": "2027-01-02T12:37:15.723Z"
+    },
+    {
+      "titre": "The 1931 Joy of Cooking’s EPUB is Ready for your Phone or E-reader",
+      "lien": "https://blog.archive.org/2027/01/01/the-1931-joy-of-cookings-epub-is-ready-for-your-phone-or-e-reader/",
+      "date": "2027-01-01T18:00:00.000Z",
+      "extrait": "As a part of work at Internet Archive to make our collections more accessible, we have curated fifty high quality EPUB files of materials entering the public domain, including a […] The post The 1931 Joy of Cooking’s…",
+      "source_id": "internet-archive",
+      "source": "Internet Archive",
+      "themes": [
+        "savoirs"
+      ],
+      "modules": [
+        "savoirs"
+      ],
+      "langue": "en",
+      "vu_le": "2027-01-02T12:37:15.723Z"
+    },
     {
       "titre": "Welcome to the Public Domain in 2027",
       "lien": "https://blog.archive.org/2026/12/31/welcome-to-the-public-domain-in-2027/",
